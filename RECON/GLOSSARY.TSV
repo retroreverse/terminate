@@ -1,0 +1,26 @@
+term	pascal	convention
+abstract protocol	ApAbsPcl	Async Professional base protocol
+communications port	Port	Port instance or port number
+carrier detect	Carrier	Modem carrier signal
+communications driver	Driver	UART, FOSSIL, INT 14h, Digi or CAPI
+flow control	FlowControl	Hardware or software handshaking
+protocol record	Protocol	Active file transfer protocol state
+receive	Rx	Short form in communications units
+transmit	Tx	Short form in communications units
+telephone book	PhoneBk	Directory of dialling entries
+telephone book entry	Entry	Record from the directory
+dialling attempt	DialAttempt	One call to a directory entry
+modem command	ModemCmd	AT command or modem command template
+terminal emulation	Emulation	ANSI, AVATAR or VT terminal state
+screen cell	Cell	Character and attribute pair
+screen coordinate	Row, Col	One-based coordinates unless specified
+initialization	Init	Verb for initialization routines
+shutdown	Done	Verb for cleanup routines
+temporary value	Temp	Local work value
+result code	Status	Operation outcome
+output buffer	Buffer	Characters or data being assembled
+loop index	I, J	Local index, with an explicit name for multi-purpose loops
+pointer type	P	Prefix before the referenced type name
+record and object type	T	Prefix before the type noun
+unit name	CamelCase	DOS basename of up to eight characters
+routine name	VerbNoun	CamelCase, qualified by its unit for documentation

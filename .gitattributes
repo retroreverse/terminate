@@ -1,0 +1,9 @@
+# DOS compiler input is CP437 with CRLF line endings.
+src/*.PAS -text diff whitespace=cr-at-eol
+src/*.ASM -text diff whitespace=cr-at-eol
+src/*.CFG -text diff whitespace=cr-at-eol
+*.py text eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+*.TSV text eol=lf whitespace=-blank-at-eol
+*.BAT -text diff whitespace=cr-at-eol
+DOS/*.PAS -text diff whitespace=cr-at-eol
