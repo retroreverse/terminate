@@ -1,0 +1,13 @@
+{ Link the ReceAnsw routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ReceAnsw;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateReceAnsw;
+p := @GetReceAnsw;
+p := @ReceAnswUpdateReceAnsw;
+p := @ReceAnswWriteReceive;
+p := @ReceAnswGetMemory;
+p := @ReceAnswUpdateReceAnsw2;
+end;
+begin Q end.

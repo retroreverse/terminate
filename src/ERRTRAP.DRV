@@ -1,0 +1,12 @@
+{ Link the ErrTrap routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ErrTrap;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @RunErrorUpdateRunError4;
+p := @RunErrorUpdateRunError5;
+p := @RunErrorUpdateRunError6;
+p := @SetErrTrap;
+LinkErrTrap;
+end;
+begin Q end.

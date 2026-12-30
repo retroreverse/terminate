@@ -1,0 +1,15 @@
+{ TimeSlic interface. }
+{$F+,O+}
+unit TimeSlic;
+interface
+uses TTypes;
+function GetTimeSlic(Arg: Word): TStr10;
+procedure UpdateTimeSlic(Arg: Longint);
+procedure TimeSlicUpdateTimeSlic;
+procedure TimeSlicUpdateTimeSlic2;
+implementation
+function GetTimeSlic(Arg: Word): TStr10; begin end;
+procedure UpdateTimeSlic(Arg: Longint); begin end;
+procedure TimeSlicUpdateTimeSlic; begin end;
+procedure TimeSlicUpdateTimeSlic2; begin end;
+end.

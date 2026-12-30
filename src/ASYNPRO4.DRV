@@ -1,0 +1,16 @@
+{ Link the AsynPro4 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, AsynPro4;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateAsynPro4;
+p := @AsynPro4UpdateAsynPro4;
+p := @AsynPro4UpdateAsynPro42;
+p := @AsynPro4UpdateAsynPro43;
+p := @GetAsynPro4;
+p := @AsynPro4UpdateAsynPro44;
+p := @AsynPro4UpdateAsynPro45;
+p := @AsynPro4GetAsynPro4;
+p := @AsynPro4UpdateAsynPro46;
+end;
+begin Q end.

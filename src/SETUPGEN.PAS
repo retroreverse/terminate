@@ -1,1974 +1,2274 @@
-{ Setup: general toggles, memory, editor. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{ Setup: general toggles. }
+{$G+,A+}
 unit SetupGen;
 interface
-uses TTypes;
-procedure ShowSetupGen2;
-procedure RunSetupGen7;
+uses TTypes, TermVars, Dos, TermCnst, ModemEd, SetupIntl, Dialogs, TermScr, PbServ, ProtoCfg, ModemCfg, TermCfg, CounCode,
+  HostCfg, CostEdit, TermKeys, InfoText, FidoMail, PathPrin, LineTime, ClosRe10, DosUti26, ColoSele, DosUti28, WritRese,
+  MousAsse, StriMess, OpCrt;
+type
+  TItems = array[0..983] of TStr65;
+  TItems2 = array[0..64999] of Byte;
+  TItem = record v: TStr4; x: array[1..61] of Byte end;
+  TItems3 = array[0..983] of TItem;
+  TItem2 = record v: TStr60; x: array[1..5] of Byte end;
+  TItems4 = array[0..983] of TItem2;
+  TItems5 = array[0..1381] of TStr46;
+  TItems6 = array[0..1082] of TStr59;
+  TItem3 = record v: TStr12; x: array[1..47] of Byte end;
+  TItems7 = array[0..1082] of TItem3;
+  TItem4 = record v: TStr46; x: array[1..13] of Byte end;
+  TItems8 = array[0..1082] of TItem4;
+  TItems9 = array[0..46] of Byte;
+  TItems10 = array[1..1382] of TItems9;
+  TItem5 = record v: Byte; x: array[1..46] of Byte end;
+  TItems11 = array[1..1382] of TItem5;
+  TView = record case Byte of 0: (FieldData: TItems10);
+    1: (FieldData2: TItems11);
+    2: (Filler: array[1..1269] of Byte; FieldValue: Byte);
+    3: (Filler2: array[1..1270] of Byte; FieldValue2: Byte);
+    4: (Filler3: array[1..1271] of Byte; FieldValue3: Byte) end;
+  PFields = ^TView;
+  TView2 = record case Byte of 0: (FieldData3: TStr46);
+    1: (Filler4: array[1..47] of Byte; FieldData4: TStr46);
+    2: (Filler: array[1..94] of Byte; FieldData5: TStr46);
+    3: (Filler2: array[1..141] of Byte; FieldData6: TStr46);
+    4: (Filler3: array[1..188] of Byte; FieldData7: TStr46);
+    5: (Filler5: array[1..235] of Byte; FieldData8: TStr46);
+    6: (Filler6: array[1..282] of Byte; FieldData9: TStr46);
+    7: (Filler7: array[1..329] of Byte; FieldData10: TStr46);
+    8: (Filler8: array[1..376] of Byte; FieldData11: TStr46);
+    9: (Filler9: array[1..423] of Byte; FieldData12: TStr46);
+    10: (Filler10: array[1..470] of Byte; FieldData13: TStr46);
+    11: (Filler11: array[1..517] of Byte; FieldData14: TStr46);
+    12: (Filler12: array[1..564] of Byte; FieldData15: TStr46);
+    13: (Filler13: array[1..611] of Byte; FieldData16: TStr46);
+    14: (Filler14: array[1..658] of Byte; FieldData17: TStr46);
+    15: (Filler15: array[1..705] of Byte; FieldData18: TStr46);
+    16: (Filler16: array[1..752] of Byte; FieldData19: TStr46);
+    17: (Filler17: array[1..799] of Byte; FieldData20: TStr46);
+    18: (Filler18: array[1..846] of Byte; FieldData21: TStr46);
+    19: (Filler19: array[1..893] of Byte; FieldData22: TStr46);
+    20: (Filler20: array[1..940] of Byte; FieldData23: TStr46);
+    21: (Filler21: array[1..987] of Byte; FieldData24: TStr46);
+    22: (Filler22: array[1..1034] of Byte; FieldData25: TStr46);
+    23: (Filler23: array[1..1081] of Byte; FieldData26: TStr46);
+    24: (Filler24: array[1..1128] of Byte; FieldData27: TStr46);
+    25: (Filler25: array[1..1175] of Byte; FieldData28: TStr46);
+    26: (Filler26: array[1..1222] of Byte; FieldData29: TStr46);
+    27: (Filler27: array[1..1269] of Byte; FieldValue: Byte);
+    28: (Filler28: array[1..1270] of Byte; FieldValue2: Byte);
+    29: (Filler29: array[1..1271] of Byte; FieldValue3: Byte) end;
+  PFields2 = ^TView2;
+  TView3 = record case Byte of 0: (FieldData3: TStr46);
+    1: (Filler4: array[1..47] of Byte; FieldData4: TStr46);
+    2: (Filler: array[1..94] of Byte; FieldData5: TStr46);
+    3: (Filler2: array[1..141] of Byte; FieldData6: TStr46);
+    4: (Filler3: array[1..188] of Byte; FieldData7: TStr46);
+    5: (Filler5: array[1..1269] of Byte; FieldValue: Byte);
+    6: (Filler6: array[1..1270] of Byte; FieldValue2: Byte);
+    7: (Filler7: array[1..1271] of Byte; FieldValue3: Byte) end;
+  PFields3 = ^TView3;
+var
+  WritArea38Index: Integer absolute WritArea38;
+  SetuArea13Ptr: Pointer absolute SetuArea13;
+  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
+  MainArea8Word: Word absolute MainArea8;
+  PbSeArea54Text: String absolute PbSeArea54;
+  ScrArea33Text: String absolute ScrArea33;
+  DialArea25Text: String absolute DialArea25;
+  WritArea103Text: String absolute WritArea103;
+  LogCArea2Text: String absolute LogCArea2;
+  WritArea38Value: Byte absolute WritArea38;
+  EntrArea16Value: Byte absolute EntrArea16;
+  DownArea21Word: Word absolute DownArea21;
+  DownArea21Value: Byte absolute DownArea21;
+  SetuArea10Count: Longint absolute SetuArea10;
+  SetuArea10Ptr: Pointer absolute SetuArea10;
+  BaudRatesCount: Longint absolute BaudRates;
+  BaudRatesPtr: Pointer absolute BaudRates;
+  PbSeArea53Value: Byte absolute PbSeArea53;
+  SetuArea21View: TStr20 absolute SetuArea21;
+  WritArea100Value: Byte absolute WritArea100;
+  SetuArea23Value: Byte absolute SetuArea23;
+  WritArea102Value: Byte absolute WritArea102;
+  DownArea6Value: Byte absolute DownArea6;
+  ConfigCharsView: TSet32 absolute ConfigChars;
+  SetuArea24Value: Byte absolute SetuArea24;
+  SetuArea25Value: Byte absolute SetuArea25;
+  StriArea3View: TStr1 absolute StriArea3;
+  ScrArea34Value: Byte absolute ScrArea34;
+  PbSeArea55Value: Byte absolute PbSeArea55;
+  TimeArea2Value: Byte absolute TimeArea2;
+  OpCrArea6Flag: Boolean absolute OpCrArea6;
+  ModeArea40Count: Longint absolute ModeArea40;
+  ModeArea42Word: Word absolute ModeArea42;
+  SetuArea14Value: Byte absolute SetuArea14;
+  FileArea42Value: Byte absolute FileArea42;
+  AllCharsView: TSet32 absolute AllChars;
+  ModemCharsView: TSet32 absolute ModemChars;
+  SetupTabValue: Byte absolute SetupTab;
+  PhonArea18Text: String absolute PhonArea18;
+  ClosArea105Value: Byte absolute ClosArea105;
+  SetuArea83Text: String absolute SetuArea83;
+  KeysArea30Text: String absolute KeysArea30;
+  SetuArea87Text: String absolute SetuArea87;
+  SetuArea83View: TStr46 absolute SetuArea83;
+  SetuArea99Value: Byte absolute SetuArea99;
+  InfoArea5View: TStr12 absolute InfoArea5;
+  PbSeArea128View: TStr20 absolute PbSeArea128;
+  KeysArea30View: TStr46 absolute KeysArea30;
+  SetuArea87View: TStr46 absolute SetuArea87;
+  SetuArea93Value: Byte absolute SetuArea93;
+  OpCrArea14Word: Word absolute OpCrArea14;
+  OpCrArea16Word: Word absolute OpCrArea16;
+  WritArea99View2: TItems absolute WritArea99;
+  DownArea38View: TItems absolute DownArea38;
+  ModeArea26View: TItems2 absolute ModeArea26;
+  WritArea99View3: TItems3 absolute WritArea99;
+  DownArea38View3: TItems4 absolute DownArea38;
+  DownArea40View: TItems5 absolute DownArea40;
+  SetuArea80View: TItems6 absolute SetuArea80;
+  SetuArea81View2: TItems6 absolute SetuArea81;
+  SetuArea80View2: TItems7 absolute SetuArea80;
+  SetuArea81View: TItems8 absolute SetuArea81;
+procedure SetupGenUpdateSetupGen11;
+procedure SetupGenUpdateSetupGen12;
+procedure SetupGenUpdateHelp;
+procedure SetupGenUpdateSetupGen13;
+procedure SetupGenUpdateSetupGen15;
+procedure SetupGenUpdateSetupGen17;
+function SetupGenWriteWrite(Arg: Word; Arg2: Word; Arg3: Word; Arg4: Word): Byte;
+procedure SetupGenUpdateSetupGen19;
+procedure LinkSetupGen;
 implementation
-uses Dos, Overlay, TermCnst, TermVars, TermMain, Config, TermHelp, Dialogs, TermUI, InfoText, ProtoCfg, ModemCfg, PortCfg,
-  UserCfg, ModeList, TermUtil, HelpList, TermEng, TermEmul, FileUtil, WinPick, Windows, MouseDrv, MenuFmt, StrUtil,
-  HexTools, Country, OpCrt;
-var
-  RowChoicesBuffer: array[0..1] of TStr6 absolute RowChoices;
-  MenuChoicesBuffer: array[0..1] of TStr10 absolute MenuChoices;
-  SwapChoicesBuffer: array[0..1] of TStr12 absolute SwapChoices;
-  SetupChoicesBuffer: array[0..1] of TStr20 absolute SetupChoices;
-  ProtocolCharsView: ZSet absolute ProtocolChars;
-  ConfigCharsView: ZSet absolute ConfigChars;
-  AllCharsView: ZSet absolute AllChars;
-  ModemCharsView: ZSet absolute ModemChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  HelpBufPtr: pointer absolute HelpBuf;
-  ConfFlag14Buffer: array[0..1] of byte absolute ConfFlag14;
-  ConfNumCount: longint absolute ConfNum;
-  ConfTotal3Word: word absolute ConfTotal3;
-  TaskFlagView: shortint absolute TaskFlag;
-  StrUFlagView: TStr1 absolute StrUFlag;
-  UITotalPtr: pointer absolute UITotal;
-  EngNum5Value: byte absolute EngNum5;
-  SetuFlag26Buffer: array[0..1] of word absolute SetuFlag26;
-  UIFlag32Buffer: array[0..1] of TStr20 absolute UIFlag32;
-  PhonNum2Value: byte absolute PhonNum2;
-  MainFlag7Word: word absolute MainFlag7;
-  Slot50: array[0..1] of record v: TStr4; f: array[1..61] of byte end absolute SetuFlag38;
-  SetuFlag38Buffer: array[0..1] of TStr65 absolute SetuFlag38;
-  InfoBuf5View: TStr20 absolute InfoBuf5;
-  Slot51: array[0..1] of record v: TStr60; f: array[1..5] of byte end absolute SetuBuf6;
-  SetuBuf6Buffer: array[0..1] of TStr65 absolute SetuBuf6;
-  SetuTotal2Value: byte absolute SetuTotal2;
-  SetuNum2Value: byte absolute SetuNum2;
-  UINum3Value: byte absolute UINum3;
-  SetuNum3Value: byte absolute SetuNum3;
-  SetuNum4Value: byte absolute SetuNum4;
-  InfoNum7Value: byte absolute InfoNum7;
-  DialFlag11View: TStr1 absolute DialFlag11;
-  ZoneFlagView: TStr1 absolute ZoneFlag;
-  UIFlag34View: TStr1 absolute UIFlag34;
-  InfoFlag41View: TStr1 absolute InfoFlag41;
-  UITotal2Value: byte absolute UITotal2;
-  InfoTotal9Value: byte absolute InfoTotal9;
-  InfoBuf7View: TStr30 absolute InfoBuf7;
-  ExtPBufBuffer: array[0..1] of TStr46 absolute ExtPBuf;
-  SetuFlag92View: TStr46 absolute SetuFlag92;
-  Slot52: array[0..1] of record v: TStr12; f: array[1..47] of byte end absolute SetuBuf7;
-  SetuBuf7Buffer: array[0..1] of TStr59 absolute SetuBuf7;
-  SetuFlag93View: TStr46 absolute SetuFlag93;
-  Slot36: array[0..1] of record v: TStr46; f: array[1..13] of byte end absolute SetuBuf8;
-  SetuBuf8Buffer: array[0..1] of TStr59 absolute SetuBuf8;
-  SetuBuf9Text: string absolute SetuBuf9;
-  FileFlag19View: TStr46 absolute FileFlag19;
-  UtilFlag6View: TStr46 absolute UtilFlag6;
-  HelpFlag4View: TStr46 absolute HelpFlag4;
-  SetuFlag94Text: string absolute SetuFlag94;
-  SetuFlag94View: TStr46 absolute SetuFlag94;
-  SetuFlag95Text: string absolute SetuFlag95;
-  SetuFlag95View: TStr46 absolute SetuFlag95;
-  SetuArea6Value: byte absolute SetuArea6;
-  InfoFlag45View: TStr20 absolute InfoFlag45;
-  SetuArea8Text: string absolute SetuArea8;
-  SetuArea9Text: string absolute SetuArea9;
-  SetuFlag96Text: string absolute SetuFlag96;
-  FidoStreamView: file absolute FidoStream;
-  FileNum19Value: byte absolute FileNum19;
-  PhonNum3Value: byte absolute PhonNum3;
-  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  ConfBuf9View: TByteArray43 absolute ConfBuf9;
-  ProgFlagView: TStr80 absolute ProgFlag;
-  DosStatus: word absolute DosError;                              { DOS result code }
-{ Run setup gen. }
-procedure RunSetupGen7;
-var
-  Buf190: array[1..2] of byte;
-  Num6: word absolute Buf190;
-  { Colors settings and help. }
-  procedure ShowSetupGenMenu;
+{$F-} procedure SetupGenUpdateSetupGen18; forward;
+{$F-} procedure SetupGenUpdateTerminal(var Arg5); forward;
+
+{$F+}
+procedure SetupGenUpdateSetupGen11;
+  {$F+}
+  function GetDisk(InnerArg: Byte): String;
   begin
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 23, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Colors ');
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Choose palette');
-    WriteAt(2, 2, 'Information');
-    WriteAt(2, 3, 'Information Bold');
-    WriteAt(2, 4, 'Terminal');
-    WriteAt(2, 5, 'Status line');
-    WriteAt(2, 6, 'Status line high');
-    WriteAt(2, 7, 'Menus');
-    WriteAt(2, 8, 'Menu line');
-    WriteAt(2, 9, 'Menu head');
-    WriteAt(2, 10, 'Menu text');
-    WriteAt(2, 11, 'Menu text high');
-    WriteAt(2, 12, 'Menu text bold');
-    WriteAt(2, 13, 'Edit');
-    WriteAt(2, 14, 'Menu bar');
-    WriteAt(2, 15, 'Phonebook top/bottom');
-    WriteAt(2, 16, 'Phonebook text');
-    WriteAt(2, 17, 'Phone bar');
-    WriteAt(2, 18, 'Help/sysinfo menu');
-    WriteAt(2, 19, 'Help/sysinfo menu high');
-    WriteAt(2, 20, 'Chat remote');
-    WriteAt(2, 21, 'Chat local');
-    WriteAt(31, 2, 'ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»');
-    WriteAt(31, 3, 'Terminating call');
-    WriteAt(31, 4, 'Now i am writing on the terminal screen');
-    WriteAt(31, 5, ' Alt-Z for Help        ³ COM1:  2400ú8N1 FDX ³');
-    WriteAt(31, 6, 'DSRDTR CD rdsd ctsrtsri³ COM1:  2400ú8N1 FDX ³');
-    WriteAt(31, 7, 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿');
-    WriteAt(31, 8, 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ');
-    WriteAt(31, 9, ' Select color ');
-    WriteAt(31, 10, 'Screen and colors');
-    WriteAt(31, 11, 'Direct writes');
-    WriteAt(31, 12, 'Filenames and paths');
-    WriteAt(31, 13, 'SerWiz Comm');
-    WriteAt(31, 14, 'Screen and colors');
-    WriteAt(31, 15, 'Name');
-    WriteAt(31, 16, 'DAN BBS line 1');
-    WriteAt(31, 17, 'DAN BBS line 1');
-    WriteAt(31, 18, 'Send files...PgUp');
-    WriteAt(31, 19, 'Send files...PgUp');
-    WriteAt(31, 20, 'How are you today');
-    WriteAt(31, 21, 'I am fine, thanks');
-    for FileNum19 := 2 to 21 do begin
-      WriteAt(26, FileNum19Value, '-=>');
-    end;
-    repeat
-      ColourRect(31, 2, 46, 2, InfoFlag14);
-      ColourRect(31, 3, 46, 3, InfoFlag15);
-      ColourRect(31, 4, 73, 4, SetuFlag30);
-      ColourRect(31, 5, 76, 6, InfoFlag16);
-      ColourRect(41, 6, 44, 6, InfoFlag17);
-      ColourRect(31, 7, 52, 7, SetuFlag31);
-      ColourRect(31, 8, 58, 8, InfoFlag18);
-      ColourRect(31, 9, 44, 9, SetuFlag32);
-      ColourRect(31, 10, 47, 10, SetuFlag33);
-      ColourRect(31, 11, 43, 11, SetuFlag34);
-      ColourRect(31, 12, 49, 12, SetuFlag33);
-      PutCellAttr(31, 12, FileFlag16);
-      ColourRect(31, 13, 43, 13, SetuFlag35);
-      ColourRect(31, 14, 47, 14, SetuFlag36);
-      ColourRect(31, 15, 44, 15, InfoFlag19);
-      ColourRect(31, 16, 44, 16, InfoFlag20);
-      ColourRect(31, 17, 44, 17, InfoFlag21);
-      ColourRect(31, 18, 47, 19, InfoFlag22);
-      ColourRect(44, 19, 47, 19, UIFlag33);
-      ColourRect(31, 20, 48, 20, InfoFlag23);
-      ColourRect(31, 21, 48, 21, InfoFlag24);
-      SetHelpTopic('SCRCOLOR.HLP', '^hColors^n');                       { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      FormatHelpListFiles(2);
-      LastKey := PickItem(1, 21, SetuFlag99, SetuFlag36, 1, 24, 1);
-      if LastKey=13 then begin
-        SetuFlag111 := 0;
-        Num6 := 27;
-        case SetuFlag99 of
-          1: begin
-            OpenWindow(CentreCol - 37, 2, CentreCol - 7, 17, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
-  ' Choose color palette ');
-            UserFlag51 := SetuFlag33;
-            for PhonFlag40 := 1 to 6 do begin
-              WriteAt(2, PhonFlag40, 'Color '+LongStr(PhonFlag40));
-            end;
-            WriteAt(2, 7, 'LCD/composite/black & white');
-            WriteAt(2, 8, 'Monochrome');
-            WriteAt(2, 9, 'Flashy');
-            WriteAt(2, 10, 'Purple');
-            for FileNum19 := 1 to 3 do begin
-              WriteAt(2, FileNum19 + 10, 'Intense '+LongStr(FileNum19));
-            end;
-            WriteAt(2, 14, 'Blind palette');
-            SetHelpTopic('SCRCOLOR.HLP', '^hPalette^n');
-            HelpBufPtr := @ShowContextHelp;
-            FormatHelpListFiles(3);
-            LastKey := PickItem(1, 14, SetuFlag100, SetuFlag36, 1, 0, 1);
-            if LastKey=13 then begin
-              DispatchInfoText2(SetuFlag100);
-            end;
-            WindowsCallDos6(SetuFlag29);
-            CloseWindow;
-            if LastKey=27 then begin
-              LastKey := 0;
-            end else begin
-              LastKey := 27;
-            end;
-            FormatHelpListFiles(2);
-          end;
-          2: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag14);
-          end;
-          3: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag15);
-          end;
-          4: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag30);
-          end;
-          5: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag16);
-          end;
-          6: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag17);
-          end;
-          7: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag31);
-          end;
-          8: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag18);
-          end;
-          9: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag32);
-          end;
-          10: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag33);
-          end;
-          11: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag34);
-          end;
-          12: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, FileFlag16);
-          end;
-          13: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag35);
-          end;
-          14: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag36);
-            SetuFlag := SetuFlag36;
-          end;
-          15: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag19);
-          end;
-          16: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag20);
-          end;
-          17: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag21);
-          end;
-          18: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag22);
-          end;
-          19: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, UIFlag33);
-          end;
-          20: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag23);
-          end;
-          21: begin
-            SetuNum5 := RunWindows6(CentreCol + 15, 4, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag24);
-          end;
+    case InnerArg of
+      0:
+        begin
+          GetDisk := 'XMS/EMS/Disk';
         end;
-      end;
-    until LastKey=27;
-    CloseWindow;
-    EngArea2 := '^'+LongStr(InfoFlag17);
-    EngArea3 := '^'+LongStr(InfoFlag16);
-    SetuFlag12 := SetuFlag33;
-    SetuFlag13 := SetuFlag34;
-    SetuFlag14 := FileFlag16;
-    SetuFlag15 := SetuFlag31;
-    SetuFlag16 := SetuFlag32;
-    SetuFlag17 := SetuFlag36;
+      1:
+        begin
+          GetDisk := 'EMS/XMS/Disk';
+        end;
+      2:
+        begin
+          GetDisk := 'XMS/Disk';
+        end;
+      3:
+        begin
+          GetDisk := 'EMS/Disk';
+        end;
+      4:
+        begin
+          GetDisk := 'Disk';
+        end;
+      5:
+        begin
+          GetDisk := 'None';
+        end;
+    end;
   end;
-  { Run setup gen. }
-  procedure RunSetupGen2;
-    { Run setup gen. }
-    procedure RunSetupGen8;
-    var
-      Buf191: array[1..118] of byte; Buf192: array[1..2] of record v: byte; f: array[1..5] of byte end absolute Buf191;
-  Val: byte absolute Buf191; Val2: byte; Buf193: array[1..2] of record v: byte; f: array[1..5] of byte end absolute Val2;
-  Val3: byte absolute Val2; Val4: byte; Buf194: array[1..2] of record v: byte; f: array[1..5] of byte end absolute Val4;
-  Buf195: array[1..2] of TByteArray6 absolute Val4; Val5: byte absolute Val4; Val6: byte; Val7: byte absolute Val6;
-      { Start the directory search. }
-      function SetupGenFindFile: byte;
-      begin
-        SetupGenFindFile := 0;
-        findfirst(UtilFlag6View+'SCANMODE.EXE', 32, SearchRec(ConfBuf9View));
-        if DosStatus<>0 then begin
-          ShowErrorMessage('Need '+UtilFlag6View+'SCANMODE.EXE', 1);
-        end else begin
-          assign(FidoStream, 'RUNSCAN.BAT');
-          rewrite(FidoStream);
-          writeln(FidoStream, 'SET MODEINFO='+ProgFlagView);
-          writeln(FidoStream, UtilFlag6View+'SCANMODE');
-          writeln(FidoStream, 'SET MODEINFO=');
-          close(FidoStream);
-          if ioresult<>0 then begin
-            ShowTermUtilTransfer(3);
-          end else begin
-            SetupGenFindFile := RunExternalProgram('', getenv('COMSPEC')+'/E:1024 /C RUNSCAN.BAT', 1, 1, 1);
-          end;
-          erase(FidoStreamView);
-          FidoNum3 := ioresult;
-        end;
-      end;
-      { Save the screen for the dialogue. }
-      procedure SetupGenReadBlockFile(Temp: TStr40; Val8: byte; Val9: byte);
-      var
-        Val10: byte;
-        Val11: byte absolute Val10;
-      begin
-        OpenWindow(52, 2, 70, Val7 + 3, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, Temp);
-        for FileNum19 := 1 to Val7 do begin
-          WriteAt(2, FileNum19Value, 'Mode '+HexOctet(Buf194[FileNum19].v)+' '+NumberField(Buf193[FileNum19].v, 4)+'x'+
-LongStr(Buf192[FileNum19].v));
-        end;
-        Val11 := 1;
-        LastKey := PickItem(1, Val7, Val11, SetuFlag36, 1, 0, 0);
-        if LastKey=13 then begin
-          UIFlag32Buffer[Val8] := 'VGA '+NumberField(Buf193[Val11].v, 4)+'x'+LongStr(Buf192[Val11].v);
-          SetuFlag26Buffer[Val9] := Buf194[Val11].v;
-          SetuFlag26Buffer[Val9 + 1] := 0;
-          SetuFlag26Buffer[Val9 + 2] := 0;
-          SetuFlag26Buffer[Val9 + 3] := 0;
-        end;
-        CloseWindow;
-      end;
-    begin
-      if (TaskFlagView>0) and (ConfirmChoice('DANGER, running under multitasker, try anyway ?', 0, 0)=0) then begin
-        exit;
-      end;
-      findfirst('MODEINFO.DAT', 32, SearchRec(ConfBuf9View));           { Start the directory search. }
-      if (DosStatus<>0) or (HostTotal<=1) then begin
-        SetupGenFindFile;
-      end else begin
-        if ConfirmChoice('MODEINFO.DAT allready found, run SCANMODE again ?', 0, 0)<>0 then begin
-          SetupGenFindFile;
-        end;
-      end;
-      findfirst('MODEINFO.DAT', 32, SearchRec(ConfBuf9View));
-      if (DosStatus<>0) or (HostTotal<=1) then begin
-        ShowErrorMessage('No MODEINFO.DAT file', 1);
-      end else begin
-        assign(ImpoArea5, 'MODEINFO.DAT');
-        reset(ImpoArea5, 1);
-        seek(ImpoArea5, 1);
-        Val7 := 1;
-        fillchar(Val5, 120, 0);
-        Val5 := 3;
-        Val3 := 80;
-        Val := 25;
-        while ((byte(eof(ImpoArea5)))=0) and (Val7<20) do begin
-          inc(Val7);
-          blockread(ImpoArea5, Buf195[Val7], 6);
-        end;
-        close(ImpoArea5);
-        SetupGenReadBlockFile(' Start ', 1, 1);
-        SetupGenReadBlockFile(' Other ', 2, 5);
-        SetupGenReadBlockFile(' Exit ', 3, 9);
-        for SetuNum5 := 0 to 2 do begin
-          WriteColourAt(23, SetuNum5 + 12, SetuFlag34, PadRight(UIFlag32Buffer[SetuNum5 + 1], 20));
-          for FileNum19 := 1 to 4 do begin
-            if (SetuFlag26Buffer[(SetuNum5 * 4) + FileNum19])<>0 then begin
-              WriteAt((FileNum19 * 5) + 52, SetuNum5 + 12, HexWord(SetuFlag26Buffer[(SetuNum5 * 4) + FileNum19]));
-            end;
-          end;
-        end;
-      end;
-    end;
-    { Window for Screen and colors. }
-    function ShowSetupGenScreen(TCharArray1: byte): TStr4;
-    begin
-      case TCharArray1 of
-        0: begin
-          ShowSetupGenScreen := 'Off ';
-        end;
-        1: begin
-          ShowSetupGenScreen := 'Fast';
-        end;
-        else begin
-          ShowSetupGenScreen := 'Slow';
-        end;
-      end;
-    end;
+
+  {$F+}
+  procedure SetupGenFreeBufferTime(var InnerArg);
   begin
-    OpenWindow(CentreCol - 38, 3, CentreCol + 39, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Screen and colors ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(21, 1, 21, 18, 179);
-    WriteAt(21, 0, chr(UserFlag3));
-    WriteAt(21, 19, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Colors');
-    WriteAt(2, 2, 'Auto palette');
-    WriteAt(23, 2, 'Color      Mono');
-    WriteAt(2, 3, 'Windows sound');
-    WriteAt(2, 4, 'Exploding windows');
-    WriteAt(2, 5, 'Direct writes');
-    WriteAt(2, 6, 'Snow checking');
-    WriteAt(2, 7, 'Screen blanker');
-    WriteAt(2, 8, 'Show snakes');
-    WriteAt(2, 9, 'VGA Fadeout');
-    WriteAt(2, 10, 'Center screen');
-    WriteAt(2, 11, 'Screen size');
-    WriteAt(58, 11, 'Ax   Bx   Cx   Dx');
-    WriteAt(2, 12, 'ÃÄStart mode');
-    WriteAt(2, 13, 'ÃÄOther mode');
-    WriteAt(2, 14, 'ÀÄExit  mode');
-    WriteAt(2, 15, 'Big phonebook');
-    WriteAt(2, 16, 'Force CP-850');
-    WriteAt(2, 17, 'Find textmodes');
-    WriteAt(2, 18, 'Use intensity');
-    for FileNum19 := 0 to 2 do begin
-      WriteAt(23, FileNum19 + 12, '                       Registers:');
+    ColoSeleUpdateColoSele30;
+    WriteMemory(CentreCol + 5, 1, CentreCol + 16, 26, CostArea20, CostArea21, 3, 0, HostArea15, ' Drives ');
+    CostArea99 := CostArea21;
+    for WritArea38Index := 3 to 26 do
+    begin
+      ColoSeleUpdateColoSele14(3, WritArea38 - 2, Chr(WritArea38 + 64)+':');
     end;
-    UserFlag51 := SetuFlag34;
-    WriteAt(30, 2, LongStr(SetuFlag19));
-    WriteAt(40, 2, LongStr(SetuFlag18));
-    WriteAt(23, 3, OnOff(SetuFlag20));
-    WriteAt(23, 4, ShowSetupGenScreen(SetuFlag21));
-    WriteAt(23, 5, MenuChoicesBuffer[SetuFlag22]);
-    WriteAt(23, 6, OnOff(SetuFlag23));
-    WriteAt(23, 7, LongStr(EngNum5));
-    WriteAt(23, 8, OnOff(SetuFlag24));
-    WriteAt(23, 9, OnOff(SetuFlag25));
-    WriteAt(23, 10, OnOff(SetuFlag26));
-    WriteAt(23, 11, RowChoicesBuffer[SetuFlag27]);
-    WriteAt(23, 18, OnOff(SetuFlag29));
-    for SetuNum5 := 0 to 2 do begin
-      WriteAt(23, SetuNum5 + 12, UIFlag32Buffer[SetuNum5 + 1]);
-      for FileNum19 := 1 to 4 do begin
-        if (SetuFlag26Buffer[(SetuNum5 * 4) + FileNum19])<>0 then begin
-          WriteAt((FileNum19 * 5) + 52, SetuNum5 + 12, HexWord(SetuFlag26Buffer[(SetuNum5 * 4) + FileNum19]));
-        end;
-      end;
-    end;
-    WriteAt(23, 15, OnOff(PhonFlag22));
-    WriteAt(23, 16, OnOff(SetuFlag28));
+    ClosArea71 := 1;
     repeat
-      SetHelpTopic('SCRCOLOR.HLP', '');                                 { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      FormatHelpListFiles(1);
-      LastKey := PickItem(1, 18, SetuFlag98, SetuFlag36, 1, 20, 1);
-      if LastKey=13 then begin
-        case SetuFlag98 of
-          1: begin
-            ShowSetupGenMenu;
-          end;
-          2: begin
-            FidoFlag23 := WinPFlag9;
-            WinPFlag9 := 0;
-            SetuNum5 := DrawWinPick3(30, 2, SetuFlag34, SetuFlag35, 2, 11, SetuFlag19);
-            if SetuNum5=13 then begin
-              SetuNum5 := DrawWinPick3(40, 2, SetuFlag34, SetuFlag35, 2, 11, SetuFlag18);
-            end;
-            WinPFlag9 := FidoFlag23;
-          end;
-          3: begin
-            if SetuFlag3<>0 then begin
-              ShowDialogsConfiguration;
-            end else begin
-              ToggleOnOff(23, 3, SetuFlag20);
-              EngFlag6 := SetuFlag20;
-            end;
-          end;
-          4: begin
-            if SetuFlag3<>0 then begin
-              ShowDialogsConfiguration;
-            end else begin
-              inc(SetuFlag21);
-              if SetuFlag21>2 then begin
-                SetuFlag21 := 0;
-              end;
-              WriteColourAt(23, 4, SetuFlag34, ShowSetupGenScreen(SetuFlag21));
-              DialFlag5 := byte(SetuFlag21<>0);
-              if SetuFlag21=2 then begin
-                SetuNum := 4;
-              end else begin
-                SetuNum := 1;
-              end;
-            end;
-          end;
-          5: begin
-            inc(SetuFlag22);
-            if SetuFlag22>2 then begin
-              SetuFlag22 := 0;
-            end;
-            WriteAt(23, 5, MenuChoicesBuffer[SetuFlag22]);
-            DirectVideo := 0;
-            SetuFlag112 := 0;
-            if SetuFlag22=0 then begin
-              DirectVideo := 1;
-              SetuFlag112 := 1;
-            end else begin
-              if SetuFlag22=1 then begin
-                DirectVideo := 1;
-              end;
-            end;
-          end;
-          6: begin
-            FidoFlag23 := 1;
-            if (SetuFlag23=0) and (TaskFlag=2) then begin
-              FidoFlag23 := ConfirmChoice('Not advised under OS/2, use anyway', 0, 0);
-            end;
-            if FidoFlag23<>0 then begin
-              ToggleOnOff(23, 6, SetuFlag23);
-            end;
-            CheckSnow := SetuFlag23;
-          end;
-          7: begin
-            SetuNum5 := DrawWinPick4(23, 7, SetuFlag34, SetuFlag35, 5, 65535, EngNum5Value);
-          end;
-          8: begin
-            ToggleOnOff(23, 8, SetuFlag24);
-          end;
-          9: begin
-            ToggleOnOff(23, 9, SetuFlag25);
-          end;
-          10: begin
-            ToggleOnOff(23, 10, SetuFlag26);
-            SetDialogs2;
-          end;
-          11: begin
-            inc(SetuFlag27);
-            if SetuFlag27>4 then begin
-              SetuFlag27 := 0;
-            end;
-            WriteAt(23, 11, RowChoicesBuffer[SetuFlag27]);
-          end;
-          12..14: begin
-            GetTermEng3(23, SetuFlag98, 20, UIFlag32Buffer[SetuFlag98 - 11]);
-            if LastKey=13 then begin
-              UserFlag := 1;
-              WinPFlag9 := 0;
-              LastKey := 13;
-              for FileNum19 := 1 to 4 do begin
-                if LastKey=13 then begin
-                  PhonNum3 := ((word(SetuFlag98) - 12) * 4) + FileNum19;
-                  ImpoFlag7Text := HexWord(SetuFlag26Buffer[PhonNum3]);
-                  LastKey := RunWinPick4((FileNum19 * 5) + 52, SetuFlag98, SetuFlag34, SetuFlag35, 4, ImpoFlag7Text,
-  ProtocolCharsView);
-                  SetuFlag26Buffer[PhonNum3] := HexToLong(ImpoFlag7Text);
-                  if SetuFlag26Buffer[PhonNum3]=0 then begin
-                    WriteAt((FileNum19 * 5) + 52, SetuFlag98, '    ');
-                  end else begin
-                    WriteAt((FileNum19 * 5) + 52, SetuFlag98, HexWord(SetuFlag26Buffer[PhonNum3]));
-                  end;
-                  UserFlag := 0;
-                end;
-              end;
-            end;
-            LastKey := 0;
-          end;
-          15: begin
-            ToggleOnOff(23, 15, PhonFlag22);
-          end;
-          16: begin
-            ToggleOnOff(23, 16, SetuFlag28);
-            if SetuFlag28<>0 then begin
-              DispatchWindows2(850);
-            end else begin
-              DispatchWindows2(865);
-            end;
-          end;
-          17: begin
-            RunSetupGen8;
-          end;
-          18: begin
-            ToggleOnOff(23, 18, SetuFlag29);
-            WindowsCallDos6(SetuFlag29);
-          end;
+      CostArea99 := CostArea21;
+      for WritArea41 := 3 to 26 do
+      begin
+        WritArea42 := Longint(1) shl WritArea41;
+        if Longint(InnerArg) and WritArea42=0 then
+        begin
+          ColoSeleUpdateColoSele14(8, Word(WritArea41 - 2), ' ');
+        end
+        else
+        begin
+          ColoSeleUpdateColoSele14(8, Word(WritArea41 - 2), #254);
         end;
-        LastKey := 0;
       end;
-    until (LastKey=27) or (SetuFlag111=0);
-    LastKey := 0;
-    CloseWindow;
+      ModeArea4 := 1;
+      ModeArea40 := 32;
+      DosUti26UpdateDosUti2611('GENERALM.HLP', '^hFilefinder drives');
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      { Check the keyboard input. }
+      LastKey := DosUti26ClearDosUti26(1, 24, ClosArea71, CostArea23, 2, 5, 0);
+      WritArea41 := ClosArea71;
+      WritArea42 := Longint(1) shl (WritArea41 + 2);
+      if (LastKey = 13) or (LastKey = 32) then
+      begin
+        Longint(InnerArg) := Longint(InnerArg) xor WritArea42;
+      end;
+    until LastKey = 27;
+    ColoSeleUpdateColoSele28;
+    ColoSeleUpdateColoSele31;
+    LineTimeOpenLine(8);
   end;
-  { Run setup gen. }
-  procedure RunSetupGen3;
-    { Filefinder/Scan drives settings and help. }
-    procedure SetupGenFreeBufferTime(var TCharArray1);
-    begin
-      OpenWindow(CentreCol + 5, 1, CentreCol + 16, 26, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Drives ');
-      UserFlag51 := SetuFlag33;
-      for FileNum19 := 3 to 26 do begin
-        WriteAt(3, FileNum19 - 2, chr(FileNum19 + 64)+':');
-      end;
-      PhonFlag40 := 1;
-      repeat
-        UserFlag51 := SetuFlag33;
-        for CallTotal3 := 3 to 26 do begin
-          CallTotal4 := longint(1) shl CallTotal3;
-          if (longint(TCharArray1) and CallTotal4)=0 then begin
-            WriteAt(8, word(CallTotal3 - 2), ' ');
-          end else begin
-            WriteAt(8, word(CallTotal3 - 2), 'þ');
-          end;
-        end;
-        ConfFlag3 := 1;
-        ConfNum := 32;
-        SetHelpTopic('GENERALM.HLP', '^hFilefinder/Scan drives^n');
-        HelpBufPtr := @ShowContextHelp;
-        LastKey := PickItem(1, 24, PhonFlag40, SetuFlag36, 2, 5, 0);
-        CallTotal3 := PhonFlag40;
-        CallTotal4 := longint(1) shl (CallTotal3 + 2);
-        if (LastKey=13) or (LastKey=32) then begin
-          longint(TCharArray1) := longint(TCharArray1) xor CallTotal4;
-        end;
-      until LastKey=27;
-      CloseWindow;
-      FormatHelpListFiles(8);
-    end;
+
+begin
+  WriteMemory(CentreCol - 39, 1, CentreCol + 40, 24, CostArea20, CostArea21, 3, 0, HostArea15, ' General options 1 ');
+  CostArea99 := CostArea20;
+  ColoSeleUpdateColoSele11(23, 1, 23, 22, CostArea5);
+  ColoSeleUpdateColoSele14(23, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(23, 23, Chr(CostArea4));
+  CostArea99 := CostArea21;
+  TermKeysUpdateTermKeys16(2, 1, 'H', 'Swap method');
+  TermKeysUpdateTermKeys16(2, 2, 'W', 'Swap when shelling');
+  TermKeysUpdateTermKeys16(2, 3, 'A', 'Warning days');
+  TermKeysUpdateTermKeys16(2, 4, 'C', 'ScrollBack buffer kb');
+  TermKeysUpdateTermKeys16(2, 5, 'I', 'Time format');
+  TermKeysUpdateTermKeys16(2, 6, 'O', 'Country code');
+  TermKeysUpdateTermKeys16(2, 7, 'P', 'Pause time / char');
+  TermKeysUpdateTermKeys16(2, 8, 'M', 'Minimum diskspace');
+  TermKeysUpdateTermKeys16(2, 9, 'T', 'Tag char');
+  TermKeysUpdateTermKeys16(2, 10, 'E', 'Edit background');
+  TermKeysUpdateTermKeys16(2, 11, 'L', 'Online warn minutes');
+  TermKeysUpdateTermKeys16(2, 12, 'F', 'Information time');
+  TermKeysUpdateTermKeys16(2, 13, 'X', 'Max log size kb');
+  TermKeysUpdateTermKeys16(2, 14, 'N', 'Inactivity seconds');
+  TermKeysUpdateTermKeys16(2, 15, 'U', 'Audio control');
+  TermKeysUpdateTermKeys16(2, 16, 'D', 'Auto password');
+  TermKeysUpdateTermKeys16(2, 17, 'R', 'Separators');
+  ColoSeleUpdateColoSele14(25, 17, 'Thousand    Decimal    Date    Time    Lines');
+  TermKeysUpdateTermKeys16(2, 18, 'V', 'Filefinder drives');
+  TermKeysUpdateTermKeys16(2, 19, 'S', 'Scan drives');
+  TermKeysUpdateTermKeys16(2, 20, 'B', 'Release buffer');
+  TermKeysUpdateTermKeys16(2, 21, 'G', 'Menu background');
+  TermKeysUpdateTermKeys16(2, 22, '2', 'OS/2 timeslices');
+  CostArea99 := CostArea22;
+  ColoSeleUpdateColoSele14(25, 1, GetDisk(SetuArea18));
+  ColoSeleUpdateColoSele14(25, 2, StriMessGetStriMess27(SwapMode));
+  ColoSeleUpdateColoSele14(25, 3, StriMessGetStriMess2(EntrArea16));
+  ColoSeleUpdateColoSele14(25, 4, StriMessGetStriMess2(MainArea8Word div 500));
+  if SetuArea19 <> 0 then
   begin
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 23, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' General options 1 ');
-    UserFlag51 := SetuFlag31;
-    for FileNum19 := 1 to 21 do begin
-      WriteAt(23, FileNum19Value, '³');
-    end;
-    WriteAt(23, 0, chr(UserFlag3));
-    WriteAt(23, 22, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Swap method');
-    WriteAt(2, 2, 'Swap when shelling');
-    WriteAt(2, 3, 'Warning days');
-    WriteAt(2, 4, 'ScrollBack buffer kb');
-    WriteAt(2, 5, 'Time format');
-    WriteAt(2, 6, 'Country code');
-    WriteAt(2, 7, 'Pause time / char');
-    WriteAt(2, 8, 'Minimum diskspace');
-    WriteAt(2, 9, 'Tag char');
-    WriteAt(2, 10, 'Edit background');
-    WriteAt(2, 11, 'Online warn minutes');
-    WriteAt(2, 12, 'Information time');
-    WriteAt(2, 13, 'Max log size kb');
-    WriteAt(2, 14, 'Inactivity seconds');
-    WriteAt(2, 15, 'Audio control');
-    WriteAt(2, 16, 'Auto password');
-    WriteAt(2, 17, 'Separators');
-    WriteAt(2, 18, 'Filefinder drives');
-    WriteAt(2, 19, 'Scan drives');
-    WriteAt(2, 20, 'Release buffer');
-    WriteAt(2, 21, 'Menu background');
-    WriteAt(25, 17, 'Thousand    Decimal    Date    Time    Lines');
-    UserFlag51 := SetuFlag34;
-    WriteAt(25, 1, SwapChoicesBuffer[SetuFlag37]);
-    WriteAt(25, 2, OnOff(SwapMode));
-    WriteAt(25, 3, LongStr(PhonNum2));
-    WriteAt(25, 4, LongStr(MainFlag7Word div 500));
-    if SetuFlag39<>0 then begin
-      WriteAt(25, 5, '24-hour');
-    end else begin
-      WriteAt(25, 5, '12-hour');
-    end;
-    WriteAt(25, 6, LongStr(InfoNum7));
-    WriteAt(30, 6, PadRight(GetCountry5(InfoNum7), 30));
-    WriteAt(25, 7, LongStr(SetuFlag40));
-    WriteAt(30, 7, InfoBuf5View);
-    WriteAt(25, 8, LongStr(SetuTotal2));
-    WriteAt(25, 9, chr(FileFlag17));
-    WriteAt(25, 10, chr(SetuFlag41));
-    WriteAt(25, 11, LongStr(SetuFlag42));
-    WriteAt(25, 12, LongStr(InfoFlag40));
-    WriteAt(25, 13, LongStr(SetuNum2));
-    WriteAt(25, 14, LongStr(UINum3));
-    WriteAt(25, 15, ZeroPad(SetuNum3 div 60, 2)+':'+ZeroPad(SetuNum3 mod 60, 2)+' - '+ZeroPad(SetuNum4 div 60, 2)+
-':'+ZeroPad(SetuNum4 mod 60, 2));
-    WriteAt(25, 16, LongStr(DialFlag10));
-    WriteAt(34, 17, InfoFlag41View);
-    WriteAt(45, 17, UIFlag34View);
-    WriteAt(53, 17, DialFlag11View);
-    WriteAt(61, 17, ZoneFlagView);
-    WriteAt(70, 17, chr(CallFlag2));
-    WriteAt(25, 20, YesNo(MainFlag8));
-    WriteAt(25, 21, chr(InfoFlag42));
-    FormatHelpListFiles(8);
-    repeat
-      SetHelpTopic('GENERALM.HLP', '^hGeneral options 1^n');            { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 21, SetuFlag102, SetuFlag36, 1, 22, 1);
-      if LastKey=13 then begin
-        case SetuFlag102 of
-          1: begin
-            OpenWindow(CentreCol - 13, 7, CentreCol + 11, 14, SetuFlag31, SetuFlag33, 1, 2, SetuFlag32,
+    ColoSeleUpdateColoSele14(25, 5, '24-hour');
+  end
+  else
+  begin
+    ColoSeleUpdateColoSele14(25, 5, '12-hour');
+  end;
+  ColoSeleUpdateColoSele14(25, 6, StriMessGetStriMess2(PbSeArea53));
+  ColoSeleUpdateColoSele14(30, 6, StriMessClearStriMess(CounCodeGetCounCode4(PbSeArea53), 40));
+  ColoSeleUpdateColoSele14(25, 7, StriMessGetStriMess2(SetuArea20));
+  ColoSeleUpdateColoSele14(30, 7, SetuArea21);
+  ColoSeleUpdateColoSele14(25, 8, StriMessGetStriMess2(WritArea100));
+  ColoSeleUpdateColoSele14(25, 9, Chr(ClosArea99));
+  ColoSeleUpdateColoSele14(25, 10, Chr(SetuArea22));
+  ColoSeleUpdateColoSele14(25, 11, StriMessGetStriMess2(WritArea101));
+  ColoSeleUpdateColoSele14(25, 12, StriMessGetStriMess2(PbSeArea52));
+  ColoSeleUpdateColoSele14(25, 13, StriMessGetStriMess2(SetuArea23));
+  ColoSeleUpdateColoSele14(25, 14, StriMessGetStriMess2(WritArea102));
+  ColoSeleUpdateColoSele14(25, 15, StriMessGetStriMess3(SetuArea24 div 60, 2)+':'+StriMessGetStriMess3(SetuArea24 mod 60,
+  2)+' - '+StriMessGetStriMess3(SetuArea25 div 60, 2)+':'+
+StriMessGetStriMess3(SetuArea25 mod 60, 2));
+  ColoSeleUpdateColoSele14(25, 16, StriMessGetStriMess2(DialArea24));
+  ColoSeleUpdateColoSele14(34, 17, PbSeArea54Text);
+  ColoSeleUpdateColoSele14(45, 17, ScrArea33Text);
+  ColoSeleUpdateColoSele14(53, 17, DialArea25Text);
+  ColoSeleUpdateColoSele14(61, 17, WritArea103Text);
+  ColoSeleUpdateColoSele14(70, 17, Chr(WritArea104));
+  ColoSeleUpdateColoSele14(25, 20, StriMessGetStriMess28(MainArea9));
+  ColoSeleUpdateColoSele14(25, 21, Chr(InfoArea18));
+  ColoSeleUpdateColoSele14(25, 22, StriMessGetStriMess2(SetuArea34));
+  LineTimeOpenLine(8);
+  repeat
+    LogCArea2Text := 'HWACIOPMTELFXNUDRVSBG2';
+    Move(CostArea8, CostArea9, LogCArea2);                            { Copy the data to the destination. }
+    DosUti26UpdateDosUti2611('GENERALM.HLP', '^hGeneral options 1^n');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    LastKey := DosUti26ClearDosUti26(1, 22, SetuArea103, CostArea23, 1, 22, 1);
+    if LastKey = 13 then
+    begin
+      case SetuArea103 of
+        1:
+          begin
+            WriteMemory(CentreCol - 13, 7, CentreCol + 11, 14, CostArea20, CostArea21, 1, 2, HostArea15,
   ' Select swap method ');
-            UserFlag51 := SetuFlag33;
-            for FileNum19 := 0 to 5 do begin
-              WriteAt(2, FileNum19 + 1, SwapChoicesBuffer[FileNum19]);
+            CostArea99 := CostArea21;
+            for WritArea38Index := 0 to 5 do
+            begin
+              ColoSeleUpdateColoSele14(2, WritArea38 + 1, GetDisk(WritArea38Value));
             end;
-            FormatHelpListFiles(9);
+            LineTimeOpenLine(9);
             repeat
-              PhonFlag40 := SetuFlag37 + 1;
-              SetHelpTopic('GENERALM.HLP', '^hSwap method^n');
-              HelpBufPtr := @ShowContextHelp;
-              LastKey := PickItem(1, 6, PhonFlag40, SetuFlag36, 1, 0, 1);
-              if (LastKey=13) or (LastKey=32) then begin
-                SetuFlag37 := PhonFlag40 - 1;
+              ClosArea71 := SetuArea18 + 1;
+              DosUti26UpdateDosUti2611('GENERALM.HLP', '^hSwap method^n');
+              SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+              { Check the keyboard input. }
+              LastKey := DosUti26ClearDosUti26(1, 6, ClosArea71, CostArea23, 1, 0, 1);
+              if (LastKey = 13) or (LastKey = 32) then
+              begin
+                SetuArea18 := ClosArea71 - 1;
               end;
-            until (LastKey=27) or (LastKey=13) or (LastKey=32);
-            CloseWindow;
-            WriteColourAt(25, 1, SetuFlag34, PadRight(SwapChoicesBuffer[SetuFlag37], 12));
-            FormatHelpListFiles(8);
+            until (LastKey = 27) or (LastKey = 13) or (LastKey = 32);
+            ColoSeleUpdateColoSele28;
+            ColoSeleUpdateColoSele16(25, 1, CostArea22, StriMessClearStriMess(GetDisk(SetuArea18), 12));
+            LineTimeOpenLine(8);
             LastKey := 0;
           end;
-          2: begin
-            ToggleOnOff(25, 2, SwapMode);
+        2:
+          begin
+            ColoSeleUpdateColoSele24(25, 2, SwapMode);
           end;
-          3: begin
-            SetuNum5 := DrawWinPick4(25, 3, SetuFlag34, SetuFlag35, 4, 1095, PhonNum2Value);
+        3:
+          begin
+            SetuArea9 := DosUti26GetDosUti2614(25, 3, CostArea22, SetuArea17, 4, 1095, EntrArea16Value);
           end;
-          4: begin
-            PhonNum3 := MainFlag7Word div 500;
-            SetuNum5 := DrawWinPick4(25, 4, SetuFlag34, SetuFlag35, 3, 128, PhonNum3Value);
-            if PhonNum3<10 then begin
-              PhonNum3 := 10;
-            end else begin
-              if PhonNum3>128 then begin
-                PhonNum3 := 128;
+        4:
+          begin
+            DownArea21Word := MainArea8Word div 500;
+            SetuArea9 := DosUti26GetDosUti2614(25, 4, CostArea22, SetuArea17, 3, 128, DownArea21Value);
+            if DownArea21Word < 10 then
+            begin
+              DownArea21Word := 10;
+            end
+            else if DownArea21Word > 128 then
+            begin
+              DownArea21Word := 128;
+            end;
+            if DownArea21Word * 500 <> MainArea8Word then
+            begin
+              { Check the largest free heap block. }
+              if (DownArea21Word * 500 > MainArea8Word) and (DownArea21Word * 500 - MainArea8Word>MaxAvail + 10000) then
+              begin
+                TermKeysUpdateTermKeys8('Not enough memory', 1);
+              end
+              else
+              begin
+                if SetuArea10Count<>0 then
+                begin
+                  FreeMem(SetuArea10Ptr, MainArea8Word);
+                end;
+                if BaudRatesCount<>0 then
+                begin
+                  FreeMem(BaudRatesPtr, MainArea8Word);              { Return the work area to the heap. }
+                end;
+                MainArea8Word := DownArea21Word * 500;
+                ModemEdUpdateMemory;
               end;
             end;
-            if (500 * PhonNum3)<>MainFlag7Word then begin
-              if ((500 * PhonNum3)>MainFlag7Word) and (((500 * PhonNum3) - MainFlag7Word)>(maxavail + 10000)) then begin
-                ShowErrorMessage('Not enough memory', 1);
-              end else begin
-                freemem(UITotalPtr, MainFlag7Word);                     { Return the work area to the heap. }
-                freemem(DialAddr, MainFlag7Word);
-                MainFlag7Word := 500 * PhonNum3;
-                ConfigAllocBufferMemory;
-              end;
+            LineTimeOpenLine(8);
+            ColoSeleUpdateColoSele16(25, 4, CostArea22, StriMessGetStriMess2(MainArea8Word div 500)+' ');
+          end;
+        5:
+          begin
+            ColoSeleUpdateColoSele24(25, 5, SetuArea19);
+            if SetuArea19 <> 0 then
+            begin
+              ColoSeleUpdateColoSele14(25, 5, '24-hour');
+            end
+            else
+            begin
+              ColoSeleUpdateColoSele14(25, 5, '12-hour');
             end;
-            FormatHelpListFiles(8);
-            WriteColourAt(25, 4, SetuFlag34, LongStr(MainFlag7Word div 500)+' ');
+            DosUArea24 := SetuArea19;
           end;
-          5: begin
-            ToggleOnOff(25, 5, SetuFlag39);
-            if SetuFlag39<>0 then begin
-              WriteAt(25, 5, '24-hour');
-            end else begin
-              WriteAt(25, 5, '12-hour');
+        6:
+          begin
+            DownArea21Word := PbSeArea53;
+            ModemEdUpdateModemEd8(PbSeArea53Value);
+            ColoSeleUpdateColoSele16(25, 6, CostArea22, StriMessClearStriMess(StriMessGetStriMess2(PbSeArea53), 3));
+            ColoSeleUpdateColoSele14(30, 6, StriMessClearStriMess(CounCodeGetCounCode4(PbSeArea53), 40));
+            if (DownArea21Word <> PbSeArea53) and (DialogsGetDialogs11('Install international prefix and phoneconvert', 0,
+  1) <> 0) then
+            begin
+              PbServUpdatePbServ;
+              PbServUpdatePbServ2;
+              ModeArea55 := CounCodeGetCounCode5(PbSeArea53);
             end;
-            MenuFlag := SetuFlag39;
+            LineTimeOpenLine(8);
+            LastKey := 0;                                             { Check the keyboard input. }
           end;
-          6: begin
-            RunDialogs2;
-            PhonNum3 := InfoNum7;
-            SetuNum5 := DrawWinPick4(25, 6, SetuFlag34, SetuFlag35, 3, 999, InfoNum7Value);
-            WriteAt(30, 6, PadRight(GetCountry5(InfoNum7), 30));
-            if (PhonNum3<>InfoNum7) and (ConfirmChoice('Install international prefix and phoneconvert', 0, 1)<>0) then
-  begin
-              InfoArea184 := LongStr(InfoNum7)+'-';
-              InfoBuf7View := 'ATDT '+GetCountry6(InfoNum7);
+        7:
+          begin
+            DownArea21Word := SetuArea20;
+            SetuArea9 := DosUti26GetDosUti2612(25, 7, CostArea22, SetuArea17, 3, 255, SetuArea20);
+            if SetuArea20 < 5 then
+            begin
+              SetuArea20 := 5;
             end;
-            FormatHelpListFiles(8);
-          end;
-          7: begin
-            PhonNum3 := SetuFlag40;
-            SetuNum5 := DrawWinPick3(25, 7, SetuFlag34, SetuFlag35, 3, 255, SetuFlag40);
-            if SetuFlag40<5 then begin
-              SetuFlag40 := 5;
-            end;
-            WriteColourAt(25, 7, SetuFlag34, LongStr(SetuFlag40));
-            if SetuNum5<>27 then begin
-              SetuNum5 := GetTermEng3(30, 7, 20, InfoBuf5View);
-            end;
-          end;
-          8: begin
-            SetuNum5 := DrawWinPick6(25, 8, SetuFlag34, SetuFlag35, 10, 1000000000, SetuTotal2Value);
-          end;
-          9: begin
-            SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag33, SetuFlag32, FileFlag17, 0);
-            WriteColourAt(25, 9, SetuFlag34, chr(FileFlag17));
-          end;
-          10: begin
-            SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag33, SetuFlag32, SetuFlag41, 0);
-            WriteColourAt(25, 10, SetuFlag34, chr(SetuFlag41));
-            WinPFlag := SetuFlag41;
-          end;
-          11: begin
-            SetuNum5 := DrawWinPick3(25, 11, SetuFlag34, SetuFlag35, 3, 255, SetuFlag42);
-          end;
-          12: begin
-            SetuNum5 := DrawWinPick3(25, 12, SetuFlag34, SetuFlag35, 3, 100, InfoFlag40);
-          end;
-          13: begin
-            SetuNum5 := DrawWinPick4(25, 13, SetuFlag34, SetuFlag35, 4, 1024, SetuNum2Value);
-          end;
-          14: begin
-            SetuNum5 := DrawWinPick4(25, 14, SetuFlag34, SetuFlag35, 5, 65535, UINum3Value);
-          end;
-          15: begin
-            if SetuFlag3<>0 then begin
-              ShowDialogsConfiguration;
-            end else begin
-              ImpoFlag7Text := ZeroPad(SetuNum3 div 60, 2)+':'+ZeroPad(SetuNum3 mod 60, 2);
-              SetuNum5 := RunWinPick4(25, 15, SetuFlag34, SetuFlag35, 5, ImpoFlag7Text, ConfigCharsView+[58]);
-              TermEngCopyText(ImpoFlag7Text, SetuNum3Value);
-              WriteColourAt(25, 15, SetuFlag34, ZeroPad(SetuNum3 div 60, 2)+':'+ZeroPad(SetuNum3 mod 60, 2));
-              ImpoFlag7Text := ZeroPad(SetuNum4 div 60, 2)+':'+ZeroPad(SetuNum4 mod 60, 2);
-              SetuNum5 := RunWinPick4(33, 15, SetuFlag34, SetuFlag35, 5, ImpoFlag7Text, ConfigCharsView+[58]);
-              TermEngCopyText(ImpoFlag7Text, SetuNum4Value);
-              WriteColourAt(33, 15, SetuFlag34, ZeroPad(SetuNum4 div 60, 2)+':'+ZeroPad(SetuNum4 mod 60, 2));
+            ColoSeleUpdateColoSele16(25, 7, CostArea22, StriMessGetStriMess2(SetuArea20));
+            if SetuArea9 <> 27 then
+            begin
+              SetuArea9 := WritReseGetWritRese2(30, 7, 20, SetuArea21View);
             end;
           end;
-          16: begin
-            SetuNum5 := DrawWinPick3(25, 16, SetuFlag34, SetuFlag35, 2, 24, DialFlag10);
+        8:
+          begin
+            SetuArea9 := DosUti26GetDosUti2616(25, 8, CostArea22, SetuArea17, 10, 1000000000, WritArea100Value);
           end;
-          17: begin
-            SetuNum5 := GetWinPick9(34, 17, SetuFlag34, SetuFlag35, SetuFlag46);
-            StrUArea := InfoFlag41View;
-            if SetuNum5=13 then begin
-              SetuNum5 := GetWinPick9(45, 17, SetuFlag34, SetuFlag35, SetuFlag45);
+        9:
+          begin
+            SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea21, HostArea15, ClosArea99, 0);
+            ColoSeleUpdateColoSele16(25, 9, CostArea22, Chr(ClosArea99));
+          end;
+        10:
+          begin
+            SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea21, HostArea15, SetuArea22, 0);
+            ColoSeleUpdateColoSele16(25, 10, CostArea22, Chr(SetuArea22));
+            DosUArea9 := SetuArea22;
+          end;
+        11:
+          begin
+            SetuArea9 := DosUti26GetDosUti2612(25, 11, CostArea22, SetuArea17, 3, 255, WritArea101);
+          end;
+        12:
+          begin
+            SetuArea9 := DosUti26GetDosUti2612(25, 12, CostArea22, SetuArea17, 3, 100, PbSeArea52);
+          end;
+        13:
+          begin
+            SetuArea9 := DosUti26GetDosUti2614(25, 13, CostArea22, SetuArea17, 4, 1024, SetuArea23Value);
+          end;
+        14:
+          begin
+            SetuArea9 := DosUti26GetDosUti2614(25, 14, CostArea22, SetuArea17, 5, 65535, WritArea102Value);
+          end;
+        15:
+          begin
+            if DownArea6Value <> 0 then
+            begin
+              DialogsUpdateMenu;
+            end
+            else
+            begin
+              LogCArea2Text := StriMessGetStriMess3(SetuArea24 div 60, 2)+':'+StriMessGetStriMess3(SetuArea24 mod 60, 2);
+              SetuArea9 := DosUti26GetDosUti2611(25, 15, CostArea22, SetuArea17, 5, LogCArea2Text, ConfigCharsView+[58]);
+              WritReseUpdateWritRese19(LogCArea2Text, SetuArea24Value);
+              ColoSeleUpdateColoSele16(25, 15, CostArea22, StriMessGetStriMess3(SetuArea24 div 60, 2)+':'+
+  StriMessGetStriMess3(SetuArea24 mod 60, 2));
+              LogCArea2Text := StriMessGetStriMess3(SetuArea25 div 60, 2)+':'+StriMessGetStriMess3(SetuArea25 mod 60, 2);
+              SetuArea9 := DosUti26GetDosUti2611(33, 15, CostArea22, SetuArea17, 5, LogCArea2Text, ConfigCharsView+[58]);
+              WritReseUpdateWritRese19(LogCArea2Text, SetuArea25Value);
+              ColoSeleUpdateColoSele16(33, 15, CostArea22, StriMessGetStriMess3(SetuArea25 div 60, 2)+':'+
+  StriMessGetStriMess3(SetuArea25 mod 60, 2));
             end;
-            StrUFlagView := UIFlag34View;
-            if SetuNum5=13 then begin
-              SetuNum5 := GetWinPick9(53, 17, SetuFlag34, SetuFlag35, SetuFlag43);
+          end;
+        16:
+          begin
+            SetuArea9 := DosUti26GetDosUti2612(25, 16, CostArea22, SetuArea17, 2, 24, DialArea24);
+          end;
+        17:
+          begin
+            SetuArea9 := DosUti26GetDosUti2613(34, 17, CostArea22, SetuArea17, SetuArea29);
+            StriArea2 := PbSeArea54Text;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := DosUti26GetDosUti2613(45, 17, CostArea22, SetuArea17, SetuArea28);
             end;
-            MenuArea := DialFlag11View;
-            if SetuNum5=13 then begin
-              SetuNum5 := GetWinPick9(61, 17, SetuFlag34, SetuFlag35, SetuFlag44);
+            StriArea3View := ScrArea33Text;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := DosUti26GetDosUti2613(53, 17, CostArea22, SetuArea17, SetuArea26);
             end;
-            MenuArea2 := ZoneFlagView;
-            if SetuNum5=13 then begin
-              SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag33, SetuFlag32, CallFlag2, 0);
+            ClosArea63 := DialArea25Text;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := DosUti26GetDosUti2613(61, 17, CostArea22, SetuArea17, SetuArea27);
             end;
-            WriteColourAt(70, 17, SetuFlag34, chr(CallFlag2));
-            FormatHelpListFiles(8);
+            DosUArea26 := WritArea103Text;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea21, HostArea15, WritArea104, 0);
+            end;
+            ColoSeleUpdateColoSele16(70, 17, CostArea22, Chr(WritArea104));
+            LineTimeOpenLine(8);
           end;
-          18: begin
-            SetupGenFreeBufferTime(UITotal2Value);
+        18:
+          begin
+            SetupGenFreeBufferTime(ScrArea34Value);
           end;
-          19: begin
-            SetupGenFreeBufferTime(InfoTotal9Value);
+        19:
+          begin
+            SetupGenFreeBufferTime(PbSeArea55Value);
           end;
-          20: begin
-            ToggleYesNo(25, 20, MainFlag8);
+        20:
+          begin
+            ColoSeleUpdateColoSele25(25, 20, MainArea9);
           end;
-          21: begin
-            SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag33, SetuFlag32, InfoFlag42, 0);
-            WriteColourAt(25, 21, SetuFlag34, chr(InfoFlag42));
+        21:
+          begin
+            SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea21, HostArea15, InfoArea18, 0);
+            ColoSeleUpdateColoSele16(25, 21, CostArea22, Chr(InfoArea18));
           end;
-        end;
-        LastKey := 0;
+        22:
+          begin
+            Inc(SetuArea34);
+            if SetuArea34 > 4 then
+            begin
+              SetuArea34 := 1;
+            end;
+            TimeArea2Value := SetuArea34;
+            ColoSeleUpdateColoSele16(25, 22, CostArea22, StriMessGetStriMess2(SetuArea34));
+          end;
       end;
-    until LastKey=27;
-    CloseWindow;
-  end;
-  { Run setup gen. }
-  procedure RunSetupGen9;
-    { Get setup gen help. }
-    function GetSetupGenHelp(TCharArray1: byte): TStr20;
-    begin
-      case TCharArray1 of
-        1: begin
+      LastKey := 0;                                                   { Check the keyboard input. }
+    end;
+  until LastKey = 27;
+  ColoSeleUpdateColoSele28;
+end;
+
+{$F+}
+procedure SetupGenUpdateSetupGen12;
+  {$F+}
+  function GetSetupGenHelp(InnerArg: Byte): TStr20;
+  begin
+    case InnerArg of
+      1:
+        begin
           GetSetupGenHelp := 'Alt-Z for Help';
         end;
-        2: begin
+      2:
+        begin
           GetSetupGenHelp := 'dsrdtr cd sdrd ctsrtsri';
         end;
-        3: begin
+      3:
+        begin
           GetSetupGenHelp := 'System name';
         end;
-        4: begin
+      4:
+        begin
           GetSetupGenHelp := 'Async Modem COM2 8N1';
         end;
-      end;
     end;
-    { General options 2 settings and help. }
-    function ShowSetupGenStatus2(TCharArray1: byte): TStr20;
-    begin
-      case TCharArray1 of
-        1: begin
+  end;
+
+  {$F+}
+  function ShowSetupGenStatus2(InnerArg: Byte): TStr35;
+  begin
+    case InnerArg of
+      1:
+        begin
           ShowSetupGenStatus2 := 'Time 11:59:59';
         end;
-        2: begin
+      2:
+        begin
           ShowSetupGenStatus2 := 'Online 15:59 (min/sec)';
         end;
-        3: begin
-          ShowSetupGenStatus2 := PadRight(CallArea, 5)+StrUtilDeleteText4(375);
+      3:
+        begin
+          ShowSetupGenStatus2 := StriMessClearStriMess(WritArea112, 5)+StriMessGetStriMess43(375);
         end;
-        4: begin
+      4:
+        begin
           ShowSetupGenStatus2 := 'Online 00:15 (hour/min)';
         end;
-        5: begin
-          ShowSetupGenStatus2 := PadRight(UserArea14, 5)+StrUtilDeleteText4((UserTotal4 * 375) div 1000);
+      5:
+        begin
+          ShowSetupGenStatus2 := StriMessClearStriMess(HostArea34, 5)+StriMessGetStriMess43(HostArea35 * 375 div 1000);
         end;
-        6: begin
+      6:
+        begin
           ShowSetupGenStatus2 := ' x=  80  y=  24';
         end;
-      end;
     end;
-  begin
-    OpenWindow(CentreCol - 37, 10, CentreCol + 37, 15, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' General options 2 ');
-    UserFlag51 := SetuFlag31;
-    for FileNum19 := 1 to 4 do begin
-      WriteAt(23, FileNum19Value, '³');
-    end;
-    WriteAt(23, 0, chr(UserFlag3));
-    WriteAt(23, 5, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Status start offline');
-    WriteAt(2, 2, 'Status start online');
-    WriteAt(2, 3, 'Status end offline');
-    WriteAt(2, 4, 'Status end online');
-    UserFlag51 := SetuFlag34;
-    WriteAt(25, 1, GetSetupGenHelp(SetuFlag47));
-    WriteAt(25, 2, GetSetupGenHelp(SetuFlag48));
-    WriteAt(25, 3, ShowSetupGenStatus2(SetuFlag49));
-    WriteAt(25, 4, ShowSetupGenStatus2(SetuFlag50));
-    FormatHelpListFiles(10);
-    repeat
-      SetHelpTopic('GENERALM.HLP', '^hGeneral options 2');              { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 4, SetuFlag103, SetuFlag36, 1, 22, 1);
-      if LastKey=13 then begin
-        case SetuFlag103 of
-          1: begin
-            inc(SetuFlag47);
-            if SetuFlag47>4 then begin
-              SetuFlag47 := 1;
-            end;
-            WriteAt(25, 1, PadRight(GetSetupGenHelp(SetuFlag47), 25));
-          end;
-          2: begin
-            inc(SetuFlag48);
-            if SetuFlag48>4 then begin
-              SetuFlag48 := 1;
-            end;
-            WriteAt(25, 2, PadRight(GetSetupGenHelp(SetuFlag48), 25));
-          end;
-          3: begin
-            inc(SetuFlag49);
-            if SetuFlag49>6 then begin
-              SetuFlag49 := 1;
-            end;
-            WriteAt(25, 3, PadRight(ShowSetupGenStatus2(SetuFlag49), 25));
-          end;
-          4: begin
-            inc(SetuFlag50);
-            if SetuFlag50>6 then begin
-              SetuFlag50 := 1;
-            end;
-            WriteAt(25, 4, PadRight(ShowSetupGenStatus2(SetuFlag50), 25));
-          end;
-        end;
-        LastKey := 0;
-      end;
-    until LastKey=27;
-    CloseWindow;
   end;
-  { External support settings and help. }
-  procedure ShowSetupGenHelp;
-  begin
-    OpenWindow(CentreCol - 38, 2, CentreCol + 38, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' External support ');
-    UserFlag51 := SetuFlag33;
-    WriteAt(3, 15, '!P=COM1-8  !C=COM0-7  !0=DownloadPath  !E=No COMMAND.COM');
-    WriteAt(3, 16, '!M=Swap mem.  !W=Wait after  !B=Baud  !I=Irq  !A=Address');
-    WriteAt(3, 17, '!F=Name in filemana.  !CD=Change to path first');
-    WriteAt(3, 18, '@HELP for online help');
-    for FileNum19 := 1 to 12 do begin
-      UserFlag51 := SetuFlag33;
-      WriteAt(3, FileNum19 + 1, 'F'+LongStr(FileNum19));
-      if FileNum19<10 then begin
-        PutCellAttr(4, FileNum19 + 1, FileFlag16);
-      end;
-      UserFlag51 := SetuFlag34;
-      WriteAt(9, FileNum19 + 1, SetuFlag38Buffer[FileNum19]);
-      WriteAt(15, FileNum19 + 1, SetuBuf6Buffer[FileNum19]);
-    end;
-    PutCellAttr(5, 11, FileFlag16);
-    FormatHelpListFiles(11);
-    repeat
-      SetuFlag11 := 48;
-      for FileNum19 := 1 to 9 do begin
-        ConfFlag14Buffer[FileNum19] := FileNum19 + 48;
-      end;
-      SetHelpTopic('GENERALM.HLP', '^hExternal support^n');             { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(2, 12, SetuFlag104, SetuFlag36, 2, 6, 1);
-      if LastKey=13 then begin
-        SetuNum5 := 13;
-        if SetuFlag104<=10 then begin
-          SetuNum5 := GetTermEng3(9, SetuFlag104 + 1, 4, Slot50[SetuFlag104].v);
-        end;
-        if SetuNum5=13 then begin
-          SetuNum5 := GetTermEng3(15, SetuFlag104 + 1, 60, Slot51[SetuFlag104].v);
-        end;
-        LastKey := 0;
-      end;
-    until LastKey=27;
-    LastKey := 0;
-    CloseWindow;
-  end;
-  { Window for General options. }
-  procedure ShowSetupGen;
-  begin
-    OpenWindow(CentreCol, 10, CentreCol + 22, 14, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' General options ');
-    UserFlag51 := SetuFlag33;
-    for FileNum19 := 1 to 3 do begin
-      WriteAt(2, FileNum19Value, SetupChoicesBuffer[FileNum19]);
-    end;
-    repeat
-      FormatHelpListFiles(7);
-      SetHelpTopic('GENERALM.HLP', '');
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 3, SetuFlag101, SetuFlag36, 1, 0, 1);
-      if LastKey=13 then begin
-        case SetuFlag101 of
-          1: begin
-            RunSetupGen3;
-          end;
-          2: begin
-            RunSetupGen9;
-          end;
-          3: begin
-            ShowSetupGenHelp;
-          end;
-        end;
-        LastKey := 0;
-      end;
-    until LastKey=27;
-    CloseWindow;
-  end;
-  { Run setup gen. }
-  procedure RunSetupGen4;
-  var
-    Val12: byte;
-    Val13: byte absolute Val12;
-    { Write the text in the active window. }
-    procedure DrawSetupGen;
+
+begin
+  WriteMemory(CentreCol - 37, 10, CentreCol + 37, 15, CostArea20, CostArea21, 3, 1, HostArea15, ' General options 2 ');
+  CostArea99 := CostArea20;
+  ColoSeleUpdateColoSele11(23, 1, 23, 4, CostArea5);
+  ColoSeleUpdateColoSele14(23, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(23, 5, Chr(CostArea4));
+  CostArea99 := CostArea21;
+  ColoSeleUpdateColoSele14(2, 1, 'Status start offline');
+  ColoSeleUpdateColoSele14(2, 2, 'Status start online');
+  ColoSeleUpdateColoSele14(2, 3, 'Status end offline');
+  ColoSeleUpdateColoSele14(2, 4, 'Status end online');
+  ColoSeleUpdateColoSele9(2, 1, ModeArea44);
+  ColoSeleUpdateColoSele9(3, 2, ModeArea44);
+  ColoSeleUpdateColoSele9(4, 3, ModeArea44);
+  ColoSeleUpdateColoSele9(6, 4, ModeArea44);
+  CostArea99 := CostArea22;
+  ColoSeleUpdateColoSele14(25, 1, GetSetupGenHelp(SetuArea30));
+  ColoSeleUpdateColoSele14(25, 2, GetSetupGenHelp(SetuArea31));
+  ColoSeleUpdateColoSele14(25, 3, ShowSetupGenStatus2(SetuArea32));
+  ColoSeleUpdateColoSele14(25, 4, ShowSetupGenStatus2(SetuArea33));
+  LineTimeOpenLine(10);
+  repeat
+    CostArea9 := 83;
+    ModeArea27 := 84;
+    CostArea10 := 65;
+    ModeArea28 := 85;
+    DosUti26UpdateDosUti2611('GENERALM.HLP', '^hGeneral options 2');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    { Check the keyboard input. }
+    LastKey := DosUti26ClearDosUti26(1, 4, SetuArea104, CostArea23, 1, 22, 1);
+    if LastKey = 13 then
     begin
-      UserFlag51 := SetuFlag34;
-      WriteAt(23, 1, OnOff(SetuFlag81));
-      WriteAt(23, 2, OnOff(SetuFlag90));
-      WriteAt(23, 4, OnOff(EngFlag23));
-      WriteAt(23, 5, OnOff(SetuFlag52));
-      WriteAt(23, 6, OnOff(SetuFlag74));
-      WriteAt(23, 7, OnOff(SetuFlag79));
-      WriteAt(23, 9, OnOff(SetuFlag64));
-      WriteAt(23, 10, OnOff(StarFlag19));
-      WriteAt(23, 11, OnOff(SetuFlag84));
-      WriteAt(23, 12, OnOff(SetuFlag55));
-      WriteAt(23, 13, OnOff(SetuFlag60));
-      WriteAt(23, 14, OnOff(SetuFlag88));
-      WriteAt(23, 15, OnOff(SetuFlag67));
-      WriteAt(23, 16, OnOff(DialFlag13));
-      WriteAt(23, 17, OnOff(SetuFlag82));
-      WriteAt(23, 18, OnOff(SetuFlag59));
-      WriteAt(23, 19, OnOff(DialFlag15));
-      WriteAt(23, 20, OnOff(SetuFlag69));
-      WriteAt(49, 1, OnOff(SetuFlag62));
-      WriteAt(49, 2, OnOff(StarFlag18));
-      WriteAt(49, 3, OnOff(SetuFlag65));
-      WriteAt(49, 4, OnOff(SetuFlag70));
-      WriteAt(49, 5, OnOff(SetuFlag89));
-      WriteAt(49, 6, OnOff(SetuFlag85));
-      WriteAt(49, 7, OnOff(MainFlag9));
-      WriteAt(49, 8, OnOff(SetuFlag68));
-      WriteAt(49, 9, OnOff(SetuFlag58));
-      WriteAt(49, 11, OnOff(SetuFlag75));
-      WriteAt(49, 12, OnOff(SetuFlag76));
-      WriteAt(49, 13, OnOff(SetuFlag77));
-      WriteAt(49, 14, OnOff(SetuFlag80));
-      WriteAt(49, 15, OnOff(SetuFlag83));
-      WriteAt(49, 17, OnOff(DialFlag12));
-      WriteAt(49, 18, OnOff(DialFlag14));
-      WriteAt(49, 19, OnOff(SetuFlag63));
-      WriteAt(49, 21, OnOff(SetuFlag56));
-      WriteAt(49, 22, OnOff(SetuFlag57));
-      WriteAt(75, 1, OnOff(SetuFlag71));
-      WriteAt(75, 2, OnOff(SetuFlag72));
-      WriteAt(75, 3, OnOff(SetuFlag73));
-      WriteAt(75, 4, OnOff(SetuFlag86));
-      WriteAt(75, 6, OnOff(SetuFlag53));
-      WriteAt(75, 7, OnOff(SetuFlag61));
-      WriteAt(75, 9, OnOff(SetuFlag54));
-      WriteAt(75, 10, OnOff(SetuFlag66));
-      WriteAt(75, 11, OnOff(FidoFlag10));
-      WriteAt(75, 12, OnOff(InfoFlag43));
-      WriteAt(75, 13, OnOff(SetuFlag91));
-      WriteAt(75, 14, OnOff(MainFlag10));
-      WriteAt(75, 15, OnOff(FileFlag18));
-      WriteAt(75, 16, OnOff(SetuFlag51));
-      WriteAt(75, 17, OnOff(SetuFlag87));
-      WriteAt(75, 18, OnOff(SetuFlag78));
-    end;
-    { Save the screen for the dialogue. }
-    procedure ShowSetupGenCapture;
-    begin
-      if EngFlag23<>0 then begin
-        KeysFlag := KeysFlag or 1;
-      end else begin
-        KeysFlag := KeysFlag and 254;
-      end;
-      WinPFlag6 := SetuFlag53;
-      if SetuFlag53<>0 then begin
-        RunMouseDrv15;
-      end else begin
-        RunMouseDrv16;
-      end;
-      EngFlag33 := SetuFlag58;
-      SetuFlag4 := byte((ExtendedKeyboard<>0) and (SetuFlag61<>0));
-      EngFlag30 := SetuFlag71;
-      EngFlag31 := SetuFlag72;
-      EngFlag32 := SetuFlag73;
-      KeysFlag23 := SetuFlag75;
-      StarFlag3 := SetuFlag79;
-      InfoFlag3 := SetuFlag81;
-      XferFlag8 := SetuFlag81;
-      if XferFlag8<>0 then begin
-        RunWindows3;
-      end else begin
-        RunWindows4;
-      end;
-    end;
-  begin
-    Val13 := XferFlag8;
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 24, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, '');
-    UserFlag51 := SetuFlag31;
-    for FileNum19 := 1 to 22 do begin
-      WriteAt(21, FileNum19Value, '³');
-      WriteAt(27, FileNum19Value, '³');
-      WriteAt(47, FileNum19Value, '³');
-      WriteAt(53, FileNum19Value, '³');
-      WriteAt(73, FileNum19Value, '³');
-    end;
-    WriteAt(21, 0, chr(UserFlag3));
-    WriteAt(21, 23, chr(UserFlag4));
-    WriteAt(27, 0, chr(UserFlag3));
-    WriteAt(27, 23, chr(UserFlag4));
-    WriteAt(47, 0, chr(UserFlag3));
-    WriteAt(47, 23, chr(UserFlag4));
-    WriteAt(53, 0, chr(UserFlag3));
-    WriteAt(53, 23, chr(UserFlag4));
-    WriteAt(73, 0, chr(UserFlag3));
-    WriteAt(73, 23, chr(UserFlag4));
-    WriteAt(61, 0, chr(HelpFlag3)+' Toggles '+chr(HelpFlag2));
-    ColourRect(62, 0, 70, 0, SetuFlag32);
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Blind support');
-    WriteAt(2, 2, 'Deaf support');
-    WriteAt(2, 4, 'Sound');
-    WriteAt(2, 5, 'Connect alarm');
-    WriteAt(2, 6, 'Transfer then beep');
-    WriteAt(2, 7, 'Key click');
-    WriteAt(2, 9, 'Opening screen');
-    WriteAt(2, 10, 'Closing screen');
-    WriteAt(2, 11, 'Ask start device');
-    WriteAt(2, 12, 'Start in phone');
-    WriteAt(2, 13, 'Start in top');
-    WriteAt(2, 14, 'Ask phone');
-    WriteAt(2, 15, 'Phonebook after');
-    WriteAt(2, 16, 'Jump back to phone');
-    WriteAt(2, 17, 'Dialer auto untag');
-    WriteAt(2, 18, 'Quick dialing bar');
-    WriteAt(2, 19, 'Return aborts');
-    WriteAt(2, 20, 'Show big CONNECT');
-    WriteAt(29, 1, 'Auto save config');
-    WriteAt(29, 2, 'Auto save history');
-    WriteAt(29, 3, 'Auto update baud');
-    WriteAt(29, 4, 'Backup cfg/phone');
-    WriteAt(29, 5, 'Second backup');
-    WriteAt(29, 6, 'Save before dial');
-    WriteAt(29, 7, 'Save scrollback');
-    WriteAt(29, 8, 'Save tagfile');
-    WriteAt(29, 9, 'Open logfile');
-    WriteAt(29, 11, 'Auto-open capture');
-    WriteAt(29, 12, 'Overwrite capture');
-    WriteAt(29, 13, 'Append capture');
-    WriteAt(29, 14, 'Ctrl in capture');
-    WriteAt(29, 15, 'Capture keystroke');
-    WriteAt(29, 17, 'Hide passwords');
-    WriteAt(29, 18, 'Password checking');
-    WriteAt(29, 19, 'Crypt cfg/fon');
-    WriteAt(29, 21, 'Ask at Alt-X');
-    WriteAt(29, 22, 'Ask at Alt-H');
-    WriteAt(55, 1, 'Show when Ctrl');
-    WriteAt(55, 2, 'Show when Alt');
-    WriteAt(55, 3, 'Show when Ctrl+Sh');
-    WriteAt(55, 4, 'Baud in status');
-    WriteAt(55, 6, 'Mouse');
-    WriteAt(55, 7, 'Enhanced keyboard');
-    WriteAt(55, 9, 'Auto ANSI');
-    WriteAt(55, 10, 'Flush Cache');
-    WriteAt(55, 11, 'Import descript.');
-    WriteAt(55, 12, 'RegInfo bright');
-    WriteAt(55, 13, 'Select Sort');
-    WriteAt(55, 14, 'Shell information');
-    WriteAt(55, 15, 'Tag advance');
-    WriteAt(55, 16, 'Transfer info');
-    WriteAt(55, 17, 'Transfer slice');
-    WriteAt(55, 18, 'Wrap word in chat');
-    WriteAt(55, 22, 'Reset toggles');
-    DrawSetupGen;
-    repeat
-      if SetuFlag105=1 then begin
-        FormatHelpListFiles(12);
-        repeat
-          ConfFlag3 := 1;
-          ConfNumCount := 21823819;
-          SetuTotal := 17760265;
-          ConfTotal3Word := 32;
-          SetHelpTopic('TOGGLESM.HLP', '');                             { Select help for this screen. }
-          HelpBufPtr := @ShowContextHelp;
-          ConfFlag2 := 0;
-          ConfFlag7 := 0;
-          SetuFlag6 := 0;
-          SetuFlag9 := 0;
-          SetuFlag10 := 0;
-          LastKey := PickItem(1, 22, SetuFlag106, SetuFlag36, 1, 20, 1);
-          if (SetuFlag53<>0) and (MousePress(MousFlag3, FileNum19Value, SetuFlag2, MouseKeys)<>0) then begin
-            if SetuFlag2>=49 then begin
-              LastKey := 271;
-            end else begin
-              if SetuFlag2>=27 then begin
-                LastKey := 9;
-              end else begin
-                LastKey := 13;
-              end;
+      case SetuArea104 of
+        1:
+          begin
+            Inc(SetuArea30);
+            if SetuArea30 > 4 then
+            begin
+              SetuArea30 := 1;
             end;
+            ColoSeleUpdateColoSele14(25, 1, StriMessClearStriMess(GetSetupGenHelp(SetuArea30), 25));
           end;
-          if (LastKey=32) or (LastKey=13) then begin
-            case SetuFlag106 of
-              1: begin
-                ToggleOnOff(23, 1, SetuFlag81);
+        2:
+          begin
+            Inc(SetuArea31);
+            if SetuArea31 > 4 then
+            begin
+              SetuArea31 := 1;
+            end;
+            ColoSeleUpdateColoSele14(25, 2, StriMessClearStriMess(GetSetupGenHelp(SetuArea31), 25));
+          end;
+        3:
+          begin
+            Inc(SetuArea32);
+            if SetuArea32 > 6 then
+            begin
+              SetuArea32 := 1;
+            end;
+            ColoSeleUpdateColoSele14(25, 3, StriMessClearStriMess(ShowSetupGenStatus2(SetuArea32), 35));
+          end;
+        4:
+          begin
+            Inc(SetuArea33);
+            if SetuArea33 > 6 then
+            begin
+              SetuArea33 := 1;
+            end;
+            ColoSeleUpdateColoSele14(25, 4, StriMessClearStriMess(ShowSetupGenStatus2(SetuArea33), 35));
+          end;
+      end;
+      LastKey := 0;                                                   { Check the keyboard input. }
+    end;
+  until LastKey = 27;
+  ColoSeleUpdateColoSele28;
+end;
+
+{$F+}
+procedure SetupGenUpdateHelp;
+begin
+  WriteMemory(CentreCol - 38, 2, CentreCol + 38, 22, CostArea20, CostArea21, 3, 1, HostArea15, ' External support ');
+  CostArea99 := CostArea21;
+  ColoSeleUpdateColoSele14(3, 15, '!P=COM1-8 !C=COM0-7 !0=DownPath !E=No Shell !@=listfile');
+  ColoSeleUpdateColoSele14(3, 16, '!M=Swap !W=Wait  !B=Baud !L=Link !I=Irq  !A=Addr !H=Hex');
+  ColoSeleUpdateColoSele14(3, 17, '!Q=Ask  !F=FileName  !CD=Cd first !25,!30,!43,!50=Lines');
+  ColoSeleUpdateColoSele14(3, 18, '@HELP for online help');
+  for WritArea38Index := 1 to 12 do
+  begin
+    CostArea99 := CostArea21;
+    ColoSeleUpdateColoSele14(3, WritArea38 + 1, 'F'+StriMessGetStriMess2(WritArea38));
+    if WritArea38 < 10 then
+    begin
+      ColoSeleUpdateColoSele9(4, WritArea38 + 1, ModeArea44);
+    end;
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(9, WritArea38 + 1, WritArea99View2[WritArea38]);
+    ColoSeleUpdateColoSele14(15, WritArea38 + 1, DownArea38View[WritArea38]);
+  end;
+  ColoSeleUpdateColoSele9(5, 11, ModeArea44);
+  LineTimeOpenLine(11);
+  repeat
+    ModeArea33 := 48;
+    for WritArea38Index := 1 to 9 do
+    begin
+      ModeArea26View[WritArea38] := WritArea38 + 48;
+    end;
+    DosUti26UpdateDosUti2611('GENERALM.HLP', '^hExternal support^n');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    { Check the keyboard input. }
+    LastKey := DosUti26ClearDosUti26(2, 12, SetuArea105, CostArea23, 2, 6, 1);
+    if LastKey = 13 then
+    begin
+      SetuArea9 := 13;
+      if SetuArea105 <= 10 then
+      begin
+        SetuArea9 := WritReseGetWritRese2(9, SetuArea105 + 1, 4, WritArea99View3[SetuArea105].v);
+      end;
+      if SetuArea9 = 13 then
+      begin
+        SetuArea9 := WritReseGetWritRese2(15, SetuArea105 + 1, 60, DownArea38View3[SetuArea105].v);
+      end;
+      LastKey := 0;                                                   { Check the keyboard input. }
+    end;
+  until LastKey = 27;
+  LastKey := 0;
+  ColoSeleUpdateColoSele28;
+end;
+
+{$F+}
+procedure SetupGenUpdateSetupGen13;
+begin
+  WriteMemory(CentreCol, 10, CentreCol + 22, 14, CostArea20, CostArea21, 3, 1, HostArea15, ' General options ');
+  CostArea99 := CostArea21;
+  ColoSeleUpdateColoSele14(2, 1, 'Options 1');
+  ColoSeleUpdateColoSele14(2, 2, 'Options 2');
+  ColoSeleUpdateColoSele14(2, 3, 'External support');
+  ColoSeleUpdateColoSele10(10, 1, 10, 2, ModeArea44);
+  ColoSeleUpdateColoSele9(2, 3, ModeArea44);
+  repeat
+    LineTimeOpenLine(7);
+    DosUti26UpdateDosUti2611('GENERALM.HLP', '');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    CostArea9 := 49;
+    ModeArea27 := 50;
+    CostArea10 := 69;
+    { Check the keyboard input. }
+    LastKey := DosUti26ClearDosUti26(1, 3, SetuArea102, CostArea23, 1, 0, 1);
+    if LastKey = 13 then
+    begin
+      case SetuArea102 of
+        1:
+          begin
+            SetupGenUpdateSetupGen11;
+          end;
+        2:
+          begin
+            SetupGenUpdateSetupGen12;
+          end;
+        3:
+          begin
+            SetupGenUpdateHelp;
+          end;
+      end;
+      LastKey := 0;                                                   { Check the keyboard input. }
+    end;
+  until LastKey = 27;
+  ColoSeleUpdateColoSele28;
+end;
+
+{$F+}
+procedure SetupGenUpdateSetupGen15;
+var
+  Value: Byte;
+  {$F+}
+  procedure SetupGenUpdateSetupGen14;
+  begin
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(23, 1, StriMessGetStriMess27(SetuArea35));
+    ColoSeleUpdateColoSele14(23, 2, StriMessGetStriMess27(SetuArea36));
+    ColoSeleUpdateColoSele14(23, 3, StriMessGetStriMess27(FileArea73));
+    ColoSeleUpdateColoSele14(23, 4, StriMessGetStriMess27(WritArea105));
+    ColoSeleUpdateColoSele14(23, 5, StriMessGetStriMess27(SetuArea37));
+    ColoSeleUpdateColoSele14(23, 6, StriMessGetStriMess27(SetuArea38));
+    ColoSeleUpdateColoSele14(23, 7, StriMessGetStriMess27(SetuArea39));
+    ColoSeleUpdateColoSele14(23, 8, StriMessGetStriMess27(SetuArea40));
+    ColoSeleUpdateColoSele14(23, 9, StriMessGetStriMess27(SetuArea41));
+    ColoSeleUpdateColoSele14(23, 10, StriMessGetStriMess27(PhonArea36));
+    ColoSeleUpdateColoSele14(23, 11, StriMessGetStriMess27(SetuArea42));
+    ColoSeleUpdateColoSele14(23, 12, StriMessGetStriMess27(SetuArea43));
+    ColoSeleUpdateColoSele14(23, 13, StriMessGetStriMess27(SetuArea44));
+    ColoSeleUpdateColoSele14(23, 14, StriMessGetStriMess27(SetuArea45));
+    ColoSeleUpdateColoSele14(23, 15, StriMessGetStriMess27(SetuArea46));
+    ColoSeleUpdateColoSele14(23, 16, StriMessGetStriMess27(ConnArea22));
+    ColoSeleUpdateColoSele14(23, 17, StriMessGetStriMess27(SetuArea47));
+    ColoSeleUpdateColoSele14(23, 18, StriMessGetStriMess27(SetuArea48));
+    ColoSeleUpdateColoSele14(23, 19, StriMessGetStriMess27(ConnArea23));
+    ColoSeleUpdateColoSele14(23, 20, StriMessGetStriMess27(SetuArea49));
+    ColoSeleUpdateColoSele14(23, 21, StriMessGetStriMess27(DownArea39));
+    ColoSeleUpdateColoSele14(23, 22, StriMessGetStriMess27(SetuArea50));
+    ColoSeleUpdateColoSele14(49, 1, StriMessGetStriMess27(SetuArea51));
+    ColoSeleUpdateColoSele14(49, 2, StriMessGetStriMess27(PhonArea37));
+    ColoSeleUpdateColoSele14(49, 3, StriMessGetStriMess27(SetuArea52));
+    ColoSeleUpdateColoSele14(49, 4, StriMessGetStriMess27(SetuArea53));
+    ColoSeleUpdateColoSele14(49, 5, StriMessGetStriMess27(SetuArea54));
+    ColoSeleUpdateColoSele14(49, 6, StriMessGetStriMess27(SetuArea55));
+    ColoSeleUpdateColoSele14(49, 7, StriMessGetStriMess27(MainArea10));
+    ColoSeleUpdateColoSele14(49, 8, StriMessGetStriMess27(SetuArea56));
+    ColoSeleUpdateColoSele14(49, 9, StriMessGetStriMess27(SetuArea57));
+    ColoSeleUpdateColoSele14(49, 11, StriMessGetStriMess27(SetuArea58));
+    ColoSeleUpdateColoSele14(49, 12, StriMessGetStriMess27(SetuArea59));
+    ColoSeleUpdateColoSele14(49, 13, StriMessGetStriMess27(SetuArea60));
+    ColoSeleUpdateColoSele14(49, 14, StriMessGetStriMess27(WritArea106));
+    ColoSeleUpdateColoSele14(49, 15, StriMessGetStriMess27(SetuArea61));
+    ColoSeleUpdateColoSele14(49, 16, StriMessGetStriMess27(SetuArea62));
+    ColoSeleUpdateColoSele14(49, 18, StriMessGetStriMess27(PbSeArea78));
+    ColoSeleUpdateColoSele14(49, 19, StriMessGetStriMess27(SetuArea63));
+    ColoSeleUpdateColoSele14(49, 20, StriMessGetStriMess27(SetuArea64));
+    ColoSeleUpdateColoSele14(49, 21, StriMessGetStriMess27(SetuArea65));
+    ColoSeleUpdateColoSele14(49, 22, StriMessGetStriMess27(SetuArea66));
+    ColoSeleUpdateColoSele14(75, 1, StriMessGetStriMess27(SetuArea67));
+    ColoSeleUpdateColoSele14(75, 2, StriMessGetStriMess27(SetuArea68));
+    ColoSeleUpdateColoSele14(75, 3, StriMessGetStriMess27(SetuArea69));
+    ColoSeleUpdateColoSele14(75, 4, StriMessGetStriMess27(SetuArea70));
+    ColoSeleUpdateColoSele14(75, 6, StriMessGetStriMess27(SetuArea71));
+    ColoSeleUpdateColoSele14(75, 7, StriMessGetStriMess27(SetuArea72));
+    ColoSeleUpdateColoSele14(75, 9, StriMessGetStriMess27(SetuArea73));
+    ColoSeleUpdateColoSele14(75, 10, StriMessGetStriMess27(SetuArea74));
+    ColoSeleUpdateColoSele14(75, 11, StriMessGetStriMess27(ClosArea100));
+    ColoSeleUpdateColoSele14(75, 12, StriMessGetStriMess27(SetuArea75));
+    ColoSeleUpdateColoSele14(75, 13, StriMessGetStriMess27(SetuArea76));
+    ColoSeleUpdateColoSele14(75, 14, StriMessGetStriMess27(MainArea11));
+    ColoSeleUpdateColoSele14(75, 15, StriMessGetStriMess27(ClosArea101));
+    ColoSeleUpdateColoSele14(75, 16, StriMessGetStriMess27(PbSeArea79));
+    ColoSeleUpdateColoSele14(75, 17, StriMessGetStriMess27(SetuArea77));
+    ColoSeleUpdateColoSele14(75, 18, StriMessGetStriMess27(WritArea107));
+    ColoSeleUpdateColoSele14(75, 19, StriMessGetStriMess27(SetuArea78));
+    ColoSeleUpdateColoSele14(75, 20, StriMessGetStriMess27(SetuArea79));
+  end;
+
+  {$F+}
+  procedure ShowSetupGenCapture;
+  begin
+    if WritArea105 <> 0 then
+    begin
+      PhonArea5 := PhonArea5 or 1;
+    end
+    else
+    begin
+      PhonArea5 := PhonArea5 and 254;
+    end;
+    ConnArea := SetuArea71;
+    if SetuArea71 <> 0 then
+    begin
+      UpdateMousAsse;
+    end
+    else
+    begin
+      MousAsseUpdateMousAsse;
+    end;
+    WritArea58 := SetuArea57;
+    OpCrArea6Flag := (ExtendedKeyboard <> 0) and (SetuArea72 <> 0);
+    WritArea55 := SetuArea67;
+    WritArea56 := SetuArea68;
+    WritArea57 := SetuArea69;
+    DownArea24 := SetuArea58;
+    DosUArea23 := SetuArea39;
+    PbSeArea5 := SetuArea35;
+    FileArea45 := SetuArea35;
+    if FileArea45 <> 0 then
+    begin
+      ColoSeleUpdateColoSele21;
+    end
+    else
+    begin
+      ColoSeleUpdateColoSele22;
+    end;
+  end;
+
+begin
+  Value := FileArea45;
+  WriteMemory(CentreCol - 39, 1, CentreCol + 40, 24, CostArea20, CostArea21, 3, 0, HostArea15, '');
+  CostArea99 := CostArea20;
+  ColoSeleUpdateColoSele11(21, 1, 21, 22, CostArea5);
+  ColoSeleUpdateColoSele11(27, 1, 27, 22, CostArea5);
+  ColoSeleUpdateColoSele11(47, 1, 47, 22, CostArea5);
+  ColoSeleUpdateColoSele11(53, 1, 53, 22, CostArea5);
+  ColoSeleUpdateColoSele11(73, 1, 73, 22, CostArea5);
+  ColoSeleUpdateColoSele14(21, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(21, 23, Chr(CostArea4));
+  ColoSeleUpdateColoSele14(27, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(27, 23, Chr(CostArea4));
+  ColoSeleUpdateColoSele14(47, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(47, 23, Chr(CostArea4));
+  ColoSeleUpdateColoSele14(53, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(53, 23, Chr(CostArea4));
+  ColoSeleUpdateColoSele14(73, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(73, 23, Chr(CostArea4));
+  ColoSeleUpdateColoSele14(61, 0, Chr(ModeArea6)+' Toggles '+Chr(ModeArea5));
+  ColoSeleUpdateColoSele10(62, 0, 70, 0, HostArea15);
+  CostArea99 := CostArea21;
+  ColoSeleUpdateColoSele14(2, 1, 'Blind support');
+  ColoSeleUpdateColoSele14(2, 2, 'Deaf support');
+  ColoSeleUpdateColoSele14(2, 3, 'Blind transfer');
+  ColoSeleUpdateColoSele14(2, 4, 'Sound');
+  ColoSeleUpdateColoSele14(2, 5, 'Connect alarm');
+  ColoSeleUpdateColoSele14(2, 6, 'Transfer then beep');
+  ColoSeleUpdateColoSele14(2, 7, 'Key click');
+  ColoSeleUpdateColoSele14(2, 8, 'Show ScrollText');
+  ColoSeleUpdateColoSele14(2, 9, 'Opening screen');
+  ColoSeleUpdateColoSele14(2, 10, 'Closing screen');
+  ColoSeleUpdateColoSele14(2, 11, 'Ask start device');
+  ColoSeleUpdateColoSele14(2, 12, 'Start in phone');
+  ColoSeleUpdateColoSele14(2, 13, 'Start in top');
+  ColoSeleUpdateColoSele14(2, 14, 'Ask phone');
+  ColoSeleUpdateColoSele14(2, 15, 'Phonebook after');
+  ColoSeleUpdateColoSele14(2, 16, 'Jump back to phone');
+  ColoSeleUpdateColoSele14(2, 17, 'Dialer auto untag');
+  ColoSeleUpdateColoSele14(2, 18, 'Quick dialing bar');
+  ColoSeleUpdateColoSele14(2, 19, 'Return aborts');
+  ColoSeleUpdateColoSele14(2, 20, 'Show big CONNECT');
+  ColoSeleUpdateColoSele14(2, 21, 'Flash numlock');
+  ColoSeleUpdateColoSele14(2, 22, 'Private dialing');
+  ColoSeleUpdateColoSele14(29, 1, 'Auto save config');
+  ColoSeleUpdateColoSele14(29, 2, 'Auto save history');
+  ColoSeleUpdateColoSele14(29, 3, 'Auto update baud');
+  ColoSeleUpdateColoSele14(29, 4, 'Backup cfg/phone');
+  ColoSeleUpdateColoSele14(29, 5, 'Second backup');
+  ColoSeleUpdateColoSele14(29, 6, 'Save before dial');
+  ColoSeleUpdateColoSele14(29, 7, 'Save scrollback');
+  ColoSeleUpdateColoSele14(29, 8, 'Save tagfile');
+  ColoSeleUpdateColoSele14(29, 9, 'Open logfile');
+  ColoSeleUpdateColoSele14(29, 11, 'Auto-open capture');
+  ColoSeleUpdateColoSele14(29, 12, 'Overwrite capture');
+  ColoSeleUpdateColoSele14(29, 13, 'Append capture');
+  ColoSeleUpdateColoSele14(29, 14, 'Ctrl in capture');
+  ColoSeleUpdateColoSele14(29, 15, 'Capture keystroke');
+  ColoSeleUpdateColoSele14(29, 16, 'Special capture');
+  ColoSeleUpdateColoSele14(29, 18, 'Hide passwords');
+  ColoSeleUpdateColoSele14(29, 19, 'Password checking');
+  ColoSeleUpdateColoSele14(29, 20, 'Crypt cfg/fon');
+  ColoSeleUpdateColoSele14(29, 21, 'Ask at Alt-X');
+  ColoSeleUpdateColoSele14(29, 22, 'Ask at Alt-H');
+  ColoSeleUpdateColoSele14(55, 1, 'Show when Ctrl');
+  ColoSeleUpdateColoSele14(55, 2, 'Show when Alt');
+  ColoSeleUpdateColoSele14(55, 3, 'Show when Ctrl+Sh');
+  ColoSeleUpdateColoSele14(55, 4, 'Baud in status');
+  ColoSeleUpdateColoSele14(55, 6, 'Mouse');
+  ColoSeleUpdateColoSele14(55, 7, 'Enhanced keyboard');
+  ColoSeleUpdateColoSele14(55, 9, 'Auto ANSI');
+  ColoSeleUpdateColoSele14(55, 10, 'Flush Cache');
+  ColoSeleUpdateColoSele14(55, 11, 'Import descript.');
+  ColoSeleUpdateColoSele14(55, 12, 'RegInfo bright');
+  ColoSeleUpdateColoSele14(55, 13, 'Select Sort');
+  ColoSeleUpdateColoSele14(55, 14, 'Shell information');
+  ColoSeleUpdateColoSele14(55, 15, 'Tag advance');
+  ColoSeleUpdateColoSele14(55, 16, 'Transfer info');
+  ColoSeleUpdateColoSele14(55, 17, 'Transfer slice');
+  ColoSeleUpdateColoSele14(55, 18, 'Wrap word in chat');
+  ColoSeleUpdateColoSele14(55, 19, 'EMSI debug info');
+  ColoSeleUpdateColoSele14(55, 20, 'Alt-K infoscreen');
+  ColoSeleUpdateColoSele14(55, 22, 'Reset toggles');
+  SetupGenUpdateSetupGen14;
+  repeat
+    if SetuArea106 = 1 then
+    begin
+      LineTimeOpenLine(12);
+      repeat
+        ModeArea4 := 1;
+        ModeArea40Count := 21823819;
+        SetuArea15 := 17760265;
+        ModeArea42Word := 32;
+        DosUti26UpdateDosUti2611('TOGGLESM.HLP', '');
+        SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+        ModeArea3 := 0;
+        { Check the keyboard input. }
+        LastKey := DosUti26ClearDosUti26(1, 22, SetuArea107, CostArea23, 1, 20, 1);
+        if (SetuArea71 <> 0) and (SetuArea5 <> 0) then
+        begin
+          if SetuArea16 >= 49 then
+          begin
+            LastKey := 271;
+          end
+          else if SetuArea16 >= 27 then
+          begin
+            LastKey := 9;
+          end
+          else
+          begin
+            LastKey := 13;                                            { Check the keyboard input. }
+          end;
+        end;
+        if (LastKey = 32) or (LastKey = 13) then
+        begin
+          case SetuArea107 of
+            1:
+              begin
+                ColoSeleUpdateColoSele24(23, 1, SetuArea35);
                 ShowSetupGenCapture;
               end;
-              2: begin
-                ToggleOnOff(23, 2, SetuFlag90);
+            2:
+              begin
+                ColoSeleUpdateColoSele24(23, 2, SetuArea36);
               end;
-              4: begin
-                if SetuFlag3<>0 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 4, EngFlag23);
+            3:
+              begin
+                ColoSeleUpdateColoSele24(23, 3, FileArea73);
+              end;
+            4:
+              begin
+                if DownArea6Value <> 0 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 4, WritArea105);
                   ShowSetupGenCapture;
                 end;
               end;
-              5: begin
-                if SetuFlag3<>0 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 5, SetuFlag52);
+            5:
+              begin
+                if DownArea6Value <> 0 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 5, SetuArea37);
                 end;
               end;
-              6: begin
-                ToggleOnOff(23, 6, SetuFlag74);
+            6:
+              begin
+                ColoSeleUpdateColoSele24(23, 6, SetuArea38);
               end;
-              7: begin
-                if SetuFlag3<>0 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 7, SetuFlag79);
-                  ShowSetupGenCapture;
-                end;
+            7:
+              begin
+                ColoSeleUpdateColoSele24(23, 7, SetuArea39);
+                ShowSetupGenCapture;
               end;
-              9: begin
-                if StarFlag16=3 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 9, SetuFlag64);
-                end;
-              end;
-              10: begin
-                if StarFlag16=3 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 10, StarFlag19);
+            8:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 8, SetuArea40);
                 end;
               end;
-              11: begin
-                if StarFlag16=3 then begin
-                  ShowDialogsConfiguration;
-                end else begin
-                  ToggleOnOff(23, 11, SetuFlag84);
+            9:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 9, SetuArea41);
                 end;
               end;
-              12: begin
-                ToggleOnOff(23, 12, SetuFlag55);
-              end;
-              13: begin
-                ToggleOnOff(23, 13, SetuFlag60);
-              end;
-              14: begin
-                ToggleOnOff(23, 14, SetuFlag88);
-              end;
-              15: begin
-                ToggleOnOff(23, 15, SetuFlag67);
-              end;
-              16: begin
-                ToggleOnOff(23, 16, DialFlag13);
-              end;
-              17: begin
-                ToggleOnOff(23, 17, SetuFlag82);
-              end;
-              18: begin
-                ToggleOnOff(23, 18, SetuFlag59);
-              end;
-              19: begin
-                ToggleOnOff(23, 19, DialFlag15);
-              end;
-              20: begin
-                ToggleOnOff(23, 20, SetuFlag69);
-              end;
-            end;
-          end;
-        until (LastKey=27) or (LastKey=9) or (LastKey=271) or (LastKey=331) or (LastKey=333);
-      end else begin
-        if SetuFlag105=2 then begin
-          if SetuFlag106>22 then begin
-            SetuFlag106 := 22;
-          end;
-          FormatHelpListFiles(13);
-          repeat
-            ConfFlag3 := 1;
-            ConfNumCount := 21823819;
-            SetuTotal := 17760265;
-            ConfTotal3Word := 32;
-            SetHelpTopic('TOGGLESM.HLP', '');                           { Select help for this screen. }
-            HelpBufPtr := @ShowContextHelp;
-            ConfFlag2 := 0;
-            ConfFlag10 := 0;
-            UIFlag20 := 0;
-            SetuFlag8 := 0;
-            LastKey := PickItem(1, 22, SetuFlag106, SetuFlag36, 28, 46, 1);
-            if (SetuFlag53<>0) and (MousePress(MousFlag3, FileNum19Value, SetuFlag2, MouseKeys)<>0) then begin
-              if SetuFlag2<=26 then begin
-                LastKey := 271;
-              end else begin
-                if SetuFlag2>=49 then begin
-                  LastKey := 9;
-                end else begin
-                  LastKey := 13;
+            10:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 10, PhonArea36);
                 end;
               end;
-            end;
-            if (LastKey=32) or (LastKey=13) then begin
-              case SetuFlag106 of
-                1: begin
-                  ToggleOnOff(49, 1, SetuFlag62);
-                end;
-                2: begin
-                  ToggleOnOff(49, 2, StarFlag18);
-                end;
-                3: begin
-                  ToggleOnOff(49, 3, SetuFlag65);
-                end;
-                4: begin
-                  ToggleOnOff(49, 4, SetuFlag70);
-                end;
-                5: begin
-                  ToggleOnOff(49, 5, SetuFlag89);
-                end;
-                6: begin
-                  ToggleOnOff(49, 6, SetuFlag85);
-                end;
-                7: begin
-                  ToggleOnOff(49, 7, MainFlag9);
-                end;
-                8: begin
-                  ToggleOnOff(49, 8, SetuFlag68);
-                end;
-                9: begin
-                  ToggleOnOff(49, 9, SetuFlag58);
-                  ShowSetupGenCapture;
-                end;
-                11: begin
-                  ToggleOnOff(49, 11, SetuFlag75);
-                  ShowSetupGenCapture;
-                end;
-                12: begin
-                  ToggleOnOff(49, 12, SetuFlag76);
-                  SetuFlag77 := 0;
-                  WriteColourAt(49, 13, SetuFlag34, OnOff(SetuFlag77));
-                end;
-                13: begin
-                  ToggleOnOff(49, 13, SetuFlag77);
-                  SetuFlag76 := 0;
-                  WriteColourAt(49, 12, SetuFlag34, OnOff(SetuFlag76));
-                end;
-                14: begin
-                  ToggleOnOff(49, 14, SetuFlag80);
-                end;
-                15: begin
-                  if StarFlag16=3 then begin
-                    ShowDialogsConfiguration;
-                  end else begin
-                    ToggleOnOff(49, 15, SetuFlag83);
-                  end;
-                end;
-                17: begin
-                  if SetuFlag3<>0 then begin
-                    ShowDialogsConfiguration;
-                  end else begin
-                    ToggleOnOff(49, 17, DialFlag12);
-                  end;
-                end;
-                18: begin
-                  ToggleOnOff(49, 18, DialFlag14);
-                end;
-                19: begin
-                  if SetuFlag3<>0 then begin
-                    ShowDialogsConfiguration;
-                  end else begin
-                    ToggleOnOff(49, 19, SetuFlag63);
-                  end;
-                end;
-                21: begin
-                  ToggleOnOff(49, 21, SetuFlag56);
-                end;
-                22: begin
-                  ToggleOnOff(49, 22, SetuFlag57);
+            11:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(23, 11, SetuArea42);
                 end;
               end;
-              LastKey := 0;
-            end;
-          until (LastKey=27) or (LastKey=9) or (LastKey=271) or (LastKey=331) or (LastKey=333);
-        end else begin
-          if SetuFlag105=3 then begin
-            if SetuFlag106>22 then begin
-              SetuFlag106 := 22;
-            end;
-            FormatHelpListFiles(14);
-            repeat
-              ConfFlag3 := 1;
-              ConfNumCount := 21823819;
-              SetuTotal := 17760265;
-              ConfTotal3Word := 32;
-              SetHelpTopic('TOGGLESM.HLP', '');                         { Select help for this screen. }
-              HelpBufPtr := @ShowContextHelp;
-              ConfFlag2 := 0;
-              SetuFlag5 := 0;
-              SetuFlag6 := 0;
-              SetuFlag7 := 0;
-              SetuFlag8 := 0;
-              SetuFlag9 := 0;
-              LastKey := PickItem(1, 22, SetuFlag106, SetuFlag36, 54, 72, 1);
-              if (SetuFlag53<>0) and (MousePress(MousFlag3, FileNum19Value, SetuFlag2, MouseKeys)<>0) then begin
-                if SetuFlag2<=26 then begin
-                  LastKey := 9;
-                end else begin
-                  if SetuFlag2<=48 then begin
-                    LastKey := 271;
-                  end else begin
-                    LastKey := 13;
-                  end;
-                end;
+            12:
+              begin
+                ColoSeleUpdateColoSele24(23, 12, SetuArea43);
               end;
-              if (LastKey=32) or (LastKey=13) then begin
-                case SetuFlag106 of
-                  1: begin
-                    ToggleOnOff(75, 1, SetuFlag71);
-                    ShowSetupGenCapture;
-                  end;
-                  2: begin
-                    ToggleOnOff(75, 2, SetuFlag72);
-                    ShowSetupGenCapture;
-                  end;
-                  3: begin
-                    ToggleOnOff(75, 3, SetuFlag73);
-                    ShowSetupGenCapture;
-                  end;
-                  4: begin
-                    ToggleOnOff(75, 4, SetuFlag86);
-                  end;
-                  6: begin
-                    ToggleOnOff(75, 6, SetuFlag53);
-                    ShowSetupGenCapture;
-                  end;
-                  7: begin
-                    ToggleOnOff(75, 7, SetuFlag61);
-                    ShowSetupGenCapture;
-                  end;
-                  9: begin
-                    ToggleOnOff(75, 9, SetuFlag54);
-                  end;
-                  10: begin
-                    ToggleOnOff(75, 10, SetuFlag66);
-                  end;
-                  11: begin
-                    ToggleOnOff(75, 11, FidoFlag10);
-                  end;
-                  12: begin
-                    if StarFlag16=3 then begin
-                      ShowDialogsConfiguration;
-                    end else begin
-                      ToggleOnOff(75, 12, InfoFlag43);
-                    end;
-                  end;
-                  13: begin
-                    ToggleOnOff(75, 13, SetuFlag91);
-                  end;
-                  14: begin
-                    ToggleOnOff(75, 14, MainFlag10);
-                  end;
-                  15: begin
-                    ToggleOnOff(75, 15, FileFlag18);
-                  end;
-                  16: begin
-                    ToggleOnOff(75, 16, SetuFlag51);
-                  end;
-                  17: begin
-                    ToggleOnOff(75, 17, SetuFlag87);
-                  end;
-                  18: begin
-                    ToggleOnOff(75, 18, SetuFlag78);
-                  end;
-                  22: begin
-                    if ConfirmChoice('Are you sure ?', 0, 0)<>0 then begin
-                      SetInfoText;
-                      ShowSetupGenCapture;
-                      DrawSetupGen;
-                      FormatHelpListFiles(14);
-                    end;
-                  end;
-                end;
-                LastKey := 0;
+            13:
+              begin
+                ColoSeleUpdateColoSele24(23, 13, SetuArea44);
               end;
-            until (LastKey=27) or (LastKey=9) or (LastKey=271) or (LastKey=331) or (LastKey=333);
+            14:
+              begin
+                ColoSeleUpdateColoSele24(23, 14, SetuArea45);
+              end;
+            15:
+              begin
+                ColoSeleUpdateColoSele24(23, 15, SetuArea46);
+              end;
+            16:
+              begin
+                ColoSeleUpdateColoSele24(23, 16, ConnArea22);
+              end;
+            17:
+              begin
+                ColoSeleUpdateColoSele24(23, 17, SetuArea47);
+              end;
+            18:
+              begin
+                ColoSeleUpdateColoSele24(23, 18, SetuArea48);
+              end;
+            19:
+              begin
+                ColoSeleUpdateColoSele24(23, 19, ConnArea23);
+              end;
+            20:
+              begin
+                ColoSeleUpdateColoSele24(23, 20, SetuArea49);
+              end;
+            21:
+              begin
+                ColoSeleUpdateColoSele24(23, 21, DownArea39);
+              end;
+            22:
+              begin
+                ColoSeleUpdateColoSele24(23, 22, SetuArea50);
+              end;
           end;
         end;
-      end;
-      if (LastKey=9) or (LastKey=333) then begin
-        inc(SetuFlag105);
-      end else begin
-        if (LastKey=271) or (LastKey=331) then begin
-          dec(SetuFlag105);
-        end;
-      end;
-      if SetuFlag105<1 then begin
-        SetuFlag105 := 3;
-      end else begin
-        if SetuFlag105>3 then begin
-          SetuFlag105 := 1;
-        end;
-      end;
-    until LastKey=27;
-    CloseWindow;
-    if XferFlag8<>0 then begin
-      ZmodFlag5 := 0;
-      SetuFlag51 := 0;
-    end;
-    if (Val13<>0) and (XferFlag8=0) then begin
-      CloseWindow;
-    end else begin
-      if (XferFlag8<>0) and (Val13=0) then begin
-        ShowTermUtil4;
-      end;
-    end;
-  end;
-  { Run setup gen. }
-  procedure RunSetupGen6;
-    { Run setup gen. }
-    procedure RunSetupGen5;
-      { Download manager settings and help. }
-      procedure ShowSetupGenDirectory;
-      begin
-        UserFlag51 := SetuFlag34;
-        WriteAt(23, 1, GetConfig(XferFlag20));
-        for FileNum19 := 1 to 3 do begin
-          WriteAt(23, FileNum19 + 1, PadRight(ExtPBufBuffer[FileNum19], 47));
-        end;
-        for FileNum19 := 1 to 16 do begin
-          WriteAt(2, FileNum19 + 5, PadRight(SetuBuf7Buffer[FileNum19], 12));
-          WriteAt(23, FileNum19 + 5, PadRight(SetuBuf8Buffer[FileNum19], 46));
-        end;
-      end;
+      { Check the keyboard input. }
+      until (LastKey = 27) or (LastKey = 9) or (LastKey = 271) or (LastKey = 331) or (LastKey = 333);
+    end
+    else if SetuArea106 = 2 then
     begin
-      OpenWindow(CentreCol - 39, 1, CentreCol + 40, 23, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Download manager ');
-      UserFlag51 := SetuFlag31;
-      ProcessWindows(21, 1, 21, 21, 179);
-      WriteAt(21, 0, chr(UserFlag3));
-      WriteAt(21, 22, chr(UserFlag4));
-      WriteColourAt(0, 5, SetuFlag31, 'Ã'+RepeatChar(196, 78)+'´');
-      WriteAt(21, 5, 'Å');
-      UserFlag51 := SetuFlag33;
-      WriteAt(2, 1, 'Default download');
-      WriteAt(2, 2, 'Download path 1');
-      WriteAt(2, 3, 'Download path 2');
-      WriteAt(2, 4, 'Download path 3');
-      ShowSetupGenDirectory;
+      if SetuArea107 > 22 then
+      begin
+        SetuArea107 := 22;
+      end;
+      LineTimeOpenLine(13);
       repeat
-        WriteColourAt(1, XferFlag20 + 1, FileFlag16, chr(FileFlag17));
-        SetHelpTopic('FILEPATH.HLP', '^hDownload manager^n');           { Select help for this screen. }
-        HelpBufPtr := @ShowContextHelp;
-        FormatHelpListFiles(16);
-        ConfFlag2 := 0;
-        SetuFlag5 := 0;
-        LastKey := PickItem(1, 21, SetuFlag108, SetuFlag36, 1, 20, 1);
-        UserFlag := 1;
-        if LastKey=13 then begin
-          case SetuFlag108 of
-            1: begin
-              WriteColourAt(1, XferFlag20 + 1, SetuFlag33, ' ');
-              ShowConfigDownload(XferFlag20);
-              WriteColourAt(23, 1, SetuFlag34, PadRight(GetConfig(XferFlag20), 45));
-              for FileNum19 := 1 to 3 do begin
-                WriteAt(23, FileNum19 + 1, PadRight(ExtPBufBuffer[FileNum19], 47));
+        ModeArea4 := 1;
+        ModeArea40Count := 21823819;
+        SetuArea15 := 17760265;
+        ModeArea42Word := 32;
+        DosUti26UpdateDosUti2611('TOGGLESM.HLP', '');
+        SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+        ModeArea3 := 0;
+        ModeArea23 := 0;
+        ModeArea25 := 0;
+        { Check the keyboard input. }
+        LastKey := DosUti26ClearDosUti26(1, 22, SetuArea107, CostArea23, 28, 46, 1);
+        if (SetuArea71 <> 0) and (SetuArea5 <> 0) then
+        begin
+          if SetuArea16 <= 26 then
+          begin
+            LastKey := 271;
+          end
+          else if SetuArea16 >= 49 then
+          begin
+            LastKey := 9;
+          end
+          else
+          begin
+            LastKey := 13;                                            { Check the keyboard input. }
+          end;
+        end;
+        if (LastKey = 32) or (LastKey = 13) then
+        begin
+          case SetuArea107 of
+            1:
+              begin
+                ColoSeleUpdateColoSele24(49, 1, SetuArea51);
+                TermKeysSetWrite(0);
               end;
-            end;
-            2..4: begin
-              repeat
-                SetuNum5 := RunWinPick4(23, SetuFlag108, SetuFlag34, SetuFlag35, 45, ExtPBufBuffer[SetuFlag108 - 1],
+            2:
+              begin
+                ColoSeleUpdateColoSele24(49, 2, PhonArea37);
+              end;
+            3:
+              begin
+                ColoSeleUpdateColoSele24(49, 3, SetuArea52);
+              end;
+            4:
+              begin
+                ColoSeleUpdateColoSele24(49, 4, SetuArea53);
+              end;
+            5:
+              begin
+                ColoSeleUpdateColoSele24(49, 5, SetuArea54);
+              end;
+            6:
+              begin
+                ColoSeleUpdateColoSele24(49, 6, SetuArea55);
+              end;
+            7:
+              begin
+                ColoSeleUpdateColoSele24(49, 7, MainArea10);
+              end;
+            8:
+              begin
+                ColoSeleUpdateColoSele24(49, 8, SetuArea56);
+              end;
+            9:
+              begin
+                ColoSeleUpdateColoSele24(49, 9, SetuArea57);
+                ShowSetupGenCapture;
+              end;
+            11:
+              begin
+                ColoSeleUpdateColoSele24(49, 11, SetuArea58);
+                ShowSetupGenCapture;
+              end;
+            12:
+              begin
+                ColoSeleUpdateColoSele24(49, 12, SetuArea59);
+                SetuArea60 := 0;
+                ColoSeleUpdateColoSele16(49, 13, CostArea22, StriMessGetStriMess27(SetuArea60));
+              end;
+            13:
+              begin
+                ColoSeleUpdateColoSele24(49, 13, SetuArea60);
+                SetuArea59 := 0;
+                ColoSeleUpdateColoSele16(49, 12, CostArea22, StriMessGetStriMess27(SetuArea59));
+              end;
+            14:
+              begin
+                ColoSeleUpdateColoSele24(49, 14, WritArea106);
+              end;
+            15:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(49, 15, SetuArea61);
+                end;
+              end;
+            16:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(49, 16, SetuArea62);
+                end;
+              end;
+            18:
+              begin
+                if DownArea6Value <> 0 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(49, 18, PbSeArea78);
+                end;
+              end;
+            19:
+              begin
+                ColoSeleUpdateColoSele24(49, 19, SetuArea63);
+              end;
+            20:
+              begin
+                if DownArea6Value <> 0 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(49, 20, SetuArea64);
+                end;
+              end;
+            21:
+              begin
+                ColoSeleUpdateColoSele24(49, 21, SetuArea65);
+              end;
+            22:
+              begin
+                ColoSeleUpdateColoSele24(49, 22, SetuArea66);
+              end;
+          end;
+          LastKey := 0;                                               { Check the keyboard input. }
+        end;
+      until (LastKey = 27) or (LastKey = 9) or (LastKey = 271) or (LastKey = 331) or (LastKey = 333);
+    end
+    else if SetuArea106 = 3 then
+    begin
+      if SetuArea107 > 22 then
+      begin
+        SetuArea107 := 22;
+      end;
+      LineTimeOpenLine(14);
+      repeat
+        ModeArea4 := 1;
+        ModeArea40Count := 21823819;
+        SetuArea15 := 17760265;
+        ModeArea42Word := 32;
+        DosUti26UpdateDosUti2611('TOGGLESM.HLP', '');
+        SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+        ModeArea3 := 0;
+        ProtArea4 := 0;
+        ModeArea22 := 0;
+        SetuArea14Value := 0;
+        { Check the keyboard input. }
+        LastKey := DosUti26ClearDosUti26(1, 22, SetuArea107, CostArea23, 54, 72, 1);
+        if (SetuArea71 <> 0) and (SetuArea5 <> 0) then
+        begin
+          if SetuArea16 <= 26 then
+          begin
+            LastKey := 9;
+          end
+          else if SetuArea16 <= 48 then
+          begin
+            LastKey := 271;
+          end
+          else
+          begin
+            LastKey := 13;                                            { Check the keyboard input. }
+          end;
+        end;
+        if (LastKey = 32) or (LastKey = 13) then
+        begin
+          case SetuArea107 of
+            1:
+              begin
+                ColoSeleUpdateColoSele24(75, 1, SetuArea67);
+                ShowSetupGenCapture;
+              end;
+            2:
+              begin
+                ColoSeleUpdateColoSele24(75, 2, SetuArea68);
+                ShowSetupGenCapture;
+              end;
+            3:
+              begin
+                ColoSeleUpdateColoSele24(75, 3, SetuArea69);
+                ShowSetupGenCapture;
+              end;
+            4:
+              begin
+                ColoSeleUpdateColoSele24(75, 4, SetuArea70);
+              end;
+            6:
+              begin
+                ColoSeleUpdateColoSele24(75, 6, SetuArea71);
+                ShowSetupGenCapture;
+              end;
+            7:
+              begin
+                ColoSeleUpdateColoSele24(75, 7, SetuArea72);
+                ShowSetupGenCapture;
+              end;
+            9:
+              begin
+                ColoSeleUpdateColoSele24(75, 9, SetuArea73);
+              end;
+            10:
+              begin
+                ColoSeleUpdateColoSele24(75, 10, SetuArea74);
+              end;
+            11:
+              begin
+                ColoSeleUpdateColoSele24(75, 11, ClosArea100);
+              end;
+            12:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(75, 12, SetuArea75);
+                end;
+              end;
+            13:
+              begin
+                ColoSeleUpdateColoSele24(75, 13, SetuArea76);
+              end;
+            14:
+              begin
+                ColoSeleUpdateColoSele24(75, 14, MainArea11);
+              end;
+            15:
+              begin
+                ColoSeleUpdateColoSele24(75, 15, ClosArea101);
+              end;
+            16:
+              begin
+                ColoSeleUpdateColoSele24(75, 16, PbSeArea79);
+              end;
+            17:
+              begin
+                ColoSeleUpdateColoSele24(75, 17, SetuArea77);
+              end;
+            18:
+              begin
+                ColoSeleUpdateColoSele24(75, 18, WritArea107);
+              end;
+            19:
+              begin
+                if SetuArea7 = 139 then
+                begin
+                  DialogsUpdateMenu;
+                end
+                else
+                begin
+                  ColoSeleUpdateColoSele24(75, 19, SetuArea78);
+                end;
+              end;
+            20:
+              begin
+                ColoSeleUpdateColoSele24(75, 20, SetuArea79);
+              end;
+            22:
+              begin
+                if DialogsGetDialogs11('Are you sure ?', 0, 0) <> 0 then
+                begin
+                  PbServUpdatePbServ3;
+                  ShowSetupGenCapture;
+                  SetupGenUpdateSetupGen14;
+                end;
+                LineTimeOpenLine(14);
+              end;
+          end;
+          LastKey := 0;                                               { Check the keyboard input. }
+        end;
+      until (LastKey = 27) or (LastKey = 9) or (LastKey = 271) or (LastKey = 331) or (LastKey = 333);
+    end;
+    if (LastKey = 9) or (LastKey = 333) then
+    begin
+      Inc(SetuArea106);
+    end
+    else if (LastKey = 271) or (LastKey = 331) then
+    begin
+      Dec(SetuArea106);
+    end;
+    if SetuArea106 < 1 then
+    begin
+      SetuArea106 := 3;
+    end
+    else if SetuArea106 > 3 then
+    begin
+      SetuArea106 := 1;
+    end;
+  until LastKey = 27;                                                 { Check the keyboard input. }
+  ColoSeleUpdateColoSele28;
+  if FileArea45 <> 0 then
+  begin
+    FileArea42Value := 0;
+    PbSeArea79 := 0;
+  end;
+  if (Value <> 0) and (FileArea45 = 0) then
+  begin
+    ColoSeleUpdateColoSele28;
+  end
+  else if (FileArea45 <> 0) and (Value = 0) then
+  begin
+    ColoSeleUpdateColoSele30;
+  end;
+end;
+
+{$F+}
+procedure SetupGenUpdateSetupGen17;
+  {$F+}
+  procedure SetupGenUpdateSetupGen16;
+    {$F+}
+    procedure SetupGenUpdateDownload;
+    begin
+      ColoSeleUpdateColoSele30;
+      WriteMemory(2, 5, 60, 14, CostArea20, CostArea21, 3, 1, HostArea15, ' Download paths ');
+      CostArea99 := CostArea20;
+      ColoSeleUpdateColoSele14(5, 0, Chr(CostArea3));
+      ColoSeleUpdateColoSele14(5, 9, Chr(CostArea4));
+      ColoSeleUpdateColoSele11(5, 1, 5, 8, CostArea5);
+      CostArea99 := CostArea21;
+      for WritArea38Index := 1 to 8 do
+      begin
+        ColoSeleUpdateColoSele16(3, WritArea38Value, ModeArea44, StriMessGetStriMess2(WritArea38));
+        ColoSeleUpdateColoSele16(7, WritArea38Value, CostArea22, DownArea40View[WritArea38]);
+      end;
+      repeat
+        if SetuArea82 > 0 then
+        begin
+          ColoSeleUpdateColoSele16(1, SetuArea82, ModeArea44, Chr(ClosArea99));
+        end;
+        for WritArea38Index := 1 to 8 do
+        begin
+          ModeArea26View[WritArea38] := WritArea38 + 48;
+          LineArea2 := 'Download directories, that can be selected for each phone entry';
+        end;
+        DosUti26UpdateDosUti2611('FILEPATH.HLP', '^hDownload manager^n');
+        SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+        { Check the keyboard input. }
+        LastKey := DosUti26ClearDosUti26(1, 8, ClosArea71, CostArea23, 1, 4, 0);
+        if LastKey = 13 then
+        begin
+          repeat
+            CostArea := 1;
+            SetuArea9 := DosUti26GetDosUti2611(7, ClosArea71, CostArea22, SetuArea17, 45, DownArea40View[ClosArea71],
   AllCharsView-ModemCharsView);
-                ExtPBufBuffer[SetuFlag108 - 1] := AddBackslash(TrimChars(ExtPBufBuffer[SetuFlag108 - 1], [32]));
-              until TermUIFindFileDirectory(ExtPBufBuffer[SetuFlag108 - 1])<>0;
-              if SetuFlag108=2 then begin
-                if SetuFlag92=0 then begin
-                  SetuFlag92View := ModeArea13;
-                end;
-                if SetuFlag93=0 then begin
-                  SetuFlag93View := ModeArea13;
-                end;
-              end;
-              for FileNum19 := 1 to 3 do begin
-                WriteAt(23, FileNum19 + 1, PadRight(ExtPBufBuffer[FileNum19], 47));
-              end;
+            CostArea := 0;
+            DownArea40View[ClosArea71] := StriMessGetStriMess23(StriMessGetStriMess12(DownArea40View[ClosArea71], [32]));
+            ColoSeleUpdateColoSele16(7, ClosArea71, CostArea22, DownArea40View[ClosArea71]);
+          until TermScrFindDirectory(DownArea40View[ClosArea71]) <> 0;
+        end;
+      until LastKey = 27;                                             { Check the keyboard input. }
+      LastKey := 0;
+      ColoSeleUpdateColoSele28;
+      ColoSeleUpdateColoSele31;
+    end;
+
+    {$F+}
+    procedure ShowSetupGenDirectory;
+    begin
+      CostArea99 := CostArea22;
+      ColoSeleUpdateColoSele14(23, 1, ModemEdGetModemEd2(SetuArea82));
+      for WritArea38Index := 1 to 19 do
+      begin
+        ColoSeleUpdateColoSele14(2, WritArea38 + 3, StriMessClearStriMess(SetuArea80View[WritArea38], 12));
+        ColoSeleUpdateColoSele14(23, WritArea38 + 3, StriMessClearStriMess(SetuArea81View2[WritArea38], 46));
+      end;
+    end;
+
+  begin
+    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 24, CostArea20, CostArea21, 3, 0, HostArea15, ' Download manager ');
+    CostArea99 := CostArea20;
+    ColoSeleUpdateColoSele11(21, 1, 21, 22, CostArea5);
+    ColoSeleUpdateColoSele14(21, 0, Chr(CostArea3));
+    ColoSeleUpdateColoSele14(21, 23, Chr(CostArea4));
+    ColoSeleUpdateColoSele16(0, 3, CostArea20, Chr(CostArea6)+ClearStriMess(InfoArea, 78)+Chr(CostArea7));
+    ColoSeleUpdateColoSele14(21, 3, Chr(SetupTabValue));
+    CostArea99 := CostArea21;
+    TermKeysUpdateTermKeys16(2, 1, 'D', 'Default download');
+    TermKeysUpdateTermKeys16(2, 2, 'O', 'Download paths');
+    ShowSetupGenDirectory;
+    repeat
+      LogCArea2Text := 'DO';
+      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
+      DosUti26UpdateDosUti2611('FILEPATH.HLP', '^hDownload manager^n');
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      LineTimeOpenLine(16);
+      ModeArea3 := 0;
+      ModeArea19 := 0;
+      LastKey := DosUti26ClearDosUti26(1, 22, SetuArea109, CostArea23, 1, 20, 1);
+      CostArea := 1;
+      if LastKey = 13 then
+      begin
+        case SetuArea109 of
+          1:
+            begin
+              ColoSeleUpdateColoSele16(1, SetuArea82 + 1, CostArea21, ' ');
+              ModemEdUpdateDownload(SetuArea82);
+              FileArea51 := SetuArea82;
+              ColoSeleUpdateColoSele16(23, 1, CostArea22, StriMessClearStriMess(ModemEdGetModemEd2(SetuArea82), 45));
             end;
-            6..21: begin
-              SetuNum5 := GetTermEng3(2, SetuFlag108, 12, Slot52[SetuFlag108 - 5].v);
-              if SetuNum5=13 then begin
+          2:
+            begin
+              SetupGenUpdateDownload;
+            end;
+          4..22:
+            begin
+              SetuArea9 := WritReseGetWritRese2(2, SetuArea109, 12, SetuArea80View2[SetuArea109 - 3].v);
+              if SetuArea9 = 13 then
+              begin
                 repeat
-                  SetuNum5 := RunWinPick4(23, SetuFlag108, SetuFlag34, SetuFlag35, 45, Slot36[SetuFlag108 - 5].v,
-  AllCharsView-ModemCharsView);
-                  Slot36[SetuFlag108 - 5].v := AddBackslash(TrimChars(SetuBuf8Buffer[SetuFlag108 - 5], [32]));
-                  WriteAt(23, SetuFlag108, PadRight(SetuBuf8Buffer[SetuFlag108 - 5], 47));
-                until TermUIFindFileDirectory(SetuBuf8Buffer[SetuFlag108 - 5])<>0;
+                  SetuArea9 := DosUti26GetDosUti2611(23, SetuArea109, CostArea22, SetuArea17, 45,
+  SetuArea81View[SetuArea109 - 3].v,
+AllCharsView-ModemCharsView);
+                  SetuArea81View[SetuArea109 - 3].v := StriMessGetStriMess23(StriMessGetStriMess12(
+  SetuArea81View2[SetuArea109 -
+3], [32]));
+                  ColoSeleUpdateColoSele14(23, SetuArea109, StriMessClearStriMess(SetuArea81View2[SetuArea109 - 3], 47));
+                until TermScrFindDirectory(SetuArea81View2[SetuArea109 - 3]) <> 0;
               end;
-              if (SetuFlag108=6) and (ConfirmChoice('Change all wildcard paths to same', 0, 0)<>0) then begin
-                for FileNum19 := 2 to 16 do begin
-                  Slot36[FileNum19].v := SetuBuf9Text;
+              if (SetuArea109 = 4) and (DialogsGetDialogs11('Change all wildcard paths to same', 0, 0) <> 0) then
+              begin
+                for WritArea38Index := 2 to 19 do
+                begin
+                  SetuArea81View[WritArea38].v := PbSeArea116;
                 end;
                 ShowSetupGenDirectory;
               end;
             end;
-          end;
-          LastKey := 0;
         end;
-      until LastKey=27;
-      UserFlag := 0;
-      LastKey := 0;
-      CloseWindow;
-    end;
+        LastKey := 0;                                                 { Check the keyboard input. }
+      end;
+    until LastKey = 27;
+    CostArea := 0;
+    LastKey := 0;
+    ColoSeleUpdateColoSele28;
+  end;
+
+  {$F+}
+  procedure SetupGenUpdateDirectory;
+  var
+    Value2: Byte;
   begin
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 23, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Filenames and paths ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(26, 1, 26, 21, 179);
-    WriteAt(26, 0, chr(UserFlag3));
-    WriteAt(26, 22, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Download manager');
-    WriteAt(2, 2, 'Upload directory');
-    WriteAt(2, 3, 'Script directory');
-    WriteAt(2, 4, 'Translation file');
-    WriteAt(2, 5, 'Phonebook directory');
-    WriteAt(2, 6, 'Capture directory');
-    WriteAt(2, 7, 'Capture file');
-    WriteAt(2, 8, 'Log file');
-    WriteAt(2, 9, 'Editor filename');
-    WriteAt(2, 10, 'Line command');
-    WriteAt(2, 11, 'Viewer filename');
-    WriteAt(2, 12, 'Protocol directory');
-    WriteAt(2, 13, 'Shell directory');
-    WriteAt(2, 14, 'Swap file');
-    WriteAt(2, 15, 'Utility directory');
-    WriteAt(2, 16, 'Manual directory');
-    WriteAt(2, 17, 'Run after download');
-    WriteAt(2, 18, 'Run after upload');
-    WriteAt(2, 19, 'QWK reply files');
-    WriteAt(2, 20, 'Semaphore directory');
-    WriteAt(2, 21, 'Exit file');
-    WriteAt(36, 4, '.XLT');
-    WriteAt(36, 7, '.CAP');
-    UserFlag51 := SetuFlag34;
-    WriteAt(28, 2, FileFlag19View);
-    WriteAt(28, 3, SetuArea);
-    WriteAt(28, 4, SetuFlag96Text);
-    WriteAt(28, 5, PhonArea2);
-    WriteAt(28, 6, SetuArea2);
-    WriteAt(28, 7, SetuArea10);
-    WriteAt(28, 8, DialArea31);
-    WriteAt(28, 9, InfoArea54);
-    WriteAt(28, 10, InfoFlag45View);
-    WriteAt(28, 11, InfoArea55);
-    WriteAt(28, 12, ExtPArea);
-    WriteAt(28, 13, SetuArea3);
-    WriteAt(28, 14, SetuArea4);
-    WriteAt(28, 15, UtilFlag6View);
-    WriteAt(28, 16, HelpFlag4View);
-    WriteAt(28, 17, SetuFlag94Text);
-    WriteAt(28, 18, SetuFlag95Text);
-    WriteAt(28, 19, SetuArea7);
-    WriteAt(42, 19, SetuArea8Text);
-    WriteAt(56, 19, SetuArea9Text);
-    WriteAt(28, 20, SetuArea5);
-    WriteAt(28, 21, SetuArea6);
+    CostArea := 0;
+    WriteMemory(CentreCol - 37, 18, CentreCol + 37, 22, CostArea20, CostArea21, 3, 1, HostArea15, ' Filelist manager ');
+    CostArea99 := CostArea20;
+    ColoSeleUpdateColoSele11(22, 1, 22, 3, CostArea5);
+    ColoSeleUpdateColoSele14(22, 0, Chr(CostArea3));
+    ColoSeleUpdateColoSele14(22, 4, Chr(CostArea4));
+    CostArea99 := CostArea21;
+    ColoSeleUpdateColoSele14(2, 1, 'Filelists directory');
+    ColoSeleUpdateColoSele14(2, 2, 'Pack command');
+    ColoSeleUpdateColoSele14(2, 3, 'Unpack command');
+    ColoSeleUpdateColoSele10(2, 1, 2, 3, ModeArea44);
+    ColoSeleUpdateColoSele16(24, 1, CostArea22, ClosArea105);
+    ColoSeleUpdateColoSele14(24, 2, SetuArea100);
+    ColoSeleUpdateColoSele14(24, 3, SetuArea101);
+    Value2 := 1;
     repeat
-      SetHelpTopic('FILEPATH.HLP', '');                                 { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      FormatHelpListFiles(15);
-      ConfFlag3 := 1;
-      ConfNum := 339;
-      LastKey := PickItem(1, 21, SetuFlag107, SetuFlag36, 1, 25, 1);
-      UserFlag := 1;
-      if ((LastKey=13) and (LastKey<>339)) or ((LastKey=339) and (SetuFlag107=4)) then begin
-        case SetuFlag107 of
-          1: begin
-            RunSetupGen5;
-          end;
-          2: begin
-            repeat
-              SetuNum5 := RunWinPick4(28, 2, SetuFlag34, SetuFlag35, 45, FileFlag19View, AllCharsView-ModemCharsView);
-              FileFlag19View := AddBackslash(TrimChars(FileFlag19View, [32]));
-              WriteAt(28, 2, PadRight(FileFlag19View, 47));
-            until TermUIFindFileDirectory(FileFlag19View)<>0;
-          end;
-          3: begin
-            repeat
-              SetuNum5 := RunWinPick4(28, 3, SetuFlag34, SetuFlag35, 45, SetuArea, AllCharsView-ModemCharsView);
-              SetuArea := AddBackslash(TrimChars(SetuArea, [32]));
-              WriteAt(28, 3, PadRight(SetuArea, 47));
-            until TermUIFindFileDirectory(SetuArea)<>0;
-          end;
-          4: begin
-            if LastKey=339 then begin
-              SetuFlag96 := 0;
-            end else begin
-              TermUIWriteBlock(SetuFlag96);
-            end;
-            UIArea3 := SetuFlag96Text;
-            UserFlag51 := SetuFlag34;
-            WriteAt(28, 4, PadRight(SetuFlag96Text, 8));
-          end;
-          5: begin
-            if ReportTermUtilPassword(2)<>0 then begin
+      LogCArea2Text := 'FPU';
+      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
+      DosUti26UpdateDosUti2611('FILEPATH.HLP', '^hFilelist manager^n');
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      LineArea := 'Location of your filelists, !WARNING! must be seperate directory';
+      LineArea2 := 'Command to pack your filelist directory';
+      LineArea3 := 'Command to unpack your filelist directory';
+      LastKey := DosUti26ClearDosUti26(1, 3, Value2, CostArea23, 1, 21, 1);
+      if LastKey = 13 then
+      begin
+        case Value2 of
+          1:
+            begin
               repeat
-                SetuNum5 := RunWinPick4(28, 5, SetuFlag34, SetuFlag35, 45, PhonArea2, AllCharsView-ModemCharsView);
-                PhonArea2 := AddBackslash(TrimChars(PhonArea2, [32]));
-                WriteAt(28, 5, PadRight(PhonArea2, 47));
-              until TermUIFindFileDirectory(PhonArea2)<>0;
+                repeat
+                  repeat
+                    CostArea := 1;
+                    SetuArea9 := DosUti26GetDosUti2611(24, 1, CostArea22, SetuArea17, 45, ClosArea105,
+  AllCharsView-ModemCharsView);
+                    ClosArea105 := StriMessGetStriMess23(StriMessGetStriMess12(ClosArea105, [32]));
+                    ColoSeleUpdateColoSele14(24, 1, StriMessClearStriMess(ClosArea105, 47));
+                    CostArea := 0;
+                  until TermScrFindDirectory(ClosArea105) <> 0;
+                until FExpand(ClosArea105)<>FExpand(PhonArea18Text);
+              until ClosArea105Value > 3;
+            end;
+          2:
+            begin
+              SetuArea9 := WritReseGetWritRese2(24, 2, 29, SetuArea100);
+            end;
+          3:
+            begin
+              SetuArea9 := WritReseGetWritRese2(24, 3, 29, SetuArea101);
+            end;
+        end;
+        LastKey := 0;                                                 { Check the keyboard input. }
+      end;
+    until LastKey = 27;
+    LastKey := 0;
+    ColoSeleUpdateColoSele28;
+    CostArea := 1;
+  end;
+
+begin
+  WriteMemory(CentreCol - 39, 1, CentreCol + 40, 24, CostArea20, CostArea21, 3, 0, HostArea15, ' Filenames and paths ');
+  CostArea99 := CostArea20;
+  ColoSeleUpdateColoSele11(26, 1, 26, 22, CostArea5);
+  ColoSeleUpdateColoSele14(26, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(26, 23, Chr(CostArea4));
+  CostArea99 := CostArea21;
+  TermKeysUpdateTermKeys16(2, 1, 'D', 'Download manager');
+  TermKeysUpdateTermKeys16(2, 2, 'U', 'Upload directory');
+  TermKeysUpdateTermKeys16(2, 3, 'S', 'Script directory');
+  TermKeysUpdateTermKeys16(2, 4, 'T', 'Translation file');
+  TermKeysUpdateTermKeys16(2, 5, 'P', 'Phonebook directory');
+  TermKeysUpdateTermKeys16(2, 6, 'C', 'Capture directory');
+  TermKeysUpdateTermKeys16(2, 7, 'F', 'Capture file');
+  TermKeysUpdateTermKeys16(2, 8, 'L', 'Log file');
+  TermKeysUpdateTermKeys16(2, 9, 'E', 'Editor filename');
+  TermKeysUpdateTermKeys16(2, 10, 'I', 'Line command');
+  TermKeysUpdateTermKeys16(2, 11, 'V', 'Viewer filename');
+  TermKeysUpdateTermKeys16(2, 12, 'R', 'Protocol directory');
+  TermKeysUpdateTermKeys16(2, 13, 'H', 'Shell directory');
+  TermKeysUpdateTermKeys16(2, 14, 'W', 'Swap file');
+  TermKeysUpdateTermKeys16(2, 15, 'Y', 'Utility directory');
+  TermKeysUpdateTermKeys16(2, 16, 'M', 'Manual directory');
+  TermKeysUpdateTermKeys16(2, 17, 'N', 'Run after download');
+  TermKeysUpdateTermKeys16(2, 18, 'O', 'Run after upload');
+  TermKeysUpdateTermKeys16(2, 19, 'Q', 'QWK reply files');
+  TermKeysUpdateTermKeys16(2, 20, 'A', 'Semaphore directory');
+  TermKeysUpdateTermKeys16(2, 21, 'X', 'Exit file');
+  TermKeysUpdateTermKeys16(2, 22, 'G', 'Filelist manager');
+  ColoSeleUpdateColoSele14(36, 4, '.XLT');
+  ColoSeleUpdateColoSele14(36, 7, '.CAP');
+  CostArea99 := CostArea22;
+  ColoSeleUpdateColoSele14(28, 2, SetuArea83Text);
+  ColoSeleUpdateColoSele14(28, 3, SeleArea2);
+  ColoSeleUpdateColoSele14(28, 4, SetuArea99);
+  ColoSeleUpdateColoSele14(28, 5, PbFiArea19);
+  ColoSeleUpdateColoSele14(28, 6, SetuArea84);
+  ColoSeleUpdateColoSele14(28, 7, SetuArea98);
+  ColoSeleUpdateColoSele14(28, 8, WritArea108);
+  ColoSeleUpdateColoSele14(28, 9, PbSeArea127);
+  ColoSeleUpdateColoSele14(28, 10, PbSeArea128);
+  ColoSeleUpdateColoSele14(28, 11, DialArea27);
+  ColoSeleUpdateColoSele14(28, 12, DownArea42);
+  ColoSeleUpdateColoSele14(28, 13, SetuArea85);
+  ColoSeleUpdateColoSele14(28, 14, SetuArea86);
+  ColoSeleUpdateColoSele14(28, 15, KeysArea30Text);
+  ColoSeleUpdateColoSele14(28, 16, SetuArea87Text);
+  ColoSeleUpdateColoSele14(28, 17, SetuArea90);
+  ColoSeleUpdateColoSele14(28, 18, SetuArea91);
+  ColoSeleUpdateColoSele14(28, 19, SetuArea94);
+  ColoSeleUpdateColoSele14(41, 19, SetuArea95);
+  ColoSeleUpdateColoSele14(54, 19, SetuArea96);
+  ColoSeleUpdateColoSele14(67, 19, SetuArea97);
+  ColoSeleUpdateColoSele14(28, 20, SetuArea92);
+  ColoSeleUpdateColoSele14(28, 21, SetuArea93);
+  repeat
+    LogCArea2Text := 'DUSTPCFLEIVRHWYMNOQAXG';
+    Move(CostArea8, CostArea9, LogCArea2);                            { Copy the data to the destination. }
+    DosUti26UpdateDosUti2611('FILEPATH.HLP', '');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    LineTimeOpenLine(15);
+    ModeArea4 := 1;
+    ModeArea40 := 339;
+    LastKey := DosUti26ClearDosUti26(1, 22, SetuArea108, CostArea23, 1, 25, 1);
+    CostArea := 1;
+    if (LastKey = 13) and (LastKey <> 339) or (LastKey = 339) and (SetuArea108 = 4) then
+    begin
+      case SetuArea108 of
+        1:
+          begin
+            SetupGenUpdateSetupGen16;
+          end;
+        2:
+          begin
+            repeat
+              SetuArea9 := DosUti26GetDosUti2611(28, 2, CostArea22, SetuArea17, 45, SetuArea83View,
+  AllCharsView-ModemCharsView);
+              SetuArea83View := StriMessGetStriMess23(StriMessGetStriMess12(SetuArea83Text, [32]));
+              ColoSeleUpdateColoSele14(28, 2, StriMessClearStriMess(SetuArea83Text, 47));
+            until TermScrFindDirectory(SetuArea83Text) <> 0;
+          end;
+        3:
+          begin
+            repeat
+              SetuArea9 := DosUti26GetDosUti2611(28, 3, CostArea22, SetuArea17, 45, SeleArea2,
+  AllCharsView-ModemCharsView);
+              SeleArea2 := StriMessGetStriMess23(StriMessGetStriMess12(SeleArea2, [32]));
+              ColoSeleUpdateColoSele14(28, 3, StriMessClearStriMess(SeleArea2, 47));
+            until TermScrFindDirectory(SeleArea2) <> 0;
+          end;
+        4:
+          begin
+            if LastKey = 339 then                                     { Check the keyboard input. }
+            begin
+              SetuArea99Value := 0;
+            end
+            else
+            begin
+              TermScrWriteClose(SetuArea99Value);
+            end;
+            InfoArea5View := SetuArea99;
+            CostArea99 := CostArea22;
+            ColoSeleUpdateColoSele14(28, 4, StriMessClearStriMess(SetuArea99, 8));
+          end;
+        5:
+          begin
+            if TermKeysGetTermKeys2(2) <> 0 then
+            begin
+              repeat
+                SetuArea9 := DosUti26GetDosUti2611(28, 5, CostArea22, SetuArea17, 45, PbFiArea19,
+  AllCharsView-ModemCharsView);
+                PbFiArea19 := StriMessGetStriMess23(StriMessGetStriMess12(PbFiArea19, [32]));
+                ColoSeleUpdateColoSele14(28, 5, StriMessClearStriMess(PbFiArea19, 47));
+              until TermScrFindDirectory(PbFiArea19) <> 0;
             end;
           end;
-          6: begin
+        6:
+          begin
             repeat
-              SetuNum5 := RunWinPick4(28, 6, SetuFlag34, SetuFlag35, 45, SetuArea2, AllCharsView-ModemCharsView);
-              SetuArea2 := AddBackslash(TrimChars(SetuArea2, [32]));
-              WriteAt(28, 6, PadRight(SetuArea2, 47));
-            until TermUIFindFileDirectory(SetuArea2)<>0;
+              SetuArea9 := DosUti26GetDosUti2611(28, 6, CostArea22, SetuArea17, 45, SetuArea84,
+  AllCharsView-ModemCharsView);
+              SetuArea84 := StriMessGetStriMess23(StriMessGetStriMess12(SetuArea84, [32]));
+              ColoSeleUpdateColoSele14(28, 6, StriMessClearStriMess(SetuArea84, 47));
+            until TermScrFindDirectory(SetuArea84) <> 0;
           end;
-          7: begin
-            SetuNum5 := GetTermEng3(28, 7, 8, SetuArea10);
+        7:
+          begin
+            SetuArea9 := WritReseGetWritRese2(28, 7, 8, SetuArea98);
           end;
-          8: begin
-            SetuNum5 := GetTermEng3(28, 8, 45, DialArea31);
+        8:
+          begin
+            SetuArea9 := WritReseGetWritRese2(28, 8, 45, WritArea108);
           end;
-          9: begin
-            SetuNum5 := GetTermEng3(28, 9, 46, InfoArea54);
-            ImpoFlag7Text := WordAt(InfoArea54, 1);
-            if GetStrUtil8([58, 92], ImpoFlag7Text)=0 then begin
-              ImpoFlag7Text := fsearch(NamePart(ImpoFlag7Text), getenv('PATH'));
-              if ImpoFlag7=0 then begin
-                ShowErrorMessage('Not in PATH', 1);
+        9:
+          begin
+            if DialogsGetDialogs11('Select predefined editor', 0, 1) <> 0 then
+            begin
+              UpdatePbServ;
+              ColoSeleUpdateColoSele16(28, 9, CostArea22, StriMessClearStriMess(PbSeArea127, 46));
+            end
+            else
+            begin
+              CostArea := 0;
+              SetuArea9 := WritReseGetWritRese2(28, 9, 46, PbSeArea127);
+              CostArea := 1;
+              LogCArea2Text := StriMessGetStriMess29(PbSeArea127, 1);
+              if StriMessGetStriMess15([58, 92], LogCArea2Text) = 0 then
+              begin
+                LogCArea2Text := FSearch(ClosRe10GetClosRe10(LogCArea2Text), GetEnv('PATH'));
+                if LogCArea2 = 0 then
+                begin
+                  TermKeysUpdateTermKeys8('Not in PATH', 1);
+                end;
               end;
             end;
           end;
-          10: begin
-            SetuNum5 := GetTermEng3(28, 10, 20, InfoFlag45View);
+        10:
+          begin
+            CostArea := 0;
+            SetuArea9 := WritReseGetWritRese2(28, 10, 20, PbSeArea128View);
+            CostArea := 1;
           end;
-          11: begin
-            SetuNum5 := GetTermEng3(28, 11, 46, InfoArea55);
+        11:
+          begin
+            CostArea := 0;
+            SetuArea9 := WritReseGetWritRese2(28, 11, 46, DialArea27);
+            CostArea := 1;
           end;
-          12: begin
+        12:
+          begin
             repeat
-              SetuNum5 := RunWinPick4(28, 12, SetuFlag34, SetuFlag35, 45, ExtPArea, AllCharsView-ModemCharsView);
-              ExtPArea := AddBackslash(TrimChars(ExtPArea, [32]));
-              WriteAt(28, 12, PadRight(ExtPArea, 47));
-            until TermUIFindFileDirectory(ExtPArea)<>0;
+              SetuArea9 := DosUti26GetDosUti2611(28, 12, CostArea22, SetuArea17, 45, DownArea42,
+  AllCharsView-ModemCharsView);
+              DownArea42 := StriMessGetStriMess23(StriMessGetStriMess12(DownArea42, [32]));
+              ColoSeleUpdateColoSele14(28, 12, StriMessClearStriMess(DownArea42, 47));
+            until TermScrFindDirectory(DownArea42) <> 0;
           end;
-          13: begin
+        13:
+          begin
             repeat
-              SetuNum5 := RunWinPick4(28, 13, SetuFlag34, SetuFlag35, 45, SetuArea3, AllCharsView-ModemCharsView);
-              SetuArea3 := AddBackslash(TrimChars(SetuArea3, [32]));
-              WriteAt(28, 13, PadRight(SetuArea3, 47));
-            until TermUIFindFileDirectory(SetuArea3)<>0;
+              SetuArea9 := DosUti26GetDosUti2611(28, 13, CostArea22, SetuArea17, 45, SetuArea85,
+  AllCharsView-ModemCharsView);
+              SetuArea85 := StriMessGetStriMess23(StriMessGetStriMess12(SetuArea85, [32]));
+              ColoSeleUpdateColoSele14(28, 13, StriMessClearStriMess(SetuArea85, 47));
+            until TermScrFindDirectory(SetuArea85) <> 0;
           end;
-          14: begin
-            SetuNum5 := RunWinPick4(28, 14, SetuFlag34, SetuFlag35, 45, SetuArea4, AllCharsView-ModemCharsView);
+        14:
+          begin
+            SetuArea9 := DosUti26GetDosUti2611(28, 14, CostArea22, SetuArea17, 45, SetuArea86,
+  AllCharsView-ModemCharsView);
           end;
-          15: begin
+        15:
+          begin
             repeat
-              SetuNum5 := RunWinPick4(28, 15, SetuFlag34, SetuFlag35, 45, UtilFlag6View, AllCharsView-ModemCharsView);
-              UtilFlag6View := AddBackslash(TrimChars(UtilFlag6View, [32]));
-              WriteAt(28, 15, PadRight(UtilFlag6View, 47));
-            until TermUIFindFileDirectory(UtilFlag6View)<>0;
+              SetuArea9 := DosUti26GetDosUti2611(28, 15, CostArea22, SetuArea17, 45, KeysArea30View,
+  AllCharsView-ModemCharsView);
+              KeysArea30View := StriMessGetStriMess23(StriMessGetStriMess12(KeysArea30Text, [32]));
+              ColoSeleUpdateColoSele14(28, 15, StriMessClearStriMess(KeysArea30Text, 47));
+            until TermScrFindDirectory(KeysArea30Text) <> 0;
           end;
-          16: begin
-            repeat
-              SetuNum5 := RunWinPick4(28, 16, SetuFlag34, SetuFlag35, 45, HelpFlag4View, AllCharsView-ModemCharsView);
-              HelpFlag4View := AddBackslash(TrimChars(HelpFlag4View, [32]));
-              WriteAt(28, 16, PadRight(HelpFlag4View, 47));
-            until TermUIFindFileDirectory(HelpFlag4View)<>0;
-          end;
-          17: begin
-            SetuNum5 := GetTermEng3(28, 17, 46, SetuFlag94View);
-          end;
-          18: begin
-            SetuNum5 := GetTermEng3(28, 18, 46, SetuFlag95View);
-          end;
-          19: begin
-            SetuNum5 := GetTermEng3(28, 19, 12, SetuArea7);
-            if SetuNum5=13 then begin
-              SetuNum5 := GetTermEng3(42, 19, 12, SetuArea8);
+        16:
+          begin
+            WritArea38 := DialogsGetDialogs12('Change manual directory          ', 'Search TLAN_???\ paths and select',
+'Enter manual path manually', 0, 1);
+            if WritArea38 = 1 then
+            begin
+              ClearSelect;
+              ColoSeleUpdateColoSele16(28, 16, CostArea22, StriMessClearStriMess(SetuArea87Text, 46));
+            end
+            else
+            begin
+              repeat
+                SetuArea9 := DosUti26GetDosUti2611(28, 16, CostArea22, SetuArea17, 45, SetuArea87View,
+  AllCharsView-ModemCharsView);
+                SetuArea87View := StriMessGetStriMess23(StriMessGetStriMess12(SetuArea87Text, [32]));
+                ColoSeleUpdateColoSele14(28, 16, StriMessClearStriMess(SetuArea87Text, 47));
+              until TermScrFindDirectory(SetuArea87Text) <> 0;
             end;
-            if SetuNum5=13 then begin
-              SetuNum5 := GetTermEng3(56, 19, 12, SetuArea9);
+          end;
+        17:
+          begin
+            CostArea := 0;
+            SetuArea9 := WritReseGetWritRese2(28, 17, 46, SetuArea90);
+            CostArea := 1;
+          end;
+        18:
+          begin
+            CostArea := 0;
+            SetuArea9 := WritReseGetWritRese2(28, 18, 46, SetuArea91);
+            CostArea := 1;
+          end;
+        19:
+          begin
+            SetuArea9 := WritReseGetWritRese2(28, 19, 12, SetuArea94);
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := WritReseGetWritRese2(41, 19, 12, SetuArea95);
+            end;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := WritReseGetWritRese2(54, 19, 12, SetuArea96);
+            end;
+            if SetuArea9 = 13 then
+            begin
+              SetuArea9 := WritReseGetWritRese2(67, 19, 12, SetuArea97);
             end;
           end;
-          20: begin
+        20:
+          begin
             repeat
-              SetuNum5 := RunWinPick4(28, 20, SetuFlag34, SetuFlag35, 45, SetuArea5, AllCharsView-ModemCharsView);
-              SetuArea5 := AddBackslash(TrimChars(SetuArea5, [32]));
-              WriteAt(28, 20, PadRight(SetuArea5, 47));
-            until TermUIFindFileDirectory(SetuArea5)<>0;
+              SetuArea9 := DosUti26GetDosUti2611(28, 20, CostArea22, SetuArea17, 45, SetuArea92,
+  AllCharsView-ModemCharsView);
+              SetuArea92 := StriMessGetStriMess23(StriMessGetStriMess12(SetuArea92, [32]));
+              ColoSeleUpdateColoSele14(28, 20, StriMessClearStriMess(SetuArea92, 47));
+            until TermScrFindDirectory(SetuArea92) <> 0;
           end;
-          21: begin
-            if SetuArea6Value=0 then begin
-              SetuArea6 := 'TER-EXIT.NOW';
+        21:
+          begin
+            if SetuArea93Value = 0 then
+            begin
+              SetuArea93 := 'TER-EXIT.NOW';
             end;
-            SetuNum5 := GetTermEng3(28, 21, 12, SetuArea6);
+            SetuArea9 := WritReseGetWritRese2(28, 21, 12, SetuArea93);
           end;
-        end;
-        LastKey := 0;
+        22:
+          begin
+            SetupGenUpdateDirectory;
+          end;
       end;
-    until LastKey=27;
-    UserFlag := 0;
-    CloseWindow;
-  end;
-begin
-  SetWindows3;
-  DrawInfoTextTerminal(1);
-  if StarFlag16=7 then begin
-    FileNum19 := 15;
-  end else begin
-    FileNum19 := CentreCol;
-  end;
-  OpenWindow(FileNum19 - 13, 6, FileNum19 + 14, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Change configuration ');
-  UserFlag51 := SetuFlag33;
-  WriteAt(2, 1, 'Screen and colors');
-  WriteAt(2, 2, 'Communications setup');
-  WriteAt(2, 3, 'General options');
-  WriteAt(2, 4, 'Toggles');
-  WriteAt(2, 5, 'Modem and dialing');
-  WriteAt(2, 6, 'Filenames and paths');
-  WriteAt(2, 7, 'Protocol options');
-  WriteAt(2, 8, 'Emulation/keyboard setup');
-  WriteAt(2, 9, 'Host settings');
-  WriteAt(2, 10, 'Login strings/scripts');
-  WriteAt(2, 11, 'Users/IEMSI/Security');
-  WriteAt(2, 12, 'Point system');
-  WriteAt(2, 13, 'Cost management');
-  WriteAt(2, 14, 'Registration info');
-  WriteAt(2, 15, 'Write setup to disk');
-  ColourRect(2, 1, 2, 11, FileFlag16);
-  PutCellAttr(5, 12, FileFlag16);
-  PutCellAttr(8, 13, FileFlag16);
-  PutCellAttr(2, 14, FileFlag16);
-  PutCellAttr(2, 15, FileFlag16);
-  Num6 := 0;
-  repeat
-    SetHelpTopic('MAINCONF.HLP', '');                                   { Select help for this screen. }
-    HelpBufPtr := @ShowContextHelp;
-    FormatHelpListFiles(0);
-    ImpoFlag7Text := 'SCGTMFPEHLUNARW';
-    for FileNum19 := 1 to 15 do begin
-      ConfFlag14Buffer[FileNum19] := ImpoFlag7Buffer[FileNum19];
+      LastKey := 0;                                                   { Check the keyboard input. }
     end;
-    ConfFlag3 := 1;
-    ConfNum := 79;
-    Num6 := PickItem(1, 15, SetuFlag97, SetuFlag36, 1, 0, 1);
-    if Num6=79 then begin
-      ShowTermUtil4;
-      SetuFlag109 := 1;
-      RunSetupGen4;
-      CloseTermUtil;
-    end else begin
-      if Num6=13 then begin
-        ShowTermUtil4;
-        SetuFlag109 := 1;
-        case SetuFlag97 of
-          1: begin
-            RunSetupGen2;
-          end;
-          2: begin
-            RunPortCfg2;
-          end;
-          3: begin
-            ShowSetupGen;
-          end;
-          4: begin
-            RunSetupGen4;
-          end;
-          5: begin
-            RunModemCfg;
-          end;
-          6: begin
-            RunSetupGen6;
-          end;
-          7: begin
-            RunProtoCfg3;
-          end;
-          8: begin
-            RunUserCfg;
-          end;
-          9: begin
-            ShowUserCfgFax;
-          end;
-          10: begin
-            RunUserCfg2;
-          end;
-          11: begin
-            RunUserCfg4;
-          end;
-          12: begin
-            RunUserCfg5;
-          end;
-          13: begin
-            ShowUserCfgFile;
-          end;
-          14: begin
-            RunModeList3;
-          end;
-          15: begin
-            TermUtilAssignFile3(1);
-          end;
-        end;
-        CloseTermUtil;
-      end;
-    end;
-  until Num6=27;
-  if (SetuFlag62<>0) and (SetuFlag109<>0) then begin
-    TermUtilAssignFile3(0);
-  end;
-  CloseWindow;
-  RunWindows3;
-  PositionWindows;
+  until LastKey = 27;
+  CostArea := 0;
+  ColoSeleUpdateColoSele28;
 end;
-{ Save the screen for the dialogue. }
-procedure ShowSetupGen2;
+
+{$F+}
+function SetupGenWriteWrite(Arg: Word; Arg2: Word; Arg3: Word; Arg4: Word): Byte;
+var
+  Num: Byte;
+  Value3: Byte;
+  Temp: TByteArray3;
+  Num2: Word;
+  Num3: Word absolute Temp;
 begin
-  if ReportTermUtilPassword(1)<>0 then begin
-    FormatHelpListFiles(0);
-    SetuFlag111 := 0;
-    WinPFlag9 := 1;
-    while SetuFlag111=0 do begin
-      OpenWindow(1, 1, ScreenCols, ScreenRows, 0, 0, 0, 0, 0, '');
-      SetuFlag111 := 1;
-      RunSetupGen7;
-      CloseWindow;
-      if SetuFlag111=0 then begin
-        SetTermEmul11(SetuFlag30);
-        UserFlag51 := SetuFlag30;
-        if KeysFlag25<>0 then begin
-          ProcessWindows2(1, 1, ScreenCols, ScreenRows - 1, SetuFlag30, 32);
-        end else begin
-          ProcessWindows2(1, 1, ScreenCols, ScreenRows, SetuFlag30, 32);
-        end;
-      end else begin
-        if SetuFlag110<>0 then begin
-          if KeysFlag25<>0 then begin
-            ProcessWindows2(1, 1, ScreenCols, ScreenRows - 1, SetuFlag30, 32);
-          end else begin
-            ProcessWindows2(1, 1, ScreenCols, ScreenRows, SetuFlag30, 32);
-          end;
-          SetuFlag110 := 0;
-        end;
+  SetupGenWriteWrite := 0;
+  if DosUti28GetDosUti282(7)<8 then
+  begin
+    Exit;
+  end;
+  DosUti28ReadTimeDosUti28(7);
+  with PFields(SetuArea11)^ do
+  begin
+    Num3 := OpCrArea14Word;
+    Num2 := OpCrArea16Word;
+    Num := CursorCol;
+    Value3 := OpCrtGetOpCrt10;
+    if SetuArea7 = 139 then
+    begin
+      SetWindow(ScreenCols - 22, 7, ScreenCols - 1, 14);
+    end
+    else
+    begin
+      SetWindow(ScreenCols - 47, 14, ScreenCols - 1, 15);
+    end;
+    ColoArea12 := 0;
+    Inc(FieldValue2);
+    CostArea99 := 112;
+    if SetuArea7 = 139 then
+    begin
+      MoveCursor(FieldValue2, 8);                                     { Position the cursor in the window. }
+    end
+    else
+    begin
+      MoveCursor(FieldValue2, 2);
+    end;
+    Write(Chr(FieldData[FieldValue][FieldValue2]));
+    if FieldData2[FieldValue].v <= FieldValue2 then
+    begin
+      FieldValue2 := 0;
+      WriteLn;
+      Inc(FieldValue);
+      if FieldValue > FieldValue3 then
+      begin
+        FieldValue := 1;
       end;
     end;
-    StartClock(6);                                                      { Mark the start of the interval. }
   end;
+  ColoArea12 := 1;
+  OpCrArea14Word := Num3;
+  OpCrArea16Word := Num2;
+  MoveCursor(Num, Value3);                                            { Position the cursor in the window. }
+end;
+
+{$F-}
+procedure SetupGenUpdateSetupGen18;
+var
+  Dispatch12: TStr51;
+  Temp2: TStr50 absolute Dispatch12;
+begin
+  ColoArea12 := 0;
+  if SetuArea7 = 139 then
+  begin
+    ColoSeleUpdateColoSele12(ScreenCols - 23, 7, ScreenCols - 1, 14, 112, 32);
+    Temp2 := ClearStriMess(InfoArea, 21);
+    ColoSeleUpdateColoSele14(ScreenCols - 23, 6, ' '+Dispatch12+' ');
+    ColoSeleUpdateColoSele14(ScreenCols - 23, 15, ' '+Dispatch12+' ');
+  end
+  else
+  begin
+    ColoSeleUpdateColoSele12(ScreenCols - 48, 14, ScreenCols - 1, 15, 112, 32);
+    Temp2 := ClearStriMess(InfoArea, 48);
+    ColoSeleUpdateColoSele14(ScreenCols - 48, 13, Dispatch12);
+    ColoSeleUpdateColoSele14(ScreenCols - 48, 16, Dispatch12);
+  end;
+  ColoArea12 := 1;
+end;
+
+{$F-}
+procedure SetupGenUpdateTerminal(var Arg5);
+var
+  Num: Word;
+  Value3: Byte;
+  Value4: Byte;
+  Temp3: Boolean absolute Value3;
+  Value5: Byte absolute Num;
+begin
+  { Check the largest free heap block. }
+  Temp3 := (FileArea45 = 0) and (MaxAvail>5368) and ((SetuArea40 <> 0) or (SetuArea40 = 0) and (SetuArea7 <> 187));
+  if Value3 <> 0 then
+  begin
+    GetMem(SetuArea11, 1272);
+    if SetuArea7 = 139 then
+    begin
+      with PFields2(SetuArea11)^ do
+      begin
+        FieldValue := 1;
+        FieldValue2 := 0;
+        if PbSeArea53 = 49 then
+        begin
+          FieldData3 := ' Vielen Dank f'#129'r die';
+          FieldData4 := '   Verwendung von';
+          FieldData5 := ' ';
+          FieldData6 := '      TERMINATE';
+          FieldData7 := ' The Final Terminal';
+          FieldData8 := ' ';
+          FieldData9 := 'Wir hoffen, da'#225' Sie';
+          FieldData10 := 'dieses Program n'#129'tz-';
+          FieldData11 := 'lich finden und es';
+          FieldData12 := 'auch zuk'#129'nftig';
+          FieldData13 := 'verwenden werden...';
+          FieldData14 := ' ';
+          FieldData15 := 'Bitte upgraden Sie';
+          FieldData16 := 'zur PROFESSIONAL';
+          FieldData17 := 'Version von Terminate';
+          FieldData18 := 'mit vielen zus'#132'tzli-';
+          FieldData19 := 'chen Funktionen...';
+          FieldData20 := ' ';
+          FieldData21 := 'Dr'#129'cken Sie R in';
+          FieldData22 := 'diesem Menu f'#129'r';
+          FieldData23 := 'Informationen zum';
+          FieldData24 := 'leichten Upgrade';
+          FieldData25 := ' ';
+          FieldData26 := '     Bo Bendtsen';
+          FieldData27 := '     SerWiz Comm ';
+          FieldData28 := ' ';
+          FieldData29 := ' ';
+          FieldValue3 := 27;
+        end
+        else
+        begin
+          FieldData3 := ' Thank you for using';
+          FieldData4 := ' ';
+          FieldData5 := '      TERMINATE';
+          FieldData6 := ' The Final Terminal';
+          FieldData7 := ' ';
+          FieldData8 := 'We hope you will find';
+          FieldData9 := 'the system useful and';
+          FieldData10 := 'continue to use it in';
+          FieldData11 := 'the future...';
+          FieldData12 := ' ';
+          FieldData13 := 'Please upgrade to the';
+          FieldData14 := 'PROFESSIONAL version';
+          FieldData15 := 'of Terminate and';
+          FieldData16 := 'enable the many extra';
+          FieldData17 := 'features...';
+          FieldData18 := ' ';
+          FieldData19 := 'Press R in this menu';
+          FieldData20 := 'to get information on';
+          FieldData21 := 'how to upgrade easily';
+          FieldData22 := ' ';
+          FieldData23 := '     Bo Bendtsen';
+          FieldData24 := '     SerWiz Comm ';
+          FieldData25 := ' ';
+          FieldData26 := ' ';
+          FieldValue3 := 24;
+        end;
+      end;
+    end
+    else
+    begin
+      with PFields3(SetuArea11)^ do
+      begin
+        if PbSeArea53 = 49 then
+        begin
+          FieldData3 := 'Vielen Dank f'#129'r das Upgrade von';
+        end
+        else if PbSeArea53 = 45 then
+        begin
+          FieldData3 := 'Tak fordi du upgraderede til';
+        end
+        else
+        begin
+          FieldData3 := 'Thank you for upgrading to';
+        end;
+        FieldData4 := 'TERMINATE PROFESSIONAL';
+        FieldData5 := 'The Final Terminal';
+        FieldData6 := 'Bo Bendtsen';
+        FieldData7 := 'SerWiz Comm ';
+        FieldValue := 1;
+        FieldValue2 := 0;
+        FieldValue3 := 5;
+      end;
+    end;
+  end;
+  UpdateColoSele;
+  InfoTextUpdateInfoText8(1);
+  if SetuArea7 = 187 then
+  begin
+    WritArea38 := 15;
+  end
+  else
+  begin
+    WritArea38 := CentreCol;
+  end;
+  WriteMemory(WritArea38 - 13, 6, WritArea38 + 14, 22, CostArea20, CostArea21, 3, 1, HostArea15,
+  ' Change configuration ');
+  CostArea99 := CostArea21;
+  TermKeysUpdateTermKeys16(2, 1, 'S', 'Screen and colors');
+  TermKeysUpdateTermKeys16(2, 2, 'C', 'Communications setup');
+  TermKeysUpdateTermKeys16(2, 3, 'G', 'General options');
+  TermKeysUpdateTermKeys16(2, 4, 'T', 'Toggles');
+  TermKeysUpdateTermKeys16(2, 5, 'M', 'Modem and dialing');
+  TermKeysUpdateTermKeys16(2, 6, 'F', 'Filenames and paths');
+  TermKeysUpdateTermKeys16(2, 7, 'P', 'Protocol options');
+  TermKeysUpdateTermKeys16(2, 8, 'E', 'Emulation/keyboard setup');
+  TermKeysUpdateTermKeys16(2, 9, 'H', 'Host settings');
+  TermKeysUpdateTermKeys16(2, 10, 'L', 'Login strings/scripts');
+  TermKeysUpdateTermKeys16(2, 11, 'U', 'Users/IEMSI/Security');
+  TermKeysUpdateTermKeys16(2, 12, 'N', 'Point system');
+  TermKeysUpdateTermKeys16(2, 13, 'A', 'Cost management');
+  TermKeysUpdateTermKeys16(2, 14, 'X', 'Fax configuration');
+  TermKeysUpdateTermKeys16(2, 15, 'R', 'Registration info');
+  if Value3 <> 0 then
+  begin
+    SetupGenUpdateSetupGen18;
+  end;
+  Num := 0;
+  repeat
+    DosUti26UpdateDosUti2611('MAINCONF.HLP', '');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    LineTimeOpenLine(0);
+    LogCArea2Text := 'SCGTMFPEHLUNAXR';
+    Move(CostArea8, CostArea9, LogCArea2);                            { Copy the data to the destination. }
+    ModeArea4 := 1;
+    ModeArea40 := 79;
+    if Value3 <> 0 then
+    begin
+      SetuArea12 := @SetupGenWriteWrite;
+    end;
+    Num := DosUti26ClearDosUti26(1, 15, PbSeArea402, CostArea23, 1, 0, 1);
+    SetuArea12 := @GetDosUti26;
+    if Num = 79 then
+    begin
+      ColoSeleUpdateColoSele30;
+      Value4 := 1;
+      SetupGenUpdateSetupGen15;
+      ColoSeleUpdateColoSele31;
+    end
+    else if Num = 13 then
+    begin
+      ColoSeleUpdateColoSele30;
+      Value4 := 1;
+      case PbSeArea402 of
+        1:
+          begin
+            HostCfgUpdateHostCfg(Value5, Byte(Arg5));
+          end;
+        2:
+          begin
+            TermCfgUpdateTermCfg2;
+          end;
+        3:
+          begin
+            SetupGenUpdateSetupGen13;
+          end;
+        4:
+          begin
+            SetupGenUpdateSetupGen15;
+          end;
+        5:
+          begin
+            ModemCfgUpdateModemCfg;
+          end;
+        6:
+          begin
+            SetupGenUpdateSetupGen17;
+          end;
+        7:
+          begin
+            ProtoCfgUpdateProtoCfg7;
+          end;
+        8:
+          begin
+            CostEditUpdateCostEdit6;
+          end;
+        9:
+          begin
+            CostEditUpdateCostEdit7;
+          end;
+        10:
+          begin
+            CostEditUpdateCostEdit8;
+          end;
+        11:
+          begin
+            CostEditUpdateCostEdit11;
+          end;
+        12:
+          begin
+            CostEditUpdateCostEdit13;
+          end;
+        13:
+          begin
+            HostCfgUpdateHostCfg2;
+          end;
+        14:
+          begin
+            PathPrinUpdatePathPrin2;
+          end;
+        15:
+          begin
+            FidoMailUpdateFidoMail11;
+          end;
+      end;
+      ColoSeleUpdateColoSele31;
+    end;
+  until (Num = 27) or (FileArea47 <> 0);
+  if (SetuArea51 <> 0) and (Value4 <> 0) then
+  begin
+    TermKeysSetWrite(0);
+  end;
+  ColoSeleUpdateColoSele28;
+  ColoSeleUpdateColoSele21;
+  ColoSeleUpdateColoSele;
+  if Value3 <> 0 then
+  begin
+    FreeMem(SetuArea11, 1272);                                        { Return the work area to the heap. }
+  end;
+end;
+
+{$F+}
+procedure SetupGenUpdateSetupGen19;
+var
+  Value: Byte;
+begin
+  if TermKeysGetTermKeys2(1) = 0 then
+  begin
+    Exit;
+  end;
+  LineTimeOpenLine(0);
+  Value := 0;
+  DosUArea16 := 1;
+  while Value = 0 do
+  begin
+    WriteMemory(1, 1, ScreenCols, ScreenRows, 0, 0, 0, 0, 0, '');
+    Value := 1;
+    SetupGenUpdateTerminal(Value);
+    ColoSeleUpdateColoSele28;
+    if Value = 0 then
+    begin
+      TermKeysUpdateTermKeys12;
+    end;
+  end;
+  DosUti28ReadTimeDosUti28(6);
+end;
+
+procedure LinkSetupGen; begin
+ErrorAddr := @SetupGenUpdateSetupGen18;                               { Keep the procedure addresses together. }
+ErrorAddr := @SetupGenUpdateTerminal;
 end;
 end.

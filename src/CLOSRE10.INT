@@ -1,0 +1,29 @@
+{ ClosRe10 interface. }
+{$F+,O+}
+unit ClosRe10;
+interface
+uses TTypes;
+function FindClosRe10(Arg: String): Byte;
+function ClosRe10SetReset(Arg: String): Longint;
+function GetClosRe10(var Arg: OpenString): Byte;
+function ChangeClosRe10(Arg: String): Byte;
+function ClosRe10GetClosRe10(Arg: String): String;
+function ClosRe10GetClosRe102(Arg: String): String;
+function ClosRe10GetClosRe103(Arg: Byte): Longint;
+function ClosRe10GetClosRe104(Arg: Byte): Longint;
+function ClosRe10GetClosRe105(Arg: TStr79): Byte;
+function SetClosRe10(Arg: String): Byte;
+function ClosRe10CloseClose(Arg2: TStr79; Arg: TStr79): Byte;
+implementation
+function FindClosRe10(Arg: String): Byte; begin end;
+function ClosRe10SetReset(Arg: String): Longint; begin end;
+function GetClosRe10(var Arg: OpenString): Byte; begin end;
+function ChangeClosRe10(Arg: String): Byte; begin end;
+function ClosRe10GetClosRe10(Arg: String): String; begin end;
+function ClosRe10GetClosRe102(Arg: String): String; begin end;
+function ClosRe10GetClosRe103(Arg: Byte): Longint; begin end;
+function ClosRe10GetClosRe104(Arg: Byte): Longint; begin end;
+function ClosRe10GetClosRe105(Arg: TStr79): Byte; begin end;
+function SetClosRe10(Arg: String): Byte; begin end;
+function ClosRe10CloseClose(Arg2: TStr79; Arg: TStr79): Byte; begin end;
+end.

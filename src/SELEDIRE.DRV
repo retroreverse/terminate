@@ -1,0 +1,9 @@
+{ Link the SeleDire routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, SeleDire;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateSeleDire;
+p := @SeleDireUpdateSelect;
+end;
+begin Q end.

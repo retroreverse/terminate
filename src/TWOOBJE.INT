@@ -1,0 +1,43 @@
+{ TwoObje interface. }
+{$F+,O+}
+unit TwoObje;
+interface
+uses TTypes;
+type TTwoObjeObject=object F: array[1..128] of Byte;
+  constructor InitTwoObje(Arg: TStr79);
+  destructor DoneTwoObje;
+end; PTwoObjeObject=^TTwoObjeObject;
+type TTwoObjeObject2=object F: array[1..304] of Byte;
+  constructor InitTwoObje2(Arg: TStr79);
+  destructor DoneTwoObje2;
+end; PTwoObjeObject2=^TTwoObjeObject2;
+function TwoObjeClearWrite(Arg2: Byte): TStr20;
+function TwoObjeSeekRead(var Arg3; Arg4: Longint; var Arg2): Word;
+function TwoObjeSeekWrite(var Arg3; Arg4: Longint; var Arg2): Word;
+procedure SeekTwoObje(var Arg2);
+function TwoObjeGetUser(var Arg2): Longint;
+procedure UpdateTwoObje(Arg4: Longint; var Arg2);
+procedure TwoObjeUpdateTwoObje(var Arg2);
+procedure ClearTwoObje(Arg4: Longint; var Arg2);
+function GetTwoObje(Arg4: Byte; var Arg2): TStr50;
+procedure TwoObjeUpdateTwoObje3(var Arg2);
+function TwoObjeGetTwoObje(var Arg4; Arg2: Longint): Byte;
+function TwoObjeGetTwoObje2(Arg2: Byte): TStr50;
+implementation
+function TwoObjeClearWrite(Arg2: Byte): TStr20; begin end;
+constructor TTwoObjeObject.InitTwoObje(Arg: TStr79); begin end;
+destructor TTwoObjeObject.DoneTwoObje; begin end;
+function TwoObjeSeekRead(var Arg3; Arg4: Longint; var Arg2): Word; begin end;
+function TwoObjeSeekWrite(var Arg3; Arg4: Longint; var Arg2): Word; begin end;
+procedure SeekTwoObje(var Arg2); begin end;
+function TwoObjeGetUser(var Arg2): Longint; begin end;
+constructor TTwoObjeObject2.InitTwoObje2(Arg: TStr79); begin end;
+destructor TTwoObjeObject2.DoneTwoObje2; begin end;
+procedure UpdateTwoObje(Arg4: Longint; var Arg2); begin end;
+procedure TwoObjeUpdateTwoObje(var Arg2); begin end;
+procedure ClearTwoObje(Arg4: Longint; var Arg2); begin end;
+function GetTwoObje(Arg4: Byte; var Arg2): TStr50; begin end;
+procedure TwoObjeUpdateTwoObje3(var Arg2); begin end;
+function TwoObjeGetTwoObje(var Arg4; Arg2: Longint): Byte; begin end;
+function TwoObjeGetTwoObje2(Arg2: Byte): TStr50; begin end;
+end.

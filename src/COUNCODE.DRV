@@ -1,0 +1,15 @@
+{ Link the CounCode routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, CounCode;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetCounCode;
+p := @CounCodeGetCounCode;
+p := @GetCountry;
+p := @CounCodeGetCounCode2;
+p := @CounCodeGetCounCode3;
+p := @CounCodeGetCounCode4;
+p := @CounCodeGetCounCode5;
+p := @CounCodeGetCounCode6;
+end;
+begin Q end.

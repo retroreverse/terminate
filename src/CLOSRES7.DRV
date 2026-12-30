@@ -1,0 +1,20 @@
+{ Link the ClosRes7 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ClosRes7;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateClosRes7;
+p := @GetClosRes7;
+p := @ClosRes7GetClosRes7;
+p := @ClosRes7GetClosRes72;
+p := @ClosRes7UpdateClosRes7;
+p := @ClosRes7GetClosRes73;
+p := @ClosRes7UpdateClosRes73;
+p := @GetAddress;
+p := @ClosRes7GetClosRes77;
+p := @ClosRes7GetClosRes78;
+p := @ClosRes7SetClose;
+p := @ClosRes7UpdateClosRes74;
+p := @ClosRes7UpdateClosRes75;
+end;
+begin Q end.

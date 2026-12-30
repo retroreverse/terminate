@@ -1,0 +1,15 @@
+{ Link the AsynPro9 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, AsynPro9;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetAsynPro9;
+p := @AsynPro9GetAsynPro9;
+p := @AsynPro9GetAsynPro92;
+p := @AsynPro9GetAsynPro93;
+p := @AsynPro9GetAsynPro94;
+p := @AsynPro9GetAsynPro95;
+p := @UpdateAsynPro9;
+p := @AsynPro9UpdateAsynPro9;
+end;
+begin Q end.

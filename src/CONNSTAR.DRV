@@ -1,0 +1,18 @@
+{ Link the ConnStar routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ConnStar;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetConnect;
+p := @UpdateConnStar;
+p := @ConnStarUpdateConnect;
+p := @SetStart;
+p := @ConnStarUpdateConnStar;
+p := @ConnStarUpdateConnStar2;
+p := @OpenReset;
+p := @ConnStarWriteWrite;
+p := @ConnStarUpdateConnStar3;
+p := @UpdateTime;
+p := @SetDial;
+end;
+begin Q end.

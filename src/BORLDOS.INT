@@ -1,0 +1,11 @@
+{ BorlDos interface. }
+{$F+,O+}
+unit BorlDos;
+interface
+uses TTypes;
+procedure UpdateBorlDos;
+procedure BorlDosUpdateBorlDos;
+implementation
+procedure UpdateBorlDos; begin end;
+procedure BorlDosUpdateBorlDos; begin end;
+end.

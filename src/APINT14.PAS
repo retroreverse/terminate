@@ -1,498 +1,678 @@
 { BIOS serial communications services. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
+{$G+,A-}
 unit ApInt14;
 interface
-uses TTypes;
-procedure iInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
-procedure AllocateApInt14(var Arg; Arg2: byte; Arg3: longint);
-procedure iDonePort(var Arg);
-procedure RunApInt1411(Arg: word; Arg2: word; Arg3: word; Arg4: word);
-procedure iSetLine(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
-procedure iGetLine(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
-procedure iSetModem(Arg: longint; Arg2: word; Arg3: word);
-procedure SetApInt14(Arg: longint; var Arg2; var Arg3);
-procedure ApInt14CallDos2(Arg: pointer; var Arg2);
-procedure ApInt14CallDos3(Arg: pointer; Arg2: byte);
-function iCharReady(var Arg): byte;
-function iTransReady(var Arg): byte;
-procedure RunApInt142(Arg: longint);
-procedure RunApInt1412(Arg: word; Arg2: word; Arg3: word);
-procedure RunApInt1413(Arg: word; Arg2: word; Arg3: word);
-procedure RunApInt1414(Arg: word; Arg2: word; Arg3: word; Arg4: word);
-procedure RunApInt1415(Arg: word; Arg2: word; Arg3: word; Arg4: word);
-procedure SetApInt142(Arg: pointer; Arg2: word);
-function GetApInt14(Arg: pointer): byte;
-function GetApInt142(Arg: pointer): byte;
-procedure RunApInt147(Arg: longint; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
-function GetApInt143(Arg: longint): byte;
-procedure RunApInt148(Arg: longint; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
-function GetApInt144(Arg: longint): byte;
-procedure RunApInt149(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
-procedure iBufferStatus(Arg: word; Arg2: word; var Arg3; var Arg4; var Arg5; var Arg6);
-procedure RunApInt1416(Arg: word; Arg2: word; Arg3: word; Arg4: word);
-procedure SetApInt143;
-procedure ApInt14CallDos(Arg: pointer);
-implementation
-uses Dos, Overlay, TermCnst, TermVars, ApPort, HeapUtil;
+uses TTypes, TermVars, Dos, TermCnst, AsynPro8, AsynPr11;
 type
-  TFields=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..73] of byte;
-Val4: byte); 2: (Buf192: array[0..80] of byte; Val5: byte); 3: (Buf193: array[0..83] of byte; Val6: byte); 4: (
-  Buf194: array[0..84] of byte; Val7: byte); 5: (Buf195: array[0..85] of byte; Val8: byte); 6: (Buf196: array[0..86] of
-  byte;
-Val9: byte); 7: (Buf197: array[0..87] of byte; Val10: byte); 8: (Buf198: array[0..101] of byte; Val11: byte); 9: (
-  Buf199: array[0..103] of byte; Val12: byte); 10: (Buf200: array[0..104] of byte; Val13: byte); 11: (Buf201:
-  array[0..99] of
-byte; Val14: byte); 12: (Buf202: array[0..1] of byte; Num6: word); 13: (Buf203: array[0..92] of byte; Val15: byte); 14: (
-  Buf204: array[0..88] of byte; Val16: byte); 15: (Buf205: array[0..89] of byte; Val17: byte); 16: (Buf206: array[0..90]
-  of
-byte; Val18: byte); 17: (Buf207: array[0..81] of byte; Val2: byte); 18: (Buf208: array[0..108] of byte; Addr: pointer);
-19: (Buf209: array[0..112] of byte; Addr2: pointer); 20: (Buf210: array[0..116] of byte; Total8: longint); 21: (
-  Buf211: array[0..120] of byte; Addr3: pointer); 22: (Buf212: array[0..106] of byte; Val19: byte); 23: (Buf213:
-  array[0..107]
-of byte; Val20: byte); 24: (Buf214: array[0..25] of byte; Total9: longint); 25: (Buf215: array[0..29] of byte;
-Total10: longint); 26: (Buf216: array[0..37] of byte; Total11: longint); 27: (Buf217: array[0..3] of byte; Num7: word);
-  28: (
-  Buf218: array[0..5] of byte; Num8: word); 29: (Buf219: array[0..41] of byte; Total12: longint); 30: (Buf220:
-  array[0..45] of
-byte; Total13: longint); 31: (Buf221: array[0..53] of byte; Total14: longint); 32: (Buf222: array[0..7] of byte; Num9:
-  word);
-33: (Buf223: array[0..9] of byte; Num10: word); 34: (Buf224: array[0..93] of byte; Val21: byte); 35: (Buf225:
-  array[0..57] of
-byte; Total15: longint); 36: (Buf226: array[0..61] of byte; Total16: longint); 37: (Buf227: array[0..65] of byte;
-Total17: longint) end; PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte) end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Buf190: array[0..81] of byte; Val2: byte); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..82] of byte; Val22: byte); 3: (Buf193: array[0..80] of byte; Val5: byte); 4: (
-  Buf194: array[0..21] of byte; Total18: longint); 5: (Buf195: array[0..95] of byte; Val23: byte); 6: (Buf196:
-  array[0..96] of byte;
-Val24: byte); 7: (Buf197: array[0..97] of byte; Val25: byte) end; PFields4=^TFields4;
-  TFields5=record case byte of 0: (Buf190: array[0..21] of byte; Total18: longint); 1: (Buf191: array[0..95] of byte;
-Val23: byte); 2: (Buf192: array[0..96] of byte; Val24: byte); 3: (Buf193: array[0..97] of byte; Val25: byte) end;
-  PFields5=^TFields5;
-  TFields6=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
-Val2: byte) end; PFields6=^TFields6;
-  TFields7=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
-Val2: byte) end; PFields7=^TFields7;
-  TFields8=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields8=^TFields8;
-  TFields9=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields9=^TFields9;
-  TFields10=record case byte of 0: (Buf190: array[0..112] of byte; Addr2: pointer); 1: (Buf191: array[0..112] of byte;
-Temp2: TCallBack); 2: (Buf192: array[0..116] of byte; Total8: longint); 3: (Buf193: array[0..106] of byte; Val19: byte)
-  end;
-  PFields10=^TFields10;
+  TView = record case Byte of 0: (Filler: array[1..74] of Byte; FieldData: Shortint);
+    1: (Filler2: array[1..80] of Byte; FieldValue: Byte);
+    2: (Filler3: array[1..82] of Byte; FieldValue2: Byte) end;
+  PFields = ^TView;
+  TItems = array[0..16249] of Longint;
+  TView2 = record case Byte of 0: (Filler: array[1..2] of Byte; FieldWord: Word);
+    1: (Filler2: array[1..4] of Byte; FieldWord2: Word);
+    2: (Filler3: array[1..6] of Byte; FieldWord3: Word);
+    3: (Filler4: array[1..8] of Byte; FieldWord4: Word);
+    4: (Filler5: array[1..10] of Byte; FieldWord5: Word);
+    5: (Filler6: array[1..26] of Byte; FieldPtr: Pointer);
+    6: (Filler7: array[1..30] of Byte; FieldPtr2: Pointer);
+    7: (Filler8: array[1..38] of Byte; FieldPtr3: Pointer);
+    8: (Filler9: array[1..42] of Byte; FieldPtr4: Pointer);
+    9: (Filler10: array[1..46] of Byte; FieldPtr5: Pointer);
+    10: (Filler11: array[1..54] of Byte; FieldPtr6: Pointer);
+    11: (Filler12: array[1..58] of Byte; FieldPtr7: Pointer);
+    12: (Filler13: array[1..62] of Byte; FieldPtr8: Pointer);
+    13: (Filler14: array[1..66] of Byte; FieldPtr9: Pointer);
+    14: (Filler15: array[1..74] of Byte; FieldValue3: Byte);
+    15: (Filler16: array[1..78] of Byte; FieldValue4: Byte);
+    16: (Filler17: array[1..81] of Byte; FieldValue5: Byte);
+    17: (Filler18: array[1..82] of Byte; FieldValue2: Byte);
+    18: (Filler19: array[1..84] of Byte; FieldValue6: Byte);
+    19: (Filler20: array[1..85] of Byte; FieldValue7: Byte);
+    20: (Filler21: array[1..86] of Byte; FieldValue8: Byte);
+    21: (Filler22: array[1..87] of Byte; FieldValue9: Byte);
+    22: (Filler23: array[1..88] of Byte; FieldValue10: Byte);
+    23: (Filler24: array[1..89] of Byte; FieldValue11: Byte);
+    24: (Filler25: array[1..90] of Byte; FieldValue12: Byte);
+    25: (Filler26: array[1..91] of Byte; FieldValue13: Byte);
+    26: (Filler27: array[1..93] of Byte; FieldValue14: Byte);
+    27: (Filler28: array[1..94] of Byte; FieldValue15: Byte);
+    28: (Filler29: array[1..100] of Byte; FieldValue16: Byte);
+    29: (Filler30: array[1..102] of Byte; FieldValue17: Byte);
+    30: (Filler31: array[1..104] of Byte; FieldValue18: Byte);
+    31: (Filler32: array[1..105] of Byte; FieldValue19: Byte);
+    32: (Filler33: array[1..106] of Byte; FieldValue20: Byte);
+    33: (Filler34: array[1..107] of Byte; FieldValue21: Byte);
+    34: (Filler35: array[1..108] of Byte; FieldValue22: Byte);
+    35: (Filler36: array[1..109] of Byte; FieldPtr10: Pointer);
+    36: (Filler37: array[1..113] of Byte; FieldPtr11: Pointer);
+    37: (Filler38: array[1..117] of Byte; FieldPtr12: Pointer);
+    38: (Filler39: array[1..121] of Byte; FieldPtr13: Pointer) end;
+  PFields2 = ^TView2;
+  TItems2 = array[0..16249] of Pointer;
+  TView3 = record case Byte of 0: (Filler: array[1..78] of Byte; FieldValue4: Byte) end;
+  PFields3 = ^TView3;
+  TFields = record x: array[1..78] of Byte; v: Byte end;
+  PFields4 = ^TFields;
+  TFields2 = record x: array[1..74] of Byte; v: Byte end;
+  PFields5 = ^TFields2;
+  TView4 = record case Byte of 0: (Filler: array[1..22] of Byte; FieldCount: Longint);
+    1: (Filler2: array[1..80] of Byte; FieldValue: Byte);
+    2: (Filler3: array[1..81] of Byte; FieldValue5: Byte);
+    3: (Filler4: array[1..82] of Byte; FieldValue2: Byte);
+    4: (Filler5: array[1..83] of Byte; FieldValue23: Byte);
+    5: (Filler6: array[1..96] of Byte; FieldValue24: Byte);
+    6: (Filler7: array[1..97] of Byte; FieldValue25: Byte);
+    7: (Filler8: array[1..98] of Byte; FieldValue26: Byte) end;
+  PFields6 = ^TView4;
+  TView5 = record case Byte of 0: (Filler: array[1..22] of Byte; FieldCount: Longint);
+    1: (Filler2: array[1..96] of Byte; FieldValue24: Byte);
+    2: (Filler3: array[1..97] of Byte; FieldValue25: Byte);
+    3: (Filler4: array[1..98] of Byte; FieldValue26: Byte) end;
+  PFields7 = ^TView5;
+  TView6 = record case Byte of 0: (Filler: array[1..74] of Byte; FieldData: Shortint);
+    1: (Filler2: array[1..82] of Byte; FieldValue2: Byte);
+    2: (Filler3: array[1..99] of Byte; FieldValue27: Byte);
+    3: (Filler4: array[1..106] of Byte; FieldValue20: Byte) end;
+  PFields8 = ^TView6;
+  TView7 = record case Byte of 0: (Filler: array[1..99] of Byte; FieldValue27: Byte);
+    1: (Filler2: array[1..106] of Byte; FieldValue20: Byte) end;
+  PFields9 = ^TView7;
+  TView8 = record case Byte of 0: (Filler: array[1..74] of Byte; FieldData: Shortint);
+    1: (Filler2: array[1..82] of Byte; FieldValue2: Byte) end;
+  PFields10 = ^TView8;
+  TFields3 = record x: array[1..1] of Byte; v: Byte end;
+  TFields4 = record x: array[1..6] of Byte; v: Word end;
+  TView9 = record case Byte of 0: (Filler: array[1..107] of Byte; FieldValue21: Byte);
+    1: (Filler2: array[1..113] of Byte; FieldPtr11: Pointer);
+    2: (Filler3: array[1..113] of Byte; FieldData2: TCallBack22);
+    3: (Filler4: array[1..117] of Byte; FieldCount2: Longint) end;
+  PFields11 = ^TView9;
+  TFields5 = record x: array[1..82] of Byte; v: Byte end;
+  PFields12 = ^TFields5;
+  TFields6 = record x: array[1..80] of Byte; v: Byte end;
+  PFields13 = ^TFields6;
 var
-  Int1FlagWord: word absolute Int1Flag;
-  Int1FlagView: TByteArray20 absolute Int1Flag;
-  FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
-  DigiBufPtr: pointer absolute DigiBuf;
-{ Call the Serial BIOS. }
-procedure ApInt14CallDos(Arg: pointer);
+  Int1Area2Value: Byte absolute Int1Area2;
+  Int1Area3Word: Word absolute Int1Area3;
+  Int1AreaView: TByteArray20 absolute Int1Area;
+  WritArea77Word: Word absolute WritArea77;
+  Int1AreaWord: Word absolute Int1Area;
+  DosUArea46Ptr: Pointer absolute DosUArea46;
+  FaxCArea25Ptr: Pointer absolute FaxCArea25;
+  ClosArea156Ptr: Pointer absolute ClosArea156;
+  FaxCArea26Ptr: Pointer absolute FaxCArea26;
+  ClosArea157Ptr: Pointer absolute ClosArea157;
+  FaxCArea27Ptr: Pointer absolute FaxCArea27;
+  ClosArea154View: TItems absolute ClosArea154;
+  ClosArea154View2: TItems2 absolute ClosArea154;
+procedure ApInt14UpdateApInt1423(Arg: Pointer);
+procedure AllocateApInt14(var Arg2; Arg3: Byte; Arg: Longint);
+procedure iInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3: Word; Arg10:
+  Word; Arg: Word);
+procedure ApInt14UpdateApInt1424(var Arg);
+procedure ApInt14UpdateApInt1425(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure iSetLine(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte);
+procedure iGetLine(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte);
+procedure ApInt14UpdateApInt1426(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1427(Arg8: Word; Arg9: Word; var Arg3; var Arg);
+procedure ApInt14UpdateApInt1428(Arg3: Pointer; var Arg);
+procedure ApInt14UpdateApInt1429(Arg2: Pointer; var Arg10; Arg: Word);
+procedure ApInt14UpdateApInt1430(Arg10: Pointer; Arg: Byte);
+function iCharReady(Arg: Pointer): Byte;
+function iTransReady(var Arg): Byte;
+procedure ApInt14UpdateApInt1431(Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1432(Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1433(Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1434(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1435(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure SetApInt142(Arg10: Pointer; Arg: Word);
+function ApInt14GetApInt144(Arg: Pointer): Byte;
+function ApInt14GetApInt145(Arg: Pointer): Byte;
+procedure ApInt14UpdateApInt1436(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+function ApInt14GetApInt146(Arg10: Word; Arg: Word): Byte;
+procedure ApInt14UpdateApInt1437(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+function ApInt14GetApInt147(Arg10: Word; Arg: Word): Byte;
+procedure ApInt14UpdateApInt1438(Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1439(Arg4: Word; Arg5: Word; var Arg7; var Arg9; var Arg3; var Arg);
+procedure ApInt14UpdateApInt1440(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure SetApInt143;
+procedure ApInt14UpdateApInt1441;
+implementation
+
+{$F+}
+procedure ApInt14UpdateApInt1423(Arg: Pointer);
 begin
-  with PFields(Arg)^ do begin
-    Int1Flag2 := 3;
-    Int1Num := Temp;
-    intr(20, Registers(Int1FlagView));
-    Val := Int1Flag;
-    Val2 := Int1Flag2;
+  with PFields(Arg)^ do
+  begin
+    Int1Area2Value := 3;
+    Int1Area3Word := FieldData;
+    Intr(20, Registers(Int1AreaView));                                { Call the Serial BIOS. }
+    FieldValue := Int1Area;
+    FieldValue2 := Int1Area2Value;
   end;
 end;
-{ Install the service routine. }
-procedure AllocateApInt14(var Arg; Arg2: byte; Arg3: longint);
+
+{$F+}
+procedure AllocateApInt14(var Arg2; Arg3: Byte; Arg: Longint);
 var
-  Val26: byte;
-  Val27: byte absolute Val26;
-  Val28: byte;
-  Val29: byte absolute Val28;
+  Value: Byte;
+  Value2: Byte;
+  Temp: Shortint absolute Arg3;
 begin
   PortResult := 0;
-  if shortint(Arg2)>3 then begin
+  if Temp > 3 then
+  begin
     PortResult := 8900;
-  end else begin
-    if TryGetMem(Arg, 137)=0 then begin
-      PortResult := 8;
-    end else begin
-      with PFields2(pointer(Arg))^ do begin
-        Val27 := 0;
-        Val29 := 5;
-        while (Val27=0) and (Val29<=36) do begin
-          if FaxDFlag4Buffer[Val29]=0 then begin
-            Val3 := Val29;
-            FaxDFlag4Buffer[Val29] := longint(Arg);
-            Val27 := 1;
-          end else begin
-            inc(Val29);
-          end;
+  end
+  else if GetAsynPr11(Byte(Arg2), 137) = 0 then
+  begin
+    PortResult := 8;
+  end
+  else
+  begin
+    with PFields2(Pointer(Arg2))^ do
+    begin
+      Value := 0;
+      Value2 := 9;
+      while (Value = 0) and (Value2 <= 36) do
+      begin
+        if ClosArea154View[Value2]=0 then
+        begin
+          FieldValue4 := Value2;
+          ClosArea154View[Value2] := Longint(Arg2);
+          Value := 1;
+        end
+        else
+        begin
+          Inc(Value2);
         end;
-        if Val27=0 then begin
-          ReleaseMem(Arg, 137);
-          PortResult := 2900;
-        end else begin
-          Val4 := Arg2;
-          Val5 := 0;
-          Val6 := 0;
-          Val7 := 0;
-          Val8 := 0;
-          Val9 := DigiFlag;
-          Val10 := DigiFlag2;
-          Val11 := 0;
-          Val12 := 0;
-          Val13 := 0;
-          Val14 := 0;
-          Num6 := EngNum3;
-          Val15 := 0;
-          Val16 := 0;
-          Val17 := 1;
-          Val18 := 0;
-          Val2 := 0;
-          Addr := @iDonePort;
-          Addr2 := @RunApPort2;
-          Total8 := 0;
-          Addr3 := @NoAbortProc;
-          Val19 := 0;
-          Val20 := 0;
-          Total9 := 0;
-          Total10 := 0;
-          Total11 := 0;
-          Num7 := 65535;
-          Num8 := 0;
-          Total12 := 0;
-          Total13 := 0;
-          Total14 := 0;
-          Num9 := 65535;
-          Num10 := 0;
-          Val21 := 0;
-          Total15 := 0;
-          Total16 := 0;
-          Total17 := 0;
-        end;
+      end;
+      if Value = 0 then
+      begin
+        UpdateAsynPr11(Byte(Arg2), 137);
+        PortResult := 2900;
+      end
+      else
+      begin
+        FieldValue3 := Arg3;
+        FieldValue5 := 0;
+        FieldValue6 := 0;
+        FieldValue7 := 0;
+        FieldValue8 := 0;
+        FieldValue9 := AsynArea57;
+        FieldValue10 := AsynArea58;
+        FieldValue17 := 0;
+        FieldValue18 := 0;
+        FieldValue19 := 0;
+        FieldValue16 := 0;
+        FieldWord := WritArea77Word;
+        FieldValue14 := 0;
+        FieldValue11 := 0;
+        FieldValue12 := 1;
+        FieldValue13 := 0;
+        FieldValue2 := 0;
+        FieldPtr10 := @ApInt14UpdateApInt1424;
+        FieldPtr11 := @UpdateAsynPro8;
+        FieldPtr12 := nil;
+        FieldPtr13 := @AsynPro8GetAsynPro88;
+        FieldValue21 := 0;
+        FieldValue22 := 0;
+        FieldValue20 := 0;
+        FieldPtr := nil;
+        FieldPtr2 := nil;
+        FieldPtr3 := nil;
+        FieldWord2 := 65535;
+        FieldWord3 := 0;
+        FieldPtr4 := nil;
+        FieldPtr5 := nil;
+        FieldPtr6 := nil;
+        FieldWord4 := 65535;
+        FieldWord5 := 0;
+        FieldValue15 := 0;
+        FieldPtr7 := nil;
+        FieldPtr8 := nil;
+        FieldPtr9 := nil;
       end;
     end;
   end;
 end;
-{ Init port. }
-procedure iInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
-begin
-  PortResult := 0;
-  AllocateApInt14(Arg, Arg2, Arg7);
-  if PortResult<>0 then begin
-    exit;
-  end;
-  with PFields3(pointer(Arg))^ do begin
-    iSetLine(pointer(Arg), Arg3, Arg4, Arg5, Arg6);
-    if PortResult<>0 then begin
-      ReleaseMem(Arg, 137);
-      FaxDFlag4Buffer[Val3] := 0;
-    end;
-  end;
-end;
-{ Done port. }
-procedure iDonePort(var Arg);
-begin
-  PortResult := 0;
-  FaxDFlag4Buffer[POctetAt78(longint(Arg))^.v] := 0;
-  ReleaseMem(Arg, 137);
-  longint(Arg) := 0;
-end;
-{ Run ap int. }
-procedure RunApInt1411(Arg: word; Arg2: word; Arg3: word; Arg4: word);
-begin
-end;
-{ Call the Serial BIOS. }
-procedure iSetLine(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+
+{$F+}
+procedure iInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3: Word; Arg10:
+  Word; Arg: Word);
 var
-  Val26: byte;
-  Val27: byte absolute Val26;
-  Val28: byte;
-  Val29: byte absolute Val28;
-  Val30: byte;
-  Val31: byte absolute Val30;
-  Val32: byte;
-  Val33: byte absolute Val32;
-  Buf228: array[1..2] of byte;
-  Num11: word absolute Buf228;
+  Total: Longint absolute Arg10;
+  Total2: Longint absolute Arg7;
 begin
   PortResult := 0;
-  Int1Flag2 := 0;
-  case TWordView(Arg2).v of
-    110: begin
-      Val27 := 0;
+  AllocateApInt14(Byte(Arg4), Arg5, Total);
+  if PortResult <> 0 then
+  begin
+    Exit;
+  end;
+  with PFields3(Pointer(Arg4))^ do
+  begin
+    iSetLine(Pointer(Arg4), Total2, Arg8, Arg9, Arg2);
+    if PortResult <> 0 then
+    begin
+      UpdateAsynPr11(Byte(Arg4), 137);
+      ClosArea154View2[FieldValue4] := nil;
     end;
-    150: begin
-      Val27 := 1;
-    end;
-    300: begin
-      Val27 := 2;
-    end;
-    600: begin
-      Val27 := 3;
-    end;
-    1200: begin
-      Val27 := 4;
-    end;
-    2400: begin
-      Val27 := 5;
-    end;
-    4800: begin
-      Val27 := 6;
-    end;
-    9600: begin
-      Val27 := 7;
-    end;
-    else begin
-      SetApInt142(Arg, 8903);
-      exit;
-    end;
+  end;
+end;
+
+{$F+}
+procedure ApInt14UpdateApInt1424(var Arg);
+begin
+  PortResult := 0;
+  ClosArea154View2[PFields4(Pointer(Arg))^.v] := nil;
+  UpdateAsynPr11(Byte(Arg), 137);
+  Pointer(Arg) := nil;
+end;
+
+{$F+}
+procedure ApInt14UpdateApInt1425(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+begin
+end;
+
+{$F+}
+procedure iSetLine(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte);
+var
+  Value: Byte;
+  Value2: Byte;
+  Value3: Byte;
+  Value4: Byte;
+  Num: Word;
+  Num2: Word absolute Arg2;
+  Temp2: Shortint absolute Arg;
+  Temp3: Shortint absolute Arg10;
+begin
+  PortResult := 0;
+  Int1Area2Value := 0;
+  case Num2 of
+    110:
+      begin
+        Value := 0;
+      end;
+    150:
+      begin
+        Value := 1;
+      end;
+    300:
+      begin
+        Value := 2;
+      end;
+    600:
+      begin
+        Value := 3;
+      end;
+    1200:
+      begin
+        Value := 4;
+      end;
+    2400:
+      begin
+        Value := 5;
+      end;
+    4800:
+      begin
+        Value := 6;
+      end;
+    9600:
+      begin
+        Value := 7;
+      end;
+  else
+    SetApInt142(Arg8, 8903);
+    Exit;
   end;
   case Arg3 of
-    0: begin
-      Val29 := 0;
-    end;
-    1: begin
-      Val29 := 1;
-    end;
-    2: begin
-      Val29 := 3;
-    end;
-    else begin
-      SetApInt142(Arg, 8907);
-      exit;
-    end;
+    0:
+      begin
+        Value2 := 0;
+      end;
+    1:
+      begin
+        Value2 := 1;
+      end;
+    2:
+      begin
+        Value2 := 3;
+      end;
+  else
+    SetApInt142(Arg8, 8907);
+    Exit;
   end;
-  Val33 := shortint(Arg5) - 1;
-  Val31 := shortint(Arg4) - 5;
-  Int1Flag := Val31 + (((Val27 shl 5) + (Val29 shl 3)) + (Val33 shl 2));
-  Int1Num := shortint((POctetAt74(longint(Arg))^.v) and 7);
-  Num11 := Int1FlagWord;
-  intr(20, Registers(Int1FlagView));
-  with PFields4(Arg)^ do begin
-    Val2 := Int1Flag2;
-    Val := Int1Flag;
-    Val22 := 0;
-    Val5 := 0;
-    Total18 := Arg2;
-    Val23 := Arg3;
-    Val24 := Arg4;
-    Val25 := Arg5;
-  end;
-end;
-{ Get line. }
-procedure iGetLine(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
-begin
-  with PFields5(Arg)^ do begin
-    if Arg6=0 then begin
-      longint(Arg2) := Total18;
-      byte(Arg3) := Val23;
-      byte(Arg4) := Val24;
-      byte(Arg5) := Val25;
-    end else begin
-      longint(Arg2) := 0;
-      byte(Arg4) := 5;
-      byte(Arg5) := 1;
-      SetApInt142(Arg, 18911);
-    end;
+  Value4 := Temp2 - 1;
+  Value3 := Temp3 - 5;
+  Int1Area := Value shl 5 + Value2 shl 3 + Value4 shl 2 + Value3;
+  Int1Area3Word := Shortint(PFields5(Arg8)^.v and 7);
+  Num := Int1AreaWord;
+  Intr(20, Registers(Int1AreaView));                                  { Call the Serial BIOS. }
+  with PFields6(Arg8)^ do
+  begin
+    FieldValue2 := Int1Area2Value;
+    FieldValue := Int1Area;
+    FieldValue23 := 0;
+    FieldValue5 := 0;
+    FieldCount := Arg2;
+    FieldValue24 := Arg3;
+    FieldValue25 := Arg10;
+    FieldValue26 := Arg;
   end;
 end;
-{ Set modem. }
-procedure iSetModem(Arg: longint; Arg2: word; Arg3: word);
+
+{$F+}
+procedure iGetLine(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte);
 begin
-  SetApInt142(pointer(Arg), 18911);
+  with PFields7(Arg4)^ do
+  begin
+    if Arg = 0 then
+    begin
+      Longint(Arg6) := FieldCount;
+      Byte(Arg8) := FieldValue24;
+      Byte(Arg2) := FieldValue25;
+      Byte(Arg10) := FieldValue26;
+    end
+    else
+    begin
+      Pointer(Arg6) := nil;
+      Byte(Arg2) := 5;
+      Byte(Arg10) := 1;
+      SetApInt142(Arg4, 18911);
+    end;
+  end;
 end;
-{ Set ap int. }
-procedure SetApInt14(Arg: longint; var Arg2; var Arg3);
+
+{$F+}
+procedure ApInt14UpdateApInt1426(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+var
+  Addr: Pointer absolute Arg3;
 begin
-  SetApInt142(pointer(Arg), 18911);
-  byte(Arg2) := 0;
-  byte(Arg3) := 0;
+  SetApInt142(Addr, 18911);
 end;
-{ Call the Serial BIOS. }
-procedure ApInt14CallDos2(Arg: pointer; var Arg2);
+
+{$F+}
+procedure ApInt14UpdateApInt1427(Arg8: Word; Arg9: Word; var Arg3; var Arg);
+var
+  Addr2: Pointer absolute Arg9;
+begin
+  SetApInt142(Addr2, 18911);
+  Byte(Arg3) := 0;
+  Byte(Arg) := 0;
+end;
+
+{$F+}
+procedure ApInt14UpdateApInt1428(Arg3: Pointer; var Arg);
 begin
   PortResult := 0;
-  with PFields6(Arg)^ do begin
-    Int1Flag2 := 2;
-    Int1Num := Temp;
-    intr(20, Registers(Int1FlagView));
-    if (Int1Flag2 and 128)=128 then begin
-      byte(Arg2) := 255;
-      SetApInt142(Arg, 12923);
-    end else begin
-      byte(Arg2) := Int1Flag;
-      Val2 := Int1Flag2;
-      if (Val2 and 14)<>0 then begin
-        SetApInt142(Arg, 12911);
+  with PFields8(Arg3)^ do
+  begin
+    if FieldValue20 <> 0 then
+    begin
+      FieldValue20 := 0;
+      Byte(Arg) := FieldValue27;
+    end
+    else
+    begin
+      Int1Area2Value := 2;
+      Int1Area3Word := FieldData;
+      Intr(20, Registers(Int1AreaView));                              { Call the Serial BIOS. }
+      if Int1Area2Value and 128 = 128 then
+      begin
+        Byte(Arg) := 255;
+        SetApInt142(Arg3, 12923);
+      end
+      else
+      begin
+        Byte(Arg) := Int1Area;
+        FieldValue2 := Int1Area2Value;
+        if FieldValue2 and 14 <> 0 then
+        begin
+          SetApInt142(Arg3, 12911);
+        end;
       end;
     end;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure ApInt14CallDos3(Arg: pointer; Arg2: byte);
+
+{$F+}
+procedure ApInt14UpdateApInt1429(Arg2: Pointer; var Arg10; Arg: Word);
 begin
-  PortResult := 0;
-  with PFields7(Arg)^ do begin
-    Int1Flag := Arg2;
-    Int1Flag2 := 1;
-    Int1Num := Temp;
-    intr(20, Registers(Int1FlagView));
-    if (Int1Flag2 and 128)=128 then begin
-      SetApInt142(Arg, 12910);
-    end else begin
-      Val2 := Int1Flag2;
+  with PFields9(Arg2)^ do
+  begin
+    if Arg <> 1 then
+    begin
+      Byte(Arg10) := 255;
+      SetApInt142(Arg2, 18904);
+    end
+    else if FieldValue20 <> 0 then
+    begin
+      Byte(Arg10) := FieldValue27;
+    end
+    else if iCharReady(Arg2) = 0 then
+    begin
+      Byte(Arg10) := 255;
+      SetApInt142(Arg2, 12922);
+    end
+    else
+    begin
+      ApInt14UpdateApInt1428(Arg2, Byte(Arg10));
+      FieldValue27 := Byte(Arg10);
+      FieldValue20 := 1;
     end;
   end;
 end;
-{ Call the Serial BIOS. }
-function iCharReady(var Arg): byte;
+
+{$F+}
+procedure ApInt14UpdateApInt1430(Arg10: Pointer; Arg: Byte);
+begin
+  PortResult := 0;
+  with PFields10(Arg10)^ do
+  begin
+    Int1Area := Arg;
+    Int1Area2Value := 1;
+    Int1Area3Word := FieldData;
+    Intr(20, Registers(Int1AreaView));                                { Call the Serial BIOS. }
+    if Int1Area2Value and 128 = 128 then
+    begin
+      SetApInt142(Arg10, 12910);
+    end
+    else
+    begin
+      FieldValue2 := Int1Area2Value;
+    end;
+  end;
+end;
+
+{$F+}
+function iCharReady(Arg: Pointer): Byte;
 var
-  Val34: byte;
-  Buf229: array[1..12] of byte;
-  Val35: byte;
-  Num12: word absolute Val35;
-  Buf230: array[1..5] of byte;
-  Val36: byte absolute Buf230;
-  Val37: byte;
-  Val38: byte absolute Val37;
-  Temp3: TByteArray20 absolute Val37;
+  Temp4: TByteArray20;
+  Temp5: TFields3 absolute Temp4;
+  Temp6: TFields4 absolute Temp4;
+  Value5: Byte absolute Temp4;
 begin
-  with TFields8(Arg) do begin
-    Val36 := 3;
-    Num12 := Temp;
-    intr(20, Registers(Temp3));
-    Val := Val38;
-    Val2 := Val36;
+  with PFields(Arg)^ do
+  begin
+    Temp5.v := 3;
+    Temp6.v := FieldData;
+    Intr(20, Registers(Temp4));                                       { Call the Serial BIOS. }
+    FieldValue := Value5;
+    FieldValue2 := Temp5.v;
   end;
-  iCharReady := byte(odd(Val36));
+  iCharReady := Ord(Odd(Temp5.v));
 end;
-{ Call the Serial BIOS. }
-function iTransReady(var Arg): byte;
+
+{$F+}
+function iTransReady(var Arg): Byte;
 begin
-  with TFields9(Arg) do begin
-    Int1Flag2 := 3;
-    Int1Num := Temp;
-    intr(20, Registers(Int1FlagView));
-    Val := Int1Flag;
-    Val2 := Int1Flag2;
+  with TView(Arg) do
+  begin
+    Int1Area2Value := 3;
+    Int1Area3Word := FieldData;
+    Intr(20, Registers(Int1AreaView));                                { Call the Serial BIOS. }
+    FieldValue := Int1Area;
+    FieldValue2 := Int1Area2Value;
   end;
-  iTransReady := byte((Int1Flag2 and 64)=64);
+  iTransReady := Ord(Int1Area2Value and 64 = 64);
 end;
-{ Run ap int. }
-procedure RunApInt142(Arg: longint);
+
+{$F+}
+procedure ApInt14UpdateApInt1431(Arg10: Word; Arg: Word);
+var
+  Addr3: Pointer absolute Arg;
 begin
-  SetApInt142(pointer(Arg), 18911);
+  SetApInt142(Addr3, 18911);
 end;
-{ Run ap int. }
-procedure RunApInt1412(Arg: word; Arg2: word; Arg3: word);
-begin
-end;
-{ Run ap int. }
-procedure RunApInt1413(Arg: word; Arg2: word; Arg3: word);
-begin
-end;
-{ Run ap int. }
-procedure RunApInt1414(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1432(Arg3: Word; Arg10: Word; Arg: Word);
 begin
 end;
-{ Run ap int. }
-procedure RunApInt1415(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1433(Arg3: Word; Arg10: Word; Arg: Word);
 begin
 end;
-{ Set ap int. }
-procedure SetApInt142(Arg: pointer; Arg2: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1434(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
 begin
-  PortResult := Arg2;
-  with PFields10(Arg)^ do begin
-    if @RunApPort2<>Addr2 then begin
-      Temp2(Total8, @Arg2);
-      if Val19<>0 then begin
+end;
+
+{$F+}
+procedure ApInt14UpdateApInt1435(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+begin
+end;
+
+{$F+}
+procedure SetApInt142(Arg10: Pointer; Arg: Word);
+var
+  Value6: Byte absolute Arg;
+begin
+  PortResult := Arg;
+  with PFields11(Arg10)^ do
+  begin
+    if @UpdateAsynPro8<>FieldPtr11 then
+    begin
+      FieldData2(FieldCount2, Value6);
+      if FieldValue21 <> 0 then
+      begin
         PortResult := PortResult mod 10000;
       end;
     end;
   end;
 end;
-{ Get ap int. }
-function GetApInt14(Arg: pointer): byte;
+
+{$F+}
+function ApInt14GetApInt144(Arg: Pointer): Byte;
 begin
-  ApInt14CallDos(Arg);
-  GetApInt14 := POctetAt82(longint(Arg))^.v;
+  ApInt14UpdateApInt1423(Arg);
+  ApInt14GetApInt144 := PFields12(Arg)^.v;
 end;
-{ Get ap int. }
-function GetApInt142(Arg: pointer): byte;
+
+{$F+}
+function ApInt14GetApInt145(Arg: Pointer): Byte;
 begin
-  ApInt14CallDos(Arg);
-  GetApInt142 := POctetAt80(longint(Arg))^.v;
+  ApInt14UpdateApInt1423(Arg);
+  ApInt14GetApInt145 := PFields13(Arg)^.v;
 end;
-{ Run ap int. }
-procedure RunApInt147(Arg: longint; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1436(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+var
+  Addr2: Pointer absolute Arg9;
 begin
-  SetApInt142(pointer(Arg), 18911);
+  SetApInt142(Addr2, 18911);
 end;
-{ Get ap int. }
-function GetApInt143(Arg: longint): byte;
+
+{$F+}
+function ApInt14GetApInt146(Arg10: Word; Arg: Word): Byte;
+var
+  Addr3: Pointer absolute Arg;
 begin
-  SetApInt142(pointer(Arg), 18911);
-  GetApInt143 := 0;
+  SetApInt142(Addr3, 18911);
+  ApInt14GetApInt146 := 0;
 end;
-{ Run ap int. }
-procedure RunApInt148(Arg: longint; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1437(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+var
+  Addr2: Pointer absolute Arg9;
 begin
-  SetApInt142(pointer(Arg), 18911);
+  SetApInt142(Addr2, 18911);
 end;
-{ Get ap int. }
-function GetApInt144(Arg: longint): byte;
+
+{$F+}
+function ApInt14GetApInt147(Arg10: Word; Arg: Word): Byte;
+var
+  Addr3: Pointer absolute Arg;
 begin
-  SetApInt142(pointer(Arg), 18911);
-  GetApInt144 := 0;
+  SetApInt142(Addr3, 18911);
+  ApInt14GetApInt147 := 0;
 end;
-{ Run ap int. }
-procedure RunApInt149(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1438(Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+var
+  Addr4: Pointer absolute Arg2;
 begin
-  SetApInt142(pointer(Arg), 18911);
+  SetApInt142(Addr4, 18911);
 end;
-{ Buffer status. }
-procedure iBufferStatus(Arg: word; Arg2: word; var Arg3; var Arg4; var Arg5; var Arg6);
+
+{$F+}
+procedure ApInt14UpdateApInt1439(Arg4: Word; Arg5: Word; var Arg7; var Arg9; var Arg3; var Arg);
 begin
-  word(Arg3) := 65535;
-  word(Arg4) := 65535;
-  word(Arg5) := 0;
-  word(Arg6) := 0;
+  Word(Arg7) := 65535;
+  Word(Arg9) := 65535;
+  Word(Arg3) := 1;
+  Word(Arg) := 0;
 end;
-{ Run ap int. }
-procedure RunApInt1416(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+
+{$F+}
+procedure ApInt14UpdateApInt1440(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
 begin
 end;
-{ Install the service routine. }
+
+{$F+}
 procedure SetApInt143;
 begin
-  IrqPAddr := @iInitPort;
-  DigiBufPtr := @AllocateApInt14;
-  IrqPAddr2 := @iDonePort;
-  EngAddr10 := @iSetLine;
-  FaxCAddr := @iGetLine;
-  FaxCAddr2 := @iSetModem;
-  EngAddr11 := @SetApInt14;
-  InfoAddr := @ApInt14CallDos2;
-  UIAddr2 := @ApInt14CallDos3;
-  UIAddr3 := @iCharReady;
-  DigiAddr := @iTransReady;
-  KeysAddr := @RunApInt142;
-  MainAddr := @RunApInt1412;
-  MainAddr2 := @RunApInt1413;
-  MainAddr3 := @RunApInt1414;
-  MainAddr4 := @RunApInt1415;
-  FaxCAddr3 := @SetApInt142;
-  DigiAddr2 := @GetApInt14;
-  DigiAddr3 := @GetApInt142;
-  DigiAddr4 := @RunApInt147;
-  DigiAddr5 := @GetApInt143;
-  DigiAddr6 := @RunApInt148;
-  DigiAddr7 := @GetApInt144;
-  DigiAddr8 := @RunApInt149;
-  DigiAddr9 := @iBufferStatus;
-  DigiAddr10 := @RunApInt1416;
-  UartAddr6 := @RunApInt1411;
+  WritArea129 := @iInitPort;
+  AsynArea86 := @AllocateApInt14;
+  WritArea130 := @ApInt14UpdateApInt1424;
+  DosUArea46Ptr := @iSetLine;
+  AsynArea87 := @iGetLine;
+  FaxCArea25Ptr := @ApInt14UpdateApInt1426;
+  WritArea131 := @ApInt14UpdateApInt1427;
+  AsynArea88 := @ApInt14UpdateApInt1429;
+  ClosArea156Ptr := @ApInt14UpdateApInt1428;
+  FaxCArea26Ptr := @ApInt14UpdateApInt1430;
+  ClosArea157Ptr := @iCharReady;
+  AsynArea90 := @iTransReady;
+  DownArea52 := @ApInt14UpdateApInt1431;
+  MainArea12 := @ApInt14UpdateApInt1432;
+  MainArea13 := @ApInt14UpdateApInt1433;
+  MainArea14 := @ApInt14UpdateApInt1434;
+  MainArea15 := @ApInt14UpdateApInt1435;
+  FaxCArea27Ptr := @SetApInt142;
+  AsynArea91 := @ApInt14GetApInt144;
+  AsynArea92 := @ApInt14GetApInt145;
+  AsynArea93 := @ApInt14UpdateApInt1436;
+  AsynArea94 := @ApInt14GetApInt146;
+  AsynArea95 := @ApInt14UpdateApInt1437;
+  AsynArea96 := @ApInt14GetApInt147;
+  AsynArea97 := @ApInt14UpdateApInt1438;
+  AsynArea98 := @ApInt14UpdateApInt1439;
+  AsynArea99 := @ApInt14UpdateApInt1440;
+  AsynArea100 := @ApInt14UpdateApInt1425;
 end;
+
+{$F+}
+procedure ApInt14UpdateApInt1441;
 begin
-  DigiAddr11 := @ApInt14CallDos3;
+  AsynArea101 := @ApInt14UpdateApInt1430;
+end;
+
 end.

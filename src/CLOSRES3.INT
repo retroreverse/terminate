@@ -1,0 +1,11 @@
+{ ClosRes3 interface. }
+{$F+,O+}
+unit ClosRes3;
+interface
+uses TTypes;
+procedure UpdateClosRes3;
+procedure ClosRes3UpdateClosRes37(Arg: Byte; Arg2: String; Arg3: Word);
+implementation
+procedure UpdateClosRes3; begin end;
+procedure ClosRes3UpdateClosRes37(Arg: Byte; Arg2: String; Arg3: Word); begin end;
+end.

@@ -1,356 +1,445 @@
 { Sound queue and timer services. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{$G-,A+}
 unit SoundQ;
 interface
-uses TTypes;
+uses TTypes, TermVars, Dos, TermCnst, DosUti25, TimeSlic, OpCrt;
+type
+  TView = record case Byte of 0: (FieldWord: Word);
+    1: (Filler: array[1..2] of Byte; FieldWord2: Word) end;
+  TItems = array[0..16249] of TView;
+  TItem = record v: Word; x: array[1..2] of Byte end;
+  TItems2 = array[0..16249] of TItem;
+  TItems3 = array[0..64999] of Byte;
+  TItems4 = array[0..32499] of Word;
+  TFields = record x: array[1..2] of Byte; v: Word end;
+var
+  SounArea2Index: Integer absolute SounArea2;
+  SounArea4Value: Byte absolute SounArea4;
+  SounArea9View: TCallBack23 absolute SounArea9;
+  SounArea3Value: Byte absolute SounArea3;
+  SounArea6Value: Byte absolute SounArea6;
+  ExitAddress: Longint absolute ExitProc;                         { Previous termination routine }
+  SounArea10Count: Longint absolute SounArea10;
+  SounArea14Value: Byte absolute SounArea14;
+  OplPortsValue: Byte absolute OplPorts;
+  SounArea11View: TItems absolute SounArea11;
+  SounArea12View: TItems2 absolute SounArea12;
+  NoteNumbersView: TItems3 absolute NoteNumbers;
+  SpeakerHzView: TItems4 absolute SpeakerHz;
 procedure SetSoundQ; interrupt;
-procedure ScanSoundQ(Arg: integer; Arg2: integer);
+procedure ScanSoundQ(Arg: Word; Arg2: Word);
 procedure SetSoundQ2;
-function GetSoundQ: word;
-procedure ScanSoundQ3;
+function GetSoundQ: Word;
+procedure SoundQUpdateSoundQ17;
 procedure SoundQSetVector;
-procedure SoundQSetVector2(Arg: byte);
-procedure SetSoundQ3(Arg: byte; Arg2: byte; Arg3: byte);
-procedure RunSoundQ(Arg: byte; Arg2: byte; Arg3: byte);
-procedure ProcessSoundQ(Arg: byte; Arg2: byte; var Arg3);
-function GetSoundQ2(var Arg): byte;
-function GetSoundQ3(var Arg): byte;
-procedure ProcessSoundQ2(var Arg);
-procedure DispatchSoundQ(Arg: word);
+procedure SoundQSetVector2(Arg2: Byte);
+procedure SetSoundQ3(Arg3: Byte; Arg: Byte; Arg2: Byte);
+procedure RunSoundQ(Arg3: Byte; Arg: Byte; Arg2: Byte);
+procedure ProcessSoundQ(Arg4: Byte; Arg3: Byte; var Arg2);
+function GetSoundQ2(var Arg2): Byte;
+function GetSoundQ3(var Arg2): Byte;
+procedure ProcessSoundQ2(var Arg2);
+procedure DispatchSoundQ(Arg2: Word);
 procedure RunSoundQ2;
-procedure RunSoundQ3(Arg: word);
-procedure RunSoundQ6;
+procedure RunSoundQ3(Arg2: Word);
+procedure SoundQUpdateSoundQ18;
 procedure RunSoundQ5;
 procedure SetSoundQ4;
 implementation
-uses Dos, Overlay, TermCnst, TermVars, SoundTmr, TaskEnv, OpCrt;
-type
-  TFields=record case byte of 0: (Num6: word); 1: (Buf190: array[0..1] of byte; Num7: word) end;
-  PFields=^TFields;
-  TFields2=record case byte of 0: (Num6: word); 1: (Buf190: array[0..1] of byte; Num7: word); 99: (Buf191: array[1..4] of
-byte) end;
-var
-  SpeakerIndexBuffer: array[0..1] of integer absolute SpeakerIndex;
-  NoteNumbersBuffer: array[0..1] of byte absolute NoteNumbers;
-  ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  Slot5: pointer absolute ExitProc;
-  SounAddrView: TCallBack15 absolute SounAddr;
-  SounBuf2Count: longint absolute SounBuf2;
-  SounBuf3Buffer: array[0..1] of TByteArray4 absolute SounBuf3;
-  Slot143: array[0..1] of record v: word; f: array[1..2] of byte end absolute SounFlag6;
-{ Set the sound queue. }
+
+{$F+}
 procedure SetSoundQ;
 begin
-  with PFields(@SounBuf3Buffer[SounFlag9])^ do begin
-    if SounPosn<=1 then begin
-      SounPosn := 0;
-      if SounFlag2<>0 then begin
-        SounFlag2 := 0;
-        RunSoundQ6;
+  with SounArea11View[SounArea15] do
+  begin
+    if SounArea2Index <= 1 then
+    begin
+      SounArea2 := 0;
+      if SounArea4Value <> 0 then
+      begin
+        SounArea4Value := 0;
+        SoundQUpdateSoundQ18;
       end;
-      if SounFlag9<>SounFlag10 then begin
-        if Num6<>0 then begin
-          RunSoundQ3(Num6);
-          SounFlag2 := 1;
+      if SounArea15 <> SounArea16 then
+      begin
+        if FieldWord <> 0 then
+        begin
+          RunSoundQ3(FieldWord);
+          SounArea4Value := 1;
         end;
-        SounPosn := Num7;
-        inc(SounFlag9);
-        if SounFlag9>120 then begin
-          SounFlag9 := 1;
+        SounArea2 := FieldWord2;
+        Inc(SounArea15);
+        if SounArea15 > 120 then
+        begin
+          SounArea15 := 1;
         end;
       end;
-    end else begin
-      dec(SounPosn);
+    end
+    else
+    begin
+      Dec(SounArea2);
     end;
   end;
   asm
     pushf
   end;
-  SounAddrView;
+  SounArea9View;
 end;
-{ Scan the sound queue. }
-procedure ScanSoundQ(Arg: integer; Arg2: integer);
+
+{$F+}
+procedure ScanSoundQ(Arg: Word; Arg2: Word);
+var
+  Idx: Integer absolute Arg;
+  Idx2: Integer absolute Arg2;
+  Total: Longint absolute Arg2;
 begin
-  if Arg<20 then begin
+  if Idx < 20 then
+  begin
     Arg := 20;
   end;
-  if Arg2>=1 then begin
-    if SounFlag9=SounFlag10 then begin
-      SounNum := 65535;
+  if Idx2 >= 1 then
+  begin
+    if SounArea15 = SounArea16 then
+    begin
+      SounArea5 := 65535;
     end;
-    if (KeysFlag and 2)<>0 then begin
-      if SounFlag=0 then begin
+    if PhonArea5 and 2 <> 0 then
+    begin
+      if SounArea3Value = 0 then
+      begin
         RunSoundQ3(Arg);
-        PollSoundTmr(Arg2);
-        RunSoundQ6;
-      end else begin
-        if (SounFlag5<>0) and ((SounFlag7=0) or (SounFlag6=0)) then begin
-          RunTaskEnv3(Arg, Arg2);
-        end else begin
-          if word(Arg)=SounNum then begin
-            if SpeakerIndex=SounFlag9 then begin
-              asm
-                cli
-              end;
-              inc(SounPosn, Arg2);
-              asm
-                sti
-              end;
-            end else begin
-              inc(Slot143[SpeakerIndex].v, Arg2);
-            end;
-          end else begin
-            while (pred(SounFlag9)=SounFlag10) or ((SounFlag10=120) and (SounFlag9=1)) do begin
-            end;
-            with TFields2(SounBuf3Buffer[SounFlag10]) do begin
-              Num6 := Arg;
-              Num7 := Arg2;
-            end;
-            SounNum := Arg;
-            SpeakerIndex := SounFlag10;
-            inc(SounFlag10);
-            if SounFlag10>120 then begin
-              SounFlag10 := 1;
-            end;
-          end;
+        DosUti25UpdateDosUti2511(Arg2);
+        SoundQUpdateSoundQ18;
+      end
+      else if (SounArea8 <> 0) and ((SounArea13 = 0) or (SounArea12 = 0)) then
+      begin
+        UpdateTimeSlic(Total);
+      end
+      else if Arg = SounArea5 then
+      begin
+        if SounArea6Value = SounArea15 then
+        begin
+          inline($FA);
+          Inc(SounArea2, Arg2);
+          inline($FB);
+        end
+        else
+        begin
+          Inc(SounArea12View[SounArea6Value].v, Arg2);
+        end;
+      end
+      else
+      begin
+        while (Pred(SounArea15) = SounArea16) or (SounArea16 = 120) and (SounArea15 = 1) do
+        begin
+        end;
+        with SounArea11View[SounArea16] do
+        begin
+          FieldWord := Arg;
+          FieldWord2 := Arg2;
+        end;
+        SounArea5 := Arg;
+        SounArea6Value := SounArea16;
+        Inc(SounArea16);
+        if SounArea16 > 120 then
+        begin
+          SounArea16 := 1;
         end;
       end;
     end;
   end;
 end;
-{ Set the sound queue. }
+
+{$F+}
 procedure SetSoundQ2;
 begin
-  SounFlag10 := SounFlag9;
-  SounPosn := 0;
-  RunSoundQ6;
+  SounArea16 := SounArea15;
+  SounArea2 := 0;
+  SoundQUpdateSoundQ18;
 end;
-{ Return the sound queue. }
-function GetSoundQ: word;
+
+{$F+}
+function GetSoundQ: Word;
 begin
-  if SounFlag10>=SounFlag9 then begin
-    GetSoundQ := SounFlag10 - SounFlag9;
-  end else begin
-    GetSoundQ := (120 - SounFlag9) + SounFlag10;
+  if SounArea16 >= SounArea15 then
+  begin
+    GetSoundQ := SounArea16 - SounArea15;
+  end
+  else
+  begin
+    GetSoundQ := 120 - SounArea15 + SounArea16;
   end;
 end;
-{ Scan the sound queue. }
-procedure ScanSoundQ3;
+
+{$F+}
+procedure SoundQUpdateSoundQ17;
 begin
-  while integer(GetSoundQ)>0 do begin
-    RunTaskEnv2;
+  while Integer(GetSoundQ) > 0 do
+  begin
+    TimeSlicUpdateTimeSlic;
   end;
 end;
-{ Sound q set vector. }
+
+{$F+}
 procedure SoundQSetVector;
 begin
-  if SounFlag5=0 then begin
-    setintvec(28, SounAddr);
-    RunSoundQ6;
-    ExitAddress := SounBuf2Count;
-    SounFlag := 0;
+  if SounArea8 = 0 then
+  begin
+    SetIntVec(28, SounArea9);                                         { Set the interrupt vector. }
+    SoundQUpdateSoundQ18;
+    ExitAddress := SounArea10Count;
+    SounArea3Value := 0;
   end;
 end;
-{ Save the interrupt vector. }
-procedure SoundQSetVector2(Arg: byte);
+
+{$F+}
+procedure SoundQSetVector2(Arg2: Byte);
 begin
-  if Arg<>0 then begin
-    SounFlag := 1;
-    if SounFlag5=0 then begin
-      fillchar(SounFlag8, 480, 1);
-      SounFlag10 := 1;
-      SounFlag9 := 1;
-      if @SoundQSetVector=Slot5 then begin
-        exit;
+  if Arg2 <> 0 then
+  begin
+    SounArea3Value := 1;
+    if SounArea8 = 0 then
+    begin
+      FillChar(SounArea14Value, 480, 1);                              { Initialise the work area. }
+      SounArea16 := 1;
+      SounArea15 := 1;
+      if @SoundQSetVector=ExitProc then
+      begin
+        Exit;
       end;
-      SounBuf2Count := ExitAddress;
-      getintvec(28, SounAddr);
-      Slot5 := @SoundQSetVector;
-      setintvec(28, @SetSoundQ);
+      SounArea10Count := ExitAddress;
+      GetIntVec(28, SounArea9);
+      ExitProc := @SoundQSetVector;
+      SetIntVec(28, @SetSoundQ);                                      { Set the interrupt vector. }
     end;
-  end else begin
-    if (SounFlag<>0) and (SounFlag5=0) then begin
-      setintvec(28, SounAddr);
+  end
+  else
+  begin
+    if (SounArea3Value <> 0) and (SounArea8 = 0) then
+    begin
+      SetIntVec(28, SounArea9);
       StopTone;
-      ExitAddress := SounBuf2Count;
+      ExitAddress := SounArea10Count;
     end;
-    SounFlag := 0;
+    SounArea3Value := 0;
   end;
 end;
-{ Set the sound queue. }
-procedure SetSoundQ3(Arg: byte; Arg2: byte; Arg3: byte);
+
+{$F+}
+procedure SetSoundQ3(Arg3: Byte; Arg: Byte; Arg2: Byte);
 var
-  Val: byte;
-  Val2: byte absolute Val;
+  Value: Byte;
+  Value2: TByteArray1;
 begin
-  if Arg<14 then begin
-    Val2 := NoteNumbersBuffer[Arg];
-    Val2 := Val2 + (Arg2 * 12);
-    if Arg2<0 then begin
-      Arg2 := 0;
-    end else begin
-      if Arg2>7 then begin
-        Arg2 := 7;
-      end;
+  if Arg3 < 14 then
+  begin
+    Value := NoteNumbersView[Arg3];
+    Value := Value + Arg * 12;
+    if Arg < 0 then
+    begin
+      Arg := 0;
+    end
+    else if Arg > 7 then
+    begin
+      Arg := 7;
     end;
-    if (Arg=3) and (Arg2<7) then begin
-      inc(Val2, 12);
+    if (Arg3 = 3) and (Arg < 7) then
+    begin
+      Inc(Value, 12);
     end;
-    ScanSoundQ(SpeakerIndexBuffer[Val2], Arg3);
-  end else begin
-    ScanSoundQ(32767, Arg3);
+    ScanSoundQ(SpeakerHzView[Value], Arg2);
+  end
+  else
+  begin
+    ScanSoundQ(32767, Arg2);
   end;
 end;
-{ Call the sound queue. }
-procedure RunSoundQ(Arg: byte; Arg2: byte; Arg3: byte);
-begin
-  SetSoundQ3(Arg, shortint(Arg2) + 3, Arg3 shl 1);
-end;
-{ Process the sound queue. }
-procedure ProcessSoundQ(Arg: byte; Arg2: byte; var Arg3);
+
+{$F+}
+procedure RunSoundQ(Arg3: Byte; Arg: Byte; Arg2: Byte);
 var
-  Val: byte;
-  Val2: byte absolute Val;
+  Temp: Shortint absolute Arg;
 begin
-  port[word(Arg3)] := Arg;
-  for Val2 := 1 to 6 do begin
-    Arg := port[word(Arg3)];
-  end;
-  port[TWordAt22(Arg3).v] := Arg2;
-  for Val2 := 1 to 35 do begin
-    Arg2 := port[word(Arg3)];
-  end;
+  SetSoundQ3(Arg3, Temp + 3, Arg2 shl 1);
 end;
-{ Return the sound queue. }
-function GetSoundQ2(var Arg): byte;
-begin
-  GetSoundQ2 := port[word(Arg)];
-end;
-{ Return the sound queue. }
-function GetSoundQ3(var Arg): byte;
+
+{$F+}
+procedure ProcessSoundQ(Arg4: Byte; Arg3: Byte; var Arg2);
 var
-  Val3: byte;
-  Val4: byte absolute Val3;
-  Val5: byte;
-  Val6: byte absolute Val5;
+  Value: Byte;
+  Value2: TByteArray1;
 begin
-  ProcessSoundQ(4, 96, Arg);
-  ProcessSoundQ(4, 128, Arg);
-  Val4 := GetSoundQ2(Arg);
-  ProcessSoundQ(2, 255, Arg);
-  ProcessSoundQ(4, 33, Arg);
+  Port[Word(Arg2)] := Arg4;                                           { Access the hardware port. }
+  for Value := 1 to 6 do
+  begin
+    Arg4 := Port[Word(Arg2)];
+  end;
+  Port[TFields(Arg2).v] := Arg3;
+  for Value := 1 to 35 do
+  begin
+    Arg3 := Port[Word(Arg2)];
+  end;
+end;
+
+{$F+}
+function GetSoundQ2(var Arg2): Byte;
+var
+  Value2: TByteArray1;
+begin
+  GetSoundQ2 := Port[Word(Arg2)];                                     { Access the hardware port. }
+end;
+
+{$F+}
+function GetSoundQ3(var Arg2): Byte;
+var
+  Value2: Byte;
+  Value3: Byte;
+  Temp2: TByteArray1;
+begin
+  ProcessSoundQ(4, 96, Byte(Arg2));
+  ProcessSoundQ(4, 128, Byte(Arg2));
+  Value2 := GetSoundQ2(Byte(Arg2));
+  ProcessSoundQ(2, 255, Byte(Arg2));
+  ProcessSoundQ(4, 33, Byte(Arg2));
   WaitMillis(1);
-  Val6 := GetSoundQ2(Arg);
-  ProcessSoundQ(4, 96, Arg);
-  ProcessSoundQ(4, 128, Arg);
-  GetSoundQ3 := byte(((Val4 and 224)=0) and ((Val6 and 224)=192));
+  Value3 := GetSoundQ2(Byte(Arg2));
+  ProcessSoundQ(4, 96, Byte(Arg2));
+  ProcessSoundQ(4, 128, Byte(Arg2));
+  GetSoundQ3 := Ord((Value2 and 224 = 0) and (Value3 and 224 = 192));
 end;
-{ Process the sound queue. }
-procedure ProcessSoundQ2(var Arg);
+
+{$F+}
+procedure ProcessSoundQ2(var Arg2);
 var
-  Val: byte;
-  Val2: byte absolute Val;
+  Value: Byte;
+  Value2: TByteArray1;
 begin
-  ProcessSoundQ(1, 32, Arg);
-  for Val2 := 2 to 245 do begin
-    ProcessSoundQ(Val2, 0, Arg);
+  ProcessSoundQ(1, 32, Byte(Arg2));
+  for Value := 2 to 245 do
+  begin
+    ProcessSoundQ(Value, 0, Byte(Arg2));
   end;
-  ProcessSoundQ(1, 0, Arg);
+  ProcessSoundQ(1, 0, Byte(Arg2));
 end;
-{ Dispatch the sound queue. }
-procedure DispatchSoundQ(Arg: word);
+
+{$F+}
+procedure DispatchSoundQ(Arg2: Word);
 var
-  Val: byte;
-  Val2: byte absolute Val;
-  Val3: byte;
-  Val4: byte absolute Val3;
-  Num8: word absolute Val3;
+  Value: Byte;
+  Value2: Byte;
+  Num: Word absolute Value2;
 begin
-  if SounFlag6<>0 then begin
-    if Arg<1 then begin
-      Arg := 1;
+  if SounArea12 <> 0 then
+  begin
+    if Arg2 < 1 then
+    begin
+      Arg2 := 1;
     end;
-    if Arg>6243 then begin
-      Arg := 6243;
+    if Arg2 > 6243 then
+    begin
+      Arg2 := 6243;
     end;
-    case Arg of
-      1..64: begin
-        Num8 := round(Arg*10.485759999995935) or 1024;
-      end;
-      65..128: begin
-        Num8 := round(Arg*5.242879999997967) or 2048;
-      end;
-      129..256: begin
-        Num8 := round(Arg*2.6214399999989837) or 3072;
-      end;
-      257..512: begin
-        Num8 := round(Arg*1.3107199999994918) or 4096;
-      end;
-      513..1024: begin
-        Num8 := round(Arg*0.6553599999997459) or 5120;
-      end;
-      1025..2048: begin
-        Num8 := round(Arg*0.32767999999987296) or 6144;
-      end;
-      2049..6243: begin
-        Num8 := round(Arg*0.16383999999993648) or 7168;
-      end;
+    case Arg2 of
+      1..64:
+        begin
+          Num := Word(Round((Arg2) * 10.48576) or 1024);
+        end;
+      65..128:
+        begin
+          Num := Word(Round((Arg2) * 5.24288) or 2048);
+        end;
+      129..256:
+        begin
+          Num := Word(Round((Arg2) * 2.62144) or 3072);
+        end;
+      257..512:
+        begin
+          Num := Word(Round((Arg2) * 1.31072) or 4096);
+        end;
+      513..1024:
+        begin
+          Num := Word(Round((Arg2) * 0.65536) or 5120);
+        end;
+      1025..2048:
+        begin
+          Num := Word(Round((Arg2) * 0.32768) or 6144);
+        end;
+      2049..6243:
+        begin
+          Num := Word(Round((Arg2) * 0.16384) or 7168);
+        end;
     end;
-    ProcessSoundQ(50, 1, OplPorts);
-    ProcessSoundQ(82, 16, OplPorts);
-    ProcessSoundQ(114, 240, OplPorts);
-    ProcessSoundQ(146, 119, OplPorts);
-    ProcessSoundQ(53, 1, OplPorts);
-    ProcessSoundQ(85, 0, OplPorts);
-    ProcessSoundQ(117, 240, OplPorts);
-    ProcessSoundQ(149, 119, OplPorts);
-    ProcessSoundQ(168, Val4, OplPorts);
-    ProcessSoundQ(184, Val2 or 32, OplPorts);
+    ProcessSoundQ(50, 1, OplPortsValue);
+    ProcessSoundQ(82, 16, OplPortsValue);
+    ProcessSoundQ(114, 240, OplPortsValue);
+    ProcessSoundQ(146, 119, OplPortsValue);
+    ProcessSoundQ(53, 1, OplPortsValue);
+    ProcessSoundQ(85, 0, OplPortsValue);
+    ProcessSoundQ(117, 240, OplPortsValue);
+    ProcessSoundQ(149, 119, OplPortsValue);
+    ProcessSoundQ(168, Value2, OplPortsValue);
+    ProcessSoundQ(184, Value or 32, OplPortsValue);
   end;
 end;
-{ Call the sound queue. }
+
+{$F+}
 procedure RunSoundQ2;
 begin
-  if SounFlag6=0 then begin
-    exit;
+  if SounArea12 = 0 then
+  begin
+    Exit;
   end;
-  ProcessSoundQ(184, 0, OplPorts);
+  ProcessSoundQ(184, 0, OplPortsValue);
 end;
-{ Call the sound queue. }
-procedure RunSoundQ3(Arg: word);
+
+{$F+}
+procedure RunSoundQ3(Arg2: Word);
 begin
-  if Arg<>32767 then begin
-    if (SounFlag6<>0) and (SounFlag7<>0) then begin
-      DispatchSoundQ(Arg);
-    end else begin
-      StartTone(Arg);
+  if Arg2 <> 32767 then
+  begin
+    if (SounArea12 <> 0) and (SounArea13 <> 0) then
+    begin
+      DispatchSoundQ(Arg2);
+    end
+    else
+    begin
+      StartTone(Arg2);
     end;
   end;
 end;
-{ Call the sound queue. }
-procedure RunSoundQ6;
+
+{$F+}
+procedure SoundQUpdateSoundQ18;
 begin
-  if (SounFlag6<>0) and (SounFlag7<>0) then begin
+  if (SounArea12 <> 0) and (SounArea13 <> 0) then
+  begin
     RunSoundQ2;
-  end else begin
+  end
+  else
+  begin
     StopTone;
   end;
 end;
-{ Call the sound queue. }
+
+{$F+}
 procedure RunSoundQ5;
 begin
-  if (KeysFlag and 1)=1 then begin
-    RunSoundQ(5, 0, 1);
+  if PhonArea5 and 1 = 1 then
+  begin
+    RunSoundQ(7, 0, 1);
     SetSoundQ3(14, 0, 1);
   end;
 end;
-{ Set the sound queue. }
+
+{$F+}
 procedure SetSoundQ4;
 begin
-  SounFlag6 := GetSoundQ3(OplPorts);
-  SounFlag7 := 1;
-  if SounFlag6<>0 then begin
-    ProcessSoundQ2(OplPorts);
+  SounArea12 := GetSoundQ3(OplPortsValue);
+  SounArea13 := 1;
+  if SounArea12 <> 0 then
+  begin
+    ProcessSoundQ2(OplPortsValue);
   end;
 end;
+
 end.

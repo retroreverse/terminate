@@ -1,0 +1,21 @@
+{ Link the TwoObje routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, TwoObje;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @CnstArea;
+p := @TwoObjeClearWrite;
+p := @TwoObjeSeekRead;
+p := @TwoObjeSeekWrite;
+p := @SeekTwoObje;
+p := @TwoObjeGetUser;
+p := @UpdateTwoObje;
+p := @TwoObjeUpdateTwoObje;
+p := @ClearTwoObje;
+p := @GetTwoObje;
+p := @TwoObjeUpdateTwoObje3;
+p := @TwoObjeGetTwoObje;
+p := @TwoObjeGetTwoObje2;
+p := @TTwoObjeObject.InitTwoObje; p := TypeOf(TTwoObjeObject); p := @TTwoObjeObject.DoneTwoObje;
+p := @TTwoObjeObject2.InitTwoObje2; p := TypeOf(TTwoObjeObject2); p := @TTwoObjeObject2.DoneTwoObje2;
+end;
+begin Q end.

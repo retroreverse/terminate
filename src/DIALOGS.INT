@@ -1,0 +1,117 @@
+{ Dialogs interface. }
+{$F+,O+}
+unit Dialogs;
+interface
+uses TTypes;
+function DialogsGetDialogs10: TStr30;
+procedure SetDialogsPassword(var Arg);
+function ReportDialogsEditor(Arg: String): Byte;
+function ReportDialogsList(Arg2: String; Arg: Byte): Byte;
+procedure DialogsUpdateDialogs11;
+procedure DialogsUpdateDialogs12;
+procedure DialogsCallDos;
+procedure DialogsCallDos3;
+procedure DialogsUpdateSetup(Arg: Byte);
+procedure DialogsUpdateDialogs13;
+procedure ReportDialogs;
+procedure ReportDialogsCarrier(Arg: Longint);
+procedure DialogsUpdateCarrier2(Arg: Byte);
+function DialogsGetDialogs11(Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte;
+function DialogsGetDialogs12(Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte;
+function DialogsGetDialogs13(Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte;
+function DialogsGetDialogs14(Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg:
+  Byte): Byte;
+function DialogsGetDialogs15(Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2:
+  Byte; Arg: Byte): Byte;
+function DialogsGetDialogs16(Arg9: TStr80; Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3:
+  TStr80; Arg2: Byte; Arg: Byte): Byte;
+function DialogsGetDialogs17(Arg10: TStr80; Arg9: TStr80; Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5:
+  TStr80; Arg3: TStr80; Arg2: Byte; Arg:
+Byte): Byte;
+function DialogsGetDialogs18(Arg11: TStr80; Arg12: TStr80; Arg13: TStr80; Arg10: TStr80; Arg9: TStr80; Arg8: TStr80;
+  Arg7: TStr80; Arg6: TStr80; Arg4:
+TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte;
+procedure DialogsAssignFile(Arg2: String; Arg: Byte);
+procedure DialogsUpdateCarrier3(Arg3: Byte; Arg2: Byte; Arg: Byte);
+function DialogsAssignFile2(Arg: Byte): Byte;
+procedure DialogsSetClose5;
+function DialogsGetTerminal(Arg2: Byte; Arg: Byte): TStr60;
+function GetDialogsProtocol(Arg: Byte): String;
+function DialogsGetDialogs19(Arg: TStr40): String;
+procedure DialogsUpdateDialogs14;
+function DialogsGetDialogs20(Arg: Byte): Byte;
+procedure ShowDialogsDevice(Arg3: Byte; var Arg);
+function FormatDialogsError(Arg: Word): TStr40;
+procedure DialogsReadBlockFile;
+function DialogsAllocBufferPassword(var Arg3; Arg2: Word; Arg: Byte): Byte;
+procedure DialogsUpdateString;
+procedure DialogsWriteBlock;
+procedure DialogsReadBlock2;
+procedure DialogsUpdateMenu;
+procedure DrawDialogsCall(Arg: TStr40);
+function DialogsGetMouse: Word;
+function DialogsGetDialogs21(Arg: Byte): Byte;
+function DialogsGetDialogs22(Arg14: TStr79; Arg15: TStr79; Arg2: Longint; Arg: Byte): Byte;
+function DialogsGetDialogs23(Arg: Word): TStr20;
+procedure UpdateDigits(var Arg3; Arg: TStr40);
+procedure DialogsUpdateDialogs15;
+procedure UpdateBuffer;
+procedure DialogsUpdateDialogs16;
+implementation
+function DialogsGetDialogs10: TStr30; begin end;
+procedure SetDialogsPassword(var Arg); begin end;
+function ReportDialogsEditor(Arg: String): Byte; begin end;
+function ReportDialogsList(Arg2: String; Arg: Byte): Byte; begin end;
+procedure DialogsUpdateDialogs11; begin end;
+procedure DialogsUpdateDialogs12; begin end;
+procedure DialogsCallDos; begin end;
+procedure DialogsCallDos3; begin end;
+procedure DialogsUpdateSetup(Arg: Byte); begin end;
+procedure DialogsUpdateDialogs13; begin end;
+procedure ReportDialogs; begin end;
+procedure ReportDialogsCarrier(Arg: Longint); begin end;
+procedure DialogsUpdateCarrier2(Arg: Byte); begin end;
+function DialogsGetDialogs11(Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte; begin end;
+function DialogsGetDialogs12(Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte; begin end;
+function DialogsGetDialogs13(Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte; begin
+  end;
+function DialogsGetDialogs14(Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg:
+  Byte): Byte; begin end;
+function DialogsGetDialogs15(Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3: TStr80; Arg2:
+  Byte; Arg: Byte): Byte; begin end;
+function DialogsGetDialogs16(Arg9: TStr80; Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5: TStr80; Arg3:
+  TStr80; Arg2: Byte; Arg: Byte): Byte;
+begin end;
+function DialogsGetDialogs17(Arg10: TStr80; Arg9: TStr80; Arg8: TStr80; Arg7: TStr80; Arg6: TStr80; Arg4: TStr80; Arg5:
+  TStr80; Arg3: TStr80; Arg2: Byte; Arg:
+Byte): Byte; begin end;
+function DialogsGetDialogs18(Arg11: TStr80; Arg12: TStr80; Arg13: TStr80; Arg10: TStr80; Arg9: TStr80; Arg8: TStr80;
+  Arg7: TStr80; Arg6: TStr80; Arg4:
+TStr80; Arg5: TStr80; Arg3: TStr80; Arg2: Byte; Arg: Byte): Byte; begin end;
+procedure DialogsAssignFile(Arg2: String; Arg: Byte); begin end;
+procedure DialogsUpdateCarrier3(Arg3: Byte; Arg2: Byte; Arg: Byte); begin end;
+function DialogsAssignFile2(Arg: Byte): Byte; begin end;
+procedure DialogsSetClose5; begin end;
+function DialogsGetTerminal(Arg2: Byte; Arg: Byte): TStr60; begin end;
+function GetDialogsProtocol(Arg: Byte): String; begin end;
+function DialogsGetDialogs19(Arg: TStr40): String; begin end;
+procedure DialogsUpdateDialogs14; begin end;
+function DialogsGetDialogs20(Arg: Byte): Byte; begin end;
+procedure ShowDialogsDevice(Arg3: Byte; var Arg); begin end;
+function FormatDialogsError(Arg: Word): TStr40; begin end;
+procedure DialogsReadBlockFile; begin end;
+function DialogsAllocBufferPassword(var Arg3; Arg2: Word; Arg: Byte): Byte; begin end;
+procedure DialogsUpdateString; begin end;
+procedure DialogsWriteBlock; begin end;
+procedure DialogsReadBlock2; begin end;
+procedure DialogsUpdateMenu; begin end;
+procedure DrawDialogsCall(Arg: TStr40); begin end;
+function DialogsGetMouse: Word; begin end;
+function DialogsGetDialogs21(Arg: Byte): Byte; begin end;
+function DialogsGetDialogs22(Arg14: TStr79; Arg15: TStr79; Arg2: Longint; Arg: Byte): Byte; begin end;
+function DialogsGetDialogs23(Arg: Word): TStr20; begin end;
+procedure UpdateDigits(var Arg3; Arg: TStr40); begin end;
+procedure DialogsUpdateDialogs15; begin end;
+procedure UpdateBuffer; begin end;
+procedure DialogsUpdateDialogs16; begin end;
+end.

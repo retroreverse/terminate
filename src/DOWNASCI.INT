@@ -1,0 +1,11 @@
+{ DownAsci interface. }
+{$F+,O+}
+unit DownAsci;
+interface
+uses TTypes;
+procedure WriteDownload;
+procedure ExitDownAsci;
+implementation
+procedure WriteDownload; begin end;
+procedure ExitDownAsci; begin end;
+end.

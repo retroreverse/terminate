@@ -1,0 +1,19 @@
+{ DosUti17 interface. }
+{$F+,O+}
+unit DosUti17;
+interface
+uses TTypes;
+function GetDosUti17(Arg: String): String;
+function DosUti17GetDosUti17(Arg2: String; Arg: Byte): String;
+function DosUti17GetDosUti172(Arg3: String; Arg2: Word; Arg: Byte): Byte;
+function DosUti17GetDosUti173(Arg2: String; Arg: Byte): Byte;
+function DosUti17GetDosUti174(Arg: String): String;
+function DosUti17GetDosUti175(Arg2: String; Arg: Word): Byte;
+implementation
+function GetDosUti17(Arg: String): String; begin end;
+function DosUti17GetDosUti17(Arg2: String; Arg: Byte): String; begin end;
+function DosUti17GetDosUti172(Arg3: String; Arg2: Word; Arg: Byte): Byte; begin end;
+function DosUti17GetDosUti173(Arg2: String; Arg: Byte): Byte; begin end;
+function DosUti17GetDosUti174(Arg: String): String; begin end;
+function DosUti17GetDosUti175(Arg2: String; Arg: Word): Byte; begin end;
+end.

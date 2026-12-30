@@ -90,7 +90,6 @@ DosUti30			OVL101
 DosUti31			OVL107		
 DosUti32			APINL		
 DosUti33			ALL		
-DosUti34			G		
 DosUti35			LIB		
 DosUti36			SYSL		
 DosUti37			DGROUP		
@@ -260,7 +259,7 @@ TFax				O075	T-Fax cover-page/print engine (objects)
 TTypes	TT	TYPES	TYP	TYPES	
 TaskEnv	U0AB3	U0F69		R1036	multitasker detection
 TermCfg			OVL10	O010	terminal setup
-TermCnst	G1	GLOBC		DATA	
+TermCnst	G1	GLOBC	G	DATA	
 TermEmul	U0966	U0C21	OVL73	O045	PAVT120 emulation (AVT/ANSI/VT)
 TermEng		U084F		R02E9	terminal engine, scroll-back, doorway, keyboard
 TermHelp	U0221	U022F			help / manual menus

@@ -1,0 +1,30 @@
+{ Link the ModemEd routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ModemEd;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @ModemEdUpdateModemEd3;
+p := @ModemEdUpdateModemEd8;
+p := @ModemEdUpdateModemEd9;
+p := @ModemEdUpdateModemEd10;
+p := @ModemEdUpdateSetup;
+p := @ModemEdUpdateModemEd11;
+p := @ModemEdUpdateSelect2;
+p := @ModemEdUpdateModemEd12;
+p := @ModemEdUpdateModemEd13;
+p := @ModemEdUpdateModemEd14;
+p := @ModemEdUpdateBaud;
+p := @ModemEdUpdateTerminal;
+p := @ModemEdUpdateModemEd15;
+p := @ModemEdUpdateDial;
+p := @ModemEdUpdateDial2;
+p := @GetModemEd;
+p := @ModemEdGetModemEd;
+p := @ModemEdUpdateMemory;
+p := @ModemEdUpdateSelect3;
+p := @ModemEdGetModemEd2;
+p := @ModemEdUpdateDownload;
+p := @ModemEdGetSend;
+p := @FindSetup;
+end;
+begin Q end.

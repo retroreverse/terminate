@@ -1,0 +1,8 @@
+{ Link the DosUti18 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, DosUti18;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateDosUti18;
+end;
+begin Q end.

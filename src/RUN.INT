@@ -1,0 +1,11 @@
+{ Run interface. }
+{$F+,O+}
+unit Run;
+interface
+uses TTypes;
+function RunGetRun: Byte;
+procedure WriteRun;
+implementation
+function RunGetRun: Byte; begin end;
+procedure WriteRun; begin end;
+end.

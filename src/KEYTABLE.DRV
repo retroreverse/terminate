@@ -1,0 +1,9 @@
+{ Link the KeyTables routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, KeyTables;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateKeyTables;
+p := @UpdateKeyTables11;
+end;
+begin Q end.

@@ -1,0 +1,81 @@
+{ UartPort interface. }
+{$F+,O+}
+unit UartPort;
+interface
+uses TTypes;
+procedure UpdateUartPort(var Arg);
+procedure UartPortUpdateUartPort(Arg: Pointer);
+procedure UartPortUpdateUartPort2(var Arg2; Arg3: Byte; Arg: Longint);
+procedure UartPortUpdateUartPort3(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3:
+  Word; Arg10: Word; Arg: Word);
+procedure UartPortUpdateUartPort4(var Arg);
+procedure UartPortUpdateUartPort5(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+function GetUartPort(Arg3: Longint; var Arg): Byte;
+procedure UartPortUpdateUartPort6(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte);
+procedure UartPortUpdateUartPort7(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte);
+procedure UartPortUpdateUartPort8(var Arg3; Arg10: Byte; Arg: Byte);
+procedure UartPortUpdateUartPort9(var Arg9; var Arg3; var Arg);
+function UartPortGetUartPort(Arg: Pointer): Byte;
+procedure UartPortUpdateUartPort11(Arg: Pointer);
+procedure UartPortUpdateUartPort12(Arg3: Pointer; var Arg);
+procedure UartPortUpdateUartPort13(Arg3: Pointer; var Arg);
+procedure UartPortUpdateUartPort14(Arg3: Pointer; var Arg);
+procedure UartPortUpdateUartPort15(Arg10: Pointer; Arg: Byte);
+function UartPortGetUartPort2(Arg: Pointer): Byte;
+function UartPortGetUartPort3(var Arg): Byte;
+procedure UartPortUpdateUartPort16(var Arg);
+procedure UartPortUpdateUartPort17(Arg3: Word; Arg10: Word; Arg: Word);
+procedure UartPortUpdateUartPort18(Arg3: Word; Arg10: Word; Arg: Word);
+procedure UartPortUpdateUartPort19(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure UartPortUpdateUartPort20(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure UartPortUpdateUartPort21(Arg10: Pointer; Arg: Word);
+function UartPortGetUartPort4(Arg: Pointer): Byte;
+function UartPortGetUartPort5(Arg: Pointer): Byte;
+procedure UartPortUpdateUartPort22(Arg9: Pointer; Arg2: Byte; Arg3: Word; Arg10: Word; Arg: Word);
+function UartPortGetUartPort6(var Arg): Byte;
+procedure UartPortUpdateUartPort23(Arg9: Pointer; Arg2: Byte; Arg3: Word; Arg10: Word; Arg: Word);
+function UartPortGetUartPort7(var Arg): Byte;
+procedure UartPortUpdateUartPort24(Arg2: Pointer; Arg3: Byte; Arg10: Byte; Arg: Byte);
+procedure UartPortUpdateUartPort25(Arg5: Pointer; var Arg7; var Arg9; var Arg3; var Arg);
+procedure UartPortUpdateUartPort26(Arg3: Pointer; Arg10: Byte; Arg: Byte);
+procedure UartPortUpdateUartPort27;
+procedure UartPortUpdateUartPort28;
+implementation
+procedure UpdateUartPort(var Arg); begin end;
+procedure UartPortUpdateUartPort(Arg: Pointer); begin end;
+procedure UartPortUpdateUartPort2(var Arg2; Arg3: Byte; Arg: Longint); begin end;
+procedure UartPortUpdateUartPort3(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3:
+  Word; Arg10: Word; Arg: Word); begin end;
+procedure UartPortUpdateUartPort4(var Arg); begin end;
+procedure UartPortUpdateUartPort5(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+function GetUartPort(Arg3: Longint; var Arg): Byte; begin end;
+procedure UartPortUpdateUartPort6(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte); begin end;
+procedure UartPortUpdateUartPort7(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte); begin end;
+procedure UartPortUpdateUartPort8(var Arg3; Arg10: Byte; Arg: Byte); begin end;
+procedure UartPortUpdateUartPort9(var Arg9; var Arg3; var Arg); begin end;
+function UartPortGetUartPort(Arg: Pointer): Byte; begin end;
+procedure UartPortUpdateUartPort11(Arg: Pointer); begin end;
+procedure UartPortUpdateUartPort12(Arg3: Pointer; var Arg); begin end;
+procedure UartPortUpdateUartPort13(Arg3: Pointer; var Arg); begin end;
+procedure UartPortUpdateUartPort14(Arg3: Pointer; var Arg); begin end;
+procedure UartPortUpdateUartPort15(Arg10: Pointer; Arg: Byte); begin end;
+function UartPortGetUartPort2(Arg: Pointer): Byte; begin end;
+function UartPortGetUartPort3(var Arg): Byte; begin end;
+procedure UartPortUpdateUartPort16(var Arg); begin end;
+procedure UartPortUpdateUartPort17(Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure UartPortUpdateUartPort18(Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure UartPortUpdateUartPort19(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure UartPortUpdateUartPort20(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure UartPortUpdateUartPort21(Arg10: Pointer; Arg: Word); begin end;
+function UartPortGetUartPort4(Arg: Pointer): Byte; begin end;
+function UartPortGetUartPort5(Arg: Pointer): Byte; begin end;
+procedure UartPortUpdateUartPort22(Arg9: Pointer; Arg2: Byte; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+function UartPortGetUartPort6(var Arg): Byte; begin end;
+procedure UartPortUpdateUartPort23(Arg9: Pointer; Arg2: Byte; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+function UartPortGetUartPort7(var Arg): Byte; begin end;
+procedure UartPortUpdateUartPort24(Arg2: Pointer; Arg3: Byte; Arg10: Byte; Arg: Byte); begin end;
+procedure UartPortUpdateUartPort25(Arg5: Pointer; var Arg7; var Arg9; var Arg3; var Arg); begin end;
+procedure UartPortUpdateUartPort26(Arg3: Pointer; Arg10: Byte; Arg: Byte); begin end;
+procedure UartPortUpdateUartPort27; begin end;
+procedure UartPortUpdateUartPort28; begin end;
+end.

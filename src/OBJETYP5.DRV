@@ -1,0 +1,11 @@
+{ Link the ObjeTyp5 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ObjeTyp5;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @ScrArea;
+p := @UpdateObjeTyp5;
+p := @GetObjeTyp5;
+p := @ObjeTyp5GetObjeTyp5;
+p := @TObjeTyp5Object.InitObjeTyp5; p := TypeOf(TObjeTyp5Object); p := @TObjeTyp5Object.DoneObjeTyp5;
+end;
+begin Q end.

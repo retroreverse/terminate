@@ -1,0 +1,15 @@
+{ StarTime interface. }
+{$F+,O+}
+unit StarTime;
+interface
+uses TTypes;
+procedure UpdateStarTime(Arg: Byte);
+procedure StarTimeUpdateStarTime;
+function GetStarTime(Arg2: Word; Arg3: Word; Arg4: Word; Arg: Word): Byte;
+procedure StarTimeCloseStart;
+implementation
+procedure UpdateStarTime(Arg: Byte); begin end;
+procedure StarTimeUpdateStarTime; begin end;
+function GetStarTime(Arg2: Word; Arg3: Word; Arg4: Word; Arg: Word): Byte; begin end;
+procedure StarTimeCloseStart; begin end;
+end.

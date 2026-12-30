@@ -1,0 +1,11 @@
+{ DosUti30 interface. }
+{$F+,O+}
+unit DosUti30;
+interface
+uses TTypes;
+procedure UpdateDosUti30;
+procedure DosUti30UpdateDosUti30;
+implementation
+procedure UpdateDosUti30; begin end;
+procedure DosUti30UpdateDosUti30; begin end;
+end.

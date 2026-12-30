@@ -1,0 +1,20 @@
+{ Link the ExecSwap routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ExecSwap;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @SetExecSwap2;
+p := @ExecSwapFindText;
+p := @ExecSwapCopyText;
+p := @RunExecSwap2;
+p := @ExecSwapUpdateExecSwap9;
+p := @SetExecSwap4;
+p := @SwapAndExec;
+p := @SetSwapMessages;
+p := @EmsInstalled;
+p := @EmsPageFrame;
+p := @AllocEmsPages;
+p := @ExecSwapUpdateExecSwap10;
+LinkExecSwap;
+end;
+begin Q end.

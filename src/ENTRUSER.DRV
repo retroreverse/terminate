@@ -1,0 +1,13 @@
+{ Link the EntrUser routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, EntrUser;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @EntrUserGetUser;
+p := @UpdateEntrUser;
+p := @EntrUserUpdateEntrUser;
+p := @EntrUserUpdateEntrUser3;
+p := @EntrUserUpdateEntrUser4;
+p := @EntrUserUpdateEntrUser15;
+end;
+begin Q end.

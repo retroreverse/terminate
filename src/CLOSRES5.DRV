@@ -1,0 +1,11 @@
+{ Link the ClosRes5 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ClosRes5;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @ClosRes5CloseClose;
+p := @ClosRes5CloseClose2;
+p := @UpdateClosRes5;
+p := @OpenFile;
+end;
+begin Q end.

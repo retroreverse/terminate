@@ -1,0 +1,21 @@
+{ Link the PhoneUI routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, AnceOf, PhoneUI;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @ScrArea;
+p := @PhoneUIUpdateConnect;
+p := @GetPhoneUI;
+p := @UpdatePhoneUI;
+p := @ExitError;
+p := @PhoneUISetReset;
+p := @PhoneUIUpdatePhoneUI;
+p := @WritePhoneUI;
+p := @PhoneUIWriteError;
+p := @WriteBaud;
+p := @ClearStart;
+p := @PhoneUIUpdatePhoneUI4;
+p := @PhoneUIUpdatePhoneUI5;
+LinkPhoneUI;
+p := @TAnceOfObject.InitAnceOf; p := TypeOf(TAnceOfObject); p := @TAnceOfObject.DoneAnceOf;
+end;
+begin Q end.

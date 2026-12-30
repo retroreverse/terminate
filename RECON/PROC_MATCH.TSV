@@ -4871,13 +4871,10 @@ TermLogo	TermLogoCopyData		P0827_0851			single-version
 TermLogo	DrawTermLogoFax		P0827_0CBA			single-version
 TermLogo	TermLogoCopyData2	P025B_0851				single-version
 TermMain	ShellInDirectory	P000F_001F	P000F_001F			opcode-shape+strings/calls
-TermMain	ReportSwapProgress	P000F_00CD	P000F_00CD			opcode-shape+strings/calls
+TermMain	ReportSwapProgress	P000F_00CD	P000F_00CD	RES00_001E	R000B_001E	manual correspondence
 TermMain	RunExternalProgram	P000F_0315	P000F_0315	RES00_031F	R000B_0359	opcode-shape+strings/calls
-TermMain	RunTerminate	P000F_0CB4	P000F_0D79			manual correspondence
-TermMain	TermMainWriteWrite			RES00_001E	R000B_001E	opcode-shape+strings/calls
+TermMain	RunTerminate	P000F_0CB4	P000F_0D79	RES00_0EF6	R000B_0FCC	manual correspondence
 TermMain	GetTermMain			RES00_011B	R000B_0125	opcode-shape+strings/calls
-TermMain	UpdateTermMain			RES00_0EF6		single-version
-TermMain	TermMainUpdateTermMain				R000B_0FCC	single-version
 TermScr	WriteTermScr			OVL03_0010	O003_0010	opcode-shape+strings/calls
 TermScr	TermScrWriteClose			OVL03_0101	O003_0108	opcode-shape+strings/calls
 TermScr	TermScrUpdateBuffer			OVL03_02F4	O003_030E	opcode-shape+strings/calls

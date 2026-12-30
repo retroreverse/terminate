@@ -21,7 +21,9 @@ class ReleaseTest(unittest.TestCase):
             targets = {r["version"]: r for r in csv.DictReader(f, delimiter="\t")}
         for version, (_, _, digest) in release.ARCHIVES.items():
             self.assertEqual(digest, targets[version]["release_sha256"])
-            self.assertNotEqual(digest, targets[version]["installed_sha256"])
+            self.assertEqual(
+                digest == targets[version]["installed_sha256"], version == "3.00"
+            )
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "TERMINAT.EXE"
             path.write_bytes(b"MZ")
@@ -41,10 +43,27 @@ class ReleaseTest(unittest.TestCase):
         self.assertCountEqual(objects, [p.stem for p in src.glob("*.ASM")])
         calls = re.findall(r"(?m)^CALL .*?UNIT\.BAT (\w+)", text)
         layout = json.loads((src / "manifest.json").read_text())
-        names = [u["name"].upper() for u in reversed(layout["units"])]
-        names.append("SYSLONG")
-        self.assertEqual(calls, names + names)
-        self.assertEqual(text.count(" HEADER\r\n"), len(names))
+        self.assertCountEqual(calls, [n[:8].upper() for n in layout["units"]])
+        for name, profile in layout["profiles"].items():
+            self.assertIn(f"UNIT.BAT {name[:8]} /D{profile}".upper(), text)
+        self.assertCountEqual(
+            re.findall(r"(?m)^STAGE .*?\\(\w+)\.INT ", text),
+            [p.stem for p in src.glob("*.INT")],
+        )
+
+    def test_vt_tables(self):
+        sets = ("LineDraw DecSuppl Uk Dutch Finnish French Canadian German "
+                "Italian Nordic Spanish Swedish Swiss").split()
+        names = [f"Vt{name}{page}" for page in ("", 850, 857, 860, 863, 865)
+                 for name in sets]
+        asm = (ROOT / "src/CHARTRAN.ASM").read_text("cp437")
+        self.assertEqual(re.findall(r"(?im)^\s*public\s+(\w+)", asm), names)
+        with (ROOT / "RECON/SYMBOLS.TSV").open() as stream:
+            ids = {r["pascal"]: r["old"] for r in csv.DictReader(stream, delimiter="\t")}
+        offset = 0
+        for name, width in zip(names, [32, 96, *([12] * 11)] * 6):
+            self.assertEqual(int(ids[name][-4:], 16), offset, name)
+            offset += width
 
     def test_source(self):
         errors, shape = audit(ROOT / "src")
@@ -53,6 +72,14 @@ class ReleaseTest(unittest.TestCase):
 
     def test_symbol_families(self):
         for identifier in (
+            "OVL00",
+            "RES00_0EF6",
+            "G7341b",
+            "TA17L0N3823_TE17_TStr12",
+            "O000",
+            "O000_0384",
+            "g_1111",
+            "a_6",
             "U000F",
             "P000F_001F",
             "b0002",
@@ -86,33 +113,36 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(len(set(labels)), 2)
         self.assertEqual(labels[:2], labels[2:])
 
+    def test_shared_globals(self):
+        with (ROOT / "RECON/SYMBOLS.TSV").open() as f:
+            names = {
+                row["old"]: row["pascal"] for row in csv.DictReader(f, delimiter="\t")
+            }
+        with (ROOT / "RECON/GLOBAL_MAP.TSV").open() as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                old = row["3.00"]
+                if old:
+                    self.assertEqual(names[old], row["pascal"], old)
+
     def test_named_routines(self):
         layout = json.loads((ROOT / "src/manifest.json").read_text())
         with (ROOT / "RECON/PROC_MATCH.TSV").open() as f:
             names = list(csv.DictReader(f, delimiter="\t"))
-        version = "1.50" if "routines" in layout["units"][0] else "1.42"
-        for unit in layout["units"]:
-            name = unit["name"]
-            text = (ROOT / "src" / (name.upper() + ".PAS")).read_bytes().decode("cp437")
-            for row in names:
-                if row["unit"] != name or not row[version]:
-                    continue
-                if row["evidence"] == "assembler entry":
-                    continue
-                if "routines" in unit:
-                    self.assertEqual(
-                        unit["routines"].get(row["pascal"]),
-                        int(row[version][-4:], 16),
-                        row,
-                    )
-                self.assertIsNotNone(
-                    re.search(
-                        r"\b(?:procedure|function)\s+" + row["pascal"] + r"\b",
-                        text,
-                        re.I,
-                    ),
-                    row,
+        version = "3.00"
+        named = {
+            name: (unit, rec[0])
+            for unit, d in layout["units"].items()
+            for name, rec in d["routines"].items()
+        }
+        self.assertEqual(len(named), 2448)
+        named.update({name: tuple(pair) for name, pair in layout["imports"].items()})
+        for row in names:
+            if row[version]:
+                self.assertEqual(
+                    named[row["pascal"]], (row["unit"], int(row[version][-4:], 16)), row
                 )
+        for u, entries in layout["link"]["entries"].items():
+            self.assertLessEqual(set(entries), layout["units"][u]["routines"].keys())
 
 
 if __name__ == "__main__":

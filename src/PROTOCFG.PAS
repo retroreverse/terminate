@@ -1,575 +1,717 @@
 { Protocol setup. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{$G+,A+}
 unit ProtoCfg;
 interface
-uses TTypes;
-procedure RunProtoCfg3;
-implementation
-uses Dos, Overlay, TermCnst, TermVars, Config, TermHelp, Dialogs, TermUI, TermUtil, HelpList, TermEng, WinPick, Windows,
-  StrUtil, HexTools;
+uses TTypes, TermVars, Dos, TermCnst, ModemEd, SetupIntl, Dialogs, TermScr, DosUti29, TermKeys, LineTime, DosUti26,
+  ColoSele, WritRese, StriMess;
+type
+  TItem = record v: String; x: array[1..7] of Byte end;
+  TItems = array[0..246] of TItem;
+  TItem2 = record v: Byte; x: array[1..1] of Byte end;
+  TItems2 = array[0..32499] of TItem2;
+  TItem3 = record v: Byte; x: array[1..262] of Byte end;
+  TItems3 = array[0..246] of TItem3;
+  TFields = record x: array[1..1] of Byte; v: Byte end;
+  TItems4 = array[0..10832] of TStr5;
+  TItems5 = array[0..64999] of Byte;
+  TItem4 = record v: Boolean; x: array[1..1] of Byte end;
+  TItems6 = array[0..32499] of TItem4;
+  TItems7 = array[0..262] of Byte;
+  TItems8 = array[0..246] of TItems7;
+  TItem5 = record v: Boolean; x: array[1..262] of Byte end;
+  TItems9 = array[0..246] of TItem5;
+  TItem6 = record v: TStr20; x: array[1..242] of Byte end;
+  TItems10 = array[0..246] of TItem6;
+  TItem7 = record v: TStr40; x: array[1..222] of Byte end;
+  TItems11 = array[0..246] of TItem7;
+  TItem8 = record v: TStr50; x: array[1..212] of Byte end;
+  TItems12 = array[0..246] of TItem8;
+  TItem9 = record v: TStr60; x: array[1..202] of Byte end;
+  TItems13 = array[0..246] of TItem9;
 var
-  NewlineModesBuffer: array[0..1] of TStr5 absolute NewlineModes;
-  ProtocolCharsView: ZSet absolute ProtocolChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  HelpBufPtr: pointer absolute HelpBuf;
-  Slot53: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf5;
-  Slot13: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf5;
-  Slot14: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf6;
-  Slot54: array[0..1] of record v: TStr40; f: array[1..222] of byte end absolute ProtBuf6;
-  Slot55: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf7;
-  Slot56: array[0..1] of record v: TStr50; f: array[1..212] of byte end absolute ProtBuf7;
-  Slot15: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ConfFlag31;
-  Slot57: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag6;
-  ProtFlag6Buffer: array[0..1] of TByteArray263 absolute ProtFlag6;
-  Slot34: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag7;
-  ProtFlag7Buffer: array[0..1] of TByteArray263 absolute ProtFlag7;
-  Slot35: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag8;
-  ProtFlag8Buffer: array[0..1] of TByteArray263 absolute ProtFlag8;
-  Slot25: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
-  ProtFlag9Buffer: array[0..1] of TByteArray263 absolute ProtFlag9;
-  Slot16: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag10;
-  ProtFlag10Buffer: array[0..1] of TByteArray263 absolute ProtFlag10;
-  Slot58: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf8;
-  Slot59: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf8;
-  Slot60: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf9;
-  Slot61: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf9;
-  Slot62: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag11;
-  ProtFlag11Buffer: array[0..1] of TByteArray263 absolute ProtFlag11;
-  ProtBuf10Buffer: array[0..1] of array[0..262] of byte absolute ProtBuf10;
-  Slot63: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtBuf10;
-  Slot64: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf10;
-  Slot65: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf10;
-  ProtBuf10Buffer2: array[0..1] of TByteArray263 absolute ProtBuf10;
-  Slot17: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag30;
-  Slot18: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag31;
-  ProtFlag31Buffer: array[0..1] of TByteArray2 absolute ProtFlag31;
-  FileNum19Value: byte absolute FileNum19;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Text: string absolute UIFlag45;
-{ Run proto cfg. }
-procedure RunProtoCfg3;
-  { Extract the required part of the string. }
-  function PadProtoCfg(Val: byte): string;
+  DownArea21Index: Integer absolute DownArea21;
+  DownArea21Word: Word absolute DownArea21;
+  DownArea23Text: String absolute DownArea23;
+  LogCArea2Text: String absolute LogCArea2;
+  SetuArea13Ptr: Pointer absolute SetuArea13;
+  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
+  WritArea38Index: Integer absolute WritArea38;
+  WritArea38Value: Byte absolute WritArea38;
+  ProtocolCharsView: TSet32 absolute ProtocolChars;
+  ProtArea8View: TItems absolute ProtArea8;
+  ProtArea34View: TItems2 absolute ProtArea34;
+  ProtArea11View: TItems3 absolute ProtArea11;
+  ProtArea35View: TItems2 absolute ProtArea35;
+  ModeArea60View: TItems3 absolute ModeArea60;
+  NewlineModesView: TItems4 absolute NewlineModes;
+  ModeArea26View: TItems5 absolute ModeArea26;
+  ProtArea34View2: TItems6 absolute ProtArea34;
+  ProtArea15View2: TItems absolute ProtArea15;
+  ProtArea15View3: TItems8 absolute ProtArea15;
+  ProtArea11View2: TItems9 absolute ProtArea11;
+  ProtArea9View: TItems absolute ProtArea9;
+  ProtArea10View: TItems absolute ProtArea10;
+  ProtArea12View: TItems3 absolute ProtArea12;
+  PbSeArea111View: TItems3 absolute PbSeArea111;
+  PbSeArea112View: TItems3 absolute PbSeArea112;
+  DialArea26View: TItems3 absolute DialArea26;
+  ProtArea13View: TItems absolute ProtArea13;
+  ProtArea14View: TItems absolute ProtArea14;
+  DownArea41View: TItems3 absolute DownArea41;
+  ProtArea8View2: TItems10 absolute ProtArea8;
+  ProtArea9View2: TItems11 absolute ProtArea9;
+  ProtArea10View2: TItems12 absolute ProtArea10;
+  ProtArea13View2: TItems13 absolute ProtArea13;
+  ProtArea14View2: TItems13 absolute ProtArea14;
+  ProtArea15View: TItems3 absolute ProtArea15;
+  ProtArea15View4: TItems10 absolute ProtArea15;
+procedure ProtoCfgUpdateProtoCfg7;
+implementation
+
+{$F+}
+procedure ProtoCfgUpdateProtoCfg7;
+  {$F+}
+  function ProtoCfgGetProtoCfg(InnerArg: Byte): String;
   begin
-    if Val<1 then begin
-      Val := 1;
+    if InnerArg < 1 then
+    begin
+      InnerArg := 1;
     end;
-    if Val<=9 then begin
-      PadProtoCfg := copy(GetDialogsProtocol(Val), 1, 20);
-    end else begin
-      PadProtoCfg := PadRight(Slot13[Val].v, 20);
+    if InnerArg <= 9 then
+    begin
+      { Extract the required part of the string. }
+      ProtoCfgGetProtoCfg := Copy(GetDialogsProtocol(InnerArg), 1, 20);
+    end
+    else
+    begin
+      ProtoCfgGetProtoCfg := StriMessClearStriMess(ProtArea8View[InnerArg].v, 20);
     end;
   end;
-  { Set proto cfg. }
-  procedure SetProtoCfg(var Val);
+
+  {$F+}
+  procedure ProtoCfgUpdateProtoCfg4(var InnerArg);
   begin
-    if (byte(Val)<=9) and ((Slot17[byte(Val)].v)<>0) then begin
-      exit;
+    if (Byte(InnerArg) <= 9) and (ProtArea34View[Byte(InnerArg)].v <> 0) then
+    begin
+      Exit;
     end;
-    if (byte(Val)>=10) and ((Slot15[byte(Val)].v)<>0) then begin
-      exit;
+    if (Byte(InnerArg) >= 10) and (ProtArea11View[Byte(InnerArg)].v <> 0) then
+    begin
+      Exit;
     end;
-    byte(Val) := 1;
+    Byte(InnerArg) := 1;
   end;
-  { Process proto cfg key. }
-  procedure ProcessProtoCfgKey(Val: byte; Val2: byte; var Temp);
+
+  {$F+}
+  procedure ProcessProtoCfgKey(InnerArg2: Byte; InnerArg3: Byte; var InnerArg);
   var
-    Val3: byte;
-    Val4: byte absolute Val3;
-    Val5: byte;
-    Temp2: TStr1 absolute Val5;
+    Temp: TStr1;
+    Temp2: TFields absolute Temp;
   begin
-    Temp2 := chr(byte(Temp));
-    UserFlag := 1;
-    SetuNum5 := GetTermEng3(Val, Val2, 1, Temp2);
-    UserFlag := 0;
-    FidoFlag23 := 0;
-    if (Val4<>32) and (Val4<>byte(Temp)) then begin
-      for PhonNum3 := 1 to 10 do begin
-        if Val4=Slot18[PhonNum3].v then begin
-          FidoFlag23 := 1;
+    Temp := Chr(Byte(InnerArg));
+    CostArea := 1;
+    SetuArea9 := WritReseGetWritRese2(InnerArg2, InnerArg3, 1, Temp);
+    CostArea := 0;
+    ClosArea72 := 0;
+    if (Temp2.v <> 32) and (Temp2.v <> Byte(InnerArg)) then
+    begin
+      for DownArea21Index := 1 to 10 do
+      begin
+        if Temp2.v = ProtArea35View[DownArea21Word].v then
+        begin
+          ClosArea72 := 1;
         end;
       end;
-      for PhonNum3 := 11 to 22 do begin
-        if Slot16[PhonNum3].v=Val4 then begin
-          FidoFlag23 := 1;
+      for DownArea21Index := 11 to 22 do
+      begin
+        if Temp2.v = ModeArea60View[DownArea21Word].v then
+        begin
+          ClosArea72 := 1;
         end;
       end;
     end;
-    if FidoFlag23<>0 then begin
-      UIFlag45 := 0;
-      for PhonNum3 := 1 to 10 do begin
-        if not (Slot18[PhonNum3].v in [0, 32]) then begin
-          UIFlag45Text := UIFlag45Text+chr(Slot18[PhonNum3].v);
+    if ClosArea72 <> 0 then
+    begin
+      DownArea23 := 0;
+      for DownArea21Index := 1 to 10 do
+      begin
+        if not (ProtArea35View[DownArea21Word].v in [0, 32]) then
+        begin
+          DownArea23Text := DownArea23Text+Chr(ProtArea35View[DownArea21Word].v);
         end;
       end;
-      for PhonNum3 := 11 to 22 do begin
-        if not (Slot16[PhonNum3].v in [0, 32]) then begin
-          UIFlag45Text := UIFlag45Text+chr(Slot16[PhonNum3].v);
+      for DownArea21Index := 11 to 22 do
+      begin
+        if not (ModeArea60View[DownArea21Word].v in [0, 32]) then
+        begin
+          DownArea23Text := DownArea23Text+Chr(ModeArea60View[DownArea21Word].v);
         end;
       end;
-      TimeTermUtil4('Use space for no key, keys used: '+UIFlag45Text, 50, 1);
-    end else begin
-      byte(Temp) := Val4;
+      TermKeysUpdateTermKeys9('Use space for no key, keys used: '+DownArea23Text, 50, 1);
+    end
+    else
+    begin
+      Byte(InnerArg) := Temp2.v;
     end;
-    ScanWinPick2;
+    DosUti26UpdateDosUti2610;
   end;
-  { ASCII send/receive settings and help. }
-  procedure ShowProtoCfgReceive;
+
+  {$F+}
+  procedure ProtoCfgUpdateReceive;
   begin
-    OpenWindow(CentreCol - 12, 2, CentreCol + 38, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' ASCII transfer ');
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Settings for Receive/view and Send/view');
-    WriteAt(2, 3, 'Strip high bit');
-    WriteAt(2, 4, 'Remote abort char');
-    WriteAt(2, 6, 'Ä Send Ä');
-    WriteAt(2, 8, 'Local echo');
-    WriteAt(2, 9, 'Blank line -=> 1 Space');
-    WriteAt(2, 10, 'Line pacing');
-    WriteAt(31, 10, '(1/10 seconds)');
-    WriteAt(2, 11, 'Character pacing');
-    WriteAt(31, 11, '(1/10 seconds)');
-    WriteAt(2, 12, 'CR translation');
-    WriteAt(2, 13, 'LF translation');
-    WriteAt(2, 15, 'Ä Receive Ä');
-    WriteAt(2, 17, 'CR translation');
-    WriteAt(2, 18, 'LF translation');
-    UserFlag51 := SetuFlag34;
-    WriteAt(27, 3, OnOff(ProtFlag12));
-    WriteAt(27, 4, chr(ProtFlag13));
-    WriteAt(27, 8, OnOff(ProtFlag14));
-    WriteAt(27, 9, OnOff(ProtFlag15));
-    WriteAt(27, 10, LongStr(ProtFlag16));
-    WriteAt(27, 11, LongStr(ProtFlag17));
-    WriteAt(27, 12, NewlineModesBuffer[ProtFlag18]);
-    WriteAt(27, 13, NewlineModesBuffer[ProtFlag19]);
-    WriteAt(27, 17, NewlineModesBuffer[ProtFlag20]);
-    WriteAt(27, 18, NewlineModesBuffer[ProtFlag21]);
-    FormatHelpListFiles(20);
+    ColoSeleUpdateColoSele30;
+    WriteMemory(CentreCol - 12, 2, CentreCol + 38, 22, CostArea20, CostArea21, 3, 1, HostArea15, ' ASCII transfer ');
+    CostArea99 := CostArea21;
+    ColoSeleUpdateColoSele14(2, 1, 'Settings for Receive/view and Send/view');
+    TermKeysUpdateTermKeys16(2, 3, 'S', 'Strip high bit');
+    TermKeysUpdateTermKeys16(2, 4, 'R', 'Remote abort char');
+    ColoSeleUpdateColoSele14(2, 6, '- Send -');
+    TermKeysUpdateTermKeys16(2, 8, 'L', 'Local echo');
+    TermKeysUpdateTermKeys16(2, 9, 'B', 'Blank line -=> 1 Space');
+    TermKeysUpdateTermKeys16(2, 10, 'I', 'Line pacing');
+    ColoSeleUpdateColoSele14(31, 10, '(1/10 seconds)');
+    TermKeysUpdateTermKeys16(2, 11, 'H', 'Character pacing');
+    ColoSeleUpdateColoSele14(31, 11, '(1/10 seconds)');
+    TermKeysUpdateTermKeys16(2, 12, 'T', 'CR translation');
+    TermKeysUpdateTermKeys16(2, 13, 'F', 'LF translation');
+    ColoSeleUpdateColoSele14(2, 15, '- Receive -');
+    TermKeysUpdateTermKeys16(2, 17, 'A', 'CR translation');
+    TermKeysUpdateTermKeys16(2, 18, 'N', 'LF translation');
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(27, 3, StriMessGetStriMess27(ProtArea16));
+    ColoSeleUpdateColoSele14(27, 4, Chr(ProtArea17));
+    ColoSeleUpdateColoSele14(27, 8, StriMessGetStriMess27(ProtArea18));
+    ColoSeleUpdateColoSele14(27, 9, StriMessGetStriMess27(ProtArea19));
+    ColoSeleUpdateColoSele14(27, 10, StriMessGetStriMess2(ProtArea20));
+    ColoSeleUpdateColoSele14(27, 11, StriMessGetStriMess2(ProtArea21));
+    ColoSeleUpdateColoSele14(27, 12, NewlineModesView[ProtArea22]);
+    ColoSeleUpdateColoSele14(27, 13, NewlineModesView[ProtArea23]);
+    ColoSeleUpdateColoSele14(27, 17, NewlineModesView[ProtArea24]);
+    ColoSeleUpdateColoSele14(27, 18, NewlineModesView[ProtArea25]);
+    LineTimeOpenLine(20);
     repeat
-      SetHelpTopic('PROTOCOL.HLP', '^hASCII send/receive^n');           { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      ConfFlag2 := 0;
-      ConfFlag5 := 0;
-      ConfFlag6 := 0;
-      SetuFlag5 := 0;
-      ProtFlag3 := 0;
-      ConfFlag9 := 0;
-      UIFlag19 := 0;
-      ProtFlag5 := 0;
-      UIFlag20 := 0;
-      LastKey := PickItem(1, 18, ProtFlag37, SetuFlag36, 1, 24, 1);
-      if LastKey<>27 then begin
-        case ProtFlag37 of
-          3: begin
-            ToggleOnOff(27, 3, ProtFlag12);
-          end;
-          4: begin
-            SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag34, SetuFlag32, ProtFlag13, 0);
-            WriteColourAt(27, 4, SetuFlag34, chr(ProtFlag13));
-          end;
-          8: begin
-            ToggleOnOff(27, 8, ProtFlag14);
-          end;
-          9: begin
-            ToggleOnOff(27, 9, ProtFlag15);
-          end;
-          10: begin
-            SetuNum5 := DrawWinPick3(27, 10, SetuFlag34, SetuFlag35, 3, 255, ProtFlag16);
-          end;
-          11: begin
-            SetuNum5 := DrawWinPick3(27, 11, SetuFlag34, SetuFlag35, 3, 255, ProtFlag17);
-          end;
-          12: begin
-            inc(ProtFlag18);
-            if ProtFlag18>2 then begin
-              ProtFlag18 := 0;
+      LogCArea2Text := #0#0'SR'#0#0#0'LBIHTF'#0#0#0'AN';
+      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
+      DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^hASCII send/receive^n');
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      ModeArea3 := 0;
+      ModeArea17 := 0;
+      ModeArea18 := 0;
+      ProtArea4 := 0;
+      ProtArea5 := 0;
+      ModeArea21 := 0;
+      ScrArea26 := 0;
+      ProtArea7 := 0;
+      ScrArea27 := 0;
+      { Check the keyboard input. }
+      LastKey := DosUti26ClearDosUti26(1, 18, ProtArea41, CostArea23, 1, 24, 1);
+      if LastKey <> 27 then
+      begin
+        case ProtArea41 of
+          3:
+            begin
+              ColoSeleUpdateColoSele24(27, 3, ProtArea16);
             end;
-            WriteAt(27, 12, PadRight(NewlineModesBuffer[ProtFlag18], 15));
-          end;
-          13: begin
-            inc(ProtFlag19);
-            if ProtFlag19>2 then begin
-              ProtFlag19 := 0;
+          4:
+            begin
+              SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea22, HostArea15, ProtArea17, 0);
+              ColoSeleUpdateColoSele16(27, 4, CostArea22, Chr(ProtArea17));
             end;
-            WriteAt(27, 13, PadRight(NewlineModesBuffer[ProtFlag19], 15));
-          end;
-          17: begin
-            inc(ProtFlag20);
-            if ProtFlag20>2 then begin
-              ProtFlag20 := 0;
+          8:
+            begin
+              ColoSeleUpdateColoSele24(27, 8, ProtArea18);
             end;
-            WriteAt(27, 17, PadRight(NewlineModesBuffer[ProtFlag20], 15));
-          end;
-          18: begin
-            inc(ProtFlag21);
-            if ProtFlag21>2 then begin
-              ProtFlag21 := 0;
+          9:
+            begin
+              ColoSeleUpdateColoSele24(27, 9, ProtArea19);
             end;
-            WriteAt(27, 18, PadRight(NewlineModesBuffer[ProtFlag21], 15));
-          end;
+          10:
+            begin
+              SetuArea9 := DosUti26GetDosUti2612(27, 10, CostArea22, SetuArea17, 3, 255, ProtArea20);
+            end;
+          11:
+            begin
+              SetuArea9 := DosUti26GetDosUti2612(27, 11, CostArea22, SetuArea17, 3, 255, ProtArea21);
+            end;
+          12:
+            begin
+              Inc(ProtArea22);
+              if ProtArea22 > 2 then
+              begin
+                ProtArea22 := 0;
+              end;
+              ColoSeleUpdateColoSele14(27, 12, StriMessClearStriMess(NewlineModesView[ProtArea22], 15));
+            end;
+          13:
+            begin
+              Inc(ProtArea23);
+              if ProtArea23 > 2 then
+              begin
+                ProtArea23 := 0;
+              end;
+              ColoSeleUpdateColoSele14(27, 13, StriMessClearStriMess(NewlineModesView[ProtArea23], 15));
+            end;
+          17:
+            begin
+              Inc(ProtArea24);
+              if ProtArea24 > 2 then
+              begin
+                ProtArea24 := 0;
+              end;
+              ColoSeleUpdateColoSele14(27, 17, StriMessClearStriMess(NewlineModesView[ProtArea24], 15));
+            end;
+          18:
+            begin
+              Inc(ProtArea25);
+              if ProtArea25 > 2 then
+              begin
+                ProtArea25 := 0;
+              end;
+              ColoSeleUpdateColoSele14(27, 18, StriMessClearStriMess(NewlineModesView[ProtArea25], 15));
+            end;
         end;
-        LastKey := 0;
+        LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until LastKey=27;
-    CloseWindow;
-    FormatHelpListFiles(18);
+    until LastKey = 27;
+    ColoSeleUpdateColoSele28;
+    ColoSeleUpdateColoSele31;
+    LineTimeOpenLine(18);
   end;
-  { Run proto cfg. }
-  procedure RunProtoCfg;
-    { Enable protocols settings and help. }
+
+  {$F+}
+  procedure ProtoCfgUpdateProtoCfg5;
+    {$F+}
     procedure ShowProtoCfgProtocol;
     begin
-      OpenWindow(CentreCol - 30, 6, CentreCol + 30, 17, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
+      WriteMemory(CentreCol - 30, 6, CentreCol + 30, 17, CostArea20, CostArea21, 3, 1, HostArea15,
   ' Enable/disable protocols ');
-      for FileNum19 := 1 to 10 do begin
-        if Slot17[FileNum19].v<>0 then begin
-          WriteColourAt(2, FileNum19Value, FileFlag16, chr(FileFlag17));
+      for WritArea38Index := 1 to 10 do
+      begin
+        if ProtArea34View[WritArea38].v <> 0 then
+        begin
+          ColoSeleUpdateColoSele16(2, WritArea38Value, ModeArea44, Chr(ClosArea99));
         end;
-        WriteColourAt(4, FileNum19Value, SetuFlag34, chr(Slot18[FileNum19].v));
-        WriteColourAt(7, FileNum19Value, SetuFlag33, GetDialogsProtocol(FileNum19Value));
+        ColoSeleUpdateColoSele16(4, WritArea38Value, CostArea22, Chr(ProtArea35View[WritArea38].v));
+        ColoSeleUpdateColoSele16(7, WritArea38Value, CostArea21, GetDialogsProtocol(WritArea38Value));
       end;
-      UserFlag51 := SetuFlag31;
-      ProcessWindows(26, 1, 26, 10, 179);
-      PutCellChar(26, 0, UserFlag3);
-      PutCellChar(26, 11, UserFlag4);
-      FormatHelpListFiles(19);
+      CostArea99 := CostArea20;
+      ColoSeleUpdateColoSele11(26, 1, 26, 10, CostArea5);
+      ColoSeleUpdateColoSele8(26, 0, CostArea3);
+      ColoSeleUpdateColoSele8(26, 11, CostArea4);
+      LineTimeOpenLine(19);
       repeat
-        SetHelpTopic('PROTOCOL.HLP', '^hEnable protocols^n');
-        HelpBufPtr := @ShowContextHelp;
-        ConfFlag3 := 1;
-        ConfNum := 32;
-        LastKey := PickItem(1, 10, ProtFlag36, SetuFlag36, 4, 4, 1);
-        if LastKey<>27 then begin
-          if LastKey=32 then begin
-            Slot17[ProtFlag36].v := byte(Slot17[ProtFlag36].v=0);
-            if Slot17[ProtFlag36].v<>0 then begin
-              WriteColourAt(2, ProtFlag36, FileFlag16, chr(FileFlag17));
-            end else begin
-              WriteColourAt(2, ProtFlag36, FileFlag16, ' ');
+        for WritArea38Index := 1 to 10 do
+        begin
+          ModeArea26View[WritArea38] := ProtArea35View[WritArea38].v;
+        end;
+        DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^hEnable protocols^n');
+        SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+        ModeArea4 := 1;
+        ModeArea40 := 32;
+        { Check the keyboard input. }
+        LastKey := DosUti26ClearDosUti26(1, 10, ProtArea40, CostArea23, 4, 4, 1);
+        if LastKey <> 27 then
+        begin
+          if LastKey = 32 then
+          begin
+            ProtArea34View2[ProtArea40].v := ProtArea34View[ProtArea40].v = 0;
+            if ProtArea34View[ProtArea40].v <> 0 then
+            begin
+              ColoSeleUpdateColoSele16(2, ProtArea40, ModeArea44, Chr(ClosArea99));
+            end
+            else
+            begin
+              ColoSeleUpdateColoSele16(2, ProtArea40, ModeArea44, ' ');
             end;
-          end else begin
-            ProcessProtoCfgKey(4, ProtFlag36, ProtFlag31Buffer[ProtFlag36]);
-            WriteColourAt(4, ProtFlag36, SetuFlag34, chr(Slot18[ProtFlag36].v));
+          end
+          else
+          begin
+            ProcessProtoCfgKey(4, ProtArea40, ProtArea35View[ProtArea40].v);
+            ColoSeleUpdateColoSele16(4, ProtArea40, CostArea22, Chr(ProtArea35View[ProtArea40].v));
           end;
-          LastKey := 0;
+          LastKey := 0;                                               { Check the keyboard input. }
         end;
-      until LastKey=27;
-      CloseWindow;
-      FormatHelpListFiles(18);
+      until LastKey = 27;
+      ColoSeleUpdateColoSele28;
+      LineTimeOpenLine(18);
     end;
+
   begin
-    OpenWindow(CentreCol - 23, 4, CentreCol + 22, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Internal protocols ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(22, 1, 22, 16, 179);
-    PutCellChar(22, 0, UserFlag3);
-    PutCellChar(22, 17, UserFlag4);
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Enable protocols');
-    WriteAt(2, 2, 'CPS adjust');
-    WriteAt(27, 2, '%');
-    WriteAt(2, 3, 'Hangup after time');
-    WriteAt(2, 4, 'Hangup default');
-    WriteAt(2, 7, 'Allow CRC-32');
-    WriteAt(2, 8, 'Allow recovery');
-    WriteAt(2, 9, 'Check file date');
-    WriteAt(2, 10, 'Touch file');
-    WriteAt(2, 11, 'Increase filename');
-    WriteAt(2, 12, 'Always overwrite');
-    WriteAt(2, 13, 'Zmodem signature');
-    WriteAt(2, 14, 'Auto upload');
-    WriteAt(2, 16, 'ASCII send/receive');
-    UserFlag51 := SetuFlag34;
-    WriteAt(2, 6, 'Zmodem/ZedZap:');
-    WriteAt(24, 2, LongStr(ProtFlag29));
-    WriteAt(24, 3, LongStr(ProtFlag30));
-    WriteAt(24, 4, YesNo(ProtFlag31));
-    WriteAt(24, 7, YesNo(ProtFlag22));
-    WriteAt(24, 8, YesNo(ProtFlag23));
-    WriteAt(24, 9, YesNo(ProtFlag26));
-    WriteAt(24, 10, YesNo(ProtFlag24));
-    WriteAt(24, 11, YesNo(ProtFlag25));
-    WriteAt(24, 12, YesNo(ProtFlag27));
-    WriteAt(24, 13, ProtArea);
-    WriteAt(24, 14, YesNo(ProtFlag28));
+    WriteMemory(CentreCol - 23, 4, CentreCol + 22, 21, CostArea20, CostArea21, 3, 1, HostArea15, ' Internal protocols ');
+    CostArea99 := CostArea20;
+    ColoSeleUpdateColoSele11(22, 1, 22, 16, CostArea5);
+    ColoSeleUpdateColoSele8(22, 0, CostArea3);
+    ColoSeleUpdateColoSele8(22, 17, CostArea4);
+    CostArea99 := CostArea21;
+    TermKeysUpdateTermKeys16(2, 1, 'E', 'Enable protocols');
+    TermKeysUpdateTermKeys16(2, 2, 'C', 'CPS adjust');
+    ColoSeleUpdateColoSele14(27, 2, '%');
+    TermKeysUpdateTermKeys16(2, 3, 'H', 'Hangup after time');
+    TermKeysUpdateTermKeys16(2, 4, 'A', 'Hangup default');
+    TermKeysUpdateTermKeys16(2, 7, 'L', 'Allow CRC-32');
+    TermKeysUpdateTermKeys16(2, 8, 'O', 'Allow recovery');
+    TermKeysUpdateTermKeys16(2, 9, 'K', 'Check file date');
+    TermKeysUpdateTermKeys16(2, 10, 'T', 'Touch file');
+    TermKeysUpdateTermKeys16(2, 11, 'I', 'Increase filename');
+    TermKeysUpdateTermKeys16(2, 12, 'W', 'Always overwrite');
+    TermKeysUpdateTermKeys16(2, 13, 'Z', 'Zmodem signature');
+    TermKeysUpdateTermKeys16(2, 14, 'U', 'Auto upload');
+    TermKeysUpdateTermKeys16(2, 16, 'S', 'ASCII send/receive');
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(2, 6, 'Zmodem/ZedZap:');
+    ColoSeleUpdateColoSele14(24, 2, StriMessGetStriMess2(ProtArea33));
+    ColoSeleUpdateColoSele14(24, 3, StriMessGetStriMess2(ProtArea34));
+    ColoSeleUpdateColoSele14(24, 4, StriMessGetStriMess28(ProtArea35));
+    ColoSeleUpdateColoSele14(24, 7, StriMessGetStriMess28(ProtArea26));
+    ColoSeleUpdateColoSele14(24, 8, StriMessGetStriMess28(ProtArea27));
+    ColoSeleUpdateColoSele14(24, 9, StriMessGetStriMess28(ProtArea30));
+    ColoSeleUpdateColoSele14(24, 10, StriMessGetStriMess28(ProtArea28));
+    ColoSeleUpdateColoSele14(24, 11, StriMessGetStriMess28(ProtArea29));
+    ColoSeleUpdateColoSele14(24, 12, StriMessGetStriMess28(ProtArea31));
+    ColoSeleUpdateColoSele14(24, 13, DownArea44);
+    ColoSeleUpdateColoSele14(24, 14, StriMessGetStriMess28(ProtArea32));
     repeat
-      SetHelpTopic('PROTOCOL.HLP', '^hInternal protocols^n');           { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      FormatHelpListFiles(18);
-      ConfFlag2 := 0;
-      SetuFlag5 := 0;
-      ProtFlag3 := 0;
-      ProtFlag5 := 0;
-      LastKey := PickItem(1, 16, ProtFlag35, SetuFlag36, 1, 21, 1);
-      if LastKey<>27 then begin
-        case ProtFlag35 of
-          1: begin
-            ShowProtoCfgProtocol;
-          end;
-          2: begin
-            SetuNum5 := DrawWinPick3(24, 2, SetuFlag34, SetuFlag35, 3, 100, ProtFlag29);
-          end;
-          3: begin
-            SetuNum5 := DrawWinPick3(24, 3, SetuFlag34, SetuFlag35, 3, 250, ProtFlag30);
-          end;
-          4: begin
-            ToggleYesNo(24, 4, ProtFlag31);
-          end;
-          7: begin
-            ToggleYesNo(24, 7, ProtFlag22);
-          end;
-          8: begin
-            ToggleYesNo(24, 8, ProtFlag23);
-          end;
-          9: begin
-            ToggleYesNo(24, 9, ProtFlag26);
-          end;
-          10: begin
-            ToggleYesNo(24, 10, ProtFlag24);
-          end;
-          11: begin
-            ToggleYesNo(24, 11, ProtFlag25);
-          end;
-          12: begin
-            ToggleYesNo(24, 12, ProtFlag27);
-          end;
-          13: begin
-            SetuNum5 := GetTermEng3(24, 13, 13, ProtArea);
-          end;
-          14: begin
-            ToggleYesNo(24, 14, ProtFlag28);
-          end;
-          16: begin
-            ShowProtoCfgReceive;
-          end;
+      LogCArea2Text := 'ECHA'#0#0'LOKTIWZU'#0'S';
+      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
+      DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^hInternal protocols^n');
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      LineTimeOpenLine(18);
+      ModeArea3 := 0;
+      ProtArea4 := 0;
+      ProtArea5 := 0;
+      ProtArea7 := 0;
+      LastKey := DosUti26ClearDosUti26(1, 16, ProtArea39, CostArea23, 1, 21, 1);
+      if LastKey <> 27 then
+      begin
+        case ProtArea39 of
+          1:
+            begin
+              ShowProtoCfgProtocol;
+            end;
+          2:
+            begin
+              SetuArea9 := DosUti26GetDosUti2612(24, 2, CostArea22, SetuArea17, 3, 100, ProtArea33);
+            end;
+          3:
+            begin
+              SetuArea9 := DosUti26GetDosUti2612(24, 3, CostArea22, SetuArea17, 3, 250, ProtArea34);
+            end;
+          4:
+            begin
+              ColoSeleUpdateColoSele25(24, 4, ProtArea35);
+            end;
+          7:
+            begin
+              ColoSeleUpdateColoSele25(24, 7, ProtArea26);
+            end;
+          8:
+            begin
+              ColoSeleUpdateColoSele25(24, 8, ProtArea27);
+            end;
+          9:
+            begin
+              ColoSeleUpdateColoSele25(24, 9, ProtArea30);
+            end;
+          10:
+            begin
+              ColoSeleUpdateColoSele25(24, 10, ProtArea28);
+            end;
+          11:
+            begin
+              ColoSeleUpdateColoSele25(24, 11, ProtArea29);
+            end;
+          12:
+            begin
+              ColoSeleUpdateColoSele25(24, 12, ProtArea31);
+            end;
+          13:
+            begin
+              SetuArea9 := WritReseGetWritRese2(24, 13, 13, DownArea44);
+            end;
+          14:
+            begin
+              ColoSeleUpdateColoSele25(24, 14, ProtArea32);
+            end;
+          16:
+            begin
+              ProtoCfgUpdateReceive;
+            end;
         end;
-        LastKey := 0;
+        LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until LastKey=27;
-    CloseWindow;
+    until LastKey = 27;
+    ColoSeleUpdateColoSele28;
   end;
-  { Run proto cfg. }
-  procedure RunProtoCfg2;
-    { External protocols settings and help. }
+
+  {$F+}
+  procedure ProtoCfgUpdateProtoCfg6;
+    {$F+}
     procedure ShowProtoCfgProtocol2;
     begin
-      WriteColourAt(22, 14, SetuFlag34, PadRight(Slot65[ProtFlag40].v, 20));
-      for FileNum19 := 1 to 20 do begin
-        WriteAt((FileNum19 shl 1) + 20, 15, HexOctet(ProtBuf10Buffer[ProtFlag40][FileNum19]));
+      ColoSeleUpdateColoSele16(22, 14, CostArea22, StriMessClearStriMess(ProtArea15View2[ProtArea3].v, 20));
+      for WritArea38Index := 1 to 20 do
+      begin
+        ColoSeleUpdateColoSele14(WritArea38 shl 1 + 20, 15, DosUti29GetDosUti293(ProtArea15View3[ProtArea3][WritArea38]));
       end;
     end;
+
   begin
-    OpenWindow(CentreCol - 20, 6, CentreCol + 13, 19, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' External protocols ');
+    WriteMemory(CentreCol - 20, 6, CentreCol + 13, 19, CostArea20, CostArea21, 3, 1, HostArea15, ' External protocols ');
     repeat
-      SetHelpTopic('PROTOCOL.HLP', '^hExternal protocols^n');
-      for FileNum19 := 1 to 12 do begin
-        UserFlag51 := FileFlag16;
-        if (Slot15[FileNum19 + 10].v)<>0 then begin
-          WriteAt(2, FileNum19Value, chr(FileFlag17));
-        end else begin
-          WriteAt(2, FileNum19Value, ' ');
+      DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^hExternal protocols^n');
+      for WritArea38Index := 1 to 12 do
+      begin
+        CostArea99 := ModeArea44;
+        if ProtArea11View[WritArea38 + 10].v <> 0 then
+        begin
+          ColoSeleUpdateColoSele14(2, WritArea38Value, Chr(ClosArea99));
+        end
+        else
+        begin
+          ColoSeleUpdateColoSele14(2, WritArea38Value, ' ');
         end;
-        UserFlag51 := SetuFlag34;
-        WriteAt(4, FileNum19Value, PadRight(Slot13[FileNum19 + 10].v, 20));
+        CostArea99 := CostArea22;
+        ColoSeleUpdateColoSele14(4, WritArea38Value, StriMessClearStriMess(ProtArea8View[WritArea38 + 10].v, 20));
       end;
-      FormatHelpListFiles(21);
-      ConfFlag3 := 1;
-      ConfNum := 32;
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 12, ProtFlag38, SetuFlag36, 1, 0, 1);
-      if LastKey=32 then begin
-        Slot15[ProtFlag38 + 10].v := byte((Slot15[ProtFlag38 + 10].v)=0);
-      end else begin
-        if LastKey<>27 then begin
-          ProtFlag40 := ProtFlag38 + 10;
-          if ProtFlag40 in [11..22] then begin
-            OpenWindow(CentreCol - 39, 1, CentreCol + 40, 24, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
+      LineTimeOpenLine(21);
+      ModeArea4 := 1;
+      ModeArea40 := 32;
+      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+      { Check the keyboard input. }
+      LastKey := DosUti26ClearDosUti26(1, 12, ProtArea42, CostArea23, 1, 0, 1);
+      if LastKey = 32 then
+      begin
+        ProtArea11View2[ProtArea42 + 10].v := ProtArea11View[ProtArea42 + 10].v = 0;
+      end
+      else if LastKey <> 27 then
+      begin
+        ProtArea3 := ProtArea42 + 10;
+        if ProtArea3 in [11..22] then
+        begin
+          WriteMemory(CentreCol - 39, 1, CentreCol + 40, 24, CostArea20, CostArea21, 3, 0, HostArea15,
   ' Change protocol ');
-            UserFlag51 := SetuFlag31;
-            WriteAt(0, 16, 'Ã'+RepeatChar(196, 78)+'´');
-            for FileNum19 := 1 to 15 do begin
-              WriteAt(20, FileNum19Value, '³');
-            end;
-            WriteAt(20, 0, chr(UserFlag3));
-            WriteAt(20, 16, 'Á');
-            UserFlag51 := SetuFlag33;
-            WriteAt(2, 1, 'Protocol name');
-            WriteAt(2, 2, 'Information');
-            WriteAt(2, 3, '[Path]+Filename');
-            WriteAt(2, 4, 'Ask at downloads');
-            WriteAt(2, 5, 'Change to UL dir');
-            WriteAt(2, 6, 'Change to DL dir');
-            WriteAt(2, 7, 'Batch');
-            WriteAt(2, 8, 'Hotkey');
-            WriteAt(2, 11, 'Upload parameters');
-            WriteAt(2, 12, 'Download param.');
-            WriteAt(2, 13, 'Auto-download');
-            WriteAt(22, 9, '!P=COM1-8  !C=COM0-7  !0=DownloadPath  !E=No COMMAND.COM');
-            WriteAt(22, 10, '!M=Swap mem.  !W=Wait after  !B=Baud  !I=Irq  !A=Address');
-            WriteAt(2, 14, 'Signature');
-            WriteAt(2, 15, 'Signature hex');
-            WriteAt(2, 17, 'If [Path] not is used, protocol path will be used instead.');
-            WriteAt(2, 18, 'A signature is the charaters that the sending protocol is starting to send.');
-            WriteAt(2, 19, 'Zmodem looks almost like this rz**'#24'B0000000000, you can monitor a new');
-            WriteAt(2, 20, 'protocol with the ASCII download (PgDn,A), and then convert the bytes to');
-            WriteAt(2, 21, 'hex. Just a small part of the signature 5-10 chars at the most it depends');
-            WriteAt(2, 22, 'on how redundant the characters are. All 00 at the end is ignored.');
-            UserFlag51 := SetuFlag34;
-            WriteAt(22, 1, Slot13[ProtFlag40].v);
-            WriteAt(22, 2, Slot14[ProtFlag40].v);
-            WriteAt(22, 3, Slot55[ProtFlag40].v);
-            WriteAt(22, 4, YesNo(Slot57[ProtFlag40].v));
-            WriteAt(22, 5, YesNo(Slot34[ProtFlag40].v));
-            WriteAt(22, 6, YesNo(Slot35[ProtFlag40].v));
-            WriteAt(22, 7, YesNo(Slot25[ProtFlag40].v));
-            WriteAt(22, 8, chr(Slot16[ProtFlag40].v));
-            WriteAt(22, 11, Slot58[ProtFlag40].v);
-            WriteAt(22, 12, Slot60[ProtFlag40].v);
-            WriteAt(22, 13, YesNo(Slot62[ProtFlag40].v));
-            ShowProtoCfgProtocol2;
-            repeat
-              SetHelpTopic('PROTOCOL.HLP', '^t Change protocol ^m');    { Select help for this screen. }
-              FormatHelpListFiles(22);
-              ConfFlag2 := 0;
-              ProtFlag4 := 0;
-              ConfFlag10 := 0;
-              HelpBufPtr := @ShowContextHelp;
-              SetuNum5 := PickItem(1, 15, ProtFlag39, SetuFlag36, 1, 19, 1);
-              if SetuNum5<>27 then begin
-                case ProtFlag39 of
-                  1: begin
-                    SetuNum5 := GetTermEng3(22, 1, 20, Slot53[ProtFlag40].v);
-                  end;
-                  2: begin
-                    SetuNum5 := GetTermEng3(22, 2, 40, Slot54[ProtFlag40].v);
-                  end;
-                  3: begin
-                    UserFlag := 1;
-                    SetuNum5 := GetTermEng3(22, 3, 50, Slot56[ProtFlag40].v);
-                    UserFlag := 0;
-                    ImpoFlag7 := 0;
-                    if (pos(':', Slot55[ProtFlag40].v)=0) and (pos('\', Slot55[ProtFlag40].v)=0) then begin
-                      ImpoFlag7Text := ExtPArea;
-                    end;
-                    ImpoFlag7Text := ImpoFlag7Text+Slot55[ProtFlag40].v;
-                    UIFlag45Text := ImpoFlag7Text;
-                    if RunTermUI5(ImpoFlag7Text, 50, 1, 1)<>0 then begin
-                    end;
-                    if UIFlag45Text<>ImpoFlag7Text then begin
-                      Slot56[ProtFlag40].v := ImpoFlag7Text;
-                    end;
-                    WriteAt(22, 3, PadRight(Slot55[ProtFlag40].v, 50));
-                  end;
-                  4: begin
-                    ToggleYesNo(22, 4, ProtFlag6Buffer[ProtFlag40]);
-                  end;
-                  5: begin
-                    ToggleYesNo(22, 5, ProtFlag7Buffer[ProtFlag40]);
-                  end;
-                  6: begin
-                    ToggleYesNo(22, 6, ProtFlag8Buffer[ProtFlag40]);
-                  end;
-                  7: begin
-                    ToggleYesNo(22, 7, ProtFlag9Buffer[ProtFlag40]);
-                  end;
-                  8: begin
-                    ProcessProtoCfgKey(22, 8, ProtFlag10Buffer[ProtFlag40]);
-                  end;
-                  11: begin
-                    SetuNum5 := GetTermEng3(22, 11, 56, Slot59[ProtFlag40].v);
-                  end;
-                  12: begin
-                    SetuNum5 := GetTermEng3(22, 12, 56, Slot61[ProtFlag40].v);
-                  end;
-                  13: begin
-                    ToggleYesNo(22, 13, ProtFlag11Buffer[ProtFlag40]);
-                  end;
-                  14: begin
-                    fillchar(ImpoFlag7Text, 256, 0);
-                    ImpoFlag7Text := Slot65[ProtFlag40].v;
-                    fillchar(ProtBuf10Buffer2[ProtFlag40], 21, 0);
-                    SetuNum5 := GetTermEng3(22, 14, 20, ImpoFlag7Text);
-                    Slot64[ProtFlag40].v := ImpoFlag7Text;
-                    ShowProtoCfgProtocol2;
-                  end;
-                  15: begin
-                    WinPFlag9 := 0;
-                    UserFlag := 1;
-                    FileNum19 := 1;
-                    while (SetuNum5<>27) and (FileNum19<21) do begin
-                      ImpoFlag7Text := HexOctet(ProtBuf10Buffer[ProtFlag40][FileNum19]);
-                      SetuNum5 := RunWinPick4((FileNum19 shl 1) + 20, 15, SetuFlag34, SetuFlag35, 2, ImpoFlag7Text,
-  ProtocolCharsView);
-                      ProtBuf10Buffer[ProtFlag40][FileNum19] := word(HexToLong(ImpoFlag7Text));
-                      inc(FileNum19);
-                    end;
-                    FileNum19 := 20;
-                    while (FileNum19>0) and (ProtBuf10Buffer[ProtFlag40][FileNum19]=0) do begin
-                      dec(FileNum19);
-                    end;
-                    Slot63[ProtFlag40].v := FileNum19Value;
-                    UserFlag := 0;
-                    WinPFlag9 := 1;
-                    SetuNum5 := 0;
-                    ShowProtoCfgProtocol2;
-                  end;
-                end;
-                SetuNum5 := 0;
-              end;
-            until SetuNum5=27;
-            SetuNum5 := 0;
-            CloseWindow;
+          CostArea99 := CostArea20;
+          ColoSeleUpdateColoSele14(0, 16, Chr(CostArea6)+ClearStriMess(InfoArea, 78)+Chr(CostArea7));
+          for WritArea38Index := 1 to 15 do
+          begin
+            ColoSeleUpdateColoSele14(20, WritArea38Value, Chr(CostArea5));
           end;
-          LastKey := 0;
+          ColoSeleUpdateColoSele14(20, 0, Chr(CostArea3));
+          ColoSeleUpdateColoSele14(20, 16, #193);
+          CostArea99 := CostArea21;
+          TermKeysUpdateTermKeys16(2, 1, 'P', 'Protocol name');
+          TermKeysUpdateTermKeys16(2, 2, 'I', 'Information');
+          TermKeysUpdateTermKeys16(2, 3, 'A', '[Path]+Filename');
+          TermKeysUpdateTermKeys16(2, 4, 'S', 'Ask at downloads');
+          TermKeysUpdateTermKeys16(2, 5, 'H', 'Change to UL dir');
+          TermKeysUpdateTermKeys16(2, 6, 'C', 'Change to DL dir');
+          TermKeysUpdateTermKeys16(2, 7, 'B', 'Batch');
+          TermKeysUpdateTermKeys16(2, 8, 'O', 'Hotkey');
+          TermKeysUpdateTermKeys16(2, 11, 'U', 'Upload parameters');
+          TermKeysUpdateTermKeys16(2, 12, 'D', 'Download param.');
+          TermKeysUpdateTermKeys16(2, 13, 'T', 'Auto-download');
+          ColoSeleUpdateColoSele14(22, 9, '!P=COM1-8 !C=COM0-7 !0=DownPath !E=No Shell !@=listfile');
+          ColoSeleUpdateColoSele14(22, 10, '!M=Swap !W=Wait  !B=Baud !L=Link !I=Irq  !A=Addr !H=Hex');
+          TermKeysUpdateTermKeys16(2, 14, 'G', 'Signature');
+          TermKeysUpdateTermKeys16(2, 15, 'N', 'Signature hex');
+          ColoSeleUpdateColoSele14(2, 17, 'If [Path] not is used, protocol path will be used instead.');
+          ColoSeleUpdateColoSele14(2, 18, ('A signature is the charaters that the'+
+  ' sending protocol is starting to send.'));
+          ColoSeleUpdateColoSele14(2, 19, ('Zmodem looks almost like this rz**'+#24'B0000000000, you can monitor a new'));
+          ColoSeleUpdateColoSele14(2, 20, ('protocol with the ASCII download (Pg'+
+  'Dn,A), and then convert the bytes to'));
+          ColoSeleUpdateColoSele14(2, 21, ('hex. Just a small part of the signat'+
+  'ure 5-10 chars at the most it depends'));
+          ColoSeleUpdateColoSele14(2, 22, 'on how redundant the characters are. All 00 at the end is ignored.');
+          CostArea99 := CostArea22;
+          ColoSeleUpdateColoSele14(22, 1, ProtArea8View[ProtArea3].v);
+          ColoSeleUpdateColoSele14(22, 2, ProtArea9View[ProtArea3].v);
+          ColoSeleUpdateColoSele14(22, 3, ProtArea10View[ProtArea3].v);
+          ColoSeleUpdateColoSele14(22, 4, StriMessGetStriMess28(ProtArea12View[ProtArea3].v));
+          ColoSeleUpdateColoSele14(22, 5, StriMessGetStriMess28(PbSeArea111View[ProtArea3].v));
+          ColoSeleUpdateColoSele14(22, 6, StriMessGetStriMess28(PbSeArea112View[ProtArea3].v));
+          ColoSeleUpdateColoSele14(22, 7, StriMessGetStriMess28(DialArea26View[ProtArea3].v));
+          ColoSeleUpdateColoSele14(22, 8, Chr(ModeArea60View[ProtArea3].v));
+          ColoSeleUpdateColoSele14(22, 11, ProtArea13View[ProtArea3].v);
+          ColoSeleUpdateColoSele14(22, 12, ProtArea14View[ProtArea3].v);
+          ColoSeleUpdateColoSele14(22, 13, StriMessGetStriMess28(DownArea41View[ProtArea3].v));
+          ShowProtoCfgProtocol2;
+          repeat
+            LogCArea2Text := 'PIASHCBO'#0#0'UDTGN';
+            Move(CostArea8, CostArea9, LogCArea2);                    { Copy the data to the destination. }
+            DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^t Change protocol ^m');
+            LineTimeOpenLine(22);
+            ModeArea3 := 0;
+            ProtArea6 := 0;
+            ModeArea23 := 0;
+            SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+            SetuArea9 := DosUti26ClearDosUti26(1, 15, ProtArea43, CostArea23, 1, 19, 1);
+            if SetuArea9 <> 27 then
+            begin
+              case ProtArea43 of
+                1:
+                  begin
+                    SetuArea9 := WritReseGetWritRese2(22, 1, 20, ProtArea8View2[ProtArea3].v);
+                  end;
+                2:
+                  begin
+                    SetuArea9 := WritReseGetWritRese2(22, 2, 40, ProtArea9View2[ProtArea3].v);
+                  end;
+                3:
+                  begin
+                    CostArea := 1;
+                    SetuArea9 := WritReseGetWritRese2(22, 3, 50, ProtArea10View2[ProtArea3].v);
+                    CostArea := 0;
+                    LogCArea2 := 0;
+                    { Locate the text in the string. }
+                    if (Pos(':', ProtArea10View[ProtArea3].v) = 0) and (Pos('\',
+ProtArea10View[ProtArea3].v) = 0) then
+                    begin
+                      LogCArea2Text := DownArea42;
+                    end;
+                    LogCArea2Text := LogCArea2Text+ProtArea10View[ProtArea3].v;
+                    DownArea23Text := LogCArea2Text;
+                    if TermScrGetTermScr(LogCArea2, 50, 1, 1) <> 0 then
+                    begin
+                    end;
+                    if DownArea23Text<>LogCArea2Text then
+                    begin
+                      ProtArea10View2[ProtArea3].v := LogCArea2Text;
+                    end;
+                    ColoSeleUpdateColoSele14(22, 3, StriMessClearStriMess(ProtArea10View[ProtArea3].v, 50));
+                  end;
+                4:
+                  begin
+                    ColoSeleUpdateColoSele25(22, 4, ProtArea12View[ProtArea3].v);
+                  end;
+                5:
+                  begin
+                    ColoSeleUpdateColoSele25(22, 5, PbSeArea111View[ProtArea3].v);
+                  end;
+                6:
+                  begin
+                    ColoSeleUpdateColoSele25(22, 6, PbSeArea112View[ProtArea3].v);
+                  end;
+                7:
+                  begin
+                    ColoSeleUpdateColoSele25(22, 7, DialArea26View[ProtArea3].v);
+                  end;
+                8:
+                  begin
+                    ProcessProtoCfgKey(22, 8, ModeArea60View[ProtArea3].v);
+                  end;
+                11:
+                  begin
+                    SetuArea9 := WritReseGetWritRese2(22, 11, 56, ProtArea13View2[ProtArea3].v);
+                  end;
+                12:
+                  begin
+                    SetuArea9 := WritReseGetWritRese2(22, 12, 56, ProtArea14View2[ProtArea3].v);
+                  end;
+                13:
+                  begin
+                    ColoSeleUpdateColoSele25(22, 13, DownArea41View[ProtArea3].v);
+                  end;
+                14:
+                  begin
+                    FillChar(LogCArea2, 256, 0);                      { Initialise the work area. }
+                    LogCArea2Text := ProtArea15View2[ProtArea3].v;
+                    FillChar(ProtArea15View[ProtArea3].v, 21, 0);
+                    SetuArea9 := WritReseGetWritRese2(22, 14, 20, LogCArea2Text);
+                    ProtArea15View4[ProtArea3].v := LogCArea2Text;
+                    ShowProtoCfgProtocol2;
+                  end;
+                15:
+                  begin
+                    DosUArea16 := 0;
+                    CostArea := 1;
+                    WritArea38 := 1;
+                    while (SetuArea9 <> 27) and (WritArea38 < 21) do
+                    begin
+                      LogCArea2Text := DosUti29GetDosUti293(ProtArea15View3[ProtArea3][WritArea38]);
+                      SetuArea9 := DosUti26GetDosUti2611(WritArea38 shl 1 + 20, 15, CostArea22, SetuArea17, 2,
+  LogCArea2Text, ProtocolCharsView);
+                      ProtArea15View3[ProtArea3][WritArea38] := Word(UppercaseDosUti29(LogCArea2Text));
+                      Inc(WritArea38);
+                    end;
+                    WritArea38 := 20;
+                    while (WritArea38 > 0) and (ProtArea15View3[ProtArea3][WritArea38] = 0) do
+                    begin
+                      Dec(WritArea38);
+                    end;
+                    ProtArea15View[ProtArea3].v := WritArea38Value;
+                    CostArea := 0;
+                    DosUArea16 := 1;
+                    SetuArea9 := 0;
+                    ShowProtoCfgProtocol2;
+                  end;
+              end;
+              SetuArea9 := 0;
+            end;
+          until SetuArea9 = 27;
+          SetuArea9 := 0;
+          ColoSeleUpdateColoSele28;
         end;
+        LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until LastKey=27;
-    CloseWindow;
+    until LastKey = 27;
+    ColoSeleUpdateColoSele28;
   end;
+
 begin
-  OpenWindow(CentreCol - 22, 8, CentreCol + 22, 13, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Protocol options ');
-  UserFlag51 := SetuFlag31;
-  for FileNum19 := 1 to 4 do begin
-    WriteAt(17, FileNum19Value, '³');
+  WriteMemory(CentreCol - 22, 8, CentreCol + 22, 13, CostArea20, CostArea21, 3, 1, HostArea15, ' Protocol options ');
+  CostArea99 := CostArea20;
+  for WritArea38Index := 1 to 4 do
+  begin
+    ColoSeleUpdateColoSele14(17, WritArea38Value, Chr(CostArea5));
   end;
-  WriteAt(17, 0, chr(UserFlag3));
-  WriteAt(17, 5, chr(UserFlag4));
-  UserFlag51 := SetuFlag33;
-  WriteAt(2, 1, 'Internal');
-  WriteAt(2, 2, 'External');
-  WriteAt(2, 3, 'Default');
-  WriteAt(2, 4, 'Allow auto');
-  WriteColourAt(19, 4, SetuFlag34, YesNo(ProtFlag33));
+  ColoSeleUpdateColoSele14(17, 0, Chr(CostArea3));
+  ColoSeleUpdateColoSele14(17, 5, Chr(CostArea4));
+  CostArea99 := CostArea21;
+  ColoSeleUpdateColoSele14(2, 1, 'Internal');
+  ColoSeleUpdateColoSele14(2, 2, 'External');
+  ColoSeleUpdateColoSele14(2, 3, 'Default');
+  ColoSeleUpdateColoSele14(2, 4, 'Allow auto');
+  ColoSeleUpdateColoSele10(2, 1, 2, 4, ModeArea44);
+  ColoSeleUpdateColoSele16(19, 4, CostArea22, StriMessGetStriMess28(ProtArea37));
   repeat
-    SetHelpTopic('PROTOCOL.HLP', '');                                   { Select help for this screen. }
-    HelpBufPtr := @ShowContextHelp;
-    SetProtoCfg(ProtFlag32);
-    WriteColourAt(19, 3, SetuFlag34, PadProtoCfg(ProtFlag32));
-    FormatHelpListFiles(17);
-    ConfFlag2 := 0;
-    ConfFlag13 := 0;
-    LastKey := PickItem(1, 4, ProtFlag34, SetuFlag36, 1, 16, 1);
-    if LastKey<>27 then begin
-      case ProtFlag34 of
-        1: begin
-          RunProtoCfg;
-        end;
-        2: begin
-          RunProtoCfg2;
-        end;
-        3: begin
-          SetHelpTopic('PROTOCOL.HLP', '^hDefault^n');
-          HelpBufPtr := @ShowContextHelp;
-          SetuNum5 := RunConfig5(ProtFlag32, ' Select default protocol ', 0);
-          ExtPFlag := ProtFlag32;
-        end;
-        4: begin
-          ToggleYesNo(19, 4, ProtFlag33);
-        end;
+    LogCArea2Text := 'IEDA';
+    Move(CostArea8, CostArea9, LogCArea2);                            { Copy the data to the destination. }
+    DosUti26UpdateDosUti2611('PROTOCOL.HLP', '');
+    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+    ProtoCfgUpdateProtoCfg4(ProtArea36);
+    ColoSeleUpdateColoSele16(19, 3, CostArea22, ProtoCfgGetProtoCfg(ProtArea36));
+    LineTimeOpenLine(17);
+    ModeArea3 := 0;
+    ModeArea25 := 0;
+    LastKey := DosUti26ClearDosUti26(1, 4, ProtArea38, CostArea23, 1, 16, 1);
+    if LastKey <> 27 then
+    begin
+      case ProtArea38 of
+        1:
+          begin
+            ProtoCfgUpdateProtoCfg5;
+          end;
+        2:
+          begin
+            ProtoCfgUpdateProtoCfg6;
+          end;
+        3:
+          begin
+            DosUti26UpdateDosUti2611('PROTOCOL.HLP', '^hDefault^n');
+            SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
+            SetuArea9 := ModemEdGetModemEd(ProtArea36, ' Select default protocol ', 0);
+            DownArea28 := ProtArea36;
+          end;
+        4:
+          begin
+            ColoSeleUpdateColoSele25(19, 4, ProtArea37);
+          end;
       end;
-      LastKey := 0;
+      LastKey := 0;                                                   { Check the keyboard input. }
     end;
-  until LastKey=27;
-  CloseWindow;
+  until LastKey = 27;
+  ColoSeleUpdateColoSele28;
 end;
+
 end.

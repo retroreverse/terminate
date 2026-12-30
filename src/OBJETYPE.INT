@@ -1,0 +1,29 @@
+{ ObjeType interface. }
+{$F+,O+}
+unit ObjeType;
+interface
+uses TTypes;
+type TObjeTypeObject=object F: array[1..6] of Byte;
+  constructor InitObjeType;
+  destructor DoneObjeType;
+end; PObjeTypeObject=^TObjeTypeObject;
+function GetObjeType(var Arg; Arg2: Word; var Arg3): Word;
+function ObjeTypeWriteError(Arg2: String; var Arg3): Byte;
+procedure UpdateObjeType(Arg4: String; Arg2: Pointer; var Arg3);
+procedure ObjeTypeUpdateObjeType(Arg4: Pointer; Arg2: Pointer; var Arg3);
+function ObjeTypeGetObjeType(Arg4: String; var Arg2; var Arg3): Word;
+function ObjeTypeWriteError2(Arg5: String; var Arg4: OpenString; Arg2: Pointer; var Arg3): Word;
+function ObjeTypeGetObjeType2(var Arg3): Word;
+function ObjeTypeGetObjeType3(Arg2: TStr30; var Arg3): Word;
+implementation
+constructor TObjeTypeObject.InitObjeType; begin end;
+destructor TObjeTypeObject.DoneObjeType; begin end;
+function GetObjeType(var Arg; Arg2: Word; var Arg3): Word; begin end;
+function ObjeTypeWriteError(Arg2: String; var Arg3): Byte; begin end;
+procedure UpdateObjeType(Arg4: String; Arg2: Pointer; var Arg3); begin end;
+procedure ObjeTypeUpdateObjeType(Arg4: Pointer; Arg2: Pointer; var Arg3); begin end;
+function ObjeTypeGetObjeType(Arg4: String; var Arg2; var Arg3): Word; begin end;
+function ObjeTypeWriteError2(Arg5: String; var Arg4: OpenString; Arg2: Pointer; var Arg3): Word; begin end;
+function ObjeTypeGetObjeType2(var Arg3): Word; begin end;
+function ObjeTypeGetObjeType3(Arg2: TStr30; var Arg3): Word; begin end;
+end.

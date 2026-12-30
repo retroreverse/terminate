@@ -1,0 +1,9 @@
+{ Link the ClosRes9 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ClosRes9;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @ClosRes9UpdateClosRes919;
+p := @ChangeClosRes9;
+end;
+begin Q end.

@@ -1,0 +1,21 @@
+{ SizeFile interface. }
+{$F+,O+}
+unit SizeFile;
+interface
+uses TTypes;
+procedure SizeFileUpdateFile(Arg: Byte);
+procedure SizeFileUpdateFile2(Arg: Byte);
+procedure UpdateSizeFile;
+procedure SizeFileUpdateSizeFile;
+procedure SizeFileUpdateDelay(Arg: TByteArray26);
+procedure SizeFileUpdateSizeFile2;
+procedure SizeFileUpdateSizeFile3(Arg: String);
+implementation
+procedure SizeFileUpdateFile(Arg: Byte); begin end;
+procedure SizeFileUpdateFile2(Arg: Byte); begin end;
+procedure UpdateSizeFile; begin end;
+procedure SizeFileUpdateSizeFile; begin end;
+procedure SizeFileUpdateDelay(Arg: TByteArray26); begin end;
+procedure SizeFileUpdateSizeFile2; begin end;
+procedure SizeFileUpdateSizeFile3(Arg: String); begin end;
+end.

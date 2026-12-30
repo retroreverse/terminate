@@ -1,0 +1,11 @@
+{ Link the ArchHan2 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ArchHan2;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @ScrArea;
+p := @UpdateArchHan2;
+p := @GetArchHan2;
+p := @ArchHan2GetArchHan2;
+p := @TArchHan2Object.InitArchHan2; p := TypeOf(TArchHan2Object); p := @TArchHan2Object.DoneArchHan2;
+end;
+begin Q end.

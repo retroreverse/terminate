@@ -1,0 +1,33 @@
+{ AsynPr10 interface. }
+{$F+,O+}
+unit AsynPr10;
+interface
+uses TTypes;
+function GetAsynPr10(Arg: Word): Byte;
+function AsynPr10GetAsynPr10(Arg: Longint): Word;
+function AsynPr10GetAsynPr102(Arg2: Longint; Arg: Word): Byte;
+function AsynPr10GetAsynPr103(Arg2: Longint; Arg: Word): Longint;
+procedure UpdateAsynPr10(Arg3: Longint; var Arg4; var Arg5; var Arg);
+procedure AsynPr10UpdateAsynPr10(Arg3: Longint; var Arg4; var Arg5; var Arg);
+function AsynPr10GetAsynPr104(Arg5: Byte; Arg2: Byte; Arg: Byte): Longint;
+procedure AsynPr10UpdateAsynPr102(Arg3: TByteArray8; Arg4: TByteArray8; var Arg5; var Arg);
+procedure AsynPr10UpdateAsynPr103(var Arg6; var Arg7; Arg5: Word; Arg: Longint);
+procedure AsynPr10UpdateAsynPr104(var Arg5; var Arg);
+procedure ClearAsynPr10(var Arg5; var Arg);
+procedure ReadDateAsynPr10;
+procedure AsynPr10UpdateAsynPr105;
+implementation
+function GetAsynPr10(Arg: Word): Byte; begin end;
+function AsynPr10GetAsynPr10(Arg: Longint): Word; begin end;
+function AsynPr10GetAsynPr102(Arg2: Longint; Arg: Word): Byte; begin end;
+function AsynPr10GetAsynPr103(Arg2: Longint; Arg: Word): Longint; begin end;
+procedure UpdateAsynPr10(Arg3: Longint; var Arg4; var Arg5; var Arg); begin end;
+procedure AsynPr10UpdateAsynPr10(Arg3: Longint; var Arg4; var Arg5; var Arg); begin end;
+function AsynPr10GetAsynPr104(Arg5: Byte; Arg2: Byte; Arg: Byte): Longint; begin end;
+procedure AsynPr10UpdateAsynPr102(Arg3: TByteArray8; Arg4: TByteArray8; var Arg5; var Arg); begin end;
+procedure AsynPr10UpdateAsynPr103(var Arg6; var Arg7; Arg5: Word; Arg: Longint); begin end;
+procedure AsynPr10UpdateAsynPr104(var Arg5; var Arg); begin end;
+procedure ClearAsynPr10(var Arg5; var Arg); begin end;
+procedure ReadDateAsynPr10; begin end;
+procedure AsynPr10UpdateAsynPr105; begin end;
+end.

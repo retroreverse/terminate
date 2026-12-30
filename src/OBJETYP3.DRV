@@ -1,0 +1,21 @@
+{ Link the ObjeTyp3 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ObjeTyp4, ArchHan2, ObjeTyp5, ObjeTyp3;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @LightShade;
+p := @ReadObjeTyp3;
+p := @ObjeTyp3ReadObjeTyp3;
+p := @ObjeTyp3ReadObjeTyp32;
+p := @ObjeTyp3ReadObjeTyp33;
+p := @SeekObjeTyp3;
+p := @GetObjeTyp3;
+p := @ObjeTyp3GetObjeTyp3;
+p := @ObjeTyp3GetObjeTyp33;
+p := @ObjeTyp3ReadReset;
+p := @ObjeTyp3GetObjeTyp34;
+p := @TObjeTyp3Object.InitObjeTyp3; p := TypeOf(TObjeTyp3Object); p := @TObjeTyp3Object.DoneObjeTyp3;
+p := @TObjeTyp4Object.InitObjeTyp4; p := TypeOf(TObjeTyp4Object); p := @TObjeTyp4Object.DoneObjeTyp4;
+p := @TArchHan2Object.InitArchHan2; p := TypeOf(TArchHan2Object); p := @TArchHan2Object.DoneArchHan2;
+p := @TObjeTyp5Object.InitObjeTyp5; p := TypeOf(TObjeTyp5Object); p := @TObjeTyp5Object.DoneObjeTyp5;
+end;
+begin Q end.

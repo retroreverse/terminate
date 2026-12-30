@@ -1,0 +1,16 @@
+{ Link the CostEdit routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, CostEdit;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @CostEditUpdateSelect;
+p := @GetCostEdit;
+p := @CostEditUpdateSelect2;
+p := @CostEditUpdateSelect3;
+p := @CostEditUpdateCostEdit6;
+p := @CostEditUpdateCostEdit7;
+p := @CostEditUpdateCostEdit8;
+p := @CostEditUpdateCostEdit11;
+p := @CostEditUpdateCostEdit13;
+end;
+begin Q end.

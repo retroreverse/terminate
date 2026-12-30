@@ -1,0 +1,10 @@
+{ Link the DosUti20 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, DosUti20;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateDosUti20;
+p := @DosUti20UpdateDosUti20;
+p := @DosUti20UpdateDosUti202;
+end;
+begin Q end.

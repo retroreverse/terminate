@@ -1,0 +1,15 @@
+{ ErroAddr interface. }
+{$F+,O+}
+unit ErroAddr;
+interface
+uses TTypes;
+procedure SetLog;
+procedure WriteError;
+function ErroAddrWriteError: Byte;
+procedure UpdateErroAddr;
+implementation
+procedure SetLog; begin end;
+procedure WriteError; begin end;
+function ErroAddrWriteError: Byte; begin end;
+procedure UpdateErroAddr; begin end;
+end.

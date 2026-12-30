@@ -1,0 +1,9 @@
+{ NumbRemo interface. }
+{$F+,O+}
+unit NumbRemo;
+interface
+uses TTypes;
+procedure NumbRemoOpenNumber;
+implementation
+procedure NumbRemoOpenNumber; begin end;
+end.

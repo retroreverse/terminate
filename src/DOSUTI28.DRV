@@ -1,0 +1,25 @@
+{ Link the DosUti28 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, DosUti28;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @ReadTimeDosUti28;
+p := @DosUti28ReadTimeDosUti28;
+p := @GetDosUti28;
+p := @DosUti28GetDosUti28;
+p := @DosUti28GetDosUti282;
+p := @DosUti28ReadTimeDosUti282;
+p := @DosUti28ReadTimeDosUti283;
+p := @DosUti28GetDosUti283;
+p := @ReadDateDosUti28;
+p := @DosUti28ReadTimeDosUti284;
+p := @UpdateDosUti28;
+p := @DosUti28UpdateDosUti28;
+p := @DosUti28ReadDateDosUti28;
+p := @DosUti28GetDosUti284;
+p := @DosUti28ReadDateDosUti282;
+p := @DosUti28GetDosUti285;
+p := @DosUti28UpdateDosUti282;
+p := @DosUti28UpdateDosUti283;
+end;
+begin Q end.

@@ -7,6 +7,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ARCHIVES = {
+    "3.00": (
+        "t3/300TER.ZIP",
+        "300TER._XE",
+        "bb8eaee0a2b798aae1e216faa82dc3fae88b06d0b7129af85e17450bb3e0fb71",
+    ),
     "1.42": (
         "0142TER1.ZIP",
         "0141TER1._XE",

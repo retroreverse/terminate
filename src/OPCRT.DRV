@@ -1,0 +1,30 @@
+{ Link the OpCrt routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, OpCrt;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @CheckMono;
+p := @SetMonoCursor;
+p := @ExtendedKeyboard;
+p := @OpCrtUpdateOpCrt13;
+p := @ExitOpCrt;
+p := @OpCrtOpenReset3;
+p := @KeyReady;
+p := @OpCrtGetOpCrt8;
+p := @OpCrtGetOpCrt9;
+p := @AssignConsole;
+p := @OpCrtUpdateOpCrt28;
+p := @OpCrtUpdateOpCrt29;
+p := @MoveCursor;
+p := @CursorCol;
+p := @OpCrtGetOpCrt10;
+p := @OpCrtUpdateOpCrt31;
+p := @SetTextMode;
+p := @SetWindow;
+p := @ClearWindow;
+p := @WaitMillis;
+p := @StartTone;
+p := @StopTone;
+LinkOpCrt;
+end;
+begin Q end.

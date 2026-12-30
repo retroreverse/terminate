@@ -1,2341 +1,2133 @@
 { FTS file requests / mailer sessions. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{$G+,A+}
 unit FidoMail;
 interface
-uses TTypes;
-procedure RunFidoMail6(Arg: byte; Arg2: string; Arg3: integer);
-implementation
-uses Dos, Overlay, TermCnst, TermVars, TermMain, Config, TermHelp, Dialogs, RegInfo, PhoneIO, TermUtil, FileTags,
-  HostMode, EmsiLink, FileTime, NodeList, Dialer, TermEng, FileMgr, XferWin, FileUtil, ApAscii, ApZmodem, ApAbsPcl, ApCom,
-  WinPick, KeyInput, TaskEnv, Windows, MenuFmt, StrUtil, HexTools, Country, StrCase, OpCrt;
+uses TTypes, TermVars, Dos, TermCnst, DosUti32, Dialogs, CounCode, PbFiles, TermKeys, DosUti24, AsynPro7, DosUti26,
+  ColoSele, DosUti28, WritRese, DosUti27, StriMess, StriHelp, OpCrt;
 type
-  TBlock1=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of record v: byte; f: array[1..25] of byte end)
-end; PField=^TBlock1;
-  TBlock9=record case byte of 0: (p: array[0..8] of byte; v: array[1..2] of record v: byte; f: array[1..20] of byte end)
-end; PField2=^TBlock9;
-  TDataFields=record case byte of 0: (p: array[0..9] of byte; v: array[1..2] of record v: byte; f: array[1..20] of byte
-  end)
-end; PField3=^TDataFields;
+  PByte = ^Byte;
+  TItems = array[1..65000] of Byte;
+  PFields = ^TItems;
+  TItems2 = array[0..64999] of Byte;
+  TFields = record x: array[1..30] of Byte; v: String end;
+  TFields2 = record x: array[1..980] of Byte; v: Word end;
+  TFields3 = record x: array[1..898] of Byte; v: TStr44 end;
+  TFields4 = record x: array[1..876] of Byte; v: TStr16 end;
+  TFields5 = record x: array[1..893] of Byte; v: TStr4 end;
+  TFields6 = record x: array[1..982] of Byte; v: Word end;
+  TFields7 = record x: array[1..949] of Byte; v: TStr30 end;
+  TFields8 = record x: array[1..987] of Byte; v: Word end;
+  TFields9 = record x: array[1..80] of Byte; v: TStr5 end;
+  TFields10 = record x: array[1..985] of Byte; v: Word end;
+  TFields11 = record x: array[1..989] of Byte; v: Longint end;
+  TFields12 = record x: array[1..67] of Byte; v: Longint end;
+  TFields13 = record x: array[1..71] of Byte; v: Longint end;
+  TFields14 = record x: array[1..79] of Byte; v: Byte end;
+  TFields15 = record x: array[1..943] of Byte; v: Byte end;
+  TFields16 = record x: array[1..944] of Byte; v: Byte end;
+  TFields17 = record x: array[1..874] of Byte; v: Word end;
+  TFields18 = record x: array[1..77] of Byte; v: Word end;
+  TFields19 = record x: array[1..75] of Byte; v: Word end;
+  TFields20 = record x: array[1..997] of Byte; v: Longint end;
+  TFields21 = record x: array[1..993] of Byte; v: Longint end;
+  TFields22 = record x: array[1..80] of Byte; v: Byte end;
+  TFields23 = record x: array[1..992] of Byte; v: Byte end;
+  TFields24 = record x: array[1..996] of Byte; v: Byte end;
+  TItem = record v: Byte; x: array[1..220] of Byte end;
+  TItems3 = array[0..293] of TItem;
+  TItems4 = array[0..293] of TStr220;
+  TItem2 = record v: TByteArray8; x: array[1..213] of Byte end;
+  TItems5 = array[0..293] of TItem2;
+  TItem3 = record v: Byte; x: array[1..20] of Byte end;
+  TItems6 = array[0..3094] of TItem3;
+  TItems7 = array[0..3094] of TStr20;
+  TFields25 = record x: array[1..86] of Byte; v: Byte end;
+  TFields26 = record x: array[1..619] of Byte; v: String end;
+  TFields27 = record x: array[1..670] of Byte; v: String end;
+  TFields28 = record x: array[1..721] of Byte; v: String end;
+  TFields29 = record x: array[1..772] of Byte; v: String end;
+  TFields30 = record x: array[1..823] of Byte; v: String end;
+  TFields31 = record x: array[1..619] of Byte; v: TStr50 end;
+  TFields32 = record x: array[1..670] of Byte; v: TStr50 end;
+  TFields33 = record x: array[1..721] of Byte; v: TStr50 end;
+  TFields34 = record x: array[1..772] of Byte; v: TStr50 end;
+  TFields35 = record x: array[1..823] of Byte; v: TStr50 end;
+  TFields36 = record x: array[1..823] of Byte; v: Byte end;
+  TItems8 = array[0..64176] of Byte;
+  TFields37 = record x: array[1..823] of Byte; v: TItems8 end;
+  TFields38 = record x: array[1..1] of Byte; v: Byte end;
+  TFields39 = record x: array[1..619] of Byte; v: Byte end;
+  TFields40 = record x: array[1..670] of Byte; v: Byte end;
+  TFields41 = record x: array[1..721] of Byte; v: Byte end;
+  TFields42 = record x: array[1..772] of Byte; v: Byte end;
+  TFields43 = record x: array[1..3] of Byte; v: String end;
+  TFields44 = record x: array[1..3] of Byte; v: Byte end;
+  TFields45 = record x: array[1..3] of Byte; v: TStr2 end;
 var
-  ZmodemRequestBuffer: array[0..1] of TStr15 absolute ZmodemRequest;
-  ZmodemInitText: string absolute ZmodemInit;
-  ConfFlagCount: longint absolute ConfFlag;
-  AllCharsView: ZSet absolute AllChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
-  FileBufBuffer: array[0..1] of TStr15 absolute FileBuf;
-  Slot122: array[0..1] of record v: byte; f: array[1..15] of byte end absolute FidoFlag6;
-  EmsiTotalPtr: pointer absolute EmsiTotal;
-  IemsTotalPtr: pointer absolute IemsTotal;
-  FidoTotalPtr: pointer absolute FidoTotal;
-  FidoFlag8View: TStr8 absolute FidoFlag8;
-  XferAddrValue: byte absolute XferAddr;
-  XferAddrCount: longint absolute XferAddr;
-  HelpBufPtr: pointer absolute HelpBuf;
-  ConfFlag4Buffer: array[0..1] of byte absolute ConfFlag4;
-  ConfBuf5Buffer: array[0..1] of word absolute ConfBuf5;
-  ConfNumCount: longint absolute ConfNum;
-  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
-  EngTotalPtr: pointer absolute EngTotal;
-  KeysFlag11Text: string absolute KeysFlag11;
-  Slot104: array[0..1] of record v: byte; f: array[1..65] of byte end absolute SetuBuf6;
-  SetuBuf6Buffer: array[0..1] of TStr65 absolute SetuBuf6;
-  DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
-  Slot103: array[0..1] of record v: byte; f: array[1..20] of byte end absolute ModeBuf2;
-  ModeBuf2Buffer: array[0..1] of TStr20 absolute ModeBuf2;
-  DialBuf3View: TStr20 absolute DialBuf3;
-  UtilFlag6View: TStr46 absolute UtilFlag6;
-  Slot26: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf5;
-  UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
-  InfoBuf11View: TStr40 absolute InfoBuf11;
-  InfoFlag78View: TStr40 absolute InfoFlag78;
-  Slot44: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoBuf;
-  Slot21: array[0..1] of record v: TByteArray8; f: array[1..182] of byte end absolute ImpoBuf;
-  Slot45: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoFlag5;
-  Slot46: array[0..1] of record v: word; f: array[1..188] of byte end absolute KeysFlag18;
-  Slot47: array[0..1] of record v: word; f: array[1..188] of byte end absolute FidoBuf3;
-  FidoBuf3View: TStr30 absolute FidoBuf3;
-  UserBuf12Buffer2: array[0..1] of TStr55 absolute UserBuf12;
-  Slot121: array[0..1] of record v: byte; f: array[1..55] of byte end absolute UserBuf13;
-  UserBuf13Buffer: array[0..1] of TStr55 absolute UserBuf13;
-  Slot92: array[0..1] of record v: byte; f: array[1..55] of byte end absolute UserFlag30;
-  Slot93: array[0..1] of record v: byte; f: array[1..55] of byte end absolute UserFlag31;
-  UserBuf14Buffer: array[0..1] of TStr55 absolute UserBuf14;
-  Slot96: array[0..1] of record v: byte; f: array[1..55] of byte end absolute UserFlag33;
-  InfoArea182Value: byte absolute InfoArea182;
-  FidoFlag15Text: string absolute FidoFlag15;
-  Slot39: array[0..1] of record v: byte; f: array[1..27] of byte end absolute FidoFlag16;
-  FidoFlag16Buffer: array[0..1] of TByteArray28 absolute FidoFlag16;
-  Slot40: array[0..1] of record v: byte; f: array[1..27] of byte end absolute FidoFlag17;
-  FidoFlag17Buffer: array[0..1] of TByteArray28 absolute FidoFlag17;
-  Slot123: array[0..1] of record v: byte; f: array[1..27] of byte end absolute FidoFlag18;
-  Slot124: array[0..1] of record v: TStr25; f: array[1..2] of byte end absolute FidoFlag18;
-  FidoFlag18Buffer: array[0..1] of TStr27 absolute FidoFlag18;
-  Slot125: array[0..1] of record v: byte; f: array[1..27] of byte end absolute FidoBuf4;
-  FidoStreamView: file absolute FidoStream;
-  FidoArea2File: text absolute FidoArea2;
-  FileNum19Value: byte absolute FileNum19;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Text: string absolute UIFlag45;
-  InfoArea191Value: byte absolute InfoArea191;
-  InfoFlag90View: TStr79 absolute InfoFlag90;
-  InfoArea192Value: byte absolute InfoArea192;
-  FidoArea3Value: byte absolute FidoArea3;
-  FidoArea4View: TStr67 absolute FidoArea4;
-  FileFlag36View2: TStr8 absolute FileFlag36;
-  FidoArea5Value: byte absolute FidoArea5;
-  FidoArea5View: TStr4 absolute FidoArea5;
-  NodeFlag11View: TStr79 absolute NodeFlag11;
-  NodeArea2Buffer: array[0..1] of byte absolute NodeArea2;
-  NodeArea2Value: byte absolute NodeArea2;
-  ConfBuf9View: TByteArray43 absolute ConfBuf9;
-  FidoFlag27Text: string absolute FidoFlag27;
-  ProgFlagView: TStr80 absolute ProgFlag;
-  FidoFlag28Word: word absolute FidoFlag28;
-  FidoFlag28View: TByteArray8 absolute FidoFlag28;
-  ConfTotal5Word: word absolute ConfTotal5;
-  UIAddr3View: TCallBack3 absolute UIAddr3;
-  DosStatus: word absolute DosError;                              { DOS result code }
-{ Run fido mail. }
-procedure RunFidoMail6(Arg: byte; Arg2: string; Arg3: integer);
+  ScrArea18View: Shortint absolute ScrArea18;
+  PhonArea18Text: String absolute PhonArea18;
+  LogCArea2Text: String absolute LogCArea2;
+  ModeArea76View: TByteArray43 absolute ModeArea76;
+  DosStatus: Word absolute DosError;                              { DOS result code }
+  ClosArea72Flag: Boolean absolute ClosArea72;
+  MailDefaultsPtr: Pointer absolute MailDefaults;
+  MailDefaultsCount: Longint absolute MailDefaults;
+  DownArea7Text: String absolute DownArea7;
+  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
+  DownArea6Value: Byte absolute DownArea6;
+  PbSeArea349Count: Longint absolute PbSeArea349;
+  PbSeArea350Count: Longint absolute PbSeArea350;
+  CpuPAreaWord: Word absolute CpuPArea;
+  ScrArea18Value: Byte absolute ScrArea18;
+  PhonArea15Word: Word absolute PhonArea15;
+  CostArea53Word: Word absolute CostArea53;
+  WritArea38Index: Integer absolute WritArea38;
+  WritArea15Ptr: Pointer absolute WritArea15;
+  ImpoArea9Text: String absolute ImpoArea9;
+  WritArea38Value: Byte absolute WritArea38;
+  AllCharsView: TSet32 absolute AllChars;
+  FidoArea3Value: Byte absolute FidoArea3;
+  WritArea39Word: Word absolute WritArea39;
+  DownArea51Value: Byte absolute DownArea51;
+  PbSeArea403File: Text absolute PbSeArea403;
+  DownArea23Text: String absolute DownArea23;
+  TimeArea14View: TByteArray12 absolute TimeArea14;
+  SetuArea9Value: Byte absolute SetuArea9;
+  CostArea46View2: TItems3 absolute CostArea46;
+  CostArea46View: TItems4 absolute CostArea46;
+  ModeArea71View: TItems5 absolute ModeArea71;
+  FidoArea5View2: TItems6 absolute FidoArea5;
+  FidoArea5View: TItems7 absolute FidoArea5;
+procedure FidoMailUpdateFidoMail11;
+implementation
+
+{$F+}
+procedure FidoMailUpdateFidoMail11;
 var
-  Val: byte;
-  Val2: byte absolute Val;
-  Val3: byte;
-  Val4: byte absolute Val3;
-  Val5: byte;
-  Val6: byte absolute Val5;
-  Val7: byte;
-  Val8: byte absolute Val7;
-  Val9: byte;
-  Val10: byte absolute Val9;
-  { Run fido mail. }
-  procedure RunFidoMail;
+  Temp: TByteArray1002;
+  Temp2: TFile;
+  Temp3: TStr21;
+  Temp4: TStr5;
+  Temp5: TStr51;
+  Temp6: TStr45;
+  Temp7: TStr5;
+  Temp8: TStr3;
+  Temp9: TStr79;
+  Value: Byte;
+  Value2: Byte;
+  Value3: Byte;
+  Temp10: Boolean absolute Value2;
+  Temp11: TFields43 absolute Temp4;
+  Value4: Byte absolute Temp7;
+  Temp12: TStr2 absolute Temp8;
+  Value5: Byte absolute Temp4;
+  Temp13: TFields44 absolute Temp4;
+  Temp14: TStr2 absolute Temp4;
+  Temp15: TFields45 absolute Temp4;
+  Temp16: TFileB absolute Temp2;
+  Value6: Byte absolute Temp;
+  Temp17: TFields20 absolute Temp;
+  Temp18: TFields22 absolute Temp;
+  Temp19: TFields24 absolute Temp;
+  Temp20: TFields23 absolute Temp;
+  Temp21: TFields21 absolute Temp;
+  Temp22: TFields25 absolute Temp;
+  Temp23: TFields26 absolute Temp;
+  Temp24: TFields27 absolute Temp;
+  Temp25: TFields28 absolute Temp;
+  Temp26: TFields29 absolute Temp;
+  Temp27: TFields30 absolute Temp;
+  Value7: Byte absolute Temp3;
+  Value8: Byte absolute Temp5;
+  Temp28: TFields31 absolute Temp;
+  Temp29: TFields32 absolute Temp;
+  Temp30: TFields33 absolute Temp;
+  Temp31: TFields34 absolute Temp;
+  Temp32: TFields35 absolute Temp;
+  Temp33: TFields36 absolute Temp;
+  Temp34: TFields37 absolute Temp;
+  Temp35: TStr20 absolute Temp3;
+  Temp36: TFields38 absolute Temp3;
+  Temp37: TStr50 absolute Temp5;
+  Temp38: TFields39 absolute Temp;
+  Temp39: TFields40 absolute Temp;
+  Temp40: TFields41 absolute Temp;
+  Temp41: TFields42 absolute Temp;
+  Temp42: TByteArray1001 absolute Temp;
+  {$F+}
+  procedure FidoMailWriteWrite3;
+  label Branch, Branch2, Branch3;
   var
-    Val11: byte;
-    Val12: byte absolute Val11;
-    { Start the directory search. }
-    function FidoMailFindFile(TCharArray1: TStr79): byte;
-    var
-      Buf190: array[1..18] of byte;
-      Total8: longint absolute Buf190;
-      Buf191: array[1..26] of byte;
-      Temp: TByteArray43 absolute Buf191;
+    Addr: Pointer;
+    Value9: Byte;
+    Num: TByteArray129;
+    Value10: Byte;
+    Value11: Byte;
+    Total: Longint;
+    Total2: Longint;
+    Num2: Word;
+    Total3: Longint;
+    Total4: Longint;
+    Temp43: TByteArray516;
+    Temp44: TByteArray1;
+    Temp45: TByteArray1;
+    Num3: Word;
+    Num4: Word;
+    Total5: Longint;
+    Num5: Word absolute Temp45;
+    Value12: Byte absolute Num2;
+    Idx: Integer absolute Temp45;
+    Value13: Byte absolute Temp43;
+    Temp46: TItems2 absolute Temp44;
+    Value14: Byte absolute Total5;
+    Value15: Byte absolute Total4;
+    Temp47: TFile absolute Num;
+  begin
+    ColoSeleUpdateColoSele16(13, 25, 15, '    ');
+    CostArea99 := 112;
+    Write(#13' Receiving PROFESSIONAL keyfile'#13#10' ');             { Send the next part of the output. }
+    GetMem(Addr, 8192);
+    FillChar(PByte(Addr)^, 8192, 0);
+    Value9 := 0;
+    Value11 := 0;
+    Branch:
+    while True do
     begin
-      FidoMailFindFile := 0;
-      findfirst(TCharArray1, 32, SearchRec(Temp));
-      if (DosStatus<>0) or (Total8=0) then begin
-      end else begin
-        SetNextFileFunc(XferAddr, @ApAbsPclFindFile);
-        SetFileMask(XferAddr, TCharArray1);
-        ApZmodemCheckStatus4(XferAddr);
-        if PortResult=0 then begin
-          FidoMailFindFile := 1;
-        end;
-      end;
-    end;
-  begin
-    StartClock(8);
-    ImpoFlag7Text := '      ';
-    LastKey := 0;
-    while (FidoFlag2>=ElapsedSecs(8)) and (GetApCom3(EngTotal)<>0) and (ZmodemInitText<>ImpoFlag7Text) and (LastKey<>27) do
-begin
-      if TermEngCopyData(ImpoFlag6)<>0 then begin
-        ImpoFlag7Text := copy(ImpoFlag7Text, 2, 5)+chr(ImpoFlag6);
-      end;
-      if KeyReady<>0 then begin
-        LastKey := ReadKeyCode;
-      end;
-    end;
-    if ZmodemInitText=ImpoFlag7Text then begin
-      FidoFlag23 := 0;
-      for FileNum19 := 1 to NodeFlag7 do begin
-        if Val4<>0 then begin
-          FidoFlag28Word := FidoNum2;
-          if (POctetAt20(FidoTotal)^.v[FileNum19].v)<>0 then begin
-            FidoFlag23 := 1;
-          end;
-        end;
-        if FidoFlag23=0 then begin
-          FidoFlag28View := PFieldAt0(FidoTotal)^[FileNum19].v;
-          SetuNum5 := 1;
-          while (SetuNum5<=20) and ((PField(EmsiTotal)^.v[SetuNum5].v)<>0) and (FidoFlag23=0) do begin
-            if (GetTermUtil10(PText25At1(EmsiTotal)^.v[SetuNum5], FidoFlag28View))<>0 then begin
-              FidoFlag23 := 1;
-              FileNum19 := NodeFlag7;
-            end;
-            inc(SetuNum5);
-          end;
-        end;
-      end;
-      Val12 := 0;
-      if StarFlag16=7 then begin
-        Val12 := MissingUserInfo;
-      end;
-      if (FidoFlag23<>0) or (Val12<>0) then begin
-        XferFlag7 := 0;
-        if (FidoFlag=10) and (EngFlag40=1) then begin
-          ChangeBufferSizes(EngTotalPtr, 0, 16484);
-        end;
-        RunXferWin4(EngTotal, 0, FidoFlag, 1, '');
-        ZmodFlag5 := SetuFlag51;
-        XferFlag2 := 0;
-        RunXferWin(XferAddr, 1, 0);
-        XferFlag2 := 1;
-        randomize;
-        if (Val12<>0) and (random(3)=1) then begin
-          UIFlag45Text := GetStrUtil14(#25#0'-¬', 81361, -1161944678)+ZeroPad(RunStrUtil(10000), 4)+GetStrUtil14(
-  'D='#10'Ô',
-3620, -1161943387);
-          assign(FidoStream, UIFlag45Text);
-          rewrite(FidoStream);
-          writeln(FidoStream, GetStrUtil14(
-'6∂Ö∂πd¨'#24'N[$'#0#28'A“"hØO'#28'©PsO'#23#18'Bï'#9' q,¶”¯éŸº'#3#1'ÈÙ'#25'`›úi¢˝m!J«rE˛'#5'÷$ú'#5'ÖL', 77966,
--1161915883));
-          writeln(FidoStream, GetStrUtil14(
-'óhy≈Ñ£˝m'#20'∑ÏÀ…'#9'ú±Ê'#12'èE92);Q¯B'#13'ı¢ØÜü GÉZ^•I'#22'Ï‹®kåö†Å?’∞vÕqƒ◊}êbu]', 26808, -1161912756)+#13#10);
-          writeln(FidoStream, FormatTermUtil5(0));
-          writeln(FidoStream, GetStrUtil13(FidoBuf3View, 666));
-          for FileNum19 := 1 to 10 do begin
-            if Slot26[FileNum19].v<>0 then begin
-              writeln(FidoStream, PadRight(UserBuf5Buffer[FileNum19], 31)+FormatTermUtil3(Slot21[FileNum19].v));
-            end;
-          end;
-          writeln(FidoStream, InfoFlag78View);
-          writeln(FidoStream, InfoBuf11View);
-          writeln(FidoStream, LongStr(InfoNum7)+', '+GetCountry5(InfoNum7));
-          close(FidoStream);
-          FidoMailFindFile(UIFlag45Text);
-          rewrite(FidoStream);
-          writeln(FidoStream, GetStrUtil14('jj™∂m', 3371, -1161943664));
-          close(FidoStream);
-          erase(FidoStreamView);
-          FidoNum3 := ioresult;
-        end;
-        for PhonNum3 := 1 to NodeFlag7 do begin
-          FidoFlag23 := 0;
-          if Val4<>0 then begin
-            if (POctetAt20(FidoTotal)^.v[PhonNum3].v)<>0 then begin
-              FidoFlag23 := 1;
-            end;
-            FidoFlag28Word := FidoNum2;
-          end;
-          if FidoFlag23=0 then begin
-            FidoFlag28View := PFieldAt0(FidoTotal)^[PhonNum3].v;
-            SetuNum5 := 1;
-            while (SetuNum5<=20) and ((PField(EmsiTotal)^.v[SetuNum5].v)<>0) and (FidoFlag23=0) do begin
-              if (GetTermUtil10(PText25At1(EmsiTotal)^.v[SetuNum5], FidoFlag28View))<>0 then begin
-                FidoFlag23 := 1;
-              end;
-              inc(SetuNum5);
-            end;
-          end;
-          if FidoFlag23<>0 then begin
-            case POctetAt19(FidoTotal)^.v[PhonNum3].v of
-              0: begin
-                PortResult := 5000;
-                DrawXferWinFile2(15, 13, 45);
-                findfirst(NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(FidoTotal)^.v[PhonNum3], 32,
-  SearchRec(
-ConfBuf9View));
-                ImpoFlag7Text := EncodeFileTime(DialTotal4)+'.PKT';
-                assign(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]);
-                rename(ImpoArea5, NodeListExpandPath(PWordAt0(FidoTotal)^[PhonNum3].v)+ImpoFlag7Text);
-                FidoNum3 := ioresult;
-                if FidoNum3=0 then begin
-                  if (FidoMailFindFile(NodeListExpandPath(PWordAt0(FidoTotal)^[PhonNum3].v)+ImpoFlag7Text))<>0 then begin
-                    assign(ImpoArea5, NodeListExpandPath(PWordAt0(FidoTotal)^[PhonNum3].v)+ImpoFlag7Text);
-                    erase(ImpoArea5);
-                    FidoNum3 := ioresult;
-                  end else begin
-                    rename(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]);
-                    FidoNum3 := ioresult;
-                  end;
-                end;
-              end;
-              2: begin
-                if FidoFlag4=0 then begin
-                  PortResult := 5002;
-                  DrawXferWinFile2(15, 13, 45);
-                  if Val4<>0 then begin
-                    TermUtilClearBuffer2(PText255At1(EmsiTotal)^.v, FidoFlag28);
-                    ImpoFlag7Text := HexWord(FidoNum4)+HexWord(FidoNum5)+'.REQ';
-                    assign(ImpoArea5, NodeListExpandPath(FidoNum2)+'MANUMAIL.REQ');
-                    rename(ImpoArea5, NodeListExpandPath(FidoNum2)+ImpoFlag7Text);
-                    FidoNum3 := ioresult;
-                    if (FidoMailFindFile(NodeListExpandPath(FidoNum2)+ImpoFlag7Text))<>0 then begin
-                      assign(ImpoArea5, NodeListExpandPath(FidoNum2)+ImpoFlag7Text);
-                      erase(ImpoArea5);
-                      FidoNum3 := ioresult;
-                    end else begin
-                      rename(ImpoArea5, NodeListExpandPath(FidoNum2)+'MANUMAIL.REQ');
-                    end;
-                    FidoNum3 := ioresult;
-                  end else begin
-                    if (FidoMailFindFile(NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]))<>0
-then begin
-                      assign(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]);
-                      erase(ImpoArea5);
-                      FidoNum3 := ioresult;
-                    end;
-                  end;
-                end;
-              end;
-              1: begin
-                if FidoFlag3=0 then begin
-                  PortResult := 5003;
-                  DrawXferWinFile2(15, 13, 45);
-                  assign(FidoStream, NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]);
-                  UIFlag45Text := NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+'TMP';
-                  assign(FidoArea2File, UIFlag45Text);
-                  reset(FidoStream);
-                  FidoNum3 := ioresult;
-                  rewrite(FidoArea2File);
-                  if (ioresult=0) and (FidoNum3=0) then begin
-                    FidoFlag23 := 0;
-                    {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) do begin{$I-}
-                      {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
-                      if (ImpoFlag7<>0) and (not (FidoFlag24 in [37, 59])) then begin
-                        SetuNum5 := 0;
-                        if FidoFlag24=35 then begin
-                          SetuNum5 := 1;
-                        end else begin
-                          if FidoFlag24=94 then begin
-                            SetuNum5 := 2;
-                          end;
-                        end;
-                        if SetuNum5>0 then begin
-                          delete(ImpoFlag7Text, 1, 1);
-                        end;
-                        fsplit(ImpoFlag7Text, FidoArea4View, FileFlag36View2, FidoArea5View);
-                        findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));
-                        if DosStatus<>0 then begin
-                          PortResult := 5004;
-                          DrawXferWinFile2(15, 13, 45);
-                        end;
-                        while DosStatus=0 do begin
-                          if HostTotal=0 then begin
-                            PortResult := 5005;
-                            DrawXferWinFile2(15, 13, 45);
-                          end else begin
-                            if FidoFlag27<>0 then begin
-                              if FidoMailFindFile(FidoArea4+FidoFlag27Text)<>0 then begin
-                                if SetuNum5=1 then begin
-                                  PortResult := 5006;
-                                  DrawXferWinFile2(15, 13, 45);
-                                  assign(ImpoArea5, ImpoFlag7Text);
-                                  rewrite(ImpoArea5, 1);
-                                  close(ImpoArea5);
-                                  FidoNum3 := ioresult;
-                                end else begin
-                                  if SetuNum5=2 then begin
-                                    PortResult := 5007;
-                                    DrawXferWinFile2(15, 13, 45);
-                                    assign(ImpoArea5, ImpoFlag7Text);
-                                    erase(ImpoArea5);
-                                    FidoNum3 := ioresult;
-                                  end;
-                                end;
-                              end else begin
-                                {$I+}writeln(FidoArea2File, FidoArea4+FidoFlag27Text); {$I-}
-                              end;
-                            end;
-                          end;
-                          findnext(SearchRec(ConfBuf9View));
-                        end;
-                      end;
-                    end;
-                    close(FidoStream);
-                    close(FidoArea2File);
-                    erase(FidoStreamView);
-                    rename(FidoArea2, NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(
-  FidoTotal)^.v[PhonNum3]);
-                    FidoNum3 := ioresult;
-                    findfirst(NodeListExpandPath2(PFieldAt0(FidoTotal)^[PhonNum3].v)+PText20At8(FidoTotal)^.v[PhonNum3],
-  32,
-SearchRec(ConfBuf9View));
-                    if (DosStatus=0) and (HostTotal=0) then begin
-                      erase(FidoArea2);
-                      FidoNum3 := ioresult;
-                    end;
-                  end;
-                end;
-              end;
-            end;
-          end;
-        end;
-        XferFlag7 := 1;
-        RunXferWin(XferAddr, 0, 1);
-        FreeApZmodem2(XferAddrValue);
-        if (FidoFlag=10) and (EngFlag40=1) then begin
-          ChangeBufferSizes(EngTotalPtr, 0, FidoNum7 + 100);
-        end;
-      end;
-      if FidoFlag=10 then begin
-        XferNum3 := XferNum3 and 32767;
-      end;
-      InitZmodem(XferAddrValue, EngTotal);
-      if PortResult=0 then begin
-        SetNextFileFunc(XferAddr, @ApAbsPclFindFile);
-        SetFileMask(XferAddr, 'asdx1asd');
-        ApZmodemCheckStatus4(XferAddr);
-        FreeApZmodem2(XferAddrValue);
-      end;
-    end else begin
-      if LastKey<>27 then begin
-        EmsiLinkWriteLine('Other end could not recieve');
-      end;
-    end;
-  end;
-  { Mark the start of the interval. }
-  procedure TimeFidoMail;
-  var
-    Buf192: array[1..22] of byte;
-    Temp2: TStr21 absolute Buf192;
-    Val13: byte;
-    Val14: byte absolute Val13;
-    Buf193: array[1..3] of byte;
-    Num6: word absolute Buf193;
-    Buf194: array[1..6] of byte;
-    Val15: byte absolute Buf194;
-  begin
-    Val15 := 0;
-    StartClock(6);
-    StartClock(8);
-    Temp2 := '     ';
-    while (ElapsedSecs(8)<45) and (ElapsedSecs(6)<5) and (GetApCom3(EngTotal)<>0) and (Temp2<>'**'#24'B0') and (
-Temp2<>'   '#13#10) and (Num6<>27) do begin
-      if TermEngCopyData(Val14)<>0 then begin
-        StartClock(6);
-        Temp2 := copy(Temp2, 2, 4)+chr(Val14);
-      end;
-    end;
-    WaitTicks(50);
-    if GetApCom3(EngTotal)<>0 then begin
-      if (FidoFlag=10) and (EngFlag40=1) then begin
-        ChangeBufferSizes(EngTotalPtr, 0, 16484);
-      end;
-      RunXferWin4(EngTotal, 1, FidoFlag, 1, '');
-      if (FidoFlag=10) and (EngFlag40=1) then begin
-        ChangeBufferSizes(EngTotalPtr, 0, FidoNum7 + 100);
-      end;
-    end;
-  end;
-  { Allocate the work area. }
-  function FidoMailAllocBufferDevice(Val16: TStr80; Temp3: TStr80; Temp4: TStr30; Val17: byte; Val18: byte; Val19: byte):
-  byte;
-  var
-    Buf195: array[1..2] of byte;
-    Num7: word absolute Buf195;
-    Val20: byte;
-    Val21: byte absolute Val20;
-    Val22: byte;
-    Val23: byte absolute Val22;
-    Val24: byte;
-    Val25: byte absolute Val24;
-    Val26: byte;
-    Val27: byte absolute Val26;
-    Buf196: array[1..4] of byte;
-    Val28: byte absolute Buf196;
-    Total9: longint absolute Buf196;
-  begin
-    FidoFlag5 := 0;
-    Total9 := 0;
-    Val4 := Val17;
-    FidoMailAllocBufferDevice := 0;
-    if GetTermUtil6(Slot21[FidoFlag13].v)<>0 then begin
-      TimeTermUtil4('You must define address Zone:Net/Node.Point', 50, 1);
-    end else begin
-      Val23 := EngFlag34;
-      EngFlag34 := 0;
-      getmem(IemsTotalPtr, 2048);                                       { Allocate the work area. }
-      if GetApCom3(EngTotal)=0 then begin
-        Val25 := 0;
-        Val27 := XferFlag22;
-        if (UserFlag36<>0) and (Val19=0) then begin
-          ShowConfigDevice(ScreenCols - 31, Val27);
-        end;
-        repeat
-          inc(Val25);
-          LastKey := 0;
-          if (Val25>1) and (DialNum10<>0) then begin
-            FlushInBuffer(EngTotal);
-            UpperTermEngDial(DialArea30, 0);
-            TermEngClearBuffer;
-            WriteColourAt(ScreenCols - 30, ScreenRows - 2, InfoFlag16, '             Pausing in     ');
-            StartClock(8);
-            while (DialNum10>ElapsedSecs(8)) and (KeyReady=0) do begin
-              WriteColourAt(ScreenCols - 6, ScreenRows - 2, InfoFlag17, NumberField(DialNum10 - ElapsedSecs(8), 3));
-              RunTermEng6(DialFlag17, DialFlag18);
-            end;
-            WriteColourAt(ScreenCols - 30, ScreenRows - 2, InfoFlag16, ' (A)dd time, Timeout in     ');
-            PutCellAttr(ScreenCols - 28, ScreenRows - 2, InfoFlag17);
-            UserFlag51 := FileFlag16;
-            if KeyReady<>0 then begin
-              LastKey := ReadKeyCode;
-            end;
-          end;
-          if LastKey<>27 then begin
-            if Val19<>0 then begin
-              if Slot92[Arg3].v<>255 then begin
-                if Slot92[Arg3].v=0 then begin
-                  Val27 := ImpoFlag;
-                end else begin
-                  Val27 := Slot92[Arg3].v;
-                end;
-                if XferFlag22<>Val27 then begin
-                  ShowTermUtil('Changing device');
-                  RunTermEng7;
-                  SetTermEng9(Val27);
-                  ReportTermEngAddress(1);
-                  ReportDialogsCarrier3(0, ModeFlag9);
-                  WaitTicks(150);
-                  TermEngClearBuffer;
-                  CloseWindow;
-                end else begin
-                  SetTermEng9(Val27);
-                  ReportTermEngAddress(1);
-                end;
-                DialTotal5 := ConfTotal5;
-              end;
-            end else begin
-              if XferFlag22<>Val27 then begin
-                ShowTermUtil('Changing device');
-                RunTermEng7;
-                SetTermEng9(Val27);
-                ReportTermEngAddress(1);
-                ReportDialogsCarrier3(0, ModeFlag9);
-                WaitTicks(150);
-                TermEngClearBuffer;
-                CloseWindow;
-              end else begin
-                ReportTermEngAddress(1);
-              end;
-            end;
-            WaitTicks(50);
-            if (TOctetView17(Val16).v)<>0 then begin
-              EmsiLinkWriteLine('Sending '+Val16);
-              UpperTermEngDial(Val16, 0);
-              WaitTicks(50);
-            end;
-            FlushInBuffer(EngTotal);
-            EmsiLinkWriteLine('Dialing '+Temp3);
-            UpperTermEngDial(Temp3+ModeArea, 0);
-            if (pos('42643827', Temp3)<>0) or (pos('43623990', Temp3)<>0) or (StarFlag16<>7) then begin
-              EmsiFlag3 := 0;
-            end;
-            if EmsiFlag3<>0 then begin
-              EmsiLinkWriteLine('Portal of Power simulation');
-            end;
-            if (TOctetView9(Temp4).v)<>0 then begin
-              EmsiLinkWriteLine('Password protected session ('+GetTermUtil4(Temp4)+')');
-            end;
-            StartClock(8);                                              { Mark the start of the interval. }
-            while (KeyReady=0) and (ElapsedSecs(8)<2) do begin
-              RunTaskEnv2;
-            end;
-            FlushInBuffer(EngTotal);
-            TermEngClearBuffer;
-            if (InfoFlag83<>0) and (FidoFlag26<>0) then begin
-              Val2 := FidoFlag11;
-              FidoFlag11 := 0;
-              DialerReadDateFile(DialArea29Buffer[POctetAt77(DialTotal)^.v], PText255At33(DialTotal)^.v);
-              FidoFlag11 := Val2;
-              EmsiLinkWriteLine(UIFlag45Text);
-            end else begin
-              {$I+}writeln(output); {$I-}
-            end;
-            StartClock(1);
-            StartClock(8);
-            Num7 := DialNum9;
-            Val21 := 0;
-            while (Num7>ElapsedSecs(8)) and (GetApCom3(EngTotal)=0) and (Val21=0) and (LastKey=0) do begin
-              if KeyReady<>0 then begin
-                LastKey := ReadKeyCode;
-                case LastKey of
-                  65, 97: begin
-                    if Num7<300 then begin
-                      inc(Num7, 15);
-                    end;
-                    LastKey := 0;
-                  end;
-                  32: begin
-                  end;
-                  else begin
-                    if LastKey<>27 then begin
-                      LastKey := 0;
-                    end;
-                  end;
-                end;
-              end;
-              WriteColourAt(ScreenCols - 6, ScreenRows - 2, InfoFlag17, NumberField(Num7 - ElapsedSecs(8), 3));
-              UserFlag51 := FileFlag16;
-              StartClock(7);                                            { Mark the start of the interval. }
-              while (UIAddr3View(EngTotal)<>0) and (ElapsedSecs(7)<2) and (KeyReady=0) do begin
-                while TermEngCopyData(HostFlag6)<>0 do begin
-                  {$I+}write(output, chr(HostFlag6)); {$I-}
-                end;
-                WaitTicks(1);
-              end;
-              if ((pos(DialArea29, UpperString(KeysFlag11Text)))<>0) and (GetApCom3(EngTotal)<>0) then begin
-                WaitTicks(25);
-              end;
-              if GetApCom3(EngTotal)=0 then begin
-                for FileNum19 := 1 to 4 do begin
-                  if (Slot103[FileNum19].v<>0) and ((pos(ModeBuf2Buffer[FileNum19], UpperString(KeysFlag11Text)))<>0) then
-begin
-                    Val21 := FileNum19Value;
-                    ShowErrorMessage(ModeBuf2Buffer[FileNum19], 1);
-                    RunTermEng3(ModeBuf2Buffer[FileNum19]);
-                  end;
-                end;
-              end;
-              RunTermEng6(DialFlag17, DialFlag18);
-            end;
-            {$I+}writeln(output); {$I-}
-          end;
-        until (GetApCom3(EngTotal)<>0) or (LastKey=27) or ((Val25>=FidoFlag14) and (FidoFlag14<>0));
-      end else begin
-        EmsiLinkWriteLine('Carrier high, handshake at once');
-      end;
-      if UserFlag29=0 then begin
-        StartClock(1);                                                  { Mark the start of the interval. }
-      end;
-      if GetApCom3(EngTotal)=0 then begin
-        PadTermUtilTime(0, 0);
-      end else begin
-        if (LastKey<>27) and (GetApCom3(EngTotal)<>0) then begin
-          TimeDialer(0);
-          inc(PWordAt227(DialTotal)^.v);
-          EmsiLinkWriteLine('Carrier detect');
-          StartClock(8);
-          while (UIAddr3View(EngTotal)<>0) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(8)<2) do begin
-            if TermEngCopyData(ImpoFlag6)<>0 then begin
-              {$I+}write(output, chr(ImpoFlag6)); {$I-}
-            end;
-          end;
-          StartClock(8);
-          getmem(EmsiTotalPtr, 521);
-          fillchar(EmsiTotalPtr^, 521, 0);
-          if RunEmsiLink(FidoFlag3, FidoFlag4, Val19, FidoFlag, Arg3, Temp4, 1, Val28)<>0 then begin
-            XferFlag := 0;
-            ShowTermUtil4;
-            RunFidoMail;
-            TimeFidoMail;
-            CloseTermUtil;
-            ZmodFlag5 := 0;
-            TermEngClearBuffer;
-            FidoMailAllocBufferDevice := 1;
-            ReportDialogsCarrier2(1);
-            if Val18<>0 then begin
-              RunNodeList2(Val18);
-            end;
-          end else begin
-            if LastKey<>27 then begin
-              EmsiLinkWriteLine('Timeout, terminating');
-            end;
-          end;
-          freemem(EmsiTotalPtr, 521);                                   { Return the work area to the heap. }
-        end;
-      end;
-      Val2 := FidoFlag12;
-      FidoFlag12 := 0;
-      if FidoFlag26<>0 then begin
-        KeysPosn := 0;
-        ReportDialogsCarrier2(1);
-        ReportDialogsCarrier(ElapsedSecs(1) + Total9);
-        UserFlag51 := SetuFlag33;
-        if ImpoFlag7<>0 then begin
-          {$I+}writeln(output, #13+MenuFmtReadDate+' '+MenuFmtReadTime2+' '+ImpoFlag7Text); {$I-}
-        end;
-      end else begin
-        KeysPosn := -1;
-        ReportDialogsCarrier2(1);
-        ReportDialogsCarrier(ElapsedSecs(1) + Total9);
-      end;
-      FidoFlag12 := Val2;
-      freemem(IemsTotalPtr, 2048);
-      EngFlag34 := Val23;
-      if (FidoFlag5<>0) and (FidoFlag15<>0) and (RunExternalProgram('', FidoFlag15Text, 0, 0, 1)=0) then begin
-        ShowErrorMessage('Error running incoming mail program', 1);
-      end;
-    end;
-  end;
-  { Run fido mail. }
-  procedure RunFidoMail2;
-  begin
-    if RunNodeList3(FidoArea5, ImpoFlag7Text, InfoArea191, InfoArea192, FidoArea3, 1, '', Slot44[FidoFlag13].v)<>0 then
-  begin
-      FidoMailAllocBufferDevice(FidoArea5, ImpoFlag7Text, InfoArea191, FidoFlag7, 1, 0);
-    end;
-  end;
-  { Confirm Delete files after sending. }
-  procedure FidoMailFindFileFiles;
-  var
-    Buf197: array[1..62] of byte;
-    Val29: byte absolute Buf197;
-    Temp5: string absolute Buf197;
-    Buf198: array[1..26] of byte;
-    Val30: byte absolute Buf198;
-    Temp6: string absolute Buf198;
-    Buf199: array[1..26] of byte;
-    Val31: byte absolute Buf199;
-    Temp7: string absolute Buf199;
-    Buf200: array[1..256] of byte;
-    Temp8: text absolute Buf200;
-    Buf201: array[1..512] of byte;
-    Val32: byte absolute Buf201;
-    Buf202: array[1..32] of byte;
-    Temp9: TStr30 absolute Buf202;
-    Val33: byte;
-    Val34: byte absolute Val33;
-    Val35: byte;
-    Val36: byte absolute Val35;
-    Val37: byte;
-    Val38: byte absolute Val37;
-    Buf203: array[1..3] of byte;
-    Val39: byte absolute Buf203;
-    Temp10: TStr1 absolute Buf203;
-  begin
-    Val31 := 0;
-    Val29 := 0;
-    FidoFlag23 := RunNodeList3(FidoArea5, Val29, Val30, Val31, FidoArea3, 0, '', Slot44[FidoFlag13].v);
-    TermUtilClearBuffer2(Temp7, FidoFlag28);
-    if (FidoFlag23=0) and (Val31<>0) then begin
-      FidoFlag23 := ConfirmChoice('Address not found, send to '+FormatTermUtil3(FidoFlag28View)+' anyway ?', 0, 0);
-    end;
-    if FidoFlag23<>0 then begin
-      Val34 := FidoFlag10;
-      FidoFlag10 := 0;
-      FileMgrClearBuffer(0);
-      FidoFlag10 := Val34;
-      if (ConfFlagCount<>0) and (LastKey=27) then begin
-        FreeApAbsPcl5(XferAddrCount, ConfFlag, FileNum2);
-      end else begin
-        if (ConfFlagCount<>0) and (LastKey<>27) then begin
-          TermUtilClearBuffer2(Temp7, FidoFlag28);
-          if ConfirmChoice('Delete files after sending', 0, 0)<>0 then begin
-            Temp10 := '^';
-          end else begin
-            Val39 := 0;
-          end;
-          if FidoFlag7<>0 then begin
-            Temp9 := 'MANUMAIL';
-            FidoFlag28Word := FidoNum2;
-            findfirst(NodeListExpandPath(FidoFlag28Word)+'*.*', 32, SearchRec(ConfBuf9View));
-            if DosStatus=3 then begin
-              MakeDirectories(NodeListExpandPath(FidoFlag28Word));
-            end;
-          end else begin
-            Temp9 := HexWord(FidoNum4)+HexWord(FidoNum5);
-            if FidoNum6<>0 then begin
-              Temp9 := Temp9+'.PNT\0000'+HexWord(FidoNum6);
-            end;
-            findfirst(NodeListExpandPath2(FidoFlag28View)+'*.*', 32, SearchRec(ConfBuf9View));
-            if DosStatus=3 then begin
-              MakeDirectories(NodeListExpandPath3(FidoFlag28View));
-            end;
-          end;
-          if (TermUtilAssignFile2(NodeListExpandPath(FidoFlag28Word)+Temp9+'.CLO', 1))<>0 then begin
-            {$I+}settextbuf(FidoStream, Val32, 512); {$I-}
-            FidoFlag23 := UserFlag37;
-            if FidoFlag23<>0 then begin
-              assign(FidoArea2File, NodeListExpandPath(FidoFlag28Word)+Temp9+'.BBS');
-              append(FidoArea2File);
-              if ioresult<>0 then begin
-                rewrite(FidoArea2File);
-                if ioresult<>0 then begin
-                  FidoFlag23 := 0;
-                end;
-              end;
-            end;
-            InitAscii(XferAddrValue, EngTotal);
-            SetFileList(XferAddr, ConfFlagCount);
-            SetNextFileFunc(XferAddr, @ApAbsPclSetStatus4);
-            POctetAt249(PLongAt0(XferAddrCount)^)^.v := 1;
-            PWordAt254(PLongAt0(XferAddrCount)^)^.v := 0;
-            Val38 := 0;
-            while ApAbsPclSetStatus4(XferAddr, ImpoFlag7Text)<>0 do begin
-              {$I+}writeln(FidoStream, Temp10+ImpoFlag7Text); {$I-}
-              if FidoFlag23<>0 then begin
-                Val36 := 0;
-                assign(Temp8, AddBackslash(StrCaseCopyText5(ImpoFlag7Text))+'FILES.BBS');
-                {$I+}settextbuf(Temp8, UIFlag40, 4096); {$I-}
-                reset(Temp8);
-                FidoNum3 := ioresult;
-                if FidoNum3=0 then begin
-                  Val36 := 2;
-                end else begin
-                  assign(Temp8, AddBackslash(StrCaseCopyText5(ImpoFlag7Text))+'DESCRIPT.ION');
-                  {$I+}settextbuf(Temp8, UIFlag40, 4096); {$I-}
-                  reset(Temp8);
-                  FidoNum3 := ioresult;
-                  if FidoNum3=0 then begin
-                    Val36 := 1;
-                  end;
-                end;
-                if Val36<>0 then begin
-                  InfoArea191 := StrCaseCopyText3(ImpoFlag7Text);
-                  if Val38=0 then begin
-                    Val38 := 1;
-                    {$I+}writeln(FidoArea2File); {$I-}
-                    {$I+}writeln(FidoArea2File, '- Files from '+UserBuf5Buffer[FidoFlag13]+' '+FormatTermUtil3(
-Slot21[FidoFlag13].v)); {$I-}
-                    {$I+}writeln(FidoArea2File, '- Via '+GetStrUtil14('cx'#9'°p¶∫‰G', 23455, -1161939681)+' '+UtilArea+
-  ' '+
-MenuFmtReadDate+' '+MenuFmtReadTime2); {$I-}
-                    {$I+}writeln(FidoArea2File); {$I-}
-                  end;
-                  FileFlag33 := 0;
-                  {$I+}while ((byte(eof(Temp8)))=0) and (FileFlag33=0) do begin{$I-}
-                    {$I+}readln(Temp8, UIFlag45Text); {$I-}
-                    if UpperString(WordAt(UIFlag45Text, 1))=InfoArea191 then begin
-                      FileFlag33 := 1;
-                      if Val36=1 then begin
-                        FileNum19 := pos(' ', UIFlag45Text);
-                        if FileNum19<>0 then begin
-                          {$I+}writeln(FidoArea2File, PadRight(copy(UIFlag45Text, 1, FileNum19), 13)+copy(UIFlag45Text,
-  FileNum19 + 1,
-255)); {$I-}
-                        end;
-                      end else begin
-                        if Val36=2 then begin
-                          {$I+}writeln(FidoArea2File, UIFlag45Text); {$I-}
-                          UIFlag45Text := ' ';
-                          {$I+}while (UIFlag45<>0) and (FidoFlag25=32) and ((byte(eof(Temp8)))=0) do begin{$I-}
-                            {$I+}readln(Temp8, UIFlag45Text); {$I-}
-                            if (UIFlag45<>0) and (FidoFlag25=32) then begin
-                              {$I+}writeln(FidoArea2File, UIFlag45Text); {$I-}
-                            end;
-                          end;
-                        end;
-                      end;
-                    end;
-                  end;
-                  if FileFlag33=0 then begin
-                    {$I+}writeln(FidoArea2File, PadRight(InfoArea191, 13)+'No description'); {$I-}
-                  end;
-                  close(Temp8);
-                  FidoNum3 := ioresult;
-                end;
-              end;
-            end;
-            close(FidoStream);
-            FidoNum3 := ioresult;
-            if FidoFlag23<>0 then begin
-              close(FidoArea2File);
-              FidoNum3 := ioresult;
-            end;
-            FreeApAscii2(XferAddrValue);
-            FreeApAbsPcl5(XferAddrCount, ConfFlag, FileNum2);
-            if (FidoFlag23<>0) and (Val36<>0) then begin
-              reset(FidoStream);
-              assign(FidoArea2File, NodeListExpandPath(FidoFlag28Word)+Temp9+'.TMP');
-              rewrite(FidoArea2File);
-              while (byte(eof(FidoStream)))=0 do begin
-                readln(FidoStream, UIFlag45Text);
-                if UIFlag45Text<>'^'+NodeListExpandPath(FidoFlag28Word)+Temp9+'.BBS' then begin
-                  writeln(FidoArea2File, UIFlag45Text);
-                end;
-              end;
-              writeln(FidoArea2File, '^'+NodeListExpandPath(FidoFlag28Word)+Temp9+'.BBS');
-              close(FidoStream);
-              close(FidoArea2File);
-              erase(FidoStreamView);
-              rename(FidoArea2, NodeListExpandPath(FidoFlag28Word)+Temp9+'.CLO');
-              FidoNum3 := ioresult;
-            end else begin
-              if FidoFlag23<>0 then begin
-                erase(FidoArea2);
-              end;
-            end;
-            RunNodeList2(1);
-            if (Val29<>0) and (FidoFlag7=0) and (ConfirmChoice('Call system now ?', 0, 1)<>0) then begin
-              FidoMailAllocBufferDevice(FidoArea5, Temp5, Temp6, FidoFlag7, 1, 0);
-            end;
-          end;
-        end;
-      end;
-    end;
-  end;
-  { Start the directory search. }
-  procedure FidoMailFindFileAddress;
-  var
-    Buf197: array[1..62] of byte;
-    Val29: byte absolute Buf197;
-    Temp5: string absolute Buf197;
-    Buf198: array[1..26] of byte;
-    Val30: byte absolute Buf198;
-    Temp6: string absolute Buf198;
-    Buf199: array[1..26] of byte;
-    Val31: byte absolute Buf199;
-    Temp7: string absolute Buf199;
-  begin
-    Val31 := 0;
-    Val29 := 0;
-    FidoFlag23 := RunNodeList3(FidoArea5, Val29, Val30, Val31, FidoArea3, 0, '', Slot44[FidoFlag13].v);
-    TermUtilClearBuffer2(Temp7, FidoFlag28);
-    if (FidoFlag23=0) and (Val31<>0) then begin
-      FidoFlag23 := ConfirmChoice('Address not found, send to '+FormatTermUtil3(FidoFlag28View)+' anyway ?', 0, 0);
-    end;
-    if FidoFlag23<>0 then begin
-      RunFileTags5(1);
-      SetuNum5 := 0;
-      for FileNum19 := 1 to FileFlag2 do begin
-        if Slot122[FileNum19].v<>0 then begin
-          inc(SetuNum5);
-        end;
-      end;
-      if (SetuNum5<>0) and (LastKey<>27) then begin
-        if FidoFlag7<>0 then begin
-          ImpoFlag7Text := 'MANUMAIL';
-          FidoFlag28Word := FidoNum2;
-          findfirst(NodeListExpandPath(FidoFlag28Word)+'*.*', 32, SearchRec(ConfBuf9View));
-          if DosStatus=3 then begin
-            MakeDirectories(NodeListExpandPath(FidoFlag28Word));
-          end;
-        end else begin
-          ImpoFlag7Text := HexWord(FidoNum4)+HexWord(FidoNum5);
-          if FidoNum6<>0 then begin
-            ImpoFlag7Text := ImpoFlag7Text+'.PNT\0000'+HexWord(FidoNum6);
-          end;
-          findfirst(NodeListExpandPath2(FidoFlag28View)+'*.*', 32, SearchRec(ConfBuf9View));
-          if DosStatus=3 then begin
-            MakeDirectories(NodeListExpandPath3(FidoFlag28View));
-          end;
-        end;
-        if (TermUtilAssignFile2(NodeListExpandPath(FidoFlag28Word)+ImpoFlag7Text+'.REQ', 1))<>0 then begin
-          for FileNum19 := 1 to FileFlag2 do begin
-            if Slot122[FileNum19].v<>0 then begin
-              writeln(FidoStream, FileBufBuffer[FileNum19]);
-              if ioresult<>0 then begin
-                FileNum19 := FileFlag2;
-              end;
-            end;
-          end;
-          close(FidoStream);
-          FidoNum3 := ioresult;
-          RunNodeList2(1);
-          if (Val29<>0) and (FidoFlag7=0) and (ConfirmChoice('Call system now ?', 0, 1)<>0) then begin
-            FidoMailAllocBufferDevice(FidoArea5, Temp5, Temp6, FidoFlag7, 1, 0);
-          end;
-        end;
-      end;
-    end;
-  end;
-  { Confirm Are you sure you want to kill entry. }
-  procedure FidoMailAssignFileEntry;
-  var
-    Val11: byte;
-    Val12: byte absolute Val11;
-    Val40: byte;
-    Val41: byte absolute Val40;
-  begin
-    if NodeFlag7>0 then begin
-      Val12 := 1;
-      ConfFlag3 := 1;
-      ConfNum := 339;
-      Val12 := ShowNodeList;
-      if Val12=0 then begin
-        exit;
-      end;
-      if (POctetAt20(FidoTotal)^.v[Val12].v)<>0 then begin
-        ImpoFlag7Text := 'MANUAL';
-      end else begin
-        ImpoFlag7Text := FormatTermUtil3(PFieldAt0(FidoTotal)^[Val12].v);
-      end;
-      if ConfirmChoice('Are you sure you want to kill entry '+ImpoFlag7Text, 0, 1)<>0 then begin
-        if (POctetAt20(FidoTotal)^.v[Val12].v)<>0 then begin
-          assign(ImpoArea5, NodeArea+'MANUMAIL.'+PText20At8(FidoTotal)^.v[Val12]);
-          erase(ImpoArea5);
-          FidoNum3 := ioresult;
-        end else begin
-          if (POctetAt19(FidoTotal)^.v[Val12].v)=2 then begin
-            assign(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12]);
-            erase(ImpoArea5);
-            FidoNum3 := ioresult;
-          end else begin
-            assign(FidoStream, NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12]);
-            reset(FidoStream);
-            if ioresult=0 then begin
-              while (byte(eof(FidoStream)))=0 do begin
-                readln(FidoStream, ImpoFlag7Text);
-                if (ImpoFlag7<>0) and (FidoFlag24 in [35, 94]) then begin
-                  Val41 := byte(FidoFlag24=94);
-                  delete(ImpoFlag7Text, 1, 1);
-                  if (pos('\', ImpoFlag7Text)<>0) or (pos(':', ImpoFlag7Text)<>0) then begin
-                    assign(ImpoArea5, ImpoFlag7Text);
-                  end else begin
-                    assign(ImpoArea5, NodeListExpandPath(PWordAt0(FidoTotal)^[Val12].v)+ImpoFlag7Text);
-                  end;
-                  if Val41=0 then begin
-                    if ConfirmChoice('Truncate '+ImpoFlag7Text, 0, 1)<>0 then begin
-                      rewrite(ImpoArea5, 1);
-                      close(ImpoArea5);
-                      FidoNum3 := ioresult;
-                    end;
-                  end else begin
-                    if ConfirmChoice('Delete '+ImpoFlag7Text, 0, 1)<>0 then begin
-                      erase(ImpoArea5);
-                      FidoNum3 := ioresult;
-                    end;
-                  end;
-                end;
-              end;
-              close(FidoStream);
-              assign(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12]);
-              erase(ImpoArea5);
-              FidoNum3 := ioresult;
-            end else begin
-              ShowErrorMessage('Could not open file', 1);
-            end;
-          end;
-        end;
-      end;
-    end else begin
-      ShowErrorMessage('Nothing in outbound', 1);
-    end;
-  end;
-  { Run fido mail. }
-  procedure RunFidoMail3;
-  var
-    Val40: array[1..2] of byte;
-    Num8: word absolute Val40;
-    Val42: byte;
-    Val43: byte absolute Val42;
-    Val44: byte;
-    Val45: byte absolute Val44;
-    Buf204: array[1..2] of byte;
-    Idx: integer absolute Buf204;
-    Val46: byte;
-    Val47: byte absolute Val46;
-    { Start the directory search. }
-    procedure FidoMailFindFileDirectory(TCharArray1: byte);
-    begin
-      Val47 := XferFlag20;
-      XferFlag20 := 1;
-      SetWindows3;
-      SetWindow(3, 18, ScreenCols - 2, ScreenRows - 2);
-      MoveCursor(1, 1);
-      ClearWindow;
-      MoveCursor(1, 1);
-      RunWindows3;
+      Num5 := 0;
+      DosUti28ReadTimeDosUti28(2);
+      FillChar(Value12, 6, 0);                                        { Initialise the work area. }
       repeat
-        WriteColourAt(27, TCharArray1 + 1, FileFlag16, #26);
-        Idx := 0;
-        assign(FidoStream, NodeArea+'MANUMAIL.REQ');
-        rewrite(FidoStream);
-        FidoNum3 := ioresult;
-        if FidoNum3<>0 then begin
-          if FidoNum3=3 then begin
-            ShowErrorMessage('Outbound directory not found', 1);
-          end else begin
-            ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
-          end;
-          exit;
+        if ClosArea157(WritArea15) <> 0 then
+        begin
+          ClosArea156(WritArea15, Value10);
+          Mem[SSeg: Ofs(Value12) + Num5] := Value10;
+          Inc(Num5);
         end;
-        Idx := 0;
-        SetuNum5 := 0;
-        FidoFlag23 := 1;
-        for FileNum19 := 1 to FileFlag2 do begin
-          if Slot122[FileNum19].v<>0 then begin
-            findfirst(UserArea15+FileBufBuffer[FileNum19], 32, SearchRec(ConfBuf9View));
-            if DosStatus<>0 then begin
-              if FidoFlag23<>0 then begin
-                {$I+}writeln(FidoStream, FileBufBuffer[FileNum19]); {$I-}
-                inc(SetuNum5);
-                if Slot40[TCharArray1].v<=SetuNum5 then begin
-                  FidoFlag23 := 0;
-                end;
-              end;
-              inc(Idx);
-            end;
-          end else begin
-            dec(Idx);
-          end;
-        end;
-        if Idx<=0 then begin
-          Idx := 0;
-        end;
-        close(FidoStream);
-        FidoNum3 := ioresult;
-        RunNodeList2(0);
-        inc(Num8);
-        UserFlag51 := SetuFlag34;
-        WriteAt(14, 5, NumberField(Num8, 4));
-        WriteAt(14, 6, NumberField(Idx, 4));
-        FidoArea5Value := 0;
-        ImpoFlag7Text := DialArea29Buffer[Slot39[TCharArray1].v]+FidoFlag18Buffer[TCharArray1];
-        InfoArea191Value := 0;
-        InfoArea192Value := 0;
-        FidoArea3Value := 0;
-        FidoFlag7 := 1;
-        FidoMailAllocBufferDevice(FidoArea5, ImpoFlag7Text, InfoArea191, FidoFlag7, 0, 0);
-        ScanWinPick2;
-        StartClock(8);                                                  { Mark the start of the interval. }
-        while ((FidoNum + 2)>ElapsedSecs(8)) and (LastKey<>27) and (LastKey<>32) do begin
-          if KeyReady<>0 then begin
-            LastKey := ReadKeyCode;
-          end;
-          WriteColourAt(ScreenCols - 6, ScreenRows - 2, InfoFlag17, NumberField((FidoNum + 2) - ElapsedSecs(8), 3));
-          RunTaskEnv2;
-        end;
-        WriteColourAt(27, TCharArray1 + 1, SetuFlag33, ' ');
-        inc(TCharArray1);
-        while (TCharArray1<11) and (Slot123[TCharArray1].v=0) do begin
-          inc(TCharArray1);
-        end;
-        if TCharArray1>10 then begin
-          TCharArray1 := 1;
-        end;
-      until (Idx=0) or (LastKey=27);
-      RunWindows4;
-      PositionWindows;
-      if Idx<=0 then begin
-        ShowErrorMessage('No more files to request', 1);
+      until (Num5 = 6) or (DosUti28GetDosUti28(2)>15) or (DosUti24GetDosUti249(WritArea15) = 0);
+      Total := -1;
+      for Idx := 0 to 1 do
+      begin
+        Total := UpdateCrc32(Mem[SSeg: Ofs(Value12) + Num5], Total);
       end;
-      assign(FidoStream, NodeArea+'MANUMAIL.REQ');
-      erase(FidoStreamView);
-      FidoNum3 := ioresult;
-      XferFlag20 := Val47;
-    end;
-    { Auto request settings and help. }
-    procedure ShowFidoMailFiles;
-    begin
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(2, 10, Val45, SetuFlag36, 28, 30, 0);
-      if LastKey<>27 then begin
-        ShowConfigDial(FidoFlag16Buffer[Val45]);
-        if LastKey<>65535 then begin
-          WriteColourAt(36, Val45 + 1, SetuFlag34, LongStr(Slot39[Val45].v));
-          if DrawWinPick3(41, Val45 + 1, SetuFlag34, SetuFlag35, 3, 100, FidoFlag17Buffer[Val45])<>27 then begin
-            WriteColourAt(41, Val45 + 1, SetuFlag34, NumberField(Slot40[Val45].v, 3));
-            if GetTermEng3(45, Val45 + 1, 25, Slot124[Val45].v)<>27 then begin
-              if (Slot123[Val45].v<>0) and (Slot123[Val45].v<5) and (Slot125[Val45].v in [80, 112])
-then begin
-                FileNum19 := LeadingNumber(copy(FidoFlag18Buffer[Val45], 2, 255));
-                Slot123[Val45].v := 0;
-                if FileNum19<>0 then begin
-                  if FidoFlag26=0 then begin
-                    PhoneIOReadBlockPhonebook;
-                  end;
-                  if FileNum19<=PhonPosn then begin
-                    Slot124[Val45].v := PText255At33(DialTotalBuffer[FileNum19])^.v;
-                  end;
-                end;
-                WriteAt(45, Val45 + 1, PadRight(FidoFlag18Buffer[Val45], 25));
-              end else begin
-                if (Slot123[Val45].v<6) or (TrimChars(FidoFlag18Buffer[Val45], [48..57])<>'') then begin
-                  FidoArea5Value := 0;
-                  if (RunNodeList3(FidoArea5, InfoFlag90View, InfoArea192, InfoArea193, FidoArea3, 0, #255+UpperString(
-FidoFlag18Buffer[Val45]), Slot44[FidoFlag13].v))<>0 then begin
-                    Slot124[Val45].v := copy(InfoFlag90View, 1, 25);
-                    WriteAt(45, Val45 + 1, PadRight(FidoFlag18Buffer[Val45], 25));
-                  end;
-                end;
-              end;
-            end;
-          end;
-        end;
+      if Total=Total2 then
+      begin
+        Break;
       end;
+      if Value11 > 5 then
+      begin
+        Inc(Value11);
+        WriteLn(' Too many retries');                                 { Finish the output line. }
+        goto Branch3;
+      end;
+      Write(#13#10' CRC error in header, retrying'#13#10' ');
+      if ScrArea18View >= 2 then
+      begin
+        Write('Exit multitasker and retry'#13#10' ');
+      end;
+      FaxCArea26(WritArea15, 83);
+      UpdateDosUti28(100);
+      DosUti24UpdateDosUti2412(WritArea15);
     end;
-  begin
-    OpenWindow(1, 1, ScreenCols, 17, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Auto request ');
-    UserFlag51 := SetuFlag31;
-    WriteAt(0, 16, '√'+RepeatChar(196, ScreenCols - 2)+'¥');
-    DrawWindows(21, 1, 25, 11, SetuFlag31, 1, 0);
-    PutCellChar(23, 1, 26);
-    PutCellChar(23, 11, 27);
-    PutCellChar(21, 3, 24);
-    PutCellChar(21, 8, 24);
-    PutCellChar(25, 4, 25);
-    PutCellChar(25, 9, 25);
-    ProcessWindows(19, 1, 19, 15, 179);
-    WriteAt(19, 0, chr(UserFlag3));
-    WriteAt(19, 16, '¡');
-    WriteAt(0, 4, '√'+RepeatChar(196, 18)+'¥');
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 1, 'Make autorequest');
-    WriteAt(2, 2, 'Select files');
-    WriteAt(2, 3, 'Edit numbers');
-    WriteAt(2, 5, 'Calls      :');
-    WriteAt(2, 6, 'Files left :');
-    WriteAt(28, 1, ' # Prefix MaxReq Phone/node/searchstring/Pxxx (P12)');
-    WriteAt(2, 9, 'Space = Next');
-    WriteAt(2, 10, 'Esc   = Abort');
-    UserFlag51 := SetuFlag34;
-    for FileNum19 := 1 to 10 do begin
-      WriteAt(28, FileNum19 + 1, NumberField(FileNum19, 2)+'      '+LongStr(Slot39[FileNum19].v)+'    '+NumberField(
-Slot40[FileNum19].v, 3)+' '+FidoFlag18Buffer[FileNum19]);
-    end;
-    Num8 := 0;
-    Idx := 0;
-    ProtFlag40 := 1;
-    Val45 := 1;
+    FaxCArea26(WritArea15, 81);
+    Value9 := 0;
+    Branch2:
     repeat
-      SetHelpTopic('POINTSYS.HLP', '^hAuto request^n');                 { Select help for this screen. }
-      HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 3, ProtFlag40, SetuFlag36, 1, 18, 0);
-      if LastKey<>27 then begin
-        case ProtFlag40 of
-          1: begin
-            if FileFlag2<>0 then begin
-              if StarFlag16=7 then begin
-                Val43 := 1;
-                LastKey := PickItem(2, 10, Val43, SetuFlag36, 28, 30, 0);
-                if LastKey<>27 then begin
-                  FidoMailFindFileDirectory(Val43);
-                end;
-              end else begin
-                ShowDialogsConfiguration;
-              end;
-            end else begin
-              ShowErrorMessage('Select files to request first', 1);
-            end;
-            ScanWinPick2;
-          end;
-          2: begin
-            RunFileTags5(1);
-          end;
-          3: begin
-            ShowFidoMailFiles;
+      DosUti28ReadTimeDosUti28(2);
+      FillChar(Value13, 516, 0);                                      { Initialise the work area. }
+      Num3 := Value9 shl 9 + 1;
+      Num4 := 512;
+      if Num3 + Num4 > Num2 then
+      begin
+        Num4 := Num2 - Num3 + 1;
+      end;
+      Write(#219);
+      Num5 := 0;
+      repeat
+        if ClosArea157(WritArea15) <> 0 then
+        begin
+          ClosArea156(WritArea15, Value10);
+          Inc(Num5);
+          Temp46[Num5] := Value10;
+        end;
+      until (Num4 + 4 = Num5) or (DosUti28GetDosUti28(2)>30) or (DosUti24GetDosUti249(WritArea15) = 0);
+      if DosUti28GetDosUti28(2)>30 then
+      begin
+        FaxCArea26(WritArea15, 126);
+        goto Branch2;
+      end;
+      if DosUti24GetDosUti249(WritArea15) = 0 then
+      begin
+        { Finish the output line. }
+        WriteLn((#13#10#10' Carrier lost, check modem config. '+'and disable diskcaches before retrying!'));
+        WriteLn(' Your card will not be debited.');
+        goto Branch3;
+      end;
+      Total := -1;
+      for Num5 := 1 to Num4 do
+      begin
+        Total := UpdateCrc32(Temp46[Num5], Total);
+      end;
+      Move(Temp46[Num4 + 1], Value14, 4);
+      if Total<>Total5 then
+      begin
+        Write(#13#10' Error in block, retrying...'#13#10' ');         { Send the next part of the output. }
+        if ScrArea18View >= 2 then
+        begin
+          Write('Exit multitasker and retry'#13#10' ');
+        end;
+        FaxCArea26(WritArea15, 126);
+        UpdateDosUti28(100);
+        DosUti24UpdateDosUti2412(WritArea15);
+        goto Branch2;
+      end;
+      Move(Value13, PFields(Addr)^[Value9 shl 9 + 1], Num4);          { Copy the data to the destination. }
+      Inc(Value9);
+      FaxCArea26(WritArea15, 88);
+    until Value9 > Num2 shr 9;
+    Value11 := 0;
+    Num5 := 0;
+    DosUti28ReadTimeDosUti28(2);
+    FillChar(Value15, 8, 0);
+    repeat
+      if ClosArea157(WritArea15) <> 0 then
+      begin
+        ClosArea156(WritArea15, Value10);
+        Mem[SSeg: Ofs(Value15) + Num5] := Value10;
+        Inc(Num5);
+      end;
+    until (Num5 = 8) or (DosUti28GetDosUti28(2)>10) or (DosUti24GetDosUti249(WritArea15) = 0);
+    Total := -1;
+    for Idx := 0 to 3 do
+    begin
+      Total := UpdateCrc32(Mem[SSeg: Ofs(Value15) + Num5], Total);
+    end;
+    if Total<>Total3 then
+    begin
+      Inc(Value11);
+      if Value11 > 7 then
+      begin
+        WriteLn(' Error receiving, aborting');                        { Finish the output line. }
+        goto Branch3;
+      end;
+      FaxCArea26(WritArea15, 89);
+      UpdateDosUti28(50);
+      goto Branch;
+    end;
+    FaxCArea26(WritArea15, 69);
+    RandSeed := Total4;
+    for Num5 := 1 to Num2 do
+    begin
+      PFields(Addr)^[Num5] := PFields(Addr)^[Num5] xor Random(256);
+    end;
+    WriteLn(#13#10' Received keyfile succesfully');                   { Finish the output line. }
+    Value := 1;
+    Assign(Temp47, FidoArea6+StriMessGetStriMess37('4'#231';'#197#22'Kd'#185#152#26#14#144, 24542, -1161939065));
+    Rewrite(Temp47, 1);
+    BlockWrite(Temp47, PByte(Addr)^, Num2, Num5);
+    Close(Temp47);
+    KeysArea22 := IOResult;
+    Assign(Temp47, PhonArea18Text+StriMessGetStriMess37('4'#231';'#197#22'Kd'#185#152#26#14#144, 24542, -1161939065));
+    Rewrite(Temp47, 1);
+    BlockWrite(Temp47, PByte(Addr)^, Num2, Num5);
+    Close(Temp47);                                                    { Release the file handle. }
+    KeysArea22 := IOResult;
+    Branch3:
+    FreeMem(Addr, 8192);
+  end;
+
+  {$F+}
+  procedure SetKey;
+  var
+    Addr: Pointer;
+    Temp48: TFile;
+    Num: Word;
+  begin
+    GetMem(Addr, 8192);                                               { Allocate the work area. }
+    Assign(Temp48, PhonArea18Text+StriMessGetStriMess37('4'#231';'#197#22'Kd'#185#152#26#14#144, 24542, -1161939065));
+    Reset(Temp48, 1);
+    BlockRead(Temp48, PByte(Addr)^, 8192, Num);
+    Close(Temp48);
+    KeysArea22 := IOResult;
+    WritArea38 := DialogsGetDialogs13('Insert a blank formatted floppy for backup purposes', 'Copy TERMINAT.KEY to A:',
+'Copy TERMINAT.KEY to B:', 'Make backup of TERMINAT.KEY later', 3, 1);
+    if WritArea38 <> 3 then
+    begin
+      if WritArea38 = 1 then
+      begin
+        LogCArea2Text := 'A';
+      end
+      else
+      begin
+        LogCArea2Text := 'B';
+      end;
+      Assign(Temp48, LogCArea2Text+':\TERMINAT.KEY');                 { Associate the file with its DOS name. }
+      ClosArea72 := 0;
+      repeat
+        Rewrite(Temp48, 1);
+        BlockWrite(Temp48, PByte(Addr)^, Num, WritArea38);
+        Close(Temp48);
+        FindFirst(LogCArea2Text+':\TERMINAT.KEY', 32, SearchRec(ModeArea76View));
+        if (IOResult <> 0) or (DosStatus <> 0) or (WritArea38<>FileArea101) then
+        begin
+          ClosArea72Flag := DialogsGetDialogs11('Disk error, try again ?', 1, 1) = 0;
+        end
+        else
+        begin
+          ClosArea72 := 1;
+        end;
+      until ClosArea72 <> 0;
+    end
+    else
+    begin
+      TermKeysUpdateTermKeys9('PLEASE REMEMBER TO MAKE THE BACKUP AT ONCE', 50, 1);
+      while DialogsGetDialogs11('WILL YOU MAKE THE BACKUP OF TERMINAT.KEY NOW ?', 0, 0) = 0 do
+      begin
+        TermKeysUpdateTermKeys8('PLEASE YOU MUST REALLY SAVE YOUR INVESTMENT!', 1);
+      end;
+    end;
+    FreeMem(Addr, 8192);                                              { Return the work area to the heap. }
+  end;
+
+  {$F+}
+  procedure FidoMailSetReset;
+  var
+    Temp49: Text;
+    Num6: Word;
+    Temp50: TByteArray44;
+    TextBuf: String;
+    Value16: Byte;
+    Temp51: TByteArray43 absolute Temp50;
+    Temp52: TFields absolute Temp50;
+    Value17: Byte absolute TextBuf;
+    Temp53: TItems2 absolute TextBuf;
+  begin
+    MailDefaultsPtr := nil;
+    { Associate the file with its DOS name. }
+    Assign(Temp49, StriMessGetStriMess37(#31#135'EI'#205'N'#251#208#156#16'`'#162#136, 17026, -1161939454));
+    Reset(Temp49);
+    Num6 := IOResult;
+    if Num6 <> 0 then
+    begin
+      FindFirst(StriMessGetStriMess37(#213'(Z'#211'$N'#31'v'#179'&'#212, 25811, -1161937659), 32, SearchRec(Temp51));
+      if DosStatus = 0 then
+      begin
+        Assign(Temp49, 'C:\'+Temp52.v);
+        Reset(Temp49);
+        Num6 := IOResult;                                             { Check the file operation. }
+      end;
+      if Num6 <> 0 then
+      begin
+        Assign(Temp49, StriMessGetStriMess37(#170#191#241'GV'#231#243#176#205#154#170#29#17#183'R', 55943, -1161950770));
+        Reset(Temp49);
+        Num6 := IOResult;
+      end;
+    end;
+    if Num6 = 0 then
+    begin
+      MailDefaultsCount := -1;
+      while Byte(Eof(Temp49)) = 0 do                                  { Check for the end of the file. }
+      begin
+        ReadLn(Temp49, TextBuf);
+        for Value16 := 1 to Value17 do
+        begin
+          MailDefaultsCount := UpdateCrc32(Temp53[Value16], MailDefaultsCount);
+        end;
+      end;
+      Close(Temp49);
+      Num6 := IOResult;
+    end;
+  end;
+
+  {$F+}
+  procedure FidoMailWriteWrite4(InnerArg: TByteArray1001);
+  label Branch4, Branch5, Branch6, Branch7;
+  var
+    Temp54: TFields2 absolute InnerArg;
+    Temp55: TFields3 absolute InnerArg;
+    Temp56: TFields4 absolute InnerArg;
+    Temp57: TFields5 absolute InnerArg;
+    Temp58: TFields6 absolute InnerArg;
+    Temp59: TFields7 absolute InnerArg;
+    Temp60: TFields8 absolute InnerArg;
+    Temp61: TFields9 absolute InnerArg;
+    Temp62: TFields10 absolute InnerArg;
+    Temp63: TFields11 absolute InnerArg;
+    Temp64: TFields12 absolute InnerArg;
+    Temp65: TFields13 absolute InnerArg;
+    Temp66: TFields14 absolute InnerArg;
+    Temp67: TFields15 absolute InnerArg;
+    Temp68: TFields16 absolute InnerArg;
+    Temp69: TFields17 absolute InnerArg;
+    Temp70: TFields18 absolute InnerArg;
+    Temp71: TFields19 absolute InnerArg;
+    Temp72: TFields20 absolute InnerArg;
+    Temp73: TFields21 absolute InnerArg;
+    Temp74: TFields22 absolute InnerArg;
+    Temp75: TFields23 absolute InnerArg;
+    Temp76: TFields24 absolute InnerArg;
+    Value18: Byte absolute InnerArg;
+  begin
+    CostArea99 := 112;
+    DosUti28ReadTimeDosUti28(2);
+    while DosUti28GetDosUti28(2)<3 do
+    begin
+      if GetWritRese(FidoArea4) <> 0 then
+      begin
+        Write(Chr(FidoArea4));                                        { Send the next part of the output. }
+      end;
+    end;
+    DosUti28ReadTimeDosUti28(2);
+    WritReseClearWritRese;
+    while (Pos(#12'*RRI*'#13, DownArea7Text) = 0) and (DosUti28GetDosUti28(2)<15) and (LastKey <> 27) and (
+  DosUti24GetDosUti249(WritArea15) <> 0) do
+    begin
+      if KeyReady <> 0 then
+      begin
+        LastKey := GetDosUti27;
+      end;
+      if GetWritRese(FidoArea4) <> 0 then
+      begin
+        Write(Chr(FidoArea4));                                        { Send the next part of the output. }
+      end
+      else
+      begin
+        FaxCArea26(WritArea15, 42);
+        UpdateDosUti28(50);
+      end;
+      if DosUti28GetDosUti28(2)>2 then
+      begin
+        ColoSeleUpdateColoSele16(13, 25, 15, StriMessGetStriMess(15 - DosUti28GetDosUti28(2), 4));
+      end;
+      CostArea99 := 112;
+    end;
+    if Pos(#12'*RRI*'#13, DownArea7Text) = 0 then                     { Locate the text in the string. }
+    begin
+      WriteLn(' An error occured in the transfer, you were not charged for anything');
+    end
+    else
+    begin
+      Temp54.v := PbSeArea53;
+      Temp55.v := Temp5;
+      Temp56.v := Temp3;
+      Temp57.v := Temp4+Temp11.v;
+      Temp58.v := DownArea6Value;
+      Temp59.v := KeysArea36;
+      Temp60.v := DosVersion;
+      Temp61.v := KeysArea4;
+      Temp62.v := PbSeArea7;
+      Temp63.v := MailDefaultsCount;
+      Temp64.v := PbSeArea349Count;
+      Temp65.v := PbSeArea350Count;
+      Temp66.v := CpuPAreaWord + 1;
+      Temp67.v := ScrArea18Value;
+      Temp68.v := ScrArea19;
+      if Temp66.v > 25 then
+      begin
+        Temp66.v := 0;
+      end;
+      Temp69.v := PhonArea15Word;
+      Temp70.v := DosUti28ReadTimeDosUti284;
+      Temp71.v := CostArea53Word;
+      Randomize;
+      Temp72.v := Random(30000);
+      Temp73.v := -1;
+      for WritArea38 := Ofs(Temp74.v) to Ofs(Temp75.v) do
+      begin
+        Temp73.v := UpdateCrc32(Mem[SSeg: WritArea38], Temp73.v);
+      end;
+      RandSeed := Temp72.v;
+      for WritArea38 := Ofs(Temp74.v) to Ofs(Temp76.v) do
+      begin
+        Mem[SSeg: WritArea38] := Mem[SSeg: WritArea38] xor Random(256);
+      end;
+      RandSeed := 578345345;
+      for WritArea38Index := 0 to 1000 do
+      begin
+        Mem[SSeg: Ofs(Value18) + WritArea38] := Mem[SSeg: Ofs(Value18) + WritArea38] xor StriMessGetStriMess41(256);
+      end;
+      Branch4:
+      WriteLn(' Sending information');                                { Finish the output line. }
+      UpdateDosUti28(50);
+      FaxCArea26(WritArea15, 33);
+      for WritArea38Index := 0 to 1000 do
+      begin
+        FaxCArea26(WritArea15, Mem[SSeg: Ofs(Value18) + WritArea38]);
+        AsynPro7UpdateAsynPro73(1);
+      end;
+      DosUti28ReadTimeDosUti28(2);
+      WritReseClearWritRese;
+      repeat
+        if GetWritRese(FidoArea4) <> 0 then
+        begin
+          if Pos(#12'*WCA*'#13, DownArea7Text) <> 0 then              { Locate the text in the string. }
+          begin
+            goto Branch5;
+          end
+          else if Pos(#12'*RRI*'#13, DownArea7Text) <> 0 then
+          begin
+            WriteLn(' Resending information');
+            goto Branch4;
           end;
         end;
+        ColoSeleUpdateColoSele16(13, 25, 15, StriMessGetStriMess(30 - DosUti28GetDosUti28(2), 4));
+        CostArea99 := 112;
+      { Check the keyboard input. }
+      until (DosUti28GetDosUti28(2)>30) or (LastKey = 27) or (DosUti24GetDosUti249(WritArea15) = 0);
+      if LastKey = 27 then
+      begin
+        WriteLn(' ESC was pressed, aborting');
+      end
+      else if DosUti28GetDosUti28(2)>30 then
+      begin
+        WriteLn(' Timeout, aborting');
+      end
+      else if DosUti24GetDosUti249(WritArea15) = 0 then
+      begin
+        WriteLn(' Carrier lost');                                     { Finish the output line. }
+      end;
+      goto Branch7;
+      Branch5:
+      ColoSeleUpdateColoSele16(13, 25, 15, '    ');
+      CostArea99 := 112;
+      DosUti28ReadTimeDosUti28(2);
+      WritReseClearWritRese;
+      ColoSeleUpdateColoSele21;
+      FidoArea4 := 0;
+      repeat
+        if (GetWritRese(FidoArea4) <> 0) and (FidoArea4 <> 250) then
+        begin
+          if Pos(#12'*TKF*'#13, DownArea7Text) <> 0 then              { Locate the text in the string. }
+          begin
+            goto Branch6;
+          end
+          else if Pos(#12'*GUI*'#13, DownArea7Text) <> 0 then
+          begin
+            WritReseClearWritRese;
+            for WritArea38Index := 1 to 12 do
+            begin
+              if CostArea46View2[WritArea38].v <> 0 then
+              begin
+                DosUti24UpdateDosUti249(WritArea15Ptr, StriMessClearStriMess(CostArea46View[WritArea38], 31)+
+  TermKeysGetTermKeys9(
+ModeArea71View[WritArea38].v)+#13#10);
+              end;
+            end;
+            DosUti24UpdateDosUti249(WritArea15Ptr, CostArea50+#13#10);
+            DosUti24UpdateDosUti249(WritArea15Ptr, PbSeArea348+#13#10);
+            DosUti24UpdateDosUti249(WritArea15Ptr, StriMessGetStriMess2(PbSeArea53)+', '+CounCodeGetCounCode4(PbSeArea53)+
+  #13#10);
+          end
+          else
+          begin
+            Write(Chr(FidoArea4));                                    { Send the next part of the output. }
+          end;
+        end;
+        if KeyReady <> 0 then
+        begin
+          LastKey := GetDosUti27;
+          DosUti24UpdateDosUti249(WritArea15Ptr, Chr(DosUArea15));
+        end;
+        ColoSeleUpdateColoSele16(13, 25, 15, StriMessGetStriMess(999 - DosUti28GetDosUti28(2), 4));
+        CostArea99 := 112;
+      until (DosUti28GetDosUti28(2)>999) or (DosUti24GetDosUti249(WritArea15) = 0) or (FidoArea4 = 250);
+      ColoSeleUpdateColoSele16(13, 25, 15, '    ');
+      CostArea99 := 112;
+      ColoSeleUpdateColoSele22;
+      if LastKey = 27 then                                            { Check the keyboard input. }
+      begin
+        WriteLn(#13#10' ESC was pressed, aborting');
+      end
+      else if DosUti28GetDosUti28(2)>999 then
+      begin
+        WriteLn(#13#10' Timeout, aborting');
+      end
+      else if DosUti24GetDosUti249(WritArea15) = 0 then
+      begin
+        WriteLn(#13#10' Carrier lost');                               { Finish the output line. }
+      end;
+      goto Branch7;
+      Branch6:
+      DosUti24UpdateDosUti2412(WritArea15);
+      FidoMailWriteWrite3;
+      DosUti28ReadTimeDosUti28(2);
+      repeat
+        while (GetWritRese(FidoArea4) <> 0) and (FidoArea4 <> 250) do
+        begin
+          Write(Chr(FidoArea4));                                      { Send the next part of the output. }
+        end;
+      until (DosUti28GetDosUti28(2)>3) or (FidoArea4 = 250);
+    end;
+    Branch7:
+    RandSeed := 578345345;
+    for WritArea38Index := 0 to 1000 do
+    begin
+      Mem[SSeg: Ofs(Value18) + WritArea38] := Mem[SSeg: Ofs(Value18) + WritArea38] xor StriMessGetStriMess41(256);
+    end;
+    RandSeed := Temp72.v;
+    for WritArea38 := Ofs(Temp74.v) to Ofs(Temp76.v) do
+    begin
+      Mem[SSeg: WritArea38] := Mem[SSeg: WritArea38] xor Random(256);
+    end;
+    DosUti28ReadTimeDosUti28(2);
+    repeat
+      if KeyReady <> 0 then
+      begin
+        LastKey := GetDosUti27;                                       { Check the keyboard input. }
+      end;
+      while (FidoArea4 <> 250) and (GetWritRese(FidoArea4) <> 0) do
+      begin
+        Write(Chr(FidoArea4));
+        DosUti28ReadTimeDosUti28(2);
+      end;
+    until (DosUti28GetDosUti28(2)>2) or (LastKey = 27) or (FidoArea4 = 250);
+    DialogsUpdateCarrier2(1);
+    if Value <> 0 then
+    begin
+      SetKey;
+      FileArea47 := 1;
+    end;
+  end;
+
+  {$F+}
+  procedure FidoMailWriteWrite5(InnerArg: Word);
+  var
+    Temp49: Text;
+    Value19: Byte;
+    Temp77: TFile absolute Temp49;
+  begin
+    CostArea99 := 112;
+    DosUti28ReadTimeDosUti28(2);
+    while DosUti28GetDosUti28(2)<8 do
+    begin
+      if GetWritRese(FidoArea4) <> 0 then
+      begin
+        Write(Chr(FidoArea4));                                        { Send the next part of the output. }
+      end;
+    end;
+    DosUti24UpdateDosUti249(WritArea15Ptr, '#'+StriMessGetStriMess3(InnerArg, 3));
+    DosUti24UpdateDosUti249(WritArea15Ptr, PbSeArea351+#13#10);
+    DosUti24UpdateDosUti249(WritArea15Ptr, CostArea50+#13#10);
+    DosUti24UpdateDosUti249(WritArea15Ptr, CounCodeGetCounCode4(PbSeArea53)+#13#10);
+    WritReseClearWritRese;
+    DosUti28ReadTimeDosUti28(2);
+    FidoArea4 := 0;
+    while (DosUti28GetDosUti28(2)<8) and (FidoArea4 <> 42) do
+    begin
+      if GetWritRese(FidoArea4) <> 0 then
+      begin
+        Write(Chr(FidoArea4));                                        { Send the next part of the output. }
+      end;
+    end;
+    if FidoArea4 = 42 then
+    begin
+      LogCArea2 := 0;
+      DosUti28ReadTimeDosUti28(2);
+      while (DosUti28GetDosUti28(2)<8) and (FidoArea4 <> 13) and (LogCArea2 < 12) do
+      begin
+        if GetWritRese(FidoArea4) <> 0 then
+        begin
+          if FidoArea4 <> 13 then
+          begin
+            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          end;
+          Write(Chr(FidoArea4));                                      { Send the next part of the output. }
+        end;
+      end;
+      Assign(Temp49, 'REGISTER\'+LogCArea2Text);
+      Rename(Temp77, 'REGISTER\'+StriHelpGetStriHelp3(LogCArea2Text, 'OLD'));
+      KeysArea22 := IOResult;
+      Assign(Temp49, 'REGISTER\'+LogCArea2Text);
+      Rewrite(Temp49);
+      if IOResult = 0 then
+      begin
+        Value19 := 0;
+        DosUti28ReadTimeDosUti28(2);
+        repeat
+          if KeyReady <> 0 then
+          begin
+            LastKey := GetDosUti27;                                   { Check the keyboard input. }
+          end;
+          while GetWritRese(FidoArea4) <> 0 do
+          begin
+            {$I+}Write(Chr(FidoArea4));
+            if FidoArea4 = 250 then
+            begin
+              Value19 := 1;
+            end;
+            if Value19 = 0 then
+            begin
+              Write(Temp49, Chr(FidoArea4));                          { Send the next part of the output. }
+            end;
+            DosUti28ReadTimeDosUti28(2);
+          end;
+        until (DosUti28GetDosUti28(2)>10) or (LastKey = 27);
+        {$I-}Close(Temp49);
+        KeysArea22 := IOResult;
+        {$I+}WriteLn(#10#10#10#10#13' NEW REGISTER\'+LogCArea2Text+' DOWNLOADED'#10);
+      end;
+    end
+    else
+    begin
+      WriteLn(' An error occured, try later');                        { Finish the output line. }
+    end;
+    DialogsUpdateCarrier2(1);
+  end;
+
+  {$F+}
+  procedure WriteDial(InnerArg2: TByteArray1001; InnerArg3: Word; InnerArg: Byte);
+  var
+    Value20: Byte;
+    Temp78: TByteArray3;
+    Value21: Byte;
+    Num7: Word absolute Temp78;
+  begin
+    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, CostArea20, CostArea21, 3, 0, 7, '');
+    ColoSeleUpdateColoSele14(2, 2, ('You are about to dial the Electronic'+' Regsite so make sure this string is'));
+    ColoSeleUpdateColoSele14(2, 3, ('correct:                              '+'                          228-766 9963'));
+    ColoSeleUpdateColoSele14(2, 4, ('                          '#24'        '+
+  '                      '#24'    '#24'       '#24));
+    ColoSeleUpdateColoSele14(2, 5, ('Any special prefix '#196#196#196#196#196#196#196#217'        '+
+'                      '#179'    '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 6, ('(eg 9, for outside line)           '+
+  '                      '#179'    '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 7, ('                                   '+
+  '                      '#179'    '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 8, (' The numbers you need to call inter'+'nationally: '#196#196#196#196#196#196+
+#196#196#196#196#217'    '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 9, (' (eg: 011 in N.America, 00 in Germa'+
+  'ny, 00 in Denmark)         '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 10, (' If you are already in Germany, bla'+
+  'nk this entry...           '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 11, ('                                   '+
+  '                           '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 12, ('  The country code for Germany - al'+
+  'ways 49                    '#179'       '#179));
+    ColoSeleUpdateColoSele14(2, 13, ('  (- unless you''re in Germany, when'+
+  ' you should substitute 0)  '#217'       '#179));
+    ColoSeleUpdateColoSele14(2, 14, ('                                   '+'                                   '#179));
+    ColoSeleUpdateColoSele14(2, 15, ('            The Electronic Regsite '+'(T-Regs) data number: 228-766 9963 '#217));
+    ColoSeleUpdateColoSele14(2, 18, 'Current dial string');
+    ColoSeleUpdateColoSele16(13, 21, CostArea22, '(Use X1 in dialstring to avoid busy problems)');
+    LogCArea2Text := ImpoArea9Text;
+    { Locate the text in the string. }
+    if (Pos('X1', StriHelpGetStriHelp12(LogCArea2Text)) = 0) and (Pos('AT', StriHelpGetStriHelp12(LogCArea2Text)) = 1)
+  then
+    begin
+      Insert('X1', LogCArea2Text, 3);
+    end;
+    WritArea38 := DialogsGetDialogs13('Select dial prefix', 'ATX1M1L3DT', 'ATX1M1L3DP', LogCArea2Text, 1, 1);
+    case WritArea38 of
+      1:
+        begin
+          Temp6 := 'ATX1M1L3DT';
+        end;
+      2:
+        begin
+          Temp6 := 'ATX1M1L3DP';
+        end;
+      3:
+        begin
+          Temp6 := LogCArea2Text;
+        end;
+    end;
+    if Pos('X1', Temp6) = 0 then                                      { Locate the text in the string. }
+    begin
+      TermKeysUpdateTermKeys8('Remember to use X1 if you get a busy response', 1);
+    end;
+    if PbSeArea53 = 49 then
+    begin
+      Value4 := 0;
+      Temp12 := '0';
+    end
+    else
+    begin
+      Temp7 := CounCodeGetCounCode5(PbSeArea53);
+      Temp12 := '49';
+    end;
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(11, 3, StriMessClearStriMess(Temp6, 44));
+    ColoSeleUpdateColoSele14(57, 3, StriMessClearStriMess(Temp7, 4));
+    ColoSeleUpdateColoSele14(63, 3, StriMessClearStriMess(Temp8, 2));
+    LastKey := 0;                                                     { Check the keyboard input. }
+    FidoArea2 := 1;
+    Value20 := 0;
+    repeat
+      case Value20 of
+        1:
+          begin
+            LastKey := WritReseGetWritRese2(11, 3, 45, Temp6);
+          end;
+        2:
+          begin
+            LastKey := WritReseGetWritRese2(57, 3, 5, Temp7);         { Check the keyboard input. }
+          end;
+        3:
+          begin
+            LastKey := WritReseGetWritRese2(63, 3, 2, Temp12);
+          end;
+      end;
+      if Pos(StriMessGetStriMess37('+1'#140#188, 19484, -1161941578), Temp6) <> 0 then
+      begin
+        Temp6 := 'ATX1DT';
+      end;
+      if LastKey = 315 then                                           { Check the keyboard input. }
+      begin
+        ReportDialogsList('REGISTER\ELECTRON.REG', 0);
         LastKey := 0;
       end;
-    until LastKey=27;
-    CloseWindow;
-  end;
-  { Run fido mail. }
-  procedure RunFidoMail4;
-  var
-    Val11: byte;
-    Val12: byte absolute Val11;
-    Val40: byte;
-    Val41: byte absolute Val40;
-    Buf205: array[1..256] of byte;
-    Temp11: string absolute Buf205;
-    { Window for Point system. }
-    procedure FidoMailFindFilePassword;
+      Temp9 := Temp6+Temp7+Temp8+StriMessGetStriMess37(' '#151#241')I'#225#245'+G'#7, 63824, -1161938782)+ModeArea56;
+      CostArea99 := ModeArea44;
+      ColoSeleUpdateColoSele14(2, 19, StriMessClearStriMess(Copy(Temp9, 1, 77), 77));
+      CostArea99 := CostArea22;
+      if Value20 = 0 then
+      begin
+        Value20 := 1;
+      end
+      else
+      begin
+        if (Value20 = 3) and (LastKey = 13) then                      { Check the keyboard input. }
+        begin
+          if DialogsGetDialogs11('Is the dial string correct ?', 0, 1) <> 0 then
+          begin
+            LastKey := 65535;
+          end
+          else if LastKey <> 27 then
+          begin
+            LastKey := 0;
+          end;
+        end;
+        if (LastKey = 328) or (LastKey = 271) then                    { Check the keyboard input. }
+        begin
+          Dec(Value20);
+        end
+        else if (LastKey = 336) or (LastKey = 9) or (LastKey = 13) then
+        begin
+          Inc(Value20);
+        end;
+        if Value20 > 3 then
+        begin
+          Value20 := 1;
+        end
+        else if Value20 < 1 then
+        begin
+          Value20 := 3;
+        end;
+      end;
+      { Check the keyboard input. }
+      if (LastKey = 65535) and (DosUti24GetDosUti249(WritArea15) <> 0) then
+      begin
+        TermKeysUpdateTermKeys8('Carrier was high, hanging up', 1);
+        DialogsUpdateCarrier2(0);
+      end;
+      if (LastKey = 65535) and (DosUti24GetDosUti249(WritArea15) = 0) then
+      begin
+        case InnerArg of
+          1:
+            begin
+              LogCArea2Text := 'Continue and unlock the PROFESSIONAL features of Terminate ?';
+            end;
+          2:
+            begin
+              LogCArea2Text := 'Continue and collect the newest registration form';
+            end;
+        end;
+        if DialogsGetDialogs11(LogCArea2Text, 0, 1) <> 0 then
+        begin
+          WriteMemory(1, 1, 80, 25, 112, 112, 0, 0, 112, '');
+          SetWindow(1, 1, 80, 24);
+          CostArea99 := 7;
+          ColoSeleUpdateColoSele14(1, 25, StriMessClearStriMess(' Timeout in', 80));
+          CostArea99 := 112;
+          WriteLn(' Dialing T-Regs');                                 { Finish the output line. }
+          WritReseClearWritRese;
+          DosUti24UpdateDosUti2412(WritArea15);
+          UpdateDosUti28(50);
+          Value := 0;
+          WriteLn((' '#196' Modem '#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196+
+#196#196#196#196#196#196#196#196#196));
+          Write(' ');
+          LogCArea2Text := Temp9;
+          repeat
+            { Locate the text in the string. }
+            WritArea38 := Pos(StriMessGetStriMess37(#163'v'#24, 48297, -1161941420), LogCArea2Text);
+            if WritArea38 <> 0 then
+            begin
+              Delete(LogCArea2Text, WritArea38, 3);
+            end;
+          until WritArea38 = 0;
+          WritReseUpdateDial(LogCArea2Text, 0);
+          UpdateDosUti28(50);
+          Num7 := 60;
+          Value21 := 0;
+          DosUti28ReadTimeDosUti28(8);
+          { Check the keyboard input. }
+          while (Num7>DosUti28GetDosUti28(8)) and (Value21 = 0) and (LastKey <> 27) and (DosUti24GetDosUti249(WritArea15)
+  = 0) do
+          begin
+            if KeyReady <> 0 then
+            begin
+              LastKey := DosUti26GetDosUti2619(GetDosUti27);
+              case LastKey of
+                65, 97:
+                  begin
+                    if Num7 < 300 then
+                    begin
+                      Inc(Num7, 15);
+                    end;
+                    LastKey := 0;                                     { Check the keyboard input. }
+                  end;
+              end;
+            end;
+            ColoSeleUpdateColoSele16(13, 25, 15, StriMessGetStriMess(Num7 - DosUti28GetDosUti28(8), 4));
+            CostArea99 := 112;
+            if (DosUti24GetDosUti249(WritArea15) = 0) and (ClosArea157(WritArea15) <> 0) then
+            begin
+              CostArea99 := 112;
+              DosUti28ReadTimeDosUti28(7);
+              while (ClosArea157(WritArea15) <> 0) and (DosUti28GetDosUti28(7)<2) and (KeyReady = 0) do
+              begin
+                CostArea99 := 112;
+                while GetWritRese(FileArea50) <> 0 do
+                begin
+                  if FileArea50 <> 10 then
+                  begin
+                    Write(Chr(FileArea50));                           { Send the next part of the output. }
+                  end
+                  else
+                  begin
+                    Write(#10' ');
+                  end;
+                end;
+                UpdateDosUti28(1);
+              end;
+              for WritArea38Index := 1 to 6 do
+              begin
+                { Locate the text in the string. }
+                if (FidoArea5View2[WritArea38].v <> 0) and (Pos(FidoArea5View[WritArea38], StriHelpGetStriHelp12(
+DownArea7Text)) <> 0) then
+                begin
+                  Value21 := WritArea38Value;
+                  TermKeysUpdateTermKeys8(FidoArea5View[Value21], 1);
+                  LastKey := 4095;
+                end;
+              end;
+            end;
+          end;
+          WriteLn;
+          { Finish the output line. }
+          WriteLn((' '#196#196#196#196#196#196#196#196#196#196#196#196#196#196#196#196+
+#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196));
+          ColoSeleUpdateColoSele16(13, 25, 15, '    ');
+          CostArea99 := 112;
+          if DosUti24GetDosUti249(WritArea15) = 0 then
+          begin
+            DialogsUpdateCarrier2(0);
+            WriteLn(#10' The connection could not be established, please try later.');
+            WriteLn((' Please note that some modems will '+'report BUSY on British ringing tone.'));
+            WriteLn(' (Remember that most phonecompanies do not charge for BUSY calls)');
+            { Finish the output line. }
+            WriteLn((#10' If your modem does not connect, tr'+'y to lock the baudrate to 2400 baud.'));
+            WriteLn(#10' Dial prefix examples (look in your manual): ');
+            WriteLn(#10' USRobotics Sportster : AT&N3DT');
+            WriteLn(' ZyXEL E+             : AT&N14DT');
+            WriteLn((#10' If you still cannot connect, con'+'tact your local registration site.'));
+            WriteLn(#10' You can be absolutely sure that nothing was charged to your card');
+            WriteLn(' if the keyfile transfer failed.');
+          end
+          else
+          begin
+            ColoSeleUpdateColoSele16(55, 25, 15, 'Connection established');
+            CostArea99 := 112;
+            case InnerArg of
+              1:
+                begin
+                  FidoMailWriteWrite4(InnerArg2);
+                end;
+              2:
+                begin
+                  FidoMailWriteWrite5(InnerArg3);
+                end;
+            end;
+          end;
+          WriteLn(#13#10' Press any key');                            { Finish the output line. }
+          ColoSeleUpdateColoSele16(1, 25, 15, ClearStriMess(32, 80));
+          CostArea99 := 112;
+          GetDosUti27;
+          LastKey := 0;
+          ColoSeleUpdateColoSele28;
+        end;
+      end;
+    until (LastKey = 27) or (LastKey >= 65534) or (FileArea47 <> 0);
+    FidoArea2 := 0;
+    ColoSeleUpdateColoSele28;
+    if LastKey <> 65534 then                                          { Check the keyboard input. }
     begin
-      if Val41>(ScreenRows - 11) then begin
-        Val41 := 0;
-        UserFlag51 := FileFlag16;
-        {$I+}write(output, '   More (Y/n) '); {$I-}
-        LastKey := GetWinPick10(ReadKeyCode);
-        UserFlag51 := SetuFlag34;
-        {$I+}write(output, #13'              '#13); {$I-}
-        if (LastKey=78) or (LastKey=27) then begin
-          LastKey := 27;
-        end else begin
+      LastKey := 0;
+    end;
+  end;
+
+  {$F+}
+  procedure FidoMailUpdateFidoMail8;
+  var
+    Value22: Byte;
+    Value23: Byte;
+    Temp79: TByteArray6;
+    Num8: Word;
+    Num9: Word;
+    Temp80: Word;
+    Temp81: TByteArray8;
+    Num10: Word absolute Temp79;
+    {$F+}
+    procedure UpdateNumber;
+    begin
+      Value22 := 6;
+      TermKeysUpdateTermKeys9('Please enter the card number exactly as it appears on your card', 30, 1);
+    end;
+
+    {$F+}
+    procedure FidoMailClearClose;
+    var
+      Num11: Word;
+      Temp82: TStr3;
+      Temp83: TStr2 absolute Temp82;
+    begin
+      if (Value5 = 0) or (Temp13.v = 0) then
+      begin
+        Exit;
+      end;
+      Num11 := Word(StriMessGetStriMess5(Temp4));
+      if (Num11 < 1) or (Num11 > 12) then
+      begin
+        TermKeysUpdateTermKeys9('Date of expiry must be in form MM/YY !', 40, 1);
+        Value5 := 0;
+        ColoSeleUpdateColoSele14(68, 18, '  ');
+        Exit;
+      end
+      else
+      begin
+        Temp14 := StriMessGetStriMess3(Num11, 2);
+        ColoSeleUpdateColoSele14(68, 18, Temp4);
+      end;
+      GetDate(Temp80, Num9, Num8, Num10);                             { Read the system date. }
+      if StriMessGetStriMess5(Temp11.v)<10 then
+      begin
+        Temp83 := '20';
+      end
+      else
+      begin
+        Temp83 := '19';
+      end;
+      Num11 := Word(StriMessGetStriMess5(Temp82+Temp11.v));
+      if (Num11 < 1995) or (Num11 > 2002) then
+      begin
+        TermKeysUpdateTermKeys9('Invalid expiry date', 40, 1);
+        Temp13.v := 0;
+        ColoSeleUpdateColoSele14(71, 18, '  ');
+        Exit;
+      end
+      else
+      begin
+        Temp15.v := Copy(StriMessGetStriMess3(Num11, 4), 3, 2);       { Extract the required part of the string. }
+        ColoSeleUpdateColoSele14(71, 18, Temp11.v);
+      end;
+      if (Temp80>=StriMessGetStriMess5(Temp82+Temp11.v)) and (Num9>StriMessGetStriMess5(Temp4)) then
+      begin
+        TermKeysUpdateTermKeys9('Your card has expired, please contact your bank', 40, 1);
+        Value5 := 0;
+        ColoSeleUpdateColoSele14(68, 18, '  ');
+        Temp13.v := 0;
+        ColoSeleUpdateColoSele14(71, 18, '  ');
+      end
+      else
+      begin
+      end;
+    end;
+
+  begin
+    if (MaxAvail<16384) and (ClosArea65 <> 0) then                    { Check the largest free heap block. }
+    begin
+      ClearSave(0);
+    end;
+    if MaxAvail<16384 then
+    begin
+      TermKeysUpdateTermKeys8('Need more memory', 1);
+    end
+    else
+    begin
+      Value23 := 0;
+      Assign(ImpoArea17, FidoArea6+'WRITETST.TER');                   { Associate the file with its DOS name. }
+      {$I-}Rewrite(ImpoArea17, 1);
+      if IOResult = 0 then
+      begin
+        BlockWrite(ImpoArea17, Mem[0: 0], 10000, WritArea38);
+        if (WritArea38 = 10000) and (IOResult = 0) then
+        begin
+          Value23 := 1;
+        end
+        else
+        begin
+          TermKeysUpdateTermKeys8('Need more diskspace in '+FidoArea6, 1);
+        end;
+        Close(ImpoArea17);                                            { Release the file handle. }
+        Erase(ImpoArea17);
+        KeysArea22 := IOResult;
+      end
+      else
+      begin
+        TermKeysUpdateTermKeys8('Could not write in '+FidoArea6, 1);
+      end;
+      if Value23 <> 0 then
+      begin
+        WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea7, InfoArea8, 3, 0, 7, '');
+        ColoSeleUpdateColoSele14(8, 2, '-=>   T E R M I N A T E    R E G I S T R A T I O N   F O R M   <=-');
+        ColoSeleUpdateColoSele14(2, 4, ('If you like Terminate, you will like '+'the PROFESSIONAL version even better.'));
+        ColoSeleUpdateColoSele14(2, 5, ('Please make sure all the following'+' information is EXACTLY correct and'));
+        ColoSeleUpdateColoSele14(2, 6, 'COMPLETE:');
+        ColoSeleUpdateColoSele14(26, 8, #24' Users Name (this MUST be the card holders name)');
+        ColoSeleUpdateColoSele14(26, 10, #24' Address known to Card Company');
+        ColoSeleUpdateColoSele14(26, 12, #24' City and ZIP (or POST TOWN)');
+        ColoSeleUpdateColoSele14(26, 14, #24' Country (or county POSTCODE)');
+        ColoSeleUpdateColoSele14(26, 16, #24' VOICE, FAX Phone Numbers, daytime and evening');
+        ColoSeleUpdateColoSele14(2, 18, 'Please debit my Credit Card Number:');
+        ColoSeleUpdateColoSele10(38, 18, 41, 18, 7);
+        ColoSeleUpdateColoSele10(43, 18, 46, 18, 7);
+        ColoSeleUpdateColoSele10(48, 18, 51, 18, 7);
+        ColoSeleUpdateColoSele10(53, 18, 56, 18, 7);
+        ColoSeleUpdateColoSele14(59, 18, 'Expires:   /');
+        ColoSeleUpdateColoSele10(68, 18, 72, 18, 7);
+        ColoSeleUpdateColoSele14(2, 19, 'the amount of eighty nine Deutsch Marks (89 DEM)');
+        ColoSeleUpdateColoSele14(15, 21, 'Signature:');
+        ColoSeleUpdateColoSele10(26, 21, 69, 21, 7);
+        ColoSeleUpdateColoSele14(15, 22, 'Hitting ENTER after signing will start the transaction...');
+        ColoSeleUpdateColoSele14(50, 24, ' F1 to view ELECTRON.REG ');
+        { Associate the file with its DOS name. }
+        Assign(Temp2, StriMessGetStriMess37('X'#192'H'#228#205#211'I0J'#171#133#249, 79760, -1161949895));
+        Reset(Temp2, 1001);
+        Read(Temp16, Value6);
+        Close(Temp2);
+        if IOResult <> 0 then
+        begin
+          FillChar(Value6, 1001, 0);
+        end
+        else
+        begin
+          RandSeed := Temp17.v;
+          for WritArea38 := Ofs(Temp18.v) to Ofs(Temp19.v) do
+          begin
+            Mem[Seg(Temp20.v): WritArea38] := Mem[Seg(Temp20.v): WritArea38] xor Random(256);
+          end;
+          WritArea41 := -1;
+          for WritArea38 := Ofs(Temp18.v) to Ofs(Temp20.v) do
+          begin
+            WritArea41 := UpdateCrc32(Mem[Seg(Temp20.v): WritArea38], WritArea41);
+          end;
+          if (WritArea41<>Temp21.v) or (Temp22.v <> 0) then
+          begin
+            FillChar(Value6, 1001, 0);                                { Initialise the work area. }
+            TermKeysUpdateTermKeys8('Error in TERMINAT.DAT', 1);
+            ColoSeleUpdateColoSele28;
+            Exit;
+          end;
+        end;
+        ColoSeleUpdateColoSele10(26, 7, 75, 7, 7);
+        ColoSeleUpdateColoSele10(26, 9, 75, 9, 7);
+        ColoSeleUpdateColoSele10(26, 11, 75, 11, 7);
+        ColoSeleUpdateColoSele10(26, 13, 75, 13, 7);
+        ColoSeleUpdateColoSele10(26, 15, 75, 15, 7);
+        CostArea99 := 7;
+        ColoSeleUpdateColoSele14(26, 7, StriMessClearStriMess(Temp23.v, 50));
+        ColoSeleUpdateColoSele14(26, 9, StriMessClearStriMess(Temp24.v, 50));
+        ColoSeleUpdateColoSele14(26, 11, StriMessClearStriMess(Temp25.v, 50));
+        ColoSeleUpdateColoSele14(26, 13, StriMessClearStriMess(Temp26.v, 50));
+        ColoSeleUpdateColoSele14(26, 15, StriMessClearStriMess(Temp27.v, 50));
+        FillChar(Value7, 21, 0);                                      { Initialise the work area. }
+        FillChar(Value5, 6, 0);
+        Value8 := 0;
+        LastKey := 0;
+        Value22 := 1;
+        repeat
+          FidoArea2 := 1;
+          case Value22 of
+            1:
+              begin
+                { Check the keyboard input. }
+                LastKey := DosUti26GetDosUti2611(26, 7, 7, 112, 50, Temp28.v, AllCharsView);
+              end;
+            2:
+              begin
+                LastKey := DosUti26GetDosUti2611(26, 9, 7, 112, 50, Temp29.v, AllCharsView);
+              end;
+            3:
+              begin
+                LastKey := DosUti26GetDosUti2611(26, 11, 7, 112, 50, Temp30.v, AllCharsView);
+              end;
+            4:
+              begin
+                { Check the keyboard input. }
+                LastKey := DosUti26GetDosUti2611(26, 13, 7, 112, 50, Temp31.v, AllCharsView);
+              end;
+            5:
+              begin
+                LastKey := DosUti26GetDosUti2611(26, 15, 7, 112, 50, Temp32.v, AllCharsView);
+                WritArea38 := 0;
+                for SetuArea9 := 1 to Temp33.v do
+                begin
+                  if Temp34.v[SetuArea9] in [48..57] then
+                  begin
+                    Inc(WritArea38);
+                  end;
+                end;
+                if WritArea38 < 7 then
+                begin
+                  TermKeysUpdateTermKeys7('Please, we need your complete phonenumber for voice verification!');
+                  UpdateDosUti28(500);
+                  ColoSeleUpdateColoSele28;
+                  Temp33.v := 0;
+                  Value22 := 5;
+                  DosUti26UpdateDosUti2610;
+                end;
+              end;
+            6:
+              begin
+                Temp35 := StriMessGetStriMess12(Temp3, [32]);
+                { Check the keyboard input. }
+                LastKey := DosUti26GetDosUti2611(38, 18, 7, 112, 20, Temp35, [32, 48..57]);
+                Temp35 := Copy(StriMessGetStriMess12(Temp3, [32]), 1, 16);
+                ColoSeleUpdateColoSele16(38, 18, InfoArea8, ClearStriMess(32, 20));
+                if Value7 <> 0 then
+                begin
+                  CostArea99 := 7;
+                  case Temp36.v of
+                    51:
+                      begin
+                        ColoSeleUpdateColoSele14(38, 18, Copy(Temp3, 1, 4)+' '+Copy(Temp3, 5, 6)+' '+Copy(Temp3, 11, 5));
+                      end;
+                    52, 53:
+                      begin
+                        if Value7 = 13 then
+                        begin
+                          ColoSeleUpdateColoSele14(38, 18, Copy(Temp3, 1, 4)+' '+Copy(Temp3, 5, 3)+' '+Copy(Temp3, 8, 3)+
+  ' '+Copy(Temp3, 11, 3));
+                        end
+                        else
+                        begin
+                          ColoSeleUpdateColoSele14(38, 18, Copy(Temp3, 1, 4)+' '+Copy(Temp3, 5, 4)+' '+Copy(Temp3, 9, 4)+
+  ' '+Copy(Temp3, 13, 4));
+                        end;
+                      end;
+                  else
+                    ColoSeleUpdateColoSele16(38, 18, 7, Temp3);
+                  end;
+                end;
+                if (Value7 <> 0) and not (Temp36.v in [51..53]) then
+                begin
+                  TermKeysUpdateTermKeys7('Only VISA, MasterCard, Eurocard, Access, AMEX accepted!');
+                  UpdateDosUti28(500);
+                  ColoSeleUpdateColoSele28;
+                  Value7 := 0;
+                  ColoSeleUpdateColoSele14(38, 18, '    ');
+                  Value22 := 6;
+                  DosUti26UpdateDosUti2610;
+                end;
+              end;
+            7:
+              begin
+                { Check the keyboard input. }
+                LastKey := DosUti26GetDosUti2611(68, 18, 7, 112, 2, Temp14, [48..57]);
+                FidoMailClearClose;
+              end;
+            8:
+              begin
+                LastKey := DosUti26GetDosUti2611(71, 18, 7, 112, 2, Temp15.v, [48..57]);
+                FidoMailClearClose;
+              end;
+            9:
+              begin
+                { Check the keyboard input. }
+                LastKey := DosUti26GetDosUti2611(26, 21, 7, 112, 44, Temp37, [0..255]);
+              end;
+          end;
+          if LastKey = 315 then
+          begin
+            ReportDialogsList('REGISTER\ELECTRON.REG', 0);
+            LastKey := 0;
+          end;
+          WritArea38 := Value7;
+          if (Value22 = 9) and (Value8 <> 0) and (LastKey = 13) then
+          begin
+            if (Temp38.v = 0) or (Temp39.v = 0) or (Temp40.v = 0) or (Temp41.v =
+0) or (Temp33.v = 0) or (Value5 = 0) or (Temp13.v = 0) or (Value8 = 0) then
+            begin
+              TermKeysUpdateTermKeys8('All fields MUST be completed correctly', 1);
+            end
+            else if (WritArea38 <> 13) and (WritArea38 <> 15) and (WritArea38 <> 16) then
+            begin
+              UpdateNumber;
+            end
+            else if (Temp36.v = 53) and (WritArea38 <> 16) then
+            begin
+              UpdateNumber;
+            end
+            else if (Temp36.v = 51) and (WritArea38 <> 15) then
+            begin
+              UpdateNumber;
+            end
+            else if DialogsGetDialogs11('Is this REALLY correct ?', 0, 0) <> 0 then
+            begin
+              LastKey := 65535;                                       { Check the keyboard input. }
+            end
+            else if LastKey <> 27 then
+            begin
+              LastKey := 0;
+            end;
+          end;
+          if (LastKey = 328) or (LastKey = 271) then
+          begin
+            Dec(Value22);
+          end
+          else if (LastKey = 336) or (LastKey = 9) or (LastKey = 13) then
+          begin
+            Inc(Value22);
+          end;
+          if Value22 > 9 then
+          begin
+            Value22 := 1;
+          end
+          else if Value22 < 1 then
+          begin
+            Value22 := 9;
+          end;
+          if LastKey = 65535 then                                     { Check the keyboard input. }
+          begin
+            WriteDial(Temp42, 0, 1);
+          end;
+        until (LastKey = 27) or (LastKey >= 65534) or (FileArea47 <> 0);
+        Randomize;
+        Temp17.v := Random(30000);
+        Temp21.v := -1;
+        for WritArea38 := Ofs(Temp18.v) to Ofs(Temp20.v) do
+        begin
+          Temp21.v := UpdateCrc32(Mem[Seg(Temp20.v): WritArea38], Temp21.v);
+        end;
+        RandSeed := Temp17.v;
+        for WritArea38 := Ofs(Temp18.v) to Ofs(Temp19.v) do
+        begin
+          Mem[Seg(Temp20.v): WritArea38] := Mem[Seg(Temp20.v): WritArea38] xor Random(256);
+        end;
+        Rewrite(Temp2, 1001);                                         { Start a new file. }
+        Write(Temp16, Value6);
+        Close(Temp2);
+        KeysArea22 := IOResult;
+        FidoArea2 := 0;
+        ColoSeleUpdateColoSele28;
+        if (LastKey <> 65534) and (LastKey <> 27) then
+        begin
           LastKey := 0;
         end;
       end;
     end;
-  begin
-    if NodeFlag7>0 then begin
-      Val12 := ShowNodeList;
-      if Val12<>0 then begin
-        OpenWindow(1, 1, ScreenCols, ScreenRows - 1, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Point system ');
-        UserFlag51 := SetuFlag34;
-        if (POctetAt20(FidoTotal)^.v[Val12].v)<>0 then begin
-          {$I+}writeln(output, ' Manual'); {$I-}
-        end else begin
-          {$I+}write(output, ' '+FormatTermUtil3(PFieldAt0(FidoTotal)^[Val12].v)); {$I-}
-          FidoArea5Value := 0;
-          if (RunNodeList3(FidoArea5, InfoFlag90View, InfoArea192, InfoArea193, FidoArea3, 0, LongStr(PWordAt2(
-FidoTotal)^.v[Val12].v)+'/'+LongStr(PWordAt4(FidoTotal)^.v[Val12].v), PWordAt0(FidoTotal)^[Val12].v))<>0 then begin
-            {$I+}writeln(output, ', '+NodeFlag11View+', '+FidoArea3); {$I-}
-            {$I+}writeln(output, ' Number: '''+NodeArea2+''', Password: '''+InfoArea192+''''); {$I-}
-            {$I+}write(output, ' Dial: '''+FidoArea5+''' + '''+InfoFlag90View+''' + '''+ModeArea+''''); {$I-}
-          end;
-          {$I+}writeln(output); {$I-}
-          {$I+}write(output, ' Country guess: '); {$I-}
-          FileNum19 := 1;
-          while (NodeArea2Value>FileNum19) and (NodeArea2Buffer[FileNum19]<>45) do begin
-            inc(FileNum19);
-          end;
-          if ((POctetAt77(DialTotal)^.v)=6) and (FileNum19<5) then begin
-            {$I+}writeln(output, GetCountry5(word(LeadingNumber(copy(NodeArea2, 1, FileNum19 - 1))))); {$I-}
-          end else begin
-            {$I+}writeln(output, GetCountry5(InfoNum7)); {$I-}
-          end;
-        end;
-        WriteColourAt(9, 6, FileFlag16, 'Size  Filename');
-        SetWindow(2, 8, ScreenCols - 1, ScreenRows - 2);
-        MoveCursor(1, 1);
-        if copy(PText20At8(FidoTotal)^.v[Val12], 2, 2)='UT' then begin
-          UserFlag51 := SetuFlag33;
-          findfirst(NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12], 32, SearchRec(
-ConfBuf9View));
-          {$I+}writeln(output, StrUtilCopyText3(HostTotal, 12)+'  '+NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+
-  PText20At8(
-FidoTotal)^.v[Val12]); {$I-}
-          FileNum19 := ShowDialogs2('Inspect file', 'PKTVIEW', 'External viewer', 'Countries', 0, 1);
-          if FileNum19=1 then begin
-            if TermUtilFindFile('PKTVIEW.EXE')<>0 then begin
-              ImpoFlag7Text := UtilFlag6View;
-            end else begin
-              ImpoFlag7Text := ProgFlagView;
-            end;
-            if (WindFlag13=0) or ((SetuFlag31=15) and (SetuFlag32=112)) then begin
-              UIFlag45Text := ' M';
-            end else begin
-              UIFlag45 := 0;
-            end;
-            RunExternalProgram(ImpoFlag7Text+'PKTVIEW.EXE', NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+
-  PText20At8(
-FidoTotal)^.v[Val12]+UIFlag45Text, 1, 0, 0);
-          end else begin
-            if FileNum19=2 then begin
-              if (ReportDialogsList(NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(
-  FidoTotal)^.v[Val12]))<>0 then
-begin
-              end;
-            end else begin
-              if FileNum19=3 then begin
-                RunDialogs2;
-              end;
-            end;
-          end;
-        end else begin
-          UserFlag51 := SetuFlag33;
-          if (POctetAt20(FidoTotal)^.v[Val12].v)<>0 then begin
-            UIFlag45Text := NodeListExpandPath(FidoNum2)+'MANUMAIL.'+PText20At8(FidoTotal)^.v[Val12];
-          end else begin
-            UIFlag45Text := NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12];
-          end;
-          findfirst(UIFlag45Text, 32, SearchRec(ConfBuf9View));         { Start the directory search. }
-          {$I+}writeln(output, StrUtilCopyText3(HostTotal, 12)+'  '+UIFlag45Text); {$I-}
-          UserFlag51 := SetuFlag34;
-          assign(FidoStream, UIFlag45Text);
-          reset(FidoStream);
-          if ioresult=0 then begin
-            LastKey := 0;
-            Val41 := 0;
-            while ((byte(eof(FidoStream)))=0) and (LastKey=0) do begin
-              readln(FidoStream, ImpoFlag7Text);
-              if (POctetAt19(FidoTotal)^.v[Val12].v)=2 then begin
-                writeln(output, '              '+ImpoFlag7Text);
-                inc(Val41);
-                FidoMailFindFilePassword;
-              end else begin
-                SetuNum5 := 0;
-                if FidoFlag24=35 then begin
-                  SetuNum5 := 1;
-                end else begin
-                  if FidoFlag24=94 then begin
-                    SetuNum5 := 2;
-                  end;
-                end;
-                if SetuNum5>0 then begin
-                  delete(ImpoFlag7Text, 1, 1);
-                end;
-                findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));  { Start the directory search. }
-                while DosStatus=0 do begin
-                  write(output, StrUtilCopyText3(HostTotal, 12)+'  '+AddBackslash(StrCaseCopyText5(ImpoFlag7Text))+
-  FidoFlag27Text+' ');
-                  if SetuNum5=1 then begin
-                    writeln(output, '(Truncate)');
-                  end else begin
-                    if SetuNum5=2 then begin
-                      writeln(output, '(Delete)');
-                    end else begin
-                      writeln(output);
-                    end;
-                  end;
-                  findnext(SearchRec(ConfBuf9View));
-                  inc(Val41);
-                  FidoMailFindFilePassword;
-                end;
-              end;
-            end;
-            close(FidoStream);
-            FidoNum3 := ioresult;
-            if (POctetAt19(FidoTotal)^.v[Val12].v)<>2 then begin
-              UserFlag51 := FileFlag16;
-              {$I+}writeln(output, StrUtilCopyText3(PLongAt14(FidoTotal)^.v[Val12].v, 12)+'  Total'); {$I-}
-            end;
-            LastKey := ReadKeyCode;
-            FileNum19 := ShowDialogs2('Inspect file', 'Edit file', 'Countries', 'Exit', 0, 1);
-            if FileNum19=2 then begin
-              RunDialogs2;
-            end else begin
-              if FileNum19=1 then begin
-                assign(FidoStream, UIFlag45Text);
-                assign(FidoArea2File, copy(UIFlag45Text, 1, UIFlag45 - 1)+'$');
-                reset(FidoStream);
-                rewrite(FidoArea2File);
-                writeln(FidoArea2File, '% Terminate notes');
-                if (POctetAt19(FidoTotal)^.v[Val12].v)=2 then begin
-                  writeln(FidoArea2File, '% If the file requires a password: SECRET.ARJ !password');
-                end else begin
-                  writeln(FidoArea2File,
-'% A ''^''/''#'' before the filename means delete/zero file after it has been sent');
-                end;
-                writeln(FidoArea2File, '% All blank lines and lines starting with a ''%'' is removed');
-                writeln(FidoArea2File, chr(37));
-                while (byte(eof(FidoStream)))=0 do begin
-                  readln(FidoStream, Temp11);
-                  writeln(FidoArea2File, Temp11);
-                end;
-                close(FidoStream);
-                close(FidoArea2File);
-                erase(FidoStreamView);
-                rename(FidoArea2, UIFlag45Text);
-                FidoNum3 := ioresult;
-                if ReportDialogsEditor(UIFlag45Text)<>0 then begin
-                end;
-                DialogsAssignFile(UIFlag45Text, 37);
-              end;
-            end;
-          end else begin
-            UserFlag51 := FileFlag16 or 128;
-            {$I+}writeln(output, ' Could not open file'); {$I-}
-            LastKey := ReadKeyCode;
-          end;
-        end;
-        ScanWinPick2;
-        CloseWindow;
-        RunNodeList2(1);
-      end;
-    end else begin
-      ShowErrorMessage('Nothing in outbound', 1);
-    end;
   end;
-  { Allocate the work area. }
-  procedure FidoMailReadBlockMessage;
-  var
-    Buf206: array[1..128] of byte;
-    Temp12: file absolute Buf206;
-    Buf207: array[1..4] of byte;
-    Addr: pointer absolute Buf207;
-    Buf208: array[1..2] of byte;
-    Num9: word absolute Buf208;
-    Buf209: array[1..2] of byte;
-    Num10: word absolute Buf209;
-    Buf210: array[1..2] of byte;
-    Num11: word absolute Buf210;
-    Buf211: array[1..2] of byte;
-    Num12: word absolute Buf211;
-    Buf212: array[1..6] of byte;
-    Num13: word absolute Buf212;
-    Buf213: array[1..2] of byte;
-    Num14: word absolute Buf213;
-    Buf214: array[1..2] of byte;
-    Num15: word absolute Buf214;
-    Buf215: array[1..2] of byte;
-    Num16: word absolute Buf215;
-    Buf216: array[1..2] of byte;
-    Num17: word absolute Buf216;
-    Val48: byte;
-    Val49: byte absolute Val48;
-    Buf217: array[1..3] of byte;
-    Num18: word absolute Buf217;
-    Buf218: array[1..4] of byte;
-    Num19: word absolute Buf218;
-    Buf219: array[1..2] of byte;
-    Num20: word absolute Buf219;
-    Buf220: array[1..8] of byte;
-    Val50: byte absolute Buf220;
-    Val51: byte;
-    Val52: byte absolute Val51;
-    Val53: byte;
-    Val54: byte absolute Val53;
-    Buf221: array[1..2] of byte;
-    Num21: word absolute Buf221;
-    Buf222: array[1..2] of byte;
-    Num22: word absolute Buf222;
-    Buf223: array[1..2] of byte;
-    Num23: word absolute Buf223;
-    Buf224: array[1..2] of byte;
-    Num24: word absolute Buf224;
-    Buf225: array[1..2] of byte;
-    Num25: word absolute Buf225;
-    Buf226: array[1..2] of byte;
-    Num26: word absolute Buf226;
-    Buf227: array[1..2] of byte;
-    Num27: word absolute Buf227;
-    Buf228: array[1..2] of byte;
-    Num28: word absolute Buf228;
-    Buf229: array[1..2] of byte;
-    Num29: word absolute Buf229;
-    Buf230: array[1..2] of byte;
-    Num30: word absolute Buf230;
-    Buf231: array[1..2] of byte;
-    Num31: word absolute Buf231;
-    Buf195: array[1..2] of byte;
-    Val55: byte absolute Buf195;
-    Num7: word absolute Buf195;
-    Buf232: array[1..20] of byte;
-    Val56: byte absolute Buf232;
-    Buf233: array[1..4] of byte;
-    Num32: word absolute Buf233;
-    Buf234: array[1..2] of byte;
-    Num33: word absolute Buf234;
-    Buf235: array[1..2] of byte;
-    Num34: word absolute Buf235;
-    Buf236: array[1..2] of byte;
-    Num35: word absolute Buf236;
-    Buf237: array[1..2] of byte;
-    Num36: word absolute Buf237;
-    Buf238: array[1..2] of byte;
-    Val57: byte absolute Buf238;
-    Num37: word absolute Buf238;
-    Buf239: array[1..254] of byte;
-    Val58: byte;
-    Val59: byte absolute Val58;
-    Val60: byte;
-    Val61: byte absolute Val60;
-    Temp13: string absolute Val60;
-    Buf240: array[1..2] of byte;
-    Val62: byte absolute Buf240;
-    Buf241: array[1..4] of byte;
-    Temp14: TStr5 absolute Buf241;
-    Buf242: array[1..2] of byte;
-    Num38: word absolute Buf242;
-    Buf243: array[1..6] of byte;
-    Temp15: TByteArray8 absolute Buf243;
-    Buf244: array[1..62] of byte;
-    Val63: byte absolute Buf244;
+
+  {$F+}
+  procedure UpdateLine;
   begin
-    if memavail<32000 then begin
-      ShowErrorMessage('Need more memory', 1);
-    end else begin
-      Val63 := 0;
-      UserFlag := 1;
-      SetuNum5 := ShowTermUtil2(FidoArea, 'Node or searchstring', 25, AllCharsView);
-      ImpoFlag7Text := FidoArea;
-      UserFlag := 0;
-      FidoArea3Value := 0;
-      if (SetuNum5<>27) and (ImpoFlag7<>0) and ((RunNodeList3(FidoArea5, InfoFlag90View, InfoArea192, InfoArea193,
-  FidoArea3, 0,
-ImpoFlag7Text, Slot44[FidoFlag13].v)<>0) or (ConfirmChoice('System not found, continue anyway', 0, 0)<>0)) then begin
-        TermUtilClearBuffer2(InfoArea193, FidoFlag28);
-        if FidoArea3Value=0 then begin
-          FidoArea3 := 'Sysop';
-        end;
-        SetuNum5 := ShowTermUtil2(FidoArea3, 'To: ('+NodeFlag11View+', '+FormatTermUtil3(FidoFlag28View)+')', 70,
-  AllCharsView);
-        FidoArea3 := copy(FidoArea3, 1, 35);
-        if (SetuNum5=27) or (FidoArea3Value=0) then begin
-        end else begin
-          ImpoFlag7 := 0;
-          if FidoFlag8=0 then begin
-            UIFlag45Text := 'Subject: (No pkt password)';
-          end else begin
-            UIFlag45Text := 'Subject: (Pkt password: '+FidoFlag8View+')';
-          end;
-          SetuNum5 := ShowTermUtil2(ImpoFlag7Text, UIFlag45Text, 70, AllCharsView);
-          if (SetuNum5=27) or (ImpoFlag7=0) then begin
-          end else begin
-            assign(FidoStream, 'TERMINAT.MSG');
-            rewrite(FidoStream);
-            {$I+}writeln(FidoStream, 'Hi '+WordAt(FidoArea3, 1)); {$I-}
-            {$I+}writeln(FidoStream, #13#10#13#10#13#10+UserBuf5Buffer[FidoFlag13]); {$I-}
-            close(FidoStream);
-            assign(Temp12, 'TERMINAT.MSG');
-            reset(Temp12, 1);
-            CallTotal3 := filesize(Temp12);
-            close(Temp12);
-            FidoNum3 := ioresult;
-            if ReportDialogsEditor('TERMINAT.MSG')=0 then begin
-              exit;
-            end;
-            reset(Temp12, 1);
-            Num11 := filesize(Temp12);
-            FidoNum3 := ioresult;
-            if Num11=CallTotal3 then begin
-              close(Temp12);
-              FidoNum3 := ioresult;
-            end else begin
-              if Num11>16384 then begin
-                Num11 := 16384;
-                ShowErrorMessage('Message was bigger than 16k, cutting of the rest', 1);
-              end;
-              getmem(Addr, Num11);                                      { Allocate the work area. }
-              {$I+}blockread(Temp12, Addr^, Num11, Num12); {$I-}
-              close(Temp12);
-              FidoNum3 := ioresult;
-              fillchar(Temp13, 256, 0);
-              fillchar(Val55, 58, 0);
-              gettime(Num27, Num26, Num25, Num10);
-              getdate(Num30, Num29, Num28, Num9);
-              assign(Temp12, NodeListExpandPath2(FidoFlag28View)+'CUT');
-              Temp15 := FidoFlag28View;
-              if FidoNum6<>0 then begin
-                Num38 := 0;
-                if (ShowDialogs('Where do you want the message routed to        ', 'His/hers Boss : '+FormatTermUtil3(
-Temp15), 'Directly to   : '+FormatTermUtil3(FidoFlag28View), 1, 1))=1 then begin
-                  assign(Temp12, NodeListExpandPath2(Temp15)+'CUT');
-                end else begin
-                  Temp15 := FidoFlag28View;
-                end;
-              end;
-              findfirst(NodeListExpandPath3(FidoFlag28View)+'*.*', 32, SearchRec(ConfBuf9View));
-              if DosStatus=3 then begin
-                MakeDirectories(NodeListExpandPath3(FidoFlag28View));
-              end;
-              reset(Temp12, 1);
-              if ioresult<>0 then begin
-                rewrite(Temp12, 1);
-                if ioresult<>0 then begin
-                  ShowErrorMessage('Could not write message in outbound', 1);
-                  freemem(Addr, Num11);                                 { Return the work area to the heap. }
-                  exit;
-                end;
-                Num7 := Slot46[FidoFlag13].v;
-                Num31 := FidoNum5;
-                if ConfTotal5<65535 then begin
-                  Num24 := ConfTotal5Word;
-                end;
-                Num23 := 2;
-                Num22 := Slot45[FidoFlag13].v;
-                Num21 := FidoNum4;
-                Val54 := 255;
-                Val52 := word(LeadingNumber(copy(UtilArea, 1, 1)));
-                Num20 := Slot44[FidoFlag13].v;
-                Num19 := FidoFlag28Word;
-                Val49 := word(LeadingNumber(copy(UtilArea, 3, 2)));
-                Num18 := 256;
-                Num17 := 1;
-                Num16 := Num20;
-                Num15 := Num19;
-                Num14 := Slot47[FidoFlag13].v;
-                Num13 := FidoNum6;
-                if FidoFlag8<>0 then begin
-                  move(FidoFlag9, Val50, FidoFlag8);
-                end;
-                {$I+}blockwrite(Temp12, Val55, 58, Num12); {$I-}
-              end else begin
-                if (FileLength(NodeListExpandPath2(Temp15)+'CUT'))>58 then begin
-                  {$I+}seek(Temp12, filesize(Temp12) - 2); {$I-}
-                end else begin
-                  {$I+}seek(Temp12, filesize(Temp12)); {$I-}
-                end;
-              end;
-              Num37 := 2;
-              Num36 := Slot46[FidoFlag13].v;
-              Num35 := FidoNum5;
-              Num34 := Slot45[FidoFlag13].v;
-              Num33 := FidoNum4;
-              Temp13 := ZeroPad(Num28, 2)+' '+MonthAbbrevBuffer[Num29]+' '+LongStr(Num30 mod 100)+'  '+ZeroPad(
-Num27, 2)+':'+ZeroPad(Num26, 2)+':'+ZeroPad(Num25, 2)+#0;
-              move(Val59, Val56, 20);
-              Num32 := 4;
-              {$I+}blockwrite(Temp12, Val57, 34, Num12); {$I-}
-              Temp13 := FidoArea3+#0;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              Temp13 := UserBuf5Buffer[FidoFlag13]+#0;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              Temp13 := ImpoFlag7Text+#0;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              FileNum19 := FidoNum6;
-              FidoNum6 := 0;
-              ImpoFlag7Text := FormatTermUtil3(FidoFlag28View);
-              FidoFlag28View := Slot21[FidoFlag13].v;
-              FidoNum6 := 0;
-              ImpoFlag7Text := ImpoFlag7Text+' '+FormatTermUtil3(FidoFlag28View);
-              Temp13 := #1'INTL '+ImpoFlag7Text+#13#10;
-              FidoNum6 := FileNum19;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              if Slot47[FidoFlag13].v<>0 then begin
-                Temp13 := #1'FMPT '+LongStr(Slot47[FidoFlag13].v)+#13#10;
-                {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              end;
-              if FidoNum6<>0 then begin
-                Temp13 := #1'TOPT '+LongStr(FidoNum6)+#13#10;
-                {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              end;
-              Temp14 := copy(UtilArea, 1, 4);
-              if copy(Temp14, 3, 2)='00' then begin
-                delete(Temp14, 2, 3);
-              end else begin
-                if Val62=48 then begin
-                  delete(Temp14, 4, 1);
-                end;
-              end;
-              Temp13 := #1'PID TER '+Temp14;
-              if StarFlag16=7 then begin
-                Temp13 := Temp13+' +'+TrimRight(RegistrationLine(1, 1))+#13#10;
-              end else begin
-                Temp13 := Temp13+' -'+GetStrUtil13(FidoBuf3View, 666)+#13#10;
-              end;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              {$I+}blockwrite(Temp12, Addr^, Num11, Num12); {$I-}
-              Temp13 := #13#10+GetStrUtil14('Ωoöî'#22#6'('#255'‘%NâÄ', 25690, -1161950294)+' '+UtilArea+#0;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              Temp13 := #0#0;
-              {$I+}blockwrite(Temp12, Val59, Val61, Num12); {$I-}
-              {$I+}close(Temp12); {$I-}
-              freemem(Addr, Num11);                                     { Return the work area to the heap. }
-              RunNodeList2(1);
-              if (Val63<>0) and (FidoFlag7=0) and (ConfirmChoice('Call system now ?', 0, 1)<>0) then begin
-                FidoMailAllocBufferDevice(FidoArea5, InfoFlag90View, InfoArea192, 0, 1, 0);
-              end;
-            end;
-          end;
-        end;
-      end;
-    end;
-  end;
-  { Run fido mail. }
-  procedure RunFidoMail5;
-  var
-    Val11: byte;
-    Val12: byte absolute Val11;
-    Val40: byte;
-    Val41: byte absolute Val40;
-    Buf205: array[1..256] of byte;
-    Temp11: string absolute Buf205;
-    Arg4: array[1..10] of byte;
-    { Confirm Change destination for. }
-    function FidoMailReadBlockStatus(TCharArray1: TStr79; Temp16: TStr79): byte;
-    var
-      Buf245: array[1..128] of byte;
-      Temp17: file absolute Buf245;
-      Buf246: array[1..128] of byte;
-      Temp18: file absolute Buf246;
-      Buf247: array[1..4] of byte;
-      Num39: word absolute Buf247;
-    begin
-      FidoMailReadBlockStatus := 0;
-      findfirst(Temp16, 32, SearchRec(ConfBuf9View));
-      if DosStatus=0 then begin
-        FidoMailReadBlockStatus := 1;
-        if copy(Temp16, (TOctetView15(Temp16).v) - 1, 2)='UT' then begin
-          if ConfirmChoice('Merge bundles ?', 0, 1)<>0 then begin
-            assign(Temp17, Temp16);
-            assign(Temp18, TCharArray1);
-            reset(Temp17, 1);
-            reset(Temp18, 1);
-            seek(Temp17, filesize(Temp17) - 2);
-            seek(Temp18, 58);
-            repeat
-              blockread(Temp18, UIFlag40, 4096, Num39);
-              blockwrite(Temp17, UIFlag40, Num39);
-            until Num39<>4096;
-            close(Temp17);
-            close(Temp18);
-            erase(Temp18);
-            FidoNum3 := ioresult;
-          end;
-        end else begin
-          if ConfirmChoice('Mail allready exist for this node, append to end of that ?', 0, 1)<>0 then begin
-            assign(FidoStream, Temp16);
-            append(FidoStream);
-            FidoNum3 := ioresult;
-            if FidoNum3=0 then begin
-              assign(FidoArea2File, TCharArray1);
-              reset(FidoArea2File);
-              if ioresult=0 then begin
-                while (byte(eof(FidoArea2File)))=0 do begin
-                  readln(FidoArea2File, Temp11);
-                  writeln(FidoStream, Temp11);
-                end;
-                close(FidoArea2File);
-                erase(FidoArea2);
-              end;
-              close(FidoStream);
-              FidoNum3 := ioresult;
-            end else begin
-              ShowErrorMessage('Could not append : '+FormatDialogsError(FidoNum3), 1);
-            end;
-          end;
-        end;
-      end;
-    end;
-  begin
-    if NodeFlag7<>0 then begin
-      Val12 := ShowNodeList;
-      if Val12<>0 then begin
-        Val41 := 0;
-        if (POctetAt19(FidoTotal)^.v[Val12].v)=2 then begin
-          Val41 := 2;
-        end else begin
-          Val41 := ShowDialogs('Change outbound mail for '+FormatTermUtil3(PFieldAt0(FidoTotal)^[Val12].v),
-  'Change status',
-'Change destination', 0, 1);
-        end;
-        if Val41<>0 then begin
-          case Val41 of
-            1: begin
-              if (PField3(FidoTotal)^.v[Val12].v)=85 then begin
-                UIFlag45Text := 'UT';
-              end else begin
-                UIFlag45Text := 'LO';
-              end;
-              if (PField2(FidoTotal)^.v[Val12].v)=67 then begin
-                FileNum19 := 2;
-              end else begin
-                FileNum19 := 1;
-              end;
-              FileNum19 := ShowDialogs('Change status to what ?            ', 'Crash (.C'+UIFlag45Text+
-  ' = Send mail/files)',
-'Hold  (.H'+UIFlag45Text+' = Do not send mail/files)', 0, FileNum19Value);
-              if FileNum19<>0 then begin
-                ImpoFlag7Text := NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v);
-                if FileNum19=1 then begin
-                  ImpoFlag7Text := ImpoFlag7Text+'C'+UIFlag45Text;
-                end else begin
-                  ImpoFlag7Text := ImpoFlag7Text+'H'+UIFlag45Text;
-                end;
-                if (FidoMailReadBlockStatus(NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(
-  FidoTotal)^.v[Val12],
-ImpoFlag7Text))=0 then begin
-                  assign(FidoStream, NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(FidoTotal)^.v[Val12]);
-                  rename(FidoStreamView, ImpoFlag7Text);
-                  FidoNum3 := ioresult;
-                  if FidoNum3<>0 then begin
-                    ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
-                  end;
-                end;
-              end;
-            end;
-            2: begin
-              if ((POctetAt19(FidoTotal)^.v[Val12].v)=2) and ((ConfirmChoice('Change destination for '+FormatTermUtil3(
-PFieldAt0(FidoTotal)^[Val12].v), 0, 1))=0) then begin
-                exit;
-              end;
-              FidoArea5Value := 0;
-              FidoFlag23 := RunNodeList3(FidoArea5, InfoFlag90View, InfoArea192, InfoArea193, FidoArea3, 0, '',
-  Slot44[FidoFlag13].v);
-              TermUtilClearBuffer2(WordAt(InfoArea193, 1), FidoFlag28);
-              if ((PWordAt0(FidoTotal)^[Val12].v)<>FidoFlag28Word) or ((PWordAt2(FidoTotal)^.v[Val12].v)<>FidoNum4) or ((
-PWordAt4(FidoTotal)^.v[Val12].v)<>FidoNum5) or ((PWordAt6(FidoTotal)^.v[Val12].v)<>FidoNum6) or (FidoFlag7<>0) then begin
-                if (FidoFlag23=0) and (GetTermUtil6(FidoFlag28View)=0) then begin
-                  FidoFlag23 := ConfirmChoice('Change anyway to '+FormatTermUtil3(FidoFlag28View)+' ?', 0, 0);
-                end;
-                if FidoFlag23<>0 then begin
-                  if FidoFlag7<>0 then begin
-                    ImpoFlag7Text := 'MANUMAIL.'+PText20At8(FidoTotal)^.v[Val12];
-                    FidoFlag28Word := FidoNum2;
-                  end else begin
-                    ImpoFlag7Text := HexWord(FidoNum4)+HexWord(FidoNum5)+'.'+PText20At8(FidoTotal)^.v[Val12];
-                  end;
-                  if (FidoMailReadBlockStatus(NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(
-  FidoTotal)^.v[Val12],
-NodeListExpandPath3(FidoFlag28View)+ImpoFlag7Text))=0 then begin
-                    findfirst(NodeListExpandPath(FidoFlag28Word)+'*.*', 32, SearchRec(ConfBuf9View));
-                    if DosStatus=3 then begin
-                      MakeDirectories(NodeListExpandPath(FidoFlag28Word));
-                    end;
-                    assign(ImpoArea5, NodeListExpandPath2(PFieldAt0(FidoTotal)^[Val12].v)+PText20At8(
-  FidoTotal)^.v[Val12]);
-                    rename(ImpoArea5, NodeListExpandPath(FidoFlag28Word)+ImpoFlag7Text);
-                    FidoNum3 := ioresult;
-                    if FidoNum3<>0 then begin
-                      ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
-                    end;
-                  end;
-                end;
-              end;
-            end;
-          end;
-          RunNodeList2(1);
-        end;
-      end;
-    end;
-  end;
-  { Write the text in the active window. }
-  procedure DrawFidoMail;
-  begin
-    UserFlag51 := SetuFlag31;
-    WriteAt(23, 0, RepeatChar(PhonFlag6, 40));
-    ImpoFlag7Text := FormatTermUtil3(Slot21[FidoFlag13].v);
-    WriteAt(23, 0, chr(HelpFlag3)+' Outbound '+ImpoFlag7Text+' '+chr(HelpFlag2));
-    ColourRect(24, 0, ImpoFlag7 + 34, 0, FileFlag16);
-  end;
-  { Mark the start of the interval. }
-  procedure DrawFidoMailDial(Val16: byte);
-  var
-    Buf239: array[1..8] of byte;
-    Val64: byte;
-    Buf248: array[0..1] of byte absolute Val64;
-    Val65: byte absolute Val64;
-    Val66: byte;
-    Val67: byte absolute Val66;
-    Val68: byte;
-    Val69: byte absolute Val68;
-    Val70: byte;
-    Val71: byte absolute Val70;
-    Val72: byte;
-    Val73: byte absolute Val72;
-    Buf249: array[1..3] of byte;
-    Num40: word absolute Buf249;
-    Val74: byte;
-    Val75: byte absolute Val74;
-  begin
-    Val73 := 0;
-    for FileNum19 := 1 to 8 do begin
-      if Slot121[FileNum19].v<>0 then begin
-        Buf248[FileNum19] := Slot96[FileNum19].v;
-      end else begin
-        Buf248[FileNum19] := 0;
-      end;
-    end;
-    Val75 := 8;
-    while (Buf248[Val75]=0) and (Val75>1) do begin
-      dec(Val75);
-    end;
-    Val65 := 0;
-    Val67 := FidoFlag14;
-    FidoFlag14 := 1;
-    Val69 := 0;
-    repeat
-      if (Val65>0) and (Val71<>0) and (((Val69 + 1)<Val67) or (Val67=0)) then begin
-        if Val65=Val75 then begin
-          Num40 := DialNum10;
-        end else begin
-          Num40 := FidoNum;
-        end;
-        ShowTermUtil('Dial next system in    ');
-        StartClock(8);                                                  { Mark the start of the interval. }
-        while (Num40>ElapsedSecs(8)) and (KeyReady=0) do begin
-          WriteAt(23, 2, NumberField(Num40 - ElapsedSecs(8), 3));
-        end;
-        if KeyReady<>0 then begin
-          LastKey := ReadKeyCode;
-        end;
-        CloseWindow;
-      end;
-      inc(Val65);
-      while (Val65<9) and ((Slot96[Val65].v=0) or (Slot121[Val65].v=0)) do begin
-        inc(Val65);
-      end;
-      if Val65=9 then begin
-        Val65 := 1;
-        while (Val65<9) and ((Slot96[Val65].v=0) or (Slot121[Val65].v=0)) do begin
-          inc(Val65);
-        end;
-        inc(Val69);
-      end;
-      if (Val65<9) and ((Val69<Val67) or (Val67=0)) and (LastKey<>27) and (Buf248[Val65]<>0) then begin
-        FidoArea5Value := 0;
-        Arg3 := Val65;
-        if FidoFlag26<>0 then begin
-          PText24At33(DialTotal)^.v := UserBuf13Buffer[Val65];
-          POctetAt77(DialTotal)^.v := Slot93[Val65].v;
-        end;
-        if FidoMailAllocBufferDevice(FidoArea5, DialArea29Buffer[Slot93[Val65].v]+UserBuf13Buffer[Val65],
-  UserBuf14Buffer[Val65], 0, 1,
-1)<>0 then begin
-          Buf248[Val65] := 0;
-          Val73 := 1;
-        end;
-        ScanWinPick2;
-      end;
-      Val71 := 0;
-      for FileNum19 := 1 to 8 do begin
-        if Buf248[FileNum19]<>0 then begin
-          Val71 := 1;
-        end;
-      end;
-    until (Val71=0) or (LastKey=27) or ((Val69>=Val67) and (Val67<>0)) or ((Val16=1) and (Val73<>0));
-    FidoFlag14 := Val67;
-  end;
-  { Call Boss settings and help. }
-  procedure ShowFidoMailDial;
-  begin
-    FidoFlag23 := 0;
-    for FileNum19 := 2 to 8 do begin
-      if Slot121[FileNum19].v<>0 then begin
-        FidoFlag23 := 1;
-      end;
-    end;
-    if FidoFlag23=0 then begin
-      if InfoArea182Value=0 then begin
-        ShowErrorMessage('No primary Boss defined', 1);
-        exit;
-      end;
-      Arg3 := 1;
-      if FidoFlag26<>0 then begin
-        PText24At33(DialTotal)^.v := InfoArea182;
-        POctetAt77(DialTotal)^.v := InfoFlag84;
-      end;
-      FidoArea5Value := 0;
-      FidoMailAllocBufferDevice(FidoArea5, DialArea29Buffer[Slot93[Arg3].v]+UserBuf13Buffer[Arg3], UserBuf14Buffer[Arg3],
-  0, 1, 1);
-    end else begin
-      OpenWindow(10, 2, 63, 13, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Call Boss ');
-      UserFlag51 := SetuFlag33;
-      WriteAt(2, 1, 'Auto Dial Connect    One Boss with several numbers ');
-      WriteAt(2, 2, 'Auto Dial All        Connect to different Boss''s');
-      for FileNum19 := 1 to 8 do begin
-        if Slot121[FileNum19].v<>0 then begin
-          WriteColourAt(2, FileNum19 + 2, SetuFlag34, PadRight(UserBuf12Buffer2[FileNum19], 21)+
-  UserBuf13Buffer[FileNum19]);
-          if Slot96[FileNum19].v<>0 then begin
-            WriteColourAt(1, FileNum19 + 2, FileFlag16, chr(FileFlag17));
-          end;
-        end;
-      end;
-      UserFlag51 := SetuFlag31;
-      ProcessWindows(21, 1, 21, 10, 179);
-      WriteAt(21, 0, chr(UserFlag3));
-      WriteAt(21, 11, chr(UserFlag4));
-      WriteColourAt(2, 11, SetuFlag32, ' '+chr(FileFlag17)+' = Auto Dial ');
-      WriteColourAt(25, 11, SetuFlag32, ' SPACE to toggle autodial ');
-      repeat
-        SetHelpTopic('POINTSYS.HLP', '^hCall Boss^n');                  { Select help for this screen. }
-        HelpBufPtr := @ShowContextHelp;
-        ConfFlag2 := 0;
-        SetuNum5 := 0;
-        for FileNum19 := 1 to 8 do begin
-          if (Slot96[FileNum19].v<>0) and (Slot121[FileNum19].v<>0) then begin
-            inc(SetuNum5);
-          end;
-        end;
-        if SetuNum5=0 then begin
-          ConfFlag5 := 0;
-          ConfFlag6 := 0;
-        end;
-        for FileNum19 := 1 to 8 do begin
-          if Slot121[FileNum19].v=0 then begin
-            ConfFlag4Buffer[FileNum19 + 2] := 0;
-          end;
-        end;
-        ConfFlag3 := 1;
-        ConfNum := 32;
-        LastKey := PickItem(1, 10, FidoFlag22, SetuFlag36, 1, 20, 0);
-        if (LastKey=32) and (FidoFlag22>2) then begin
-          Slot96[FidoFlag22 - 2].v := byte((Slot96[FidoFlag22 - 2].v)=0);
-          if (Slot96[FidoFlag22 - 2].v)<>0 then begin
-            WriteColourAt(1, FidoFlag22, FileFlag16, chr(FileFlag17));
-          end else begin
-            WriteColourAt(1, FidoFlag22, SetuFlag33, ' ');
-          end;
-        end;
-      until (LastKey=27) or (LastKey=13);
-      CloseWindow;
-      if LastKey<>27 then begin
-        Arg3 := FidoFlag22 - 2;
-        if Arg3<=0 then begin
-          DrawFidoMailDial(FidoFlag22);
-        end else begin
-          if FidoFlag26<>0 then begin
-            PText24At33(DialTotal)^.v := UserBuf13Buffer[Arg3];
-            POctetAt77(DialTotal)^.v := Slot93[Arg3].v;
-          end;
-          FidoArea5Value := 0;
-          FidoMailAllocBufferDevice(FidoArea5, DialArea29Buffer[Slot93[Arg3].v]+UserBuf13Buffer[Arg3],
-  UserBuf14Buffer[Arg3], 0, 1, 1);
-        end;
-      end;
-    end;
-  end;
-  { Alt-F7 settings and help. }
-  procedure FidoMailAllocBufferSystem;
-  var
-    Val11: byte;
-    Val12: byte absolute Val11;
-    Buf194: array[1..31] of byte;
-    Val15: byte absolute Buf194;
-    Buf250: array[1..4] of byte;
-    Val76: byte absolute Buf250;
-  begin
-    Val4 := 0;
-    if ImpoFlag7<>0 then begin
-      EmsiLinkWriteLine('CallerID: '+ImpoFlag7Text);
-    end;
-    WaitTicks(50);
-    UpperTermEngDial(DialBuf3View, 0);
-    StartClock(6);
+    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, CostArea20, CostArea21, 3, 0, HostArea15, ' Site licence deals ');
+    CostArea99 := CostArea22;
+    ColoSeleUpdateColoSele14(2, 2, ('You could profit from a TERMINATE P'+'ROFESSIONAL site licence deal if you'));
+    ColoSeleUpdateColoSele10(26, 2, 47, 2, ModeArea44);
+    ColoSeleUpdateColoSele14(2, 3, ('order for a company, school, governm'+'ental organization, foundation or for'));
+    ColoSeleUpdateColoSele14(2, 4, 'any kind of juridical person and you need to order a large amount of');
+    ColoSeleUpdateColoSele14(2, 5, 'TERMINATE PROFESSIONAL copies.');
+    ColoSeleUpdateColoSele14(2, 7, ('The licence deals will save you perc'+'entages depending on how many copies'));
+    ColoSeleUpdateColoSele10(25, 7, 44, 7, ModeArea44);
+    ColoSeleUpdateColoSele14(2, 8, ('you purchase. Please call a local re'+'gistration site and discuss the price'));
+    ColoSeleUpdateColoSele14(2, 9, ('and they will help with your order and'+' getting special site licence support.'));
+    ColoSeleUpdateColoSele14(2, 11, ('                   '+
+  '     '#177#177#177#177#177#177#177#177#177#177#177#177#177#177+
+#177#177#177#177#177#177#177#177#177+#177#177#177#177#177#177#177#177#177#177+#177#177#177#177#177#177#177#177#177+
+#177#177#177#177#177#177#177#177#177#177));
+    ColoSeleUpdateColoSele14(2, 12, ('                   '+
+  '     '#177#177#218#196#196#196#196#196#196#196#196#196#196#196+
+#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
+#196#180' Licensed to '#195#191#177#177));
+    ColoSeleUpdateColoSele14(2, 13, ('Company name '#196#196#196#196#196#196+#196#196#196'> '#177#177#179'           '+
+'     DAN BBS ApS                   '#179#177#177));
+    ColoSeleUpdateColoSele14(2, 14, ('Address / contact '#196#196#196#196'> '#177#177#179' Kastanie A'+
+'lle 14, 2620 Albertslund, Danmark  '#179#177#177));
+    ColoSeleUpdateColoSele14(2, 15, ('Address / contact '#196#196#196#196'> '#177#177#179'        Bo '+
+'Bendtsen, Fax: +45-43627178        '#179#177#177));
+    ColoSeleUpdateColoSele14(2, 16, (' '#218#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
+#196#196#196'> '#177#177#179'     <=- Si'+'te licenced for 100 copies -=>     '#179#177#177));
+    ColoSeleUpdateColoSele14(2, 17, (' '#179'                 '+
+  '     '#177#177#192#196#196#196#196#196#196#196#196#196#196#196+
+#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196+
+#196#196#196#196#196#196#196#217#177#177));
+    ColoSeleUpdateColoSele14(2, 18, (' '#179'                 '+
+  '     '#177#177#177#177#177#177#177#177#177#177#177#177#177#177+
+#177#177#177#177#177#177#177#177#177+#177#177#177#177#177#177#177#177#177#177+#177#177#177#177#177#177#177#177#177+
+#177#177#177#177#177#177#177#177#177#177));
+    ColoSeleUpdateColoSele14(2, 19, ' '#179);
+    CostArea99 := CostArea21;
+    ColoSeleUpdateColoSele14(2, 20, (' Number of licenced copies for your '+'site. This line must look exactly as'));
+    ColoSeleUpdateColoSele14(2, 21, (' shown above. If you are a site lice'+'nce owner and this line does not look'));
+    ColoSeleUpdateColoSele14(2, 22, (' the same way, please contact SerWi'+'z Comm to receive a replacement key.'));
+    ColoSeleUpdateColoSele10(2, 13, 14, 15, CostArea21);
+    ColoSeleUpdateColoSele10(15, 14, 18, 15, CostArea21);
+    ColoSeleUpdateColoSele10(26, 11, 77, 18, 7);
+    ColoSeleUpdateColoSele10(28, 12, 75, 17, CostArea20);
+    ColoSeleUpdateColoSele10(61, 12, 73, 12, HostArea15);
+    ColoSeleUpdateColoSele10(29, 13, 74, 16, CostArea21);
+    LastKey := GetDosUti27;                                           { Check the keyboard input. }
     LastKey := 0;
+    ColoSeleUpdateColoSele28;
+  end;
+
+  {$F+}
+  procedure FidoMailUpdateFidoMail9;
+  var
+    Value22: TByteArray1;
+  begin
+    TermKeysUpdateTermKeys8('This space still available for your favourite program!', 1);
+  end;
+
+  {$F+}
+  procedure FidoMailUpdateFidoMail10;
+  begin
+    WriteMemory(CentreCol - 37, 10, CentreCol + 37, 14, InfoArea7, InfoArea7, 3, 1, ScrArea30 or 128,
+  ' Program information ');
+    CostArea99 := InfoArea8;
+    ColoSeleUpdateColoSele14(2, 2, 'Please try latest version from your nearest support BBS.....');
+    GetDosUti27;
+    ColoSeleUpdateColoSele28;
+    LastKey := 0;                                                     { Check the keyboard input. }
+  end;
+
+  {$F+}
+  procedure FindCountry;
+  var
+    Value22: Byte;
+    Temp80: TByteArray13;
+  begin
+    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea7, InfoArea8, 3, 0, InfoArea8, ' TERMINATE PROFESSIONAL ');
+    ColoSeleUpdateColoSele16(2, 2, InfoArea8, ('When upgrading to the PROFESSIONAL v'+
+  'ersion you will receive your very own'));
+    ColoSeleUpdateColoSele14(2, 3, ('personal keyfile which will unlock the'+' PROFESSIONAL features in this version'));
+    ColoSeleUpdateColoSele14(2, 4, 'of Terminate.');
+    ColoSeleUpdateColoSele14(2, 6, 'The keyfile system is highly intelligent and it will also activate');
+    ColoSeleUpdateColoSele14(2, 7, ('future versions of Terminate you ma'+'y acquire - from BBS''s for example.'));
+    ColoSeleUpdateColoSele14(2, 9, ('We have a worldwide network of loca'+'l Registration Sites waiting to take'));
+    ColoSeleUpdateColoSele14(2, 10, ('your order(s). All of them accept ch'+'eques and cash and many of them also'));
+    ColoSeleUpdateColoSele14(2, 11, ('take credit cards and company purc'+'hase orders. For details, select L.'));
+    ColoSeleUpdateColoSele9(69, 11, ScrArea30);
+    ColoSeleUpdateColoSele14(2, 14, ('From 12 August 1995, if you have a V'+'ISA, Access, Master, Eurocard or AMEX'));
+    ColoSeleUpdateColoSele14(2, 15, ('you can register electronically on-'+'line and have your PROFESSIONAL Key'));
+    ColoSeleUpdateColoSele14(2, 16, ('uploaded to you. The whole automated'+' transaction, start to finish, takes'));
+    ColoSeleUpdateColoSele14(2, 17, ('90 seconds including the time taken '+'to online authorise your credit card!'));
+    ColoSeleUpdateColoSele16(0, 13, InfoArea7, Chr(CostArea6)+ClearStriMess(InfoArea, 78)+Chr(CostArea7));
+    ColoSeleUpdateColoSele14(0, 18, Chr(CostArea6)+ClearStriMess(InfoArea, 33)+#191);
+    ColoSeleUpdateColoSele11(34, 19, 34, 23, CostArea5);
+    ColoSeleUpdateColoSele14(34, 24, Chr(CostArea4));
+    ColoSeleUpdateColoSele16(2, 19, InfoArea8, 'Electronic registration NOW ...');
+    ColoSeleUpdateColoSele14(2, 20, 'Local registration information');
+    ColoSeleUpdateColoSele14(2, 21, 'View the README.REG file');
+    ColoSeleUpdateColoSele14(2, 22, 'Site licence deals');
+    ColoSeleUpdateColoSele14(2, 23, 'Exit');
+    ColoSeleUpdateColoSele10(2, 19, 2, 22, ScrArea30);
+    ColoSeleUpdateColoSele9(3, 23, ScrArea30);
+    ColoSeleUpdateColoSele14(36, 19, 'So, if you want the immediate upgrade and');
+    ColoSeleUpdateColoSele14(36, 20, 'be able of using ALL the power features in');
+    ColoSeleUpdateColoSele14(36, 21, 'Terminate '#17'PROFESSIONAL'#16'  for only');
+    ColoSeleUpdateColoSele14(36, 22, '89 DEM (Deutsch Marks), select E now:');
+    ColoSeleUpdateColoSele9(67, 22, ScrArea30);
+    DownArea22 := 1;
     repeat
-      if KeyReady<>0 then begin
-        LastKey := ReadKeyCode;
-      end;
-    until (GetApCom3(EngTotal)<>0) or (ElapsedSecs(6)>60) or (LastKey=27);
-    if (ElapsedSecs(6)<=60) and (LastKey<>27) then begin
-      Val15 := 0;
-      Val12 := 0;
-      getmem(EmsiTotalPtr, 521);                                        { Allocate the work area. }
-      fillchar(EmsiTotalPtr^, 521, 0);
-      if (UpperHostModeFax=0) and (GetApCom3(EngTotal)<>0) and (RunEmsiLink(FidoFlag3, FidoFlag4, Val12, FidoFlag, Arg3,
-  Val15, 0,
-Val76)<>0) then begin
-        XferFlag := 0;
-        TimeFidoMail;
-        RunFidoMail;
-        ZmodFlag5 := 0;
-        TermEngClearBuffer;
-        ReportDialogsCarrier2(1);
-        if (FidoFlag5<>0) and (FidoFlag15<>0) and (RunExternalProgram('', FidoFlag15Text, 0, 0, 1)=0) then begin
-          ShowErrorMessage('Error running incoming mail program', 1);
-        end;
-      end;
-      freemem(EmsiTotalPtr, 521);
-    end;
-  end;
-begin
-  if ReportTermUtilPassword(3)<>0 then begin
-    if FidoFlag26=0 then begin
-      PhoneIOReadBlockPhonebook;
-    end;
-    if (InfoFlag83<>0) and (FidoFlag26=0) then begin
-      ShowErrorMessage('The cost-manager requires a phonebook that can be loaded', 1);
-    end else begin
-      if maxavail<30250 then begin
-        ShowErrorMessage('Need more memory for point system', 1);
-      end else begin
-        getmem(FidoTotalPtr, 5250);                                     { Allocate the work area. }
-        Val6 := EngFlag32;
-        Val8 := EngFlag31;
-        Val10 := EngFlag30;
-        OpenWindow(1, 1, ScreenCols, ScreenRows - 1, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Point system ');
-        UserFlag51 := SetuFlag31;
-        WriteAt(0, 16, '√'+RepeatChar(196, ScreenCols - 2)+'¥');
-        for FileNum19 := 1 to 15 do begin
-          WriteAt(16, FileNum19Value, '≥');
-        end;
-        WriteAt(16, 0, chr(UserFlag3));
-        WriteAt(16, 16, '¡');
-        for FileNum19 := 1 to 15 do begin
-          WriteAt(22, FileNum19Value, '≥');
-        end;
-        WriteAt(22, 0, chr(UserFlag3));
-        WriteAt(22, 16, '¡');
-        DrawFidoMail;
-        WriteAt(1, ScreenRows - 2, PadRight(chr(HelpFlag3)+' V Log Passw F1-F12  Alt-F', ScreenCols - 2));
-        WriteAt(ScreenCols - 50, ScreenRows - 2, ' Space abort/redial  (A)dd time, Timeout in     '+chr(HelpFlag2));
-        ColourRect(2, ScreenRows - 2, ScreenCols - 3, ScreenRows - 2, InfoFlag16);
-        PutCellAttr(3, ScreenRows - 2, InfoFlag17);
-        PutCellAttr(13, ScreenRows - 2, InfoFlag17);
-        ColourRect(15, ScreenRows - 2, 21, ScreenRows - 2, InfoFlag17);
-        ColourRect(23, ScreenRows - 2, 27, ScreenRows - 2, InfoFlag17);
-        ColourRect(ScreenCols - 49, ScreenRows - 2, ScreenCols - 45, ScreenRows - 2, InfoFlag17);
-        PutCellAttr(ScreenCols - 28, ScreenRows - 2, InfoFlag17);
-        UserFlag51 := SetuFlag33;
-        WriteAt(24, 1, 'Node                     Files        Size     Flags');
-        for FileNum19 := 1 to 15 do begin
-          WriteAt(2, FileNum19Value, ZmodemRequestBuffer[FileNum19]);
-        end;
-        PutCellAttr(2, 1, FileFlag16);
-        PutCellAttr(12, 2, FileFlag16);
-        PutCellAttr(2, 3, FileFlag16);
-        PutCellAttr(7, 4, FileFlag16);
-        PutCellAttr(2, 5, FileFlag16);
-        PutCellAttr(4, 6, FileFlag16);
-        PutCellAttr(2, 7, FileFlag16);
-        PutCellAttr(7, 8, FileFlag16);
-        PutCellAttr(2, 9, FileFlag16);
-        PutCellAttr(11, 10, FileFlag16);
-        PutCellAttr(4, 11, FileFlag16);
-        PutCellAttr(3, 12, FileFlag16);
-        PutCellAttr(5, 13, FileFlag16);
-        PutCellAttr(2, 14, FileFlag16);
-        PutCellAttr(3, 15, FileFlag16);
-        UserFlag51 := SetuFlag34;
-        WriteAt(18, 7, YesNo(FidoFlag19));
-        WriteAt(18, 8, YesNo(FidoFlag20));
-        SetWindow(3, 18, ScreenCols - 2, ScreenRows - 2);
-        ClearWindow;
-        RunNodeList2(1);
-        if Arg<>0 then begin
-          WaitTicks(100);
-          FlushInBuffer(EngTotal);
-          TermEngClearBuffer;
-          FidoArea5Value := 0;
-          if (TOctetView5(Arg2).v)=0 then begin
-            if Arg3=0 then begin
-              if FidoFlag22=2 then begin
-                DrawFidoMailDial(2);
-              end else begin
-                DrawFidoMailDial(1);
-              end;
-            end else begin
-              FidoMailAllocBufferDevice(FidoArea5, DialArea29Buffer[Slot93[Arg3].v]+UserBuf13Buffer[Arg3],
-  UserBuf14Buffer[Arg3], 0, 1, 1);
-            end;
-          end else begin
-            if RunNodeList3(FidoArea5, InfoFlag90View, InfoArea192, InfoArea193, FidoArea3, 0, Arg2,
-  Slot44[FidoFlag13].v)<>0 then
-begin
-              FidoMailAllocBufferDevice(FidoArea5, InfoFlag90View, InfoArea192, 0, 0, 0);
-            end;
+      CostArea9 := 69;
+      ModeArea27 := 76;
+      CostArea10 := 86;
+      ModeArea28 := 83;
+      ModeArea29 := 88;
+      { Check the keyboard input. }
+      LastKey := DosUti26ClearDosUti26(19, 5, DownArea22, CostArea23, 1, 33, 0);
+      if (LastKey <> 27) and (DownArea22 < 5) then
+      begin
+        if DownArea22 = 1 then
+        begin
+          LastKey := 0;
+          if SetuArea7 = 187 then
+          begin
+            TermKeysUpdateTermKeys9('Already using the PROFESSIONAL version! Contact a registration site!', 30, 1);
+          end
+          else
+          begin
+            FidoMailUpdateFidoMail8;
           end;
-        end else begin
-          repeat
-            EngFlag32 := 1;
-            EngFlag31 := 0;
-            EngFlag30 := 0;
-            ConfFlag15 := 67;
-            ConfFlag16 := 77;
-            ConfFlag17 := 83;
-            ConfFlag18 := 82;
-            ConfFlag19 := 75;
-            ConfFlag20 := 84;
-            ConfFlag21 := 80;
-            UIFlag21 := 65;
-            ConfFlag22 := 90;
-            SetuFlag11 := 69;
-            UIFlag22 := 78;
-            UIFlag23 := 72;
-            ConfFlag23 := 76;
-            ConfFlag24 := 73;
-            ConfFlag25 := 88;
-            SetHelpTopic('POINTSYS.HLP', '^hAlt-F7^n');                 { Select help for this screen. }
-            HelpBufPtr := @ShowContextHelp;
-            HelpAddr := @TimeTermEng;
-            RunTermEng6(DialFlag17, DialFlag18);
-            ConfFlag3 := 1;
-            ConfNumCount := 19726675;
-            SetuTotal := 19136598;
-            ConfTotal3 := 25559429;
-            ConfTotal4 := 5701921;
-            for FileNum19 := 0 to 9 do begin
-              ConfBuf5Buffer[FileNum19 + 10] := FileNum19 + 315;
-            end;
-            for FileNum19 := 0 to 9 do begin
-              ConfBuf5Buffer[FileNum19 + 20] := FileNum19 + 350;
-            end;
-            FidoTotal2 := 25821577;
-            LastKey := PickItem(1, 15, FidoFlag21, SetuFlag36, 1, 15, 0);
-            HelpAddr := @GetWinPick11;
-            UserFlag51 := SetuFlag34;
-            if LastKey=65535 then begin
-              FidoMailAllocBufferSystem;
-            end else begin
-              if LastKey<>27 then begin
-                if LastKey=301 then begin
-                  ConfirmTermEng;
-                end else begin
-                  if LastKey<>13 then begin
-                    case GetWinPick10(LastKey) of
-                      87: begin
-                        if TermUtilFindFile(UserArea16)<>0 then begin
-                          ImpoFlag7Text := UtilFlag6View+UserArea16;
-                        end else begin
-                          ImpoFlag7Text := ProgFlagView+UserArea16;
-                        end;
-                        ReportDialogsEditor(ImpoFlag7Text);
-                      end;
-                      289: begin
-                        FileMgrClearBuffer(1);
-                      end;
-                      339: begin
-                        FidoMailAssignFileEntry;
-                      end;
-                      86: begin
-                        ReportDialogsList(DialArea31);
-                        LastKey := 0;
-                      end;
-                      292: begin
-                        ShellInDirectory(SetuArea3);
-                      end;
-                      350..359, 393..394, 315..324, 389..390: begin
-                        if LastKey<=324 then begin
-                          inc(LastKey, 35);
-                        end else begin
-                          if LastKey>=393 then begin
-                            dec(LastKey, 33);
-                          end else begin
-                            if LastKey>=389 then begin
-                              dec(LastKey, 29);
-                            end;
-                          end;
-                        end;
-                        if (Slot104[LastKey - 349].v)<>0 then begin
-                          if UpperString(SetuBuf6Buffer[LastKey - 349])='@HELP' then begin
-                            ShowContextHelp;
-                          end else begin
-                            FileFlag36 := 0;
-                            FidoArea5Value := 0;
-                            NodeFlag11 := 0;
-                            NodeArea2Value := 0;
-                            KeysFlag30 := 0;
-                            if RunExternalProgram('', SetuBuf6Buffer[LastKey - 349], 0, 0, 1)<>0 then begin
-                            end;
-                          end;
-                        end;
-                      end;
-                    end;
-                    RunNodeList2(1);
-                    LastKey := 0;
-                  end else begin
-                    case FidoFlag21 of
-                      1: begin
-                        ShowFidoMailDial;
-                      end;
-                      2: begin
-                        RunFidoMail2;
-                      end;
-                      3: begin
-                        FidoMailFindFileFiles;
-                      end;
-                      4: begin
-                        FidoMailFindFileAddress;
-                      end;
-                      5: begin
-                        FidoMailAssignFileEntry;
-                        RunNodeList2(1);
-                      end;
-                      6: begin
-                        RunFidoMail3;
-                      end;
-                      7: begin
-                        ToggleYesNo(18, 7, FidoFlag19);
-                      end;
-                      8: begin
-                        ToggleYesNo(18, 8, FidoFlag20);
-                      end;
-                      9: begin
-                        RunFidoMail4;
-                      end;
-                      10: begin
-                        ShowConfigUser(FidoFlag13);
-                        DrawFidoMail;
-                        RunNodeList2(1);
-                      end;
-                      11: begin
-                        FidoMailReadBlockMessage;
-                      end;
-                      12: begin
-                        RunFidoMail5;
-                      end;
-                      13: begin
-                        ImpoFlag7 := 0;
-                        if XferFlag8<>0 then begin
-                          ImpoFlag7Text := '/BLIND';
-                        end;
-                        RunExternalProgram('', UserArea17+ImpoFlag7Text, 0, 0, 1);
-                        ScanWinPick2;
-                        RunNodeList2(1);
-                      end;
-                      14: begin
-                        RunExternalProgram('', UserArea18, 0, 0, 1);
-                        ScanWinPick2;
-                        RunNodeList2(1);
-                      end;
-                      15: begin
-                        RunExternalProgram('', UserArea19, 0, 0, 1);
-                        ScanWinPick2;
-                        RunNodeList2(1);
-                      end;
-                    end;
-                    LastKey := 0;
-                  end;
+          LastKey := 0;                                               { Check the keyboard input. }
+        end
+        else if DownArea22 = 3 then
+        begin
+          ReportDialogsList('REGISTER\README.REG', 0);
+        end
+        else if DownArea22 = 4 then
+        begin
+          UpdateLine;
+        end
+        else if DownArea22 = 2 then
+        begin
+          WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea7, InfoArea8, 1, 0, InfoArea8,
+' AUTHORISED TERMINATE PROFESSIONAL REGISTRATION SITES ');
+          ColoSeleUpdateColoSele16(1, 0, InfoArea7, #180' Country, region '#195);
+          ColoSeleUpdateColoSele14(1, 24, (#180' Press D to verify/download newest fo'+
+  'rm for country under menubar *ONLINE* '#195));
+          ColoSeleUpdateColoSele10(2, 0, 18, 0, InfoArea8);
+          ColoSeleUpdateColoSele10(2, 24, 76, 24, InfoArea8);
+          ColoSeleUpdateColoSele9(9, 24, ScrArea30);
+          CostArea99 := InfoArea8;
+          ColoSeleUpdateColoSele14(3, 2, ('Africa, South Africa               '+'                          AFRICA.REG'));
+          ColoSeleUpdateColoSele14(3, 3, ('Argentina, South America            '+
+  '                         ARGENTIN.REG'));
+          ColoSeleUpdateColoSele14(3, 4, ('Australia                           '+
+  '                         AUSTRALI.REG'));
+          ColoSeleUpdateColoSele14(3, 5, ('Belgium, Luxemburg                  '+'                         BELGIUM.REG'));
+          ColoSeleUpdateColoSele14(3, 6, ('Canada                             '+'                          CANADA.REG'));
+          ColoSeleUpdateColoSele14(3, 7, ('Canada fran'#135'ais / Quebec           '+
+  '                          QUEBEC.REG'));
+          ColoSeleUpdateColoSele14(3, 8, ('Danmark, Gr'#155'nland, F'#145'r'#155'erne         '+
+'                         DANMARK.REG'));
+          ColoSeleUpdateColoSele14(3, 9, ('Eire, UK, British Dependent Territor'+'ies                      UK-EIRE.REG'));
+          ColoSeleUpdateColoSele14(3, 10, ('Finland / Suomi                     '+
+  '                         FINLAND.REG'));
+          ColoSeleUpdateColoSele14(3, 11, ('France, Monaco, Andorra            '+'                          FRANCE.REG'));
+          ColoSeleUpdateColoSele14(3, 12, ('Germany, Austria                    '+
+  '                         GERMANY.REG'));
+          ColoSeleUpdateColoSele14(3, 13, ('Israel                             '+'                          ISRAEL.REG'));
+          ColoSeleUpdateColoSele14(3, 14, ('Italia                             '+'                          ITALIA.REG'));
+          ColoSeleUpdateColoSele14(3, 15, ('New Zealand, The Pacific Islands    '+
+  '                         N-ZEALAN.REG'));
+          ColoSeleUpdateColoSele14(3, 16, ('Spain, Portugal                    '+'                          SPAIN.REG'));
+          ColoSeleUpdateColoSele14(3, 17, ('Sverige, Norge                      '+
+  '                         SVERIGE.REG'));
+          ColoSeleUpdateColoSele14(3, 18, ('Switzerland, Liechtenstein          '+
+  '                         HELVETIA.REG'));
+          ColoSeleUpdateColoSele14(3, 19, ('The Netherlands / Holland           '+
+  '                         HOLLAND.REG'));
+          ColoSeleUpdateColoSele14(3, 20, ('Turkiye                            '+'                          TURKEY.REG'));
+          ColoSeleUpdateColoSele14(3, 21, 'United States of America                                     USA.REG');
+          ColoSeleUpdateColoSele14(3, 22, ('Other country                      '+'                          WORLD.REG'));
+          { Start the directory search. }
+          FindFirst('REGISTER\*.REG', 32, SearchRec(ModeArea76View));
+          if DosStatus <> 0 then
+          begin
+            TermKeysUpdateTermKeys7('Registration forms not found, please reinstall, any key');
+            GetDosUti27;
+            ColoSeleUpdateColoSele28;
+          end
+          else
+          begin
+            case PbSeArea53 of
+              250, 252, 27:
+                begin
+                  FidoArea3Value := 1;
                 end;
-              end;
+              54:
+                begin
+                  FidoArea3Value := 2;
+                end;
+              61:
+                begin
+                  FidoArea3Value := 3;
+                end;
+              32:
+                begin
+                  FidoArea3Value := 4;
+                end;
+              0:
+                begin
+                  FidoArea3Value := 5;
+                end;
+              2:
+                begin
+                  FidoArea3Value := 6;
+                end;
+              45:
+                begin
+                  FidoArea3Value := 7;
+                end;
+              44:
+                begin
+                  FidoArea3Value := 8;
+                end;
+              358:
+                begin
+                  FidoArea3Value := 9;
+                end;
+              33:
+                begin
+                  FidoArea3Value := 10;
+                end;
+              37, 43, 49:
+                begin
+                  FidoArea3Value := 11;
+                end;
+              972:
+                begin
+                  FidoArea3Value := 12;
+                end;
+              39:
+                begin
+                  FidoArea3Value := 13;
+                end;
+              64:
+                begin
+                  FidoArea3Value := 14;
+                end;
+              34, 351:
+                begin
+                  FidoArea3Value := 15;
+                end;
+              46, 47:
+                begin
+                  FidoArea3Value := 16;
+                end;
+              41:
+                begin
+                  FidoArea3Value := 17;
+                end;
+              31, 352:
+                begin
+                  FidoArea3Value := 18;
+                end;
+              90:
+                begin
+                  FidoArea3Value := 19;
+                end;
+              1:
+                begin
+                  FidoArea3Value := 20;
+                end;
+            else
+              FidoArea3Value := 21;
             end;
-          until (LastKey=27) or (LastKey=65535) or (LastKey=301);
+            repeat
+              ModeArea3 := 0;
+              ModeArea4 := 1;
+              ModeArea40 := 68;
+              { Check the keyboard input. }
+              LastKey := DosUti26ClearDosUti26(2, 21, FidoArea3Value, CostArea23, 1, 0, 0);
+              if LastKey = 68 then
+              begin
+                case FidoArea3Value of
+                  1:
+                    begin
+                      WritArea39Word := 27;
+                    end;
+                  2:
+                    begin
+                      WritArea39Word := 54;
+                    end;
+                  3:
+                    begin
+                      WritArea39Word := 61;
+                    end;
+                  4:
+                    begin
+                      WritArea39Word := 32;
+                    end;
+                  5:
+                    begin
+                      WritArea39Word := 4;
+                    end;
+                  6:
+                    begin
+                      WritArea39Word := 2;
+                    end;
+                  7:
+                    begin
+                      WritArea39Word := 45;
+                    end;
+                  8:
+                    begin
+                      WritArea39Word := 44;
+                    end;
+                  9:
+                    begin
+                      WritArea39Word := 358;
+                    end;
+                  10:
+                    begin
+                      WritArea39Word := 33;
+                    end;
+                  11:
+                    begin
+                      WritArea39Word := 49;
+                    end;
+                  12:
+                    begin
+                      WritArea39Word := 972;
+                    end;
+                  13:
+                    begin
+                      WritArea39Word := 39;
+                    end;
+                  14:
+                    begin
+                      WritArea39Word := 64;
+                    end;
+                  15:
+                    begin
+                      WritArea39Word := 34;
+                    end;
+                  16:
+                    begin
+                      WritArea39Word := 46;
+                    end;
+                  17:
+                    begin
+                      WritArea39Word := 41;
+                    end;
+                  18:
+                    begin
+                      WritArea39Word := 31;
+                    end;
+                  19:
+                    begin
+                      WritArea39Word := 90;
+                    end;
+                  20:
+                    begin
+                      WritArea39Word := 1;
+                    end;
+                else
+                  WritArea39Word := 0;
+                end;
+                WriteDial(Temp42, WritArea39Word, 2);
+              end
+              else if LastKey = 13 then
+              begin
+                case FidoArea3Value of
+                  1:
+                    begin
+                      LogCArea2Text := 'AFRICA.REG';
+                    end;
+                  2:
+                    begin
+                      LogCArea2Text := 'ARGENTIN.REG';
+                    end;
+                  3:
+                    begin
+                      LogCArea2Text := 'AUSTRALI.REG';
+                    end;
+                  4:
+                    begin
+                      LogCArea2Text := 'BELGIUM.REG';
+                    end;
+                  5:
+                    begin
+                      LogCArea2Text := 'CANADA.REG';
+                    end;
+                  6:
+                    begin
+                      LogCArea2Text := 'QUEBEC.REG';
+                    end;
+                  7:
+                    begin
+                      LogCArea2Text := 'DANMARK.REG';
+                    end;
+                  8:
+                    begin
+                      LogCArea2Text := 'UK-EIRE.REG';
+                    end;
+                  9:
+                    begin
+                      LogCArea2Text := 'FINLAND.REG';
+                    end;
+                  10:
+                    begin
+                      LogCArea2Text := 'FRANCE.REG';
+                    end;
+                  11:
+                    begin
+                      LogCArea2Text := 'GERMANY.REG';
+                    end;
+                  12:
+                    begin
+                      LogCArea2Text := 'ISRAEL.REG';
+                    end;
+                  13:
+                    begin
+                      LogCArea2Text := 'ITALIA.REG';
+                    end;
+                  14:
+                    begin
+                      LogCArea2Text := 'N-ZEALAN.REG';
+                    end;
+                  15:
+                    begin
+                      LogCArea2Text := 'SPAIN.REG';
+                    end;
+                  16:
+                    begin
+                      LogCArea2Text := 'SVERIGE.REG';
+                    end;
+                  17:
+                    begin
+                      LogCArea2Text := 'HELVETIA.REG';
+                    end;
+                  18:
+                    begin
+                      LogCArea2Text := 'HOLLAND.REG';
+                    end;
+                  19:
+                    begin
+                      LogCArea2Text := 'TURKEY.REG';
+                    end;
+                  20:
+                    begin
+                      LogCArea2Text := 'USA.REG';
+                    end;
+                  21:
+                    begin
+                      LogCArea2Text := 'WORLD.REG';
+                    end;
+                end;
+                LogCArea2Text := 'REGISTER\'+LogCArea2Text;
+                { Start the directory search. }
+                FindFirst(LogCArea2Text, 32, SearchRec(ModeArea76View));
+                if (DosStatus <> 0) or (FileArea101=0) then
+                begin
+                  TermKeysUpdateTermKeys8(LogCArea2Text+' is missing, please reinstall', 1);
+                end
+                else if ReportDialogsEditor(LogCArea2Text) <> 0 then
+                begin
+                  Value22 := DialogsGetDialogs11('Replace characters above 127 with stars ''*'' (If printer trouble)', 0,
+  0);
+                  DownArea51 := 'PRN';
+                  LastKey := TermKeysGetTermKeys17(DownArea51Value, 'Print form, press ESC to abort', 70, AllCharsView);
+                  if LastKey = 13 then                                { Check the keyboard input. }
+                  begin
+                    Assign(LogCArea20, LogCArea2Text);
+                    Assign(PbSeArea403File, DownArea51);
+                    Reset(LogCArea20);
+                    if IOResult = 0 then
+                    begin
+                      Rewrite(PbSeArea403File);
+                      if IOResult = 0 then
+                      begin
+                        KeysArea22 := 0;
+                        ClosArea72 := 0;
+                        ImpoArea := 0;
+                        {$I+}while (Byte(Eof(LogCArea20)) = 0) and (ClosArea72 = 0) do
+                        begin
+                          if ImpoArea <> 0 then
+                          begin
+                            {$I-}ReadLn(LogCArea20, DownArea23Text);
+                            if Value22 <> 0 then
+                            begin
+                              DownArea23Text := StriMessGetStriMess13(DownArea23Text, [128..255], 42);
+                            end;
+                            { Finish the output line. }
+                            WriteLn(PbSeArea403File, DownArea23Text);
+                          end
+                          else
+                          begin
+                            DownArea23Text := 'Product information: ';
+                            case DownArea6Value of
+                              0:
+                                begin
+                                  if SetuArea7 = 187 then
+                                  begin
+                                    DownArea23Text := DownArea23Text+'PROFESSIONAL';
+                                  end
+                                  else
+                                  begin
+                                    DownArea23Text := DownArea23Text+'SHAREWARE';
+                                  end;
+                                end;
+                              1:
+                                begin
+                                  DownArea23Text := DownArea23Text+'LITE';
+                                end;
+                              2:
+                                begin
+                                  DownArea23Text := DownArea23Text+'PLUS';
+                                end;
+                            end;
+                            DownArea23Text := DownArea23Text+' '+KeysArea4+' '+ReadDateDosUti28;
+                            { Finish the output line. }
+                            WriteLn(PbSeArea403File, DownArea23Text);
+                            ImpoArea := 1;
+                          end;
+                          KeysArea22 := IOResult;
+                          if KeysArea22 <> 0 then
+                          begin
+                            ClosArea72 := 1;
+                            if KeysArea22 = 162 then
+                            begin
+                              TermKeysUpdateTermKeys8('Printer not ready', 1);
+                            end
+                            else
+                            begin
+                              TermKeysUpdateTermKeys8(FormatDialogsError(KeysArea22), 1);
+                            end;
+                          end;
+                        end;
+                        Close(PbSeArea403File);                       { Release the file handle. }
+                        if KeysArea22 = 0 then
+                        begin
+                          TermKeysUpdateTermKeys8('Thank you for registering', 1);
+                        end;
+                      end;
+                      Close(LogCArea20);
+                      KeysArea22 := IOResult;
+                    end
+                    else
+                    begin
+                      TermKeysUpdateTermKeys8('Could not open '+LogCArea2Text, 1);
+                    end;
+                  end;
+                end
+                else
+                begin
+                  TermKeysUpdateTermKeys8('Error calling external editor', 1);
+                end;
+                LastKey := 0;                                         { Check the keyboard input. }
+              end;
+            until (LastKey = 27) or (LastKey = 301);
+          end;
+          LastKey := 0;
+          ColoSeleUpdateColoSele28;
         end;
-        EmsiFlag3 := 0;
-        CloseWindow;
-        TermEngClearBuffer;
-        FlushInBuffer(EngTotal);
-        freemem(FidoTotalPtr, 5250);                                    { Return the work area to the heap. }
-        EngFlag32 := Val6;
-        EngFlag31 := Val8;
-        EngFlag30 := Val10;
       end;
+    until (LastKey = 27) or (DownArea22 = 5) or (FileArea47 <> 0);
+    ColoSeleUpdateColoSele28;
+    LastKey := 0;                                                     { Check the keyboard input. }
+  end;
+
+begin
+  ScrArea29 := @DosUti26UpdateDosUti26;
+  WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea15, InfoArea14, 0, 0, 0, '');
+  ColoSeleUpdateColoSele11(32, 1, 32, 25, CostArea5);
+  ColoSeleUpdateColoSele11(40, 1, 40, 25, 219);
+  ColoSeleUpdateColoSele11(72, 1, 72, 25, CostArea5);
+  ColoSeleUpdateColoSele11(80, 1, 80, 25, 219);
+  ColoSeleUpdateColoSele14(1, 3, ClearStriMess(InfoArea, 31)+#197#196#196#196#196#196#196#196#219+ClearStriMess(196, 31)+
+#197#196#196#196#196#196#196#196#219);
+  LogCArea2Text := 'Select program...';
+  ColoSeleUpdateColoSele14(2, 2, LogCArea2Text);
+  ColoSeleUpdateColoSele14(42, 2, LogCArea2Text);
+  ColoSeleUpdateColoSele14(34, 1, 'DATE');
+  ColoSeleUpdateColoSele14(34, 2, 'REG''D');
+  ColoSeleUpdateColoSele14(74, 1, 'DATE');
+  ColoSeleUpdateColoSele14(74, 2, 'REG''D');
+  for WritArea38Index := 1 to 22 do
+  begin
+    if WritArea38 mod 2 = 0 then
+    begin
+      ColoSeleUpdateColoSele14(36, WritArea38 + 2, '/');
+      ColoSeleUpdateColoSele14(76, WritArea38 + 2, '/');
     end;
   end;
+  ColoSeleUpdateColoSele16(2, 4, InfoArea15, 'Terminate PROFESSIONAL');
+  ColoSeleUpdateColoSele16(2, 5, InfoArea14, ' Strathrory Systems Limited');
+  ColoSeleUpdateColoSele16(2, 8, InfoArea15, 'Doorway remote control');
+  ColoSeleUpdateColoSele16(2, 9, InfoArea14, ' Marshall Dudley');
+  ColoSeleUpdateColoSele16(2, 10, InfoArea15, 'cFos ISDN fossil driver');
+  ColoSeleUpdateColoSele16(2, 11, InfoArea14, ' C. Lueders, M. Winkler');
+  ColoSeleUpdateColoSele16(2, 12, InfoArea15, 'SIO  OS/2 serial driver');
+  ColoSeleUpdateColoSele16(2, 13, InfoArea14, ' Raymond L. Gwinn');
+  ColoSeleUpdateColoSele16(2, 14, InfoArea15, 'X00  DOS  fossil driver');
+  ColoSeleUpdateColoSele16(2, 15, InfoArea14, ' Raymond L. Gwinn');
+  CostArea99 := InfoArea14;
+  if SetuArea7 = 187 then
+  begin
+    { Start the directory search. }
+    FindFirst(StriMessGetStriMess37(#163#159'g6'#158#145'@u'#209#182#151'R', 70040, -1161949625), 32, SearchRec(
+  ModeArea76View));
+    if DosStatus = 0 then
+    begin
+      UnpackTime(ClosArea142, DateTime(TimeArea14View));
+      ColoSeleUpdateColoSele14(34, 4, StriMessGetStriMess3(FileArea102, 2));
+      ColoSeleUpdateColoSele14(37, 4, StriMessGetStriMess3(TimeArea14 - 1900, 2));
+    end;
+  end;
+  Value2 := 1;
+  Value3 := 1;
+  if MailDefaultsCount=-1 then
+  begin
+    FidoMailSetReset;
+  end;
+  repeat
+    if Value2 <> 0 then
+    begin
+      SetuArea9 := 1;
+    end
+    else
+    begin
+      SetuArea9 := 41;
+    end;
+    ColoSeleUpdateColoSele10(SetuArea9Value, Value3 shl 1 + 2, SetuArea9 + 30, Value3 shl 1 + 2, CostArea23);
+    MoveCursor(SetuArea9Value, Value3 shl 1 + 2);                     { Position the cursor in the window. }
+    LastKey := GetDosUti27;
+    ColoSeleUpdateColoSele10(SetuArea9Value, Value3 shl 1 + 2, SetuArea9 + 30, Value3 shl 1 + 2, InfoArea15);
+    if LastKey = 13 then
+    begin
+      if Value2 <> 0 then
+      begin
+        case Value3 of
+          1:
+            begin
+              FindCountry;
+            end;
+          3:
+            begin
+              ReportDialogsList('HOST\DOORWAY.REG', 0);
+            end;
+          4, 5, 6:
+            begin
+              FidoMailUpdateFidoMail10;
+            end;
+        else
+          FidoMailUpdateFidoMail9;
+        end;
+      end
+      else
+      begin
+        case Value3 of
+          1:
+            begin
+              FidoMailUpdateFidoMail9;
+            end;
+        else
+          FidoMailUpdateFidoMail9;
+        end;
+      end;
+    end
+    else if LastKey = 328 then
+    begin
+      Dec(Value3);
+    end
+    else if LastKey = 336 then
+    begin
+      Inc(Value3);
+    end
+    else if (LastKey = 331) or (LastKey = 333) or (LastKey = 9) or (LastKey = 271) then
+    begin
+      Temp10 := Value2 = 0;
+    end;
+    if Value3 < 1 then
+    begin
+      Value3 := 11;
+      Temp10 := Value2 = 0;
+    end
+    else if Value3 > 11 then
+    begin
+      Value3 := 1;
+      Temp10 := Value2 = 0;
+    end;
+  until (LastKey = 27) or (LastKey = 301) or (FileArea47 <> 0);       { Check the keyboard input. }
+  ColoSeleUpdateColoSele28;
+  WritReseClearWritRese;
+  DosUti24UpdateDosUti2412(WritArea15);
+  ScrArea29 := @WritReseUpdateWritRese23;
 end;
+
 end.

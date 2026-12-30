@@ -1,0 +1,18 @@
+{ Link the ClosRe10 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ClosRe10;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @FindClosRe10;
+p := @ClosRe10SetReset;
+p := @GetClosRe10;
+p := @ChangeClosRe10;
+p := @ClosRe10GetClosRe10;
+p := @ClosRe10GetClosRe102;
+p := @ClosRe10GetClosRe103;
+p := @ClosRe10GetClosRe104;
+p := @ClosRe10GetClosRe105;
+p := @SetClosRe10;
+p := @ClosRe10CloseClose;
+end;
+begin Q end.

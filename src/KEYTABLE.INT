@@ -1,0 +1,11 @@
+{ KeyTables interface. }
+{$F+,O+}
+unit KeyTables;
+interface
+uses TTypes;
+procedure UpdateKeyTables(var Arg);
+procedure UpdateKeyTables11(Arg: Byte);
+implementation
+procedure UpdateKeyTables(var Arg); begin end;
+procedure UpdateKeyTables11(Arg: Byte); begin end;
+end.

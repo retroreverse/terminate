@@ -1,0 +1,11 @@
+{ TermCfg interface. }
+{$F+,O+}
+unit TermCfg;
+interface
+uses TTypes;
+function TermCfgGetUart(Arg: Byte): String;
+procedure TermCfgUpdateTermCfg2;
+implementation
+function TermCfgGetUart(Arg: Byte): String; begin end;
+procedure TermCfgUpdateTermCfg2; begin end;
+end.

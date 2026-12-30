@@ -1,0 +1,37 @@
+{ PhoneUI interface. }
+{$F+,O+}
+unit PhoneUI;
+interface
+uses TTypes;
+procedure PhoneUIUpdateConnect;
+function GetPhoneUI(Arg: String): Longint;
+procedure UpdatePhoneUI;
+procedure ExitError;
+procedure WriteData;
+function PhoneUISetReset: Byte;
+procedure PhoneUIUpdatePhoneUI;
+procedure FindError;
+procedure WritePhoneUI;
+procedure ChangePhoneUI;
+procedure PhoneUIWriteError;
+procedure WriteBaud;
+procedure ClearStart;
+procedure PhoneUIUpdatePhoneUI4;
+procedure PhoneUIUpdatePhoneUI5;
+implementation
+procedure PhoneUIUpdateConnect; begin end;
+function GetPhoneUI(Arg: String): Longint; begin end;
+procedure UpdatePhoneUI; begin end;
+procedure ExitError; begin end;
+procedure WriteData; begin end;
+function PhoneUISetReset: Byte; begin end;
+procedure PhoneUIUpdatePhoneUI; begin end;
+procedure FindError; begin end;
+procedure WritePhoneUI; begin end;
+procedure ChangePhoneUI; begin end;
+procedure PhoneUIWriteError; begin end;
+procedure WriteBaud; begin end;
+procedure ClearStart; begin end;
+procedure PhoneUIUpdatePhoneUI4; begin end;
+procedure PhoneUIUpdatePhoneUI5; begin end;
+end.

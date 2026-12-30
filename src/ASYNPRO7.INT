@@ -1,0 +1,31 @@
+{ AsynPro7 interface. }
+{$F+,O+}
+unit AsynPro7;
+interface
+uses TTypes;
+function GetAsynPro7(Arg: Longint): Longint;
+function AsynPro7GetAsynPro7(Arg: Longint): Longint;
+procedure UpdateAsynPro7(var Arg2; Arg: Longint);
+procedure AsynPro7UpdateAsynPro7(var Arg2; Arg: Longint);
+function AsynPro7GetAsynPro72(Arg: TByteArray8): Byte;
+function AsynPro7GetAsynPro73(Arg: TByteArray8): Longint;
+function AsynPro7GetAsynPro74(Arg: TByteArray8): Longint;
+function AsynPro7GetAsynPro75(Arg: TByteArray8): Longint;
+procedure AsynPro7UpdateAsynPro72;
+procedure AsynPro7UpdateAsynPro73(Arg: Word);
+procedure AsynPro7UpdateAsynPro74;
+procedure AsynPro7UpdateAsynPro75;
+implementation
+function GetAsynPro7(Arg: Longint): Longint; begin end;
+function AsynPro7GetAsynPro7(Arg: Longint): Longint; begin end;
+procedure UpdateAsynPro7(var Arg2; Arg: Longint); begin end;
+procedure AsynPro7UpdateAsynPro7(var Arg2; Arg: Longint); begin end;
+function AsynPro7GetAsynPro72(Arg: TByteArray8): Byte; begin end;
+function AsynPro7GetAsynPro73(Arg: TByteArray8): Longint; begin end;
+function AsynPro7GetAsynPro74(Arg: TByteArray8): Longint; begin end;
+function AsynPro7GetAsynPro75(Arg: TByteArray8): Longint; begin end;
+procedure AsynPro7UpdateAsynPro72; begin end;
+procedure AsynPro7UpdateAsynPro73(Arg: Word); begin end;
+procedure AsynPro7UpdateAsynPro74; begin end;
+procedure AsynPro7UpdateAsynPro75; begin end;
+end.

@@ -1,0 +1,11 @@
+{ ImportPB interface. }
+{$F+,O+}
+unit ImportPB;
+interface
+uses TTypes;
+procedure ImportPBReadBlockPassword;
+procedure ImportPBUpdateFind;
+implementation
+procedure ImportPBReadBlockPassword; begin end;
+procedure ImportPBUpdateFind; begin end;
+end.
