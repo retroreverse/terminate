@@ -1,29 +1,14 @@
 ; Long integer arithmetic for the 8086.
-.286
-CODE    SEGMENT BYTE PUBLIC
-        ASSUME CS:CODE
-        EXTRN HaltError:NEAR
-        public  MoveRecord
+code    segment byte public
+        assume  cs:code
+        locals  @@
+        extrn   HaltError:near
         public  LongMul
         public  LongDiv
         public  LongShr
         public  LongShl
-; Move Record.
-MoveRecord PROC FAR
-        mov     bx,sp
-        mov     dx,ds
-        lds     si,ss:[bx+10]
-        les     di,ss:[bx+6]
-        mov     cx,ss:[bx+4]
-        cld
-        rep movsb
-        mov     ds,dx
-        ret     10
-MoveRecord ENDP
-
-
 ; Long Mul.
-LongMul PROC FAR
+LongMul proc    far
         mov     si,ax
         mov     di,dx
         mul     cx
@@ -40,31 +25,28 @@ LongMul PROC FAR
         add     dx,bx
         add     dx,cx
         ret
-LongMul ENDP
-
+LongMul endp
 
 ; Long Div.
-LongDiv PROC FAR
+LongDiv proc    far
         push    bp
         xor     bp,bp
         or      dx,dx
-        jns     PosNum
+        jns     @@1
         inc     bp
         neg     ax
         adc     dx,0
         neg     dx
-; Pos Num.
-PosNum: or      bx,bx
-        je      Small
-        jns     PosDiv
+@@1:    or      bx,bx
+        je      @@6
+        jns     @@2
         inc     bp
         inc     bp
         neg     cx
         adc     bx,0
         neg     bx
-        je      Short16
-; Pos Div.
-PosDiv: push    bp
+        je      @@7
+@@2:    push    bp
         mov     si,cx
         mov     di,bx
         xor     bx,bx
@@ -72,33 +54,26 @@ PosDiv: push    bp
         mov     dx,ax
         xor     ax,ax
         mov     bp,16
-; Next.
-Next:   shl     ax,1
+@@3:    shl     ax,1
         rcl     dx,1
         rcl     cx,1
         rcl     bx,1
         inc     ax
         sub     cx,si
         sbb     bx,di
-        jnc     Fits
+        jae     @@4
         dec     ax
         add     cx,si
         adc     bx,di
-; Fits.
-Fits:   dec     bp
-        jne     Next
+@@4:    dec     bp
+        jne     @@3
         pop     bp
-        jmp     SHORT Signs
-; Div Zero.
-DivZero:
-        pop     bp
+        jmp     short @@8
+@@5:    pop     bp
         mov     ax,200
-        jmp     NEAR PTR HaltError
-; Small.
-Small:  jcxz    DivZero
-; Short.
-Short16:
-        xchg    ax,bx
+        jmp     HaltError
+@@6:    jcxz    @@5
+@@7:    xchg    ax,bx
         xchg    ax,dx
         div     cx
         xchg    ax,bx
@@ -106,49 +81,39 @@ Short16:
         mov     cx,dx
         mov     dx,bx
         xor     bx,bx
-; Signs.
-Signs:  shr     bp,1
-        jnc     PosRem
+@@8:    shr     bp,1
+        jae     @@9
         neg     cx
         adc     bx,0
         neg     bx
         inc     bp
-; Pos Rem.
-PosRem: dec     bp
-        jne     Done
+@@9:    dec     bp
+        jne     @@10
         neg     ax
         adc     dx,0
         neg     dx
-; Done.
-Done:   pop     bp
+@@10:   pop     bp
         ret
-LongDiv ENDP
-
+LongDiv endp
 
 ; Long Shr.
-LongShr PROC FAR
-        and     cx,1Fh
-        jz      ShrEnd
-; Shr Nxt.
-ShrNxt: shr     dx,1
+LongShr proc    far
+        and     cx,31
+        je      @@2
+@@1:    shr     dx,1
         rcr     ax,1
-        loop    ShrNxt
-; Shr End.
-ShrEnd: ret
-LongShr ENDP
-
+        loop    @@1
+@@2:    ret
+LongShr endp
 
 ; Long Shl.
-LongShl PROC FAR
-        and     cx,1Fh
-        jz      ShlEnd
-; Shl Nxt.
-ShlNxt: shl     ax,1
+LongShl proc    far
+        and     cx,31
+        je      @@2
+@@1:    shl     ax,1
         rcl     dx,1
-        loop    ShlNxt
-; Shl End.
-ShlEnd: ret
-LongShl ENDP
-
-CODE    ENDS
-        END
+        loop    @@1
+@@2:    ret
+LongShl endp
+code    ends
+        end

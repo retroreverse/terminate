@@ -1,939 +1,804 @@
 { Small device-layer objects. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit CommObj;
 interface
-uses TTypes, TermVars, Dos, TermCnst, Dialogs, DosUti24, ObjeTyp6, AnceOf, ColoSele, WritRese, SoundQ, StriMess, OpCrt;
-type TCommObjObject=object(TAnceOfObject) Temp: array[1..1161] of Byte;
-  constructor InitCommObj(Arg: Byte; Arg2: Byte);
-end; PCommObjObject=^TCommObjObject;
+uses Imports;
 type
-  TFields = record x: array[1..848] of Byte; v: Byte end;
-  TFields2 = record x: array[1..982] of Byte; v: Byte end;
-  TFields3 = record x: array[1..843] of Byte; v: Byte end;
-  PFields = ^TFields3;
-  TFields4 = record x: array[1..844] of Byte; v: Byte end;
-  PFields2 = ^TFields4;
-  TFields5 = record x: array[1..845] of Byte; v: Byte end;
-  PFields3 = ^TFields5;
-  TFields6 = record x: array[1..846] of Byte; v: Byte end;
-  PFields4 = ^TFields6;
-  TFields7 = record x: array[1..847] of Byte; v: Byte end;
-  PFields5 = ^TFields7;
-  PFields6 = ^TFields;
-  TFields8 = record x: array[1..981] of Byte; v: Byte end;
-  PFields7 = ^TFields8;
-  TFields9 = record x: array[1..2] of Byte; v: Byte end;
-  PFields8 = ^TFields9;
-  TFields10 = record x: array[1..3] of Byte; v: Byte end;
-  PFields9 = ^TFields10;
-  PByte = ^Byte;
-  TFields11 = record x: array[1..982] of Byte; v: TObjeTyp6Object end;
-  PFields10 = ^TFields11;
-  TItems = array[0..64151] of Byte;
-  TFields12 = record x: array[1..848] of Byte; v: TItems end;
-  TFields13 = record x: array[1..5] of Byte; v: Byte end;
-  TFields14 = record x: array[1..12] of Byte; v: Byte end;
-  TFields15 = record x: array[1..1] of Byte; v: Byte end;
-  TFields16 = record x: array[1..4] of Byte; v: Byte end;
-  TFields17 = record x: array[1..14] of Byte; v: Byte end;
-  TFields18 = record x: array[1..13] of Byte; v: Byte end;
-  TItem = record v: Byte; x: array[1..20] of Byte end;
-  TItems2 = array[0..3094] of TItem;
-  TItems3 = array[0..3094] of TStr20;
-var
-  WritArea15Ptr: Pointer absolute WritArea15;
-  CommAreaValue: Byte absolute CommArea;
-  WritArea123View2: TItems2 absolute WritArea123;
-  WritArea123View: TItems3 absolute WritArea123;
-procedure UpdateCommObj(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj2(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj3(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj4(var Arg5);
-procedure CommObjUpdateCommObj5(var Arg5);
-procedure CommObjUpdateCommObj6(var Arg5);
-procedure CommObjUpdateCommObj7(Arg4: String; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj8(Arg4: Byte; var Arg5);
-procedure CommObjWriteWrite(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj9(Arg4: Byte; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj10(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj11(Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj12(Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj13(var Arg; var Arg4; var Arg5);
-procedure CommObjUpdateCommObj14(Arg7: Byte; Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj15(var Arg8; var Arg9; var Arg7; var Arg; var Arg4; var Arg5);
-procedure CommObjUpdateCommObj16(var Arg5);
-procedure CommObjUpdateCommObj17(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj18(Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj19(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj20(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj21(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj22(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj23(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj24(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj25(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj26(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj27(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj28(Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj29(Arg4: Word; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj30(Arg4: Byte; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj31(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj32(Arg4: Word; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj33(var Arg5);
-function SetWrite(Arg6: Word; Arg5: Word): Byte;
-procedure CommObjUpdateCommObj34(var Arg5);
-procedure CommObjWriteWrite2(Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj35(Arg4: Byte; var Arg5);
-procedure CommObjUpdateCommObj36(Arg4: Byte; Arg6: Word; Arg5: Word);
-procedure CommObjUpdateCommObj37(Arg: Byte; Arg4: String; Arg6: Word; Arg5: Word);
+  TObjectView4 = object(TObjectView)
+    y: array[$34B..$3D5] of byte;
+    z: TObjectView2;
+    constructor InitCommObj(Arg: byte; Arg2: byte);
+  end;
+procedure CommObjUpdateCommObj38(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+procedure CommObjUpdateCommObj2(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+procedure CommObjUpdateCommObj39(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+procedure CommObjUpdateCommObj3(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+procedure CommObjUpdateCommObj40(var Arg10);
+procedure CommObjUpdateCommObj5(var Arg10);
+procedure CommObjUpdateCommObj6(var Arg10);
+procedure CommObjUpdateCommObj7(Arg8: string; var Arg10);
+procedure CommObjUpdateCommObj41(Arg8: byte; var Arg10);
+procedure CommObjWriteWrite(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj9(Arg8: byte; Arg9: word; Arg10: word);
+procedure CommObjUpdateCommObj10(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj11(Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj12(Arg2: char; Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj13(var Arg; var Arg8; var Arg10);
+procedure CommObjUpdateCommObj14(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj15(Arg11: pointer; Arg12: pointer; Arg6: pointer; Arg: pointer; Arg8: pointer; Arg10:
+  pointer);
+procedure CommObjUpdateCommObj42(var Arg10);
+procedure CommObjUpdateCommObj17(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj18(Arg2: byte; Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj19(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj20(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj21(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj22(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj43(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj44(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj25(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj26(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj27(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj45(var Arg10);
+procedure CommObjUpdateCommObj46(Arg8: word; var Arg10);
+procedure CommObjUpdateCommObj47(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj48(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj49(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj50(var Arg10);
+function SetWrite(var Arg10): boolean;
+procedure CommObjUpdateCommObj51(var Arg10);
+procedure CommObjWriteWrite2(Arg: byte; Arg2: byte; Arg8: char; var Arg10);
+procedure CommObjUpdateCommObj35(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj52(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj53(Arg: byte; Arg8: string; var Arg10);
 implementation
 
-{$F+}
-procedure UpdateCommObj(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-begin
-  ColoSeleUpdateColoSele33(1, 1, Arg3, ScreenCols, Arg, Arg2, TFields(Arg5).v);
-  if Arg4 <> 0 then
-  begin
-    ObjeTyp6ClearObjeTyp6(Arg3, Arg, Arg2, 1, TFields2(Arg5).v);
-  end;
-  ClearWritRese;
-end;
-
-{$F+}
-procedure CommObjUpdateCommObj(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-begin
-  ColoSeleUpdateColoSele33(2, 1, Arg3, ScreenCols, Arg, Arg2, TFields(Arg5).v);
-  if Arg4 <> 0 then
-  begin
-    ObjeTyp6ClearObjeTyp6(Arg3, Arg, Arg2, 2, TFields2(Arg5).v);
-  end;
-end;
-
-{$F+}
-procedure CommObjUpdateCommObj2(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-begin
-  ColoSeleUpdateColoSele33(3, Arg3, Arg, ScreenCols, Arg, Arg2, TFields(Arg5).v);
-  if Arg4 <> 0 then
-  begin
-    ObjeTyp6UpdateObjeTyp6(Arg3, Arg, Arg2, 3, TFields2(Arg5).v);
-  end;
-end;
-
-{$F+}
-procedure CommObjUpdateCommObj3(Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-begin
-  ColoSeleUpdateColoSele33(4, Arg3, Arg, ScreenCols, Arg, Arg2, TFields(Arg5).v);
-  if Arg4 <> 0 then
-  begin
-    ObjeTyp6UpdateObjeTyp6(Arg3, Arg, Arg2, 4, TFields2(Arg5).v);
-  end;
-end;
-
-{$F+}
-constructor TCommObjObject.InitCommObj(Arg: Byte; Arg2: Byte);
-begin
-  TAnceOfObject.InitAnceOf(Arg, Arg2);
-  PFields(@Self)^.v := 0;
-  PFields2(@Self)^.v := 0;
-  PFields3(@Self)^.v := 0;
-  PFields4(@Self)^.v := 0;
-  PFields5(@Self)^.v := 23;
-  PFields6(@Self)^.v := 23;
-  PFields7(@Self)^.v := 0;
-  PFields8(@Self)^.v := 1;
-  PFields9(@Self)^.v := 24;
-  CommObjUpdateCommObj5(PByte(@Self)^);
-  PFields10(@Self)^.v.InitObjeTyp6;
-end;
-
-{$F+}
-procedure CommObjUpdateCommObj4(var Arg5);
+procedure CommObjUpdateCommObj38(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
-  Value: Byte;
+  ArgView: byte absolute Arg8;
+
 begin
-  for Value := 1 to ScreenCols do                                     { Allow for the width of the current screen. }
-  begin
-    TFields12(Arg5).v[Value] := 0;
+  DispatchWindows(1, 1, Arg7, ord(ScreenCols), Arg, Arg2, TFields(Arg10).f);
+  if ArgView<>0 then begin
+    IsdnObjClearIsdnObj(Arg7, Arg, Arg2, 1, TFields2(Arg10).f);
+  end;
+  TermEngClearTermEng2;
+end;
+
+
+procedure CommObjUpdateCommObj2(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+var
+  ArgView: byte absolute Arg8;
+
+begin
+  DispatchWindows(2, 1, Arg7, ord(ScreenCols), Arg, Arg2, TFields(Arg10).f);
+  if ArgView<>0 then begin
+    IsdnObjClearIsdnObj(Arg7, Arg, Arg2, 2, TFields2(Arg10).f);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj5(var Arg5);
+
+procedure CommObjUpdateCommObj39(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  ArgView: byte absolute Arg8;
+
 begin
-  CommObjUpdateCommObj4(Byte(Arg5));
+  DispatchWindows(3, Arg7, Arg, ord(ScreenCols), Arg, Arg2, TFields(Arg10).f);
+  if ArgView<>0 then begin
+    IsdnObjUpdateIsdnObj(Arg7, Arg, Arg2, 3, TFields2(Arg10).f);
+  end;
+end;
+
+
+procedure CommObjUpdateCommObj3(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
+var
+  ArgView: byte absolute Arg8;
+
+begin
+  DispatchWindows(4, Arg7, Arg, ord(ScreenCols), Arg, Arg2, TFields(Arg10).f);
+  if ArgView<>0 then begin
+    IsdnObjUpdateIsdnObj(Arg7, Arg, Arg2, 4, TFields2(Arg10).f);
+  end;
+end;
+
+
+constructor TObjectView4.InitCommObj(Arg: byte; Arg2: byte);
+
+begin
+  inherited InitPortObj(Arg, Arg2);
+  y[$34B] := 0;
+  y[$34C] := 0;
+  y[$34D] := 0;
+  y[$34E] := 0;
+  y[$34F] := 23;
+  y[$350] := 23;
+  y[$3D5] := 0;
+  x[2] := 1;
+  x[3] := 24;
+  CommObjUpdateCommObj5(x);
+  z.InitIsdnObj;
+end;
+
+
+procedure CommObjUpdateCommObj40(var Arg10);
+var
+  Value: byte;
+
+begin
+  for Value := 1 to byte(ScreenCols) do begin                         { Allow for the width of the current screen. }
+    TFields11(Arg10).f[Value] := 0;
+  end;
+end;
+
+
+procedure CommObjUpdateCommObj5(var Arg10);
+var
+  Value: byte;
+
+begin
+  CommObjUpdateCommObj40(byte(Arg10));
   Value := 1;
   repeat
-    TFields12(Arg5).v[Value] := 1;
-    Inc(Value, 8);
-  until Value > 132;
+    TFields11(Arg10).f[Value] := 1;
+    inc(Value, 8);
+  until Value>132;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj6(var Arg5);
+
+procedure CommObjUpdateCommObj6(var Arg10);
 var
-  Value: Byte;
+  Value: byte;
+
 begin
-  for Value := Lo(CursorCol + 1) to ScreenCols do                     { Allow for the width of the current screen. }
-  begin
-    if TFields12(Arg5).v[Value] <> 0 then
-    begin
-      MoveCursor(Value, OpCrtGetOpCrt10);
-      Break;
+  for Value := ord(UpdateOpCrt6)+1 to byte(ScreenCols) do begin       { Allow for the width of the current screen. }
+    if TFields11(Arg10).f[Value]<>0 then begin
+      UpdateOpCrt5(Value, UpdateOpCrt7);
+      exit;
     end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj7(Arg4: String; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj7(Arg8: string; var Arg10);
+
 begin
-  DosUti24UpdateDosUti249(WritArea15Ptr, Arg4);
+  PutString(EngArea8, Arg8);
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj8(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj41(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: char;
+
 begin
-  Value := CursorCol;
-  WritReseUpdateWritRese4(Value, OpCrtGetOpCrt10, CostArea99, Arg4);
-  if (Value < 80) or (Value < 132) and (ScreenCols = 132) then        { Allow for the width of the current screen. }
-  begin
-    MoveCursor(Value + 1, OpCrtGetOpCrt10);
-  end
-  else if TFields13(Arg5).v <> 0 then
-  begin
-    if TFields14(Arg5).v <> 0 then
-    begin
-      TCommObject(Arg5).Dispatch33(10);
+  Value := UpdateOpCrt6;
+  TermEngUpdateTermEng26(Value, UpdateOpCrt7, UserArea76, char(Arg8));
+  if (Value<'P') or (Value<#132) and (ScreenCols=#132) then begin     { Allow for the width of the current screen. }
+    UpdateOpCrt5(ord(Value)+1, UpdateOpCrt7);
+  end else if TFields12(Arg10).f<>0 then begin
+    if TFields13(Arg10).f<>0 then begin
+      PObjectView3(@Arg10)^.Dispatch33(10);
     end;
-    TCommObject(Arg5).Dispatch4(13);
-    TCommObject(Arg5).Dispatch4(10);
+    PObjectView3(@Arg10)^.Dispatch4(13);
+    PObjectView3(@Arg10)^.Dispatch4(10);
   end;
 end;
 
-{$F+}
-procedure CommObjWriteWrite(Arg4: Byte; var Arg5);
+
+procedure CommObjWriteWrite(Arg8: byte; var Arg10);
 var
-  Temp2: TByteArray2;
-  Value2: Byte absolute Temp2;
+  Value: TByteArray1;
+  Value2: byte;
+
 begin
-  case Arg4 of
-    13:
-      begin
-        MoveCursor(1, OpCrtGetOpCrt10);                               { Position the cursor in the window. }
+  case Arg8 of
+    13: begin
+      UpdateOpCrt5(1, UpdateOpCrt7);
+    end;
+    10, 12, 11: begin
+      Value2 := UpdateOpCrt7;
+      if Value2<24 then begin
+        inc(Value2);
+        UpdateOpCrt5(ord(UpdateOpCrt6), Value2);
+      end else if TFields14(Arg10).f<>0 then begin
+        CommObjUpdateCommObj38(TFields9(Arg10).f, TFields10(Arg10).f, 1, GetPortObj(byte(Arg10))>0, byte(Arg10));
       end;
-    10, 12, 11:
-      begin
-        Value2 := OpCrtGetOpCrt10;
-        if Value2 < 24 then
-        begin
-          Inc(Value2);
-          MoveCursor(CursorCol, Value2);
-        end
-        else if TFields15(Arg5).v <> 0 then
-        begin
-          UpdateCommObj(TFields9(Arg5).v, TFields10(Arg5).v, 1, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(Arg5));
+    end;
+    9: begin
+      CommObjUpdateCommObj6(byte(Arg10));
+    end;
+    8: begin
+      if UpdateOpCrt6>#1 then begin
+        UpdateOpCrt5(ord(UpdateOpCrt6)-1, UpdateOpCrt7);
+        if TFields8(Arg10).f<>0 then begin
+          write(StdOutput, chr(32));                                  { Send the next part of the output. }
+          UpdateOpCrt5(ord(UpdateOpCrt6)-1, UpdateOpCrt7);
         end;
       end;
-    9:
-      begin
-        CommObjUpdateCommObj6(Byte(Arg5));
-      end;
-    8:
-      begin
-        if CursorCol > 1 then
-        begin
-          MoveCursor(CursorCol - 1, OpCrtGetOpCrt10);                 { Position the cursor in the window. }
-          if TFields8(Arg5).v <> 0 then
-          begin
-            Write(' ');
-            MoveCursor(CursorCol - 1, OpCrtGetOpCrt10);
-          end;
-        end;
-      end;
-    7:
-      begin
-        RunSoundQ5;
-      end;
-    5:
-      begin
-      end;
+    end;
+    7: begin
+      RunSoundQ5;
+    end;
+    5: begin
+    end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj9(Arg4: Byte; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj9(Arg8: byte; Arg9: word; Arg10: word);
 var
-  Value: Byte;
-  Temp2: Byte;
+  Value: char;
+  Value2: byte;
+
 begin
-  if Arg4 <> 0 then
-  begin
-    ClearWindow;
-  end
-  else
-  begin
-    Value := CursorCol;
-    Temp2 := OpCrtGetOpCrt10;
-    ClearWindow;
-    MoveCursor(Value, Temp2);                                         { Position the cursor in the window. }
+  if Arg8<>0 then begin
+    UpdateOpCrt10;
+  end else begin
+    Value := UpdateOpCrt6;
+    Value2 := UpdateOpCrt7;
+    UpdateOpCrt10;
+    UpdateOpCrt5(ord(Value), Value2);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj10(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj10(Arg8: byte; var Arg10);
+
 begin
-  case Arg4 of
-    0:
-      begin
-        TFields3(Arg5).v := 0;
-        TFields4(Arg5).v := 0;
-        TFields5(Arg5).v := 0;
-        TFields6(Arg5).v := 0;
-      end;
-    1:
-      begin
-        TFields3(Arg5).v := 1;
-      end;
-    4:
-      begin
-        TFields6(Arg5).v := 1;
-      end;
-    5:
-      begin
-        TFields4(Arg5).v := 1;
-      end;
-    7:
-      begin
-        TFields5(Arg5).v := 1;
-      end;
-    22:
-      begin
-        TFields3(Arg5).v := 0;
-      end;
-    24:
-      begin
-        TFields6(Arg5).v := 0;
-      end;
-    25:
-      begin
-        TFields4(Arg5).v := 0;
-      end;
-    27:
-      begin
-        TFields5(Arg5).v := 0;
-      end;
-  end;
-  if ErroArea8 <> 0 then
-  begin
-    if TFields5(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := ColoSeleGetColoSele3(TFields7(Arg5).v);
-    end
-    else
-    begin
-      TFields(Arg5).v := TFields7(Arg5).v;
+  case Arg8 of
+    0: begin
+      TFields3(Arg10).f := 0;
+      TFields4(Arg10).f := 0;
+      TFields5(Arg10).f := 0;
+      TFields6(Arg10).f := 0;
     end;
-    if TFields6(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := TFields(Arg5).v xor 4;
+    1: begin
+      TFields3(Arg10).f := 1;
     end;
-    if TFields3(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := TFields(Arg5).v or 8;
+    4: begin
+      TFields6(Arg10).f := 1;
     end;
-    if TFields4(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := TFields(Arg5).v or 128;
+    5: begin
+      TFields4(Arg10).f := 1;
     end;
-  end
-  else
-  begin
-    if TFields5(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := 112;
-    end
-    else
-    begin
-      TFields(Arg5).v := 7;
-      if TFields6(Arg5).v <> 0 then
-      begin
-        TFields(Arg5).v := TFields(Arg5).v or 1;
-      end;
+    7: begin
+      TFields5(Arg10).f := 1;
     end;
-    if TFields3(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := TFields(Arg5).v or 8;
+    22: begin
+      TFields3(Arg10).f := 0;
     end;
-    if TFields4(Arg5).v <> 0 then
-    begin
-      TFields(Arg5).v := TFields(Arg5).v or 128;
+    24: begin
+      TFields6(Arg10).f := 0;
+    end;
+    25: begin
+      TFields4(Arg10).f := 0;
+    end;
+    27: begin
+      TFields5(Arg10).f := 0;
     end;
   end;
-  CostArea99 := TFields(Arg5).v;
+  if ErrTArea then begin
+    if TFields5(Arg10).f<>0 then begin
+      TFields15(Arg10).f := GetWindows(ord(TFields16(Arg10).f));
+    end else begin
+      TFields15(Arg10).f := TFields16(Arg10).f;
+    end;
+    if TFields6(Arg10).f<>0 then begin
+      TFields15(Arg10).f := char(ord(TFields15(Arg10).f) xor 4);
+    end;
+    if TFields3(Arg10).f<>0 then begin
+      TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 8);
+    end;
+    if TFields4(Arg10).f<>0 then begin
+      TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 128);
+    end;
+  end else begin
+    if TFields5(Arg10).f<>0 then begin
+      TFields15(Arg10).f := chr(112);
+    end else begin
+      TFields15(Arg10).f := chr(7);
+      if TFields6(Arg10).f<>0 then begin
+        TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 1);
+      end;
+    end;
+    if TFields3(Arg10).f<>0 then begin
+      TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 8);
+    end;
+    if TFields4(Arg10).f<>0 then begin
+      TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 128);
+    end;
+  end;
+  UserArea76 := TFields15(Arg10).f;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj11(Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj11(Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 var
-  Temp2: Word;
-  Num: Word;
-  Idx: Integer absolute Temp2;
-  Idx2: Integer absolute Num;
-  Value2: Byte absolute Temp2;
-  Value3: Byte absolute Num;
+  Value2: integer;
+  Idx: integer;
+  Value3: byte absolute Value2;
+  Value4: byte absolute Idx;
+
 begin
-  Temp2 := CursorCol;
-  Num := OpCrtGetOpCrt10;
+  Value2 := ord(UpdateOpCrt6);
+  Idx := UpdateOpCrt7;
   case Arg of
-    0:
-      begin
-        Dec(Temp2, Arg2);
-        if Idx < 1 then
-        begin
-          Temp2 := 1;
-        end;
+    0: begin
+      dec(Value2, Arg2);
+      if Value2<1 then begin
+        Value2 := 1;
       end;
-    1:
-      begin
-        Inc(Temp2, Arg2);
-        if ScreenCols < Idx then                                      { Allow for the width of the current screen. }
-        begin
-          Temp2 := ScreenCols;
-        end;
+    end;
+    1: begin
+      inc(Value2, Arg2);
+      if ord(ScreenCols)<Value2 then begin                            { Allow for the width of the current screen. }
+        Value2 := ord(ScreenCols);
       end;
-    2:
-      begin
-        Dec(Num, Arg2);
-        if TFields9(Arg5).v > Idx2 then
-        begin
-          if Arg4 <> 0 then
-          begin
-            CommObjUpdateCommObj(TFields9(Arg5).v, TFields10(Arg5).v, Arg2, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0),
-  Byte(Arg5));
-          end;
-          Num := TFields9(Arg5).v;
+    end;
+    2: begin
+      dec(Idx, Arg2);
+      if TFields9(Arg10).f>Idx then begin
+        if Arg8<>0 then begin
+          CommObjUpdateCommObj2(TFields9(Arg10).f, TFields10(Arg10).f, Arg2, GetPortObj(byte(Arg10))>0, byte(Arg10));
         end;
+        Idx := TFields9(Arg10).f;
       end;
-    3:
-      begin
-        Inc(Num, Arg2);
-        if TFields10(Arg5).v < Idx2 then
-        begin
-          if Arg4 <> 0 then
-          begin
-            UpdateCommObj(TFields9(Arg5).v, TFields10(Arg5).v, Arg2, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(
-  Arg5));
-          end;
-          Num := TFields10(Arg5).v;
+    end;
+    3: begin
+      inc(Idx, Arg2);
+      if TFields10(Arg10).f<Idx then begin
+        if Arg8<>0 then begin
+          CommObjUpdateCommObj38(TFields9(Arg10).f, TFields10(Arg10).f, Arg2, GetPortObj(byte(Arg10))>0, byte(Arg10));
         end;
+        Idx := TFields10(Arg10).f;
       end;
+    end;
   end;
-  MoveCursor(Value2, Value3);                                         { Position the cursor in the window. }
+  UpdateOpCrt5(Value3, Value4);
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj12(Arg2: Byte; Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj12(Arg2: char; Arg8: byte; var Arg10);
+
 begin
-  if Arg2 < 1 then
-  begin
-    Arg2 := 1;
-  end
-  else if Arg2 > ScreenCols then
-  begin
+  if Arg2<#1 then begin
+    Arg2 := chr(1);
+  end else if Arg2>ScreenCols then begin
     Arg2 := ScreenCols;                                               { Allow for the width of the current screen. }
   end;
-  if TFields16(Arg5).v = 1 then
-  begin
-    if Arg4 < TFields9(Arg5).v then
-    begin
-      Arg4 := TFields9(Arg5).v;
-    end
-    else if Arg4 > TFields10(Arg5).v then
-    begin
-      Arg4 := TFields10(Arg5).v;
+  if TFields17(Arg10).f=1 then begin
+    if Arg8<TFields9(Arg10).f then begin
+      Arg8 := TFields9(Arg10).f;
+    end else if Arg8>TFields10(Arg10).f then begin
+      Arg8 := TFields10(Arg10).f;
     end;
-    Inc(Arg4, Lo(TFields9(Arg5).v - 1));
-    if Arg4 > TFields10(Arg5).v then
-    begin
-      Arg4 := TFields10(Arg5).v;
+    inc(Arg8, TFields9(Arg10).f-1);
+    if Arg8>TFields10(Arg10).f then begin
+      Arg8 := TFields10(Arg10).f;
     end;
-  end
-  else if Arg4 < 1 then
-  begin
-    Arg4 := 1;
-  end
-  else if Arg4 > 24 then
-  begin
-    Arg4 := 24;
+  end else if Arg8<1 then begin
+    Arg8 := 1;
+  end else if Arg8>24 then begin
+    Arg8 := 24;
   end;
-  MoveCursor(Arg2, Arg4);                                             { Position the cursor in the window. }
+  UpdateOpCrt5(ord(Arg2), Arg8);
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj13(var Arg; var Arg4; var Arg5);
+
+procedure CommObjUpdateCommObj13(var Arg; var Arg8; var Arg10);
+
 begin
-  Byte(Arg) := CursorCol;
-  Byte(Arg4) := OpCrtGetOpCrt10;
-  if TFields16(Arg5).v = 1 then
-  begin
-    Inc(Byte(Arg4), Lo(TFields9(Arg5).v - 1));
+  char(Arg) := UpdateOpCrt6;
+  byte(Arg8) := UpdateOpCrt7;
+  if TFields17(Arg10).f=1 then begin
+    inc(byte(Arg8), TFields9(Arg10).f-1);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj14(Arg7: Byte; Arg3: Byte; Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj14(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
+
 begin
-  TFields(Arg5).v := Arg7;
-  TFields3(Arg5).v := Arg3;
-  TFields4(Arg5).v := Arg;
-  TFields5(Arg5).v := Arg2;
-  TFields6(Arg5).v := Arg4;
+  TFields(Arg10).f := Arg6;
+  TFields3(Arg10).f := Arg7;
+  TFields4(Arg10).f := Arg;
+  TFields5(Arg10).f := Arg2;
+  TFields6(Arg10).f := Arg8;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj15(var Arg8; var Arg9; var Arg7; var Arg; var Arg4; var Arg5);
+
+procedure CommObjUpdateCommObj15(Arg11: pointer; Arg12: pointer; Arg6: pointer; Arg: pointer; Arg8: pointer; Arg10:
+  pointer);
+
 begin
-  Byte(Arg8) := TFields(Arg5).v;
-  Byte(Arg9) := TFields3(Arg5).v;
-  Byte(Arg7) := TFields4(Arg5).v;
-  Byte(Arg) := TFields5(Arg5).v;
-  Byte(Arg4) := TFields6(Arg5).v;
+  PByte(Arg11)^ := PFields(Arg10)^.f;
+  PByte(Arg12)^ := PFields3(Arg10)^.f;
+  PByte(Arg6)^ := PFields4(Arg10)^.f;
+  PByte(Arg)^ := PFields5(Arg10)^.f;
+  PByte(Arg8)^ := PFields6(Arg10)^.f;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj16(var Arg5);
+
+procedure CommObjUpdateCommObj42(var Arg10);
+
 begin
-  TFields12(Arg5).v[CursorCol] := 1;
+  TFields11(Arg10).f[ord(UpdateOpCrt6)] := 1;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj17(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj17(Arg8: byte; var Arg10);
+
 begin
-  if Arg4 <> 0 then
-  begin
-    CommObjUpdateCommObj4(Byte(Arg5));
-  end
-  else
-  begin
-    TFields12(Arg5).v[CursorCol] := 0;
+  if Arg8<>0 then begin
+    CommObjUpdateCommObj40(byte(Arg10));
+  end else begin
+    TFields11(Arg10).f[ord(UpdateOpCrt6)] := 0;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj18(Arg2: Byte; Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj18(Arg2: byte; Arg8: byte; var Arg10);
+
 begin
-  if Arg2 < 1 then
-  begin
+  if Arg2<1 then begin
     Arg2 := 1;
-  end
-  else if Arg2 > 23 then
-  begin
+  end else if Arg2>23 then begin
     Arg2 := 23;
   end;
-  if Arg4 < 2 then
-  begin
-    Arg4 := 2;
-  end
-  else if Arg4 > 24 then
-  begin
-    Arg4 := 24;
+  if Arg8<2 then begin
+    Arg8 := 2;
+  end else if Arg8>24 then begin
+    Arg8 := 24;
   end;
-  if Arg2 >= Arg4 then
-  begin
-    Arg2 := Arg4 - 1;
+  if Arg2>=Arg8 then begin
+    Arg2 := Arg8-1;
   end;
-  TFields9(Arg5).v := Arg2;
-  TFields10(Arg5).v := Arg4;
-  MoveCursor(1, 1);                                                   { Position the cursor in the window. }
+  TFields9(Arg10).f := Arg2;
+  TFields10(Arg10).f := Arg8;
+  UpdateOpCrt5(1, 1);
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj19(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj19(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: byte;
+
 begin
-  Value := OpCrtGetOpCrt10;
-  if (Arg4 > 0) and (Value >= TFields9(Arg5).v) and (Value <= TFields10(Arg5).v) then
-  begin
-    CommObjUpdateCommObj(Value, TFields10(Arg5).v, Arg4, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(Arg5));
-    MoveCursor(1, Value);                                             { Position the cursor in the window. }
+  Value := UpdateOpCrt7;
+  if (Arg8>0) and ((Value>=TFields9(Arg10).f) and (Value<=TFields10(Arg10).f)) then begin
+    CommObjUpdateCommObj2(Value, TFields10(Arg10).f, Arg8, GetPortObj(byte(Arg10))>0, byte(Arg10));
+    UpdateOpCrt5(1, Value);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj20(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj20(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: byte;
+
 begin
-  Value := OpCrtGetOpCrt10;
-  if (Arg4 > 0) and (Value >= TFields9(Arg5).v) and (Value <= TFields10(Arg5).v) then
-  begin
-    UpdateCommObj(Value, TFields10(Arg5).v, Arg4, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(Arg5));
-    MoveCursor(1, Value);                                             { Position the cursor in the window. }
+  Value := UpdateOpCrt7;
+  if (Arg8>0) and ((Value>=TFields9(Arg10).f) and (Value<=TFields10(Arg10).f)) then begin
+    CommObjUpdateCommObj38(Value, TFields10(Arg10).f, Arg8, GetPortObj(byte(Arg10))>0, byte(Arg10));
+    UpdateOpCrt5(1, Value);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj21(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj21(Arg8: byte; var Arg10);
+
 begin
-  CommObjUpdateCommObj3(CursorCol, OpCrtGetOpCrt10, Arg4, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(Arg5));
+  CommObjUpdateCommObj3(ord(UpdateOpCrt6), UpdateOpCrt7, Arg8, GetPortObj(byte(Arg10))>0, byte(Arg10));
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj22(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj22(Arg8: byte; var Arg10);
+
 begin
-  CommObjUpdateCommObj2(CursorCol, OpCrtGetOpCrt10, Arg4, Ord(Shortint(GetAnceOf(Byte(Arg5))) > 0), Byte(Arg5));
+  CommObjUpdateCommObj39(ord(UpdateOpCrt6), UpdateOpCrt7, Arg8, GetPortObj(byte(Arg10))>0, byte(Arg10));
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj23(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj43(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: byte;
+
 begin
-  Value := OpCrtGetOpCrt10;
-  case Arg4 of
-    0:
-      begin
-        ColoSeleUpdateColoSele12(1, Value, ScreenCols, Value, TFields(Arg5).v, 32);
-      end;
-    1:
-      begin
-        ColoSeleUpdateColoSele12(1, Value, CursorCol, Value, TFields(Arg5).v, 32);
-      end;
-    2:
-      begin
-        ColoSeleUpdateColoSele12(CursorCol, Value, ScreenCols, Value, TFields(Arg5).v, 32);
-      end;
+  Value := UpdateOpCrt7;
+  case Arg8 of
+    0: begin
+      WindowsUpdateWindows43(char(1), char(Value), ScreenCols, char(Value), char(TFields(Arg10).f), 32);
+    end;
+    1: begin
+      WindowsUpdateWindows43(char(1), char(Value), UpdateOpCrt6, char(Value), char(TFields(Arg10).f), 32);
+    end;
+    2: begin
+      WindowsUpdateWindows43(UpdateOpCrt6, char(Value), ScreenCols, char(Value), char(TFields(Arg10).f), 32);
+    end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj24(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj44(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: byte;
+
 begin
-  Value := OpCrtGetOpCrt10;
-  case Arg4 of
-    0:
-      begin
-        ColoSeleUpdateColoSele12(1, 1, ScreenCols, 24, TFields(Arg5).v, 32);
+  Value := UpdateOpCrt7;
+  case Arg8 of
+    0: begin
+      WindowsUpdateWindows43(char(1), char(1), ScreenCols, char(24), char(TFields(Arg10).f), 32);
+    end;
+    1: begin
+      if Value>1 then begin
+        WindowsUpdateWindows43(char(1), char(1), ScreenCols, char(Value-1), char(TFields(Arg10).f), 32);
       end;
-    1:
-      begin
-        if Value > 1 then
-        begin
-          ColoSeleUpdateColoSele12(1, 1, ScreenCols, Value - 1, TFields(Arg5).v, 32);
+      PObjectView3(@Arg10)^.Dispatch19(1);
+    end;
+    2: begin
+      PObjectView3(@Arg10)^.Dispatch19(2);
+      if Value<24 then begin
+        WindowsUpdateWindows43(char(1), char(Value+1), ScreenCols, char(24), char(TFields(Arg10).f), 32);
+      end;
+    end;
+  end;
+end;
+
+
+procedure CommObjUpdateCommObj25(Arg8: byte; var Arg10);
+
+begin
+  if Arg8>0 then begin
+    WindowsUpdateWindows43(UpdateOpCrt6, char(UpdateOpCrt7), char(Arg8+ord(UpdateOpCrt6)), char(UpdateOpCrt7), char(
+  TFields(Arg10).f), 32);
+  end;
+end;
+
+
+procedure CommObjUpdateCommObj26(Arg8: byte; var Arg10);
+var
+  Value: byte;
+  Value2: byte;
+
+begin
+  Value := UpdateOpCrt7;
+  case Arg8 of
+    0: begin
+      for Value2 := 1 to byte(ScreenCols) do begin                    { Allow for the width of the current screen. }
+        if GetIsdnObj(Value2, Value, TFields2(Arg10).f)=0 then begin
+          WriteColourAt(Value2, Value, char(TFields(Arg10).f), ' ');
         end;
-        TCommObject(Arg5).Dispatch19(1);
       end;
-    2:
-      begin
-        TCommObject(Arg5).Dispatch19(2);
-        if Value < 24 then
-        begin
-          ColoSeleUpdateColoSele12(1, Value + 1, ScreenCols, 24, TFields(Arg5).v, 32);
+    end;
+    1: begin
+      for Value2 := 1 to byte(UpdateOpCrt6) do begin
+        if GetIsdnObj(Value2, Value, TFields2(Arg10).f)=0 then begin
+          WriteColourAt(Value2, Value, char(TFields(Arg10).f), ' ');
         end;
       end;
+    end;
+    2: begin
+      { Allow for the width of the current screen. }
+      for Value2 := byte(UpdateOpCrt6) to byte(ScreenCols) do begin
+        if GetIsdnObj(Value2, Value, TFields2(Arg10).f)=0 then begin
+          WriteColourAt(Value2, Value, char(TFields(Arg10).f), ' ');
+        end;
+      end;
+    end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj25(Arg4: Byte; var Arg5);
-begin
-  if Arg4 > 0 then
-  begin
-    ColoSeleUpdateColoSele12(CursorCol, OpCrtGetOpCrt10, Arg4 + CursorCol, OpCrtGetOpCrt10, TFields(Arg5).v, 32);
-  end;
-end;
 
-{$F+}
-procedure CommObjUpdateCommObj26(Arg4: Byte; var Arg5);
+procedure CommObjUpdateCommObj27(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: Byte;
+  Value: byte;
+  Value2: byte;
+  Value5: byte;
+
 begin
-  Value := OpCrtGetOpCrt10;
-  case Arg4 of
-    0:
-      begin
-        for Temp2 := 1 to ScreenCols do                               { Allow for the width of the current screen. }
-        begin
-          if GetObjeTyp6(Temp2, Value, TFields2(Arg5).v) = 0 then
-          begin
-            ColoSeleUpdateColoSele16(Temp2, Value, TFields(Arg5).v, ' ');
+  Value := UpdateOpCrt7;
+  case Arg8 of
+    0: begin
+      for Value2 := 1 to 24 do begin
+        for Value5 := 1 to byte(ScreenCols) do begin                  { Allow for the width of the current screen. }
+          if GetIsdnObj(Value5, Value2, TFields2(Arg10).f)=0 then begin
+            WriteColourAt(Value5, Value2, char(TFields(Arg10).f), ' ');
           end;
         end;
       end;
-    1:
-      begin
-        for Temp2 := 1 to CursorCol do
-        begin
-          if GetObjeTyp6(Temp2, Value, TFields2(Arg5).v) = 0 then
-          begin
-            ColoSeleUpdateColoSele16(Temp2, Value, TFields(Arg5).v, ' ');
-          end;
-        end;
-      end;
-    2:
-      begin
-        for Temp2 := CursorCol to ScreenCols do                       { Allow for the width of the current screen. }
-        begin
-          if GetObjeTyp6(Temp2, Value, TFields2(Arg5).v) = 0 then
-          begin
-            ColoSeleUpdateColoSele16(Temp2, Value, TFields(Arg5).v, ' ');
-          end;
-        end;
-      end;
-  end;
-end;
-
-{$F+}
-procedure CommObjUpdateCommObj27(Arg4: Byte; var Arg5);
-var
-  Value: Byte;
-  Temp2: Byte;
-  Value4: Byte;
-begin
-  Value := OpCrtGetOpCrt10;
-  case Arg4 of
-    0:
-      begin
-        for Temp2 := 1 to 24 do
-        begin
-          for Value4 := 1 to ScreenCols do                            { Allow for the width of the current screen. }
-          begin
-            if GetObjeTyp6(Value4, Temp2, TFields2(Arg5).v) = 0 then
-            begin
-              ColoSeleUpdateColoSele16(Value4, Temp2, TFields(Arg5).v, ' ');
+    end;
+    1: begin
+      if Value>1 then begin
+        for Value2 := 1 to Value-1 do begin
+          for Value5 := 1 to byte(ScreenCols) do begin                { Allow for the width of the current screen. }
+            if GetIsdnObj(Value5, Value2, TFields2(Arg10).f)=0 then begin
+              WriteColourAt(Value5, Value2, char(TFields(Arg10).f), ' ');
             end;
           end;
         end;
       end;
-    1:
-      begin
-        if Value > 1 then
-        begin
-          for Temp2 := 1 to Lo(Value - 1) do
-          begin
-            for Value4 := 1 to ScreenCols do                          { Allow for the width of the current screen. }
-            begin
-              if GetObjeTyp6(Value4, Temp2, TFields2(Arg5).v) = 0 then
-              begin
-                ColoSeleUpdateColoSele16(Value4, Temp2, TFields(Arg5).v, ' ');
-              end;
-            end;
-          end;
-        end;
-        TCommObject(Arg5).Dispatch22(1);
-      end;
-    2:
-      begin
-        TCommObject(Arg5).Dispatch22(2);
-        if Value < 24 then
-        begin
-          for Temp2 := Lo(Value + 1) to 24 do
-          begin
-            for Value4 := 1 to ScreenCols do                          { Allow for the width of the current screen. }
-            begin
-              if GetObjeTyp6(Value4, Temp2, TFields2(Arg5).v) = 0 then
-              begin
-                ColoSeleUpdateColoSele16(Value4, Temp2, TFields(Arg5).v, ' ');
-              end;
+      PObjectView3(@Arg10)^.Dispatch22(1);
+    end;
+    2: begin
+      PObjectView3(@Arg10)^.Dispatch22(2);
+      if Value<24 then begin
+        for Value2 := Value+1 to 24 do begin
+          for Value5 := 1 to byte(ScreenCols) do begin                { Allow for the width of the current screen. }
+            if GetIsdnObj(Value5, Value2, TFields2(Arg10).f)=0 then begin
+              WriteColourAt(Value5, Value2, char(TFields(Arg10).f), ' ');
             end;
           end;
         end;
       end;
+    end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj28(Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj45(var Arg10);
+
 begin
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj29(Arg4: Word; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj46(Arg8: word; var Arg10);
+
 begin
-  if Arg4 = 132 then
-  begin
+  if Arg8=132 then begin
     DialogsUpdateSetup(1);
-  end
-  else
-  begin
+  end else begin
     DialogsUpdateSetup(0);
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj30(Arg4: Byte; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj47(Arg8: byte; var Arg10);
+
 begin
-  if Arg4 <> 0 then
-  begin
-    ColoSeleUpdateColoSele21;
-  end
-  else
-  begin
-    ColoSeleUpdateColoSele22;
+  if Arg8<>0 then begin
+    RunWindows3;
+  end else begin
+    RunWindows4;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj31(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj48(Arg8: byte; var Arg10);
+
 begin
-  ColoSeleUpdateColoSele12(1, 1, ScreenCols, ScreenRows, TFields7(Arg5).v, Arg4);
+  WindowsUpdateWindows43(char(1), char(1), ScreenCols, ScreenRows, char(TFields7(Arg10).f), Arg8);
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj32(Arg4: Word; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj49(Arg8: byte; var Arg10);
+
 begin
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj33(var Arg5);
+
+procedure CommObjUpdateCommObj50(var Arg10);
+
 begin
-  ClearObjeTyp6(TFields2(Arg5).v);
+  ClearIsdnObj(TFields2(Arg10).f);
 end;
 
-{$F+}
-function SetWrite(Arg6: Word; Arg5: Word): Byte;
+
+function SetWrite(var Arg10): boolean;
 var
-  Value5: TByteArray257;
-  Num2: Word;
-  Temp3: Text absolute Value5;
-begin
-  SetWrite := 0;
-  if CommAreaValue = 0 then
-  begin
-    Exit;
-  end;
-  Assign(Temp3, CommArea);                                            { Associate the file with its DOS name. }
-  Append(Temp3);
-  Num2 := IOResult;
-  if Num2 <> 0 then
-  begin
-    Rewrite(Temp3);
-    Num2 := IOResult;
-  end;
-  if Num2 = 0 then
-  begin
-    Write(Temp3, #13);                                                { Send the next part of the output. }
-    SetWrite := Ord(IOResult = 0);
-    Close(Temp3);
-    Num2 := IOResult;
-  end;
-end;
+  Value6: TByteArray257;
+  Num: word;
+  Temp: text absolute Value6;
 
-{$F+}
-procedure CommObjUpdateCommObj34(var Arg5);
 begin
-  if TFields17(Arg5).v = 0 then
-  begin
-    TCommObject(Arg5).Dispatch32(1, 24, 10);
-  end
-  else if TFields17(Arg5).v = 1 then
-  begin
-    TCommObject(Arg5).Dispatch32(TFields9(Arg5).v, TFields10(Arg5).v, 10);
-  end;
-end;
-
-{$F+}
-procedure CommObjWriteWrite2(Arg: Byte; Arg2: Byte; Arg4: Byte; var Arg5);
-var
-  Temp4: Text;
-  Value6: Byte;
-  Value5: Byte;
-  Num2: Word;
-  Temp5: TStr161;
-  Value7: Byte absolute Temp5;
-  Temp6: TStr160 absolute Temp5;
-begin
-  if CommAreaValue <> 0 then
-  begin
-    Assign(Temp4, CommArea);                                          { Associate the file with its DOS name. }
-    Append(Temp4);
-    Num2 := IOResult;
-    if Num2 <> 0 then
-    begin
-      Rewrite(Temp4);
-      Num2 := IOResult;
+  SetWrite := false;
+  if CfgArea5<>0 then begin
+    assign(Temp, CfgArea5View);                                       { Associate the file with its DOS name. }
+    append(Temp);
+    Num := ioresult;
+    if Num<>0 then begin
+      rewrite(Temp);
+      Num := ioresult;
     end;
-    if Num2 = 0 then
-    begin
-      for Value5 := Arg to Arg2 do
-      begin
-        Value7 := 0;
-        for Value6 := 1 to ScreenCols do                              { Allow for the width of the current screen. }
-        begin
-          Temp6 := Temp5+Chr(ColoSeleGetColoSele(Value6, Value5));
+    if Num=0 then begin
+      write(Temp, chr(13));
+      SetWrite := ioresult=0;
+      close(Temp);                                                    { Release the file handle. }
+      Num := ioresult;
+    end;
+  end;
+end;
+
+
+procedure CommObjUpdateCommObj51(var Arg10);
+
+begin
+  if TFields18(Arg10).f=0 then begin
+    PObjectView3(@Arg10)^.Dispatch32(1, 24, char(10));
+  end else if TFields18(Arg10).f=1 then begin
+    PObjectView3(@Arg10)^.Dispatch32(TFields9(Arg10).f, TFields10(Arg10).f, char(10));
+  end;
+end;
+
+
+procedure CommObjWriteWrite2(Arg: byte; Arg2: byte; Arg8: char; var Arg10);
+var
+  Temp2: TByteArray256;
+  Value7: byte;
+  Value6: byte;
+  Num: word;
+  Temp3: TByteArray1;
+  Temp4: TStr160;
+  Temp5: text absolute Temp2;
+  Value8: byte absolute Temp4;
+
+begin
+  if CfgArea5<>0 then begin
+    assign(Temp5, CfgArea5View);                                      { Associate the file with its DOS name. }
+    append(Temp5);
+    Num := ioresult;
+    if Num<>0 then begin
+      rewrite(Temp5);
+      Num := ioresult;
+    end;
+    if Num=0 then begin
+      for Value6 := Arg to Arg2 do begin
+        Value8 := 0;
+        for Value7 := 1 to byte(ScreenCols) do begin                  { Allow for the width of the current screen. }
+          Temp4 := Temp4+ReadCellChar(Value7, Value6);
         end;
-        Write(Temp4, StriMessGetStriMess17(Temp5)+#13+Chr(Arg4));
-        Num2 := IOResult;
-        if Num2 <> 0 then
-        begin
-          Break;
+        write(Temp5, TrimRight(Temp4)+#13+Arg8);
+        Num := ioresult;
+        if Num<>0 then begin
+          break;
         end;
       end;
-      if (Num2 = 0) and (TFields18(Arg5).v <> 0) then
-      begin
-        Write(Temp4, #12);                                            { Send the next part of the output. }
-        Num2 := IOResult;
+      if (Num=0) and (TFields19(Arg10).f<>0) then begin
+        write(Temp5, chr(12));                                        { Send the next part of the output. }
+        Num := ioresult;
       end;
-      Close(Temp4);
-      Num2 := IOResult;
+      close(Temp5);
+      Num := ioresult;
     end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj35(Arg4: Byte; var Arg5);
+
+procedure CommObjUpdateCommObj35(Arg8: byte; var Arg10);
+
 begin
-  TCommObject(Arg5).Dispatch32(OpCrtGetOpCrt10, OpCrtGetOpCrt10, Arg4);
+  PObjectView3(@Arg10)^.Dispatch32(UpdateOpCrt7, UpdateOpCrt7, char(Arg8));
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj36(Arg4: Byte; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj52(Arg8: byte; var Arg10);
 var
-  Value: Byte;
-  Temp2: TByteArray1;
+  Value: byte;
+
 begin
-  if Arg4 <> 0 then
-  begin
-    for Value := 22 to 26 do
-    begin
-      WritArea123View2[Value].v := 0;
+  if Arg8<>0 then begin
+    for Value := 22 to 26 do begin
+      CnstArea35View[Value].a := 0;
     end;
-    for Value := 39 to 48 do
-    begin
-      WritArea123View2[Value].v := 0;
+    for Value := 39 to 48 do begin
+      CnstArea35View[Value].a := 0;
     end;
   end;
 end;
 
-{$F+}
-procedure CommObjUpdateCommObj37(Arg: Byte; Arg4: String; Arg6: Word; Arg5: Word);
+
+procedure CommObjUpdateCommObj53(Arg: byte; Arg8: string; var Arg10);
+
 begin
   case Arg of
-    17..21:
-      begin
-        WritArea123View[Arg + 5] := Copy(Arg4, 1, 20);                { Extract the required part of the string. }
-      end;
-    23..26, 31..34:
-      begin
-        WritArea123View[Arg + 16] := Copy(Arg4, 1, 20);
-      end;
-    28..29:
-      begin
-        WritArea123View[Arg + 15] := Copy(Arg4, 1, 20);
-      end;
+    17..21: begin
+      CnstArea35View2[Arg+5] := copy(Arg8, 1, 20);                    { Extract the required part of the string. }
+    end;
+    23..26, 31..34: begin
+      CnstArea35View2[Arg+16] := copy(Arg8, 1, 20);
+    end;
+    28..29: begin
+      CnstArea35View2[Arg+15] := copy(Arg8, 1, 20);
+    end;
   end;
 end;
 

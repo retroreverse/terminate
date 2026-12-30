@@ -1,0 +1,26 @@
+{ Declarations for HostUse3. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr50 = string[50];
+  PByte = ^byte;
+  TByteArray1 = array[0..0] of byte;
+  TStr8 = string[8];
+  TStr40 = string[40];
+  TStr79 = string[79];
+  TStr46 = string[46];
+var UserArea62: byte;
+var UserArea62View: TStr8;
+var HostArea29: TStr46;
+function ShowDialogsPassword(Arg: TStr40): string;
+function GetStrUtil13(Arg2: string; Arg: pointer): string;
+procedure TermKeysUpdateTermKeys19(Arg3: string; Arg: byte);
+implementation
+function ShowDialogsPassword(Arg: TStr40): string;
+begin end;
+function GetStrUtil13(Arg2: string; Arg: pointer): string;
+begin end;
+procedure TermKeysUpdateTermKeys19(Arg3: string; Arg: byte);
+begin end;
+end.

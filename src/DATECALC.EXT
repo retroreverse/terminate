@@ -1,0 +1,27 @@
+{ Declarations for DateCalc. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..1] of byte; f: word end;
+  TFields2 = record Filler: array[0..3] of byte; f: integer end;
+  TFields3 = record Filler: array[0..1] of byte; f: integer end;
+  TByteArray8 = array[0..7] of byte;
+  TFields4 = record Filler: array[0..3] of byte; f: longint end;
+  TFields5 = record Filler: array[0..3] of byte; f: word end;
+  TFields6 = record Filler: array[0..5] of byte; f: byte end;
+  TFields7 = record Filler: array[0..7] of byte; f: byte end;
+  TFields8 = record Filler: array[0..9] of byte; f: byte end;
+  TFields9 = record Filler: array[0..5] of byte; f: word end;
+  TFields10 = record Filler: array[0..7] of byte; f: word end;
+  TFields11 = record Filler: array[0..9] of byte; f: word end;
+  TByteArray1 = array[0..0] of byte;
+  TByteArray2 = array[0..1] of byte;
+var DateArea: integer;
+var DateArea2: byte;
+var DateArea3: byte;
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+implementation
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+begin end;
+end.

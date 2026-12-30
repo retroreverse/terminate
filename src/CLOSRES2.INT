@@ -1,9 +1,0 @@
-{ ClosRes2 interface. }
-{$F+,O+}
-unit ClosRes2;
-interface
-uses TTypes;
-function ClosRes2GetClosRes2(Arg: String): Longint;
-implementation
-function ClosRes2GetClosRes2(Arg: String): Longint; begin end;
-end.

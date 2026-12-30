@@ -1,0 +1,77 @@
+{ Declarations for OverlayM. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..7] of byte; f: word end;
+  PFields = ^TFields;
+  TFields2 = record Filler: array[0..13] of byte; f: word end;
+  PFields2 = ^TFields2;
+  TFields3 = record Filler: array[0..21] of byte; f: word end;
+  PFields3 = ^TFields3;
+  TCallBack = function(Arg: word): word;
+  TFields4 = record Filler: array[0..27] of byte; f: longint end;
+  PFields4 = ^TFields4;
+  TFields5 = record Filler: array[0..15] of byte; f: word end;
+  PFields5 = ^TFields5;
+  TFields6 = record Filler: array[0..7] of byte; f: byte end;
+  PFields6 = ^TFields6;
+  TByteArray2 = array[0..1] of byte;
+  TStr128 = string[128];
+  TCharArray2 = array[0..1] of char;
+var ExitAddress: longint;
+var OverArea9: longint;
+var OverArea15: longint;
+var OverArea8: longint;
+var OverArea7: word;
+var OverArea3: word;
+var ExecArea23: word;
+var OverArea8View: TCallBack;
+var OverArea10: longint;
+var OverArea: integer;
+var StarArea49: byte;
+var OverArea5: byte;
+var OverArea4: byte;
+var OverArea11: word;
+var StarArea49View2: TStr128;
+var StarArea49View: TCharArray2;
+var StdOutput: text;
+var OverArea14: byte;
+var DgroArea339: byte;
+var OverArea13: byte;
+var FaxArea12: char;
+var OverArea2: byte;
+var OverArea6: longint;
+var OverArea12: longint;
+function GetXmsDrv4(Arg2: word): boolean;
+function XmsDrvGetXmsDrv5(Arg3: longint; Arg4: word; Arg5: longint; Arg6: word; Arg2: longint): boolean;
+function GetXmsDrv: boolean;
+function GetXmsDrv2(var Arg6; var Arg2): boolean;
+function GetXmsDrv3(Arg6: word; var Arg2): boolean;
+function UpdateOpCrt3: word;
+procedure UpdateOverRtl(const Arg2: string);
+procedure UpdateOverRtl2;
+function GetOverRtl: longint;
+procedure UpdateOverRtl3(Arg2: longint);
+implementation
+function GetXmsDrv4(Arg2: word): boolean;
+begin end;
+function XmsDrvGetXmsDrv5(Arg3: longint; Arg4: word; Arg5: longint; Arg6: word; Arg2: longint): boolean;
+begin end;
+function GetXmsDrv: boolean;
+begin end;
+function GetXmsDrv2(var Arg6; var Arg2): boolean;
+begin end;
+function GetXmsDrv3(Arg6: word; var Arg2): boolean;
+begin end;
+function UpdateOpCrt3: word;
+begin end;
+procedure UpdateOverRtl(const Arg2: string);
+begin end;
+procedure UpdateOverRtl2;
+begin end;
+function GetOverRtl: longint;
+begin end;
+procedure UpdateOverRtl3(Arg2: longint);
+begin end;
+end.

@@ -1,646 +1,477 @@
 { Modem command strings. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit ModemCfg;
 interface
-uses TTypes, TermVars, Dos, TermCnst, SetupIntl, Dialogs, TermKeys, DosUti26, ColoSele, DosUti28, WritRese, DosUti27,
-  StriMess, OpCrt;
-type
-  TItem = record v: Byte; x: array[1..80] of Byte end;
-  TItems = array[1..802] of TItem;
-  PFields = ^TItems;
-  TItems2 = array[1..802] of TStr80;
-  PFields2 = ^TItems2;
-  PByte = ^Byte;
-  PFields3 = ^TStr80;
-  TItem2 = record v: TStr20; x: array[1..35] of Byte end;
-  TItems3 = array[0..1159] of TItem2;
-  TItem3 = record v: Longint; x: array[1..52] of Byte end;
-  TItems4 = array[0..1159] of TItem3;
-  TFields = record x: array[1..81] of Byte; v: String end;
-  PFields4 = ^TFields;
-  TItems5 = array[0..16249] of Longint;
-  TFields2 = record x: array[1..162] of Byte; v: String end;
-  PFields5 = ^TFields2;
-  TFields3 = record x: array[1..243] of Byte; v: String end;
-  PFields6 = ^TFields3;
-  TFields4 = record x: array[1..324] of Byte; v: String end;
-  PFields7 = ^TFields4;
-  TFields5 = record x: array[1..405] of Byte; v: String end;
-  PFields8 = ^TFields5;
-  TItems6 = array[0..3094] of TStr20;
-  TFields6 = record x: array[1..810] of Byte; v: String end;
-  PFields9 = ^TFields6;
-  TFields7 = record x: array[1..891] of Byte; v: String end;
-  PFields10 = ^TFields7;
-  TFields8 = record x: array[1..972] of Byte; v: String end;
-  PFields11 = ^TFields8;
-  TFields9 = record x: array[1..1053] of Byte; v: String end;
-  PFields12 = ^TFields9;
-  TFields10 = record x: array[1..1134] of Byte; v: String end;
-  PFields13 = ^TFields10;
-  TFields11 = record x: array[1..1215] of Byte; v: String end;
-  PFields14 = ^TFields11;
-  TItem4 = record v: Byte; x: array[1..55] of Byte end;
-  TItems7 = array[0..1159] of TItem4;
-  TFields12 = record x: array[1..1296] of Byte; v: String end;
-  PFields15 = ^TFields12;
-  TFields13 = record x: array[1..1] of Byte; v: TItems end;
-  PFields16 = ^TFields13;
-  PString = ^String;
-  TItems8 = array[0..1014] of TStr63;
-  TItems9 = array[0..801] of TStr80;
-  TItem5 = record v: TStr12; x: array[1..51] of Byte end;
-  TItems10 = array[0..1014] of TItem5;
-  TItem6 = record v: TStr50; x: array[1..13] of Byte end;
-  TItems11 = array[0..1014] of TItem6;
-  TItems12 = array[0..1249] of TStr51;
-  TItem7 = record v: TStr15; x: array[1..36] of Byte end;
-  TItems13 = array[0..1249] of TItem7;
-  TItem8 = record v: TStr35; x: array[1..16] of Byte end;
-  TItems14 = array[0..1249] of TItem8;
-var
-  LogCArea2Text: String absolute LogCArea2;
-  SetuArea9Index: Integer absolute SetuArea9;
-  SetuArea9Value: Byte absolute SetuArea9;
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  PbSeArea21Value: Byte absolute PbSeArea21;
-  ImpoArea7View: TStr50 absolute ImpoArea7;
-  ImpoArea9View: TStr35 absolute ImpoArea9;
-  ConnArea25View: TStr30 absolute ConnArea25;
-  ModeArea59View: TStr30 absolute ModeArea59;
-  ModeArea63View: TStr20 absolute ModeArea63;
-  DownArea21Word: Word absolute DownArea21;
-  WritArea38Index: Integer absolute WritArea38;
-  WritArea38Value: Byte absolute WritArea38;
-  SetuArea13Ptr: Pointer absolute SetuArea13;
-  ModeArea57View: TStr30 absolute ModeArea57;
-  ConnArea26Value: Byte absolute ConnArea26;
-  ClosArea102Value: Byte absolute ClosArea102;
-  ConnArea27Value: Byte absolute ConnArea27;
-  ModeArea64View: TStr15 absolute ModeArea64;
-  ModeArea46View3: TItems3 absolute ModeArea46;
-  PbSeArea21View: TItems4 absolute PbSeArea21;
-  BaudRatesView: TItems5 absolute BaudRates;
-  FidoArea5View: TItems6 absolute FidoArea5;
-  PbSeArea25View: TItems7 absolute PbSeArea25;
-  PbSeArea24View: TItems7 absolute PbSeArea24;
-  ModeArea50View: TItems8 absolute ModeArea50;
-  PhonArea36View: TItems8 absolute PhonArea36;
-  ModeArea15View: TItems9 absolute ModeArea15;
-  ModeArea50View2: TItems10 absolute ModeArea50;
-  PhonArea36View2: TItems11 absolute PhonArea36;
-  ModeArea51View: TItems12 absolute ModeArea51;
-  ModeArea52View: TItems12 absolute ModeArea52;
-  ModeArea54View: TItems12 absolute ModeArea54;
-  ModeArea55View: TItems12 absolute ModeArea55;
-  ModeArea51View2: TItems13 absolute ModeArea51;
-  ModeArea52View2: TItems14 absolute ModeArea52;
-  ModeArea54View2: TItems13 absolute ModeArea54;
-  ModeArea55View2: TItems14 absolute ModeArea55;
+uses Imports;
 procedure ModemCfgAllocBufferKey;
-procedure ModemCfgUpdateModemCfg;
+procedure RunModemCfg;
 implementation
 
-{$F+}
 procedure ModemCfgAllocBufferKey;
 var
-  Addr: Pointer;
-  Addr2: Pointer;
-  Value: Byte;
-  Temp: TByteArray3;
-  Num: Word;
-  Value2: Byte;
-  vCw: Word absolute Temp;
-  vCi: Integer absolute Temp;
-  vEi: Integer absolute Num;
-  vEb: Byte absolute Num;
+  Addr: pointer;
+  Addr2: pointer;
+  Value: byte;
+  Temp: TByteArray1;
+  Idx: integer;
+  Idx2: integer;
+  Value2: byte;
+  Value3: byte absolute Idx2;
+
 begin
-  if MemAvail<30000 then                                              { Check available heap space. }
-  begin
-    Exit;
+  if memavail<30000 then begin                                        { Check available heap space. }
+    exit;
   end;
-  if TermKeysSetReset3('TERMINAT.MOD') <> 0 then
-  begin
-    RandSeed := 1517;
-    GetMem(Addr, 20250);
-    GetMem(Addr2, 4050);
-    for Value2 := 1 to 250 do
-    begin
-      PFields(Addr)^[Value2].v := 0;
+  if TermKeysSetReset3('TERMINAT.MOD') then begin
+    WinPickUpdateWinPick17;
+    StrUArea2 := 1517;
+    getmem(Addr, 20250);
+    getmem(Addr2, 4050);
+    for Value2 := 1 to 250 do begin
+      PItems(Addr)^[Value2].a := 0;
     end;
     Value := 0;
-    ReadLn(LogCArea20, LogCArea2Text);                                { Read through the end of the line. }
-    TermKeysUpdateTermKeys7('Reading modem configurations');
-    while (Byte(Eof(LogCArea20)) = 0) and (Value < 250) do
-    begin
-      ReadLn(LogCArea20, LogCArea2Text);
-      if CostArea8 = 64 then
-      begin
-        Inc(Value);
-        PFields2(Addr)^[Value] := Copy(LogCArea2Text, 2, 80);
+    readln(PbFiArea18, PbFiArea2);                                    { Read through the end of the line. }
+    TermKeysUpdateTermKeys18('Reading modem configurations');
+    while not eof(PbFiArea18) and (Value<250) do begin
+      readln(PbFiArea18, PbFiArea2);
+      if HostArea11='@' then begin
+        inc(Value);
+        PItems2(Addr)^[Value] := copy(PbFiArea2, 2, 80);
       end;
     end;
-    Close(LogCArea20);                                                { Release the file handle. }
-    ColoSeleUpdateColoSele28;
-    WriteMemory(ScreenCols - 54, 2, ScreenCols - 2, 23, CostArea20, CostArea21, 3, 0, HostArea15,
+    close(PbFiArea18);
+    CloseWindow;
+    { Save the screen for the dialogue. }
+    OpenWindow(ord(ScreenCols)-54, 2, char(ord(ScreenCols)-1-1), char(23), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Modem Quick install ');
-    CostArea99 := CostArea20;
-    ColoSeleUpdateColoSele14(1, 0, Chr(ModeArea6)+' Total modems : '+StriMessGetStriMess(Value, 3)+' '+Chr(ModeArea5));
-    CostArea99 := CostArea21;
-    vCw := 1;
-    Num := 1;
+    UserArea76 := UserArea26;
+    WriteAt(1, 0, HostArea4+' Total modems : '+NumberField(word(Value), 3)+' '+HostArea3);
+    UserArea76 := UserArea28;
+    Idx := 1;
+    Idx2 := 1;
     repeat
-      DosUti26UpdateDosUti2611('MODEMDIA.HLP', '^hInstall modem^n');
-      for SetuArea9Index := 1 to 20 do
-      begin
-        ColoSeleUpdateColoSele14(1, SetuArea9Value, StriMessClearStriMess(' '+PFields2(Addr)^[Word(Longint(vCi - vEi) +
-  SetuArea9)], 51));
+      SetHelpTopic('MODEMDIA.HLP', '^hInstall modem^n');
+      for UserArea12 := 1 to 20 do begin
+        WriteAt(1, ord(UserArea12Ch), PadRight(' '+PItems2(Addr)^[Idx-Idx2+UserArea12], 51));
       end;
-      ColoSeleUpdateColoSele10(1, vEb, 51, vEb, CostArea23);
-      MoveCursor(2, vEb);                                             { Position the cursor in the window. }
-      LastKey := GetDosUti27;
-      if LastKey <> 27 then
-      begin
+      ColourRect(1, Value3, 51, Value3, ord(ModeArea38));
+      UpdateOpCrt5(2, Value3);
+      LastKey := ScreSaveGetScreSave;                                 { Check the keyboard input. }
+      if LastKey<>27 then begin
         case LastKey of
-          315:
-            begin
-              SetupIntlUpdateSetupIntl9;
+          315: begin
+            SetupIntlUpdateSetupIntl15;
+          end;
+          328: begin
+            if Idx>1 then begin
+              dec(Idx);
             end;
-          328:
-            begin
-              if vCi > 1 then
-              begin
-                Dec(vCw);
-              end;
-              if vEi > 1 then
-              begin
-                Dec(Num);
-              end;
+            if Idx2>1 then begin
+              dec(Idx2);
             end;
-          336:
-            begin
-              if Value > vCi then
-              begin
-                Inc(vCw);
-                if vEi < 20 then
-                begin
-                  Inc(Num);
-                end;
+          end;
+          336: begin
+            if Value>Idx then begin
+              inc(Idx);
+              if Idx2<20 then begin
+                inc(Idx2);
               end;
             end;
-          327:
-            begin
-              vCw := 1;
-              Num := 1;
+          end;
+          327: begin
+            Idx := 1;
+            Idx2 := 1;
+          end;
+          335: begin
+            Idx := Value;
+            if Value<20 then begin
+              Idx2 := Value;
+            end else begin
+              Idx2 := 20;
             end;
-          335:
-            begin
-              vCw := Value;
-              if Value < 20 then
-              begin
-                Num := Value;
-              end
-              else
-              begin
-                Num := 20;
-              end;
+          end;
+          329: begin
+            dec(Idx, 10);
+            dec(Idx2, 10);
+            if Idx<1 then begin
+              Idx := 1;
             end;
-          329:
-            begin
-              Dec(vCw, 10);
-              Dec(Num, 10);
-              if vCi < 1 then
-              begin
-                vCw := 1;
-              end;
-              if vEi < 1 then
-              begin
-                Num := 1;
-              end;
+            if Idx2<1 then begin
+              Idx2 := 1;
             end;
-          337:
-            begin
-              Inc(vCw, 20);
-              if Value < vCi then
-              begin
-                vCw := Value;
-              end;
-              if Value < 20 then
-              begin
-                Num := Value;
-              end
-              else
-              begin
-                Num := 20;
-              end;
+          end;
+          337: begin
+            inc(Idx, 20);
+            if Value<Idx then begin
+              Idx := Value;
             end;
-          13, 32:
-            begin
-              if DialogsGetDialogs11('Are you sure', 0, 0) <> 0 then
-              begin
-                FillChar(PByte(Addr2)^, 4050, 0);                     { Initialise the work area. }
-                Reset(LogCArea20);
-                LogCArea2 := 0;
-                while (Pos(PFields2(Addr)^[vCw], LogCArea2Text) = 0) or (Byte(Eof(LogCArea20)) <> 0) do
-                begin
-                  ReadLn(LogCArea20, LogCArea2Text);
-                end;
-                if Byte(Eof(LogCArea20)) <> 0 then
-                begin
-                  TermKeysUpdateTermKeys8('Error in TERMINAT.MOD', 1);
-                end
-                else
-                begin
-                  PFields3(Addr2)^ := Copy(LogCArea2Text, 2, 80);     { Extract the required part of the string. }
-                  ModeArea46View3[PbSeArea21Value].v := Copy(LogCArea2Text, 2, 20);
-                  Value2 := 1;
-                  LogCArea2Text := ' ';
-                  while (Byte(Eof(LogCArea20)) = 0) and (Value2 < 50) and (CostArea8 <> 64) do
-                  begin
-                    Inc(Value2);
-                    ReadLn(LogCArea20, LogCArea2Text);
-                    if LogCArea2 = 0 then
-                    begin
-                      LogCArea2Text := ' ';
-                    end
-                    else if CostArea8 <> 64 then
-                    begin
-                      { Extract the required part of the string. }
-                      PFields2(Addr2)^[Value2] := Copy(LogCArea2Text, 1, 80);
-                    end;
-                  end;
-                  PbSeArea21View[PbSeArea21Value].v := StriMessGetStriMess5(PFields4(Addr2)^.v);
-                  ClosArea72 := 0;
-                  for SetuArea9Index := 1 to 18 do
-                  begin
-                    if PbSeArea21View[PbSeArea21Value].v=BaudRatesView[SetuArea9] then
-                    begin
-                      ClosArea72 := 1;
-                    end;
-                  end;
-                  if ClosArea72 = 0 then
-                  begin
-                    PbSeArea21View[PbSeArea21Value].v := ModeArea8;
-                  end;
-                  { Extract the required part of the string. }
-                  ImpoArea7View := Copy(PFields5(Addr2)^.v, 1, 51);
-                  ImpoArea9View := Copy(PFields6(Addr2)^.v, 1, 36);
-                  ModeArea56 := Copy(PFields7(Addr2)^.v, 1, 36);
-                  ConnArea24 := Copy(PFields8(Addr2)^.v, 1, 31);
-                  for SetuArea9Index := 1 to 4 do
-                  begin
-                    FidoArea5View[SetuArea9] := Copy(PFields2(Addr2)^[SetuArea9 + 6], 1, 21);
-                  end;
-                  ConnArea25View := Copy(PFields9(Addr2)^.v, 1, 31);
-                  if PFields10(Addr2)^.v='DTR' then
-                  begin
-                    ModeArea58 := 100;
-                  end
-                  else
-                  begin
-                    ModeArea58 := 0;
-                    { Extract the required part of the string. }
-                    ModeArea59View := Copy(PFields10(Addr2)^.v, 1, 31);
-                  end;
-                  ModeArea61 := Copy(PFields11(Addr2)^.v, 1, 21);
-                  ModeArea63View := Copy(PFields12(Addr2)^.v, 1, 21);
-                  ModeArea62 := Copy(PFields13(Addr2)^.v, 1, 21);
-                  if PFields14(Addr2)^.v='0' then
-                  begin
-                    PbSeArea25View[PbSeArea21Value].v := 0;
-                  end
-                  else
-                  begin
-                    PbSeArea25View[PbSeArea21Value].v := 1;
-                  end;
-                  if PFields15(Addr2)^.v='1' then
-                  begin
-                    PbSeArea24View[PbSeArea21Value].v := 1;
-                  end
-                  else
-                  begin
-                    PbSeArea24View[PbSeArea21Value].v := 0;
+            if Value<20 then begin
+              Idx2 := Value;
+            end else begin
+              Idx2 := 20;
+            end;
+          end;
+          13, 32: begin
+            if ConfirmChoice('Are you sure', 0, 0) then begin
+              fillchar(PStr80(Addr2)^, 4050, 0);                      { Initialise the work area. }
+              reset(PbFiArea18);
+              PbFiArea2Ch := chr(0);
+              while (pos(PItems2(Addr)^[Idx], PbFiArea2)=0) or eof(PbFiArea18) do begin
+                readln(PbFiArea18, PbFiArea2);
+              end;
+              if eof(PbFiArea18) then begin
+                TermKeysUpdateTermKeys19('Error in TERMINAT.MOD', 1);
+              end else begin
+                PStr80(Addr2)^ := copy(PbFiArea2, 2, 80);
+                { Extract the required part of the string. }
+                CnstAreaView[ord(ImpoArea4)].a := copy(PbFiArea2, 2, 20);
+                Value2 := 1;
+                PbFiArea2 := ' ';
+                while not eof(PbFiArea18) and ((Value2<50) and (HostArea11<>'@')) do begin
+                  inc(Value2);
+                  readln(PbFiArea18, PbFiArea2);
+                  if PbFiArea2Ch=#0 then begin
+                    PbFiArea2 := ' ';
+                  end else if HostArea11<>'@' then begin
+                    PItems2(Addr2)^[Value2] := copy(PbFiArea2, 1, 80);
                   end;
                 end;
-                Value2 := 18;
-                SetuArea9 := 17;
-                while (PFields16(Addr2)^.v[SetuArea9 + 1].v = 36) and (SetuArea9 < 30) do
-                begin
-                  Inc(SetuArea9);
-                end;
-                if Value2 <= SetuArea9 then
-                begin
-                  WriteMemory(2, 2, 78, SetuArea9 - Value2 + 6, CostArea20, CostArea21, 3, 1, HostArea15, ' '+Copy(
-  PString(Addr2)^, 1, 50)+' ');
-                  CostArea99 := CostArea22;
-                  for DownArea21Word := Value2 to SetuArea9 do
-                  begin
-                    ColoSeleUpdateColoSele14(2, DownArea21Word - Value2 + 2, Copy(PFields2(Addr2)^[DownArea21Word], 2,
-  70));
+                ImpoArea4View[ord(ImpoArea4)].a := LeadingNumber(PFields4(Addr2)^.f);
+                FidoArea18 := false;
+                for UserArea12 := 1 to 18 do begin
+                  if ImpoArea4View[ord(ImpoArea4)].a=BaudRatesView[UserArea12] then begin
+                    FidoArea18 := true;
                   end;
-                  ColoSeleUpdateColoSele16(30, SetuArea9 - Value2 + 4, ModeArea44, ' Press any key ');
-                  LastKey := GetDosUti27;                             { Check the keyboard input. }
-                  ColoSeleUpdateColoSele28;
                 end;
-                Value2 := SetuArea9 + 1;
-                while (PFields16(Addr2)^.v[SetuArea9 + 1].v = 94) and (SetuArea9 < 40) do
-                begin
-                  Inc(SetuArea9);
+                if not FidoArea18 then begin
+                  ImpoArea4View[ord(ImpoArea4)].a := ModeArea6;
                 end;
-                if Value2 <= SetuArea9 then
-                begin
-                  WriteMemory(2, 2, 78, SetuArea9 - Value2 + 6, CostArea20, CostArea21, 3, 1, HostArea15,
+                ImpoArea5 := copy(PFields5(Addr2)^.f, 1, 51);         { Extract the required part of the string. }
+                ImpoArea7 := copy(PFields6(Addr2)^.f, 1, 36);
+                ModeArea40 := copy(PFields7(Addr2)^.f, 1, 36);
+                DialArea41 := copy(PFields8(Addr2)^.f, 1, 31);
+                for UserArea12 := 1 to 4 do begin
+                  CnstArea66View[UserArea12] := copy(PItems2(Addr2)^[UserArea12+6], 1, 21);
+                end;
+                DialArea42 := copy(PFields9(Addr2)^.f, 1, 31);
+                if PFields10(Addr2)^.f='DTR' then begin
+                  ModeArea42 := 100;
+                end else begin
+                  ModeArea42 := 0;
+                  ModeArea43 := copy(PFields10(Addr2)^.f, 1, 31);     { Extract the required part of the string. }
+                end;
+                ModeArea44 := copy(PFields11(Addr2)^.f, 1, 21);
+                if (ModeArea44='RING') and (pos('^M^J', ModeArea44)=0) then begin
+                  ModeArea44 := ModeArea44+'^M^J';
+                end;
+                ModeArea46 := copy(PFields12(Addr2)^.f, 1, 21);
+                ModeArea45 := copy(PFields13(Addr2)^.f, 1, 21);
+                if PFields14(Addr2)^.f='0' then begin
+                  PbSeArea23View[ord(ImpoArea4)].a := false;
+                end else begin
+                  PbSeArea23View[ord(ImpoArea4)].a := true;
+                end;
+                if PFields16(Addr2)^.f='1' then begin
+                  PbSeArea22View[ord(ImpoArea4)].a := true;
+                end else begin
+                  PbSeArea22View[ord(ImpoArea4)].a := false;
+                end;
+              end;
+              Value2 := 18;
+              UserArea12 := 17;
+              while (PFields17(Addr2)^.f[UserArea12+1].a=36) and (UserArea12<30) do begin
+                inc(UserArea12);
+              end;
+              if Value2<=UserArea12 then begin
+                { Save the screen for the dialogue. }
+                OpenWindow(2, 2, char(78), char(UserArea12-Value2+6), UserArea26, UserArea28, 3, 1, UserArea27, ' '+copy(
+  PStr80(Addr2)^, 1, 50)+' ');
+                UserArea76 := SetuArea17;
+                for PbFiArea := Value2 to UserArea12 do begin
+                  WriteAt(2, PbFiArea-Value2+1+1, copy(PItems2(Addr2)^[PbFiArea], 2, 70));
+                end;
+                WriteColourAt(30, UserArea12-Value2+4, ModeArea37, ' Press any key ');
+                LastKey := ScreSaveGetScreSave;
+                CloseWindow;
+              end;
+              Value2 := UserArea12+1;
+              while (PFields17(Addr2)^.f[UserArea12+1].a=94) and (UserArea12<40) do begin
+                inc(UserArea12);
+              end;
+              if Value2<=UserArea12 then begin
+                { Save the screen for the dialogue. }
+                OpenWindow(2, 2, char(78), char(UserArea12-Value2+6), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Save configuration in modem ');
-                  CostArea99 := CostArea22;
-                  for DownArea21Word := Value2 to SetuArea9 do
-                  begin
-                    ColoSeleUpdateColoSele14(2, DownArea21Word - Value2 + 2, Copy(PFields2(Addr2)^[DownArea21Word], 2,
-  70));
-                  end;
-                  if DialogsGetDialogs11('Send these commands to modem ?', 0, 1) <> 0 then
-                  begin
-                    ClosArea71 := ModeArea66;
-                    ImpoArea := WritArea59;
-                    WritArea59 := 0;
-                    ModeArea66 := 10;
-                    for DownArea21Word := Value2 to SetuArea9 do
-                    begin
-                      WritReseUpdateDial(Copy(PFields2(Addr2)^[DownArea21Word], 2, PFields(Addr2)^[DownArea21Word].v), 0);
-                      UpdateDosUti28(100);
-                    end;
-                    ModeArea66 := ClosArea71;
-                    WritArea59 := ImpoArea;
-                  end;
-                  ColoSeleUpdateColoSele28;
+                UserArea76 := SetuArea17;
+                for PbFiArea := Value2 to UserArea12 do begin
+                  WriteAt(2, PbFiArea-Value2+1+1, copy(PItems2(Addr2)^[PbFiArea], 2, 70));
                 end;
-                Value2 := SetuArea9 + 1;
-                while (PFields16(Addr2)^.v[SetuArea9 + 1].v = 42) and (SetuArea9 < 50) do
-                begin
-                  Inc(SetuArea9);
-                end;
-                if Value2 <= SetuArea9 then
-                begin
-                  WriteMemory(2, 2, 78, SetuArea9 - Value2 + 6, CostArea20, CostArea21, 3, 1, HostArea15, ' '+Copy(
-  PString(Addr2)^, 1, 50)+' ');
-                  CostArea99 := CostArea22;
-                  for DownArea21Word := Value2 to SetuArea9 do
-                  begin
-                    ColoSeleUpdateColoSele14(2, DownArea21Word - Value2 + 2, Copy(PFields2(Addr2)^[DownArea21Word], 2,
-  70));
+                if ConfirmChoice('Send these commands to modem ?', 0, 1) then begin
+                  FileArea19 := ModeArea49;
+                  ImpoArea := EngArea33;
+                  EngArea33 := false;
+                  ModeArea49 := chr(10);
+                  for PbFiArea := Value2 to UserArea12 do begin
+                    TermEngWriteWrite10(copy(PItems2(Addr2)^[PbFiArea], 2, PItems(Addr2)^[PbFiArea].a), 0);
+                    WaitTicks(100);
                   end;
-                  ColoSeleUpdateColoSele16(30, SetuArea9 - Value2 + 4, ModeArea44, ' Press any key ');
-                  LastKey := GetDosUti27;                             { Check the keyboard input. }
-                  ColoSeleUpdateColoSele28;
+                  ModeArea49 := FileArea19;
+                  EngArea33 := ImpoArea;
                 end;
-                Close(LogCArea20);
-                LastKey := 255;
+                CloseWindow;
               end;
+              Value2 := UserArea12+1;
+              while (PFields17(Addr2)^.f[UserArea12+1].a=42) and (UserArea12<50) do begin
+                inc(UserArea12);
+              end;
+              if Value2<=UserArea12 then begin
+                { Save the screen for the dialogue. }
+                OpenWindow(2, 2, char(78), char(UserArea12-Value2+6), UserArea26, UserArea28, 3, 1, UserArea27, ' '+copy(
+  PStr80(Addr2)^, 1, 50)+' ');
+                UserArea76 := SetuArea17;
+                for PbFiArea := Value2 to UserArea12 do begin
+                  WriteAt(2, PbFiArea-Value2+1+1, copy(PItems2(Addr2)^[PbFiArea], 2, 70));
+                end;
+                WriteColourAt(30, UserArea12-Value2+4, ModeArea37, ' Press any key ');
+                LastKey := ScreSaveGetScreSave;
+                CloseWindow;
+              end;
+              close(PbFiArea18);
+              LastKey := 255;                                         { Check the keyboard input. }
             end;
+          end;
         end;
       end;
-    until (LastKey = 27) or (LastKey = 255);
-    if LastKey = 27 then                                              { Check the keyboard input. }
-    begin
-      TermKeysUpdateTermKeys9('If your modem is not in the list, consult your modem/hardware manual', 50, 1);
+    until (LastKey=27) or (LastKey=255);
+    if LastKey=27 then begin
+      TermKeysUpdateTermKeys20('If your modem is not in the list, consult your modem/hardware manual', 50, 1);
+      TermKeysUpdateTermKeys20('or contact your modem distributor', 50, 1);
       LastKey := 0;
     end;
-    ColoSeleUpdateColoSele28;
-    FreeMem(Addr2, 4050);
-    FreeMem(Addr, 20250);
-  end
-  else
-  begin
-    TermKeysUpdateTermKeys8('Could not open TERMINAT.MOD', 1);
+    CloseWindow;
+    WinPickUpdateWinPick18;
+    freemem(Addr2, 4050);                                             { Return the work area to the heap. }
+    freemem(Addr, 20250);
+  end else begin
+    TermKeysUpdateTermKeys19('Could not open TERMINAT.MOD', 1);
   end;
 end;
 
-{$F+}
-procedure ModemCfgUpdateModemCfg;
-  {$F+}
+
+procedure RunModemCfg;
+
   procedure ModemCfgCopyTextSend;
+
   begin
-    LineArea := ('Many many modems in pick list: quick'+' configure. Flow control, init., etc,');
-    LineArea2 := ('Which string to send to modem, when '+'starting program or pressing Alt-M,M');
-    LineArea3 := 'Change dial prefix / suffix commands to use when dialing';
-    LineArea4 := ('Alt-X: Command to send before closi'+'ng down Terminate  << to set DTR low');
-    LineArea5 := 'What will your modem respond when connecting';
-    LineArea6 := 'Strings that report when your modem was not able to connect';
-    LineArea7 := ('Set DTR low in 1/100 second, default=1'+'00 (preferred), 0=Send string to modem');
-    LineArea8 := ('Response when incoming call arrives / '+'String from modem saying command was ok');
-    LineArea9 := 'Timeout when dialing';
-    LineArea10 := ('What string can be used to abort dialin'+'g, normally ^M to abort, <~> to hang up');
-    LineArea11 := ('Delay: how long to wait between each c'+'all. Pause: when all numbers are called');
+    HelpArea := 'Many many modems in pick list: quick configure. Flow control, init., etc,';
+    HelpArea2 := 'Which string to send to modem, when starting program or pressing Alt-M,M';
+    HelpArea3 := 'Change dial prefix / suffix commands to use when dialing';
+    HelpArea4 := 'Alt-X: Command to send before closing down Terminate  << to set DTR low';
+    HelpArea5 := 'What will your modem respond when connecting';
+    HelpArea6 := 'Strings that report when your modem was not able to connect';
+    HelpArea7 := 'Set DTR low in 1/100 second, default=100 (preferred), 0=Send string to modem';
+    HelpArea8 := 'Response when incoming call arrives / String from modem saying command was ok';
+    HelpArea9 := 'Timeout when dialing';
+    HelpArea10 := 'What string can be used to abort dialing, normally ^M to abort, <~> to hang up';
+    HelpArea11 := 'Delay: how long to wait between each call. Pause: when all numbers are called';
     { Extract the required part of the string. }
-    LineArea12 := Copy('Which command will pick up the phone and connect, when: '+ModeArea61, 1, 80);
-    LineArea13 := 'If On then '+ModeArea63+' will be sent to modem';
-    LineArea14 := 'Strings to send before and after an autobaud change';
-    LineArea15 := ('When sending string to modem, use pa'+'use between each char, 1/100 seconds');
-    LineArea16 := 'At startup, if carrier send initstring anyway ?';
+    HelpArea12 := copy('Which command will pick up the phone and connect, when: '+ModeArea44, 1, 80);
+    HelpArea13 := 'If On then '+ModeArea46+' will be sent to modem';
+    HelpArea14 := 'Strings to send before and after an autobaud change';
+    HelpArea15 := 'When sending string to modem, use pause between each char, 1/100 seconds';
+    HelpArea16 := 'At startup, if carrier send initstring anyway ?';
   end;
 
-  {$F+}
+
   procedure ShowModemCfgSend;
+
   begin
-    ColoSeleUpdateColoSele30;
-    WriteMemory(CentreCol - 39, 6, CentreCol + 40, 18, CostArea20, CostArea21, 3, 0, HostArea15, ' Init strings ');
-    CostArea99 := CostArea20;
-    ColoSeleUpdateColoSele11(26, 1, 26, 11, CostArea5);
-    ColoSeleUpdateColoSele14(26, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(26, 12, Chr(CostArea4));
-    ColoSeleUpdateColoSele11(11, 1, 11, 11, CostArea5);
-    ColoSeleUpdateColoSele14(11, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(11, 12, Chr(CostArea4));
-    CostArea99 := CostArea21;
-    for WritArea38Index := 1 to 10 do
-    begin
-      ColoSeleUpdateColoSele16(2, WritArea38Value, CostArea21, 'Init');
-      ColoSeleUpdateColoSele16(7, WritArea38Value, ModeArea44, StriMessGetStriMess(WritArea38, 2));
+    WinPickUpdateWinPick17;
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 6, char(CentreCol+40), char(18), UserArea26, UserArea28, 3, 0, UserArea27, ' Init strings ');
+    UserArea76 := UserArea26;
+    ProcessWindows(26, 1, 26, 11, ord(DialArea4));
+    WriteAt(26, 0, ModeArea2);
+    WriteAt(26, 12, ModeArea3);
+    ProcessWindows(11, 1, 11, 11, ord(DialArea4));
+    WriteAt(11, 0, ModeArea2);
+    WriteAt(11, 12, ModeArea3);
+    UserArea76 := UserArea28;
+    for CallArea4 := 1 to 10 do begin
+      WriteColourAt(2, ord(CallArea4Ch), UserArea28, 'Init');         { Display the text with its screen attribute. }
+      WriteColourAt(7, ord(CallArea4Ch), ModeArea37, NumberField(CallArea4, 2));
     end;
-    ColoSeleUpdateColoSele9(7, 10, CostArea21);
+    PutCellAttr(7, 10, UserArea28);
     TermKeysUpdateTermKeys16(2, 11, 'S', 'Send all');
-    CostArea99 := CostArea22;
-    for WritArea38Index := 1 to 10 do
-    begin
-      ColoSeleUpdateColoSele14(13, WritArea38Value, ModeArea50View[WritArea38]);
-      ColoSeleUpdateColoSele14(28, WritArea38Value, PhonArea36View[WritArea38]);
+    UserArea76 := SetuArea17;
+    for CallArea4 := 1 to 10 do begin
+      WriteAt(13, ord(CallArea4Ch), CnstArea24View[CallArea4].a);
+      WriteAt(28, ord(CallArea4Ch), StarArea44View[CallArea4]);
     end;
-    ColoSeleUpdateColoSele16(13, 11, CostArea22, StriMessGetStriMess28(ModeArea53));
-    ProtArea3 := 1;
+    { Display the text with its screen attribute. }
+    WriteColourAt(13, 11, SetuArea17, YesNo(boolean(ModeArea39)));
+    ProtArea2 := 1;
     repeat
-      LogCArea2Text := '1234567890S';
-      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
-      LineArea := 'Send to modem at startup, you can select initstring for each device';
-      for WritArea38Index := 2 to 10 do
-      begin
-        ModeArea15View[WritArea38] := 'Alternate init string, can be used for other devices';
+      PbFiArea2 := '1234567890S';
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));
+      HelpArea := 'Send to modem at startup, you can select initstring for each device';
+      for CallArea4 := 2 to 10 do begin
+        CnstArea27View[CallArea4] := 'Alternate init string, can be used for other devices';
       end;
-      LineArea11 := 'Send all init strings at startup';
-      CostArea99 := CostArea22;
-      DosUti26UpdateDosUti2611('MODEMDIA.HLP', '^hInit strings^n');
-      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-      { Check the keyboard input. }
-      LastKey := DosUti26ClearDosUti26(1, 11, ProtArea3, CostArea23, 1, 10, 1);
-      if LastKey <> 27 then
-      begin
-        if ProtArea3 = 11 then
-        begin
-          ColoSeleUpdateColoSele25(13, 11, ModeArea53);
-        end
-        else
-        begin
-          SetuArea9 := WritReseGetWritRese2(13, ProtArea3, 12, ModeArea50View2[ProtArea3].v);
-          if SetuArea9 <> 27 then
-          begin
-            SetuArea9 := WritReseGetWritRese2(28, ProtArea3, 50, PhonArea36View2[ProtArea3].v);
+      HelpArea11 := 'Send all init strings at startup';
+      UserArea76 := SetuArea17;
+      SetHelpTopic('MODEMDIA.HLP', '^hInit strings^n');               { Select help for this screen. }
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(1, 11, ProtArea2, ord(ModeArea38), 1, 10, 1);
+      if LastKey<>27 then begin
+        if ProtArea2=11 then begin
+          ToggleYesNo(13, 11, ModeArea39);
+        end else begin
+          UserArea12 := GetTermEng3(13, ProtArea2, 12, CnstArea24View[ProtArea2].a);
+          if UserArea12<>27 then begin
+            UserArea12 := GetTermEng3(28, ProtArea2, 50, StarArea44View2[ProtArea2].a);
           end;
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until LastKey = 27;
+    until LastKey=27;
     LastKey := 0;
-    ColoSeleUpdateColoSele28;
-    ColoSeleUpdateColoSele31;
+    CloseWindow;
+    WinPickUpdateWinPick18;
     ModemCfgCopyTextSend;
   end;
 
-  {$F+}
-  procedure UpdateCommand;
+
+  procedure ModemCfgUpdateCommand;
+
   begin
-    ColoSeleUpdateColoSele30;
-    WriteMemory(CentreCol - 38, 7, CentreCol + 39, 22, CostArea20, CostArea21, 3, 1, HostArea15, ' Prefix / Suffix ');
-    CostArea99 := CostArea20;
-    ColoSeleUpdateColoSele11(21, 1, 21, 14, CostArea5);
-    ColoSeleUpdateColoSele14(21, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(21, 15, Chr(CostArea4));
-    ColoSeleUpdateColoSele11(39, 1, 39, 14, CostArea5);
-    ColoSeleUpdateColoSele14(39, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(39, 15, Chr(CostArea4));
-    CostArea99 := CostArea21;
-    for WritArea38Index := 1 to 10 do
-    begin
-      ColoSeleUpdateColoSele16(2, WritArea38Value, CostArea21, 'Dialing prefix '+StriMessGetStriMess(WritArea38, 2));
+    WinPickUpdateWinPick17;
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-38, 7, char(CentreCol+39), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Prefix / Suffix ');
+    UserArea76 := UserArea26;
+    ProcessWindows(21, 1, 21, 14, ord(DialArea4));
+    WriteAt(21, 0, ModeArea2);
+    WriteAt(21, 15, ModeArea3);
+    ProcessWindows(39, 1, 39, 14, ord(DialArea4));
+    WriteAt(39, 0, ModeArea2);
+    WriteAt(39, 15, ModeArea3);
+    UserArea76 := UserArea28;
+    for CallArea4 := 1 to 10 do begin
+      { Display the text with its screen attribute. }
+      WriteColourAt(2, ord(CallArea4Ch), UserArea28, 'Dialing prefix '+NumberField(CallArea4, 2));
     end;
-    ColoSeleUpdateColoSele10(18, 1, 18, 10, ModeArea44);
+    ColourRect(18, 1, 18, 10, ord(ModeArea37));
     TermKeysUpdateTermKeys16(2, 11, 'I', 'International code');
     TermKeysUpdateTermKeys16(2, 12, 'D', 'Dialing suffix 1');
     TermKeysUpdateTermKeys16(2, 13, 'A', 'Dialing suffix 2');
     TermKeysUpdateTermKeys16(2, 14, 'L', 'Dialing suffix 3');
-    CostArea99 := CostArea22;
-    for WritArea38Index := 1 to 10 do
-    begin
-      ColoSeleUpdateColoSele14(23, WritArea38Value, ModeArea51View[WritArea38]);
-      ColoSeleUpdateColoSele14(41, WritArea38Value, ModeArea52View[WritArea38]);
+    UserArea76 := SetuArea17;
+    for CallArea4 := 1 to 10 do begin
+      WriteAt(23, ord(CallArea4Ch), CnstArea13View[CallArea4]);
+      WriteAt(41, ord(CallArea4Ch), CnstArea12View[CallArea4].a);
     end;
-    ColoSeleUpdateColoSele14(41, 11, ModeArea55);
-    for WritArea38Index := 1 to 3 do
-    begin
-      ColoSeleUpdateColoSele14(23, WritArea38 + 10 + 1, ModeArea54View[WritArea38]);
-      ColoSeleUpdateColoSele14(41, WritArea38 + 10 + 1, ModeArea55View[WritArea38]);
+    WriteAt(41, 11, PbSeArea106);
+    for CallArea4 := 1 to 3 do begin
+      WriteAt(23, CallArea4+10+1, CnstArea14View[CallArea4]);
+      WriteAt(41, CallArea4+10+1, PbSeArea106View[CallArea4].a);
     end;
-    ProtArea3 := 1;
+    ProtArea2 := 1;
     repeat
-      LogCArea2Text := '1234567890IDAL';
-      Move(CostArea8, CostArea9, LogCArea2);                          { Copy the data to the destination. }
-      LineArea := 'Command to send to modem before dialing';
-      for WritArea38Index := 2 to 10 do
-      begin
-        ModeArea15View[WritArea38] := 'Alternate dialcommands like ATB1X1DT , AT&M0&N3DT';
+      PbFiArea2 := '1234567890IDAL';
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
+      HelpArea := 'Command to send to modem before dialing';
+      for CallArea4 := 2 to 10 do begin
+        CnstArea27View[CallArea4] := 'Alternate dialcommands like ATB1X1DT , AT&M0&N3DT';
       end;
-      LineArea11 := ('International code used for internati'+'onal calls, to get out of your country');
-      LineArea12 := ('Command to send after number ^M = Retur'+'n, This one is used with the pointsystem');
-      for WritArea38Index := 13 to 14 do
-      begin
-        ModeArea15View[WritArea38] := ('Alternate suffix, if you are using'+' calling cards, you might need this');
+      HelpArea11 := 'International code used for international calls, to get out of your country';
+      HelpArea12 := 'Command to send after number ^M = Return, This one is used with the pointsystem';
+      for CallArea4 := 13 to 14 do begin
+        CnstArea27View[CallArea4] := 'Alternate suffix, if you are using calling cards, you might need this';
       end;
-      CostArea99 := CostArea22;
-      DosUti26UpdateDosUti2611('MODEMDIA.HLP', '^hDial prefix/suffix^n');
-      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-      { Check the keyboard input. }
-      LastKey := DosUti26ClearDosUti26(1, 14, ProtArea3, CostArea23, 1, 20, 1);
-      if LastKey <> 27 then
-      begin
-        case ProtArea3 of
-          1..10:
-            begin
-              SetuArea9 := WritReseGetWritRese2(23, ProtArea3, 15, ModeArea51View2[ProtArea3].v);
-              if SetuArea9 <> 27 then
-              begin
-                SetuArea9 := WritReseGetWritRese2(41, ProtArea3, 35, ModeArea52View2[ProtArea3].v);
-              end;
-              ModeArea52View2[ProtArea3].v := StriMessGetStriMess17(ModeArea52View[ProtArea3]);
+      UserArea76 := SetuArea17;
+      SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');         { Select help for this screen. }
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(1, 14, ProtArea2, ord(ModeArea38), 1, 20, 1);
+      if LastKey<>27 then begin
+        case ProtArea2 of
+          1..10: begin
+            UserArea12 := GetTermEng3(23, ProtArea2, 15, CnstArea13View2[ProtArea2].a);
+            if UserArea12<>27 then begin
+              UserArea12 := GetTermEng3(41, ProtArea2, 35, CnstArea12View[ProtArea2].a);
             end;
-          11:
-            begin
-              SetuArea9 := WritReseGetWritRese2(41, ProtArea3, 35, ModeArea55);
+            CnstArea12View[ProtArea2].a := TrimRight(CnstArea12View[ProtArea2].a);
+          end;
+          11: begin
+            UserArea12 := GetTermEng3(41, ProtArea2, 35, PbSeArea106);
+          end;
+          12..14: begin
+            UserArea12 := GetTermEng3(23, ProtArea2, 15, CnstArea14View2[ProtArea2-10-1].a);
+            if UserArea12<>27 then begin
+              UserArea12 := GetTermEng3(41, ProtArea2, 35, PbSeArea106View[ProtArea2-10-1].a);
             end;
-          12..14:
-            begin
-              SetuArea9 := WritReseGetWritRese2(23, ProtArea3, 15, ModeArea54View2[ProtArea3 - 10 - 1].v);
-              if SetuArea9 <> 27 then
-              begin
-                SetuArea9 := WritReseGetWritRese2(41, ProtArea3, 35, ModeArea55View2[ProtArea3 - 10 - 1].v);
-              end;
-            end;
+          end;
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until LastKey = 27;
+    until LastKey=27;
     LastKey := 0;
-    ColoSeleUpdateColoSele28;
-    ColoSeleUpdateColoSele31;
+    CloseWindow;
+    WinPickUpdateWinPick18;
     ModemCfgCopyTextSend;
   end;
 
-  {$F+}
+
   procedure ModemCfgUpdateString2;
   var
-    Value3: Byte;
+    Value4: byte;
+
   begin
-    ColoSeleUpdateColoSele30;
-    WriteMemory(ScreenCols - 58, 8, ScreenCols - 2, 15, CostArea20, CostArea21, 3, 1, HostArea15, ' No connect strings ');
-    CostArea99 := CostArea20;
-    ColoSeleUpdateColoSele14(15, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(15, 7, Chr(CostArea4));
-    ColoSeleUpdateColoSele11(15, 1, 15, 6, CostArea5);
-    for WritArea38Index := 1 to 6 do
-    begin
-      ColoSeleUpdateColoSele16(2, WritArea38Value, CostArea21, 'No Connect '+StriMessGetStriMess2(WritArea38));
-      ColoSeleUpdateColoSele16(17, WritArea38Value, CostArea22, FidoArea5View[WritArea38]);
+    WinPickUpdateWinPick17;
+    { Save the screen for the dialogue. }
+    OpenWindow(ord(ScreenCols)-58, 8, char(ord(ScreenCols)-1-1), char(15), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' No connect strings ');
+    UserArea76 := UserArea26;
+    WriteAt(15, 0, ModeArea2);
+    WriteAt(15, 7, ModeArea3);
+    ProcessWindows(15, 1, 15, 6, ord(DialArea4));
+    for CallArea4 := 1 to 6 do begin
+      WriteColourAt(2, ord(CallArea4Ch), UserArea28, 'No Connect '+LongStr(CallArea4));
+      WriteColourAt(17, ord(CallArea4Ch), SetuArea17, CnstArea66View[CallArea4]);
     end;
-    Value3 := 1;
+    Value4 := 1;
     repeat
-      DosUti26UpdateDosUti2611('MODEMDIA.HLP', '^hNo connect strings^n');
-      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-      for WritArea38Index := 1 to 6 do
-      begin
-        ModeArea15View[WritArea38] := 'Modem return strings when failure, remember to uppercase';
+      SetHelpTopic('MODEMDIA.HLP', '^hNo connect strings^n');         { Select help for this screen. }
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      for CallArea4 := 1 to 6 do begin
+        CnstArea27View[CallArea4] := 'Modem return strings when failure, remember to uppercase';
       end;
-      { Check the keyboard input. }
-      LastKey := DosUti26ClearDosUti26(1, 6, Value3, CostArea23, 1, 14, 1);
-      if LastKey <> 27 then
-      begin
-        SetuArea9 := WritReseGetWritRese2(17, Value3, 20, FidoArea5View[Value3]);
+      LastKey := PickItem(1, 6, Value4, ord(ModeArea38), 1, 14, 1);
+      if LastKey<>27 then begin
+        UserArea12 := GetTermEng3(17, Value4, 20, CnstArea66View[Value4]);
         LastKey := 0;
       end;
-    until LastKey = 27;
+    until LastKey=27;                                                 { Check the keyboard input. }
     LastKey := 0;
-    ColoSeleUpdateColoSele28;
-    ColoSeleUpdateColoSele31;
+    CloseWindow;
+    WinPickUpdateWinPick18;
     ModemCfgCopyTextSend;
   end;
 
+
 begin
-  WriteMemory(CentreCol - 38, 3, CentreCol + 38, 20, CostArea20, CostArea21, 3, 1, HostArea15, ' Modem and dialing ');
-  CostArea99 := CostArea20;
-  for WritArea38Index := 1 to 16 do
-  begin
-    ColoSeleUpdateColoSele14(21, WritArea38Value, Chr(CostArea5));
+  OpenWindow(CentreCol-38, 3, char(CentreCol+38), char(20), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Modem and dialling ');
+  UserArea76 := UserArea26;
+  for CallArea4 := 1 to 16 do begin
+    WriteAt(21, ord(CallArea4Ch), DialArea4);
   end;
-  ColoSeleUpdateColoSele14(21, 0, Chr(CostArea3));
-  ColoSeleUpdateColoSele14(21, 17, Chr(CostArea4));
-  CostArea99 := CostArea21;
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 17, ModeArea3);
+  UserArea76 := UserArea28;
   TermKeysUpdateTermKeys16(2, 1, 'S', 'Install modem');
-  ColoSeleUpdateColoSele14(23, 1, ' ^M Return  ~ '#171' sec. pause  << DTR low  >> DTR high');
+  WriteAt(23, 1, ' ^M Return  ~ « sec. pause  << DTR low  >> DTR high');
   TermKeysUpdateTermKeys16(2, 2, 'I', 'Init strings');
   TermKeysUpdateTermKeys16(2, 3, 'D', 'Dial prefix/suffix');
   TermKeysUpdateTermKeys16(2, 4, 'E', 'Exit string');
@@ -649,131 +480,109 @@ begin
   TermKeysUpdateTermKeys16(2, 7, 'H', 'Hang-up');
   TermKeysUpdateTermKeys16(2, 8, 'R', 'Ring/Ok string');
   TermKeysUpdateTermKeys16(2, 9, 'A', 'Dial time');
-  ColoSeleUpdateColoSele14(27, 9, 'seconds');
+  WriteAt(27, 9, 'seconds');
   TermKeysUpdateTermKeys16(2, 10, 'L', 'Dial cancel string');
   TermKeysUpdateTermKeys16(2, 11, 'T', 'Redial timers');
-  ColoSeleUpdateColoSele14(23, 11, 'Delay:      Pause:       seconds');
+  WriteAt(23, 11, 'Delay:      Pause:       seconds');
   TermKeysUpdateTermKeys16(2, 12, 'U', 'Auto-answer string');
   TermKeysUpdateTermKeys16(2, 13, 'O', 'Auto answer');
   TermKeysUpdateTermKeys16(2, 14, 'B', 'Baud change');
-  ColoSeleUpdateColoSele14(23, 14, 'Before:                  After:');
+  WriteAt(23, 14, 'Before:                  After:');
   TermKeysUpdateTermKeys16(2, 15, 'M', 'Modem string delay');
   TermKeysUpdateTermKeys16(2, 16, 'F', 'Force initstring');
-  CostArea99 := CostArea22;
-  ColoSeleUpdateColoSele14(23, 4, ModeArea57);
-  ColoSeleUpdateColoSele14(23, 5, ConnArea24);
-  ColoSeleUpdateColoSele14(23, 7, StriMessGetStriMess2(ModeArea58));
-  ColoSeleUpdateColoSele14(28, 7, ModeArea59);
-  ColoSeleUpdateColoSele14(23, 8, ModeArea61);
-  ColoSeleUpdateColoSele14(45, 8, ModeArea62);
-  ColoSeleUpdateColoSele14(23, 9, StriMessGetStriMess2(ConnArea26));
-  ColoSeleUpdateColoSele14(23, 10, ConnArea25);
-  ColoSeleUpdateColoSele14(30, 11, StriMessGetStriMess2(ClosArea102));
-  ColoSeleUpdateColoSele14(42, 11, StriMessGetStriMess2(ConnArea27));
-  ColoSeleUpdateColoSele14(23, 12, ModeArea63);
-  ColoSeleUpdateColoSele14(23, 13, StriMessGetStriMess27(ScrArea35));
-  ColoSeleUpdateColoSele14(31, 14, ModeArea64);
-  ColoSeleUpdateColoSele14(55, 14, ModeArea65);
-  ColoSeleUpdateColoSele14(23, 15, StriMessGetStriMess2(ModeArea66));
-  ColoSeleUpdateColoSele14(23, 16, StriMessGetStriMess28(ModeArea67));
+  UserArea76 := SetuArea17;
+  WriteAt(23, 4, ModeArea41);
+  WriteAt(23, 5, DialArea41);
+  WriteAt(23, 7, LongStr(word(ModeArea42)));
+  WriteAt(28, 7, ModeArea43);
+  WriteAt(23, 8, ModeArea44);
+  WriteAt(45, 8, ModeArea45);
+  WriteAt(23, 9, LongStr(DialArea43));
+  WriteAt(23, 10, DialArea42);
+  WriteAt(30, 11, LongStr(FidoArea34));
+  WriteAt(42, 11, LongStr(DialArea44));
+  WriteAt(23, 12, ModeArea46);
+  WriteAt(23, 13, OnOff(boolean(ScrArea21)));
+  WriteAt(31, 14, ModeArea47);
+  WriteAt(55, 14, ModeArea48);
+  WriteAt(23, 15, LongStr(word(ord(ModeArea49))));
+  WriteAt(23, 16, YesNo(boolean(ModeArea50)));
   ModemCfgCopyTextSend;
   repeat
-    LogCArea2Text := 'SIDECNHRALTUOBMF';
-    Move(CostArea8, CostArea9, LogCArea2);                            { Copy the data to the destination. }
-    DosUti26UpdateDosUti2611('MODEMDIA.HLP', '');
-    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-    LastKey := DosUti26ClearDosUti26(1, 16, ModeArea74, CostArea23, 1, 20, 1);
-    if LastKey <> 27 then
-    begin
-      case ModeArea74 of
-        1:
-          begin
-            ModemCfgAllocBufferKey;
+    PbFiArea2 := 'SIDECNHRALTUOBMF';
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    SetHelpTopic('MODEMDIA.HLP', '');
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 16, ModeArea52, ord(ModeArea38), 1, 20, 1);
+    if LastKey<>27 then begin
+      case ModeArea52 of
+        1: begin
+          ModemCfgAllocBufferKey;
+        end;
+        2: begin
+          ShowModemCfgSend;
+        end;
+        3: begin
+          ModemCfgUpdateCommand;
+        end;
+        4: begin
+          UserArea12 := GetTermEng3(23, 4, 30, ModeArea41View);
+        end;
+        5: begin
+          UserArea12 := GetTermEng3(23, 5, 30, DialArea41);
+        end;
+        6: begin
+          ModemCfgUpdateString2;
+        end;
+        7: begin
+          UserArea12 := DrawWinPick3(23, 7, ord(SetuArea17), SetuArea18, 3, 255, ModeArea42);
+          if (UserArea12<>27) and (ModeArea42=0) then begin
+            UserArea12 := GetTermEng3(28, 7, 30, ModeArea43);
           end;
-        2:
-          begin
-            ShowModemCfgSend;
+        end;
+        8: begin
+          UserArea12 := GetTermEng3(23, 8, 20, ModeArea44);
+          if UserArea12<>27 then begin
+            UserArea12 := GetTermEng3(45, 8, 20, ModeArea45);
           end;
-        3:
-          begin
-            UpdateCommand;
+        end;
+        9: begin
+          UserArea12 := DrawWinPick4(23, 9, ord(SetuArea17), SetuArea18, 3, 600, DialArea43Count);
+        end;
+        10: begin
+          UserArea12 := GetTermEng3(23, 10, 30, DialArea42);
+        end;
+        11: begin
+          UserArea12 := DrawWinPick4(30, 11, ord(SetuArea17), SetuArea18, 3, 60, FidoArea34);
+          if UserArea12<>27 then begin
+            UserArea12 := DrawWinPick4(42, 11, ord(SetuArea17), SetuArea18, 4, 65000, DialArea44);
           end;
-        4:
-          begin
-            SetuArea9 := WritReseGetWritRese2(23, 4, 30, ModeArea57View);
+        end;
+        12: begin
+          UserArea12 := GetTermEng3(23, 12, 20, ModeArea46);
+        end;
+        13: begin
+          ToggleOnOff(23, 13, ScrArea21);
+        end;
+        14: begin
+          UserArea12 := GetTermEng3(31, 14, 15, ModeArea47);
+          if UserArea12<>27 then begin
+            UserArea12 := GetTermEng3(55, 14, 15, ModeArea48);
           end;
-        5:
-          begin
-            SetuArea9 := WritReseGetWritRese2(23, 5, 30, ConnArea24);
-          end;
-        6:
-          begin
-            ModemCfgUpdateString2;
-          end;
-        7:
-          begin
-            SetuArea9 := DosUti26GetDosUti2612(23, 7, CostArea22, SetuArea17, 3, 255, ModeArea58);
-            if (SetuArea9 <> 27) and (ModeArea58 = 0) then
-            begin
-              SetuArea9 := WritReseGetWritRese2(28, 7, 30, ModeArea59View);
-            end;
-          end;
-        8:
-          begin
-            SetuArea9 := WritReseGetWritRese2(23, 8, 20, ModeArea61);
-            if SetuArea9 <> 27 then
-            begin
-              SetuArea9 := WritReseGetWritRese2(45, 8, 20, ModeArea62);
-            end;
-          end;
-        9:
-          begin
-            SetuArea9 := DosUti26GetDosUti2614(23, 9, CostArea22, SetuArea17, 3, 600, ConnArea26Value);
-          end;
-        10:
-          begin
-            SetuArea9 := WritReseGetWritRese2(23, 10, 30, ConnArea25View);
-          end;
-        11:
-          begin
-            SetuArea9 := DosUti26GetDosUti2614(30, 11, CostArea22, SetuArea17, 3, 60, ClosArea102Value);
-            if SetuArea9 <> 27 then
-            begin
-              SetuArea9 := DosUti26GetDosUti2614(42, 11, CostArea22, SetuArea17, 4, 1800, ConnArea27Value);
-            end;
-          end;
-        12:
-          begin
-            SetuArea9 := WritReseGetWritRese2(23, 12, 30, ModeArea63View);
-          end;
-        13:
-          begin
-            ColoSeleUpdateColoSele24(23, 13, ScrArea35);
-          end;
-        14:
-          begin
-            SetuArea9 := WritReseGetWritRese2(31, 14, 15, ModeArea64View);
-            if SetuArea9 <> 27 then
-            begin
-              SetuArea9 := WritReseGetWritRese2(55, 14, 15, ModeArea65);
-            end;
-          end;
-        15:
-          begin
-            SetuArea9 := DosUti26GetDosUti2612(23, 15, CostArea22, SetuArea17, 3, 255, ModeArea66);
-          end;
-        16:
-          begin
-            ColoSeleUpdateColoSele25(23, 16, ModeArea67);
-          end;
+        end;
+        15: begin
+          UserArea12 := DrawWinPick3(23, 15, ord(SetuArea17), SetuArea18, 3, 255, ModeArea49);
+        end;
+        16: begin
+          ToggleYesNo(23, 16, ModeArea50);
+        end;
       end;
-      if ModeArea74 <> 1 then
-      begin
+      if ModeArea52<>1 then begin
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
     end;
-  until (LastKey = 27) or (LastKey = 255);
-  ColoSeleUpdateColoSele28;
+  until (LastKey=27) or (LastKey=255);
+  CloseWindow;
 end;
 
 end.

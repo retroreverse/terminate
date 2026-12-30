@@ -1,0 +1,13 @@
+{ Declarations for ApMisc. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TWordArray2 = array[0..1] of word;
+var CnstArea118View: TWordArray2;
+var PortResult: word;
+var DgroArea335: byte;
+var MiscArea: word;
+var Crc32Table: byte;
+implementation
+end.

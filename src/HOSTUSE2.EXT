@@ -1,0 +1,16 @@
+{ Declarations for HostUse2. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..243] of byte; f: byte end;
+  TItems = array[0..1] of longint;
+  PByte = ^byte;
+  TStr50 = string[50];
+  TByteArray1 = array[0..0] of byte;
+  TStr8 = string[8];
+procedure CloseWindow;
+implementation
+procedure CloseWindow;
+begin end;
+end.

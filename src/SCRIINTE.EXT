@@ -1,0 +1,15 @@
+{ Declarations for ScriInte. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray256 = array[0..255] of byte;
+  TByteArray1 = array[0..0] of byte;
+  TCharArray256 = array[0..255] of char;
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TByteArray4 = array[0..3] of byte;
+function TrimLeft(S: string): string;
+implementation
+function TrimLeft(S: string): string;
+begin end;
+end.

@@ -1,9 +1,0 @@
-{ FidoMail interface. }
-{$F+,O+}
-unit FidoMail;
-interface
-uses TTypes;
-procedure FidoMailUpdateFidoMail11;
-implementation
-procedure FidoMailUpdateFidoMail11; begin end;
-end.

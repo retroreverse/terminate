@@ -1,374 +1,484 @@
 #!/usr/bin/env python3
-"""Build Terminate 3.00 with TPC, TASM and a named overlay linker."""
+"""Build Terminate 5.00 from named Pascal units, TASM objects and libraries."""
 
-import sys, os, json, struct, shutil, hashlib, argparse, collections, re, multiprocessing
 from pathlib import Path
+import sys, os, re, json, struct, shutil, hashlib, argparse, collections, multiprocessing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-if (
-    not os.environ.get("VIRTUAL_ENV")
-    and sys.prefix == sys.base_prefix
-    and Path(HERE + "/.venv/bin/python").exists()
-):
-    os.execv(
-        HERE + "/.venv/bin/python",
-        [HERE + "/.venv/bin/python", __file__, *sys.argv[1:]],
-    )
-sys.path.insert(0, HERE + "/tools")
-import iced_x86 as ix, compiler as tc, relink, release
-from timg import Img
-from sysid import sysid, objects
+sys.path.insert(0, os.path.join(HERE, "tools"))
+import release, tpu, tpc, libbuild
 
-SRC = HERE + "/src"
-OUT = HERE + "/build/out"
-SYS0, VAR0 = 0x2292, 0x22E2
-MAN = json.loads((tc.SRC / "manifest.json").read_text())
-K = MAN["link"]
-EXTRA = {u: bytes.fromhex(v) for u, v in K["extra"].items()}
-ROUTINES = {
-    n.upper(): (u, r[0])
-    for u, m in MAN["units"].items()
-    for n, r in m["routines"].items()
-}
-IMPORTS = {n.upper(): v for n, v in MAN["imports"].items()}
-ENTRIES = {
-    u: [MAN["units"][u]["routines"][n][0] for n in names]
-    for u, names in K["entries"].items()
-}
-ID2SEG, DG = relink.layout(K["order"], K["sizes"], ENTRIES, EXTRA)
+SRC = os.path.join(HERE, "src")
+OUT = os.path.join(HERE, "build", "out")
+DATA = "DgroImag"
+P16 = lambda b, o, v: struct.pack_into("<H", b, o, v & 0xFFFF)
+r16 = lambda n: (n + 15) & ~15
+SOURCE, LIBRARY, ASSEMBLER, LINKER, RESIDUE = 1, 2, 3, 4, 5  # where a byte comes from
 
 
-def offval(x):
-    return (
-        x.memory_displacement
-        if any(x.op_kind(k) == ix.OpKind.MEMORY for k in range(x.op_count))
-        else x.immediate(x.op_count - 1)
-    ) & 0xFFFF
-
-
-DOSN = {
-    "DOSVERSION": 0,
-    "GETDATE": 5,
-    "SETDATE": 0x27,
-    "GETTIME": 0x3B,
-    "SETTIME": 0x60,
-    "GETCBREAK": 0x77,
-    "SETCBREAK": 0x89,
-    "DISKFREE": 0x98,
-    "DISKSIZE": 0xB1,
-    "GETFATTR": 0xCC,
-    "SETFATTR": 0xF0,
-    "GETFTIME": 0x10E,
-    "SETFTIME": 0x135,
-    "FINDFIRST": 0x154,
-    "FINDNEXT": 0x192,
-    "UNPACKTIME": 0x1D0,
-    "PACKTIME": 0x214,
-    "GETINTVEC": 0x24C,
-    "SETINTVEC": 0x264,
-    "FSEARCH": 0x277,
-    "FEXPAND": 0x2E0,
-    "FSPLIT": 0x3A9,
-    "GETENV": 0x40D,
-    "EXEC": 0x47B,
-    "DOSEXITCODE": 0x50F,
-    "MSDOS": 0x514,
-    "INTR": 0x51F,
-    "SWAPVECTORS": 0x57C,
-}
-
-
-def farptr(uid, off):
-    """link address of a routine: segment:offset, through the overlay stub for overlaid units"""
-    seg = ID2SEG[uid]
-    if uid in ENTRIES:
-        return seg, 32 + 5 * ENTRIES[uid].index(off)
-    return seg, off
-
-
-def unit(uid):
-    man = MAN["units"][uid]
-    sysm = MAN["system"]
-    wd = tc.application(uid, MAN["profiles"].get(uid))
-    mp = open(wd + "/m.map", encoding="latin-1").read()
-    m = Img(wd + "/m.exe")
-    im = m.img
-    segs = {
-        n.upper(): int(x, 16) // 16
-        for x, n in re.findall(
-            r"^ ([0-9A-F]{5})H [0-9A-F]{5}H [0-9A-F]{5}H (\S+)\s+CODE", mp, re.M
+def compile_unit(job):
+    n, d = job
+    w = os.path.join(OUT, "units", n)
+    os.makedirs(w)
+    stem = n.upper()[:8]
+    for ext, dest in ((".PAS", stem), (".EXT", "IMPORTS")):
+        source = Path(SRC, stem + ext).read_bytes().decode("cp437")
+        Path(w, dest + ".PAS").write_bytes(tpc.dos_source(source).encode("cp437"))
+    if "assembler" in d:
+        name = d["assembler"]
+        shutil.copyfile(
+            os.path.join(SRC, name + ".ASM"), os.path.join(w, name + ".ASM")
         )
+        ok, out = tpc.assemble(w, name)
+        if not ok:
+            return n, ok, out[-500:]
+    ok, out = tpc.compile_(w, stem + ".PAS", ("/B",), "tp700")
+    for f in ("TPC.EXE", "TURBO.TPL"):
+        os.remove(os.path.join(w, f))
+    return n, ok, out[-400:]
+
+
+def main_program(K):
+    """Link the Pascal program with a small interface for each unit in its uses list."""
+    w = os.path.join(OUT, "main")
+    os.makedirs(w)
+    t = Path(SRC, "TERMINAT.PAS").read_text(encoding="cp437")
+    us = [
+        u.strip()
+        for u in re.search(r"uses\s+([^;]*);", t)[1].split(",")
+        if u.strip() not in ("Overlay", "Dos")
+    ]
+    assert [int(x) for x in re.search(r"\{\$M (\d+),(\d+),(\d+)\}", t).groups()] == K[
+        "memory"
+    ]
+    logical = {u.upper()[:8]: u for u in us}
+    assert len(logical) == len(us)
+    for u in us:
+        calls = K["program"]
+        p = ["procedure " + calls[u] + ";"] if u in calls else []
+        lines = (
+            ["{$A+,F+,G-,O-,D-,L-}", "unit " + u + ";", "interface"]
+            + p
+            + ["implementation"]
+            + [x for h in p for x in (h, "begin end;")]
+            + (["begin"] if u in K["init"] else [])
+            + ["end.", ""]
+        )
+        Path(w, u.upper()[:8] + ".PAS").write_bytes(
+            tpc.dos_source("\r\n".join(lines)).encode("cp437")
+        )
+    Path(w, "TERMINAT.PAS").write_text(
+        tpc.dos_source(re.sub(r"\{\$O \w+\}\r?\n", "", t)), newline="\r\n"
+    )
+    ok, o = tpc.compile_(w, "TERMINAT.PAS", ("/B", "/GD"), "tp700")
+    if not ok:
+        raise SystemExit("COMPILE main program " + o[-400:])
+    d = Path(w, "terminat.exe").read_bytes()
+    g = struct.unpack_from("<14H", d)
+    im = d[g[4] * 16 :]
+    mp = Path(w, "terminat.map").read_text(encoding="cp437")
+    M = re.findall(r"\s([0-9A-F]{5})H [0-9A-F]{5}H ([0-9A-F]{5})H (\w+)\s+CODE", mp)
+    seg = {
+        int(a, 16) // 16: (logical.get(n.upper(), n.upper()), int(z, 16))
+        for a, z, n in M
     }
-    pub = {}
-    for s, o, n in re.findall(r"([0-9A-F]{4}):([0-9A-F]{4})\s+(\S+)", mp):
-        pub.setdefault((int(s, 16), int(o, 16)), n.upper())
-    OP, OV = objects(open(wd + "/M.PAS").read(), im, pub, MAN["objects"])
-    pub.update(OP)
-    ss = segs["SYSTEM"]
-    sysc = im[ss * 16 :]
-    seg = segs[uid.upper()[:8]]
-    c = im[seg * 16 :]
-    rel = {r - seg * 16 for r in m.rel if r >= seg * 16}
-    near = {c: man["routines"][n][0] for c, n in man["near"]}
-    near.update(man["interior"])
-    out = []
-    err = []
-    tset = set(man.get("tset", ()))
-    tab = dict(map(tuple, man.get("tab", ())))
-    offs = set(man.get("offs", ()))
-    dg = (
-        int(
-            re.search(
-                r"^ ([0-9A-F]{5})H [0-9A-F]{5}H [0-9A-F]{5}H DATA", mp, re.M
-            ).group(1),
-            16,
+    pubs = {
+        (int(s, 16), int(o, 16)): n
+        for s, o, n in re.findall(r"([0-9A-F]{4}):([0-9A-F]{4})\s+(\w+)", mp)
+    }
+    n = seg[0][1]
+    R = []
+    for k in range(g[3]):
+        o, s = struct.unpack_from("<HH", d, g[12] + 4 * k)
+        if s * 16 + o >= n:
+            continue
+        x, y = struct.unpack_from("<HH", im, o - 2)
+        u = seg[y][0]
+        if u == "SYSTEM":
+            target = (K["system"], x)
+        else:
+            symbol = pubs.get((y, x))
+            name = symbol if symbol == K["program"].get(u) and symbol else K["init"][u]
+            target = (u, K["routines"][u][name])
+        R.append((o, target))
+    return im[:n], sorted(R)
+
+
+class Link:
+    """blocks are collected first; addresses are known when all sizes are"""
+
+    def __init__(s, K):
+        L = json.load(open(os.path.join(SRC, "library.json")))
+        s.lib = L["blocks"]
+        s.const = L["const"]
+        s.map = {
+            tuple(k): (v[0], K["routines"][v[0]][v[1]]) if k[1] == 0 else tuple(v)
+            for k, v in L["map"]
+        }
+        s.K = K
+        s.exp = {u: [K["routines"][u][n] for n in ns] for u, ns in K["exports"].items()}
+        s.blocks = []
+        s.used = collections.defaultdict(set)
+        s.wrong = []
+        s.fix = collections.defaultdict(list)
+
+    def need(s, t):
+        if t[0] in s.exp:
+            s.used[t[0]].add(t[1])
+
+    def add(s, u, at, b, res, tag):
+        T = [(r, res(r)) for r in b.relocs]
+        s.blocks.append((u, at, b, T, tag))
+        for r, t in T:
+            if r.field and t[0] == "P":
+                s.need(t[1:])
+
+    def layout(s, mainsize):
+        """unit sizes, then segment addresses"""
+        s.size = collections.Counter()
+        for u, at, b, T, tag in s.blocks:
+            s.size[u] = max(s.size[u], at + b.size)
+        s.buf = {u: bytearray(z) for u, z in s.size.items()}
+        s.src = {u: bytearray(z) for u, z in s.size.items()}
+        s.seg = {}
+        p = r16(mainsize) // 16
+        for u in s.K["order"]:
+            s.seg[u] = p
+            p += (
+                r16(32 + 5 * len(s.exp[u]))
+                if u in s.exp
+                else len(s.K["residue"][u]) // 2
+                if u in s.K["residue"]
+                else r16(s.size[u])
+            ) // 16
+        s.DG = p
+        s.stub = {
+            (u, e): 0x20 + 5 * k for u, l in s.exp.items() for k, e in enumerate(l)
+        }
+        for (
+            u,
+            l,
+        ) in (
+            s.exp.items()
+        ):  # the routines of the unit whose far address is used somewhere
+            if set(l) != s.used[u]:
+                s.wrong.append((u, "entry points", len(l), len(s.used[u])))
+
+    def far(s, u, o):
+        return s.seg[u], s.stub[u, o] if u in s.exp else o
+
+    def resolve(s):
+        for u, at, b, T, tag in s.blocks:
+            c = bytearray(b.code)
+            for r, t in T:  # ('P', unit, offset) | ('C', unit, offset) | ('D', offset)
+                if r.field == 0:
+                    assert t[1] == u
+                    P16(c, r.pos, t[2] + r.add - (at + r.pos + 2))
+                    continue
+                g, o = (
+                    (s.DG, t[1])
+                    if t[0] == "D"
+                    else (s.seg[t[1]], t[2])
+                    if t[0] == "C"
+                    else s.far(*t[1:])
+                )
+                if r.field & 1:
+                    P16(c, r.pos, o + r.add)
+                if r.field & 2:
+                    q = r.pos + 2 * (r.field == 3)
+                    P16(c, q, g)
+                    s.fix[u].append(at + q)
+            if any(s.src[u][at : at + b.size]):
+                s.wrong.append((u, "overlap", "%04X" % at))
+            s.buf[u][at : at + b.size] = c
+            s.src[u][at : at + b.size] = bytes([tag]) * b.size
+        for u in s.size:
+            if u != DATA and 0 in s.src[u]:
+                s.wrong.append((u, "gap", "%04X" % s.src[u].index(0)))
+
+
+def sysres(L, name):
+    def f(r):
+        if r.field == 2 and r.map > 1:
+            return ("D", 0)
+        v = L.map[(r.unit or name, r.map, r.idx // 8)]
+        return ("D", v[1]) if r.map > 1 else ("PC"[r.map],) + v
+
+    return f
+
+
+def collect(L, man, lib):
+    for n, d in sorted(man.items()):
+        t = tpu.load(os.path.join(OUT, "units", n, n[:8].lower() + ".tpu"))
+        assert t.name == n[:8].upper()
+        u = d["unit"]
+
+        def resolve(x):
+            return (x[0], L.K["routines"][x[0]][x[1]]) if x else None
+
+        own = list(map(resolve, d["porder"]))
+        ext = list(map(resolve, d["eorder"]))
+        g = [L.K["globals"][key] for key in d["gnames"]]
+        base = {}
+        for symbol in d["procs"]:
+            e = L.K["routines"][u][symbol]
+            bi, off = t.procs[own.index((u, e))]
+            base[bi // 8] = e - off
+
+        def res(r):
+            i = r.idx // 8
+            if r.unit not in (t.name, "IMPORTS"):
+                return sysres(L, "SYSTEM")(r)
+            if r.map > 1 and r.field == 2:
+                return ("D", 0)
+            if r.map == 3:
+                return ("D", d["tvmt" if r.unit == t.name else "evmt"][i])
+            if r.map == 2:
+                return ("D", g[i])
+            return (
+                ("P",) + (own if r.unit == t.name else ext)[i]
+                if r.map == 0
+                else ("C", u, base[i])
+            )
+
+        for k, at in enumerate(d.get("const", ())):
+            L.add(u, at, t.const[k], res, SOURCE)
+        for bi in sorted(base):
+            L.add(u, base[bi], t.code[bi], res, ASSEMBLER if "asm" in d else SOURCE)
+    for n, i, at, z in L.const:
+        L.add(DATA, at, lib[n].const[i], None, LIBRARY)
+    cover = collections.defaultdict(lambda: bytearray(65536))
+    L.nlib = 0
+    for u, at, b, T, tag in L.blocks:
+        cover[u][at : at + b.size] = b"\1" * b.size
+    for (
+        n,
+        i,
+        u,
+        at,
+    ) in L.lib:  # routines that were reconstructed as application source are not taken from the library
+        b = lib[n].code[i]
+        if not any(cover[u][at : at + b.size]):
+            L.add(u, at, b, sysres(L, n), LIBRARY)
+            L.nlib += 1
+
+
+def link(L, lib, main):
+    """-> file contents and the origin of every byte"""
+    K = L.K
+    code, R = main
+    L.layout(len(code))
+    L.resolve()
+    DG = L.DG
+    img = bytearray(DG * 16 + r16(L.size[DATA]))
+    own = bytearray([LINKER]) * len(img)
+    rel = {}  # what is not written below is zero padding
+
+    def put(at, b, tag):
+        img[at : at + len(b)] = b
+        own[at : at + len(b)] = tag if len(tag) == len(b) else tag * len(b)
+
+    tags = lambda u: bytes(x or LINKER for x in L.src[u])
+    m = bytearray(code)
+    for q, t in R:
+        g, o = L.far(*t)
+        P16(m, q - 2, o)
+        P16(m, q, g)
+    put(0, m, bytes([SOURCE]))
+    pay = bytearray(b"FBOV" + bytes(4))
+    pown = bytearray([LINKER]) * 8
+    last = 0
+    heap = 0
+    for u in K["order"]:
+        if u in K["residue"]:
+            put(L.seg[u] * 16, bytes.fromhex(K["residue"][u]), bytes([RESIDUE]))
+            continue
+        f = sorted(L.fix[u])
+        n = L.size[u]
+        if u not in L.exp:
+            put(L.seg[u] * 16, L.buf[u], tags(u))
+            rel[u] = f
+            continue
+        h = struct.pack(
+            "<HHIHHHHH", 0x3FCD, 0, len(pay), n, 2 * len(f), len(L.exp[u]), last, 0
+        ) + bytes(14)
+        put(
+            L.seg[u] * 16,
+            h + b"".join(struct.pack("<HHB", 0x3FCD, e, 0) for e in L.exp[u]),
+            bytes([LINKER]),
+        )
+        pay += L.buf[u] + struct.pack("<%dH" % len(f), *f)
+        pown += tags(u) + bytes([LINKER]) * (2 * len(f))
+        last = L.seg[u]
+        heap = max(heap, (r16(n) + r16(2 * len(f))) // 16)
+    P16(pay, 4, len(pay) - 8)
+    P16(pay, 6, len(pay) - 8 >> 16)
+    d = L.buf[DATA]
+    t = bytearray(tags(DATA))
+    a = L.map[("SYSTEM", 3, 0)][1]
+    P16(d, a, last)
+    P16(d, a + 2, heap)
+    t[a : a + 4] = bytes([LINKER]) * 4  # OvrCodeList, OvrHeapSize
+    put(DG * 16, d, t)
+    T = [
+        (q, 0) for q, t in R
+    ]  # relocation table: unit by unit, code then method tables and typed constants
+    for u in K["order"]:
+        a, b = K["constants"].get(u, (0, 0))
+        T += [(x, L.seg[u]) for x in rel.get(u, ())] + [
+            (x, DG) for x in L.fix[DATA] if a <= x < b
+        ]
+    end = (
+        r16(
+            max(
+                v[1] + lib[k[0]].vars[k[2]]
+                for k, v in L.map.items()
+                if k[1] == 2 and k[2] != "seg" and k[0] in lib
+            )
         )
         // 16
-    )
-
-    def far(s, o):
-        if s == ss:
-            k = sysm.get(sysid(sysc, o))
-            return (ID2SEG["System"], k) if k is not None else None
-        n = pub.get((s, o))
-        if n is None:
-            return None
-        if s == segs.get("DOS"):
-            return farptr("BorlDos", DOSN[n])
-        if n in IMPORTS:
-            return farptr(*IMPORTS[n])
-        return farptr(*ROUTINES[n]) if n in ROUTINES else None
-
-    for name, (o, e, ca, lo) in man["routines"].items():
-        z = e - o
-        b = bytearray(c[ca : ca + z])
-        fx = set()
-        d = o - ca
-        pool = bytearray(c[ca - (o - lo) : ca])
-        pf = set()
-        for r in rel:  # segment of DGROUP kept in the data of an assembler module
-            if (
-                ca - (o - lo) <= r < ca
-                and pool
-                and struct.unpack_from("<H", c, r)[0] == dg
-            ):
-                struct.pack_into("<H", pool, r - ca + o - lo, DG)
-                pf.add(r + d)
-        prev = []
-        ts = name in tset
-
-        def W(p, v):
-            struct.pack_into("<H", b, p, v & 0xFFFF)
-
-        def segfix(p, t):
-            W(p, t)
-            fx.add(o + p)
-
-        try:
-            D = ix.Decoder(16, bytes(c[ca : ca + z]), ip=ca)
-            if name in man.get("plain", []):
-                D.position = z
-            while D.position < z:
-                if ts and D.ip + d in tab:  # jump table of an assembler routine
-                    p = D.ip - ca
-                    for i in range(tab[D.ip + d]):
-                        W(p + 2 * i, struct.unpack_from("<H", c, ca + p + 2 * i)[0] + d)
-                    p += 2 * tab[D.ip + d]
-                    D.position = p
-                    D.ip = ca + p
-                    continue
-                x = D.decode()
-                p = x.ip - ca
-                q = b[p]
-                hit = [r for r in range(x.ip, x.ip + x.len) if r in rel]
-                if q == 0x9A:
-                    t = far(x.far_branch_selector, x.far_branch16)
-                    if t is None:
-                        raise ValueError(
-                            (
-                                hex(o + p),
-                                pub.get((x.far_branch_selector, x.far_branch16)),
-                                x.far_branch_selector == ss,
-                                hex(x.far_branch16),
-                            )
-                        )
-                    W(p + 1, t[1])
-                    segfix(p + 3, t[0])
-                elif q == 0xE8 and x.op0_kind == ix.OpKind.NEAR_BRANCH16:
-                    t = near.get(x.near_branch16)
-                    if t is None:
-                        n = pub.get((seg, x.near_branch16), "")
-                        t = ROUTINES[n][1] if n in ROUTINES else None
-                    if t is None and ts:
-                        t = x.near_branch16 + d  # label inside the assembler module
-                    if t is None:
-                        raise ValueError("near target %04X" % (o + p))
-                    W(p + 1, t - (o + p + 3))
-                elif ts and x.ip + d in man.get("fixed", []):
-                    pass
-                elif ts and x.ip + d in offs:
-                    W(p + x.len - 2, offval(x) + d)  # OFFSET of a label of the module
-                elif (
-                    ts
-                    and x.memory_segment == ix.Register.CS
-                    and x.memory_displ_size == 2
-                ):
-                    W(
-                        p + D.get_constant_offsets(x).displacement_offset,
-                        x.memory_displacement + d,
-                    )
-                elif (
-                    hit
-                    and 0xB8 <= q <= 0xBF
-                    and struct.unpack_from("<H", c, hit[0])[0] == dg
-                ):
-                    segfix(hit[0] - ca, DG)  # mov reg,SEG DGROUP
-                elif hit:
-                    s = struct.unpack_from("<H", c, hit[0])[0]
-                    r = hit[0] - ca
-                    # offset half of the far pointer: mov di,ofs / mov ax,seg   or   mov ax,ofs / mov dx,seg
-                    y = next(
-                        (
-                            y
-                            for y in reversed(prev[-2:])
-                            if y[1] == 3 and 0xB8 <= y[2] <= 0xBF
-                        ),
-                        None,
-                    )
-                    if q == 0xBA and c[x.ip - 3] != 0xB8 and c[x.ip + 3] == 0xB8:
-                        y = (p + 3, 3, 0xB8)  # mov dx,seg / mov ax,ofs
-                    if y is None:
-                        raise ValueError("segment word %04X" % (o + p))
-                    t = far(s, struct.unpack_from("<H", c, ca + y[0] + 1)[0])
-                    if t is None:
-                        raise ValueError("pointer %04X" % (o + p))
-                    W(y[0] + 1, t[1])
-                    segfix(r, t[0])
-                elif (
-                    q == 0xB8
-                    and c[x.ip + 3] == 0x50
-                    and x.immediate(1) in OV
-                    and (
-                        c[x.ip + 4 : x.ip + 8] == b"\x31\xc0\x50\x50"
-                        or c[x.ip + 4 : x.ip + 6] in (b"\xc4\x7e", b"\x81\xc7")
-                    )
-                ):
-                    W(p + 1, OV[x.immediate(1)])  # VMT offset
-                elif q == 0xBF and c[x.ip + 3] == 0x0E:  # mov di,literal / push cs
-                    W(p + 1, x.immediate(1) + d)
-                prev.append((p, x.len, q))
-        except ValueError as v:
-            err.append((f"{uid}:{o:04X}", str(v), z))
-            continue
-        out.append((o, bytes(b), 1, fx))
-        if o > lo:
-            out.append((lo, bytes(pool), 2, pf))
-    return uid, out, err
-
-
-def library():
-    import liblink
-
-    tab = MAN["library"]
-    lib = SRC + "/DOSUTI35.PAS"
-    parts, errors = liblink.place(lib, OUT + "/lib", tab, ID2SEG, DG)
-    if errors:
-        raise ValueError(errors)
-    for u, p, b, f in parts:
-        if u == "System" and p == 0:
-            text = (
-                Path(SRC + "/SYSTEM.CFG").read_bytes().split(b"copyright=")[1].rstrip()
-            )
-            assert len(text) == 38
-            b = b[:612] + text + b[650:]
-        yield u, p, b, 3, f
-    for u, p, b, f in liblink.longs(SRC, OUT + "/longs", MAN["longs"]):
-        yield u, p, b, 1, f
-    for u, p, b, f in liblink.mainprog(
-        SRC,
-        OUT + "/main",
-        farptr,
-        liblink.link(lib, OUT + "/lib")[0],
-        tab,
-        MAN["init"],
-        ID2SEG,
-        ROUTINES,
-    ):
-        yield u, p, b, 1, f
+    )  # the variables of SYSTEM come last
+    hs = r16(0x1C + 4 * len(T))
+    n = hs + len(img)
+    stack, hmin, hmax = K["memory"]
+    dyn = DG + end - len(img) // 16 + stack // 16 + heap
+    L.nrel = len(T)
+    H = struct.pack(
+        "<14H",
+        0x5A4D,
+        n % 512,
+        (n + 511) // 512,
+        len(T),
+        hs // 16,
+        dyn + hmin // 16,
+        dyn + hmax // 16,
+        DG + end,
+        stack,
+        0,
+        0,
+        0,
+        0x1C,
+        0,
+    ) + b"".join(struct.pack("<HH", *r) for r in T)
+    H += bytes(hs - len(H))
+    return H + bytes(img) + bytes(pay), bytes([LINKER]) * hs + bytes(own) + bytes(pown)
 
 
 def main():
-    import liblink
-
     a = argparse.ArgumentParser()
     a.add_argument("-j", type=int, default=8)
+    a.add_argument("--out", default=os.path.join(OUT, "TERMINAT.EXE"))
     a.add_argument("--units", action="store_true")
-    a.add_argument("--target")
-    a.add_argument("--noref", action="store_true")
+    comparison = a.add_mutually_exclusive_group()
+    comparison.add_argument("--target")
+    comparison.add_argument("--noref", action="store_true")
     a = a.parse_args()
-    shutil.rmtree(OUT, ignore_errors=True)
-    tc.interfaces()
+    man = json.load(open(os.path.join(SRC, "manifest.json")))
+    K = json.load(open(os.path.join(SRC, "link.json")))
+    shutil.rmtree(OUT, 1)
+    os.makedirs(OUT)
     with multiprocessing.Pool(a.j) as pool:
-        results = pool.map(unit, MAN["units"], 1)
-    sizes = K["sizes"]
-    code = {u: bytearray(n) for u, n in sizes.items()}
-    own = {u: bytearray(n) for u, n in sizes.items()}
-    fix = {u: set() for u in sizes}
-
-    def put(u, o, b, k, f):
-        if any(own[u][o : o + len(b)]) and code[u][o : o + len(b)] != b:
-            raise ValueError((u, o, "overlap"))
-        code[u][o : o + len(b)] = b
-        own[u][o : o + len(b)] = bytes([k]) * len(b)
-        fix[u].update(f)
-
-    for uid, rs, errors in results:
-        if errors:
-            raise ValueError(errors[:5])
-        for x in rs:
-            put(uid, *x)
-    for x in library():
-        put(*x)
-    for u, n in sizes.items():
-        used = len(own[u].rstrip(b"\0"))
-        if (
-            len(code[u]) != n
-            or (used != n and (used + 15) // 16 * 16 != n)
-            or 0 in own[u][:used]
-        ):
-            raise ValueError(
-                (u, "uncovered or oversized segment", own[u].find(0), used, n)
-            )
-        if a.units:
-            print(u, n, collections.Counter(own[u]))
-    data, bss = liblink.dgroup(SRC, OUT, OUT + "/dgroup")
-    mem = [
-        int(x)
-        for x in re.search(
-            r"\{\$M (\d+),(\d+),(\d+)\}", open(SRC + "/TERMINAT.PAS").read()
-        ).groups()
-    ]
-    out, _, _ = relink.link(
-        K["order"], code, fix, ENTRIES, EXTRA, data[:VAR0], K["dgrel"], bss, mem, SYS0
+        R = pool.map(compile_unit, sorted(man.items()), 1)
+    bad = [r for r in R if not r[1]]
+    for r in bad:
+        print("COMPILE", r[0], r[2])
+    if bad:
+        return 2
+    lib = {}
+    L = Link(K)
+    for f in libbuild.build(os.path.join(OUT, "lib")):
+        t = tpu.load(f)
+        lib[t.name] = t
+    lib.update(
+        {
+            k: v
+            for k, v in libbuild.rtl(os.path.join(OUT, "rtl")).items()
+            if k not in lib
+        }
     )
-    (tc.OUT / "TERMINAT.EXE").write_bytes(out)
+    m = main_program(K)
+    collect(L, man, lib)
+    for q, t in m[1]:
+        L.need(t)
+    out, own = link(L, lib, m)
+    open(a.out, "wb").write(out)
     sha = hashlib.sha256(out).hexdigest()
-    print(
-        len(MAN["units"]),
-        "application units,",
-        len(ROUTINES),
-        "named blocks,",
-        len(out),
-        "bytes",
-        sha,
-    )
+    same = sha == release.ARCHIVES["5.00"][2]
+    wrong = L.wrong
     if not a.noref:
-        ref = release.reference("3.00", tc.OUT / "installer", a.target)
-        (tc.OUT / "REFERENCE.EXE").write_bytes(ref)
+        ref = release.reference("5.00", Path(OUT, "installer"), a.target)
+        Path(OUT, "REFERENCE.EXE").write_bytes(ref)
         if out != ref:
-            print("differences", sum(x != y for x, y in zip(out, ref)))
-            return 1
-    return int(sha != release.ARCHIVES["3.00"][2])
+            wrong.append(
+                (
+                    "file differs",
+                    len(out),
+                    len(ref),
+                    sum(x != y for x, y in zip(out, ref)),
+                )
+            )
+    # ---- report
+    c = collections.Counter(own)
+    n = len(out)
+    pc = lambda x, z=n: "%d (%.2f%%)" % (x, 100 * x / z)
+    comp = {u: collections.Counter(L.src[u]) for u in L.size}
+    cu = [u for u in comp if u != DATA]
+    if a.units:
+        for u in sorted(L.size):
+            print(
+                "%s %6d  source %6d  library %5d  %5.1f%%"
+                % (
+                    u,
+                    L.size[u],
+                    comp[u][SOURCE] + comp[u][ASSEMBLER],
+                    comp[u][LIBRARY],
+                    100 - 100 * comp[u][0] / L.size[u],
+                )
+            )
+    code = sum(L.size[u] for u in cu)
+    s1 = sum(comp[u][SOURCE] for u in cu)
+    s2 = sum(comp[u][LIBRARY] for u in cu)
+    s3 = sum(comp[u][ASSEMBLER] for u in cu)
+    print(
+        "units %d (%d overlaid) and the main program; application routines in Pascal source %d, source parts %d, assembler modules %d, library blocks %d"
+        % (
+            len(cu) + len(K["residue"]),
+            len(L.exp),
+            sum(len(d["procs"]) for d in man.values() if "asm" not in d),
+            len(man),
+            sum("assembler" in d for d in man.values()),
+            L.nlib,
+        )
+    )
+    print(
+        "code           %8d bytes: application Pascal source %s, assembler modules %s, library %s, missing %d"
+        % (code, pc(s1, code), pc(s3, code), pc(s2, code), code - s1 - s2 - s3)
+    )
+    print(
+        "whole file     %8d bytes: application source %s, library %s, linker %s, residue %s, reference fill 0"
+        % (
+            n,
+            pc(c[SOURCE] + c[ASSEMBLER]),
+            pc(c[LIBRARY]),
+            pc(c[LINKER]),
+            pc(c[RESIDUE]),
+        )
+    )
+    print(
+        "overlay entry points %d, overlay fixups %d, relocations %d, typed constants %d bytes from source, %d from libraries"
+        % (
+            len(L.stub),
+            sum(len(L.fix[u]) for u in L.exp),
+            L.nrel,
+            comp[DATA][SOURCE],
+            comp[DATA][LIBRARY],
+        )
+    )
+    for w in wrong:
+        print("MISMATCH", *w)
+    message = "release digest verified" if a.noref else "identical to clean release"
+    print("sha256", sha, message if same and not wrong else "DIFFERS")
+    return 0 if same and not wrong else 1
 
 
 if __name__ == "__main__":

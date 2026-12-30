@@ -7,6 +7,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ARCHIVES = {
+    "5.00": (
+        "t5/500TER.ZIP",
+        "500TER._XE",
+        "36788ba5d1bba78cec81654c08f443ffb438ced18a86ceddee81099766bfc21d",
+    ),
     "3.00": (
         "t3/300TER.ZIP",
         "300TER._XE",
@@ -25,6 +30,37 @@ ARCHIVES = {
 }
 
 
+def extract500(installer, scratch):
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory(dir=scratch) as tmp:
+        work = Path(tmp).resolve()
+        (work / "SETUP.EXE").write_bytes(installer)
+        # The 5.00 self-extractor treats its first argument as a directory.
+        conf = work / "dosbox.conf"
+        conf.write_text(f"""[dosbox]
+startup_verbosity=quiet
+[cpu]
+cpu_cycles=max
+[mixer]
+nosound=true
+[autoexec]
+mount c "{work}"
+c:
+SETUP.EXE OUT
+exit
+""")
+        subprocess.run(
+            ["dosbox-staging", "--noprimaryconf", "--nolocalconf", "-conf", str(conf)],
+            env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
+            check=True,
+            timeout=90,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return (work / "OUT/TERMINAT._XE").read_bytes()
+
+
 def reference(version, scratch, target=None):
     archive, member, expected = ARCHIVES[version]
     if target:
@@ -38,8 +74,12 @@ def reference(version, scratch, target=None):
         sfx = scratch / "INSTALLER.EXE"
         with ZipFile(root / archive) as package:
             sfx.write_bytes(package.read(member))
-        data = subprocess.check_output(
-            ["7z", "x", "-so", "--", str(sfx), "TERMINAT._XE"]
+        data = (
+            extract500(sfx.read_bytes(), scratch)
+            if version == "5.00"
+            else subprocess.check_output(
+                ["7z", "x", "-so", "--", str(sfx), "TERMINAT._XE"]
+            )
         )
     if hashlib.sha256(data).hexdigest() != expected:
         raise SystemExit(f"Terminate {version} release SHA-256 mismatch")

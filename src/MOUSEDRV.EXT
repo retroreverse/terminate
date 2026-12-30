@@ -1,0 +1,30 @@
+{ Declarations for MouseDrv. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray2 = array[0..1] of byte;
+  TWordArray2 = array[0..1] of word;
+var MousArea6: shortint;
+var MousArea14: byte;
+var MousArea5: shortint;
+var DialArea5: byte;
+var MouseBitCountView: TByteArray2;
+var MouseKeysView: TWordArray2;
+var FileArea27: char;
+var SessArea3: char;
+var FileArea28: char;
+var MouseKeys: char;
+var MousArea8: boolean;
+var OpCrArea21: byte;
+var OpCrArea22: byte;
+var MousArea: longint;
+var MousArea3: byte;
+var MousArea4: byte;
+var ExitAddress: longint;
+var MousArea13: longint;
+function UpdateOpCrt: boolean;
+implementation
+function UpdateOpCrt: boolean;
+begin end;
+end.

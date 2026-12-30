@@ -1,0 +1,63 @@
+{ Declarations for SoundQ. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TView = record case byte of 0: (FieldWord: word); 1: (Filler: array[0..1] of byte; FieldIndex: integer) end;
+  PView = ^TView;
+  TFields = record a: word; z: array[0..1] of byte end;
+  TView2 = record case byte of 0: (FieldIndex2: integer); 1: (Filler: array[0..1] of byte; FieldIndex3: integer) end;
+  PView2 = ^TView2;
+  TFields2 = record Filler2: array[0..1] of byte; f: word end;
+  TFields3 = record Filler2: array[0..0] of byte; f: byte end;
+  TItems = array[0..1] of array[0..3] of byte;
+  TItems2 = array[0..1] of TFields;
+  TByteArray2 = array[0..1] of byte;
+  TWordArray2 = array[0..1] of word;
+var SounArea13: byte;
+var CnstArea156View: TItems;
+var SounArea: integer;
+var SounArea3: byte;
+var SounArea14: byte;
+var SounArea8: pointer;
+var SounArea4: integer;
+var StarArea2: byte;
+var SounArea2: byte;
+var SounArea7: byte;
+var SounArea11: byte;
+var SounArea10: byte;
+var SounArea5: byte;
+var SounArea10View: TItems2;
+var SounArea8Count: longint;
+var ExitAddress: longint;
+var SounArea9: longint;
+var SounArea12: byte;
+var NoteNumbersView: TByteArray2;
+var DgroArea155View: TWordArray2;
+var OplPorts: byte;
+procedure PollSoundTmr(Arg: word);
+procedure TaskEnvUpdateTaskEnv4(Arg: longint);
+procedure TaskEnvUpdateTaskEnv5;
+procedure SetIntVec(Arg2: byte; Arg: longint);
+procedure GetIntVec(Arg2: byte; var Arg);
+procedure UpdateOpCrt13;
+procedure UpdateOpCrt11(Arg: word);
+procedure UpdateOpCrt12(Arg: word);
+implementation
+procedure PollSoundTmr(Arg: word);
+begin end;
+procedure TaskEnvUpdateTaskEnv4(Arg: longint);
+begin end;
+procedure TaskEnvUpdateTaskEnv5;
+begin end;
+procedure SetIntVec(Arg2: byte; Arg: longint);
+begin end;
+procedure GetIntVec(Arg2: byte; var Arg);
+begin end;
+procedure UpdateOpCrt13;
+begin end;
+procedure UpdateOpCrt11(Arg: word);
+begin end;
+procedure UpdateOpCrt12(Arg: word);
+begin end;
+end.

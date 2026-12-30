@@ -1,1976 +1,1658 @@
 { Registration form. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit InfoText;
 interface
-uses TTypes, TermVars, Dos, TermCnst, DosUti32, SetupIntl, TermScr, AsynPr10, Startup, TermKeys, DosUti20, ConnStri,
-  DosUti26, ColoSele, DosUti28, WritRese, DosUti27, TimeSlic, MousAsse, StriMess, StriHelp, OpCrt;
-type
-  TItems = array[0..64999] of Byte;
-  TItem = record v: Byte; x: array[1..79] of Byte end;
-  TItems2 = array[0..811] of TItem;
-  TItems3 = array[0..79] of Byte;
-  TItems4 = array[0..811] of TItems3;
-  TItems5 = array[0..811] of TStr79;
-  TItem2 = record v: Byte; x: array[1..22] of Byte end;
-  TFields = record x: array[1..6] of Byte; v: Word end;
-  TFields2 = record x: array[1..4] of Byte; v: Word end;
-  TFields3 = record x: array[1..16] of Byte; v: Word end;
-  TFields4 = record x: array[1..2] of Byte; v: Word end;
-  TFields5 = record x: array[1..2] of Byte; v: Longint end;
-  TFields6 = record x: array[1..1] of Byte; v: Longint end;
-  TFields7 = record x: array[1..79] of Byte; v: Byte end;
-  TFields8 = record x: array[1..79] of Byte; v: String end;
-  TFields9 = record x: array[1..85] of Byte; v: String end;
-  TFields10 = record x: array[1..23] of Byte; v: String end;
-  TFields11 = record x: array[1..153] of Byte; v: String end;
-  TItems6 = array[0..2819] of TItem2;
-  TFields12 = record x: array[1..135] of Byte; v: TItems6 end;
-  TItems7 = array[0..2819] of TStr22;
-  TFields13 = record x: array[1..135] of Byte; v: TItems7 end;
-var
-  WritArea38Count: Longint absolute WritArea38;
-  WritArea38Value: Byte absolute WritArea38;
-  DownArea6Value: Byte absolute DownArea6;
-  ClosArea146View: TStr79 absolute ClosArea146;
-  SetuArea9Index: Integer absolute SetuArea9;
-  DownArea21Word: Word absolute DownArea21;
-  WritArea38Index: Integer absolute WritArea38;
-  DownArea21Value: Byte absolute DownArea21;
-  LogCArea2Text: String absolute LogCArea2;
-  PhonArea15Word: Word absolute PhonArea15;
-  SetuArea110Value: Byte absolute SetuArea110;
-  InfoArea4Index: Integer absolute InfoArea4;
-  InfoArea3Index: Integer absolute InfoArea3;
-  InfoArea4Word: Word absolute InfoArea4;
-  DownArea21Index: Integer absolute DownArea21;
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  InfoArea2View: TStr54 absolute InfoArea2;
-  InfoArea5Value: Byte absolute InfoArea5;
-  InfoArea2Value: Byte absolute InfoArea2;
-  WritArea120Value: Byte absolute WritArea120;
-  WritArea121Value: Byte absolute WritArea121;
-  SetuArea87Text: String absolute SetuArea87;
-  PbSeArea401Value: Byte absolute PbSeArea401;
-  BusySpinnerValue: Byte absolute BusySpinner;
-  WritArea47Value: Byte absolute WritArea47;
-  DialArea25Text: String absolute DialArea25;
-  InfoArea19View: TItems2 absolute InfoArea19;
-  InfoArea19View3: TItems4 absolute InfoArea19;
-  InfoArea19View2: TItems5 absolute InfoArea19;
-  WritArea120View: TItems absolute WritArea120;
-  WritArea121View: TItems absolute WritArea121;
-  StarArea15View: TItems absolute StarArea15;
-function InfoTextGetInfoText(Arg: Byte): Word;
-function InfoTextGetInfoText2(Arg: Word): Byte;
-function InfoTextGetInfoText3(Arg: Word): TStr30;
-function InfoTextGetInfoText4: Byte;
-function InfoTextGetInfoText5(Arg: Byte): TStr50;
-procedure ScanInfoText;
-procedure InfoTextUpdateInfoText7;
-procedure InfoTextUpdateInfoText8(Arg: Byte);
-procedure DispatchInfoText2(Arg: Byte);
-procedure InfoTextUpdateInfoText10;
-procedure InfoTextReadMenu;
-procedure WriteSend(Arg: String);
-procedure OpenTime;
+uses Imports;
+procedure InfoTextUpdateInfoText14;
 implementation
 
-{$F+}
-function InfoTextGetInfoText(Arg: Byte): Word;
-begin
-  case Arg of
-    1:
-      begin
-        InfoTextGetInfoText := 0;
-      end;
-    2:
-      begin
-        InfoTextGetInfoText := 437;
-      end;
-    3:
-      begin
-        InfoTextGetInfoText := 850;
-      end;
-    4:
-      begin
-        InfoTextGetInfoText := 857;
-      end;
-    5:
-      begin
-        InfoTextGetInfoText := 860;
-      end;
-    6:
-      begin
-        InfoTextGetInfoText := 863;
-      end;
-    7:
-      begin
-        InfoTextGetInfoText := 865;
-      end;
-  end;
-end;
-
-{$F+}
-function InfoTextGetInfoText2(Arg: Word): Byte;
+procedure InfoTextUpdateInfoText14;
 var
-  Temp: Byte;
-begin
-  InfoTextGetInfoText2 := 0;
-  for Temp := 1 to 7 do
-  begin
-    if InfoTextGetInfoText(Temp) = Arg then
-    begin
-      InfoTextGetInfoText2 := Temp;
-    end;
-  end;
-end;
-
-{$F+}
-function InfoTextGetInfoText3(Arg: Word): TStr30;
-var
-  Temp: Word;
-begin
-  if InfoTextGetInfoText2(PbSeArea4) <= 1 then
-  begin
-    Temp := 850;
-  end
-  else
-  begin
-    Temp := InfoTextGetInfoText(InfoTextGetInfoText2(PbSeArea4));
-  end;
-  case Arg of
-    0:
-      begin
-        InfoTextGetInfoText3 := StriMessGetStriMess(Temp, 3)+' Auto-detection';
-      end;
-    437:
-      begin
-        InfoTextGetInfoText3 := '437 United States';
-      end;
-    850:
-      begin
-        InfoTextGetInfoText3 := '850 Multilingual - Latin I';
-      end;
-    857:
-      begin
-        InfoTextGetInfoText3 := '857 Turkish';
-      end;
-    860:
-      begin
-        InfoTextGetInfoText3 := '860 Portuguese';
-      end;
-    863:
-      begin
-        InfoTextGetInfoText3 := '863 Canadian-French';
-      end;
-    865:
-      begin
-        InfoTextGetInfoText3 := '865 Nordic';
-      end;
-  end;
-end;
-
-{$F+}
-function InfoTextGetInfoText4: Byte;
-var
-  Temp: Byte;
-begin
-  case PbSeArea53 of
-    44, 353:
-      begin
-        Temp := 2;
-      end;
-    2, 33:
-      begin
-        Temp := 4;
-      end;
-    45:
-      begin
-        Temp := 5;
-      end;
-    358:
-      begin
-        Temp := 6;
-      end;
-    37, 49:
-      begin
-        Temp := 7;
-      end;
-    31:
-      begin
-        Temp := 8;
-      end;
-    39:
-      begin
-        Temp := 9;
-      end;
-    46:
-      begin
-        Temp := 12;
-      end;
-    47:
-      begin
-        Temp := 13;
-      end;
-    0:
-      begin
-        Temp := 14;
-      end;
-    34:
-      begin
-        Temp := 15;
-      end;
-  else
-    Temp := 1;
-  end;
-  InfoTextGetInfoText4 := Temp;
-end;
-
-{$F+}
-function InfoTextGetInfoText5(Arg: Byte): TStr50;
-begin
-  case Arg of
-    0:
-      begin
-        InfoTextGetInfoText5 := 'Auto-detection '+InfoTextGetInfoText5(InfoTextGetInfoText4);
-      end;
-    1:
-      begin
-        InfoTextGetInfoText5 := 'US';
-      end;
-    2:
-      begin
-        InfoTextGetInfoText5 := 'British';
-      end;
-    3:
-      begin
-        InfoTextGetInfoText5 := 'Flemish';
-      end;
-    4:
-      begin
-        InfoTextGetInfoText5 := 'French-Canadian';
-      end;
-    5:
-      begin
-        InfoTextGetInfoText5 := 'Danish';
-      end;
-    6:
-      begin
-        InfoTextGetInfoText5 := 'Finnish';
-      end;
-    7:
-      begin
-        InfoTextGetInfoText5 := 'German';
-      end;
-    8:
-      begin
-        InfoTextGetInfoText5 := 'Dutch';
-      end;
-    9:
-      begin
-        InfoTextGetInfoText5 := 'Italian';
-      end;
-    10:
-      begin
-        InfoTextGetInfoText5 := 'Swiss French';
-      end;
-    11:
-      begin
-        InfoTextGetInfoText5 := 'Swiss German';
-      end;
-    12:
-      begin
-        InfoTextGetInfoText5 := 'Swedish';
-      end;
-    13:
-      begin
-        InfoTextGetInfoText5 := 'Norwegian';
-      end;
-    14:
-      begin
-        InfoTextGetInfoText5 := 'French Belgian';
-      end;
-    15:
-      begin
-        InfoTextGetInfoText5 := 'Spanish';
-      end;
-  end;
-end;
-
-{$F+}
-procedure ScanInfoText;
-begin
-  WritArea38Count := 131074;
-  if ColoArea36 <> 0 then
-  begin
-    while WritArea38 < 41 do
-    begin
-      ColoSeleUpdateColoSele12(CentreCol - WritArea38, (ScreenRows - 1) shr 1 - SetuArea9, CentreCol + WritArea38, (
-  ScreenRows - 1) shr 1 + SetuArea9 + 1, Random(16), 219);
-      Inc(WritArea38, 2);
-      Inc(SetuArea9);
-      if (ScreenRows - 1) shr 1 < SetuArea9 then                      { Allow for the current screen height. }
-      begin
-        SetuArea9 := (ScreenRows - 1) shr 1;
-      end;
-      WaitMillis(1);
-    end;
-  end;
-end;
-
-{$F+}
-procedure InfoTextUpdateInfoText7;
-var
-  Temp: TByteArray2;
-  Value: Byte;
-  Total: Byte;
-  Value2: Byte absolute Temp;
-  Temp2: TItems absolute Total;
-begin
-  Total := 250;
-  Value := 250;
-  Value2 := 46;
-  ColoSeleUpdateColoSele22;
-  ScanInfoText;
-  CostArea99 := 14;
-  ColoSeleUpdateColoSele2;
-  RandSeed := 100;
-  for WritArea38 := 1 to (ScreenRows - 1) shl 3 do                    { Allow for the current screen height. }
-  begin
-    SetuArea9 := StriMessGetStriMess41(3);
-    if SetuArea9 < 2 then
-    begin
-      CostArea99 := 7;
-    end
-    else
-    begin
-      CostArea99 := 15;
-    end;
-    ColoSeleUpdateColoSele14(StriMessGetStriMess41(ScreenCols) + 1, StriMessGetStriMess41(ScreenRows) + 1, Chr(
-  Temp2[StriMessGetStriMess41(3)]));
-  end;
-  UpdateDosUti20(ScreenRows - 7);
-  if ColoArea = 0 then
-  begin
-    ColoSeleUpdateColoSele10(1, 1, ScreenCols, ScreenRows, 7);
-  end;
-  ColoSeleUpdateColoSele26(CentreCol - 20, 4, CentreCol + 19, 12, InfoArea7, 3, 1);
-  CostArea99 := InfoArea8;
-  ColoSeleUpdateColoSele14(CentreCol - 13, 6, StriMessGetStriMess37(('oV'#146#215#248'7@'#195#159#163'w'#185#9+
-#211'~[em'#240';'#218#152'!'#151#128'z'), 98190, -1161921180));
-  ColoSeleUpdateColoSele14(CentreCol - 4, 8, StriMessGetStriMess37(#159'W'#130#148#154'*F'#240, 85010, -1161940970));
-  ColoSeleUpdateColoSele14(CentreCol - 15, 10, StriMessGetStriMess37((#219#246#196#238'e'#11'!H'#176'q>'#222#177#155'^'+
-#132'='#0'@ Gy'#246#6'G $'#157#216#181), 42705, -1161922881));
-  UpdateDosUti28(100);
-  CostArea99 := 7;
-  ColoSeleUpdateColoSele2;
-end;
-
-{$F+}
-procedure InfoTextUpdateInfoText8(Arg: Byte);
-var
-  Total: Longint;
-  Value3: Byte;
-  Temp3: TByteArray3;
-  Value4: Byte;
-  Temp4: TByteArray187;
-  Temp5: TByteArray6;
-  Value5: Byte;
-  Temp6: TByteArray149;
-  Temp7: TFile;
-  Total2: Longint;
-  Temp8: TByteArray6;
-  Temp9: TByteArray4;
-  Temp10: TByteArray8;
-  Temp11: TByteArray620;
-  Temp12: TStr101;
-  Temp13: TByteArray176;
-  Temp14: TByteArray6;
-  Temp15: TByteArray80;
-  Temp16: TFile;
-  Total3: Longint;
-  Value6: Byte;
-  Temp17: TByteArray3;
-  Value7: Byte;
-  Temp18: TByteArray247;
-  Temp19: TFile;
-  Temp20: TStr51;
-  Temp21: TStr51;
-  Temp22: TStr51;
-  Value8: Byte;
-  Temp23: TFileB absolute Temp16;
-  Value9: Byte absolute Temp15;
-  Temp24: TFields6 absolute Temp8;
-  Value10: Byte absolute Temp14;
-  Value11: Byte absolute Temp8;
-  Value12: Byte absolute Temp9;
-  Value13: Byte absolute Temp13;
-  Value14: Byte absolute Temp10;
-  Temp25: TFields6 absolute Temp9;
-  Temp26: TFileB absolute Temp19;
-  Value15: Byte absolute Temp18;
-  Temp27: TFields7 absolute Temp18;
-  Total4: Longint absolute Temp17;
-  Temp28: TFields8 absolute Temp18;
-  Temp29: TFields9 absolute Temp18;
-  Value16: Byte absolute Temp22;
-  Temp30: TStr50 absolute Temp20;
-  Temp31: TFields10 absolute Temp13;
-  Value17: Byte absolute Temp20;
-  Temp32: TItems absolute Temp20;
-  Temp33: TStr50 absolute Temp21;
-  Temp34: TStr50 absolute Temp22;
-  TextBuf: String absolute Temp11;
-  Temp35: TFields11 absolute Temp11;
-  Temp36: TFileB absolute Temp7;
-  Value18: Byte absolute Temp6;
-  Total5: Longint absolute Temp3;
-  Num: Word absolute Temp4;
-  Temp37: TFields12 absolute Temp6;
-  Temp38: TFields13 absolute Temp6;
-  {$F+}
-  function InfoTextSetReset(InnerArg: String): String;
-  var
-    Value19: Byte absolute InnerArg;
-  begin
-    InfoTextSetReset := StriMessGetStriMess21(InnerArg, 11 - (Value19 + 1) shr 1);
-  end;
-
-begin
-  if InfoArea10 = 1 then
-  begin
-    ClosArea71 := 113;
-  end
-  else
-  begin
-    ClosArea71 := 112;
-  end;
-  CostArea99 := 7;
-  ColoSeleUpdateColoSele2;
-  ColoSeleUpdateColoSele12(1, 5, ScreenCols, ScreenRows - 2, 7, InfoArea18);
-  if (Arg <> 0) and (SetuArea7 = 187) then
-  begin
-    WritArea38 := ScreenCols - 48;                                    { Allow for the width of the current screen. }
-    ColoSeleUpdateColoSele26(WritArea38Value, 6, ScreenCols - 1, 11, CostArea20, 3, 1);
-    if InfoArea6<>'y' then
-    begin
-      ColoSeleUpdateColoSele16(WritArea38 + 31, 6, HostArea15, Chr(ModeArea6)+StriMessGetStriMess37(
-  #9']'#131#178#151']+'#25#199#29'Y'#205'%/', 13623,
--1161949350)+Chr(ModeArea5));
-      ColoSeleUpdateColoSele9(WritArea38 + 31, 6, CostArea20);
-      ColoSeleUpdateColoSele9(WritArea38 + 46, 6, CostArea20);
-    end
-    else
-    begin
-      ColoSeleUpdateColoSele16(WritArea38 + 25, 6, HostArea15, Chr(ModeArea6)+StriMessGetStriMess37(
-#235#135#189#145#180#247#175#240#25#135#221#190'~Ao'#198'Q3'#193'n', 33453, -1161946011)+Chr(ModeArea5));
-      ColoSeleUpdateColoSele9(WritArea38 + 25, 6, CostArea20);
-      ColoSeleUpdateColoSele9(WritArea38 + 46, 6, CostArea20);
-    end;
-    if SetuArea75 <> 0 then
-    begin
-      CostArea99 := CostArea21;
-    end
-    else
-    begin
-      CostArea99 := 8;
-    end;
-    ColoSeleUpdateColoSele14(WritArea38 + 1, 7, ' '+StriMessClearStriMess(StriMessGetStriMess9(StriMessGetStriMess17(Copy(
-  StartupGetStartup2(1, 0), 1, 44)), 22), 45));
-    ColoSeleUpdateColoSele14(WritArea38 + 1, 8, ' '+StriMessClearStriMess(StriMessGetStriMess9(StriMessGetStriMess17(Copy(
-  StartupGetStartup2(2, 0), 1, 44)), 22), 45));
-    ColoSeleUpdateColoSele14(WritArea38 + 1, 9, ' '+StriMessClearStriMess(StriMessGetStriMess9(StriMessGetStriMess17(Copy(
-  StartupGetStartup2(3, 0), 1, 44)), 22), 45));
-    ColoSeleUpdateColoSele14(WritArea38 + 1, 10, ' '+StriMessClearStriMess(StriMessGetStriMess9(StriMessGetStriMess17(
-  Copy(StartupGetStartup2(4, 0), 1, 44)), 22), 45));
-  end;
-  CostArea99 := 7;
-  if DownArea6Value = 0 then
-  begin
-    DownArea51 := #219#219#219#219#176;
-    ClosArea146View := '   '#219#176;
-    PbSeArea412 := ' '#219#219#219#176;
-    PbSeArea413 := '   '#219#176;
-    PbSeArea414 := #219#219#219#219#176;
-    WritArea41 := 99;
-    for SetuArea9Index := 1 to 5 do
-    begin
-      for WritArea38 := 1 to InfoArea19View[SetuArea9].v do
-      begin
-        WritArea41 := InfoArea19View3[SetuArea9][WritArea38] + WritArea41;
-      end;
-    end;
-    if WritArea41<>4050 then
-    begin
-      ReadTimeTermKeys;
-    end;
-    if SetuArea7 = 187 then
-    begin
-      DownArea21Word := ScreenCols - 11;                              { Allow for the width of the current screen. }
-    end
-    else
-    begin
-      DownArea21Word := ScreenCols - 6;
-    end;
-    for WritArea38Index := 1 to 5 do
-    begin
-      ColoSeleUpdateColoSele14(DownArea21Value, ScreenRows - 8 + WritArea38, StriMessGetStriMess13(
-  InfoArea19View2[WritArea38], [32], InfoArea18));
-    end;
-    if SetuArea7 = 187 then
-    begin
-      DownArea51 := #219#219#219#219#176;
-      ClosArea146View := #219#176' '#219#176;
-      PbSeArea412 := #219#219#219#219#176;
-      PbSeArea413 := #219#176;
-      PbSeArea414 := #219#176;
-      WritArea41 := 1265;
-      for SetuArea9Index := 1 to 5 do
-      begin
-        for WritArea38 := 1 to InfoArea19View[SetuArea9].v do
-        begin
-          WritArea41 := InfoArea19View3[SetuArea9][WritArea38] + WritArea41;
-        end;
-      end;
-      if WritArea41<>4981 then
-      begin
-        ReadTimeTermKeys;
-      end;
-      for WritArea38Index := 1 to 5 do
-      begin
-        ColoSeleUpdateColoSele14(ScreenCols - 5, ScreenRows - 8 + WritArea38, StriMessGetStriMess13(
-  InfoArea19View2[WritArea38], [32], InfoArea18));
-      end;
-    end
-    else if Arg <> 0 then
-    begin
-      { Associate the file with its DOS name. }
-      Assign(Temp16, PhonArea17+StriMessGetStriMess37(#182#217#190, 15300, -1161944563));
-      Reset(Temp16, 1001);
-      Read(Temp23, Value9);
-      Close(Temp16);
-      RandSeed := Temp24.v;
-      for WritArea38 := Ofs(Value10) to Ofs(Value11) do
-      begin
-        Mem[SSeg: WritArea38] := Mem[SSeg: WritArea38] xor Random(256);
-      end;
-      Total2 := -1;
-      for WritArea38 := Ofs(Value10) to Ofs(Value12) do
-      begin
-        Total2 := UpdateCrc32(Mem[SSeg: WritArea38], Total2);
-      end;
-      { Check the file operation. }
-      if (IOResult = 0) and (Value13 = 0) and (Value14 = 0) and (Total2=Temp25.v) then
-      begin
-        Assign(Temp19, PhonArea17+StriMessGetStriMess37(#220'j'#31, 21005, -1161944160));
-        Reset(Temp19, 256);
-        Read(Temp26, Value15);
-        Close(Temp19);
-        KeysArea22 := IOResult;
-        if KeysArea22 = 0 then
-        begin
-          RandSeed := Total3;
-          for WritArea38 := Ofs(Temp27.v) to Ofs(Value6) do
-          begin
-            Mem[SSeg: WritArea38] := Mem[SSeg: WritArea38] xor Random(256);
-          end;
-          Total2 := -1;
-          for WritArea38 := Ofs(Temp27.v) to Ofs(Value7) do
-          begin
-            Total2 := UpdateCrc32(Mem[SSeg: WritArea38], Total2);
-          end;
-          { Locate the text in the string. }
-          if (Total2<>Total4) or (Pos(StriMessGetStriMess17(Temp28.v), KeysArea4) = 0) then
-          begin
-            KeysArea22 := 1;
-          end;
-        end;
-        if KeysArea22 = 0 then
-        begin
-          ColoSeleUpdateColoSele12(2, ScreenRows - 19, 25, ScreenRows - 3, 112, 32);
-          LogCArea2Text := ClearStriMess(InfoArea, 22);
-          ColoSeleUpdateColoSele14(3, ScreenRows - 19, LogCArea2Text);
-          ColoSeleUpdateColoSele14(3, ScreenRows - 13, LogCArea2Text);
-          ColoSeleUpdateColoSele14(7, ScreenRows - 17, StriMessGetStriMess37(
-  #225#146#149#27#138')Y'#191#147#21#19#23'z'#13, 92250, -1161951712));
-          ColoSeleUpdateColoSele14(3, ScreenRows - 15, InfoTextSetReset(Temp29.v));
-        end
-        else
-        begin
-          ColoSeleUpdateColoSele12(2, ScreenRows - 11, 25, ScreenRows - 3, 112, 32);
-        end;
-        ColoSeleUpdateColoSele14(3, ScreenRows - 11, StriMessGetStriMess37((#188'e'#182'['#144#162#181'l'#226'0'#181+
-#239#190#211#240#171#141'~'#2#15#238#143), 34089, -1161928567));
-        Value16 := 0;
-        Temp30 := Temp31.v;
-        if Value17 > 22 then
-        begin
-          Value8 := 22;
-          while (Value8 > 1) and (Temp32[Value8] <> 32) do
-          begin
-            Dec(Value8);
-          end;
-          Temp33 := Copy(Temp20, Value8 + 1, 22);                     { Extract the required part of the string. }
-          Delete(Temp20, Value8, 50);
-          Temp34 := Temp12;
-        end
-        else
-        begin
-          Temp33 := Temp12;
-        end;
-        ColoSeleUpdateColoSele14(3, ScreenRows - 9, InfoTextSetReset(Temp20));
-        ColoSeleUpdateColoSele14(3, ScreenRows - 8, InfoTextSetReset(Temp21));
-        ColoSeleUpdateColoSele14(3, ScreenRows - 7, InfoTextSetReset(Temp22));
-        Value16 := 0;
-        Temp30 := TextBuf;
-        if Value17 > 22 then
-        begin
-          Value8 := 22;
-          while (Value8 > 1) and (Temp32[Value8] <> 32) do
-          begin
-            Dec(Value8);
-          end;
-          Temp33 := Copy(Temp20, Value8 + 1, 22);                     { Extract the required part of the string. }
-          Delete(Temp20, Value8, 50);
-          Temp34 := Temp35.v;
-        end
-        else
-        begin
-          Temp33 := Temp35.v;
-        end;
-        ColoSeleUpdateColoSele14(3, ScreenRows - 5, InfoTextSetReset(Temp20));
-        ColoSeleUpdateColoSele14(3, ScreenRows - 4, InfoTextSetReset(Temp21));
-        ColoSeleUpdateColoSele14(3, ScreenRows - 3, InfoTextSetReset(Temp22));
-      end;
-    end;
-  end
-  else if DownArea6Value = 1 then
-  begin
-    DownArea51 := (#219#219#176'   '#219#219#176' '#219+#219#219#219#219#219#176' '#219#219#219#219#176);
-    ClosArea146View := #219#219#176'   '#219#219#176'   '#219#219#176'   '#219#219#176;
-    PbSeArea412 := #219#219#176'   '#219#219#176'   '#219#219#176'   '#219#219#219#176;
-    PbSeArea413 := #219#219#176'   '#219#219#176'   '#219#219#176'   '#219#219#176;
-    PbSeArea414 := (#219#219#219#219#176' '#219#219#176'  '+' '#219#219#176'   '#219#219#219#219#176);
-    WritArea41 := 9494;
-    for SetuArea9Index := 1 to 5 do
-    begin
-      for WritArea38 := 1 to InfoArea19View[SetuArea9].v do
-      begin
-        WritArea41 := InfoArea19View3[SetuArea9][WritArea38] + WritArea41;
-      end;
-    end;
-    if WritArea41<>25431 then
-    begin
-      ReadTimeTermKeys;
-    end;
-    for WritArea38Index := 1 to 5 do
-    begin
-      ColoSeleUpdateColoSele14(ScreenCols - 23, ScreenRows - 8 + WritArea38, StriMessGetStriMess13(
-  InfoArea19View2[WritArea38], [32], InfoArea18));
-    end;
-    ColoSeleUpdateColoSele12(2, ScreenRows - 11, 25, ScreenRows - 3, 112, 32);
-    ColoSeleUpdateColoSele14(7, ScreenRows - 11, StriMessGetStriMess37(#156#12#225#234#127#173#137#227#167#153#237'!2A',
-  32703, -1161951712));
-    { Associate the file with its DOS name. }
-    Assign(Temp7, PhonArea17+StriMessGetStriMess37(#216'{Y', 41383, -1161942008));
-    Reset(Temp7, 352);
-    KeysArea22 := IOResult;
-    if KeysArea22 = 0 then
-    begin
-      Read(Temp36, Value18);
-      Read(Temp36, Value18);
-      Close(Temp7);
-      KeysArea22 := IOResult;
-      if KeysArea22 = 0 then
-      begin
-        RandSeed := Total;
-        for WritArea38 := Ofs(Value5) to Ofs(Value3) do
-        begin
-          Mem[SSeg: WritArea38] := Mem[SSeg: WritArea38] xor StriMessGetStriMess41(256);
-        end;
-        Total2 := -1;
-        for WritArea38 := Ofs(Value5) to Ofs(Value4) do
-        begin
-          Total2 := UpdateCrc32(Mem[SSeg: WritArea38], Total2);
-        end;
-        if (Total2<>Total5) or (PhonArea15Word <> Num) then
-        begin
-          KeysArea22 := 1;
-        end
-        else
-        begin
-          for WritArea38Index := 1 to 7 do
-          begin
-            ColoSeleUpdateColoSele14(11 - (Temp37.v[WritArea38].v + 1) shr 1 + 3, ScreenRows - 10 + WritArea38,
-Temp38.v[WritArea38]);
-          end;
-        end;
-      end;
-    end;
-    if KeysArea22 <> 0 then
-    begin
-      CostArea99 := 7;
-      ClearWindow;
-      {$I+}WriteLn(StriMessGetStriMess37((#133#244'A'#28'}'#24'Kt'#223'\'#208'^'#161'<4'+
-'V'#129#0#224#130#9#156'+'#251#243't'#214'=]'#1+#193'Hi'#239#245'b'#152'-'#226'5Mg'#139#186'\'+
-#185#210'/'#15#191#242'F'#240#173'8'#248#3'N'#136'$'#197), 92674, -1161913349));
-      ColoSeleUpdateColoSele21;
-      Halt;
-    end;
-    CostArea99 := 7;
-  end
-  else if DownArea6Value = 2 then
-  begin
-    DownArea51 := #219#219#219#219#176' '#219#176'  '#219#176#219#176' '#219#219#219#176;
-    ClosArea146View := #219#219#176#219#176' '#219#176'  '#219#176#219#176' '#219#176'  ';
-    PbSeArea412 := #219#219#219#219#176' '#219#176'  '#219#176#219#176' '#219#219#219#176;
-    PbSeArea413 := #219#219#176'   '#219#176'  '#219#176#219#176'   '#219#176;
-    PbSeArea414 := #219#219#176'   '#219#219#176' '#219#219#219#176' '#219#219#219#176;
-    WritArea41 := 3476;
-    for SetuArea9Index := 1 to 5 do
-    begin
-      for WritArea38 := 1 to InfoArea19View[SetuArea9].v do
-      begin
-        WritArea41 := InfoArea19View3[SetuArea9][WritArea38] + WritArea41;
-      end;
-    end;
-    if WritArea41<>18157 then
-    begin
-      ReadTimeTermKeys;
-    end;
-    for WritArea38Index := 1 to 5 do
-    begin
-      ColoSeleUpdateColoSele14(ScreenCols - 19, ScreenRows - 8 + WritArea38, StriMessGetStriMess13(
-  InfoArea19View2[WritArea38], [32], InfoArea18));
-    end;
-  end
-  else
-  begin
-    Halt;
-  end;
-  CostArea99 := InfoArea10;
-  ColoSeleUpdateColoSele13(1, ScreenRows - 1, InfoArea, ScreenCols);
-  if InfoArea10 < 6 then
-  begin
-    ColoSeleUpdateColoSele17(1, ScreenRows - 1, '^'+StriMessGetStriMess2(InfoArea10 + 10)+Chr(InfoArea)+'^'+
-  StriMessGetStriMess2(InfoArea10 + 2)+Chr(InfoArea)+'^'+StriMessGetStriMess2(
-InfoArea10 + 8)+Chr(InfoArea));
-    ColoSeleUpdateColoSele17(ScreenCols - 2, ScreenRows - 1, '^'+StriMessGetStriMess2(InfoArea10 + 8)+Chr(InfoArea)+'^'+
-  StriMessGetStriMess2(InfoArea10 + 2)+Chr(InfoArea)+'^'+
-StriMessGetStriMess2(InfoArea10 + 10)+Chr(InfoArea));
-  end;
-  ColoSeleUpdateColoSele26(1, 1, ScreenCols, 4, ClosArea71, 6, 1);
-  CostArea99 := ClosArea71;
-  if SetuArea7 = 187 then
-  begin
-    LogCArea2Text := StriMessGetStriMess37('s4'#176#172#182'>'#230'['#196#9'V'#16, 43985, -1161939719)+' ';
-  end
-  else if DownArea6Value = 1 then
-  begin
-    LogCArea2Text := StriMessGetStriMess37(#146#11'>'#11, 95323, -1161945068)+' ';
-  end
-  else if DownArea6Value = 2 then
-  begin
-    LogCArea2Text := StriMessGetStriMess37(#8'wx'#16#161, 82110, -1161944792)+' ';
-  end
-  else
-  begin
-    LogCArea2 := 0;
-  end;
-  LogCArea2Text := StriMessGetStriMess37('s'#16#166'8]'#163#196'@'#156#203, 80030, -1161937537)+LogCArea2Text+
-  StriMessGetStriMess37((
-#196#206#146'<'#1#213'Br'#212#199'2'#248'6P'#21'm'#199'"'#227+
-#254'M8'#29#153#159#193#179'u}'#249#197#176'l'#225#19'.'#180#142#134), 40952, -1161931107)+PhonArea14;
-  ColoSeleUpdateColoSele14(CentreCol - LogCArea2 shr 1 + 1, 2, LogCArea2Text);
-  ColoSeleUpdateColoSele14(CentreCol - 35, 3, StriMessGetStriMess37((
-  #16#27#184'e'#179#167'&'#175'/'#197#201#243'w>'#167#234'<'#224+
-' '#172#224#232'v'#228#8#162'&'#167#152#16'D'#147#128#232#137#223+#253#146'5k>'''#165'c"WWs'#201'GL'#247#231#222+
-#181'6'#30'5'#215#30#177'@'#23#139#8'g'#214#132#169#252'w'#250), 49492, -1161889263));
-end;
-
-{$F+}
-procedure DispatchInfoText2(Arg: Byte);
-var
-  Value20: Byte;
   Temp: TByteArray1;
-begin
-  Value20 := 0;
-  case Arg of
-    1:
-      begin
-        InfoArea7 := 25;
-        InfoArea8 := 23;
-        ScrArea30 := 30;
-        WritArea97 := 23;
-        InfoArea9 := 31;
-        CostArea20 := 11;
-        InfoArea10 := 1;
-        HostArea15 := 30;
-        CostArea21 := 7;
-        CostArea22 := 3;
-        ModeArea44 := 14;
-        SetuArea17 := 11;
-        CostArea23 := 113;
-        InfoArea11 := 23;
-        InfoArea12 := 7;
-        InfoArea13 := 79;
-        InfoArea14 := 48;
-        InfoArea15 := 59;
-        InfoArea16 := 113;
-        InfoArea17 := 112;
-      end;
-    2:
-      begin
-        InfoArea7 := 48;
-        InfoArea8 := 59;
-        ScrArea30 := 62;
-        WritArea97 := 48;
-        InfoArea9 := 62;
-        CostArea20 := 10;
-        InfoArea10 := 4;
-        HostArea15 := 30;
-        CostArea21 := 7;
-        CostArea22 := 3;
-        ModeArea44 := 14;
-        SetuArea17 := 11;
-        CostArea23 := 112;
-        InfoArea11 := 3;
-        InfoArea12 := 48;
-        InfoArea13 := 32;
-        InfoArea14 := 48;
-        InfoArea15 := 59;
-        InfoArea16 := 112;
-        InfoArea17 := 48;
-      end;
-    3:
-      begin
-        InfoArea7 := 59;
-        InfoArea8 := 62;
-        ScrArea30 := 63;
-        WritArea97 := 112;
-        InfoArea9 := 127;
-        CostArea20 := 48;
-        InfoArea10 := 59;
-        HostArea15 := 62;
-        CostArea21 := 63;
-        CostArea22 := 59;
-        ModeArea44 := 62;
-        SetuArea17 := 14;
-        CostArea23 := 112;
-        InfoArea11 := 27;
-        InfoArea12 := 7;
-        InfoArea13 := 112;
-        InfoArea14 := 27;
-        InfoArea15 := 30;
-        InfoArea16 := 14;
-        InfoArea17 := 2;
-      end;
-    4:
-      begin
-        InfoArea7 := 25;
-        InfoArea8 := 30;
-        ScrArea30 := 31;
-        WritArea97 := 23;
-        InfoArea9 := 31;
-        CostArea20 := 30;
-        InfoArea10 := 27;
-        HostArea15 := 30;
-        CostArea21 := 31;
-        CostArea22 := 27;
-        ModeArea44 := 30;
-        SetuArea17 := 31;
-        CostArea23 := 113;
-        InfoArea11 := 7;
-        InfoArea12 := 112;
-        InfoArea13 := 48;
-        InfoArea14 := 48;
-        InfoArea15 := 62;
-        InfoArea16 := 79;
-        InfoArea17 := 23;
-      end;
-    5:
-      begin
-        InfoArea7 := 25;
-        InfoArea8 := 30;
-        ScrArea30 := 23;
-        WritArea97 := 78;
-        InfoArea9 := 79;
-        CostArea20 := 31;
-        InfoArea10 := 27;
-        HostArea15 := 31;
-        CostArea21 := 30;
-        CostArea22 := 31;
-        ModeArea44 := 31;
-        SetuArea17 := 31;
-        CostArea23 := 79;
-        InfoArea11 := 31;
-        InfoArea12 := 30;
-        InfoArea13 := 79;
-        InfoArea14 := 30;
-        InfoArea15 := 31;
-        InfoArea16 := 79;
-        InfoArea17 := 23;
-      end;
-    6:
-      begin
-        InfoArea7 := 112;
-        InfoArea8 := 127;
-        ScrArea30 := 116;
-        WritArea97 := 48;
-        InfoArea9 := 79;
-        CostArea20 := 112;
-        InfoArea10 := 123;
-        HostArea15 := 15;
-        CostArea21 := 112;
-        CostArea22 := 127;
-        ModeArea44 := 116;
-        SetuArea17 := 15;
-        CostArea23 := 15;
-        InfoArea11 := 23;
-        InfoArea12 := 30;
-        InfoArea13 := 15;
-        InfoArea14 := 112;
-        InfoArea15 := 113;
-        InfoArea16 := 79;
-        InfoArea17 := 23;
-      end;
-    7:
-      begin
-        InfoArea7 := 7;
-        InfoArea8 := 15;
-        ScrArea30 := 7;
-        WritArea97 := 112;
-        InfoArea9 := 15;
-        CostArea20 := 15;
-        InfoArea10 := 7;
-        HostArea15 := 112;
-        CostArea21 := 7;
-        CostArea22 := 15;
-        ModeArea44 := 112;
-        SetuArea17 := 112;
-        CostArea23 := 112;
-        InfoArea11 := 7;
-        InfoArea12 := 15;
-        InfoArea13 := 112;
-        InfoArea14 := 112;
-        InfoArea15 := 15;
-        InfoArea16 := 15;
-        InfoArea17 := 112;
-      end;
-    8:
-      begin
-        InfoArea7 := 112;
-        InfoArea8 := 127;
-        ScrArea30 := 112;
-        WritArea97 := 112;
-        InfoArea9 := 127;
-        CostArea20 := 112;
-        InfoArea10 := 112;
-        HostArea15 := 15;
-        CostArea21 := 112;
-        CostArea22 := 127;
-        ModeArea44 := 127;
-        SetuArea17 := 112;
-        CostArea23 := 15;
-        InfoArea11 := 7;
-        InfoArea12 := 15;
-        InfoArea13 := 112;
-        InfoArea14 := 112;
-        InfoArea15 := 127;
-        InfoArea16 := 15;
-        InfoArea17 := 112;
-      end;
-    9:
-      begin
-        InfoArea7 := 93;
-        InfoArea8 := 94;
-        ScrArea30 := 95;
-        WritArea97 := 76;
-        InfoArea9 := 78;
-        CostArea20 := 42;
-        InfoArea10 := 8;
-        HostArea15 := 47;
-        CostArea21 := 32;
-        CostArea22 := 42;
-        ModeArea44 := 46;
-        SetuArea17 := 11;
-        CostArea23 := 79;
-        InfoArea11 := 112;
-        InfoArea12 := 7;
-        InfoArea13 := 48;
-        InfoArea14 := 19;
-        InfoArea15 := 27;
-        InfoArea16 := 46;
-        InfoArea17 := 71;
-      end;
-    10:
-      begin
-        InfoArea7 := 80;
-        InfoArea8 := 93;
-        ScrArea30 := 95;
-        WritArea97 := 93;
-        InfoArea9 := 94;
-        CostArea20 := 87;
-        InfoArea10 := 8;
-        HostArea15 := 92;
-        CostArea21 := 80;
-        CostArea22 := 94;
-        ModeArea44 := 92;
-        SetuArea17 := 80;
-        CostArea23 := 71;
-        InfoArea11 := 87;
-        InfoArea12 := 80;
-        InfoArea13 := 71;
-        InfoArea14 := 93;
-        InfoArea15 := 92;
-        InfoArea16 := 92;
-        InfoArea17 := 93;
-      end;
-    11:
-      begin
-        Value20 := 1;
-        InfoArea7 := 176;
-        InfoArea8 := 185;
-        ScrArea30 := 177;
-        WritArea97 := 159;
-        InfoArea9 := 155;
-        CostArea20 := 155;
-        InfoArea10 := 1;
-        HostArea15 := 155;
-        CostArea21 := 159;
-        CostArea22 := 155;
-        ModeArea44 := 158;
-        SetuArea17 := 11;
-        CostArea23 := 207;
-        InfoArea11 := 159;
-        InfoArea12 := 240;
-        InfoArea13 := 224;
-        InfoArea14 := 135;
-        InfoArea15 := 142;
-        InfoArea16 := 113;
-        InfoArea17 := 112;
-      end;
-    12:
-      begin
-        Value20 := 1;
-        InfoArea7 := 241;
-        InfoArea8 := 240;
-        ScrArea30 := 252;
-        WritArea97 := 159;
-        InfoArea9 := 155;
-        CostArea20 := 185;
-        InfoArea10 := 1;
-        HostArea15 := 185;
-        CostArea21 := 176;
-        CostArea22 := 188;
-        ModeArea44 := 185;
-        SetuArea17 := 11;
-        CostArea23 := 159;
-        InfoArea11 := 159;
-        InfoArea12 := 240;
-        InfoArea13 := 224;
-        InfoArea14 := 135;
-        InfoArea15 := 142;
-        InfoArea16 := 135;
-        InfoArea17 := 143;
-      end;
-    13:
-      begin
-        Value20 := 1;
-        InfoArea7 := 241;
-        InfoArea8 := 240;
-        ScrArea30 := 252;
-        WritArea97 := 241;
-        InfoArea9 := 252;
-        CostArea20 := 135;
-        InfoArea10 := 1;
-        HostArea15 := 142;
-        CostArea21 := 135;
-        CostArea22 := 143;
-        ModeArea44 := 142;
-        SetuArea17 := 11;
-        CostArea23 := 159;
-        InfoArea11 := 139;
-        InfoArea12 := 240;
-        InfoArea13 := 159;
-        InfoArea14 := 135;
-        InfoArea15 := 142;
-        InfoArea16 := 159;
-        InfoArea17 := 176;
-      end;
-    14:
-      begin
-        InfoArea7 := 7;
-        InfoArea8 := 7;
-        ScrArea30 := 15;
-        WritArea97 := 112;
-        InfoArea9 := 112;
-        CostArea20 := 7;
-        InfoArea10 := 7;
-        HostArea15 := 112;
-        CostArea21 := 7;
-        CostArea22 := 7;
-        ModeArea44 := 7;
-        SetuArea17 := 112;
-        CostArea23 := 15;
-        InfoArea11 := 7;
-        InfoArea12 := 15;
-        InfoArea13 := 112;
-        InfoArea14 := 112;
-        InfoArea15 := 112;
-        InfoArea16 := 15;
-        InfoArea17 := 7;
-      end;
-  end;
-  HostArea27 := Value20;
-end;
+  Temp2: TByteArray9;
+  Temp3: TByteArray220;
+  Temp4: TByteArray102;
+  Temp5: TByteArray582;
+  Value: byte;
+  Value2: byte;
+  Temp6: TByteArray6;
+  Temp7: TByteArray80;
+  Temp8: TByteArray128;
+  Temp9: TByteArray1;
+  Temp10: TStr20;
+  Temp11: TByteArray6;
+  Temp12: TStr51;
+  Temp13: TStr45;
+  Temp14: TStr5;
+  Temp15: TByteArray1;
+  Temp16: TStr2;
+  Temp17: TStr79;
+  Value3: byte;
+  Flag: boolean;
+  Value4: byte;
+  Temp18: TStr2 absolute Temp11;
+  Temp19: TFields8 absolute Temp11;
+  Value5: byte absolute Temp14;
+  Value6: byte absolute Temp11;
+  Temp20: TFields33 absolute Temp11;
+  Temp21: TFields3 absolute Temp8;
+  Temp22: TByteArray80 absolute Temp7;
+  Temp23: TFields45 absolute Temp8;
+  Temp24: TFields34 absolute Temp2;
+  Temp25: TFields35 absolute Temp2;
+  Temp26: TFields36 absolute Temp2;
+  Temp27: TFields37 absolute Temp5;
+  Temp28: TStr101 absolute Temp4;
+  Temp29: TFields38 absolute Temp4;
+  Temp30: TStr219 absolute Temp3;
+  Temp31: TFields38 absolute Temp3;
+  Value7: byte absolute Temp12;
+  Temp32: TFields39 absolute Temp5;
+  Temp33: TStr50 absolute Temp4;
+  Temp34: TFields40 absolute Temp4;
+  Temp35: TStr50 absolute Temp3;
+  Temp36: TFields40 absolute Temp3;
+  Temp37: TFields41 absolute Temp3;
+  Temp38: TFields42 absolute Temp3;
+  Value8: byte absolute Temp10;
+  Temp39: TFields43 absolute Temp10;
+  Temp40: TStr50 absolute Temp12;
+  Temp41: TFields44 absolute Temp5;
+  Value9: byte absolute Temp4;
+  Temp42: TFields41 absolute Temp4;
+  Value10: byte absolute Temp3;
+  Temp43: TByteArray1001 absolute Temp7;
 
-{$F+}
-procedure InfoTextUpdateInfoText10;
-var
-  Dispatch19: TStr79;
-  Temp39: TStr79;
-  Value21: Byte;
-  Value22: Byte;
-  Temp40: Boolean absolute Value22;
-  Temp41: Boolean absolute Value21;
-  Value23: Byte absolute Dispatch19;
-  Value24: Byte absolute Temp39;
-  {$F+}
-  procedure InfoTextUpdateInfoText9;
-  begin
-    if Value22 <> 0 then
-    begin
-      if SetuArea9 shl 4 + WritArea38 = WritArea120View[SetuArea9 shl 4 + WritArea38] then
-      begin
-        CostArea99 := CostArea22;
-      end
-      else
-      begin
-        CostArea99 := CostArea21;
-      end;
-      if Value21 <> 0 then
-      begin
-        ColoSeleUpdateColoSele14(WritArea38 shl 2 + 2, SetuArea9 + 4, ' '+Chr(WritArea120View[SetuArea9 shl 4 +
-  WritArea38])+' ');
-      end
-      else
-      begin
-        ColoSeleUpdateColoSele14(WritArea38 shl 2 + 2, SetuArea9 + 4, StriMessGetStriMess(WritArea120View[SetuArea9 shl 4
-  + WritArea38], 3)+' ');
-      end;
-    end
-    else
-    begin
-      if SetuArea9 shl 4 + WritArea38 = WritArea121View[SetuArea9 shl 4 + WritArea38] then
-      begin
-        CostArea99 := CostArea22;
-      end
-      else
-      begin
-        CostArea99 := CostArea21;
-      end;
-      if Value21 <> 0 then
-      begin
-        ColoSeleUpdateColoSele14(WritArea38 shl 2 + 2, SetuArea9 + 4, ' '+Chr(WritArea121View[SetuArea9 shl 4 +
-  WritArea38])+' ');
-      end
-      else
-      begin
-        ColoSeleUpdateColoSele14(WritArea38 shl 2 + 2, SetuArea9 + 4, StriMessGetStriMess(WritArea121View[SetuArea9 shl 4
-  + WritArea38], 3)+' ');
-      end;
-    end;
-  end;
-
-  {$F+}
-  procedure UpdateTable;
-  begin
-    CostArea99 := CostArea22;
-    ColoSeleUpdateColoSele14(13, 1, StriMessClearStriMess(InfoArea5, 8));
-    CostArea99 := CostArea22;
-    ColoSeleUpdateColoSele14(13, 1, StriMessClearStriMess(InfoArea5, 8));
-    ColoSeleUpdateColoSele14(13, 2, StriMessClearStriMess(InfoArea2, 53));
-    CostArea99 := ModeArea44;
-    if Value22 <> 0 then
-    begin
-      ColoSeleUpdateColoSele14(47, 3, '( Incoming table )');
-    end
-    else
-    begin
-      ColoSeleUpdateColoSele14(47, 3, '( Outgoing table )');
-    end;
-    for SetuArea9Index := 0 to 15 do
-    begin
-      for WritArea38Index := 0 to 15 do
-      begin
-        InfoTextUpdateInfoText9;
-      end;
-    end;
-  end;
-
-  {$F+}
-  procedure InfoTextWriteFile;
+  procedure InfoTextWriteWrite2;
+  label Branch, Branch2, Branch3;
   var
-    Num2: Word;
-    Num3: Word;
+    Addr: pointer;
+    Value11: byte;
+    Temp44: TByteArray131;
+    Total: longint;
+    Total2: longint;
+    Num: word;
+    Total3: longint;
+    Total4: longint;
+    Temp45: TByteArray516;
+    Num2: word;
+    Num3: word;
+    Num4: word;
+    Total5: longint;
+    Value12: byte absolute Temp44;
+    Temp46: TFields absolute Temp44;
+    Temp47: TFields2 absolute Num2;
+    Temp48: TFields4 absolute Temp44;
+
   begin
-    if (TermKeysGetTermKeys18(Value23, ' File to convert ', 0) <> 0) and (TermScrGetTermScr(Value23, 46, 1, 1) <> 0) and (
-  TermKeysGetTermKeys18(Value24,
-' Output to which file ', 0) <> 0) then
+    WriteColourAt(13, 25, char(15), '    ');                          { Display the text with its screen attribute. }
+    UserArea76 := chr(112);
+    write(StdOutput, #13' Receiving PROFESSIONAL keyfile'#13#10' ');
+    getmem(Addr, 8192);
+    fillchar(PByte(Addr)^, 8192, 0);
+    Value11 := 0;
+    Value12 := 0;
+Branch:
+    Num2 := 0;
+    StartClock(2);
+    fillchar(Num, 6, 0);                                              { Initialise the work area. }
+    repeat
+      if CompArea5(EngArea8)<>0 then begin
+        CompArea4(EngArea8, Temp46.f);
+        char(mem[sseg: ofs(Num)+Num2]) := Temp46.f;
+        inc(Num2);
+      end;
+    until (Num2=6) or ((ElapsedSecs(2)>15) or not GetApCom3(longint(EngArea8)));
+    Total := -1;
+    for Num2 := 0 to 1 do begin
+      Total := UpdateCrc32(ord(char(mem[sseg: ofs(Num)+Num2])), Total);
+    end;
+    if Total<>Total2 then begin
+      if Value12>5 then begin
+        inc(Value12);
+        writeln(StdOutput, ' Too many retries');                      { Finish the output line. }
+        goto Branch3;
+      end;
+      write(StdOutput, #13#10' CRC error in header, retrying'#13#10' ');
+      if TaskArea>=2 then begin
+        write(StdOutput, 'Exit multitasker and retry'#13#10' ');
+      end;
+      FaxCArea30(EngArea8, 83);
+      WaitTicks(100);
+      FlushInBuffer(longint(EngArea8));
+      goto Branch;
+    end;
+    FaxCArea30(EngArea8, 81);
+    Value11 := 0;
+Branch2:
+    repeat
+      StartClock(2);                                                  { Mark the start of the interval. }
+      fillchar(Temp45, 516, 0);
+      Num3 := Value11*512+1;
+      Num4 := 512;
+      if Num3+Num4>Num then begin
+        Num4 := Num-Num3+1;
+      end;
+      write(StdOutput, chr(219));
+      Num2 := 0;
+      repeat
+        if CompArea5(EngArea8)<>0 then begin
+          CompArea4(EngArea8, Temp46.f);
+          inc(Num2);
+          Temp47.f[Num2] := Temp46.f;
+        end;
+      until (Num4+4=Num2) or ((ElapsedSecs(2)>30) or not GetApCom3(longint(EngArea8)));
+      if ElapsedSecs(2)>30 then begin
+        FaxCArea30(EngArea8, 126);
+        goto Branch2;
+      end;
+      if not GetApCom3(longint(EngArea8)) then begin
+        { Finish the output line. }
+        writeln(StdOutput, #13#10#10' Carrier lost, check modem config. and disable diskcaches before retrying!');
+        writeln(StdOutput, ' Your card will not be debited.');
+        goto Branch3;
+      end;
+      Total := -1;
+      for Num2 := 1 to Num4 do begin
+        Total := UpdateCrc32(ord(Temp47.f[Num2]), Total);
+      end;
+      move(Temp47.f[Num4+1], Total5, 4);
+      if Total<>Total5 then begin
+        { Send the next part of the output. }
+        write(StdOutput, #13#10' Error in block, retrying...'#13#10' ');
+        if TaskArea>=2 then begin
+          write(StdOutput, 'Exit multitasker and retry'#13#10' ');
+        end;
+        FaxCArea30(EngArea8, 126);
+        WaitTicks(100);
+        FlushInBuffer(longint(EngArea8));
+        goto Branch2;
+      end;
+      move(Temp45, PItems(Addr)^[Value11*512+1], Num4);
+      inc(Value11);
+      FaxCArea30(EngArea8, 88);
+    until Value11>Num div 512;
+    Value12 := 0;
+    Num2 := 0;
+    StartClock(2);                                                    { Mark the start of the interval. }
+    fillchar(Total4, 8, 0);
+    repeat
+      if CompArea5(EngArea8)<>0 then begin
+        CompArea4(EngArea8, Temp46.f);
+        char(mem[sseg: ofs(Total4)+Num2]) := Temp46.f;
+        inc(Num2);
+      end;
+    until (Num2=8) or ((ElapsedSecs(2)>10) or not GetApCom3(longint(EngArea8)));
+    Total := -1;
+    for Num2 := 0 to 3 do begin
+      Total := UpdateCrc32(ord(char(mem[sseg: ofs(Total4)+Num2])), Total);
+    end;
+    if Total<>Total3 then begin
+      inc(Value12);
+      if Value12>7 then begin
+        writeln(StdOutput, ' Error receiving, aborting');             { Finish the output line. }
+        goto Branch3;
+      end;
+      FaxCArea30(EngArea8, 89);
+      WaitTicks(50);
+      goto Branch;
+    end;
+    FaxCArea30(EngArea8, 69);
+    StrUArea2 := Total4;
+    for Num2 := 1 to Num do begin
+      PItems(Addr)^[Num2] := PItems(Addr)^[Num2] xor random(256);
+    end;
+    writeln(StdOutput, #13#10' Received keyfile succesfully');        { Finish the output line. }
+    Value3 := 1;
+    assign(Temp48.f, InfoArea5+GetStrUtil14('4Á;≈'#22'Kdπò'#26#14'ê', 24542, -1161939065));
+    rewrite(Temp48.f, 1);
+    blockwrite(Temp48.f, PByte(Addr)^, Num, Num2);
+    close(Temp48.f);
+    NodeArea8 := ioresult;
+    assign(Temp48.f, StarArea19+GetStrUtil14('4Á;≈'#22'Kdπò'#26#14'ê', 24542, -1161939065));
+    rewrite(Temp48.f, 1);
+    blockwrite(Temp48.f, PByte(Addr)^, Num, Num2);
+    close(Temp48.f);                                                  { Release the file handle. }
+    NodeArea8 := ioresult;
+Branch3:
+    freemem(Addr, 8192);
+  end;
+
+
+  procedure InfoTextSetKey;
+  var
+    Addr: pointer;
+    Temp49: TByteArray128;
+    Num5: word;
+    Temp50: TFields3 absolute Temp49;
+
+  begin
+    getmem(Addr, 8192);                                               { Allocate the work area. }
+    assign(Temp50, StarArea19+GetStrUtil14('4Á;≈'#22'Kdπò'#26#14'ê', 24542, -1161939065));
+    reset(Temp50, 1);
+    blockread(Temp50, PByte(Addr)^, 8192, Num5);
+    close(Temp50);
+    NodeArea8 := ioresult;
+    CallArea4 := ord(ShowDialogs2('Insert a blank formatted floppy for backup purposes', 'Copy TERMINAT.KEY to A:',
+    'Copy TERMINAT.KEY to B:', 'Make backup of TERMINAT.KEY later', 3, 1));
+    if CallArea4<>3 then begin
+      if CallArea4=1 then begin
+        PbFiArea2 := 'A';
+      end else begin
+        PbFiArea2 := 'B';
+      end;
+      assign(Temp50, PbFiArea2+':\TERMINAT.KEY');                     { Associate the file with its DOS name. }
+      FidoArea18 := false;
+      repeat
+        rewrite(Temp50, 1);
+        blockwrite(Temp50, PByte(Addr)^, Num5, CallArea4);
+        close(Temp50);
+        FindFirst(PbFiArea2+':\TERMINAT.KEY', 32, PbSeArea408);
+        if (ioresult<>0) or ((DosStatus<>0) or (CallArea4<>NodeArea16)) then begin
+          FidoArea18 := not ConfirmChoice('Disk error, try again ?', 1, 1);
+        end else begin
+          FidoArea18 := true;
+        end;
+      until FidoArea18;
+    end else begin
+      TermKeysUpdateTermKeys20('PLEASE REMEMBER TO MAKE THE BACKUP AT ONCE', 50, 1);
+      while not ConfirmChoice('WILL YOU MAKE THE BACKUP OF TERMINAT.KEY NOW ?', 0, 0) do begin
+        TermKeysUpdateTermKeys19('PLEASE YOU MUST REALLY SAVE YOUR INVESTMENT!', 1);
+      end;
+    end;
+    freemem(Addr, 8192);                                              { Return the work area to the heap. }
+  end;
+
+
+  procedure InfoTextSetReset2;
+  var
+    Temp51: TByteArray256;
+    Num6: word;
+    Temp52: TStr13;
+    Temp53: TByteArray30;
+    Temp54: string;
+    Value13: byte;
+    Temp55: text absolute Temp51;
+    Value14: byte absolute Temp54;
+    Temp56: TByteArray256 absolute Temp54;
+
+  begin
+    InfoArea := 0;
+    { Associate the file with its DOS name. }
+    assign(Temp55, GetStrUtil14(#31'áEIÕN˚–ú'#16'`¢à', 17026, -1161939454));
+    reset(Temp55);
+    Num6 := ioresult;
+    if Num6<>0 then begin
+      FindFirst(GetStrUtil14('’(Z”$N'#31'v≥&‘', 25811, -1161937659), 32, Temp53);
+      if DosStatus=0 then begin
+        assign(Temp55, 'C:\'+Temp52);
+        reset(Temp55);
+        Num6 := ioresult;
+      end;
+      if Num6<>0 then begin
+        { Associate the file with its DOS name. }
+        assign(Temp55, GetStrUtil14('™øÒGVÁÛ∞Õö™'#29#17'∑R', 55943, -1161950770));
+        reset(Temp55);
+        Num6 := ioresult;
+      end;
+    end;
+    if Num6=0 then begin
+      InfoArea := -1;
+      while not eof(Temp55) do begin
+        readln(Temp55, Temp54);
+        for Value13 := 1 to Value14 do begin
+          InfoArea := UpdateCrc32(Temp56[Value13], InfoArea);
+        end;
+      end;
+      close(Temp55);                                                  { Release the file handle. }
+      Num6 := ioresult;
+    end;
+  end;
+
+
+  procedure InfoTextWriteWrite3(Arg14: TByteArray1001);
+  label Branch4, Branch5, Branch6, Branch7;
+  var
+    ArgView: TFields5 absolute Arg14;
+    ArgView2: TFields6 absolute Arg14;
+    ArgView3: TFields7 absolute Arg14;
+    ArgView4: TFields9 absolute Arg14;
+    ArgView5: TFields10 absolute Arg14;
+    ArgView6: TFields11 absolute Arg14;
+    ArgView7: TFields12 absolute Arg14;
+    ArgView8: TFields13 absolute Arg14;
+    ArgView9: TFields14 absolute Arg14;
+    ArgView10: TFields15 absolute Arg14;
+    ArgView11: TFields16 absolute Arg14;
+    ArgView12: TFields17 absolute Arg14;
+    ArgView13: TFields18 absolute Arg14;
+    ArgView14: TFields19 absolute Arg14;
+    ArgView15: TFields20 absolute Arg14;
+    ArgView16: TFields21 absolute Arg14;
+    ArgView17: TFields22 absolute Arg14;
+    ArgView18: TFields23 absolute Arg14;
+    ArgView19: TFields24 absolute Arg14;
+    ArgView20: TFields25 absolute Arg14;
+    ArgView21: TFields26 absolute Arg14;
+    ArgView22: TFields27 absolute Arg14;
+
+  begin
+    UserArea76 := chr(112);
+    StartClock(2);                                                    { Mark the start of the interval. }
+    while ElapsedSecs(2)<3 do begin
+      if TermEngGetTermEng9(InfoArea4) then begin
+        write(StdOutput, InfoArea4);
+      end;
+    end;
+    StartClock(2);
+    TermEngClearBuffer;
+    while (pos(#12'*RRI*'#13, HostLine)=0) and ((ElapsedSecs(2)<15) and ((LastKey<>27) and GetApCom3(longint(
+  EngArea8)))) do
     begin
-      Assign(ImpoArea17, Dispatch19);                                 { Associate the file with its DOS name. }
-      {$I-}Reset(ImpoArea17, 1);
-      if IOResult = 0 then
-      begin
-        Assign(ClosArea145, Temp39);
-        Rewrite(ClosArea145, 1);
-        if IOResult = 0 then
-        begin
-          repeat
-            BlockRead(ImpoArea17, SetuArea110Value, 4096, Num2);
-            if Value22 <> 0 then
-            begin
-              for WritArea38 := 1 to Num2 do
-              begin
-                StarArea15View[WritArea38] := WritArea120View[StarArea15View[WritArea38]];
-              end;
-            end
-            else
-            begin
-              for WritArea38 := 1 to Num2 do
-              begin
-                StarArea15View[WritArea38] := WritArea121View[StarArea15View[WritArea38]];
+      if GetScreSave then begin
+        LastKey := ScreSaveGetScreSave;                               { Check the keyboard input. }
+      end;
+      if TermEngGetTermEng9(InfoArea4) then begin
+        write(StdOutput, InfoArea4);
+      end else begin
+        FaxCArea30(EngArea8, 42);
+        WaitTicks(50);
+      end;
+      if ElapsedSecs(2)>2 then begin
+        WriteColourAt(13, 25, char(15), NumberField(15-ElapsedSecs(2), 4));
+      end;
+      UserArea76 := chr(112);
+    end;
+    if pos(#12'*RRI*'#13, HostLine)=0 then begin                     { Locate the text in the string. }
+      writeln(StdOutput, ' An error occured in the transfer, you were not charged for anything');
+    end else begin
+      ArgView.f := PbSeArea57;
+      ArgView2.f := Temp12;
+      ArgView3.f := Temp10;
+      ArgView4.f := Temp18+Temp19.f;
+      ArgView5.f := StarArea12;
+      ArgView6.f := KeysArea37;
+      ArgView7.f := DosVersion;
+      ArgView8.f := FidoArea15;
+      ArgView9.f := PbSeArea7;
+      ArgView10.f := InfoArea;
+      ArgView11.f := PbSeArea355;
+      ArgView12.f := PbSeArea356;
+      ArgView13.f := ScrArea5+1;
+      ArgView14.f := TaskArea;
+      ArgView15.f := TaskArea2;
+      if ArgView13.f>25 then begin
+        ArgView13.f := 0;
+      end;
+      ArgView16.f := StarArea13;
+      ArgView17.f := MenuFmtGetMenuFmt7;
+      ArgView18.f := UserArea48;
+      randomize;
+      ArgView19.f := random(30000);
+      ArgView20.f := -1;
+      for CallArea4 := ofs(ArgView8.f) to ofs(ArgView21.f) do begin
+        ArgView20.f := UpdateCrc32(ord(char(mem[sseg: CallArea4])), ArgView20.f);
+      end;
+      StrUArea2 := ArgView19.f;
+      for CallArea4 := ofs(ArgView8.f) to ofs(ArgView22.f) do begin
+        char(mem[sseg: CallArea4]) := char(ord(char(mem[sseg: CallArea4])) xor random(256));
+      end;
+      StrUArea2 := 578345345;
+      for CallArea4 := 0 to 1000 do begin
+        char(mem[sseg: ofs(Arg14)+CallArea4]) := char(ord(char(mem[sseg: ofs(Arg14)+CallArea4])) xor RunStrUtil(256));
+      end;
+Branch4:
+      writeln(StdOutput, ' Sending information');                     { Finish the output line. }
+      WaitTicks(50);
+      FaxCArea30(EngArea8, 33);
+      for CallArea4 := 0 to 1000 do begin
+        FaxCArea30(EngArea8, ord(char(mem[sseg: ofs(Arg14)+CallArea4])));
+        ApTimerUpdateApTimer2(1);
+      end;
+      StartClock(2);
+      TermEngClearBuffer;
+      repeat
+        if TermEngGetTermEng9(InfoArea4) then begin
+          if pos(#12'*WCA*'#13, HostLine)<>0 then begin              { Locate the text in the string. }
+            goto Branch5;
+          end else if pos(#12'*RRI*'#13, HostLine)<>0 then begin
+            writeln(StdOutput, ' Resending information');
+            goto Branch4;
+          end;
+        end;
+        WriteColourAt(13, 25, char(15), NumberField(30-ElapsedSecs(2), 4));
+        UserArea76 := chr(112);
+      until (ElapsedSecs(2)>30) or ((LastKey=27) or not GetApCom3(longint(EngArea8)));
+      if LastKey=27 then begin                                        { Check the keyboard input. }
+        writeln(StdOutput, ' ESC was pressed, aborting');
+      end else if ElapsedSecs(2)>30 then begin
+        writeln(StdOutput, ' Timeout, aborting');
+      end else if not GetApCom3(longint(EngArea8)) then begin
+        writeln(StdOutput, ' Carrier lost');
+      end;
+      goto Branch7;
+Branch5:
+      WriteColourAt(13, 25, char(15), '    ');
+      UserArea76 := chr(112);
+      StartClock(2);                                                  { Mark the start of the interval. }
+      TermEngClearBuffer;
+      RunWindows3;
+      InfoArea4 := chr(0);
+      repeat
+        if TermEngGetTermEng9(InfoArea4) and (InfoArea4<>#250) then begin
+          if pos(#12'*TKF*'#13, HostLine)<>0 then begin
+            goto Branch6;
+          end else if pos(#12'*GUI*'#13, HostLine)<>0 then begin
+            TermEngClearBuffer;
+            for CallArea4 := 1 to 12 do begin
+              if CnstArea32View[CallArea4].a<>0 then begin
+                PutString(EngArea8, PadRight(CnstArea32View2[CallArea4].a, 31)+TermKeysGetTermKeys9(
+  CnstArea19View[CallArea4].a)+#13#10);
               end;
             end;
-            { Write the buffered data. }
-            BlockWrite(ClosArea145, SetuArea110Value, Num2, Num3);
-          until (Num2 = 0) or (Num3 <> Num2);
-          Close(ClosArea145);
-          TermKeysUpdateTermKeys8('Done', 1);
-        end
-        else
-        begin
-          TermKeysUpdateTermKeys8('Could not write to file', 1);
+            PutString(EngArea8, PbSeArea354+#13#10);
+            PutString(EngArea8, PbSeArea353+#13#10);
+            PutString(EngArea8, LongStr(PbSeArea57)+', '+GetCountry5(PbSeArea57)+#13#10);
+          end else begin
+            write(StdOutput, InfoArea4);                              { Send the next part of the output. }
+          end;
         end;
-        Close(ImpoArea17);
-      end
-      else
-      begin
-        TermKeysUpdateTermKeys8('Could not open file', 1);
+        if GetScreSave then begin
+          LastKey := ScreSaveGetScreSave;
+          PutString(EngArea8, LastKeyCh);
+        end;
+        WriteColourAt(13, 25, char(15), NumberField(999-ElapsedSecs(2), 4));
+        UserArea76 := chr(112);
+      until (ElapsedSecs(2)>999) or (not GetApCom3(longint(EngArea8)) or (InfoArea4=#250));
+      WriteColourAt(13, 25, char(15), '    ');                        { Display the text with its screen attribute. }
+      UserArea76 := chr(112);
+      RunWindows4;
+      if LastKey=27 then begin
+        writeln(StdOutput, #13#10' ESC was pressed, aborting');
+      end else if ElapsedSecs(2)>999 then begin
+        writeln(StdOutput, #13#10' Timeout, aborting');
+      end else if not GetApCom3(longint(EngArea8)) then begin
+        writeln(StdOutput, #13#10' Carrier lost');
       end;
+      goto Branch7;
+Branch6:
+      FlushInBuffer(longint(EngArea8));
+      InfoTextWriteWrite2;
+      StartClock(2);                                                  { Mark the start of the interval. }
+      repeat
+        while TermEngGetTermEng9(InfoArea4) and (InfoArea4<>#250) do begin
+          write(StdOutput, InfoArea4);
+        end;
+      until (ElapsedSecs(2)>3) or (InfoArea4=#250);
+    end;
+Branch7:
+    StrUArea2 := 578345345;
+    for CallArea4 := 0 to 1000 do begin
+      char(mem[sseg: ofs(Arg14)+CallArea4]) := char(ord(char(mem[sseg: ofs(Arg14)+CallArea4])) xor RunStrUtil(256));
+    end;
+    StrUArea2 := ArgView19.f;
+    for CallArea4 := ofs(ArgView8.f) to ofs(ArgView22.f) do begin
+      char(mem[sseg: CallArea4]) := char(ord(char(mem[sseg: CallArea4])) xor random(256));
+    end;
+    StartClock(2);                                                    { Mark the start of the interval. }
+    repeat
+      if GetScreSave then begin
+        LastKey := ScreSaveGetScreSave;
+      end;
+      while (InfoArea4<>#250) and TermEngGetTermEng9(InfoArea4) do begin
+        write(StdOutput, InfoArea4);
+        StartClock(2);
+      end;
+    until (ElapsedSecs(2)>2) or ((LastKey=27) or (InfoArea4=#250));
+    ReportDialogsCarrier2(1);
+    if Value3<>0 then begin
+      InfoTextSetKey;
+      HostArea6 := 1;
     end;
   end;
 
-begin
-  Value22 := 1;
-  Value21 := 1;
-  Dispatch19 := FidoArea6;
-  Temp39 := 'XLATE.TXT';
-  WriteMemory(CentreCol - 33, 1, CentreCol + 34, 24, CostArea20, CostArea21, 3, 0, HostArea15, ' Translation editor ');
-  ColoSeleUpdateColoSele22;
-  UpdateTable;
-  CostArea99 := CostArea21;
-  ColoSeleUpdateColoSele14(2, 1, 'Filename :');
-  ColoSeleUpdateColoSele14(2, 2, 'Comment  :');
-  ColoSeleUpdateColoSele14(21, 1, '.XLT');
-  ColoSeleUpdateColoSele9(2, 2, ModeArea44);
-  ColoSeleUpdateColoSele14(4, 21, 'R Reset  L Load  S Save  T Incoming/outgoing  U ASCII/Value');
-  ColoSeleUpdateColoSele9(4, 21, ModeArea44);
-  ColoSeleUpdateColoSele9(13, 21, ModeArea44);
-  ColoSeleUpdateColoSele9(21, 21, ModeArea44);
-  ColoSeleUpdateColoSele9(29, 21, ModeArea44);
-  ColoSeleUpdateColoSele9(50, 21, ModeArea44);
-  ColoSeleUpdateColoSele14(17, 22, 'X Translate a file using this table');
-  ColoSeleUpdateColoSele9(17, 22, ModeArea44);
-  DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-W^n');
-  repeat
-    CostArea99 := ModeArea44;
-    if Value21 <> 0 then
-    begin
-      ColoSeleUpdateColoSele14(2, 3, '('+StriMessGetStriMess(InfoArea4Index shl 4 + InfoArea3Index, 3)+')');
-    end
-    else
-    begin
-      ColoSeleUpdateColoSele14(2, 3, '( '+Chr(InfoArea4Word shl 4 + InfoArea3)+' )');
-    end;
-    for DownArea21Index := 0 to 2 do
-    begin
-      ColoSeleUpdateColoSele9(Word(Longint(InfoArea3Index shl 2 + 2) + DownArea21Word), InfoArea4Word + 4, CostArea23);
-    end;
-    MoveCursor(InfoArea3 shl 2 + 2, InfoArea4Word + 4);               { Position the cursor in the window. }
-    if ConnArea <> 0 then
-    begin
-      MousAsseUpdateMousAsse15(CentreCol - 32, 2, CentreCol + 33, 23);
-      UpdateMousAsse;
-    end;
-    while MousAsseGetMousAsse2 = 0 do
-    begin
-      if (WritArea98 > 0) and (WritArea98<DosUti28GetDosUti28(6)) then
-      begin
-        TermScrUpdateTermScr7(1, 1);
+
+  procedure InfoTextWriteWrite4(Arg14: word);
+  var
+    Temp51: TByteArray256;
+    Value15: byte;
+    Temp55: text absolute Temp51;
+    Temp57: TFields3 absolute Temp51;
+
+  begin
+    UserArea76 := chr(112);
+    StartClock(2);                                                    { Mark the start of the interval. }
+    while ElapsedSecs(2)<8 do begin
+      if TermEngGetTermEng9(InfoArea4) then begin
+        write(StdOutput, InfoArea4);
       end;
-      TimeSlicUpdateTimeSlic;
     end;
-    for DownArea21Index := 0 to 2 do
-    begin
-      ColoSeleUpdateColoSele9(Word(Longint(InfoArea3Index shl 2 + 2) + DownArea21Word), InfoArea4Word + 4, CostArea21);
+    PutString(EngArea8, '#'+ZeroPad(Arg14, 3));
+    PutString(EngArea8, ImpoArea9+#13#10);
+    PutString(EngArea8, PbSeArea354+#13#10);
+    PutString(EngArea8, GetCountry5(PbSeArea57)+#13#10);
+    TermEngClearBuffer;
+    StartClock(2);                                                    { Mark the start of the interval. }
+    InfoArea4 := chr(0);
+    while (ElapsedSecs(2)<8) and (InfoArea4<>'*') do begin
+      if TermEngGetTermEng9(InfoArea4) then begin
+        write(StdOutput, InfoArea4);
+      end;
     end;
-    if KeyReady <> 0 then
-    begin
-      LastKey := GetDosUti27;                                         { Check the keyboard input. }
-    end
-    else if GetMousAsse <> 0 then
-    begin
-      LastKey := MousAsseGetMousAsse;
-      if LastKey = 60928 then
-      begin
-        LastKey := 27;
-      end
-      else if LastKey = 61184 then
-      begin
-        if (SetuArea16 >= 2) and (EntrArea10 >= 4) and (SetuArea16 <= 64) and (EntrArea10 <= 19) then
-        begin
-          InfoArea3 := (SetuArea16 - 2) shr 2;
-          InfoArea4Word := EntrArea10 - 4;
-          LastKey := 13;                                              { Check the keyboard input. }
-        end
-        else
-        begin
-          LastKey := StriHelpGetStriHelp10(ColoSeleGetColoSele(SetuArea16, EntrArea10));
-          if LastKey = 32 then
-          begin
+    if InfoArea4='*' then begin
+      PbFiArea2Ch := chr(0);
+      StartClock(2);
+      while (ElapsedSecs(2)<8) and ((InfoArea4<>#13) and (PbFiArea2Ch<#12)) do begin
+        if TermEngGetTermEng9(InfoArea4) then begin
+          if InfoArea4<>#13 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
+          end;
+          write(StdOutput, InfoArea4);                                { Send the next part of the output. }
+        end;
+      end;
+      assign(Temp55, 'REGISTER\'+PbFiArea2);
+      rename(Temp57, 'REGISTER\'+ApmiApmoGetApmiApmo4(PbFiArea2, 'OLD'));
+      NodeArea8 := ioresult;
+      assign(Temp55, 'REGISTER\'+PbFiArea2);
+      rewrite(Temp55);
+      if ioresult=0 then begin
+        Value15 := 0;
+        StartClock(2);                                                { Mark the start of the interval. }
+        repeat
+          if GetScreSave then begin
+            LastKey := ScreSaveGetScreSave;
+          end;
+          while TermEngGetTermEng9(InfoArea4) do begin
+            {$I+}write(StdOutput, InfoArea4); {$I-}
+            if InfoArea4=#250 then begin
+              Value15 := 1;
+            end;
+            if Value15=0 then begin
+              {$I+}write(Temp55, InfoArea4); {$I-}
+            end;
+            StartClock(2);                                            { Mark the start of the interval. }
+          end;
+        until (ElapsedSecs(2)>10) or (LastKey=27);
+        close(Temp55);
+        NodeArea8 := ioresult;
+        {$I+}writeln(StdOutput, #10#10#10#10#13' NEW REGISTER\'+PbFiArea2+' DOWNLOADED'#10); {$I-}
+      end;
+    end else begin
+      {$I+}writeln(StdOutput, ' An error occured, try later'); {$I-}
+    end;
+    ReportDialogsCarrier2(1);
+  end;
+
+
+  procedure InfoTextWriteDial(Arg15: TByteArray1001; Arg16: word; Arg14: byte);
+  var
+    Value16: byte;
+    Temp58: TByteArray1;
+    Num7: word;
+    Letter: char;
+    Temp59: TByteArray1;
+    Temp60: TByteArray122;
+    Temp61: TByteArray122;
+    Temp62: TStr60 absolute Temp60;
+    Temp63: TStr60 absolute Temp61;
+    Temp64: TFields31 absolute Temp61;
+    Temp65: TFields31 absolute Temp60;
+    Temp66: TItems2 absolute Temp61;
+    ArgView23: TByteArray1001 absolute Arg15;
+
+  begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, char(7), '');
+    WriteAt(2, 2, 'You are about to dial the Electronic Regsite so make sure this string is');
+    WriteAt(2, 3, 'correct:                                                        228-766 9963');
+    WriteAt(2, 4, '                          '#24'                              '#24'    '#24'       '#24);
+    WriteAt(2, 5, 'Any special prefix ƒƒƒƒƒƒƒŸ                              ≥    ≥       ≥');
+    WriteAt(2, 6, '(eg 9, for outside line)                                 ≥    ≥       ≥');
+    WriteAt(2, 7, '                                                         ≥    ≥       ≥');
+    WriteAt(2, 8, ' The numbers you need to call internationally: ƒƒƒƒƒƒƒƒƒƒŸ    ≥       ≥');
+    WriteAt(2, 9, ' (eg: 011 in N.America, 00 in Germany, 00 in Denmark)         ≥       ≥');
+    WriteAt(2, 10, ' If you are already in Germany, blank this entry...           ≥       ≥');
+    WriteAt(2, 11, '                                                              ≥       ≥');
+    WriteAt(2, 12, '  The country code for Germany - always 49                    ≥       ≥');
+    WriteAt(2, 13, '  (- unless you''re in Germany, when you should substitute 0)  Ÿ       ≥');
+    WriteAt(2, 14, '                                                                      ≥');
+    WriteAt(2, 15, '            The Electronic Regsite (T-Regs) data number: 228-766 9963 Ÿ');
+    WriteAt(2, 18, 'Current dial string');
+    { Display the text with its screen attribute. }
+    WriteColourAt(13, 21, SetuArea17, '(Use X1 in dialstring to avoid busy problems)');
+    Temp62 := ImpoArea7;
+    if (pos('X1', UpdateApmiApmo4(Temp62))=0) and (pos('AT', UpdateApmiApmo4(Temp62))=1) then begin
+      insert('X1', Temp62, 3);
+    end;
+    Temp63 := 'ATX1M1L3DT';
+    Temp64.f := 'ATX1M1L3DP';
+    Temp65.f := 'ATD';
+    CallArea4 := ord(ShowDialogs5('Select dial prefix                                     ', 'Modem tone : '+Temp63,
+    'Modem pulse: '+Temp64.f, 'Modem      : '+Temp62, 'ISDN       : '+Temp65.f, 1, 1));
+    Temp13 := Temp66[CallArea4];
+    { Locate the text in the string. }
+    if (CallArea4>=1) and ((CallArea4<=3) and (pos('X1', Temp13)=0)) then begin
+      TermKeysUpdateTermKeys19('Remember to use X1 if you get a busy response', 1);
+    end;
+    if PbSeArea57=49 then begin
+      Value5 := 0;
+      Temp16 := '0';
+    end else begin
+      Temp14 := GetCountry6(PbSeArea57);
+      Temp16 := '49';
+    end;
+    UserArea76 := SetuArea17;
+    WriteAt(11, 3, PadRight(Temp13, 44));
+    WriteAt(57, 3, PadRight(Temp14, 4));
+    WriteAt(63, 3, PadRight(Temp16, 2));
+    LastKey := 0;                                                     { Check the keyboard input. }
+    InfoArea2 := 1;
+    Value16 := 0;
+    repeat
+      case Value16 of
+        1: begin
+          LastKey := GetTermEng3(11, 3, 45, Temp13);
+        end;
+        2: begin
+          LastKey := GetTermEng3(57, 3, 5, Temp14);
+        end;
+        3: begin
+          LastKey := GetTermEng3(63, 3, 2, Temp16);                   { Check the keyboard input. }
+        end;
+      end;
+      if pos(GetStrUtil14('+1åº', 19484, -1161941578), Temp13)<>0 then begin
+        Temp13 := 'ATX1DT';
+      end;
+      if LastKey=315 then begin
+        ReportDialogsList('REGISTER\ELECTRON.REG', 0);
+        LastKey := 0;
+      end;
+      Temp17 := Temp13+Temp14+Temp16+GetStrUtil14(' óÒ)I·ı+G'#7, 63824, -1161938782)+ModeArea40;
+      UserArea76 := ModeArea37;
+      WriteAt(2, 19, PadRight(copy(Temp17, 1, 77), 77));
+      UserArea76 := SetuArea17;
+      if Value16=0 then begin
+        Value16 := 1;
+      end else begin
+        if (Value16=3) and (LastKey=13) then begin                    { Check the keyboard input. }
+          if ConfirmChoice('Is the dial string correct ?', 0, 1) then begin
+            LastKey := 65535;
+          end else if LastKey<>27 then begin
             LastKey := 0;
           end;
         end;
+        if (LastKey=328) or (LastKey=271) then begin
+          dec(Value16);
+        end else if (LastKey=336) or ((LastKey=9) or (LastKey=13)) then begin
+          inc(Value16);
+        end;
+        if Value16>3 then begin
+          Value16 := 1;
+        end else if Value16<1 then begin
+          Value16 := 3;
+        end;
       end;
-    end;
-    if ConnArea <> 0 then
-    begin
-      MousAsseUpdateMousAsse;
-      MousAsseUpdateMousAsse3;
-    end;
-    if LastKey <> 27 then                                             { Check the keyboard input. }
-    begin
-      WritArea38 := InfoArea3;
-      SetuArea9 := InfoArea4Word;
-      InfoTextUpdateInfoText9;
-      case LastKey of
-        315:
-          begin
-            SetupIntlUpdateSetupIntl9;
-          end;
-        13, 32:
-          begin
-            if InfoArea3Index >= 8 then
-            begin
-              DownArea21Word := 2;
-            end
-            else
-            begin
-              DownArea21Word := 40;
-            end;
-            if Value22 <> 0 then
-            begin
-              SetuArea9 := GetAscii(DownArea21Value, 2, CostArea23, CostArea20, CostArea22, HostArea15,
-  WritArea120View[InfoArea4Word shl 4 + InfoArea3], 0);
-            end
-            else
-            begin
-              SetuArea9 := GetAscii(DownArea21Value, 2, CostArea23, CostArea20, CostArea21, HostArea15,
-  WritArea121View[InfoArea4Word shl 4 + InfoArea3], 0);
-            end;
-            WritArea38 := InfoArea3;
-            SetuArea9 := InfoArea4Word;
-            InfoTextUpdateInfoText9;
-          end;
-        67, 99:
-          begin
-            SetuArea9 := WritReseGetWritRese2(13, 2, 53, InfoArea2View);
-          end;
-        76, 108:
-          begin
-            TermScrWriteClose(InfoArea5Value);
-            WritReseReadRead;
-            UpdateTable;
-          end;
-        82, 114:
-          begin
-            if Value22 <> 0 then
-            begin
-              for WritArea38Index := 0 to 255 do
-              begin
-                WritArea120View[WritArea38] := WritArea38Value;
-              end;
-            end
-            else
-            begin
-              for WritArea38Index := 0 to 255 do
-              begin
-                WritArea121View[WritArea38] := WritArea38Value;
-              end;
-            end;
-            UpdateTable;
-          end;
-        83, 115:
-          begin
-            if TermKeysGetTermKeys18(InfoArea5Value, 'Filename', 2) <> 0 then
-            begin
-              CostArea99 := CostArea22;
-              ColoSeleUpdateColoSele14(13, 1, StriMessClearStriMess(InfoArea5, 8));
-              { Associate the file with its DOS name. }
-              Assign(ImpoArea17, StriMessGetStriMess38(PbFiArea19+InfoArea5)+'.XLT');
-              Rewrite(ImpoArea17, 1);
-              if IOResult = 0 then
-              begin
-                {$I+}BlockWrite(ImpoArea17, InfoArea2Value, 55);
-                BlockWrite(ImpoArea17, WritArea120Value, 256);
-                BlockWrite(ImpoArea17, WritArea121Value, 256);
-                LogCArea2Text := StriMessClearStriMess('', 33);
-                BlockWrite(ImpoArea17, LogCArea2, 33);
-                {$I-}Close(ImpoArea17);
-                KeysArea22 := IOResult;                               { Check the file operation. }
-                TermKeysUpdateTermKeys8('Tables has been saved', 1);
-              end
-              else
-              begin
-                TermKeysUpdateTermKeys8('Could not create default tables', 1);
-              end;
-            end;
-          end;
-        84, 116:
-          begin
-            Temp40 := Value22 = 0;
-            UpdateTable;
-          end;
-        85, 117:
-          begin
-            Temp41 := Value21 = 0;
-            UpdateTable;
-          end;
-        88, 120:
-          begin
-            InfoTextWriteFile;
-          end;
-        328:
-          begin
-            if InfoArea4Word = 0 then
-            begin
-              InfoArea4Word := 15;
-            end
-            else
-            begin
-              Dec(InfoArea4Word);
-            end;
-          end;
-        336:
-          begin
-            if InfoArea4Word = 15 then
-            begin
-              InfoArea4Word := 0;
-            end
-            else
-            begin
-              Inc(InfoArea4Word);
-            end;
-          end;
-        327:
-          begin
-            if InfoArea4Word = 0 then
-            begin
-              InfoArea3 := 0;
-            end
-            else
-            begin
-              InfoArea4Word := 0;
-            end;
-          end;
-        335:
-          begin
-            if InfoArea4Word = 15 then
-            begin
-              InfoArea3 := 15;
-            end
-            else
-            begin
-              InfoArea4Word := 15;
-            end;
-          end;
-        329:
-          begin
-            Dec(InfoArea4Word, 4);
-            if InfoArea4Index < 0 then
-            begin
-              InfoArea4Word := 0;
-            end;
-          end;
-        337:
-          begin
-            Inc(InfoArea4Word, 4);
-            if InfoArea4Index > 15 then
-            begin
-              InfoArea4Word := 15;
-            end;
-          end;
-        271:
-          begin
-            Dec(InfoArea3, 4);
-            if InfoArea3Index < 0 then
-            begin
-              InfoArea3 := 0;
-            end;
-          end;
-        9:
-          begin
-            Inc(InfoArea3, 4);
-            if InfoArea3Index > 15 then
-            begin
-              InfoArea3 := 15;
-            end;
-          end;
-        331:
-          begin
-            Dec(InfoArea3);
-            if InfoArea3Index < 0 then
-            begin
-              InfoArea3 := 15;
-            end;
-          end;
-        333:
-          begin
-            Inc(InfoArea3);
-            if InfoArea3Index > 15 then
-            begin
-              InfoArea3 := 0;
-            end;
-          end;
+      { Check the keyboard input. }
+      if (LastKey=65535) and GetApCom3(longint(EngArea8)) then begin
+        TermKeysUpdateTermKeys19('Carrier was high, hanging up', 1);
+        ReportDialogsCarrier2(0);
       end;
-      LastKey := 0;                                                   { Check the keyboard input. }
-    end;
-  until LastKey = 27;
-  ColoSeleUpdateColoSele28;
-end;
-
-{$F+}
-procedure InfoTextReadMenu;
-var
-  Temp42: TByteArray4096;
-  Temp43: Text;
-  Temp44: TStr101;
-  Value25: Byte;
-  Value26: Byte;
-  Value27: Byte;
-  Value28: Byte;
-  Value29: Byte absolute Temp42;
-  Temp45: TStr100 absolute Temp44;
-begin
-  ClosArea71 := InfoArea15;
-  Assign(Temp43, SetuArea87Text+'ALT-Z.HLP');                         { Associate the file with its DOS name. }
-  {$I+}SetTextBuf(Temp43, Value29, 4096);
-  {$I-}Reset(Temp43);
-  if IOResult = 0 then
-  begin
-    Value26 := 1;
-    Value27 := 0;
-    Value28 := 4;
-    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea15, InfoArea14, 0, 0, 0, '');
-    ColoSeleUpdateColoSele22;
-    while Byte(Eof(Temp43)) = 0 do                                    { Check for the end of the file. }
-    begin
-      ReadLn(Temp43, Temp45);
-      if StriHelpGetStriHelp12(StriMessGetStriMess29(Temp44, 1))='HELPSTART' then
-      begin
-        Value25 := 0;
-        while (Byte(Eof(Temp43)) = 0) and (Value25 < 25) and (StriHelpGetStriHelp12(StriMessGetStriMess29(Temp44,
-  1))<>'HELPEND') do
-        begin
-          Inc(Value25);
-          ReadLn(Temp43, Temp45);
-          if StriHelpGetStriHelp12(StriMessGetStriMess29(Temp44, 1))<>'HELPEND' then
-          begin
-            ColoSeleUpdateColoSele14(1, Value25, Copy(Temp44, 1, 80));
+      if (LastKey=65535) and not GetApCom3(longint(EngArea8)) then begin
+        case Arg14 of
+          1: begin
+            PbFiArea2 := 'Continue and unlock the PROFESSIONAL features of Terminate ?';
+          end;
+          2: begin
+            PbFiArea2 := 'Continue and collect the newest registration form';
           end;
         end;
-      end
-      else if StriHelpGetStriHelp12(StriMessGetStriMess29(Temp44, 1))='HIGHLIGHT' then
-      begin
-        ColoSeleUpdateColoSele10(Word(StriMessGetStriMess5(StriMessGetStriMess29(Temp44, 2))), Word(StriMessGetStriMess5(
-  StriMessGetStriMess29(Temp44, 3))), Word(StriMessGetStriMess5(
-StriMessGetStriMess29(Temp44, 4))), Word(StriMessGetStriMess5(StriMessGetStriMess29(Temp44, 5))), InfoArea15);
+        if ConfirmChoice(PbFiArea2, 0, 1) then begin
+          { Save the screen for the dialogue. }
+          OpenWindow(1, 1, char(80), char(25), char(112), char(112), 0, 0, char(112), '');
+          UpdateOpCrt9(1, 1, 80, 24);
+          UserArea76 := chr(7);
+          WriteAt(1, 25, PadRight(' Timeout in', 80));
+          UserArea76 := chr(112);
+          {$I+}writeln(StdOutput, ' Dialing T-Regs'); {$I-}
+          TermEngClearBuffer;
+          FlushInBuffer(longint(EngArea8));
+          WaitTicks(50);
+          Value3 := 0;
+          {$I+}writeln(StdOutput, ' ƒ Modem ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ'); {$I-}
+          {$I+}write(StdOutput, chr(32)); {$I-}
+          PbFiArea2 := Temp17;
+          repeat
+            { Locate the text in the string. }
+            CallArea4 := pos(GetStrUtil14('£v'#24, 48297, -1161941420), PbFiArea2);
+            if CallArea4<>0 then begin
+              delete(PbFiArea2, CallArea4, 3);
+            end;
+          until CallArea4=0;
+          TermEngWriteWrite10(PbFiArea2, 0);
+          WaitTicks(50);
+          Num7 := 60;
+          Letter := chr(0);
+          StartClock(8);
+          { Check the keyboard input. }
+          while (Num7>ElapsedSecs(8)) and ((Letter=#0) and ((LastKey<>27) and not GetApCom3(longint(EngArea8)))) do begin
+            if GetScreSave then begin
+              LastKey := GetWinPick10(ScreSaveGetScreSave);
+              case LastKey of
+                65, 97: begin
+                  if Num7<300 then begin
+                    inc(Num7, 15);
+                  end;
+                  LastKey := 0;
+                end;
+              end;
+            end;
+            { Display the text with its screen attribute. }
+            WriteColourAt(13, 25, char(15), NumberField(Num7-ElapsedSecs(8), 4));
+            UserArea76 := chr(112);
+            if not GetApCom3(longint(EngArea8)) and (CompArea5(EngArea8)<>0) then begin
+              UserArea76 := chr(112);
+              StartClock(7);
+              while (CompArea5(EngArea8)<>0) and ((ElapsedSecs(7)<2) and not GetScreSave) do begin
+                UserArea76 := chr(112);
+                while TermEngGetTermEng9(HostArea12) do begin
+                  if HostArea12<>#10 then begin
+                    {$I+}write(StdOutput, HostArea12); {$I-}
+                  end else begin
+                    {$I+}write(StdOutput, #10' '); {$I-}
+                  end;
+                end;
+                WaitTicks(1);
+              end;
+              for CallArea4 := 1 to 6 do begin
+                { Locate the text in the string. }
+                if (CnstArea66View[CallArea4].a<>0) and (pos(CnstArea66View2[CallArea4], UpdateApmiApmo4(HostLine))<>0)
+  then begin
+                  Letter := CallArea4Ch;
+                  TermKeysUpdateTermKeys19(CnstArea66View2[ord(Letter)], 1);
+                  LastKey := 4095;
+                end;
+              end;
+            end;
+          end;
+          {$I+}writeln(StdOutput); {$I-}
+          {$I+}writeln(StdOutput, ' ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ'); {$I-}
+          WriteColourAt(13, 25, char(15), '    ');                    { Display the text with its screen attribute. }
+          UserArea76 := chr(112);
+          if not GetApCom3(longint(EngArea8)) then begin
+            ReportDialogsCarrier2(0);
+            {$I+}writeln(StdOutput, #10' The connection could not be established, please try later.'); {$I-}
+            {$I+}writeln(StdOutput, ' Please note that some modems will report BUSY on British ringing tone.'); {$I-}
+            {$I+}writeln(StdOutput, ' (Remember that most phonecompanies do not charge for BUSY calls)'); {$I-}
+            {$I+}writeln(StdOutput, #10' If your modem does not connect, try to lock the baudrate to 2400 baud.'); {$I-}
+            {$I+}writeln(StdOutput, #10' Dial prefix examples (look in your manual): '); {$I-}
+            {$I+}writeln(StdOutput, #10' USRobotics Sportster : AT&N3DT'); {$I-}
+            {$I+}writeln(StdOutput, ' ZyXEL E+             : AT&N14DT'); {$I-}
+            {$I+}writeln(StdOutput, #10' If you still cannot connect, contact your local registration site.'); {$I-}
+            {$I+}writeln(StdOutput, #10' You can be absolutely sure that nothing was charged to your card'); {$I-}
+            {$I+}writeln(StdOutput, ' if the keyfile transfer failed.'); {$I-}
+          end else begin
+            { Display the text with its screen attribute. }
+            WriteColourAt(55, 25, char(15), 'Connection established');
+            UserArea76 := chr(112);
+            case Arg14 of
+              1: begin
+                InfoTextWriteWrite3(ArgView23);
+              end;
+              2: begin
+                InfoTextWriteWrite4(Arg16);
+              end;
+            end;
+          end;
+          {$I+}writeln(StdOutput, #13#10' Press any key'); {$I-}
+          WriteColourAt(1, 25, char(15), RepeatChar(32, 80));         { Display the text with its screen attribute. }
+          UserArea76 := chr(112);
+          ScreSaveGetScreSave;
+          LastKey := 0;
+          CloseWindow;
+        end;
+      end;
+    until (LastKey=27) or ((LastKey>=65534) or (HostArea6<>0));
+    InfoArea2 := 0;
+    CloseWindow;
+    if LastKey<>65534 then begin                                      { Check the keyboard input. }
+      LastKey := 0;
+    end;
+  end;
+
+
+  procedure InfoTextUpdateInfoText11;
+  var
+    Flag2: byte;
+    Value17: byte;
+    Temp67: TByteArray6;
+    Temp68: TByteArray2;
+    Num8: word;
+    Num9: word;
+    Temp69: TByteArray8;
+
+    procedure InfoTextUpdateNumber;
+
+    begin
+      Flag2 := 6;
+      TermKeysUpdateTermKeys20('Please enter the card number exactly as it appears on your card', 30, 1);
+    end;
+
+
+    procedure InfoTextClearClose;
+    var
+      Num10: word;
+      Temp70: TByteArray1;
+      Temp71: TStr2;
+
+    begin
+      if (Value6=0) or (Temp20.f=0) then begin
+        exit;
+      end;
+      Num10 := LeadingNumber(Temp18);
+      if (Num10<1) or (Num10>12) then begin
+        TermKeysUpdateTermKeys20('Date of expiry must be in form MM/YY !', 40, 1);
+        Value6 := 0;
+        WriteAt(68, 18, '  ');
+        exit;
+      end else begin
+        Temp18 := ZeroPad(Num10, 2);
+        WriteAt(68, 18, Temp18);
+      end;
+      GetDate(Num9, Num8, Temp68, Temp67);                            { Read the system date. }
+      if LeadingNumber(Temp19.f)<10 then begin
+        Temp71 := '20';
+      end else begin
+        Temp71 := '19';
+      end;
+      Num10 := LeadingNumber(Temp71+Temp19.f);
+      if (Num10<1995) or (Num10>2002) then begin
+        TermKeysUpdateTermKeys20('Invalid expiry date', 40, 1);
+        Temp20.f := 0;
+        WriteAt(71, 18, '  ');
+        exit;
+      end else begin
+        Temp19.f := copy(ZeroPad(Num10, 4), 3, 2);                    { Extract the required part of the string. }
+        WriteAt(71, 18, Temp19.f);
+      end;
+      if (Num9>=LeadingNumber(Temp71+Temp19.f)) and (Num8>LeadingNumber(Temp18)) then begin
+        TermKeysUpdateTermKeys20('Your card has expired, please contact your bank', 40, 1);
+        Value6 := 0;
+        WriteAt(68, 18, '  ');
+        Temp20.f := 0;
+        WriteAt(71, 18, '  ');
+        exit;
       end;
     end;
-    Close(Temp43);                                                    { Release the file handle. }
-  end
-  else
-  begin
-    Value26 := 0;
-    Value27 := 1;
-    Value28 := 3;
-    WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea15, InfoArea14, 3, 0, 0, '');
-    ColoSeleUpdateColoSele22;
-    CostArea99 := InfoArea14;
-    ColoSeleUpdateColoSele14(1, 1, ('Alt-A SmartNote           Alt-=  Edit/'+'load keybd   Alt-1  Sound        on/off'));
-    ColoSeleUpdateColoSele14(1, 2, ('Alt-B Scrollback buffer   Ct-End Send '+'BREAK        Alt-2  ANSI music   on/off'));
-    ColoSeleUpdateColoSele14(1, 3, ('Alt-C Clear screen        ScrLck Doorw'+'ay mode      Alt-3  Statusline   on/off'));
-    ColoSeleUpdateColoSele14(1, 4, ('Alt-D Dialing directory   Pg-Dn  Downl'+'oad          Alt-4  Usage log    on/off'));
-    ColoSeleUpdateColoSele14(1, 5, ('Alt-E Local echo          Pg-Up  Uploa'+'d            Alt-5  Add linefeed on/off'));
-    ColoSeleUpdateColoSele14(1, 6, ('Alt-F File manager                    '+'             Alt-6  IEMSI        on/off'));
-    ColoSeleUpdateColoSele14(1, 7, ('Alt-G Run script          Alt-O  Confi'+'guration     Alt-7  Change Ctrl  on/off'));
-    ColoSeleUpdateColoSele14(1, 8, ('Alt-H Hang-up phone       Alt-P  Comm '+'Parameters   Alt-8  Change Alt   on/off'));
-    ColoSeleUpdateColoSele14(1, 9, ('Alt-I Screen Image                    '+'             Alt-9  Change Sh+Ct on/off'));
-    ColoSeleUpdateColoSele14(1, 10, ('Alt-J Jump to DOS shell   Alt-X  Termi'+'nate         Alt-0  Auto capture on/off'));
-    ColoSeleUpdateColoSele14(1, 11, 'Alt-K String grabber');
-    ColoSeleUpdateColoSele14(1, 12, ('Alt-L Capture on/off                '+'               Alt-F1 Statusline left'));
-    ColoSeleUpdateColoSele14(1, 13, ('Alt-M Init/Screen/Host               '+'              Alt-F2 Statusline right'));
-    ColoSeleUpdateColoSele14(1, 14, 'Alt-N Send username           Ctrl-Shift-F1        Alt-F3 Pause');
-    ColoSeleUpdateColoSele14(1, 15, ('Alt-Q Quit autologin          Onlin'+'e manual        Alt-F4 IEMSI server'));
-    ColoSeleUpdateColoSele14(1, 16, ('Alt-R Download path               '+'                 Alt-F5 File tagger'));
-    ColoSeleUpdateColoSele14(1, 17, 'Alt-S Send password                                Alt-F6 Tag menu');
-    ColoSeleUpdateColoSele14(1, 18, ('Alt-T Terminal emulation   Press F1'+' in any menu    Alt-F7 Point system'));
-    ColoSeleUpdateColoSele14(1, 19, 'Alt-U System information    to get online help     Alt-F8 Hostmode');
-    ColoSeleUpdateColoSele14(1, 20, ('Alt-V VISIBLE FAST (tm)             '+'               Alt-F9 History strings'));
-    ColoSeleUpdateColoSele14(1, 21, ('Alt-W Translate editor              '+'               AltF10 CD audio player'));
-    ColoSeleUpdateColoSele14(1, 22, ('Alt-Y Chat Mode                   '+'                 AltF11 Mail editor'));
-    ColoSeleUpdateColoSele14(1, 23, ('Alt-Z Help menu           Sh-Esc R'+'untime info      AltF12 Fax manager'));
-    CostArea99 := InfoArea15;
-    ColoSeleUpdateColoSele14(25, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(25, 24, Chr(CostArea4));
-    ColoSeleUpdateColoSele14(50, 0, Chr(CostArea3));
-    ColoSeleUpdateColoSele14(50, 24, Chr(CostArea4));
-    ColoSeleUpdateColoSele11(25, 1, 25, 23, CostArea5);
-    ColoSeleUpdateColoSele11(50, 1, 50, 23, CostArea5);
-    ColoSeleUpdateColoSele10(1, 1, 5, 23, ClosArea71);
-    ColoSeleUpdateColoSele10(27, 1, 32, 10, ClosArea71);
-    ColoSeleUpdateColoSele10(52, 1, 57, 23, ClosArea71);
-    ColoSeleUpdateColoSele10(27, 23, 32, 23, ClosArea71);
-    ColoSeleUpdateColoSele10(34, 18, 35, 18, ClosArea71);
-    ColoSeleUpdateColoSele10(31, 14, 43, 14, ClosArea71);
-    ColoSeleUpdateColoSele26(29, 13, 45, 16, InfoArea14, 1, 0);
-  end;
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(WritArea105 = 0) * Value28, Value26 + 1, Value26 + 73 + Ord(
-  WritArea105 = 0) shl 2, Value26 + 1, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(WritArea8 = 0) * Value28, Value26 + 2, Value26 + 73 + Ord(
-  WritArea8 = 0) shl 2, Value26 + 2, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(DownArea26 = 0) * Value28, Value26 + 3, Value26 + 73 + Ord(
-  DownArea26 = 0) shl 2, Value26 + 3, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(WritArea58 = 0) * Value28, Value26 + 4, Value26 + 73 + Ord(
-  WritArea58 = 0) shl 2, Value26 + 4, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(DownArea27 = 0) * Value28, Value26 + 5, Value26 + 73 + Ord(
-  DownArea27 = 0) shl 2, Value26 + 5, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(DownArea49 = 0) * Value28, Value26 + 6, Value26 + 73 + Ord(
-  DownArea49 = 0) shl 2, Value26 + 6, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(SetuArea67 = 0) * Value28, Value26 + 7, Value26 + 73 + Ord(
-  SetuArea67 = 0) shl 2, Value26 + 7, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(SetuArea68 = 0) * Value28, Value26 + 8, Value26 + 73 + Ord(
-  SetuArea68 = 0) shl 2, Value26 + 8, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(SetuArea69 = 0) * Value28, Value26 + 9, Value26 + 73 + Ord(
-  SetuArea69 = 0) shl 2, Value26 + 9, ClosArea71);
-  ColoSeleUpdateColoSele10(Value26 + 71 + Value27 + Ord(DownArea24 = 0) * Value28, Value26 + 10, Value26 + 73 + Ord(
-  DownArea24 = 0) shl 2, Value26 + 10,
-ClosArea71);
-  while KeyReady = 0 do
-  begin
-    TimeSlicUpdateTimeSlic;
-  end;
-  DownArea9 := GetDosUti27;
-  if DownArea9 < 256 then
-  begin
-    DownArea9 := 0;
-  end;
-  LastKey := 0;                                                       { Check the keyboard input. }
-  ColoSeleUpdateColoSele28;
-end;
 
-{$F+}
-procedure WriteSend(Arg: String);
-var
-  Temp46: TByteArray1;
-begin
-  ClearWindow;
-  if Pos('/FAX', Arg) <> 0 then                                       { Locate the text in the string. }
-  begin
-    {$I+}WriteLn('Fax command line switches:'#10);
-    WriteLn('/Fax Start in fax menu');
-    WriteLn(('/Fax /Send filename(TXT,PCX,TIFF,APF) nu'+'mber-to-dial to-user(blanks=underscores)'));
-    WriteLn('/Fax /Send C:\AUTOEXEC.BAT 4264xxxx');
-    WriteLn('/Fax /Send C:\AUTOEXEC.BAT 4264xxxx Bo_Bendtsen'#10);
-    WriteLn('/Fax /Receive (Go into faxreceive mode)'#10);
-    WriteLn('/Fax /Multi filename file-with-numbers /Reset (to reset file)');
-    WriteLn('/Fax /Multi MULTIFAX.TXT MULTI.LST /Reset');
-    WriteLn('/Fax /Multi INFO1094.TXT MULTI.LST'#10);                 { Finish the output line. }
-    WriteLn('/Convert filename [From APF to PCX only: /Half /DCX]');
-    WriteLn(('/Convert C:\AUTOEXEC.BAT  (TXT,PCX'+',TIFF. Will create C:\AUTOEXEC.APF)'));
-    WriteLn('/Convert C:\AUTOEXEC.APF  (Will create C:\AUTOEXEC.PCX)'#10);
-    WriteLn('/Convert C:\AUTOEXEC.APF  (Will create C:\AUTOEXEC.PCX)'#10);
-    WriteLn('/Convert C:\AUTOEXEC.APF /DCX /HALF (Will create C:\AUTOEXEC.DCX)'#10);
-    WriteLn('/Print filename (Will convert/print file if not APF)'#10);
-  end
-  else if Pos('/EXAMPLES', Arg) <> 0 then
-  begin
-    WriteLn('Example command lines:'#10);                             { Finish the output line. }
-    WriteLn(('Use other configuration, overlay on di'+'sk, increase overlay buffer, mono-mode.'));
-    WriteLn('TERMINAT /C:TERM1.CFG /Disk /Buf:64 /Mode:0'#10);
-    WriteLn(('Human caller at mailer. Start host mode'+' and exit back to mailer from batchfile.'));
-    WriteLn('TERMINAT /Host /Login /Port:%1 /Baud:%2'#10);
-    WriteLn('Call mailboss, send and recieve mail/files automatic.');
-    WriteLn('TERMINAT /Boss'#10);
-    WriteLn('Edit a configuration without initialising any devices.');
-    WriteLn('TERMINAT /Config /C:TEST.CFG'#10);
-    WriteLn('Send a command to modem after initstring has been sent.');
-    WriteLn('TERMINAT /Init:"AT&V^M"'#10);                            { Finish the output line. }
-    WriteLn('Dial a certain entry in the phonebook at startup using COM2.');
-    WriteLn('TERMINAT /Dial:5 /Port:2'#10);
-    WriteLn(('Using two Terminate''s on two differ'+'ent computers in the same directory'));
-    WriteLn('AUTOEXEC.BAT: Computer 1 : SET NET=1 & Computer 2 : SET NET=2');
-    WriteLn('Both computers can now be started with: TERMINAT /C:TERM%NET%.CFG');
-    WriteLn('and will use TERM1.CFG and TERM2.CFG as configuration file.');
-  end
-  else
-  begin
-    { Finish the output line. }
-    WriteLn(('/F /Point /V     Startup directly in f'+'ilemanager / pointsystem / VISIBLE FAST'));
-    WriteLn(('/Host /Login     Start hostmode, /LOGIN'+' will log in at once and exit afterwards'));
-    WriteLn('/Config          Only configure then exit');
-    WriteLn(('/C:filename.ext  Use alternate configur'+'ation file (Network:/C:TERMINA%NET%.CFG)'));
-    WriteLn(('/NoCard /YesCard Do not test or use a'+'ny soundcards / Force test on old XT''s'));
-    WriteLn(('/Skip /Compile   Skip systeminfo tes'+'ts,PS/2 test / Force compile nodelist'));
-    WriteLn(('/Disk  /Buf:nnn  Do not load overlays /'+' Increase overlay buffer with 16-128 kb'));
-    WriteLn('/NoXMS           Do not use XMS for overlays, try EMS first');
-    WriteLn('/Dial:nnn        After startup dial this number from phonebook');
-    WriteLn(('/Boss[:n]        Call Boss x and send'+'/receive mail/files, /BOSS = Autodial'));
-    { Finish the output line. }
-    WriteLn('/Call:node/name  Call Nodenumber or search nodelist for string');
-    WriteLn('/Fix             Search/Update BIOS data area for serial ports');
-    WriteLn('/ScrLen:nn       Force screen length used with custom video');
-    WriteLn('/ScrCol:nnn      Force screen columns used with custom video');
-    WriteLn('/Device:nn       Force device 1-10 to be used at startup');
-    WriteLn('/Port:n          Force COM-port 1-8 to be used at startup');
-    WriteLn(('/Task:n          Force multitasker 1=O'+'S/2,2=WIN,3=DV,4=TV,5=TP,6=DD,7=Virtual'));
-    WriteLn('/Mode:n          Force videomode 0=Mono,1=CGA,2=EGA,3=MCGA,4=VGA');
-    WriteLn('/Baud:nnnnnn     Force baudrate at startup');
-    WriteLn('/Init:string     Send this string to modem after initstring');
-    { Finish the output line. }
-    WriteLn(('/NoImport        If you do not want t'+'o autoimport from other configurations'));
-    WriteLn('/Fax ?           Help and examples on fax command lines');
-    WriteLn('/Examples ?      Show example command lines');
-    ColoSeleUpdateColoSele10(1, 1, 17, 23, CostArea99 xor 8);
-  end;
-  Halt;
-end;
 
-{$F+}
-procedure OpenTime;
-var
-  Temp3: TByteArray8;
-  Total6: Longint;
-  Temp47: TByteArray2;
-  Temp48: TByteArray20;
-  Dispatch8: Word;
-  Num4: Word;
-  Total7: Longint;
-  Temp49: TByteArray8;
-  Temp50: TByteArray8;
-  Dispatch14: Word;
-  Num5: Word;
-  Dispatch15: Word;
-  Num6: Word;
-  Dispatch16: Word;
-  Num7: Word;
-  Dispatch17: Word;
-  Num8: Word;
-  Dispatch18: Word;
-  Num9: Word;
-  Dispatch19: Word;
-  Num10: Word;
-  Dispatch20: Word;
-  vEb: Byte absolute Temp47;
-  Num11: Word absolute Temp48;
-  Temp51: TFields absolute Temp48;
-  Temp52: TFields2 absolute Temp48;
-  Temp53: TFields3 absolute Temp48;
-  Temp54: TFields4 absolute Temp48;
-  Value30: Byte absolute Temp3;
-  Temp55: TFields6 absolute Temp3;
-  Value31: Byte absolute Num4;
-  Value32: Byte absolute Dispatch8;
-  Temp56: TFields5 absolute Temp48;
-  Value33: Byte absolute Num7;
-  Value34: Byte absolute Temp49;
-  Value35: Byte absolute Temp50;
-  Value36: Byte absolute Num10;
-begin
-  WriteMemory(1, 2, 80, 11, CostArea20, CostArea21, 3, 0, HostArea15, ' ISDN Fossil Menu (cFos) ');
-  ColoSeleUpdateColoSele22;
-  CostArea99 := CostArea20;
-  ColoSeleUpdateColoSele11(26, 1, 26, 8, CostArea5);
-  ColoSeleUpdateColoSele14(26, 0, Chr(CostArea3));
-  ColoSeleUpdateColoSele14(26, 9, Chr(CostArea4));
-  CostArea99 := CostArea21;
-  ColoSeleUpdateColoSele14(2, 1, 'B-channels in use '#24#25);
-  ColoSeleUpdateColoSele14(2, 2, 'B2 Control flow');
-  ColoSeleUpdateColoSele14(2, 3, 'B2 Error correction');
-  ColoSeleUpdateColoSele14(2, 4, 'Caller number/ID');
-  ColoSeleUpdateColoSele14(2, 5, 'Total charges');
-  ColoSeleUpdateColoSele14(2, 6, 'Our time / ISDN time');
-  ColoSeleUpdateColoSele14(2, 7, 'Statusline control');
-  ColoSeleUpdateColoSele14(2, 8, 'Reset driver');
-  ColoSeleUpdateColoSele16(28, 7, CostArea22, StriMessGetStriMess28(PbSeArea401Value));
-  UpdateConnStri(1);
-  if DownArea19 <> 0 then
   begin
-    ColoSeleUpdateColoSele10(20, 1, 21, 1, ModeArea44);
-    ColoSeleUpdateColoSele9(7, 6, ModeArea44);
-    ColoSeleUpdateColoSele9(2, 7, ModeArea44);
-    ColoSeleUpdateColoSele9(2, 8, ModeArea44);
-    FillChar(vEb, 13, 0);                                             { Initialise the work area. }
+    if (maxavail<16384) and (FidoArea16<>0) then begin                { Check the largest free heap block. }
+      PhoneUIClearSave(0);
+    end;
+    if maxavail<16384 then begin
+      TermKeysUpdateTermKeys19('Need more memory', 1);
+    end else begin
+      Value17 := 0;
+      assign(ImpoArea12, InfoArea5+'WRITETST.TER');
+      rewrite(ImpoArea12, 1);
+      if ioresult=0 then begin
+        blockwrite(ImpoArea12, mem[0: $0], 10000, CallArea4);         { Write the buffered data. }
+        if (CallArea4=10000) and (ioresult=0) then begin
+          Value17 := 1;
+        end else begin
+          TermKeysUpdateTermKeys19('Need more diskspace in '+InfoArea5, 1);
+        end;
+        close(ImpoArea12);
+        erase(ImpoArea12);
+        NodeArea8 := ioresult;
+      end else begin
+        TermKeysUpdateTermKeys19('Could not write in '+InfoArea5, 1);
+      end;
+      if Value17<>0 then begin
+        { Save the screen for the dialogue. }
+        OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea10, NodeArea11, 3, 0, char(7), '');
+        WriteAt(8, 2, '-=>   T E R M I N A T E    R E G I S T R A T I O N   F O R M   <=-');
+        WriteAt(2, 4, 'If you like Terminate, you will like the PROFESSIONAL version even better.');
+        WriteAt(2, 5, 'Please make sure all the following information is EXACTLY correct and');
+        WriteAt(2, 6, 'COMPLETE:');
+        WriteAt(26, 8, #24' Users Name (this MUST be the card holders name)');
+        WriteAt(26, 10, #24' Address known to Card Company');
+        WriteAt(26, 12, #24' City and ZIP (or POST TOWN)');
+        WriteAt(26, 14, #24' Country (or county POSTCODE)');
+        WriteAt(26, 16, #24' VOICE, FAX Phone Numbers, daytime and evening');
+        WriteAt(2, 18, 'Please debit my Credit Card Number:');
+        ColourRect(38, 18, 41, 18, 7);
+        ColourRect(43, 18, 46, 18, 7);
+        ColourRect(48, 18, 51, 18, 7);
+        ColourRect(53, 18, 56, 18, 7);
+        WriteAt(59, 18, 'Expires:   /');
+        ColourRect(68, 18, 72, 18, 7);
+        WriteAt(2, 19, 'the amount of ninty nine Deutsch Marks (99 DEM)');
+        WriteAt(15, 21, 'Signature:');
+        ColourRect(26, 21, 69, 21, 7);
+        WriteAt(15, 22, 'Hitting ENTER after signing will start the transaction...');
+        WriteAt(50, 24, ' F1 to view ELECTRON.REG ');
+        { Associate the file with its DOS name. }
+        assign(Temp21, GetStrUtil14('X¿H‰Õ”I0J´Ö˘', 79760, -1161949895));
+        reset(Temp21, 1001);
+        read(Temp23, Temp22);
+        close(Temp21);
+        if ioresult<>0 then begin
+          fillchar(Temp7, 1001, 0);
+        end else begin
+          StrUArea2 := Temp24.f;
+          for CallArea4 := ofs(Temp6) to ofs(Temp25.f) do begin
+            mem[seg(Value4): CallArea4] := mem[seg(Value4): CallArea4] xor random(256);
+          end;
+          CallArea5 := -1;
+          for CallArea4 := ofs(Temp6) to ofs(Temp2) do begin
+            CallArea5 := UpdateCrc32(mem[seg(Value4): CallArea4], CallArea5);
+          end;
+          if (CallArea5<>Temp26.f) or (Value2<>0) then begin
+            fillchar(Temp7, 1001, 0);                                 { Initialise the work area. }
+            TermKeysUpdateTermKeys19('Error in TERMINAT.DAT', 1);
+            CloseWindow;
+            exit;
+          end;
+        end;
+        ColourRect(26, 7, 75, 7, 7);
+        ColourRect(26, 9, 75, 9, 7);
+        ColourRect(26, 11, 75, 11, 7);
+        ColourRect(26, 13, 75, 13, 7);
+        ColourRect(26, 15, 75, 15, 7);
+        UserArea76 := chr(7);
+        WriteAt(26, 7, PadRight(Temp27.f, 50));
+        WriteAt(26, 9, PadRight(Temp28, 50));
+        WriteAt(26, 11, PadRight(Temp29.f, 50));
+        WriteAt(26, 13, PadRight(Temp30, 50));
+        WriteAt(26, 15, PadRight(Temp31.f, 50));
+        fillchar(Temp10, 21, 0);                                      { Initialise the work area. }
+        fillchar(Temp18, 6, 0);
+        Value7 := 0;
+        LastKey := 0;
+        Flag2 := 1;
+        repeat
+          InfoArea2 := 1;
+          case Flag2 of
+            1: begin
+              LastKey := WinPickGetWinPick22(26, 7, char(7), char(112), 50, Temp32.f, SetuArea);
+            end;
+            2: begin
+              { Check the keyboard input. }
+              LastKey := WinPickGetWinPick22(26, 9, char(7), char(112), 50, Temp33, SetuArea);
+            end;
+            3: begin
+              LastKey := WinPickGetWinPick22(26, 11, char(7), char(112), 50, Temp34.f, SetuArea);
+            end;
+            4: begin
+              LastKey := WinPickGetWinPick22(26, 13, char(7), char(112), 50, Temp35, SetuArea);
+            end;
+            5: begin
+              LastKey := WinPickGetWinPick22(26, 15, char(7), char(112), 50, Temp36.f, SetuArea);
+              CallArea4 := 0;
+              for UserArea12 := 1 to Temp37.f do begin
+                if Temp38.f[UserArea12] in [48..57] then begin
+                  inc(CallArea4);
+                end;
+              end;
+              if CallArea4<7 then begin
+                TermKeysUpdateTermKeys18('Please, we need your complete phonenumber for voice verification!');
+                WaitTicks(500);
+                CloseWindow;
+                Temp37.f := 0;
+                Flag2 := 5;
+                WinPickUpdateWinPick20;
+              end;
+            end;
+            6: begin
+              Temp10 := TrimChars(Temp10, [32]);
+              { Check the keyboard input. }
+              LastKey := WinPickGetWinPick22(38, 18, char(7), char(112), 20, Temp10, [32, 48..57]);
+              Temp10 := copy(TrimChars(Temp10, [32]), 1, 16);
+              WriteColourAt(38, 18, NodeArea11, RepeatChar(32, 20));
+              if Value8<>0 then begin
+                UserArea76 := chr(7);
+                case Temp39.f of
+                  51: begin
+                    WriteAt(38, 18, copy(Temp10, 1, 4)+' '+copy(Temp10, 5, 6)+' '+copy(Temp10, 11, 5));
+                  end;
+                  52, 53: begin
+                    if Value8=13 then begin
+                      WriteAt(38, 18, copy(Temp10, 1, 4)+' '+copy(Temp10, 5, 3)+' '+copy(Temp10, 8, 3)+' '+copy(Temp10,
+  11, 3));
+                    end else begin
+                      WriteAt(38, 18, copy(Temp10, 1, 4)+' '+copy(Temp10, 5, 4)+' '+copy(Temp10, 9, 4)+' '+copy(Temp10,
+  13, 4));
+                    end;
+                  end;
+                else
+                  WriteColourAt(38, 18, char(7), Temp10);             { Display the text with its screen attribute. }
+                end;
+              end;
+              if (Value8<>0) and not (Temp39.f in [51..53]) then begin
+                TermKeysUpdateTermKeys18('Only VISA, MasterCard, Eurocard, Access, AMEX accepted!');
+                WaitTicks(500);
+                CloseWindow;
+                Value8 := 0;
+                WriteAt(38, 18, '    ');
+                Flag2 := 6;
+                WinPickUpdateWinPick20;
+              end;
+            end;
+            7: begin
+              { Check the keyboard input. }
+              LastKey := WinPickGetWinPick22(68, 18, char(7), char(112), 2, Temp18, [48..57]);
+              InfoTextClearClose;
+            end;
+            8: begin
+              LastKey := WinPickGetWinPick22(71, 18, char(7), char(112), 2, Temp19.f, [48..57]);
+              InfoTextClearClose;
+            end;
+            9: begin
+              LastKey := WinPickGetWinPick22(26, 21, char(7), char(112), 44, Temp40, [0..255]);
+            end;
+          end;
+          if LastKey=315 then begin                                   { Check the keyboard input. }
+            ReportDialogsList('REGISTER\ELECTRON.REG', 0);
+            LastKey := 0;
+          end;
+          CallArea4 := Value8;
+          if (Flag2=9) and ((Value7<>0) and (LastKey=13)) then begin
+            if (Temp41.f=0) or ((Value9=0) or ((Temp42.f=0) or ((Value10=0) or ((Temp37.f=0) or ((
+    Value6=0) or ((Temp20.f=0) or (Value7=0))))))) then begin
+              TermKeysUpdateTermKeys19('All fields MUST be completed correctly', 1);
+            end else if (CallArea4<>13) and ((CallArea4<>15) and (CallArea4<>16)) then begin
+              InfoTextUpdateNumber;
+            end else if (Temp39.f=53) and (CallArea4<>16) then begin
+              InfoTextUpdateNumber;
+            end else if (Temp39.f=51) and (CallArea4<>15) then begin
+              InfoTextUpdateNumber;
+            end else if ConfirmChoice('Is this REALLY correct ?', 0, 0) then begin
+              LastKey := 65535;                                       { Check the keyboard input. }
+            end else if LastKey<>27 then begin
+              LastKey := 0;
+            end;
+          end;
+          if (LastKey=328) or (LastKey=271) then begin
+            dec(Flag2);
+          end else if (LastKey=336) or ((LastKey=9) or (LastKey=13)) then begin
+            inc(Flag2);
+          end;
+          if Flag2>9 then begin
+            Flag2 := 1;
+          end else if Flag2<1 then begin
+            Flag2 := 9;
+          end;
+          if LastKey=65535 then begin                                 { Check the keyboard input. }
+            InfoTextWriteDial(Temp43, 0, 1);
+          end;
+        until (LastKey=27) or ((LastKey>=65534) or (HostArea6<>0));
+        randomize;
+        Temp24.f := random(30000);
+        Temp26.f := -1;
+        for CallArea4 := ofs(Temp6) to ofs(Temp2) do begin
+          Temp26.f := UpdateCrc32(mem[seg(Value4): CallArea4], Temp26.f);
+        end;
+        StrUArea2 := Temp24.f;
+        for CallArea4 := ofs(Temp6) to ofs(Temp25.f) do begin
+          mem[seg(Value4): CallArea4] := mem[seg(Value4): CallArea4] xor random(256);
+        end;
+        rewrite(Temp21, 1001);                                        { Start a new file. }
+        write(Temp23, Temp22);
+        close(Temp21);
+        NodeArea8 := ioresult;
+        InfoArea2 := 0;
+        CloseWindow;
+        if (LastKey<>65534) and (LastKey<>27) then begin
+          LastKey := 0;
+        end;
+      end;
+    end;
+  end;
+
+
+  procedure InfoTextUpdateLine;
+
+  begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, UserArea27,
+  ' Site licence deals ');
+    UserArea76 := SetuArea17;
+    WriteAt(2, 2, 'You could profit from a TERMINATE PROFESSIONAL site licence deal if you');
+    ColourRect(26, 2, 47, 2, ord(ModeArea37));
+    WriteAt(2, 3, 'order for a company, school, governmental organization, foundation or for');
+    WriteAt(2, 4, 'any kind of juridical person and you need to order a large amount of');
+    WriteAt(2, 5, 'TERMINATE PROFESSIONAL copies.');
+    WriteAt(2, 7, 'The licence deals will save you percentages depending on how many copies');
+    ColourRect(25, 7, 44, 7, ord(ModeArea37));
+    WriteAt(2, 8, 'you purchase. Please call a local registration site and discuss the price');
+    WriteAt(2, 9, 'and they will help with your order and getting special site licence support.');
+    WriteAt(2, 11, '                        ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±');
+    WriteAt(2, 12, '                        ±±⁄ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¥ Licensed to √ø±±');
+    WriteAt(2, 13, 'Company name ƒƒƒƒƒƒƒƒƒ> ±±≥                DAN BBS ApS                   ≥±±');
+    WriteAt(2, 14, 'Address / contact ƒƒƒƒ> ±±≥  Vaerebrovej 98.1, 2880 Bagsvaerd, Denmark   ≥±±');
+    WriteAt(2, 15, 'Address / contact ƒƒƒƒ> ±±≥        Bo Bendtsen, Fax: +45-44449240        ≥±±');
+    WriteAt(2, 16, ' ⁄ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ> ±±≥     <=- Site licenced for 100 copies -=>     ≥±±');
+    WriteAt(2, 17, ' ≥                      ±±¿ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒŸ±±');
+    WriteAt(2, 18, ' ≥                      ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±');
+    WriteAt(2, 19, ' ≥');
+    UserArea76 := UserArea28;
+    WriteAt(2, 20, ' Number of licenced copies for your site. This line must look exactly as');
+    WriteAt(2, 21, ' shown above. If you are a site licence owner and this line does not look');
+    WriteAt(2, 22, ' the same way, please contact SerWiz Comm to receive a replacement key.');
+    ColourRect(2, 13, 14, 15, ord(UserArea28));
+    ColourRect(15, 14, 18, 15, ord(UserArea28));
+    ColourRect(26, 11, 77, 18, 7);
+    ColourRect(28, 12, 75, 17, ord(UserArea26));
+    ColourRect(61, 12, 73, 12, ord(UserArea27));
+    ColourRect(29, 13, 74, 16, ord(UserArea28));
+    LastKey := ScreSaveGetScreSave;                                   { Check the keyboard input. }
+    LastKey := 0;
+    CloseWindow;
+  end;
+
+
+  procedure InfoTextUpdateInfoText12;
+
+  begin
+    TermKeysUpdateTermKeys19('This space still available for your favourite program!', 1);
+  end;
+
+
+  procedure InfoTextUpdateInfoText13;
+
+  begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-37, 10, char(CentreCol+37), char(14), ProtArea10, ProtArea10, 3, 1, char(ord(ScrArea17) or 128),
+  ' Program information ');
+    UserArea76 := NodeArea11;
+    WriteAt(2, 2, 'Please try latest version from your nearest support BBS.....');
+    ScreSaveGetScreSave;
+    CloseWindow;
+    LastKey := 0;
+  end;
+
+
+  procedure SetSelect;
+  var
+    Flag2: boolean;
+    Temp72: TByteArray12;
+
+  begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea10, NodeArea11, 3, 0, NodeArea11,
+  ' TERMINATE PROFESSIONAL ');
+    WriteColourAt(2, 2, NodeArea11, 'When upgrading to the PROFESSIONAL version you will receive your very own');
+    WriteAt(2, 3, 'personal keyfile which will unlock the PROFESSIONAL features in this version');
+    WriteAt(2, 4, 'of Terminate.');
+    WriteAt(2, 6, 'The keyfile system is highly intelligent and it will also activate');
+    WriteAt(2, 7, 'future versions of Terminate you may acquire - from BBS''s for example.');
+    WriteAt(2, 9, 'We have a worldwide network of local Registration Sites waiting to take');
+    WriteAt(2, 10, 'your order(s). All of them accept cheques and cash and many of them also');
+    WriteAt(2, 11, 'take credit cards and company purchase orders. For details, select L.');
+    PutCellAttr(69, 11, ScrArea17);
+    WriteAt(2, 14, 'From 12 August 1995, if you have a VISA, Access, Master, Eurocard or AMEX');
+    WriteAt(2, 15, 'you can register electronically on-line and have your PROFESSIONAL Key');
+    WriteAt(2, 16, 'uploaded to you. The whole automated transaction, start to finish, takes');
+    WriteAt(2, 17, '90 seconds including the time taken to online authorise your credit card!');
+    { Display the text with its screen attribute. }
+    WriteColourAt(0, 13, ProtArea10, UserArea11+RepeatChar(ord(UserArea10), 78)+SmarArea3);
+    WriteAt(0, 18, UserArea11+RepeatChar(ord(UserArea10), 33)+'ø');
+    ProcessWindows(34, 19, 34, 23, ord(DialArea4));
+    WriteAt(34, 24, ModeArea3);
+    WriteColourAt(2, 19, NodeArea11, 'Electronic registration NOW ...');
+    WriteAt(2, 20, 'Local registration information');
+    WriteAt(2, 21, 'View the README.REG file');
+    WriteAt(2, 22, 'Site licence deals');
+    WriteAt(2, 23, 'Exit');
+    ColourRect(2, 19, 2, 22, ord(ScrArea17));
+    PutCellAttr(3, 23, ScrArea17);
+    WriteAt(36, 19, 'So, if you want the immediate upgrade and');
+    WriteAt(36, 20, 'be able of using ALL the power features in');
+    WriteAt(36, 21, 'Terminate '#17'PROFESSIONAL'#16'  for only');
+    WriteAt(36, 22, '99 DEM (Deutsch Marks), select E now:');
+    PutCellAttr(67, 22, ScrArea17);
+    SessArea10 := chr(1);
     repeat
-      DosUti28UpdateDosUti28(25);
-      if BusySpinnerValue >= 2 then
-      begin
-        Num11 := 36866;
-        Temp51.v := WritArea47Value - 1;
-        Temp52.v := 13;
-        Temp53.v := SSeg;
-        Temp54.v := Ofs(vEb);
-        Intr(20, Registers(Temp48));                                  { Call the Serial BIOS. }
-        if (Num11 = 0) and (Temp52.v = 13) then
-        begin
-          ColoSeleUpdateColoSele16(28, 1, CostArea22, StriMessGetStriMess2(Value30));
-          ColoSeleUpdateColoSele14(28, 2, StriMessGetStriMess28(Ord(Temp55.v and 1=1)));
-          ColoSeleUpdateColoSele14(28, 3, StriMessGetStriMess28(Ord(Temp55.v and 2=2)));
-          StriMessUpdateStriMess2(Total6, Value31, Value32);
-          Dispatch20 := 0;
-          FillChar(LogCArea2, 256, 0);
-          while Dispatch20 < 20 do
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(Mem[Dispatch8: Num4 + Dispatch20]);
-            Inc(Dispatch20);
+      HostArea27 := 69;
+      ModeArea22 := 76;
+      ModeArea23 := 86;
+      ModeArea24 := 83;
+      ModeArea25 := 88;
+      { Check the keyboard input. }
+      LastKey := PickItem(19, 5, SessArea10, ord(ModeArea38), 1, 33, 0);
+      if (LastKey<>27) and (SessArea10<#5) then begin
+        if SessArea10=#1 then begin
+          LastKey := 0;
+          if SetuArea10=187 then begin
+            TermKeysUpdateTermKeys20('Already using the PROFESSIONAL version! Contact a registration site!', 30, 1);
+          end else begin
+            InfoTextUpdateInfoText11;
           end;
-          Delete(LogCArea2Text, Pos(#0, LogCArea2Text), 255);         { Remove characters from the string. }
-          ColoSeleUpdateColoSele14(28, 4, StriMessClearStriMess(LogCArea2Text, 20));
-        end;
-      end;
-      if BusySpinnerValue >= 3 then
-      begin
-        Num11 := 36867;
-        Temp51.v := WritArea47Value - 1;
-        Temp54.v := 65535;
-        Intr(20, Registers(Temp48));
-        if Num11 = 0 then
-        begin
-          if Temp54.v = 0 then
-          begin
-            Num11 := 36867;
-            Temp51.v := WritArea47Value - 1;
-            Temp54.v := 0;
-            Intr(20, Registers(Temp48));                              { Call the Serial BIOS. }
-          end;
-          if Num11 = 0 then
-          begin
-            ColoSeleUpdateColoSele16(28, 5, CostArea22, StriMessGetStriMess(Temp54.v, 5)+'  '+StriMessGetStriMess(
-  Temp52.v, 5));
-          end;
-        end;
-      end;
-      DosUti28UpdateDosUti28(25);
-      if BusySpinnerValue >= 5 then
-      begin
-        Num11 := 36869;
-        Temp54.v := 0;
-        Intr(20, Registers(Temp48));                                  { Call the Serial BIOS. }
-        if Num11 = 0 then
-        begin
-          Total7 := LongId(Temp56.v);
-          GetDate(Num7, Dispatch16, Num6, Dispatch20);
-          GetTime(Dispatch15, Num5, Dispatch14, Dispatch20);
-          AsynPr10UpdateAsynPr104(Value33, Value34);
-          ColoSeleUpdateColoSele14(28, 6, StriMessGetStriMess3(Dispatch15, 2)+DialArea25Text+StriMessGetStriMess3(Num5,
-  2)+DialArea25Text+StriMessGetStriMess3(Dispatch14, 2));
-          AsynPr10UpdateAsynPr103(Value34, Value35, 0, Total7);
-          ClearAsynPr10(Value35, Value36);
-          ColoSeleUpdateColoSele14(41, 6, StriMessGetStriMess3(Dispatch18, 2)+DialArea25Text+StriMessGetStriMess3(Num8,
-  2)+DialArea25Text+StriMessGetStriMess3(Dispatch17, 2));
-          ColoSeleUpdateColoSele14(55, 6, StriMessGetStriMess2(Total7)+' seconds   ');
-        end;
-      end;
-      if KeyReady <> 0 then
-      begin
-        LastKey := DosUti26GetDosUti2619(GetDosUti27);                { Check the keyboard input. }
-        if LastKey = 315 then
-        begin
-          SetupIntlUpdateSetupIntl9;
-        end
-        else if (LastKey = 84) and (BusySpinnerValue >= 5) then
-        begin
-          SetTime(Dispatch18, Num8, Dispatch17, 0);
-          SetDate(Num10, Dispatch19, Num9);
-          TermKeysUpdateTermKeys8('Date and time was syncronised with ISDN time', 1);
-        end
-        else if LastKey = 82 then
-        begin
-          Num11 := 36865;
-          Intr(20, Registers(Temp48));                                { Call the Serial BIOS. }
-          if Num11 = 0 then
-          begin
-            TermKeysUpdateTermKeys8('Driver was reset', 1);
-          end
-          else
-          begin
-            TermKeysUpdateTermKeys8('Unable to reset driver', 1);
-          end;
-        end
-        else if LastKey = 83 then
-        begin
-          ColoSeleUpdateColoSele25(28, 7, PbSeArea401Value);
-        end
-        else if (LastKey = 328) or (LastKey = 336) then
-        begin
-          if BusySpinnerValue < 4 then
-          begin
-            TermKeysUpdateTermKeys8('Function not supported by fossil', 1);
-          end
-          else if (LastKey = 336) and (Value30 = 1) then
-          begin
-            TermKeysUpdateTermKeys8('No B-channels to remove', 1);
-          end
-          else
-          begin
-            Num11 := 36868;
-            Temp51.v := WritArea47Value - 1;
-            if LastKey = 328 then                                     { Check the keyboard input. }
-            begin
-              Temp54.v := 1;
-            end
+          LastKey := 0;
+        end else if SessArea10=#3 then begin
+          ReportDialogsList('REGISTER\README.REG', 0);
+        end else if SessArea10=#4 then begin
+          InfoTextUpdateLine;
+        end else if SessArea10=#2 then begin
+          { Save the screen for the dialogue. }
+          OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea10, NodeArea11, 1, 0, NodeArea11,
+    ' AUTHORISED TERMINATE PROFESSIONAL REGISTRATION SITES ');
+          WriteColourAt(1, 0, ProtArea10, '¥ Country, region √');
+          WriteAt(1, 24, '¥ Press D to verify/download newest form for country under menubar *ONLINE* √');
+          ColourRect(2, 0, 18, 0, ord(NodeArea11));
+          ColourRect(2, 24, 76, 24, ord(NodeArea11));
+          PutCellAttr(9, 24, ScrArea17);
+          UserArea76 := NodeArea11;
+          WriteAt(3, 2, 'Argentina, South America                                     ARGENTIN.REG');
+          WriteAt(3, 3, 'Australia                                                    AUSTRALI.REG');
+          WriteAt(3, 4, 'Belgium, Luxemburg                                           BELGIUM.REG');
+          WriteAt(3, 5, 'Brazil                                                       BRAZIL.REG');
+          WriteAt(3, 6, 'Canada                                                       CANADA.REG');
+          WriteAt(3, 7, 'Danmark, Grõnland, Fërõerne                                  DANMARK.REG');
+          WriteAt(3, 8, 'Eire, UK, British Dependent Territories                      UK-EIRE.REG');
+          WriteAt(3, 9, 'Finland / Suomi                                              FINLAND.REG');
+          WriteAt(3, 10, 'France, Monaco, Andorra                                      FRANCE.REG');
+          WriteAt(3, 11, 'Germany, Austria                                             GERMANY.REG');
+          WriteAt(3, 12, 'Israel                                                       ISRAEL.REG');
+          WriteAt(3, 13, 'Italia                                                       ITALIA.REG');
+          WriteAt(3, 14, 'New Zealand, The Pacific Islands                             N-ZEALAN.REG');
+          WriteAt(3, 15, 'Norge                                                        NORGE.REG');
+          WriteAt(3, 16, 'Spain, Portugal                                              SPAIN.REG');
+          WriteAt(3, 17, 'Sverige                                                      SVERIGE.REG');
+          WriteAt(3, 18, 'Switzerland, Liechtenstein                                   HELVETIA.REG');
+          WriteAt(3, 19, 'The Netherlands / Holland                                    HOLLAND.REG');
+          WriteAt(3, 20, 'United States of America                                     USA.REG');
+          WriteAt(3, 22, 'Other country                                                WORLD.REG');
+          FindFirst('REGISTER\*.REG', 32, PbSeArea408);               { Start the directory search. }
+          if DosStatus<>0 then begin
+            TermKeysUpdateTermKeys18('Registration forms not found, please reinstall, any key');
+            ScreSaveGetScreSave;
+            CloseWindow;
+          end else begin
+            case PbSeArea57 of
+              250, 252, 27: begin
+                InfoArea3 := 1;
+              end;
+              54: begin
+                InfoArea3 := 2;
+              end;
+              61: begin
+                InfoArea3 := 3;
+              end;
+              32: begin
+                InfoArea3 := 4;
+              end;
+              55: begin
+                InfoArea3 := 5;
+              end;
+              0: begin
+                InfoArea3 := 6;
+              end;
+              45: begin
+                InfoArea3 := 7;
+              end;
+              44: begin
+                InfoArea3 := 8;
+              end;
+              358: begin
+                InfoArea3 := 9;
+              end;
+              33: begin
+                InfoArea3 := 10;
+              end;
+              37, 43, 49: begin
+                InfoArea3 := 11;
+              end;
+              972: begin
+                InfoArea3 := 12;
+              end;
+              39: begin
+                InfoArea3 := 13;
+              end;
+              64: begin
+                InfoArea3 := 14;
+              end;
+              47: begin
+                InfoArea3 := 15;
+              end;
+              34, 351: begin
+                InfoArea3 := 16;
+              end;
+              46: begin
+                InfoArea3 := 17;
+              end;
+              41: begin
+                InfoArea3 := 18;
+              end;
+              31, 352: begin
+                InfoArea3 := 19;
+              end;
+              1: begin
+                InfoArea3 := 20;
+              end;
             else
-            begin
-              Temp54.v := 2;
+              InfoArea3 := 22;
             end;
-            Intr(20, Registers(Temp48));
-            if Num11 = 2 then
-            begin
-              TermKeysUpdateTermKeys8('Connection/disconnection already in progress', 1);
-            end
-            else if Num11 <> 0 then
-            begin
-              TermKeysUpdateTermKeys8('Not available right now', 1);
-            end;
+            repeat
+              SetuArea9 := 0;
+              ModeArea13 := 0;
+              SetuArea14 := 0;
+              ModeArea := 1;
+              ModeArea35 := 68;
+              { Check the keyboard input. }
+              LastKey := PickItem(1, 22, InfoArea3, ord(ModeArea38), 1, 0, 0);
+              if LastKey=68 then begin
+                case InfoArea3 of
+                  1: begin
+                    IemsArea2 := 27;
+                  end;
+                  2: begin
+                    IemsArea2 := 54;
+                  end;
+                  3: begin
+                    IemsArea2 := 61;
+                  end;
+                  4: begin
+                    IemsArea2 := 32;
+                  end;
+                  5: begin
+                    IemsArea2 := 55;
+                  end;
+                  6: begin
+                    IemsArea2 := 4;
+                  end;
+                  7: begin
+                    IemsArea2 := 45;
+                  end;
+                  8: begin
+                    IemsArea2 := 44;
+                  end;
+                  9: begin
+                    IemsArea2 := 358;
+                  end;
+                  10: begin
+                    IemsArea2 := 33;
+                  end;
+                  11: begin
+                    IemsArea2 := 49;
+                  end;
+                  12: begin
+                    IemsArea2 := 972;
+                  end;
+                  13: begin
+                    IemsArea2 := 39;
+                  end;
+                  14: begin
+                    IemsArea2 := 64;
+                  end;
+                  15: begin
+                    IemsArea2 := 47;
+                  end;
+                  16: begin
+                    IemsArea2 := 34;
+                  end;
+                  17: begin
+                    IemsArea2 := 46;
+                  end;
+                  18: begin
+                    IemsArea2 := 41;
+                  end;
+                  19: begin
+                    IemsArea2 := 31;
+                  end;
+                  20: begin
+                    IemsArea2 := 1;
+                  end;
+                else
+                  IemsArea2 := 0;
+                end;
+                InfoTextWriteDial(Temp43, IemsArea2, 2);
+              end else if LastKey=13 then begin
+                case InfoArea3 of
+                  1: begin
+                    PbFiArea2 := 'AFRICA.REG';
+                  end;
+                  2: begin
+                    PbFiArea2 := 'ARGENTIN.REG';
+                  end;
+                  3: begin
+                    PbFiArea2 := 'AUSTRALI.REG';
+                  end;
+                  4: begin
+                    PbFiArea2 := 'BELGIUM.REG';
+                  end;
+                  5: begin
+                    PbFiArea2 := 'BRAZIL.REG';
+                  end;
+                  6: begin
+                    PbFiArea2 := 'CANADA.REG';
+                  end;
+                  7: begin
+                    PbFiArea2 := 'DANMARK.REG';
+                  end;
+                  8: begin
+                    PbFiArea2 := 'UK-EIRE.REG';
+                  end;
+                  9: begin
+                    PbFiArea2 := 'FINLAND.REG';
+                  end;
+                  10: begin
+                    PbFiArea2 := 'FRANCE.REG';
+                  end;
+                  11: begin
+                    PbFiArea2 := 'GERMANY.REG';
+                  end;
+                  12: begin
+                    PbFiArea2 := 'ISRAEL.REG';
+                  end;
+                  13: begin
+                    PbFiArea2 := 'ITALIA.REG';
+                  end;
+                  14: begin
+                    PbFiArea2 := 'N-ZEALAN.REG';
+                  end;
+                  15: begin
+                    PbFiArea2 := 'NORGE.REG';
+                  end;
+                  16: begin
+                    PbFiArea2 := 'SPAIN.REG';
+                  end;
+                  17: begin
+                    PbFiArea2 := 'SVERIGE.REG';
+                  end;
+                  18: begin
+                    PbFiArea2 := 'HELVETIA.REG';
+                  end;
+                  19: begin
+                    PbFiArea2 := 'HOLLAND.REG';
+                  end;
+                  20: begin
+                    PbFiArea2 := 'USA.REG';
+                  end;
+                  22: begin
+                    PbFiArea2 := 'WORLD.REG';
+                  end;
+                end;
+                PbFiArea2 := 'REGISTER\'+PbFiArea2;
+                FindFirst(PbFiArea2, 32, PbSeArea408);                { Start the directory search. }
+                if (DosStatus<>0) or (pointer(NodeArea16)=nil) then begin
+                  TermKeysUpdateTermKeys19(PbFiArea2+' is missing, please reinstall', 1);
+                end else if ReportDialogsEditor(PbFiArea2) then begin
+                  Flag2 := ConfirmChoice('Replace characters above 127 with stars ''*'' (If printer trouble)', 0, 0);
+                  PbSeArea417 := 'PRN';
+                  LastKey := TermKeysGetTermKeys30(PbSeArea417, 'Print form, press ESC to abort', 70, SetuArea);
+                  if LastKey=13 then begin
+                    assign(PbFiArea18, PbFiArea2);
+                    assign(FidoArea42, PbSeArea417);
+                    reset(PbFiArea18);                                { Open an existing file. }
+                    if ioresult=0 then begin
+                      rewrite(FidoArea42);
+                      if ioresult=0 then begin
+                        NodeArea8 := 0;
+                        FidoArea18 := false;
+                        ImpoArea := false;
+                        {$I+}while not eof(PbFiArea18) and not FidoArea18 do begin{$I-}
+                          if ImpoArea then begin
+                            readln(PbFiArea18, ImpoArea3);
+                            if Flag2 then begin
+                              ImpoArea3 := ReplaceChars(ImpoArea3, [128..255], 42);
+                            end;
+                            writeln(FidoArea42, ImpoArea3);           { Finish the output line. }
+                          end else begin
+                            ImpoArea3 := 'Product information: ';
+                            case StarArea12 of
+                              0: begin
+                                if SetuArea10=187 then begin
+                                  ImpoArea3 := ImpoArea3+'PROFESSIONAL';
+                                end else begin
+                                  ImpoArea3 := ImpoArea3+'SHAREWARE';
+                                end;
+                              end;
+                              1: begin
+                                ImpoArea3 := ImpoArea3+'LITE';
+                              end;
+                              2: begin
+                                ImpoArea3 := ImpoArea3+'PLUS';
+                              end;
+                            end;
+                            ImpoArea3 := ImpoArea3+' '+FidoArea15+' '+MenuFmtGetMenuFmt6;
+                            writeln(FidoArea42, ImpoArea3);           { Finish the output line. }
+                            ImpoArea := true;
+                          end;
+                          NodeArea8 := ioresult;
+                          if NodeArea8<>0 then begin
+                            FidoArea18 := true;
+                            if NodeArea8=162 then begin
+                              TermKeysUpdateTermKeys19('Printer not ready', 1);
+                            end else begin
+                              TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
+                            end;
+                          end;
+                        end;
+                        close(FidoArea42);                            { Release the file handle. }
+                        if NodeArea8=0 then begin
+                          TermKeysUpdateTermKeys19('Thank you for registering', 1);
+                        end;
+                      end;
+                      close(PbFiArea18);
+                      NodeArea8 := ioresult;
+                    end else begin
+                      TermKeysUpdateTermKeys19('Could not open '+PbFiArea2, 1);
+                    end;
+                  end;
+                end else begin
+                  TermKeysUpdateTermKeys19('Error calling external editor', 1);
+                end;
+                LastKey := 0;                                         { Check the keyboard input. }
+              end;
+            until (LastKey=27) or (LastKey=301);
           end;
+          LastKey := 0;
+          CloseWindow;
         end;
       end;
-    until LastKey = 27;                                               { Check the keyboard input. }
-  end
-  else
-  begin
-    TermKeysUpdateTermKeys8('No ISDN fossil driver detected', 1);
-    LastKey := GetDosUti27;
-    if LastKey = 315 then
-    begin
-      SetupIntlUpdateSetupIntl9;
+    until (LastKey=27) or ((SessArea10=#5) or (HostArea6<>0));
+    CloseWindow;
+    LastKey := 0;                                                     { Check the keyboard input. }
+  end;
+
+
+begin
+  ScrArea15 := longint(@WinPickUpdateWinPick16);
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea17, ProtArea16, 0, 0, char(0), '');
+  ProcessWindows(32, 1, 32, 25, ord(DialArea4));
+  ProcessWindows(40, 1, 40, 25, 219);
+  ProcessWindows(72, 1, 72, 25, ord(DialArea4));
+  ProcessWindows(80, 1, 80, 25, 219);
+  WriteAt(1, 3, RepeatChar(ord(UserArea10), 31)+'≈ƒƒƒƒƒƒƒ€'+RepeatChar(196, 31)+'≈ƒƒƒƒƒƒƒ€');
+  PbFiArea2 := 'Select program...';
+  WriteAt(2, 2, PbFiArea2);
+  WriteAt(42, 2, PbFiArea2);
+  WriteAt(34, 1, 'DATE');
+  WriteAt(34, 2, 'REG''D');
+  WriteAt(74, 1, 'DATE');
+  WriteAt(74, 2, 'REG''D');
+  for CallArea4 := 1 to 22 do begin
+    if CallArea4 mod 2=0 then begin
+      WriteAt(36, CallArea4+1+1, '/');
+      WriteAt(76, CallArea4+1+1, '/');
     end;
   end;
-  UpdateConnStri(0);
-  ColoSeleUpdateColoSele28;
-  LastKey := 0;                                                       { Check the keyboard input. }
+  WriteColourAt(2, 4, ProtArea17, 'Terminate PROFESSIONAL');          { Display the text with its screen attribute. }
+  WriteColourAt(2, 5, ProtArea16, ' Strathrory Systems Limited');
+  WriteColourAt(2, 8, ProtArea17, 'Doorway remote control');
+  WriteColourAt(2, 9, ProtArea16, ' Marshall Dudley');
+  WriteColourAt(2, 10, ProtArea17, 'cFos ISDN fossil driver');
+  WriteColourAt(2, 11, ProtArea16, ' C. Lueders, M. Winkler');
+  WriteColourAt(2, 12, ProtArea17, 'SIO  OS/2 serial driver');
+  WriteColourAt(2, 13, ProtArea16, ' Raymond L. Gwinn');
+  WriteColourAt(2, 14, ProtArea17, 'X00  DOS  fossil driver');
+  WriteColourAt(2, 15, ProtArea16, ' Raymond L. Gwinn');
+  UserArea76 := ProtArea16;
+  if SetuArea10=187 then begin
+    { Start the directory search. }
+    FindFirst(GetStrUtil14('£üg6ûë@u—∂óR', 70040, -1161949625), 32, PbSeArea408);
+    if DosStatus=0 then begin
+      UnpackTime(HostArea104, EmsiArea4);
+      WriteAt(34, 4, ZeroPad(EmsiArea5, 2));
+      WriteAt(37, 4, ZeroPad(EmsiArea4-1900, 2));
+    end;
+  end;
+  Flag := true;
+  Value4 := 1;
+  if InfoArea=(-1) then begin
+    InfoTextSetReset2;
+  end;
+  repeat
+    if Flag then begin
+      UserArea12 := 1;
+    end else begin
+      UserArea12 := 41;
+    end;
+    ColourRect(ord(UserArea12Ch), Value4 shl 1+1+1, UserArea12+30, Value4 shl 1+1+1, ord(ModeArea38));
+    UpdateOpCrt5(ord(UserArea12Ch), Value4 shl 1+1+1);
+    LastKey := ScreSaveGetScreSave;                                   { Check the keyboard input. }
+    ColourRect(ord(UserArea12Ch), Value4 shl 1+1+1, UserArea12+30, Value4 shl 1+1+1, ord(ProtArea17));
+    if LastKey=13 then begin
+      if Flag then begin
+        case Value4 of
+          1: begin
+            SetSelect;
+          end;
+          3: begin
+            ReportDialogsList('HOST\DOORWAY.REG', 0);
+          end;
+          4, 5, 6: begin
+            InfoTextUpdateInfoText13;
+          end;
+        else
+          InfoTextUpdateInfoText12;
+        end;
+      end else if Value4 in [1] then begin
+        InfoTextUpdateInfoText12;
+      end else begin
+        InfoTextUpdateInfoText12;
+      end;
+    end else if LastKey=328 then begin
+      dec(Value4);
+    end else if LastKey=336 then begin
+      inc(Value4);
+    end else if (LastKey=331) or ((LastKey=333) or ((LastKey=9) or (LastKey=271))) then begin
+      Flag := not Flag;
+    end;
+    if Value4<1 then begin
+      Value4 := 11;
+      Flag := not Flag;
+    end else if Value4>11 then begin
+      Value4 := 1;
+      Flag := not Flag;
+    end;
+  until (LastKey=27) or ((LastKey=301) or (HostArea6<>0));            { Check the keyboard input. }
+  CloseWindow;
+  TermEngClearBuffer;
+  FlushInBuffer(longint(EngArea8));
+  ScrArea15 := longint(@RunTermEng8);
 end;
 
 end.

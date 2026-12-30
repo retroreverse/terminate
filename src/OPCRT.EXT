@@ -1,0 +1,44 @@
+{ Declarations for OpCrt. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O-,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  PByte = ^byte;
+  TByteArray236 = array[0..235] of byte;
+  TByteArray18 = array[0..17] of byte;
+  TItems = array[1..6] of char;
+  PWord = ^word;
+var OpCrArea: word;
+var OpCrArea23: byte;
+var OpCrArea7: byte;
+var FaxDArea4: word;
+var OpCrArea39: pointer;
+var BiosSeg: word;
+var OpCrArea11: word;
+var OpCrArea41: byte;
+var OpCrArea42: byte;
+var DgroArea341: byte;
+var OpCrArea46: word;
+var OpCrArea37: word;
+var StdOutput: text;
+var ExitAddress: longint;
+var OpCrArea38: longint;
+var OpCrArea32: byte;
+var DirectVideo: byte;
+var CheckSnow: byte;
+var OpCrArea40: boolean;
+var OpCrArea41View: TItems;
+var OpCrArea42View: TItems;
+var OpCrArea25: byte;
+var OpCrArea45: byte;
+var OpCrArea45File: text;
+var StdOutputValue: byte;
+var OpCrArea18: byte;
+procedure SetCBreak(Arg: byte);
+procedure GetCBreak(var Arg);
+implementation
+procedure SetCBreak(Arg: byte);
+begin end;
+procedure GetCBreak(var Arg);
+begin end;
+end.

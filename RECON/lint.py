@@ -30,13 +30,27 @@ def audit(src):
     from hashlib import sha256
 
     layout = json.loads((src / "manifest.json").read_text())
-    units = layout["units"]
+    units = layout
     names = list(units)
-    order = layout["link"]["order"]
-    if len(set(order)) != len(order) or set(names) - set(order):
-        problems.append("Missing or duplicate unit in manifest")
-    if OLD.search(json.dumps(layout)):
-        problems.append("Old symbol in manifest")
+    link = json.loads((src / "link.json").read_text())
+    order = link["order"]
+    if len(set(order)) != len(order) or set(d["unit"] for d in units.values()) - set(
+        order
+    ) - {"DgroImag"}:
+        problems.append("Missing or duplicate unit in link order")
+    for f in src.glob("*.json"):
+        for token in OLD.finditer(f.read_text()):
+            counts["old"] += 1
+            problems.append(f"{f.name}: placeholder {token[0]}")
+    for name, d in units.items():
+        if not (src / (name.upper()[:8] + ".EXT")).is_file():
+            problems.append(f"Missing imports for {name}")
+        for pair in d["porder"] + d["eorder"]:
+            if pair and pair[1] not in link["routines"].get(pair[0], {}):
+                problems.append(f"{name}: unknown routine {pair}")
+        for glob in d["gnames"]:
+            if glob not in link["globals"]:
+                problems.append(f"{name}: unknown global {glob}")
     extensions = (".PAS", ".ASM", ".CFG", ".DRV", ".INT", ".EXT")
     for path in sorted(src.iterdir()):
         ext = path.suffix
@@ -52,7 +66,7 @@ def audit(src):
             if not declared or declared[1].upper()[:8] != path.stem:
                 problems.append(f"{path.name}: unit name")
         if not asm:
-            for label in re.findall(r"(?im)^\s*(@+[0-9]\w{3,}):", text):
+            for label in re.findall(r"(?im)^\s*(@+(?:[0-9]\w{3,}|[A-F0-9]{4})):", text):
                 counts["old"] += 1
                 problems.append(f"{path.name}: inline label {label}")
         comments = 0
@@ -65,7 +79,11 @@ def audit(src):
                 if BANNED.search(token):
                     counts["banned"] += 1
                     problems.append(f"{path.name}: banned comment {token[:65]}")
-            if OLD.search(token) or STACK.fullmatch(token):
+            if (
+                OLD.search(token)
+                or STACK.fullmatch(token)
+                or (token[0].isalpha() and "_" in token)
+            ):
                 counts["old"] += 1
                 problems.append(f"{path.name}: placeholder {token[:60]}")
         n = len(text.splitlines())
@@ -86,7 +104,7 @@ def audit(src):
                 if name.upper()[:8] != path.stem:
                     continue
                 unit = units[name]
-                unknown = set(unit["routines"]) - procs - set(unit.get("tset", []))
+                unknown = set(unit["procs"]) - procs
                 if unknown:
                     problems.append(
                         f"{name}: missing declarations {sorted(unknown)[:4]}"
@@ -102,7 +120,7 @@ def audit(src):
     if not 2 <= density <= 5:
         problems.append("Comment density outside 2..5 per 100 lines")
     print(
-        f"{counts['.PAS']} Pascal, {counts['.ASM']} assembly plus compiler interfaces and drivers, {counts['lines']} lines, "
+        f"{counts['.PAS']} Pascal, {counts['.ASM']} assembly, {counts['.EXT']} interfaces, {counts['lines']} lines, "
         f"{counts['comments']} comments ({density:.2f}/100), "
         f"{counts['old']} placeholders, {counts['banned']} banned comments"
     )

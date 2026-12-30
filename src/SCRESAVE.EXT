@@ -1,0 +1,59 @@
+{ Declarations for ScreSave. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TCallBack = procedure;
+  TStr19 = string[19];
+  TWordArray2 = array[0..1] of word;
+var ScreArea2: byte;
+var ScreArea2View: TWordArray2;
+var DgroArea253: byte;
+var StarArea35: TCallBack;
+var ScrArea15: TCallBack;
+var ScreArea: word;
+var SessArea: byte;
+var ScreAreaValue: byte;
+var DgroArea250: byte;
+var FileArea10: byte;
+var StarArea36: TCallBack;
+var DgroArea252: byte;
+function UpdateOpCrt: boolean;
+procedure Intr(Arg: byte; var Arg2);
+function GetMouseDrv: boolean;
+procedure TaskEnvUpdateTaskEnv5;
+function GetMouseDrv2: word;
+function ExtendedKeyboard: boolean;
+function UpdateOpCrt2: word;
+procedure RunWinPick3;
+function GetWinPick4: boolean;
+procedure UpdateOpCrt12(Arg2: word);
+procedure UpdateOpCrt11(Arg2: word);
+procedure UpdateOpCrt13;
+implementation
+function UpdateOpCrt: boolean;
+begin end;
+procedure Intr(Arg: byte; var Arg2);
+begin end;
+function GetMouseDrv: boolean;
+begin end;
+procedure TaskEnvUpdateTaskEnv5;
+begin end;
+function GetMouseDrv2: word;
+begin end;
+function ExtendedKeyboard: boolean;
+begin end;
+function UpdateOpCrt2: word;
+begin end;
+procedure RunWinPick3;
+begin end;
+function GetWinPick4: boolean;
+begin end;
+procedure UpdateOpCrt12(Arg2: word);
+begin end;
+procedure UpdateOpCrt11(Arg2: word);
+begin end;
+procedure UpdateOpCrt13;
+begin end;
+end.

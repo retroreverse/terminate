@@ -1,0 +1,18 @@
+{ Declarations for ScriFunc. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..3] of byte; f: longint end;
+  TFields2 = record Filler: array[0..7] of byte; f: word end;
+  TFields3 = record Filler: array[0..30] of byte; f: pointer end;
+  PFields3 = ^TFields3;
+  TStr30 = string[30];
+  TFields4 = record Filler: array[0..0] of byte; f: byte end;
+  TFields5 = record Filler: array[0..3] of byte; f: pointer end;
+  TFields6 = record Filler: array[0..30] of byte; f: longint end;
+  PFields6 = ^TFields6;
+  PStr30 = ^TStr30;
+  PString = ^string;
+implementation
+end.

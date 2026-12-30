@@ -1,9 +1,0 @@
-{ Link the ModemCfg routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, ModemCfg;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @ModemCfgAllocBufferKey;
-p := @ModemCfgUpdateModemCfg;
-end;
-begin Q end.

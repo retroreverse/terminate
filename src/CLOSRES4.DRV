@@ -1,9 +1,0 @@
-{ Link the ClosRes4 routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, ClosRes4;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @UpdateClosRes4;
-p := @FindClosRes4;
-end;
-begin Q end.

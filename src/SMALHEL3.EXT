@@ -1,0 +1,10 @@
+{ Declarations for SmalHel3. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var SmalArea: longint;
+function GetSmalHel4(Arg: word): word;
+implementation
+function GetSmalHel4(Arg: word): word;
+begin end;
+end.

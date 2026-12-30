@@ -1,0 +1,15 @@
+{ Declarations for ScriQueu. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..3] of byte; f: longint end;
+  TFields2 = record Filler: array[0..3] of byte; f: pointer end;
+  PFields2 = ^TFields2;
+  PPointer = ^pointer;
+  PByte = ^byte;
+  PString = ^string;
+  PFields = ^TFields;
+  PLongint = ^longint;
+implementation
+end.

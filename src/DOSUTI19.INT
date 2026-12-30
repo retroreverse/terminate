@@ -1,9 +1,0 @@
-{ DosUti19 interface. }
-{$F+,O+}
-unit DosUti19;
-interface
-uses TTypes;
-function DosUti19GetDosUti19(Arg: Byte): String;
-implementation
-function DosUti19GetDosUti19(Arg: Byte): String; begin end;
-end.

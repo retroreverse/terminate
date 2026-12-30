@@ -1,0 +1,36 @@
+{ Declarations for DosUti43. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var SwapSize: word;
+var ExecArea24: word;
+var ExecArea25: word;
+var ExecArea26: word;
+var ExecArea27: word;
+var ExecArea23: word;
+var ExecArea14: word;
+var ExecArea15: word;
+var ExecArea16: word;
+var ExecArea17: word;
+var ExecArea20: byte;
+var SwapToEms: byte;
+var SwapToXms: byte;
+var SwapToDisk: byte;
+var XmsDArea: word;
+var XmsDArea2: word;
+var ExecArea18: word;
+var ExecArea19: word;
+var ExecArea6: word;
+var ExecArea: word;
+var ExecArea9: word;
+var ExecArea4: word;
+var ExecArea7: word;
+var ExecArea5: word;
+var ExecArea8: word;
+var ExecArea10: byte;
+var ExecArea11: byte;
+var ExecArea13: word;
+var ExecArea12: word;
+var DosStatus: word;
+implementation
+end.

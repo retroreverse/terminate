@@ -1,0 +1,19 @@
+{ Declarations for BuffStre. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..3] of byte; f: pointer end;
+  TFields2 = record Filler: array[0..1] of byte; f: word end;
+  TFields3 = record Filler: array[0..9] of byte; f: word end;
+  TByteArray2 = array[0..1] of byte;
+  PByteArray2 = ^TByteArray2;
+  TByteArray256 = array[0..255] of byte;
+  PByte = ^byte;
+  TFields4 = record Filler: array[0..7] of byte; f: word end;
+  TItems = array[1..2] of byte;
+function GetSmalHel3(var Arg; Arg2: word): boolean;
+implementation
+function GetSmalHel3(var Arg; Arg2: word): boolean;
+begin end;
+end.

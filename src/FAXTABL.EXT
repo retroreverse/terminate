@@ -1,0 +1,36 @@
+{ Declarations for FaxTabl. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr128 = string[128];
+  TByteArray44 = array[0..43] of byte;
+  TByteArray128 = array[0..127] of byte;
+  TFields = file;
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TByteArray2 = array[0..1] of byte;
+  TByteArray10 = array[0..9] of byte;
+  TByteArray129 = array[0..128] of byte;
+  TByteArray12 = array[0..11] of byte;
+  TStr79 = string[79];
+  TByteArray1 = array[0..0] of byte;
+  TByteArray80 = array[0..79] of byte;
+  TByteArray1024 = array[0..1023] of byte;
+var DosStatus: integer;
+procedure FindFirst(const Arg: string; Arg2: word; var Arg3);
+procedure Intr(Arg2: byte; var Arg3);
+function StripBackslash(Path: string): string;
+function ExpandEnv(S: string): string;
+function AddBackslash(Path: string): string;
+implementation
+procedure FindFirst(const Arg: string; Arg2: word; var Arg3);
+begin end;
+procedure Intr(Arg2: byte; var Arg3);
+begin end;
+function StripBackslash(Path: string): string;
+begin end;
+function ExpandEnv(S: string): string;
+begin end;
+function AddBackslash(Path: string): string;
+begin end;
+end.

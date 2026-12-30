@@ -1,0 +1,286 @@
+{ Declarations for ApYmodem. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TCallBack = procedure(Arg: longint; Arg2: word);
+  TFields = record Filler: array[0..126] of byte; f: byte end;
+  PFields = ^TFields;
+  TFields2 = record Filler: array[0..25] of byte; f: byte end;
+  PFields2 = ^TFields2;
+  PLongint = ^longint;
+  TView = record case byte of 0: (Filler2: array[0..365] of byte; FieldWord: word); 1: (Filler3: array[0..367] of byte;
+  FieldWord2:
+    word); 2: (Filler4: array[0..21] of byte; FieldValue: byte); 3: (Filler5: array[0..16] of byte; FieldValue2: byte);
+  4: (Filler6:
+    array[0..3] of byte; FieldValue3: byte); 5: (Filler7: array[0..362] of byte; FieldValue4: byte); 6: (Filler8:
+  array[0..557] of byte;
+    FieldValue5: byte) end;
+  PView = ^TView;
+  TView2 = record case byte of 0: (FieldPtr: pointer); 1: (Filler3: array[0..4] of byte; FieldValue6: byte); 2: (Filler4:
+  array[0..5] of byte;
+    FieldValue7: byte); 3: (Filler5: array[0..6] of byte; FieldValue8: byte); 4: (Filler6: array[0..7] of byte;
+  FieldValue9: byte); 5: (Filler7:
+    array[0..8] of byte; FieldValue10: byte) end;
+  PView2 = ^TView2;
+  PByte = ^byte;
+  TView3 = record case byte of 0: (Filler2: array[0..126] of byte; FieldValue11: byte) end;
+  PView3 = ^TView3;
+  TFields3 = record Filler: array[0..106] of byte; f: byte end;
+  PFields3 = ^TFields3;
+  TView4 = record case byte of 0: (Filler2: array[0..248] of byte; FieldValue12: byte); 1: (Filler3: array[0..253] of
+  byte; FieldWord3:
+    word); 2: (FieldPtr2: pointer) end;
+  PView4 = ^TView4;
+  TView5 = record case byte of 0: (FieldPtr3: pointer); 1: (Filler3: array[0..125] of byte; FieldValue13: byte); 2: (
+  Filler4: array[0..40] of
+    byte; FieldValue14: byte) end;
+  PView5 = ^TView5;
+  TView6 = record case byte of 0: (Filler2: array[0..345] of byte; FieldWord4: word); 1: (Filler3: array[0..347] of byte;
+  FieldWord5:
+    word) end;
+  PView6 = ^TView6;
+  TView7 = record case byte of 0: (FieldPtr4: pointer); 1: (Filler3: array[0..6] of byte; FieldValue15: byte) end;
+  PView7 = ^TView7;
+  TCallBack2 = procedure(Arg: pointer; Arg2: byte);
+  TByteArray8 = array[0..7] of byte;
+  TCallBack3 = function(Arg: pointer): byte;
+  TCallBack4 = function(Arg: pointer; var Arg2): byte;
+  TFields4 = record Filler: array[0..0] of byte; f: string end;
+  TFields5 = record Filler: array[0..0] of byte; f: byte end;
+  TCallBack5 = procedure(Arg: pointer);
+  TItems = array[1..2] of byte;
+  PItems = ^TItems;
+  TCallBack6 = procedure(Arg: pointer; Arg2: word);
+  TCallBack7 = procedure(Arg: pointer; var Arg2);
+  TStr79 = string[79];
+  TView8 = record case byte of 0: (Filler2: array[0..325] of byte; FieldData: TCallBack2); 1: (Filler3: array[0..369] of
+  byte; FieldData2:
+    TByteArray8); 2: (Filler4: array[0..377] of byte; FieldValue16: byte); 3: (Filler5: array[0..369] of byte;
+  FieldValue17: byte); 4: (Filler6:
+    array[0..378] of byte; FieldWord6: word); 5: (Filler7: array[0..26] of byte; FieldWord7: word); 6: (FieldPtr5:
+  pointer); 7: (Filler9:
+    array[0..349] of byte; FieldValue18: byte); 8: (Filler10: array[0..34] of byte; FieldWord8: word); 9: (Filler11:
+  array[0..121] of byte;
+    FieldData3: TCallBack4); 10: (Filler12: array[0..41] of byte; FieldData4: TStr79); 11: (Filler13: array[0..32] of
+  byte; FieldWord9: word); 12: (
+    Filler14: array[0..380] of byte; FieldData5: TCallBack5); 13: (Filler15: array[0..4] of byte; FieldCount: longint);
+  14: (Filler16:
+    array[0..8] of byte; FieldPtr6: pointer); 15: (Filler17: array[0..28] of byte; FieldWord10: word); 16: (Filler18:
+  array[0..337] of
+    byte; FieldCount2: longint); 17: (Filler19: array[0..341] of byte; FieldCount3: longint); 18: (Filler20:
+  array[0..357] of byte;
+    FieldCount4: longint); 19: (Filler21: array[0..41] of byte; FieldValue19: byte); 20: (Filler22: array[0..30] of byte;
+  FieldWord11:
+    word); 21: (Filler23: array[0..361] of byte; FieldValue20: byte); 22: (Filler24: array[0..21] of byte; FieldValue21:
+  byte); 23: (Filler25:
+    array[0..388] of byte; FieldData6: TCallBack5) end;
+  PView8 = ^TView8;
+  TView9 = record case byte of 0: (FieldPtr7: pointer); 1: (Filler3: array[0..40] of byte; FieldValue22: byte); 2: (
+  Filler4: array[0..16] of
+    byte; FieldValue23: byte); 3: (Filler5: array[0..8] of byte; FieldValue24: byte); 4: (Filler6: array[0..6] of byte;
+  FieldValue25: byte); 5: (
+    Filler7: array[0..16] of byte; FieldData7: TByteArray8); 6: (Filler8: array[0..41] of byte; FieldText: string); 7: (
+  Filler9: array[0..126] of
+    byte; FieldPtr8: pointer); 8: (Filler10: array[0..121] of byte; FieldCount5: longint); 9: (Filler11: array[0..4] of
+  byte; FieldValue26:
+    byte); 10: (Filler12: array[0..3] of byte; FieldValue27: byte); 11: (Filler13: array[0..29] of byte; FieldWord12:
+  word); 12: (Filler14:
+    array[0..31] of byte; FieldWord13: word); 13: (Filler15: array[0..125] of byte; FieldValue28: byte); 14: (Filler16:
+  array[0..5] of
+    byte; FieldValue29: byte); 15: (Filler17: array[0..7] of byte; FieldValue30: byte); 16: (Filler18: array[0..39] of
+  byte; FieldValue31:
+    byte); 17: (Filler19: array[0..10] of byte; FieldWord14: word) end;
+  PView9 = ^TView9;
+  TByteArray68 = array[0..67] of byte;
+  TStr8 = string[8];
+  TByteArray6 = array[0..5] of byte;
+  TByteArray256 = array[0..255] of byte;
+  PPointer = ^pointer;
+  TView10 = record case byte of 0: (Filler2: array[0..333] of byte; FieldData8: TCallBack5) end;
+  PView10 = ^TView10;
+  TByteArray4 = array[0..3] of byte;
+  TView11 = record case byte of 0: (FieldPtr9: pointer); 1: (Filler3: array[0..36] of byte; FieldValue32: byte); 2: (
+  Filler4: array[0..377]
+    of byte; FieldValue33: byte) end;
+  PView11 = ^TView11;
+  TView12 = record case byte of 0: (FieldPtr10: pointer); 1: (Filler3: array[0..40] of byte; FieldValue34: byte) end;
+  PView12 = ^TView12;
+  TView13 = record case byte of 0: (Filler2: array[0..345] of byte; FieldWord15: word); 1: (Filler3: array[0..347] of
+  byte; FieldWord16:
+    word) end;
+  PView13 = ^TView13;
+  TView14 = record case byte of 0: (FieldPtr11: pointer); 1: (Filler3: array[0..6] of byte; FieldValue35: byte) end;
+  PView14 = ^TView14;
+  TItems2 = array[1..2] of char;
+  PItems2 = ^TItems2;
+  TCallBack8 = procedure(Arg: pointer; Arg2: byte; Arg3: byte);
+  TView15 = record case byte of 0: (Filler2: array[0..369] of byte; FieldData9: TByteArray8); 1: (Filler3: array[0..377]
+  of byte; FieldValue36:
+    byte); 2: (Filler4: array[0..369] of byte; FieldValue37: byte); 3: (Filler5: array[0..378] of byte; FieldWord17:
+  word); 4: (Filler6:
+    array[0..361] of byte; FieldValue38: byte); 5: (Filler7: array[0..4] of byte; FieldCount6: longint); 6: (Filler8:
+  array[0..337] of
+    byte; FieldCount7: longint); 7: (Filler9: array[0..341] of byte; FieldCount8: longint); 8: (Filler10: array[0..357]
+  of byte;
+    FieldCount9: longint); 9: (Filler11: array[0..30] of byte; FieldWord18: word); 10: (Filler12: array[0..41] of byte;
+  FieldValue39:
+    byte); 11: (Filler13: array[0..21] of byte; FieldValue40: byte); 12: (FieldPtr12: pointer); 13: (Filler15:
+  array[0..22] of byte;
+    FieldWord19: word); 14: (Filler16: array[0..345] of byte; FieldWord20: word); 15: (Filler17: array[0..28] of byte;
+  FieldWord21:
+    word); 16: (Filler18: array[0..349] of byte; FieldValue41: byte); 17: (Filler19: array[0..41] of byte; FieldData10:
+  TStr79); 18: (
+    Filler20: array[0..32] of byte; FieldWord22: word); 19: (Filler21: array[0..257] of byte; FieldText2: string); 20: (
+  Filler22:
+    array[0..12] of byte; FieldData11: TCallBack8) end;
+  PView15 = ^TView15;
+  TView16 = record case byte of 0: (FieldPtr13: pointer); 1: (Filler3: array[0..40] of byte; FieldValue42: byte); 2: (
+  Filler4: array[0..126]
+    of byte; FieldPtr14: pointer); 3: (Filler5: array[0..35] of byte; FieldWord23: word); 4: (Filler6: array[0..4] of
+  byte; FieldValue43:
+    byte); 5: (Filler7: array[0..16] of byte; FieldValue44: byte); 6: (Filler8: array[0..16] of byte; FieldData12:
+  TByteArray8); 7: (Filler9:
+    array[0..12] of byte; FieldValue45: byte); 8: (Filler10: array[0..14] of byte; FieldValue46: byte); 9: (Filler11:
+  array[0..15] of byte;
+    FieldValue47: byte); 10: (Filler12: array[0..9] of byte; FieldValue48: byte); 11: (Filler13: array[0..33] of byte;
+  FieldWord24: word);
+    12: (Filler14: array[0..8] of byte; FieldValue49: byte); 13: (Filler15: array[0..6] of byte; FieldValue50: byte); 14:
+  (Filler16:
+    array[0..130] of byte; FieldPtr15: pointer); 15: (Filler17: array[0..7] of byte; FieldValue51: byte); 16: (Filler18:
+  array[0..121]
+    of byte; FieldCount10: longint) end;
+  PView16 = ^TView16;
+  TStr5 = string[5];
+  TByteArray128 = array[0..127] of byte;
+  TCharArray256 = array[0..255] of char;
+  TFields6 = file;
+  TView17 = record case byte of 0: (Filler2: array[0..333] of byte; FieldData13: TCallBack5) end;
+  PView17 = ^TView17;
+var ExtPArea24: word;
+var CompArea6: TCallBack;
+var DgroArea137: byte;
+var DgroArea139: word;
+var DgroArea140: word;
+var CompArea5: TCallBack3;
+var CompArea6View6: TCallBack6;
+var CompArea4: TCallBack7;
+var DgroArea143: byte;
+var FaxCArea30: TCallBack2;
+procedure ApMiscUpdateApMisc(Arg4: word);
+procedure ApAbsPclSetStatus(var Arg5; Arg6: pointer; Arg4: word);
+function PortStatus: word;
+function GetSmalHel3(var Arg6; Arg4: word): boolean;
+procedure FreeApAbsPcl4(var Arg4);
+procedure UpdateSmalHel3(var Arg6; Arg4: word);
+procedure Set1KMode(Arg6: pointer; Arg4: byte);
+procedure ResetStatus(Arg4: pointer);
+procedure ShowFirstStatus(Arg4: pointer);
+function ApXmodemSetStatus2(Arg4: pointer): boolean;
+function TimerExpired(Timer: TByteArray8): boolean;
+procedure NewTimer(var Timer; Ticks: longint);
+procedure ApAbsPclSetStatus5(Arg7: pointer; Arg6: boolean; Arg4: boolean);
+function ApXmodemStartTimer(Arg4: pointer): boolean;
+function ApXmodemSetStatus10(Arg4: pointer): boolean;
+function UpdateApmiApmo4(const Arg4: string): string;
+procedure FSplit(var Arg8; var Arg9; var Arg7; var Arg4);
+function OctalStr(Arg4: longint): string;
+function ApAbsPclUnpackDate(Arg4: longint): longint;
+procedure ShowLastStatus(Arg4: pointer);
+procedure ProcessApXmodem(Arg9: pointer; var Arg7; Arg6: word; Arg4: byte);
+function OutBuffUsed(Arg4: longint): word;
+function ApXmodemSetStatus3(Arg4: pointer): boolean;
+function ApXmodemSetStatus6(Arg4: pointer): byte;
+function GetHandshakeChar(Arg4: pointer): byte;
+function ApXmodemSetStatus13(Arg7: pointer; var Arg4): boolean;
+procedure ApXmodemSetStatus(Arg4: pointer);
+procedure FlushInBuffer(Arg4: longint);
+procedure ApXmodemSetStatus4(Arg8: pointer; var Arg9; var Arg7; var Arg4);
+procedure SendHandshakeChar(Arg6: pointer; Arg4: byte);
+function UpdateApmiApmo2(Arg4: byte): char;
+function ApmiApmoGetApmiApmo9(Arg4: string): string;
+function OctalStr2Long(Arg4: string): longint;
+procedure ApXmodemSetStatus14(Arg4: pointer);
+function RunApXmodem2(Arg4: pointer): byte;
+function ApAbsPclPackDate(Arg4: longint): pointer;
+procedure SetFTime(var Arg7; Arg4: longint);
+function FlagIsSet(f, m: word): boolean;
+  inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+function LoCase(c: char): char;
+  inline($58/$3C/$41/$72/$06/$3C/$5A/$77/$02/$0C/$20);
+implementation
+procedure ApMiscUpdateApMisc(Arg4: word);
+begin end;
+procedure ApAbsPclSetStatus(var Arg5; Arg6: pointer; Arg4: word);
+begin end;
+function PortStatus: word;
+begin end;
+function GetSmalHel3(var Arg6; Arg4: word): boolean;
+begin end;
+procedure FreeApAbsPcl4(var Arg4);
+begin end;
+procedure UpdateSmalHel3(var Arg6; Arg4: word);
+begin end;
+procedure Set1KMode(Arg6: pointer; Arg4: byte);
+begin end;
+procedure ResetStatus(Arg4: pointer);
+begin end;
+procedure ShowFirstStatus(Arg4: pointer);
+begin end;
+function ApXmodemSetStatus2(Arg4: pointer): boolean;
+begin end;
+function TimerExpired(Timer: TByteArray8): boolean;
+begin end;
+procedure NewTimer(var Timer; Ticks: longint);
+begin end;
+procedure ApAbsPclSetStatus5(Arg7: pointer; Arg6: boolean; Arg4: boolean);
+begin end;
+function ApXmodemStartTimer(Arg4: pointer): boolean;
+begin end;
+function ApXmodemSetStatus10(Arg4: pointer): boolean;
+begin end;
+function UpdateApmiApmo4(const Arg4: string): string;
+begin end;
+procedure FSplit(var Arg8; var Arg9; var Arg7; var Arg4);
+begin end;
+function OctalStr(Arg4: longint): string;
+begin end;
+function ApAbsPclUnpackDate(Arg4: longint): longint;
+begin end;
+procedure ShowLastStatus(Arg4: pointer);
+begin end;
+procedure ProcessApXmodem(Arg9: pointer; var Arg7; Arg6: word; Arg4: byte);
+begin end;
+function OutBuffUsed(Arg4: longint): word;
+begin end;
+function ApXmodemSetStatus3(Arg4: pointer): boolean;
+begin end;
+function ApXmodemSetStatus6(Arg4: pointer): byte;
+begin end;
+function GetHandshakeChar(Arg4: pointer): byte;
+begin end;
+function ApXmodemSetStatus13(Arg7: pointer; var Arg4): boolean;
+begin end;
+procedure ApXmodemSetStatus(Arg4: pointer);
+begin end;
+procedure FlushInBuffer(Arg4: longint);
+begin end;
+procedure ApXmodemSetStatus4(Arg8: pointer; var Arg9; var Arg7; var Arg4);
+begin end;
+procedure SendHandshakeChar(Arg6: pointer; Arg4: byte);
+begin end;
+function UpdateApmiApmo2(Arg4: byte): char;
+begin end;
+function ApmiApmoGetApmiApmo9(Arg4: string): string;
+begin end;
+function OctalStr2Long(Arg4: string): longint;
+begin end;
+procedure ApXmodemSetStatus14(Arg4: pointer);
+begin end;
+function RunApXmodem2(Arg4: pointer): byte;
+begin end;
+function ApAbsPclPackDate(Arg4: longint): pointer;
+begin end;
+procedure SetFTime(var Arg7; Arg4: longint);
+begin end;
+end.

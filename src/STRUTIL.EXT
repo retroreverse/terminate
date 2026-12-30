@@ -1,0 +1,55 @@
+{ Declarations for StrUtil. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..0] of byte; f: char end;
+  TCharArray256 = array[0..255] of char;
+  TByteArray1 = array[0..0] of byte;
+  TStr20 = string[20];
+  TStr11 = string[11];
+  TByteArray256 = array[0..255] of byte;
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TCharSet = set of 0..255;
+  TStr1 = string[1];
+  TFields3 = record Filler: array[0..1] of byte; f: byte end;
+  TFields4 = record Filler: array[0..2] of byte; f: byte end;
+  TStr16 = string[16];
+  TByteArray17 = array[0..16] of byte;
+  TStr80 = string[80];
+  PString = ^string;
+  TByteArray2 = array[0..1] of byte;
+  PByteArray2 = ^TByteArray2;
+  TStr9 = string[9];
+  TStr3 = string[3];
+  TStr8 = string[8];
+  TFields5 = record Filler: array[0..3] of byte; f: word end;
+var StrUArea: TStr1;
+var DgroArea283: char;
+var StrUArea2: longint;
+var StarArea10: byte;
+var StrUArea3: word;
+var DgroArea284: word;
+var WinPArea21: byte;
+var WinPArea19: TStr1;
+var WinPArea19Value: byte;
+function UpdateApmiApmo3(const Arg: string): string;
+function UpdateApmiApmo2(Arg: byte): char;
+function GetEnv(const Arg: string): string;
+function UpdateApmiApmo4(const Arg: string): string;
+function VideHelpGetVideHelp3(Arg: byte): string;
+function UppercaseVideHelp(Arg: string): longint;
+implementation
+function UpdateApmiApmo3(const Arg: string): string;
+begin end;
+function UpdateApmiApmo2(Arg: byte): char;
+begin end;
+function GetEnv(const Arg: string): string;
+begin end;
+function UpdateApmiApmo4(const Arg: string): string;
+begin end;
+function VideHelpGetVideHelp3(Arg: byte): string;
+begin end;
+function UppercaseVideHelp(Arg: string): longint;
+begin end;
+end.

@@ -1,0 +1,57 @@
+{ Declarations for IrqProbe. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray1 = array[0..0] of byte;
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TCallBack = procedure(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: word; Arg8: word;
+  Arg9: word);
+  TCallBack2 = procedure(var Arg);
+  TByteArray2 = array[0..1] of byte;
+  TWordArray2 = array[0..1] of word;
+var PbFiArea: word;
+var FileArea19: char;
+var FidoArea18: boolean;
+var ImpoArea: boolean;
+var IrqOffsets: byte;
+var DgroArea63: byte;
+var IrqCascade: byte;
+var CnstArea42View: TWordArray2;
+var UartArea35: TCallBack;
+var PortResult: word;
+var UartArea37: TCallBack2;
+var StdOutput: text;
+procedure GetIntVec(Arg10: byte; var Arg11);
+procedure SetIntVec(Arg10: byte; Arg11: longint);
+function UartTest1(Arg11: word): boolean;
+function UartTest2(Arg11: word): boolean;
+function ClassifyUart(Arg12: word; Arg11: byte): shortint;
+function GetBaseAddr(Arg11: pointer): word;
+procedure SetFifoBuffering(Arg10: word; Arg12: boolean; Arg11: byte);
+function ComNameString(Arg11: shortint): string;
+function VideHelpGetVideHelp2(Arg11: word): string;
+procedure IntOff;
+  inline($9C/$FA);
+procedure IntOn;
+  inline($9D);
+implementation
+procedure GetIntVec(Arg10: byte; var Arg11);
+begin end;
+procedure SetIntVec(Arg10: byte; Arg11: longint);
+begin end;
+function UartTest1(Arg11: word): boolean;
+begin end;
+function UartTest2(Arg11: word): boolean;
+begin end;
+function ClassifyUart(Arg12: word; Arg11: byte): shortint;
+begin end;
+function GetBaseAddr(Arg11: pointer): word;
+begin end;
+procedure SetFifoBuffering(Arg10: word; Arg12: boolean; Arg11: byte);
+begin end;
+function ComNameString(Arg11: shortint): string;
+begin end;
+function VideHelpGetVideHelp2(Arg11: word): string;
+begin end;
+end.

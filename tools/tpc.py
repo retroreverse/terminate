@@ -7,12 +7,7 @@ from pathlib import Path
 
 ROOT = os.environ.get("DEDOS_WORKSPACE", str(Path(__file__).resolve().parents[4]))
 EMU = os.environ.get("EMU2", ROOT + "/tools/emu2/emu2")
-HOMES = {
-    "tp701": os.environ.get(
-        "TP701",
-        str(Path.home() / "uhome/DOS/Borland Turbo Pascal 7.01 (3.5-720k)/BP/BIN"),
-    )
-}
+HOMES = {"tp700": ROOT + "/toolchains/tp700"}
 
 
 def run(wd, prog, args, timeout=300):
@@ -44,7 +39,26 @@ def setup(wd, tc):
             shutil.copyfile(s, t)
 
 
-def compile_(wd, src, opts=("/B", "/GD"), tc="tp701"):
+def compile_(wd, src, opts=("/B", "/GD"), tc="tp700"):
     setup(wd, tc)
     out = run(wd, "TPC.EXE", list(opts) + [src])
     return ("bytes code" in out and "Error " not in out), out
+
+
+def assemble(w, n):
+    shutil.copyfile(
+        os.path.join(ROOT, "toolchains/bc30/BIN/TASM.EXE"), os.path.join(w, "TASM.EXE")
+    )
+    log = run(w, "TASM.EXE", ["/MU", "/M2", n + ".ASM"])
+    os.remove(os.path.join(w, "TASM.EXE"))
+    return "**" not in log and any(f.upper() == n + ".OBJ" for f in os.listdir(w)), log
+
+
+def dos_source(text):
+    import re
+
+    return re.sub(
+        r"('(?:[^'\r\n]|'')*')|\b(SetupIntl|KeyTables)\b",
+        lambda m: m[1] or m[2][:8],
+        text,
+    )

@@ -3489,8 +3489,8 @@ LzhRese2	LzhRese2GetCarrier			OVL31_01BA		single-version
 LzhRese2	UpdateLzhRese2			OVL31_0532		single-version
 LzhRese2	GetLzhRese2			OVL31_05EA		single-version
 LzhRese2	LzhRese2GetLzhRese2			OVL31_06A7		single-version
-MenuFmt	MenuFmtReadTime	P0B52_0000	P1009_0000			opcode-shape+strings/calls
-MenuFmt	StartClock	P0B52_00E5	P1009_00E5			opcode-shape+strings/calls
+MenuFmt	MenuFmtReadTime	P0B52_0000	P1009_0000		O104_0000	manual correspondence
+MenuFmt	StartClock	P0B52_00E5	P1009_00E5		O104_00EA	manual correspondence
 MenuFmt	GetMenuFmt	P0B52_0167	P1009_0167		O104_0171	opcode-shape+strings/calls
 MenuFmt	ElapsedSecs	P0B52_0249	P1009_0249		O104_0250	opcode-shape+strings/calls
 MenuFmt	ElapsedTicks	P0B52_029D	P1009_029D		O104_02A4	normalized-opcodes
@@ -3504,8 +3504,6 @@ MenuFmt	ScanMenuFmt	P0B52_08AA	P1009_08BF		O104_08BC	opcode-shape+strings/calls
 MenuFmt	MenuFmtReadDate2	P0B52_08F3	P1009_0908			opcode-shape+strings/calls
 MenuFmt	TimeMenuFmt	P0B52_091F				single-version
 MenuFmt	TimeMenuFmt2		P1009_0934		O104_0931	opcode-shape+strings/calls
-MenuFmt	MenuFmtUpdateMenuFmt2				O104_0000	single-version
-MenuFmt	MenuFmtUpdateMenuFmt3				O104_00EA	single-version
 MenuFmt	MenuFmtGetMenuFmt6				O104_07DE	single-version
 MenuFmt	MenuFmtGetMenuFmt7				O104_0862	single-version
 MenuFmt	MenuFmtGetMenuFmt8				O104_0905	single-version
@@ -4188,7 +4186,7 @@ RegInfo	ReadUserRecords	P07B7_128C	P0275_18AF			manual correspondence
 RegInfo	RegistrationLine	P07B7_1525	P0275_1B48			manual correspondence
 RegInfo	MissingUserInfo	P07B7_1693	P0275_1CB6			manual correspondence
 RegInfo	UpdateDistributionFile	P07B7_17BF	P0275_1DE2			manual correspondence
-ReleaseU	InitReleaseTables	P0A09_00E6	P1244_01BF			manual
+ReleaseU	InitReleaseTables	P0A09_00E6	P1244_01BF		O106_01D5	manual correspondence
 Run	RunGetRun			RES23_0000		single-version
 Run	WriteRun			RES23_0066		single-version
 ScreSave	GetScreSave				R1017_0000	single-version
@@ -5419,3 +5417,81 @@ Zones	FormatZones		P0247_0021	OVL04_0021	O004_0021	opcode-shape+strings/calls
 Zones	ZonesReadTime		P0247_0163	OVL04_0156	O004_0163	opcode-shape+strings/calls
 Zones	ShowZonesTime		P0247_03FD		O004_03FD	opcode-shape+strings/calls
 Zones	ZonesClearTime2			OVL04_03E1		single-version
+VtVt	VtLineDraw				R0FA4_0000	VT character table
+VtVt	VtDecSuppl				R0FA4_0020	VT character table
+VtVt	VtUk				R0FA4_0080	VT character table
+VtVt	VtDutch				R0FA4_008C	VT character table
+VtVt	VtFinnish				R0FA4_0098	VT character table
+VtVt	VtFrench				R0FA4_00A4	VT character table
+VtVt	VtCanadian				R0FA4_00B0	VT character table
+VtVt	VtGerman				R0FA4_00BC	VT character table
+VtVt	VtItalian				R0FA4_00C8	VT character table
+VtVt	VtNordic				R0FA4_00D4	VT character table
+VtVt	VtSpanish				R0FA4_00E0	VT character table
+VtVt	VtSwedish				R0FA4_00EC	VT character table
+VtVt	VtSwiss				R0FA4_00F8	VT character table
+VtVt	VtLineDraw850				R0FA4_0104	VT character table
+VtVt	VtDecSuppl850				R0FA4_0124	VT character table
+VtVt	VtUk850				R0FA4_0184	VT character table
+VtVt	VtDutch850				R0FA4_0190	VT character table
+VtVt	VtFinnish850				R0FA4_019C	VT character table
+VtVt	VtFrench850				R0FA4_01A8	VT character table
+VtVt	VtCanadian850				R0FA4_01B4	VT character table
+VtVt	VtGerman850				R0FA4_01C0	VT character table
+VtVt	VtItalian850				R0FA4_01CC	VT character table
+VtVt	VtNordic850				R0FA4_01D8	VT character table
+VtVt	VtSpanish850				R0FA4_01E4	VT character table
+VtVt	VtSwedish850				R0FA4_01F0	VT character table
+VtVt	VtSwiss850				R0FA4_01FC	VT character table
+VtVt	VtLineDraw857				R0FA4_0208	VT character table
+VtVt	VtDecSuppl857				R0FA4_0228	VT character table
+VtVt	VtUk857				R0FA4_0288	VT character table
+VtVt	VtDutch857				R0FA4_0294	VT character table
+VtVt	VtFinnish857				R0FA4_02A0	VT character table
+VtVt	VtFrench857				R0FA4_02AC	VT character table
+VtVt	VtCanadian857				R0FA4_02B8	VT character table
+VtVt	VtGerman857				R0FA4_02C4	VT character table
+VtVt	VtItalian857				R0FA4_02D0	VT character table
+VtVt	VtNordic857				R0FA4_02DC	VT character table
+VtVt	VtSpanish857				R0FA4_02E8	VT character table
+VtVt	VtSwedish857				R0FA4_02F4	VT character table
+VtVt	VtSwiss857				R0FA4_0300	VT character table
+VtVt	VtLineDraw860				R0FA4_030C	VT character table
+VtVt	VtDecSuppl860				R0FA4_032C	VT character table
+VtVt	VtUk860				R0FA4_038C	VT character table
+VtVt	VtDutch860				R0FA4_0398	VT character table
+VtVt	VtFinnish860				R0FA4_03A4	VT character table
+VtVt	VtFrench860				R0FA4_03B0	VT character table
+VtVt	VtCanadian860				R0FA4_03BC	VT character table
+VtVt	VtGerman860				R0FA4_03C8	VT character table
+VtVt	VtItalian860				R0FA4_03D4	VT character table
+VtVt	VtNordic860				R0FA4_03E0	VT character table
+VtVt	VtSpanish860				R0FA4_03EC	VT character table
+VtVt	VtSwedish860				R0FA4_03F8	VT character table
+VtVt	VtSwiss860				R0FA4_0404	VT character table
+VtVt	VtLineDraw863				R0FA4_0410	VT character table
+VtVt	VtDecSuppl863				R0FA4_0430	VT character table
+VtVt	VtUk863				R0FA4_0490	VT character table
+VtVt	VtDutch863				R0FA4_049C	VT character table
+VtVt	VtFinnish863				R0FA4_04A8	VT character table
+VtVt	VtFrench863				R0FA4_04B4	VT character table
+VtVt	VtCanadian863				R0FA4_04C0	VT character table
+VtVt	VtGerman863				R0FA4_04CC	VT character table
+VtVt	VtItalian863				R0FA4_04D8	VT character table
+VtVt	VtNordic863				R0FA4_04E4	VT character table
+VtVt	VtSpanish863				R0FA4_04F0	VT character table
+VtVt	VtSwedish863				R0FA4_04FC	VT character table
+VtVt	VtSwiss863				R0FA4_0508	VT character table
+VtVt	VtLineDraw865				R0FA4_0514	VT character table
+VtVt	VtDecSuppl865				R0FA4_0534	VT character table
+VtVt	VtUk865				R0FA4_0594	VT character table
+VtVt	VtDutch865				R0FA4_05A0	VT character table
+VtVt	VtFinnish865				R0FA4_05AC	VT character table
+VtVt	VtFrench865				R0FA4_05B8	VT character table
+VtVt	VtCanadian865				R0FA4_05C4	VT character table
+VtVt	VtGerman865				R0FA4_05D0	VT character table
+VtVt	VtItalian865				R0FA4_05DC	VT character table
+VtVt	VtNordic865				R0FA4_05E8	VT character table
+VtVt	VtSpanish865				R0FA4_05F4	VT character table
+VtVt	VtSwedish865				R0FA4_0600	VT character table
+VtVt	VtSwiss865				R0FA4_060C	VT character table

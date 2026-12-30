@@ -1,0 +1,24 @@
+{ Declarations for FaxComm2. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr79 = string[79];
+  TFields = record a: byte; z: array[0..255] of byte end;
+  TFields2 = record a: byte; z: array[0..127] of byte end;
+  PByte = ^byte;
+  TFields3 = record a: text; z: array[0..0] of byte end;
+  TFields4 = file;
+  TFields5 = record a: TFields4; z: array[0..0] of byte end;
+  TItems = array[0..1] of TFields;
+  TItems2 = array[0..1] of TFields2;
+  TItems3 = array[0..1] of TFields3;
+  TItems4 = array[0..1] of TFields5;
+var StarArea28: byte;
+var CnstArea106View: TItems;
+var CnstArea107View: TItems2;
+var CnstArea108View: TItems3;
+var NodeArea8: integer;
+var CnstArea109View: TItems4;
+implementation
+end.

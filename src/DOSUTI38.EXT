@@ -1,0 +1,20 @@
+{ Declarations for DosUti38. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var BitCArea17: byte;
+var BitCArea18: word;
+var BitCArea: word;
+var BitCArea2: word;
+var BitCArea3: word;
+var BitCArea4: word;
+var ErrTArea2: word;
+var BitCArea16: byte;
+var BitCArea5: word;
+var ExecArea23: word;
+var BitCArea6: word;
+var ErrTArea3: word;
+var BitCArea9: pointer;
+var BitCArea12: pointer;
+implementation
+end.

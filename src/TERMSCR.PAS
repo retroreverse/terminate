@@ -1,1675 +1,1261 @@
 { Terminal main screen / command-line start-up / chat. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit TermScr;
 interface
-uses TTypes, TermVars, Dos, TermCnst, ModemEd, SetupIntl, Dialogs, Zones, DosUti29, DosUti31, PhoneUI, TermKeys, InfoText,
-  FileClos, DosUti19, FileSend, TermEmul, CpuProbe, DownUplo, ClosList, ClosRes9, ClosRe10, ConnStri, DosUti24, DosUti26,
-  ColoSele, DosUti28, TermMain, EmsProbe, WritRese, SoundQ, DosUti27, TimeSlic, MousAsse, StriMess, StriHelp, XmsCall,
-  OpCrt;
-type
-  TItems = array[0..64999] of Byte;
-  PFields = ^TItems;
-  TItems2 = array[0..32499] of Word;
-  TFields = record x: array[1..2] of Byte; v: Byte end;
-  TFields2 = record x: array[1..1] of Byte; v: Byte end;
-  TItems3 = array[1..503] of TStr128;
-  PFields2 = ^TItems3;
-  TFields3 = record x: array[1..30] of Byte; v: String end;
-  TFields4 = record x: array[1..21] of Byte; v: Byte end;
-  PString = ^String;
-  TItems4 = array[0..16249] of TStr3;
-  TItems5 = array[1..5000] of TStr12;
-  TItems6 = array[0..3094] of TStr20;
-  TItems7 = array[0..1014] of TStr63;
-  TItems8 = array[0..487] of TStr132;
-  TItem = record v: Byte; x: array[1..132] of Byte end;
-  TItems9 = array[0..487] of TItem;
-  TItem2 = record v: Byte; x: array[1..220] of Byte end;
-  TItems10 = array[0..293] of TItem2;
-  PByte = ^Byte;
-  TItems11 = array[0..55950] of Byte;
-  TFields5 = record x: array[1..9049] of Byte; v: TItems11 end;
-  PFields3 = ^TFields5;
-  TItems12 = array[0..56000] of Byte;
-  TFields6 = record x: array[1..8999] of Byte; v: TItems12 end;
-  PFields4 = ^TFields6;
-  TItems13 = array[0..56000] of Shortint;
-  TFields7 = record x: array[1..8999] of Byte; v: TItems13 end;
-  PFields5 = ^TFields7;
-  TItem3 = record v: Integer; x: array[1..4] of Byte end;
-  TItems14 = array[0..29] of TItem3;
-  TItems15 = array[2..361] of TItems14;
-  TFields8 = record x: array[1..174] of Byte; v: TItems15 end;
-  PFields6 = ^TFields8;
-  TFields9 = record x: array[1..176] of Byte; v: TItems15 end;
-  PFields7 = ^TFields9;
-  TItem4 = record v: Byte; x: array[1..5] of Byte end;
-  TItems16 = array[0..29] of TItem4;
-  TItems17 = array[2..361] of TItems16;
-  TFields10 = record x: array[1..174] of Byte; v: TItems17 end;
-  PFields8 = ^TFields10;
-  TFields11 = record x: array[1..176] of Byte; v: TItems17 end;
-  PFields9 = ^TFields11;
-  TItem5 = record v: Integer; x: array[1..178] of Byte end;
-  TItems18 = array[1..361] of TItem5;
-  PFields10 = ^TItems18;
-  TItem6 = record v: Byte; x: array[1..179] of Byte end;
-  TItems19 = array[1..361] of TItem6;
-  TFields12 = record x: array[1..5] of Byte; v: TItems19 end;
-  PFields11 = ^TFields12;
-  TFields13 = record x: array[1..2] of Byte; v: TItems18 end;
-  PFields12 = ^TFields13;
-  TFields14 = record x: array[1..4] of Byte; v: TItems19 end;
-  PFields13 = ^TFields14;
-  TItems20 = array[0..29] of TByteArray6;
-  TItems21 = array[2..361] of TItems20;
-  TFields15 = record x: array[1..174] of Byte; v: TItems21 end;
-  PFields14 = ^TFields15;
-  TItem7 = record v: Word; x: array[1..178] of Byte end;
-  TItems22 = array[1..361] of TItem7;
-  PFields15 = ^TItems22;
-  TItem8 = record v: Shortint; x: array[1..5] of Byte end;
-  TItems23 = array[0..29] of TItem8;
-  TItems24 = array[2..361] of TItems23;
-  TFields16 = record x: array[1..179] of Byte; v: TItems24 end;
-  PFields16 = ^TFields16;
-  TFields17 = record x: array[1..2] of Byte; v: TItems22 end;
-  PFields17 = ^TFields17;
-  TFields18 = record x: array[1..178] of Byte; v: TItems24 end;
-  PFields18 = ^TFields18;
-  TItems25 = array[0..21665] of TStr2;
-  TFields19 = record x: array[1..13] of Byte; v: TStr12 end;
-  TFields20 = record x: array[1..13] of Byte; v: String end;
-var
-  WritArea38Index: Integer absolute WritArea38;
-  SetuArea9Index: Integer absolute SetuArea9;
-  SetuArea9Value: Byte absolute SetuArea9;
-  DownArea21Word: Word absolute DownArea21;
-  LogCArea2Text: String absolute LogCArea2;
-  SetuArea10Ptr: Pointer absolute SetuArea10;
-  BaudRatesPtr: Pointer absolute BaudRates;
-  MainArea8Word: Word absolute MainArea8;
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  WritArea75Ptr: Pointer absolute WritArea75;
-  LogCArea20Value: Byte absolute LogCArea20;
-  DownArea23Text: String absolute DownArea23;
-  ScrAreaValue: Byte absolute ScrArea;
-  SetuArea13Ptr: Pointer absolute SetuArea13;
-  ScrArea43Value: Byte absolute ScrArea43;
-  ScrArea44Word: Word absolute ScrArea44;
-  ScrArea47Word: Word absolute ScrArea47;
-  ScrArea46Word: Word absolute ScrArea46;
-  ScrArea44View: TByteArray20 absolute ScrArea44;
-  ScrArea18View: Shortint absolute ScrArea18;
-  ScrArea18Value: Byte absolute ScrArea18;
-  ScrArea19Word: Word absolute ScrArea19;
-  ScrArea33Text: String absolute ScrArea33;
-  WritArea38Value: Byte absolute WritArea38;
-  CpuPAreaWord: Word absolute CpuPArea;
-  ScrArea15Value: Byte absolute ScrArea15;
-  ScrArea16Word: Word absolute ScrArea16;
-  ScrArea13Word: Word absolute ScrArea13;
-  ScrArea6Value: Byte absolute ScrArea6;
-  CpuPArea9Value: Byte absolute CpuPArea9;
-  ScrArea12Value: Byte absolute ScrArea12;
-  ScrArea10Word: Word absolute ScrArea10;
-  ScrArea9Value: Byte absolute ScrArea9;
-  ScrArea7Word: Word absolute ScrArea7;
-  ScrArea24Value: Byte absolute ScrArea24;
-  ScrArea24View: TStr8 absolute ScrArea24;
-  ModeArea76View: TByteArray43 absolute ModeArea76;
-  DosStatus: Word absolute DosError;                              { DOS result code }
-  ClosArea143Text: String absolute ClosArea143;
-  KeysArea22Value: Byte absolute KeysArea22;
-  DownArea21Value: Byte absolute DownArea21;
-  ScrArea37Value: Byte absolute ScrArea37;
-  AllCharsView: TSet32 absolute AllChars;
-  CostArea53Word: Word absolute CostArea53;
-  WritArea127Word: Word absolute WritArea127;
-  WritArea64Value: Byte absolute WritArea64;
-  ModeArea40Count: Longint absolute ModeArea40;
-  EntrArea8Word: Word absolute EntrArea8;
-  ScrArea28Value: Byte absolute ScrArea28;
-  ScrArea36Value: Byte absolute ScrArea36;
-  SetuArea110Value: Byte absolute SetuArea110;
-  WritArea15Ptr: Pointer absolute WritArea15;
-  DownArea11Flag: Boolean absolute DownArea11;
-  FrameBlanksValue: Byte absolute FrameBlanks;
-  ScrArea25Value: Byte absolute ScrArea25;
-  DownArea7Text: String absolute DownArea7;
-  ScrArea31Value: Byte absolute ScrArea31;
-  LogCArea2View: TItems absolute LogCArea2;
-  SpeakerHzView: TItems2 absolute SpeakerHz;
-  MonthAbbrevView: TItems4 absolute MonthAbbrev;
-  ScrArea32View: TItems6 absolute ScrArea32;
-  PhonArea36View: TItems7 absolute PhonArea36;
-  DialArea10View: TItems2 absolute DialArea10;
-  DialArea9View2: TItems8 absolute DialArea9;
-  DialArea9View: TItems9 absolute DialArea9;
-  DownArea50View: TItems10 absolute DownArea50;
-  ScreenShadesView: TItems25 absolute ScreenShades;
-procedure WriteTermScr(Arg: String; Arg2: Byte);
-procedure TermScrWriteClose(var Arg2);
+uses Imports;
+procedure WriteTermScr(Arg8: string; Arg7: byte);
+procedure TermScrWriteClose(var Arg7);
 procedure UpdateTermScr;
-procedure TermScrUpdateTermScr(Arg: Byte; Arg2: Byte);
-procedure TermScrUpdateTermScr4;
-function TermScrFindDirectory(Arg2: TStr128): Byte;
-function TermScrGetTermScr(var Arg3; Arg4: Byte; Arg: Byte; Arg2: Byte): Byte;
+procedure TermScrUpdateTermScr10(Arg8: byte; Arg7: byte);
+procedure TermScrUpdateTermScr12;
+function TermScrFindDirectory(Arg7: TStr128): boolean;
+function TermScrGetTermScr3(var Arg5; Arg6: byte; Arg8: byte; Arg7: byte): boolean;
 procedure TermScrUpdateKeyboard;
-procedure TermScrUpdateTermScr6;
+procedure TermScrUpdateTermScr14;
 procedure SetHistory;
-procedure TermScrUpdateAbort(Arg2: Byte);
-procedure TermScrUpdateTermScr7(Arg: Word; Arg2: Byte);
-procedure TermScrUpdateTermScr8;
+procedure TermScrUpdateAbort(Arg7: byte);
+procedure TermScrUpdateTermScr15(Arg6: byte; Arg8: byte; Arg7: byte);
+procedure TermScrUpdateTermScr16;
 procedure TermScrUpdateTermScr9;
 implementation
 
-{$F+}
-procedure WriteTermScr(Arg: String; Arg2: Byte);
+procedure WriteTermScr(Arg8: string; Arg7: byte);
+
 begin
-  PhoneUIUpdatePhoneUI;
-  CostArea99 := PhonArea11;
-  ColoSeleUpdateColoSele2;
-  if Arg2 <> 0 then
-  begin
-    CostArea99 := 140;
-    WriteLn(#13#10'Fatal: '+Arg+#10#10);                              { Finish the output line. }
-  end
-  else
-  begin
-    WriteLn(#13#10+Arg+#10#10);
+  StartupUpdateStartup8;
+  UserArea76 := StarArea8;
+  PositionWindows2;
+  if Arg7<>0 then begin
+    UserArea76 := chr(135);
+    writeln(StdOutput, #13#10'Fatal: '+Arg8+#10#10);                  { Finish the output line. }
+  end else begin
+    writeln(StdOutput, #13#10+Arg8+#10#10);
   end;
-  ColoSeleUpdateColoSele21;
-  Halt(255);
+  RunWindows3;
+  halt(255);
 end;
 
-{$F+}
-procedure TermScrWriteClose(var Arg2);
+
+procedure TermScrWriteClose(var Arg7);
 var
-  Dispatch13: TByteArray56;
-  Value: Byte absolute Dispatch13;
-  Temp: TStr54 absolute Dispatch13;
+  Value: TByteArray1;
+  Temp: TStr54;
+  Value2: byte absolute Temp;
+
 begin
-  Value := 0;
-  ModemEdUpdateModemEd3('Translate', PbFiArea19, 'XLT', 0, Byte(Arg2));
-  if (FindClosRe10(PbFiArea19+String(Arg2)+'.XLT') = 0) and (Byte(Arg2) <> 0) then
-  begin
+  Value2 := 0;
+  ModemEdUpdateModemEd21('Translate', PhonArea16, 'XLT', 0, string(Arg7));
+  if not GetFaxTabl(PhonArea16+string(Arg7)+'.XLT') and (byte(Arg7)<>0) then begin
     { Associate the file with its DOS name. }
-    Assign(ImpoArea17, StriMessGetStriMess38(PbFiArea19+String(Arg2))+'.XLT');
-    Rewrite(ImpoArea17, 1);
-    if IOResult = 0 then
-    begin
+    assign(ImpoArea12, ExpandEnv(PhonArea16+string(Arg7))+'.XLT');
+    rewrite(ImpoArea12, 1);
+    if ioresult=0 then begin
       Temp := 'Default';
-      {$I+}BlockWrite(ImpoArea17, Value, 55);
-      for WritArea38Index := 1 to 2 do
-      begin
-        for SetuArea9Index := 0 to 255 do
-        begin
-          { Write the buffered data. }
-          BlockWrite(ImpoArea17, SetuArea9Value, 1, DownArea21Word);
+      {$I+}blockwrite(ImpoArea12, Value2, 55); {$I-}
+      for CallArea4 := 1 to 2 do begin
+        for UserArea12 := 0 to 255 do begin
+          {$I+}blockwrite(ImpoArea12, UserArea12, 1, PbFiArea); {$I-}
         end;
       end;
-      LogCArea2Text := StriMessClearStriMess('', 33);
-      BlockWrite(ImpoArea17, LogCArea2, 33);
-      {$I-}Close(ImpoArea17);
-      KeysArea22 := IOResult;
-    end
-    else
-    begin
-      TermKeysUpdateTermKeys8('Could not create default tables', 1);
+      PbFiArea2 := PadRight('', 33);
+      {$I+}blockwrite(ImpoArea12, PbFiArea2, 33); {$I-}
+      close(ImpoArea12);                                              { Release the file handle. }
+      NodeArea8 := ioresult;
+    end else begin
+      TermKeysUpdateTermKeys19('Could not create default tables', 1);
     end;
   end;
 end;
 
-{$F+}
+
 procedure UpdateTermScr;
 var
-  Addr: Longint;
-  Value2: Word;
-  Addr2: Pointer absolute Addr;
-  Num: Word absolute Addr;
-  {$F+}
+  Addr: longint;
+  Value3: word;
+  Num: word absolute Addr;
+
   procedure TermScrUpdateBuffer;
-  var
-    Value3: TByteArray1;
+
   begin
-    CostArea99 := WritArea97;
-    ColoSeleUpdateColoSele14(1, ScreenRows, StriMessClearStriMess(
-  ' K-Kill  I-Image  D-Buffer to disk  F-Find text  T-Tag files  G-Grab', ScreenCols - 11)+
-Chr(CostArea5)+'          ');
+    UserArea76 := EngArea50;
+    WriteAt(1, ord(ScreenRows), PadRight(' K-Kill  I-Image  D-Buffer to disk  F-Find text  T-Tag files  G-Grab', ord(
+    ScreenCols)-11)+DialArea4+'          ');
   end;
 
-  {$F+}
+
   procedure WriteBuffer;
   var
-    Value4: Word;
+    Temp2: word;
+
   begin
-    CostArea99 := WritArea97;
-    ColoSeleUpdateColoSele14(ScreenCols - 7, ScreenRows, StriMessGetStriMess(Addr div ScreenCols, 3)+'/'+
-  StriMessGetStriMess(Value2 div ScreenCols, 3));
-    if Value2 - ScreenRows * ScreenCols>Addr then                     { Allow for the width of the current screen. }
-    begin
-      DownArea21Word := Num;
-      for SetuArea9 := 1 to ScreenRows - 1 do
-      begin
-        Value4 := ScreenCols shl 1 * (SetuArea9 - 1);
-        for WritArea38 := 0 to ScreenCols - 1 do
-        begin
-          MemW[VideoSeg: WritArea38 shl 1 + Value4] := PFields(SetuArea10Ptr)^[DownArea21Word + WritArea38] + Swap(
-  PFields(
-BaudRatesPtr)^[DownArea21Word + WritArea38]);
+    UserArea76 := EngArea50;
+    WriteAt(ord(ScreenCols)-7, ord(ScreenRows), NumberField(Addr div word(ord(ScreenCols)), 3)+'/'+NumberField(Value3 div
+  ord(ScreenCols), 3));
+    { Allow for the width of the current screen. }
+    if Value3-word(ord(ScreenRows)*ord(ScreenCols))>Addr then begin
+      PbFiArea := Num;
+      for UserArea12 := 1 to ord(ScreenRows)-1 do begin
+        Temp2 := word(ord(ScreenCols) shl 1)*(UserArea12-1);
+        for CallArea4 := 0 to ord(ScreenCols)-1 do begin
+          memw[VideoSeg: CallArea4 shl 1+Temp2] := ord(PCharArray2(ScrArea11)^[PbFiArea+CallArea4])+swap(ord(PCharArray2(
+  BaudRates)^[PbFiArea+CallArea4]));
         end;
-        Inc(DownArea21Word, ScreenCols);
+        inc(PbFiArea, ord(ScreenCols));
       end;
-    end
-    else
-    begin
-      DownArea21Word := Num;
+    end else begin
+      PbFiArea := Num;
       { Allow for the width of the current screen. }
-      for SetuArea9 := 1 to Word((Value2 - Addr) div ScreenCols - 1) do
-      begin
-        Value4 := ScreenCols shl 1 * (SetuArea9 - 1);
-        for WritArea38 := 0 to ScreenCols - 1 do
-        begin
-          MemW[VideoSeg: WritArea38 shl 1 + Value4] := PFields(SetuArea10Ptr)^[DownArea21Word + WritArea38] + Swap(
-  PFields(
-BaudRatesPtr)^[DownArea21Word + WritArea38]);
+      for UserArea12 := 1 to (Value3-Addr) div word(ord(ScreenCols))-1 do begin
+        Temp2 := word(ord(ScreenCols) shl 1)*(UserArea12-1);
+        for CallArea4 := 0 to ord(ScreenCols)-1 do begin
+          memw[VideoSeg: CallArea4 shl 1+Temp2] := ord(PCharArray2(ScrArea11)^[PbFiArea+CallArea4])+swap(ord(PCharArray2(
+  BaudRates)^[PbFiArea+CallArea4]));
         end;
-        Inc(DownArea21Word, ScreenCols);
+        inc(PbFiArea, ord(ScreenCols));
       end;
-      DownArea21Word := 0;
-      { Allow for the width of the current screen. }
-      for SetuArea9 := Word((Value2 - Addr) div ScreenCols) to ScreenRows - 1 do
-      begin
-        Value4 := ScreenCols shl 1 * (SetuArea9 - 1);
-        for WritArea38 := 0 to ScreenCols - 1 do
-        begin
-          MemW[VideoSeg: WritArea38 shl 1 + Value4] := PFields(SetuArea10Ptr)^[DownArea21Word + WritArea38] + Swap(
-  PFields(
-BaudRatesPtr)^[DownArea21Word + WritArea38]);
+      PbFiArea := 0;
+      for UserArea12 := (Value3-Addr) div word(ord(ScreenCols)) to ord(ScreenRows)-1 do begin
+        Temp2 := word(ord(ScreenCols) shl 1)*(UserArea12-1);
+        for CallArea4 := 0 to ord(ScreenCols)-1 do begin              { Allow for the width of the current screen. }
+          memw[VideoSeg: CallArea4 shl 1+Temp2] := ord(PCharArray2(ScrArea11)^[PbFiArea+CallArea4])+swap(ord(PCharArray2(
+  BaudRates)^[PbFiArea+CallArea4]));
         end;
-        Inc(DownArea21Word, ScreenCols);
+        inc(PbFiArea, ord(ScreenCols));
       end;
     end;
   end;
 
+
 begin
-  WriteMemory(1, 1, ScreenCols, ScreenRows, CostArea20, CostArea21, 0, 0, HostArea15, '');
-  ColoSeleUpdateColoSele22;
+  { Save the screen for the dialogue. }
+  OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea26, UserArea28, 0, 0, UserArea27, '');
+  RunWindows4;
   TermScrUpdateBuffer;
-  if MainArea8Word mod ScreenCols = 0 then                            { Allow for the width of the current screen. }
-  begin
-    Value2 := MainArea8Word;
-  end
-  else
-  begin
-    Value2 := MainArea8Word div ScreenCols * ScreenCols;
+  if SetuArea20 mod ord(ScreenCols)=0 then begin
+    Value3 := SetuArea20;
+  end else begin
+    Value3 := SetuArea20 div ord(ScreenCols)*ord(ScreenCols);
   end;
-  Addr := WritArea75;
-  Dec(Addr, (ScreenRows - 1) * ScreenCols);
-  if Addr<0 then
-  begin
-    Addr := Value2 + Addr;
+  Addr := EngArea47;
+  dec(Addr, (ord(ScreenRows)-1)*ord(ScreenCols));
+  if Addr<0 then begin
+    Addr := Value3+Addr;
   end;
   WriteBuffer;
   LastKey := 0;                                                       { Check the keyboard input. }
   repeat
-    DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-B^n');
-    LastKey := GetDosUti27;
-    DosUti28ReadTimeDosUti28(6);
-    if LastKey <> 27 then
-    begin
+    SetHelpTopic('TERMINAT.HLP', '^hAlt-B^n');
+    LastKey := ScreSaveGetScreSave;
+    StartClock(6);
+    if LastKey<>27 then begin
       case LastKey of
-        315:
-          begin
-            SetupIntlUpdateSetupIntl9;
+        315: begin
+          SetupIntlUpdateSetupIntl15;
+        end;
+        328: begin
+          dec(Addr, word(ord(ScreenCols)));
+          if Addr<0 then begin
+            { Allow for the width of the current screen. }
+            Addr := Value3 div ord(ScreenCols)*ord(ScreenCols)-ord(ScreenCols);
           end;
-        328:
-          begin
-            Dec(Addr, ScreenCols);
-            if Addr<0 then
-            begin
-              { Allow for the width of the current screen. }
-              Addr := Value2 div ScreenCols * ScreenCols - ScreenCols;
+          WriteBuffer;
+        end;
+        336: begin
+          inc(Addr, word(ord(ScreenCols)));
+          if Value3 div ord(ScreenCols)*ord(ScreenCols)-ord(ScreenCols)<Addr then begin
+            Addr := 0;
+          end;
+          WriteBuffer;
+        end;
+        329: begin
+          dec(Addr, ord(ScreenCols)*longint(ord(ScreenRows)-1));
+          if Addr<0 then begin
+            Addr := Value3+Addr;
+          end;
+          WriteBuffer;
+        end;
+        337: begin
+          inc(Addr, ord(ScreenCols)*longint(ord(ScreenRows)-1));
+          if Value3-ord(ScreenCols)<Addr then begin                   { Allow for the width of the current screen. }
+            Addr := Addr-Value3;
+          end;
+          WriteBuffer;
+        end;
+        327: begin
+          Addr := ord(ScreenCols) shl 1+EngArea47;
+          WriteBuffer;
+        end;
+        335: begin
+          Addr := EngArea47;
+          dec(Addr, (ord(ScreenRows)-1-1)*ord(ScreenCols));
+          if Addr<0 then begin
+            Addr := Value3+Addr;
+          end;
+          WriteBuffer;
+        end;
+        75, 107: begin
+          if ConfirmChoice('Delete buffer', 0, 1) then begin
+            EngArea47 := 0;
+            Addr := 0;
+            for UserArea12 := 0 to Value3-1 do begin
+              PCharArray2(ScrArea11)^[UserArea12] := chr(32);
+              PCharArray2(BaudRates)^[UserArea12] := KeysArea9;
             end;
             WriteBuffer;
           end;
-        336:
-          begin
-            Inc(Addr, ScreenCols);
-            if Value2 div ScreenCols * ScreenCols - ScreenCols<Addr then
-            begin
-              Addr2 := nil;
-            end;
-            WriteBuffer;
-          end;
-        329:
-          begin
-            Dec(Addr, Longint(ScreenCols) * (ScreenRows - 1));
-            if Addr<0 then
-            begin
-              Addr := Value2 + Addr;
-            end;
-            WriteBuffer;
-          end;
-        337:
-          begin
-            Inc(Addr, Longint(ScreenCols) * (ScreenRows - 1));
-            if Value2 - ScreenCols<Addr then                          { Allow for the width of the current screen. }
-            begin
-              Addr := Addr - Value2;
-            end;
-            WriteBuffer;
-          end;
-        327:
-          begin
-            Addr := ScreenCols shl 1 + WritArea75;
-            WriteBuffer;
-          end;
-        335:
-          begin
-            Addr := WritArea75;
-            Dec(Addr, (ScreenRows - 2) * ScreenCols);
-            if Addr<0 then
-            begin
-              Addr := Value2 + Addr;
-            end;
-            WriteBuffer;
-          end;
-        75, 107:
-          begin
-            if DialogsGetDialogs11('Delete buffer', 0, 1) <> 0 then
-            begin
-              WritArea75Ptr := nil;
-              Addr2 := nil;
-              for SetuArea9 := 0 to Value2 - 1 do
-              begin
-                PFields(SetuArea10Ptr)^[SetuArea9] := 32;
-                PFields(BaudRatesPtr)^[SetuArea9] := KeysArea10;
-              end;
-              WriteBuffer;
-            end;
-          end;
-        73, 105:
-          begin
-            TermScrUpdateTermScr(ScreenRows - 1, ScreenCols);
-          end;
-        68, 100:
-          begin
-            LogCArea2Text := SetuArea84+KeysArea9+'.CAP';
-            if TermKeysGetTermKeys18(LogCArea2, ' Save buffer in which file ? ', 0) <> 0 then
-            begin
-              Assign(LogCArea20, LogCArea2Text);                      { Associate the file with its DOS name. }
-              ClosArea72 := TermKeysSetClose2(LogCArea20Value, LogCArea2Text);
-              if ClosArea72 <> 0 then
-              begin
-                DownArea23Text := LogCArea2Text;
-                CostArea99 := WritArea97;
-                {$I+}WriteLn(LogCArea20, #13#10+ClearStriMess(WritArea104, 79));
-                WriteLn(LogCArea20, StriMessGetStriMess9('Terminate scrollback buffer saved '+ReadDateDosUti28+' '+
-  DosUti28ReadTimeDosUti282, 40));
-                WriteLn(LogCArea20, ClearStriMess(WritArea104, 79)+#13#10);
-                SetuArea9 := 0;
-                while SetuArea9 < Value2 do
-                begin
-                  if SetuArea9 mod 800 = 0 then
-                  begin
-                    ColoSeleUpdateColoSele14(ScreenCols - 7, ScreenRows, StriMessGetStriMess(SetuArea9 div ScreenCols,
-  3));
-                  end;
-                  LogCArea2 := 0;
-                  for WritArea38 := 0 to ScreenCols - 1 do            { Allow for the width of the current screen. }
-                  begin
-                    LogCArea2Text := LogCArea2Text+Chr(PFields(SetuArea10Ptr)^[WritArea38 + SetuArea9]);
-                  end;
-                  WriteLn(LogCArea20, StriMessGetStriMess17(LogCArea2Text));
-                  Inc(SetuArea9, ScreenCols);
+        end;
+        73, 105: begin
+          TermScrUpdateTermScr10(ord(ScreenRows)-1, ord(ScreenCols));
+        end;
+        68, 100: begin
+          PbFiArea2 := SetuArea91+KeysArea8+'.CAP';
+          if TermKeysGetTermKeys31(PbFiArea2, ' Save buffer in which file ? ', 0) then begin
+            assign(PbFiArea18, PbFiArea2);                            { Associate the file with its DOS name. }
+            FidoArea18 := TermKeysSetClose2(PbFiArea18Value, PbFiArea2);
+            if FidoArea18 then begin
+              ImpoArea3 := PbFiArea2;
+              UserArea76 := EngArea50;
+              {$I+}writeln(PbFiArea18, #13#10+RepeatChar(ord(CallArea16), 79)); {$I-}
+              {$I+}writeln(PbFiArea18, CentreText('Terminate scrollback buffer saved '+MenuFmtGetMenuFmt6+' '+
+  MenuFmtReadTime2, 40)); {$I-}
+              {$I+}writeln(PbFiArea18, RepeatChar(ord(CallArea16), 79)+#13#10); {$I-}
+              UserArea12 := 0;
+              while UserArea12<Value3 do begin
+                if UserArea12 mod 800=0 then begin
+                  WriteAt(ord(ScreenCols)-7, ord(ScreenRows), NumberField(UserArea12 div ord(ScreenCols), 3));
                 end;
-                {$I-}Close(LogCArea20);
-                KeysArea22 := IOResult;
-                if DialogsGetDialogs11('View saved buffer', 0, 0) <> 0 then
-                begin
-                  ReportDialogsEditor(DownArea23Text);
+                PbFiArea2Ch := chr(0);
+                for CallArea4 := 0 to ord(ScreenCols)-1 do begin      { Allow for the width of the current screen. }
+                  PbFiArea2 := PbFiArea2+PCharArray2(ScrArea11)^[CallArea4+UserArea12];
                 end;
-                ColoSeleUpdateColoSele14(ScreenCols - 7, ScreenRows, StriMessGetStriMess(Addr div 80, 3));
-              end
-              else
-              begin
-                TermKeysUpdateTermKeys8('Unable to write to file', 1);
+                {$I+}writeln(PbFiArea18, TrimRight(PbFiArea2)); {$I-}
+                inc(UserArea12, ord(ScreenCols));
               end;
+              close(PbFiArea18);
+              NodeArea8 := ioresult;
+              if ConfirmChoice('View saved buffer', 0, 0) then begin
+                ReportDialogsEditor(ImpoArea3);
+              end;
+              WriteAt(ord(ScreenCols)-7, ord(ScreenRows), NumberField(Addr div 80, 3));
+            end else if LastKey<>27 then begin
+              TermKeysUpdateTermKeys19('Unable to write to file', 1);
             end;
           end;
-        70, 102:
-          begin
-            if TermKeysGetTermKeys18(ScrAreaValue, 'Keyword', 1) <> 0 then
-            begin
-              CostArea99 := WritArea97;
-              SetuArea9 := 0;
-              while (SetuArea9 < Value2) and (LastKey <> 27) do       { Check the keyboard input. }
-              begin
-                if SetuArea9 mod ScreenCols * 10 = 0 then
-                begin
-                  ColoSeleUpdateColoSele14(ScreenCols - 7, ScreenRows, StriMessGetStriMess(SetuArea9 div ScreenCols, 3));
-                  if KeyReady <> 0 then
-                  begin
-                    LastKey := GetDosUti27;
+        end;
+        70, 102: begin
+          if TermKeysGetTermKeys31(ScrArea, 'Keyword', 1) then begin
+            UserArea76 := EngArea50;
+            UserArea12 := 0;
+            while (UserArea12<Value3) and (LastKey<>27) do begin      { Check the keyboard input. }
+              if UserArea12 mod ord(ScreenCols)*10=0 then begin
+                WriteAt(ord(ScreenCols)-7, ord(ScreenRows), NumberField(UserArea12 div ord(ScreenCols), 3));
+                if GetScreSave then begin
+                  LastKey := ScreSaveGetScreSave;
+                end;
+              end;
+              PbFiArea2Ch := ScreenCols;
+              move(PCharArray2(ScrArea11)^[UserArea12], mem[dseg: $1807], ord(ScreenCols));
+              PbFiArea2 := UpdateApmiApmo4(PbFiArea2);
+              repeat
+                PbFiArea := pos(ScrArea, PbFiArea2);                  { Locate the text in the string. }
+                if PbFiArea<>0 then begin
+                  for CallArea4 := 0 to ScrAreaValue-1 do begin
+                    PCharArray2(BaudRates)^[UserArea12+CallArea4+PbFiArea-1] := char(ord(PCharArray2(
+  BaudRates)^[UserArea12+CallArea4+PbFiArea-1]) or 128);
+                  end;
+                  for CallArea4 := 1 to PbFiArea do begin
+                    PbFiArea2View[CallArea4] := chr(255);
                   end;
                 end;
-                LogCArea2 := ScreenCols;                              { Allow for the width of the current screen. }
-                Move(PFields(SetuArea10Ptr)^[SetuArea9], Mem[DSeg: 5747], ScreenCols);
-                LogCArea2Text := StriHelpGetStriHelp12(LogCArea2Text);
-                repeat
-                  DownArea21Word := Pos(ScrArea, LogCArea2Text);
-                  if DownArea21Word <> 0 then
-                  begin
-                    for WritArea38 := 0 to ScrAreaValue - 1 do
-                    begin
-                      PFields(BaudRatesPtr)^[SetuArea9 + WritArea38 + DownArea21Word - 1] := PFields(
-  BaudRatesPtr)^[SetuArea9 +
-WritArea38 + DownArea21Word - 1] or 128;
-                    end;
-                    for WritArea38 := 1 to DownArea21Word do
-                    begin
-                      LogCArea2View[WritArea38] := 255;
-                    end;
-                  end;
-                until DownArea21Word = 0;
-                Inc(SetuArea9, ScreenCols);
-              end;
-              WriteBuffer;
+              until PbFiArea=0;
+              inc(UserArea12, ord(ScreenCols));
             end;
-          end;
-        84, 116, 364:
-          begin
-            ClearSize;
             WriteBuffer;
-            TermScrUpdateBuffer;
           end;
-        71, 103, 293:
-          begin
-            DosUti26UpdateDosUti268;
-          end;
+        end;
+        84, 116, 364: begin
+          ShowFileTagsScreen;
+          WriteBuffer;
+          TermScrUpdateBuffer;
+        end;
+        71, 103, 293: begin
+          RunWinPick3;
+        end;
       end;
       LastKey := 0;                                                   { Check the keyboard input. }
     end;
-  until LastKey = 27;
+  until LastKey=27;
   LastKey := 0;
-  ColoSeleUpdateColoSele28;
-  ColoSeleUpdateColoSele21;
+  CloseWindow;
+  RunWindows3;
 end;
 
-{$F+}
-procedure TermScrUpdateTermScr(Arg: Byte; Arg2: Byte);
+
+procedure TermScrUpdateTermScr10(Arg8: byte; Arg7: byte);
 var
-  Value5: Byte;
-  {$F+}
-  procedure TermScrWriteWrite(InnerArg: Byte; InnerArg2: Byte; InnerArg3: Byte; InnerArg4: Byte);
+  Value: char;
+
+  procedure TermScrWriteWrite(Arg17: byte; Arg18: byte; Arg19: byte; Arg20: byte);
   var
-    Value3: Byte;
-    Value4: Byte;
-    Value6: Byte;
-    Temp2: Byte;
-    Num2: Word;
+    Value4: char;
+    Temp2: byte;
+    Temp3: char;
+    Num2: char;
+    Num3: word;
+
   begin
-    Num2 := 65535;
-    for Value4 := InnerArg2 to InnerArg4 do
-    begin
-      for Value3 := InnerArg to InnerArg3 do
-      begin
-        Temp2 := ColoSeleGetColoSele(Value3, Value4);
-        Value6 := ColoSeleGetColoSele2(Value3, Value4);
-        if (Value3 = ScreenCols) and (Temp2 = 32) then                { Allow for the width of the current screen. }
-        begin
-          Write(KeysArea39, DosUti19GetDosUti19(Value6));
-          KeysArea22 := IOResult;
-        end
-        else
-        begin
-          if Value6 <> Num2 then
-          begin
-            Write(KeysArea39, DosUti19GetDosUti19(Value6));
-            KeysArea22 := IOResult;                                   { Check the file operation. }
+    Num3 := 65535;
+    for Temp2 := Arg18 to Arg20 do begin
+      for Value4 := char(Arg17) to char(Arg19) do begin
+        Num2 := ReadCellChar(ord(Value4), Temp2);
+        Temp3 := ReadCellAttr(ord(Value4), Temp2);
+        if (Value4=ScreenCols) and (Num2=' ') then begin              { Allow for the width of the current screen. }
+          write(EngArea55, FormCounGetFormCoun(ord(Temp3)));
+          NodeArea8 := ioresult;
+        end else begin
+          if ord(Temp3)<>Num3 then begin
+            write(EngArea55, FormCounGetFormCoun(ord(Temp3)));
+            NodeArea8 := ioresult;
           end;
-          Num2 := Value6;
-          Write(KeysArea39, Chr(Temp2));
-          KeysArea22 := IOResult;
+          Num3 := ord(Temp3);
+          write(EngArea55, Num2);
+          NodeArea8 := ioresult;                                      { Check the file operation. }
         end;
       end;
-      WriteLn(KeysArea39);
-      KeysArea22 := IOResult;
+      writeln(EngArea55);
+      NodeArea8 := ioresult;
     end;
   end;
+
 
 begin
-  DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-I^n');
-  SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-  Value5 := DialogsGetDialogs13('Save picture to '+KeysArea9+'.CAP', 'Translate into ANSI', 'Save in ASCII', 'Skip', 0,
-  ScrArea41);
-  case Value5 of
-    0, 3:
-      begin
-        Exit;
-      end;
+  SetHelpTopic('TERMINAT.HLP', '^hAlt-I^n');                          { Select help for this screen. }
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  Value := ShowDialogs2('Save picture to '+KeysArea8+'.CAP', 'Translate into ANSI', 'Save in ASCII', 'Skip', 0, ord(
+  ScrArea27));
+  case Value of
+    #0, #3: begin
+      exit;
+    end;
   else
-    ScrArea41 := Value5;
+    ScrArea27 := Value;
   end;
-  if WritArea26 = 0 then
-  begin
-    { Associate the file with its DOS name. }
-    Assign(KeysArea39, StriMessGetStriMess38(SetuArea84+KeysArea9)+'.CAP');
-    {$I+}SetTextBuf(KeysArea39, ScrArea43Value, 1024);
-    {$I-}Append(KeysArea39);
-    if IOResult <> 0 then
-    begin
-      Rewrite(KeysArea39);
-      if IOResult <> 0 then
-      begin
-        TermKeysUpdateTermKeys8('Unable to open capture file', 1);
-        Exit;
+  if EngArea14=0 then begin
+    assign(EngArea55, ExpandEnv(SetuArea91+KeysArea8)+'.CAP');        { Associate the file with its DOS name. }
+    {$I+}settextbuf(EngArea55, KeysArea40, 1024); {$I-}
+    append(EngArea55);
+    if ioresult<>0 then begin
+      rewrite(EngArea55);
+      if ioresult<>0 then begin
+        TermKeysUpdateTermKeys19('Unable to open capture file', 1);
+        exit;
       end;
     end;
   end;
-  WriteLn(KeysArea39, #13#10+ClearStriMess(WritArea104, 79));         { Finish the output line. }
-  WriteLn(KeysArea39, StriMessGetStriMess9('Terminate image saved '+ReadDateDosUti28+' '+DosUti28ReadTimeDosUti282, 40));
-  WriteLn(KeysArea39, ClearStriMess(236, 79)+#13#10);
-  KeysArea22 := IOResult;
-  if ScrArea41 = 1 then
-  begin
-    TermScrWriteWrite(1, 1, Arg2, Arg);
-  end
-  else
-  begin
-    for SetuArea9 := 0 to Arg - 1 do
-    begin
-      LogCArea2 := 0;
-      for WritArea38 := 0 to Arg2 - 1 do
-      begin
+  writeln(EngArea55, #13#10+RepeatChar(ord(CallArea16), 79));         { Finish the output line. }
+  writeln(EngArea55, CentreText('Terminate image saved '+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2, 40));
+  writeln(EngArea55, RepeatChar(236, 79)+#13#10);
+  NodeArea8 := ioresult;
+  if ScrArea27=#1 then begin
+    TermScrWriteWrite(1, 1, Arg7, Arg8);
+  end else begin
+    for UserArea12 := 0 to Arg8-1 do begin
+      PbFiArea2Ch := chr(0);
+      for CallArea4 := 0 to Arg7-1 do begin
         { Access display memory directly. }
-        LogCArea2Text := LogCArea2Text+Chr(Mem[VideoSeg: SetuArea9 * 160 + WritArea38 shl 1]);
+        PbFiArea2 := PbFiArea2+char(mem[VideoSeg: 160*UserArea12+CallArea4 shl 1]);
       end;
-      WriteLn(KeysArea39, StriMessGetStriMess17(LogCArea2Text));
-      KeysArea22 := IOResult;
+      writeln(EngArea55, TrimRight(PbFiArea2));
+      NodeArea8 := ioresult;
     end;
   end;
-  if WritArea26 = 0 then
-  begin
-    Close(KeysArea39);
-    KeysArea22 := IOResult;
+  if EngArea14=0 then begin
+    close(EngArea55);
+    NodeArea8 := ioresult;
   end;
-  TermKeysUpdateTermKeys8('Image saved', 1);
+  TermKeysUpdateTermKeys19('Image saved', 1);
 end;
 
-{$F+}
-procedure TermScrUpdateTermScr4;
+
+procedure TermScrUpdateTermScr12;
 var
-  Addr: Longint;
-  Total: Longint;
-  Num3: Longint;
-  Dispatch3: Longint;
-  Dispatch4: Longint;
-  Num4: Word;
-  Dispatch5: Word;
-  Value7: Byte absolute Num4;
-  Value8: Byte absolute Dispatch5;
-  Value9: Byte absolute Total;
-  vCb: Byte absolute Num3;
-  Value10: Byte absolute Dispatch3;
-  Value11: Byte absolute Dispatch4;
-  {$F+}
-  procedure TermScrUpdateTermScr2;
+  Addr: longint;
+  Temp4: longint;
+  Num4: longint;
+  Total: longint;
+  Total2: longint;
+  Num5: word;
+  Num6: word;
+
+  procedure TermScrUpdateTermScr11;
   var
-    Temp3: TByteArray250;
-    Value12: Byte;
-    Value13: Byte;
-    Temp4: TCharArray4;
-    Value14: Byte absolute Temp4;
+    Temp5: TByteArray250;
+    Value5: byte;
+    Value6: byte;
+    Temp6: TByteArray4;
+    Temp7: TItems absolute Temp6;
+
   begin
-    ScrArea44Word := 20224;
-    ScrArea47Word := SSeg;
-    ScrArea46Word := Ofs(Value14);
-    Intr(16, Registers(ScrArea44View));                               { Call the Video BIOS. }
-    if (ScrArea44 = 79) and (ScrArea45 = 0) and (Temp4='VESA') then
-    begin
-      ColoSeleUpdateColoSele14(11, 9, StriMessGetStriMess2(Value12)+'.'+StriMessGetStriMess2(Value13));
-      ColoSeleUpdateColoSele10(2, 9, 15, 9, InfoArea15);
+    DialArea75 := 20224;
+    ScrArea31 := sseg;
+    ScrArea30 := ofs(Temp6);
+    Intr(16, DialArea75);                                             { Call the Video BIOS. }
+    if (DialArea75Value=79) and ((ScrArea29=0) and (Temp7='VESA')) then begin
+      WriteAt(11, 9, LongStr(word(Value5))+'.'+LongStr(word(Value6)));
+      ColourRect(2, 9, 15, 9, ord(ProtArea17));
     end;
   end;
 
-  {$F+}
-  function GetTermScr: Longint;
+
+  function TermScrGetTermScr2: longint;
   var
-    Temp5: TStr15;
-    Temp6: TByteArray2;
-    Value15: Byte;
-    Temp7: TByteArray5;
-    Addr3: Pointer absolute Temp7;
-    Value16: Byte absolute Temp6;
-    Total2: Longint absolute Temp7;
-    Value17: Byte absolute Temp5;
+    Temp8: TStr15;
+    Temp9: TByteArray1;
+    Temp10: byte;
+    Value7: byte;
+    Temp11: TByteArray1;
+    Total3: longint;
+    Value8: byte absolute Temp8;
+
   begin
-    WriteMemory(CentreCol - 39, 1, CentreCol + 40, ScreenRows, 7, 7, 0, 0, 0, '');
-    ColoSeleUpdateColoSele22;
-    Addr3 := nil;
-    Value16 := 0;
-    DosUti28ReadTimeDosUti28(6);
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, char(7), char(7), 0, 0, char(0), '');
+    RunWindows4;
+    Total3 := 0;
+    Temp10 := 0;
+    StartClock(6);
     repeat
-      Temp5 := ' '#177#177#177#177#177#177#177#177#178#178#219#219#219#219;
-      Inc(Value16);
-      for Value15 := 1 to 25 do
-      begin
-        if Value16 < 16 then
-        begin
-          ColoSeleUpdateColoSele14(1, Value15, Copy(Temp5, 16 - Value16, 15));
-          Inc(Total2);
-        end
-        else if Value16 > 81 then
-        begin
-          Temp5 := Copy(Temp5, 1, 95 - Value16);                      { Extract the required part of the string. }
-          if Value17 = 0 then
-          begin
-            Temp5 := ' ';
+      Temp8 := ' ±±±±±±±±≤≤€€€€';
+      inc(Temp10);
+      for Value7 := 1 to 25 do begin
+        if Temp10<16 then begin
+          WriteAt(1, Value7, copy(Temp8, 16-Temp10, 15));
+          inc(Total3, 1);
+        end else if Temp10>81 then begin
+          Temp8 := copy(Temp8, 1, 95-Temp10);                         { Extract the required part of the string. }
+          if Value8=0 then begin
+            Temp8 := ' ';
           end;
-          ColoSeleUpdateColoSele14(Value16 - 15, Value15, Temp5);
-          Inc(Total2, Value17);
-          if (Value15 = 25) and (Value16 >= 95) then
-          begin
-            Value16 := 1;
+          WriteAt(Temp10-15, Value7, Temp8);
+          inc(Total3, word(Value8));
+          if (Value7=25) and (Temp10>=95) then begin
+            Temp10 := 1;
           end;
-        end
-        else
-        begin
-          ColoSeleUpdateColoSele14(Value16 - 15, Value15, Temp5);
-          Inc(Total2);
+        end else begin
+          WriteAt(Temp10-15, Value7, Temp8);
+          inc(Total3, 1);
         end;
       end;
-    until DosUti28GetDosUti28(6)>4;
-    ColoSeleUpdateColoSele28;
-    GetTermScr := Total2 div 5;
+    until ElapsedSecs(6)>4;
+    CloseWindow;
+    TermScrGetTermScr2 := Total3 div 5;
   end;
 
-  {$F+}
-  procedure TermScrUpdateTermScr3(InnerArg3: Byte; InnerArg4: Byte);
+
+  procedure TermScrUpdateTermScr3(Arg19: byte; Arg20: byte);
   var
-    Value3: Byte;
-    Value4: TByteArray1;
+    Value4: byte;
+
   begin
-    Value3 := InnerArg3 + InnerArg4 * 12;
-    if InnerArg4 < 0 then
-    begin
-      InnerArg4 := 0;
-    end
-    else if InnerArg4 > 7 then
-    begin
-      InnerArg4 := 7;
+    Value4 := Arg19+Arg20*12;
+    if Arg20<0 then begin
+      Arg20 := 0;
+    end else if Arg20>7 then begin
+      Arg20 := 7;
     end;
-    RunSoundQ3(SpeakerHzView[Value3]);
+    RunSoundQ3(DgroArea155View[Value4]);
   end;
 
-  {$F+}
+
   procedure UpdateSound;
   var
-    Value4: Word;
-    Temp8: TStr21;
-    Temp9: TStr21;
-    Value18: Byte;
-    Temp10: Byte;
-    Temp11: TStr20 absolute Temp8;
-    Temp12: TStr20 absolute Temp9;
-    Idx: Integer absolute Value4;
+    Temp2: integer;
+    Temp3: TByteArray1;
+    Temp11: TStr20;
+    Temp12: TByteArray1;
+    Temp13: TStr20;
+    Value9: byte;
+    Temp14: byte;
+
   begin
-    SoundQUpdateSoundQ18;
+    SoundQUpdateSoundQ20;
     Temp11 := 'Q2W3ER5T6Y7U';
-    Temp12 := 'ZSXDCVGBHNJM';
-    WriteMemory(CentreCol - 24, 2, CentreCol + 23, 24, InfoArea7, InfoArea7, 3, 1, ScrArea30,
+    Temp13 := 'ZSXDCVGBHNJM';
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-24, 2, char(CentreCol+23), char(24), ProtArea10, ProtArea10, 3, 1, ScrArea17,
   ' Internal/Sound-card test ');
-    ColoSeleUpdateColoSele14(2, 2, 'Frequency');
-    ColoSeleUpdateColoSele14(2, 4, 'Cursor up/down/pgdn/pgup to change');
-    ColoSeleUpdateColoSele14(2, 5, '440 = The concert pitch');
-    Value4 := 440;
-    CostArea99 := InfoArea8;
-    ColoSeleUpdateColoSele14(5, 8, (#218#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
-#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#191));
-    ColoSeleUpdateColoSele14(5, 9, #179'                                    '#179);
-    ColoSeleUpdateColoSele14(5, 10, (#179' '#221'  C# '#221'  D# '#221'  '#221' '+
-  ' F# '#221'  G# '#221'  A# '#221' '#179));
-    ColoSeleUpdateColoSele14(5, 11, (#179' C  '#221'  D  '#221'  E  F '+' '#221'  G  '#221'  A  '#221'  B '#179));
-    ColoSeleUpdateColoSele14(5, 12, (#179' '#219'  '#219'  '#219'  '#219'  '#219'  '#219' '+
-' '#219'  '#219'  '#219'  '#219'  '#219'  '#219' '#179));
-    ColoSeleUpdateColoSele14(5, 13, #179'                                    '#179);
-    ColoSeleUpdateColoSele14(5, 14, (#195#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
-#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#180));
-    ColoSeleUpdateColoSele14(5, 15, #179'    2     3        5     6     7    '#179);
-    ColoSeleUpdateColoSele14(5, 16, #179' Q     W     E  R     T     Y     U '#179);
-    ColoSeleUpdateColoSele14(5, 17, (#195#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
-#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#180));
-    ColoSeleUpdateColoSele14(5, 18, #179'    S     D        G     H     J    '#179);
-    ColoSeleUpdateColoSele14(5, 19, #179' Z     X     C  V     B     N     M '#179);
-    ColoSeleUpdateColoSele14(5, 20, (#192#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#196+
-#196#196#196#196#196#196#196#196#196+#196#196#196#196#196#196#196#196#196#217));
+    WriteAt(2, 2, 'Frequency');
+    WriteAt(2, 4, 'Cursor up/down/pgdn/pgup to change');
+    WriteAt(2, 5, '440 = The concert pitch');
+    Temp2 := 440;
+    UserArea76 := NodeArea11;
+    WriteAt(5, 8, '⁄ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒø');
+    WriteAt(5, 9, '≥                                    ≥');
+    WriteAt(5, 10, '≥ ›  C# ›  D# ›  ›  F# ›  G# ›  A# › ≥');
+    WriteAt(5, 11, '≥ C  ›  D  ›  E  F  ›  G  ›  A  ›  B ≥');
+    WriteAt(5, 12, '≥ €  €  €  €  €  €  €  €  €  €  €  € ≥');
+    WriteAt(5, 13, '≥                                    ≥');
+    WriteAt(5, 14, '√ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¥');
+    WriteAt(5, 15, '≥    2     3        5     6     7    ≥');
+    WriteAt(5, 16, '≥ Q     W     E  R     T     Y     U ≥');
+    WriteAt(5, 17, '√ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¥');
+    WriteAt(5, 18, '≥    S     D        G     H     J    ≥');
+    WriteAt(5, 19, '≥ Z     X     C  V     B     N     M ≥');
+    WriteAt(5, 20, '¿ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒŸ');
     repeat
-      ColoSeleUpdateColoSele16(14, 2, InfoArea8, StriMessGetStriMess(Idx, 5));
-      LastKey := DosUti26GetDosUti2619(GetDosUti27);                  { Check the keyboard input. }
-      if LastKey = 328 then
-      begin
-        Inc(Value4);
-        RunSoundQ3(Value4);
-      end
-      else if LastKey = 329 then
-      begin
-        Inc(Value4, 50);
-        RunSoundQ3(Value4);
-      end
-      else if LastKey = 336 then
-      begin
-        Dec(Value4);
-        RunSoundQ3(Value4);
-      end
-      else if LastKey = 337 then
-      begin
-        Dec(Value4, 50);
-        RunSoundQ3(Value4);
-      end
-      else
-      begin
-        Value18 := Pos(Chr(DosUArea15), Temp8);                       { Locate the text in the string. }
-        Temp10 := 3;
-        if Value18 = 0 then
-        begin
-          Value18 := Pos(Chr(DosUArea15), Temp9);
-          Temp10 := 4;
+      WriteColourAt(14, 2, NodeArea11, NumberField(Temp2, 5));        { Display the text with its screen attribute. }
+      LastKey := GetWinPick10(ScreSaveGetScreSave);
+      if LastKey=328 then begin
+        inc(Temp2);
+        RunSoundQ3(Temp2);
+      end else if LastKey=329 then begin
+        inc(Temp2, 50);
+        RunSoundQ3(Temp2);
+      end else if LastKey=336 then begin
+        dec(Temp2);
+        RunSoundQ3(Temp2);
+      end else if LastKey=337 then begin
+        dec(Temp2, 50);
+        RunSoundQ3(Temp2);
+      end else begin
+        Value9 := pos(LastKeyCh, Temp11);                             { Locate the text in the string. }
+        Temp14 := 3;
+        if Value9=0 then begin
+          Value9 := pos(LastKeyCh, Temp13);
+          Temp14 := 4;
         end;
-        if Value18 > 0 then
-        begin
-          ColoSeleUpdateColoSele9((Value18 - 1) * 3 + 7, 12, ScrArea30);
-          TermScrUpdateTermScr3(Value18, Temp10);
-          WaitMillis(200);
-          SoundQUpdateSoundQ18;
-          ColoSeleUpdateColoSele9((Value18 - 1) * 3 + 7, 12, InfoArea8);
+        if Value9>0 then begin
+          PutCellAttr((Value9-1)*3+7, 12, ScrArea17);
+          TermScrUpdateTermScr3(Value9, Temp14);
+          UpdateOpCrt11(100);
+          if not GetScreSave then begin
+            SoundQUpdateSoundQ20;
+          end;
+          PutCellAttr((Value9-1)*3+7, 12, NodeArea11);
         end;
       end;
-      if Idx < 0 then
-      begin
-        Value4 := 6243;
-      end
-      else if Idx > 6243 then
-      begin
-        Value4 := 0;
+      if Temp2<0 then begin
+        Temp2 := 6243;
+      end else if Temp2>6243 then begin
+        Temp2 := 0;
       end;
-    until LastKey = 27;                                               { Check the keyboard input. }
-    SoundQUpdateSoundQ18;
-    ColoSeleUpdateColoSele28;
+    until LastKey=27;                                                 { Check the keyboard input. }
+    SoundQUpdateSoundQ20;
+    CloseWindow;
   end;
 
+
 begin
-  WriteMemory(CentreCol - 39, 1, CentreCol + 40, 25, InfoArea15, InfoArea14, 3, 0, InfoArea14, ' System information ');
-  ColoSeleUpdateColoSele22;
-  CostArea99 := InfoArea15;
-  ColoSeleUpdateColoSele14(48, 0, Chr(CostArea3));
-  ColoSeleUpdateColoSele14(48, 24, Chr(CostArea4));
-  ColoSeleUpdateColoSele11(48, 1, 48, 23, CostArea5);
-  ColoSeleUpdateColoSele14(36, 0, Chr(CostArea3));
-  ColoSeleUpdateColoSele14(36, 24, Chr(CostArea4));
-  ColoSeleUpdateColoSele11(36, 1, 36, 23, CostArea5);
-  ColoSeleUpdateColoSele14(21, 0, Chr(CostArea3));
-  ColoSeleUpdateColoSele14(21, 24, Chr(CostArea4));
-  ColoSeleUpdateColoSele11(21, 1, 21, 23, CostArea5);
-  ColoSeleUpdateColoSele14(1, 0, Chr(ModeArea6)+' TERMINATE '+Chr(ModeArea5));
-  CostArea99 := InfoArea14;
-  ColoSeleUpdateColoSele10(2, 0, 12, 0, InfoArea14);
-  ColoSeleUpdateColoSele14(2, 2, 'Video adapter');
-  ColoSeleUpdateColoSele14(2, 4, 'Hercules (720x348)');
-  ColoSeleUpdateColoSele14(2, 5, 'CGA      (640x200)');
-  ColoSeleUpdateColoSele14(2, 6, 'EGA      (640x350)');
-  ColoSeleUpdateColoSele14(2, 7, 'MCGA     (640x480)');
-  ColoSeleUpdateColoSele14(2, 8, 'VGA      (640x480)');
-  ColoSeleUpdateColoSele14(2, 9, 'VESA');
-  ColoSeleUpdateColoSele10(1, ColoArea + 4, 20, ColoArea + 4, InfoArea15);
-  TermScrUpdateTermScr2;
-  ColoSeleUpdateColoSele14(23, 2, 'Multitasker');
-  for WritArea38Index := 1 to 7 do
-  begin
-    ColoSeleUpdateColoSele14(23, WritArea38 + 3, GetTimeSlic(WritArea38));
+  ScrArea3 := 1;
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea17, ProtArea16, 3, 0, ProtArea16,
+  ' System information ');
+  RunWindows4;
+  UserArea76 := ProtArea17;
+  WriteAt(48, 0, ModeArea2);
+  WriteAt(48, 24, ModeArea3);
+  ProcessWindows(48, 1, 48, 23, ord(DialArea4));
+  WriteAt(36, 0, ModeArea2);
+  WriteAt(36, 24, ModeArea3);
+  ProcessWindows(36, 1, 36, 23, ord(DialArea4));
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 24, ModeArea3);
+  ProcessWindows(21, 1, 21, 23, ord(DialArea4));
+  WriteAt(1, 0, HostArea4+' TERMINATE '+HostArea3);
+  UserArea76 := ProtArea16;
+  ColourRect(2, 0, 12, 0, ord(ProtArea16));
+  WriteAt(2, 2, 'Video adapter');
+  WriteAt(2, 4, 'Hercules (720x348)');
+  WriteAt(2, 5, 'CGA      (640x200)');
+  WriteAt(2, 6, 'EGA      (640x350)');
+  WriteAt(2, 7, 'MCGA     (640x480)');
+  WriteAt(2, 8, 'VGA      (640x480)');
+  WriteAt(2, 9, 'VESA');
+  ColourRect(1, WindArea+4, 20, WindArea+4, ord(ProtArea17));
+  TermScrUpdateTermScr11;
+  WriteAt(23, 2, 'Multitasker');
+  for CallArea4 := 1 to 8 do begin
+    WriteAt(23, CallArea4+3, GetTaskEnv(CallArea4));
   end;
-  if ScrArea18View > 0 then
-  begin
-    ColoSeleUpdateColoSele10(22, ScrArea18View + 3, 35, ScrArea18View + 3, InfoArea15);
+  if TaskArea>0 then begin
+    ColourRect(22, TaskArea+3, 35, TaskArea+3, ord(ProtArea17));
   end;
-  if (ScrArea18Value in [2, 3, 5]) and (ScrArea19Word <> 0) then
-  begin
-    ColoSeleUpdateColoSele14(32, ScrArea18View + 3, StriMessGetStriMess2(ScrArea20)+ScrArea33Text+StriMessGetStriMess3(
-  ScrArea19, 2));
-    ColoSeleUpdateColoSele10(32, ScrArea18View + 3, 35, ScrArea18View + 3, InfoArea15);
+  if (TaskArea in [2..3, 5]) and (TaskArea2<>0) then begin
+    WriteAt(32, TaskArea+3, LongStr(word(DgroArea255))+ScrArea19+ZeroPad(word(TaskArea2Value), 2));
+    ColourRect(32, TaskArea+3, 35, TaskArea+3, ord(ProtArea17));
   end;
-  ColoSeleUpdateColoSele14(24, 20, 'Screen CPS');
-  ColoSeleUpdateColoSele9(24, 20, InfoArea15);
-  ColoSeleUpdateColoSele14(38, 2, 'Processor');
-  for WritArea38Index := 0 to 10 do
-  begin
-    ColoSeleUpdateColoSele14(38, WritArea38 + 4, CpuProbeGetCpuProbe8(WritArea38Value));
+  WriteAt(24, 20, 'Screen CPS');
+  PutCellAttr(24, 20, ProtArea17);
+  WriteAt(38, 2, 'Processor');
+  for CallArea4 := 0 to 10 do begin
+    WriteAt(38, CallArea4+4, GetCpuProbe(ord(CallArea4Ch)));
   end;
-  if (CpuPAreaWord <> 65535) and (ScrArea18Value <> 1) then
-  begin
-    ColoSeleUpdateColoSele10(37, CpuPAreaWord + 4, 47, CpuPAreaWord + 4, InfoArea15);
+  if (ScrArea5<>(-1)) and (TaskArea<>1) then begin
+    ColourRect(37, ScrArea5+4, 47, ScrArea5+4, ord(ProtArea17));
   end;
-  ColoSeleUpdateColoSele14(38, 15, 'Cache');
-  ColoSeleUpdateColoSele9(38, 15, InfoArea15);
-  ColoSeleUpdateColoSele14(50, 1, 'Terminate        '+PhonArea14);
-  ColoSeleUpdateColoSele14(50, 2, 'Online time');
-  ColoSeleUpdateColoSele14(50, 3, 'Date');
-  ColoSeleUpdateColoSele14(50, 4, 'Time');
-  ColoSeleUpdateColoSele14(50, 5, 'Operating system');
-  if (Lo(DosVersion) >= 20) and (Hi(DosVersion) >= 30) then
-  begin
-    ColoSeleUpdateColoSele14(67, 5, 'OS/2 '+StriMessGetStriMess2(Hi(DosVersion) div 10)+ScrArea33Text+
-  StriMessGetStriMess3(Hi(DosVersion) mod 10, 2));
-  end
-  else if Lo(DosVersion) >= 20 then
-  begin
-    ColoSeleUpdateColoSele14(67, 5, 'OS/2 '+StriMessGetStriMess2(Lo(DosVersion) div 10)+ScrArea33Text+
-  StriMessGetStriMess3(Hi(DosVersion), 2));
-  end
-  else
-  begin
-    ColoSeleUpdateColoSele14(67, 5, 'DOS  '+StriMessGetStriMess2(Lo(DosVersion))+ScrArea33Text+StriMessGetStriMess3(Hi(
-  DosVersion), 2));
+  WriteAt(38, 15, 'Cache');
+  PutCellAttr(38, 15, ProtArea17);
+  WriteAt(50, 1, 'Terminate        '+StarArea11);
+  WriteAt(50, 2, 'Online time');
+  WriteAt(50, 3, 'Date');
+  WriteAt(50, 4, 'Time');
+  WriteAt(50, 5, 'Operating system');
+  if (lo(DosVersion)>=20) and (hi(DosVersion)>=30) then begin
+    WriteAt(67, 5, 'OS/2 '+LongStr(hi(DosVersion) div 10)+ScrArea19+ZeroPad(hi(DosVersion) mod 10, 2));
+  end else if lo(DosVersion)>=20 then begin
+    WriteAt(67, 5, 'OS/2 '+LongStr(lo(DosVersion) div 10)+ScrArea19+ZeroPad(word(hi(DosVersion)), 2));
+  end else begin
+    WriteAt(67, 5, 'DOS  '+LongStr(word(lo(DosVersion)))+ScrArea19+ZeroPad(word(hi(DosVersion)), 2));
   end;
-  ColoSeleUpdateColoSele14(50, 6, 'FILES=           '+StriMessGetStriMess2(RunCpuProbe4));
-  if (CpuPAreaWord <> 65535) and (CpuPAreaWord <> 1) and (ScrArea18Value <> 1) then
-  begin
-    ColoSeleUpdateColoSele14(50, 7, 'CPU speed ');
-    RunCpuProbe7(Value7, Value8);
-    ColoSeleUpdateColoSele14(67, 7, StriMessGetStriMess2(Num4)+ScrArea33Text+StriMessGetStriMess2(Dispatch5)+' MHz');
+  WriteAt(50, 6, 'FILES=           '+LongStr(RunCpuProbe4));
+  if (ScrArea5<>(-1)) and ((ScrArea5<>1) and (TaskArea<>1)) then begin
+    WriteAt(50, 7, 'CPU speed ');
+    RunCpuProbe7(Num5, Num6);
+    WriteAt(67, 7, LongStr(Num5)+ScrArea19+LongStr(Num6)+' MHz');
   end;
-  ColoSeleUpdateColoSele14(50, 8, 'Speed index');
-  ColoSeleUpdateColoSele14(50, 9, 'MSCDEX (CD-ROM)');
-  if ScrArea15Value <> 0 then
-  begin
-    if ScrArea16Word = 0 then
-    begin
-      ColoSeleUpdateColoSele14(67, 9, '<2.00');
-    end
-    else
-    begin
-      ColoSeleUpdateColoSele14(67, 9, StriMessGetStriMess2(ScrArea17)+ScrArea33Text+StriMessGetStriMess3(ScrArea16, 2));
+  WriteAt(50, 8, 'Speed index');
+  WriteAt(50, 9, 'MSCDEX (CD-ROM)');
+  if CdPlArea<>0 then begin
+    if CdPlArea2=0 then begin
+      WriteAt(67, 9, '<2.00');
+    end else begin
+      WriteAt(67, 9, LongStr(word(DgroArea99))+ScrArea19+ZeroPad(word(CdPlArea2Value), 2));
     end;
-  end
-  else
-  begin
-    ColoSeleUpdateColoSele14(67, 9, 'No');
+  end else begin
+    WriteAt(67, 9, 'No');
   end;
-  ColoSeleUpdateColoSele14(50, 10, 'Mouse');
-  if MousArea8 <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(67, 10, 'Installed');
-  end
-  else
-  begin
-    ColoSeleUpdateColoSele14(67, 10, 'None');
+  WriteAt(50, 10, 'Mouse');
+  if MousArea6<>0 then begin
+    WriteAt(67, 10, 'Installed');
+  end else begin
+    WriteAt(67, 10, 'None');
   end;
-  ColoSeleUpdateColoSele14(50, 11, 'Biosdate         '+CpuPArea2);
-  ColoSeleUpdateColoSele14(50, 12, 'IBM PS/2         '+StriMessGetStriMess28(PhonArea25));
-  ColoSeleUpdateColoSele14(50, 13, 'SHARE.EXE        '+StriMessGetStriMess28(ScrArea4));
-  ColoSeleUpdateColoSele14(50, 14, 'SuperStor        '+StriMessGetStriMess28(ScrArea5));
-  ColoSeleUpdateColoSele14(50, 15, 'Stacker          No');
-  if ScrArea13Word <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(67, 15, StriMessGetStriMess2(ScrArea14)+ScrArea33Text+StriMessGetStriMess3(ScrArea13, 2));
+  WriteAt(50, 11, 'Biosdate         '+ScrArea13);
+  WriteAt(50, 12, 'IBM PS/2         '+YesNo(StarArea25));
+  WriteAt(50, 13, 'SHARE.EXE        '+YesNo(DgroArea35));
+  WriteAt(50, 14, 'SuperStor        '+YesNo(boolean(DgroArea36)));
+  WriteAt(50, 15, 'Stacker          No');
+  if DgroArea45<>0 then begin
+    WriteAt(67, 15, LongStr(word(DgroArea46))+ScrArea19+ZeroPad(word(DgroArea45Value), 2));
   end;
-  ColoSeleUpdateColoSele14(50, 16, 'DoubleSpace      '+StriMessGetStriMess28(ScrArea6Value));
-  ColoSeleUpdateColoSele14(50, 17, 'Co-processor     '+StriMessGetStriMess28(CpuPArea9Value));
-  ColoSeleUpdateColoSele14(50, 18, 'Code page        '+StriMessGetStriMess2(PbSeArea4));
-  ColoSeleUpdateColoSele14(50, 19, 'IPX              '+StriMessGetStriMess28(ScrArea12Value));
-  ColoSeleUpdateColoSele14(50, 20, 'Screen segment   $'+DosUti29GetDosUti292(VideoSeg));
-  ColoSeleUpdateColoSele14(50, 21, '4DOS             No');
-  if ScrArea10Word <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(67, 21, StriMessGetStriMess2(ScrArea10)+ScrArea33Text+StriMessGetStriMess3(ScrArea11, 2));
+  WriteAt(50, 16, 'DoubleSpace      '+YesNo(boolean(DgroArea37)));
+  WriteAt(50, 17, 'Co-processor     '+YesNo(CpuPArea9));
+  WriteAt(50, 18, 'Code page        '+LongStr(PbSeArea5));
+  WriteAt(50, 19, 'IPX              '+YesNo(boolean(DgroArea43)));
+  WriteAt(50, 20, 'Screen segment   $'+VideHelpGetVideHelp2(VideoSeg));
+  WriteAt(50, 21, '4DOS             No');
+  if DgroArea41<>0 then begin
+    WriteAt(67, 21, LongStr(word(DgroArea41Value))+ScrArea19+ZeroPad(word(DgroArea42), 2));
   end;
-  ColoSeleUpdateColoSele14(50, 22, 'XMS Free         0kb');
-  ColoSeleUpdateColoSele14(50, 23, 'EMS Free         0kb');
-  if (GetXmsCall <> 0) and (XmsCallGetXmsCall(WritArea38Value, SetuArea9Value) = 0) then
-  begin
-    ColoSeleUpdateColoSele14(67, 22, StriMessGetStriMess2(WritArea38)+'kb');
+  WriteAt(50, 22, 'XMS Free         0kb');
+  WriteAt(50, 23, 'EMS Free         0kb');
+  if GetXmsDrv and not GetXmsDrv2(CallArea4, UserArea12) then begin
+    WriteAt(67, 22, LongStr(CallArea4)+'kb');
   end;
-  if DetectEms <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(67, 23, StriMessGetStriMess2(EmsProbeGetEmsProbe2 shl 4)+'kb');
+  if DetectEms then begin
+    WriteAt(67, 23, LongStr(EmsProbeGetEmsProbe3*16)+'kb');
   end;
-  ColoSeleUpdateColoSele10(67, 1, 78, 23, InfoArea15);
-  ColoSeleUpdateColoSele14(2, 11, 'Sound (Test)');
-  ColoSeleUpdateColoSele9(9, 11, InfoArea15);
-  ColoSeleUpdateColoSele14(2, 13, 'Adlib');
-  ColoSeleUpdateColoSele14(2, 14, 'Soundblaster');
-  if (SounArea12 <> 0) and (ScrArea3 = 0) then
-  begin
-    ColoSeleUpdateColoSele10(2, 13, 6, 13, InfoArea15);
+  ColourRect(67, 1, 78, 23, ord(ProtArea17));
+  WriteAt(2, 11, 'Sound (Test)');
+  PutCellAttr(9, 11, ProtArea17);
+  WriteAt(2, 13, 'Adlib');
+  WriteAt(2, 14, 'Soundblaster');
+  if (SounArea10<>0) and (ScrArea4=0) then begin
+    ColourRect(2, 13, 6, 13, ord(ProtArea17));
   end;
-  if ScrArea3 <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(15, 14, '$'+Copy(DosUti29GetDosUti292(ScrArea3), 2, 3));
-    ColoSeleUpdateColoSele10(2, 14, 18, 14, InfoArea15);
+  if ScrArea4<>0 then begin
+    WriteAt(15, 14, '$'+copy(VideHelpGetVideHelp2(ScrArea4), 2, 3));
+    ColourRect(2, 14, 18, 14, ord(ProtArea17));
   end;
-  if ScrArea9Value <> 0 then
-  begin
-    ColoSeleUpdateColoSele14(2, 17, 'HyperDisk');
-    ColoSeleUpdateColoSele10(2, 17, 10, 17, InfoArea15);
-  end
-  else
-  begin
-    ColoSeleUpdateColoSele14(2, 17, 'DiskCache');
-    if ScrArea7Word <> 0 then
-    begin
-      ColoSeleUpdateColoSele10(2, 17, 10, 17, InfoArea15);
-      ColoSeleUpdateColoSele14(16, 17, StriMessGetStriMess2(ScrArea8)+ScrArea33Text+StriMessGetStriMess3(ScrArea7, 2));
-      CpuProbeCallDos(Value9, vCb, Value10, Value11);
-      CostArea99 := InfoArea14;
-      if (Total<>1) or (Num3<>1) then
-      begin
-        ColoSeleUpdateColoSele14(2, 18, 'Hits   '+StriMessGetStriMess(Total, 11));
-        ColoSeleUpdateColoSele14(2, 19, 'Misses '+StriMessGetStriMess(Num3, 11));
-        if Total + Num3<>0 then
-        begin
-          ColoSeleUpdateColoSele14(2, 20, '% Hits '+StriMessGetStriMess(Total * 100 div (Total + Num3), 11));
+  if CpuPArea2<>0 then begin
+    WriteAt(2, 17, 'HyperDisk');
+    ColourRect(2, 17, 10, 17, ord(ProtArea17));
+  end else begin
+    WriteAt(2, 17, 'DiskCache');
+    if CpuPArea<>0 then begin
+      ColourRect(2, 17, 10, 17, ord(ProtArea17));
+      WriteAt(16, 17, LongStr(word(DgroArea39))+ScrArea19+ZeroPad(word(CpuPAreaValue), 2));
+      CpuProbeCallDos(Temp4, Num4, Total, Total2);
+      UserArea76 := ProtArea16;
+      if (Temp4<>1) or (Num4<>1) then begin
+        WriteAt(2, 18, 'Hits   '+NumberField(Temp4, 11));
+        WriteAt(2, 19, 'Misses '+NumberField(Num4, 11));
+        if Temp4+Num4<>0 then begin
+          WriteAt(2, 20, '% Hits '+NumberField(Temp4*100 div (Temp4+Num4), 11));
         end;
       end;
-      ColoSeleUpdateColoSele14(2, 21, 'Size   '+StriMessGetStriMess(Dispatch3, 11));
-      ColoSeleUpdateColoSele14(2, 22, 'Windows'+StriMessGetStriMess(Dispatch4, 11));
+      WriteAt(2, 21, 'Size   '+NumberField(Total, 11));
+      WriteAt(2, 22, 'Windows'+NumberField(Total2, 11));
     end;
   end;
-  CostArea99 := InfoArea15;
-  ScrArea24Value := 0;
-  if DownArea16 = 0 then
-  begin
-    ColoSeleUpdateColoSele14(67, 2, 'Offline');
+  UserArea76 := ProtArea17;
+  DgroArea291 := 0;
+  if ScrArea9=0 then begin
+    WriteAt(67, 2, 'Offline');
   end;
-  DosUti28ReadTimeDosUti28(8);
-  LastKey := 0;                                                       { Check the keyboard input. }
+  StartClock(8);                                                      { Mark the start of the interval. }
+  LastKey := 0;
   repeat
-    if KeyReady <> 0 then
-    begin
-      LastKey := GetDosUti27;
-      if DosUti26GetDosUti2619(LastKey) = 83 then
-      begin
-        ColoSeleUpdateColoSele14(22, 21, StriMessGetStriMess11(GetTermScr, 12));
+    if GetScreSave then begin
+      LastKey := ScreSaveGetScreSave;
+      if GetWinPick10(LastKey)=83 then begin
+        WriteAt(22, 21, StrUtilCopyText3(TermScrGetTermScr2, 12));
         LastKey := 0;
-      end
-      else if DosUti26GetDosUti2619(LastKey) = 84 then
-      begin
+      end else if GetWinPick10(LastKey)=84 then begin
         UpdateSound;
         LastKey := 0;                                                 { Check the keyboard input. }
-      end
-      else if DosUti26GetDosUti2619(LastKey) = 67 then
-      begin
-        if CpuPArea >= 8 then
-        begin
-          if ScrArea18Value <> 0 then
-          begin
-            TermKeysUpdateTermKeys8('Does not work under a multitasker', 1);
-          end
-          else
-          begin
-            WritArea38 := DialogsGetDialogs13('Change internal processor cache', 'On', 'Off', 'Exit', 3, 3);
-            if WritArea38 = 1 then
-            begin
-              CpuProbeUpdateCpuProbe10;
-            end
-            else if WritArea38 = 2 then
-            begin
-              CpuProbeUpdateCpuProbe11;
+      end else if GetWinPick10(LastKey)=67 then begin
+        if ScrArea5>=8 then begin
+          if TaskArea<>0 then begin
+            TermKeysUpdateTermKeys19('Does not work under a multitasker', 1);
+          end else begin
+            CallArea4 := ord(ShowDialogs2('Change internal processor cache', 'On', 'Off', 'Exit', 3, 3));
+            if CallArea4=1 then begin
+              RunCpuProbe;
+            end else if CallArea4=2 then begin
+              RunCpuProbe2;
             end;
           end;
-        end
-        else
-        begin
-          TermKeysUpdateTermKeys8('Not available', 1);
+        end else begin
+          TermKeysUpdateTermKeys19('Not available', 1);
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
     end;
-    if ScrArea24<>DosUti28ReadTimeDosUti283 then
-    begin
-      if DownArea16 <> 0 then
-      begin
-        ColoSeleUpdateColoSele14(67, 2, GetDosUti28(1));
+    if DgroArea291View<>MenuFmtReadTime3 then begin
+      if ScrArea9<>0 then begin
+        WriteAt(67, 2, GetMenuFmt(1));
       end;
-      ColoSeleUpdateColoSele14(67, 3, StriMessGetStriMess12(ReadDateDosUti28, [32])+' ');
-      ColoSeleUpdateColoSele14(67, 4, DosUti28ReadTimeDosUti283);
-      ScrArea24View := DosUti28ReadTimeDosUti283;
+      WriteAt(67, 3, TrimChars(MenuFmtGetMenuFmt6, [32])+' ');
+      WriteAt(67, 4, MenuFmtReadTime3);
+      DgroArea291View := MenuFmtReadTime3;
     end;
-    if KeyReady = 0 then
-    begin
+    if not GetScreSave then begin
       Addr := TermKeysGetTermKeys16;
-      if KeyReady = 0 then
-      begin
-        ColoSeleUpdateColoSele14(67, 8, StriMessGetStriMess2(Addr div 10)+ScrArea33Text+StriMessGetStriMess2(Addr mod 10)+
-  '  ');
+      if not GetScreSave then begin
+        WriteAt(67, 8, LongStr(Addr div 10)+ScrArea19+LongStr(Addr mod 10)+'  ');
       end;
     end;
-    TimeSlicUpdateTimeSlic;
-  until LastKey = 27;                                                 { Check the keyboard input. }
-  DosUti26UpdateDosUti2610;
-  ColoSeleUpdateColoSele28;
+    TaskEnvUpdateTaskEnv5;
+  until LastKey=27;                                                   { Check the keyboard input. }
+  WinPickUpdateWinPick20;
+  CloseWindow;
+  ScrArea3 := 0;
 end;
 
-{$F+}
-function TermScrFindDirectory(Arg2: TStr128): Byte;
+
+function TermScrFindDirectory(Arg7: TStr128): boolean;
 var
-  Value19: Byte absolute Arg2;
-  Temp13: TFields absolute Arg2;
-  Temp14: TFields2 absolute Arg2;
+  ArgView: byte absolute Arg7;
+  ArgView2: TFields absolute Arg7;
+  ArgView3: TFields2 absolute Arg7;
+
 begin
-  TermScrFindDirectory := 0;
-  if Value19 <> 0 then
-  begin
-    if (Value19 > 1) and (Temp13.v = 58) and (Temp14.v in [65..90]) and (DiskSize(Temp14.v -
-64)=-1) then
-    begin
-      TermKeysUpdateTermKeys8('Drive not found', 1);
-    end
-    else
-    begin
-      { Start the directory search. }
-      FindFirst(StriMessGetStriMess38(Arg2)+'*.*', 32, SearchRec(ModeArea76View));
-      if (DosStatus = 0) or (DosStatus = 18) then
-      begin
-        TermScrFindDirectory := 1;
-      end
-      else if DialogsGetDialogs11('Directory not found, try to create ?', 0, 1) <> 0 then
-      begin
-        if ClosRe10GetClosRe105(Arg2) <> 0 then
-        begin
-          TermScrFindDirectory := 1;
-        end
-        else
-        begin
-          TermKeysUpdateTermKeys8('Could not create directory', 1);
+  TermScrFindDirectory := false;
+  if ArgView<>0 then begin
+    if (ArgView>1) and (ArgView2.f=58) and (ArgView3.f in [65..90]) and (DiskSize(ArgView3.f-64)=(-1)) then begin
+      TermKeysUpdateTermKeys19('Drive not found', 1);
+    end else begin
+      FindFirst(ExpandEnv(Arg7)+'*.*', 32, PbSeArea408);              { Start the directory search. }
+      if (DosStatus=0) or (DosStatus=18) then begin
+        TermScrFindDirectory := true;
+      end else if ConfirmChoice('Directory not found, try to create ?', 0, 1) then begin
+        if FaxTablGetFaxTabl6(Arg7) then begin
+          TermScrFindDirectory := true;
+        end else begin
+          TermKeysUpdateTermKeys19('Could not create directory', 1);
         end;
       end;
     end;
-  end
-  else
-  begin
-    TermScrFindDirectory := 1;
+  end else begin
+    TermScrFindDirectory := true;
   end;
 end;
 
-{$F+}
-function TermScrGetTermScr(var Arg3; Arg4: Byte; Arg: Byte; Arg2: Byte): Byte;
+
+function TermScrGetTermScr3(var Arg5; Arg6: byte; Arg8: byte; Arg7: byte): boolean;
 var
   Temp15: TStr128;
-  Addr4: Pointer;
-  Dispatch36: TStr13;
-  Value20: Byte;
+  Addr2: pointer;
   Temp16: TByteArray1;
-  Value21: Byte absolute Temp15;
-  Temp17: TFields absolute Temp15;
-  Temp18: TFields2 absolute Temp15;
-  Temp19: TItems absolute Temp15;
-  Temp20: TStr12 absolute Dispatch36;
-  {$F+}
-  procedure TermScrFindFile(InnerArg4: TStr128);
+  Temp17: TStr12;
+  Value10: byte;
+  Value11: byte absolute Temp15;
+  Temp18: TFields absolute Temp15;
+  Temp19: TFields2 absolute Temp15;
+  Temp20: TByteArray129 absolute Temp15;
+
+  procedure TermScrFindFile(Arg20: TStr128);
   var
-    Temp21: TByteArray44;
-    Temp22: TByteArray43 absolute Temp21;
-    Temp23: TFields3 absolute Temp21;
-    Temp24: TFields4 absolute Temp21;
+    Temp21: TStr13;
+    Temp22: TByteArray8;
+    Value12: byte;
+    Temp23: TByteArray21;
+
   begin
-    ColoSeleUpdateColoSele16(2, 2, ModeArea44, StriMessClearStriMess(Copy(InnerArg4, 1, 70), 70));
-    { Start the directory search. }
-    FindFirst(InnerArg4+'\'+Dispatch36, 39, SearchRec(ModeArea76View));
-    while DosStatus = 0 do
-    begin
-      if Value20 < 20 then
-      begin
-        Inc(Value20);
-        PFields2(Addr4)^[Value20] := InnerArg4+'\'+ClosArea143Text;
-        ColoSeleUpdateColoSele16(2, Value20 + 3, CostArea22, PFields2(Addr4)^[Value20]);
-      end
-      else
-      begin
-        for WritArea38Index := 1 to 19 do
-        begin
-          PFields2(Addr4)^[WritArea38] := PFields2(Addr4)^[WritArea38 + 1];
+    { Display the text with its screen attribute. }
+    WriteColourAt(2, 2, ModeArea37, PadRight(copy(Arg20, 1, 70), 70));
+    FindFirst(Arg20+'\'+Temp17, 39, PbSeArea408);
+    while DosStatus=0 do begin
+      if Value10<20 then begin
+        inc(Value10);
+        PItems2(Addr2)^[Value10] := Arg20+'\'+FileArea51;
+        WriteColourAt(2, Value10+3, SetuArea17, PItems2(Addr2)^[Value10]);
+      end else begin
+        for CallArea4 := 1 to 19 do begin
+          PItems2(Addr2)^[CallArea4] := PItems2(Addr2)^[CallArea4+1];
         end;
-        PFields2(Addr4)^[Value20] := InnerArg4+'\'+ClosArea143Text;
-        ColoSeleUpdateColoSele33(1, 2, 4, 70, 23, 1, CostArea21);
-        ColoSeleUpdateColoSele16(2, Value20 + 3, CostArea22, PFields2(Addr4)^[Value20]);
+        PItems2(Addr2)^[Value10] := Arg20+'\'+FileArea51;
+        DispatchWindows(1, 2, 4, 70, 23, 1, ord(UserArea28));
+        { Display the text with its screen attribute. }
+        WriteColourAt(2, Value10+3, SetuArea17, PItems2(Addr2)^[Value10]);
       end;
-      FindNext(SearchRec(ModeArea76View));                            { Continue the directory search. }
+      FindNext(PbSeArea408);
     end;
-    FindFirst(InnerArg4+'\*.*', 63, SearchRec(Temp22));
-    while (DosStatus = 0) and (KeyReady = 0) do
-    begin
-      if Length(InnerArg4+'\'+Temp23.v) > 129 then
-      begin
-        Break;
+    FindFirst(Arg20+'\*.*', 63, Temp23);
+    while (DosStatus=0) and not GetScreSave do begin
+      if length(Arg20+'\'+Temp21)>129 then begin
+        exit;
       end;
-      if (Temp23.v<>'.') and (Temp23.v<>'..') and (Temp24.v and 16 = 16) then
-      begin
-        TermScrFindFile(InnerArg4+'\'+Temp23.v);
+      if (Temp21<>'.') and ((Temp21<>'..') and (Value12 and 16=16)) then begin
+        TermScrFindFile(Arg20+'\'+Temp21);
       end;
-      FindNext(SearchRec(Temp22));                                    { Continue the directory search. }
+      FindNext(Temp23);                                               { Continue the directory search. }
     end;
   end;
 
+
 begin
-  Temp15 := String(Arg3);
-  GetMem(Addr4, 2580);
-  TermScrGetTermScr := 1;
-  if Value21 <> 0 then
-  begin
-    if (Value21 > 1) and (Temp17.v = 58) and (Temp18.v in [65..90]) and (DiskSize(Temp18.v - 64)=-1)
-then
-    begin
-      TermKeysUpdateTermKeys8('Drive not found', 1);
-      TermScrGetTermScr := 0;
-    end
-    else
-    begin
-      Assign(ImpoArea17, Temp15);                                     { Associate the file with its DOS name. }
-      ClosArea71 := FileMode;
-      FileMode := 192;
-      Reset(ImpoArea17, 128);
-      FileMode := ClosArea71;
-      KeysArea22 := IOResult;
-      if KeysArea22 = 0 then
-      begin
-        Close(ImpoArea17);
-        KeysArea22 := IOResult;
+  Temp15 := TStr128(Arg5);
+  getmem(Addr2, 2580);
+  TermScrGetTermScr3 := true;
+  if Value11<>0 then begin
+    if (Value11>1) and (Temp18.f=58) and (Temp19.f in [65..90]) and (DiskSize(Temp19.f-64)=(-1)) then begin
+      TermKeysUpdateTermKeys19('Drive not found', 1);
+      TermScrGetTermScr3 := false;
+    end else begin
+      assign(ImpoArea12, Temp15);                                     { Associate the file with its DOS name. }
+      FileArea19 := FaxArea12;
+      FaxArea12 := chr(192);
+      reset(ImpoArea12, 128);
+      FaxArea12 := FileArea19;
+      NodeArea8 := ioresult;
+      if NodeArea8=0 then begin
+        close(ImpoArea12);
+        NodeArea8 := ioresult;
       end;
-      if (KeysArea22Value in [2, 3]) and (Arg2 = 0) then
-      begin
-        TermKeysUpdateTermKeys8(FormatDialogsError(KeysArea22), 1);
-      end
-      else if (KeysArea22Value in [2, 3, 18]) and (Arg2 <> 0) then
-      begin
-        WritArea38 := Value21;
-        while (WritArea38 > 1) and not (Temp19[WritArea38 - 1] in [58, 92]) do
-        begin
-          Dec(WritArea38);
+      if (NodeArea8Value in [2..3]) and (Arg7=0) then begin
+        TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
+      end else if (NodeArea8Value in [2..3, 18]) and (Arg7<>0) then begin
+        CallArea4 := Value11;
+        while (CallArea4>1) and not (Temp20[CallArea4-1] in [58, 92]) do begin
+          dec(CallArea4);
         end;
-        Temp20 := Copy(Temp15, WritArea38, 255);                      { Extract the required part of the string. }
-        LogCArea2Text := Copy(Temp15, 1, WritArea38 - 1);
-        Value20 := 0;
-        FindFirst(Temp15, 32, SearchRec(ModeArea76View));
-        while (DosStatus = 0) and (Value20 < 20) do
-        begin
-          Inc(Value20);
-          PFields2(Addr4)^[Value20] := LogCArea2Text+ClosArea143Text;
-          FindNext(SearchRec(ModeArea76View));
+        Temp17 := copy(Temp15, CallArea4, 255);                       { Extract the required part of the string. }
+        PbFiArea2 := copy(Temp15, 1, CallArea4-1);
+        Value10 := 0;
+        FindFirst(Temp15, 32, PbSeArea408);
+        while (DosStatus=0) and (Value10<20) do begin
+          inc(Value10);
+          PItems2(Addr2)^[Value10] := PbFiArea2+FileArea51;
+          FindNext(PbSeArea408);
         end;
-        ClosArea72 := 1;
-        if (Arg <> 0) and (Value20 = 0) then
-        begin
-          ClosArea72 := DialogsGetDialogs11('File not found. Scan drives for matches', 0, 1);
+        FidoArea18 := true;
+        if (Arg8<>0) and (Value10=0) then begin
+          FidoArea18 := ConfirmChoice('File not found. Scan drives for matches', 0, 1);
         end;
-        if ClosArea72 <> 0 then
-        begin
-          if Value20 = 1 then
-          begin
-            Temp15 := PString(Addr4)^;
-            DosUti26UpdateDosUti2610;
-          end
-          else
-          begin
-            WriteMemory(1, 1, ScreenCols, 25, CostArea20, CostArea21, 3, 0, HostArea15,
-' File finder: Space=Next drive, Return=Select, ESC=Abort ');
-            ColoSeleUpdateColoSele22;
-            ColoSeleUpdateColoSele14(2, 1, 'Searching for: ');
-            ColoSeleUpdateColoSele16(17, 1, CostArea22, Dispatch36);
-            if Value20 = 0 then
-            begin
-              if (LogCArea2 = 0) or (ImpoArea2 <> 58) then
-              begin
-                LogCArea2Text := PhonArea17;
+        if FidoArea18 then begin
+          if Value10=1 then begin
+            Temp15 := PString(Addr2)^;
+            WinPickUpdateWinPick20;
+          end else begin
+            { Save the screen for the dialogue. }
+            OpenWindow(1, 1, ScreenCols, char(25), UserArea26, UserArea28, 3, 0, UserArea27,
+    ' File finder: Space=Next drive, Return=Select, ESC=Abort ');
+            RunWindows4;
+            WriteAt(2, 1, 'Searching for: ');
+            WriteColourAt(17, 1, SetuArea17, Temp17);
+            if Value10=0 then begin
+              if (PbFiArea2Ch=#0) or (ImpoArea2<>':') then begin
+                PbFiArea2 := StarArea18;
               end;
-              FileArea50 := CostArea8;
-              TermScrFindFile(Copy(LogCArea2Text, 1, 2));
-              if KeyReady <> 0 then
-              begin
-                LastKey := GetDosUti27;                               { Check the keyboard input. }
+              HostArea12 := HostArea11;
+              TermScrFindFile(copy(PbFiArea2, 1, 2));
+              if GetScreSave then begin
+                LastKey := ScreSaveGetScreSave;                       { Check the keyboard input. }
               end;
-              FidoArea4 := 66;
-              while (FidoArea4 < 90) and (LastKey <> 13) and (LastKey <> 27) do
-              begin
-                if KeyReady <> 0 then
-                begin
-                  LastKey := GetDosUti27;
+              InfoArea4 := chr(66);
+              while (InfoArea4<'Z') and ((LastKey<>13) and (LastKey<>27)) do begin
+                if GetScreSave then begin
+                  LastKey := ScreSaveGetScreSave;
                 end;
-                FidoArea4 := FidoArea4 + 1;
-                WritArea41 := FidoArea4 - 64;
-                WritArea42 := Longint(1) shl WritArea41;
-                if (FileArea50 <> FidoArea4) and (ScrArea34 and WritArea42<>0) and (DiskSize(FidoArea4 - 64)<>-1) then
-                begin
-                  TermScrFindFile(Chr(FidoArea4)+':');
+                InfoArea4 := char(ord(InfoArea4)+1);
+                CallArea5 := ord(InfoArea4)-64;
+                CallArea6 := longint(1) shl CallArea5;
+                if (HostArea12<>InfoArea4) and ((ScrArea20 and CallArea6<>0) and (DiskSize(ord(InfoArea4)-64)<>(-1)))
+  then begin
+                  TermScrFindFile(InfoArea4+':');
                 end;
               end;
-            end
-            else if Value20 > 1 then
-            begin
-              for WritArea38 := 1 to Value20 do
-              begin
-                ColoSeleUpdateColoSele14(2, WritArea38 + 3, PFields2(Addr4)^[WritArea38]);
+            end else if Value10>1 then begin
+              for CallArea4 := 1 to Value10 do begin
+                WriteAt(2, CallArea4+3, PItems2(Addr2)^[CallArea4]);
               end;
             end;
-            if Value20 = 0 then
-            begin
-              if LastKey <> 27 then                                   { Check the keyboard input. }
-              begin
-                TermKeysUpdateTermKeys8('Could not find file', 1);
+            if Value10=0 then begin
+              if LastKey<>27 then begin                               { Check the keyboard input. }
+                TermKeysUpdateTermKeys19('Could not find file', 1);
               end;
-              TermScrGetTermScr := 0;
-            end
-            else if Value20 = 1 then
-            begin
-              Temp15 := PString(Addr4)^;
-              DosUti26UpdateDosUti2610;
-            end
-            else
-            begin
-              DosUti26UpdateDosUti2610;
-              ClosArea71 := 1;
+              TermScrGetTermScr3 := false;
+            end else if Value10=1 then begin
+              Temp15 := PString(Addr2)^;
+              WinPickUpdateWinPick20;
+            end else begin
+              WinPickUpdateWinPick20;
+              FileArea19 := chr(1);
               { Allow for the width of the current screen. }
-              LastKey := DosUti26ClearDosUti26(4, Value20, ClosArea71, CostArea23, 2, ScreenCols - 3, 0);
-              if LastKey <> 27 then
-              begin
-                Temp15 := PFields2(Addr4)^[ClosArea71];
-              end
-              else
-              begin
-                TermScrGetTermScr := 0;
+              LastKey := PickItem(4, Value10, FileArea19, ord(ModeArea38), 2, ord(ScreenCols)-3, 0);
+              if LastKey<>27 then begin
+                Temp15 := PItems2(Addr2)^[ord(FileArea19)];
+              end else begin
+                TermScrGetTermScr3 := false;
               end;
             end;
-            ColoSeleUpdateColoSele28;
+            CloseWindow;
           end;
-        end
-        else
-        begin
-          TermScrGetTermScr := 0;
+        end else begin
+          TermScrGetTermScr3 := false;
         end;
-      end
-      else if KeysArea22 <> 0 then
-      begin
-        TermKeysUpdateTermKeys8(FormatDialogsError(KeysArea22), 1);
-        TermScrGetTermScr := 0;
+      end else if NodeArea8<>0 then begin
+        TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
+        TermScrGetTermScr3 := false;
       end;
     end;
   end;
-  TStr128(Arg3) := Copy(Temp15, 1, Arg4);                             { Extract the required part of the string. }
-  FreeMem(Addr4, 2580);
+  TStr128(Arg5) := copy(Temp15, 1, Arg6);                             { Extract the required part of the string. }
+  freemem(Addr2, 2580);
 end;
 
-{$F+}
+
 procedure TermScrUpdateKeyboard;
+
 begin
-  LogCArea2Text := DialogsGetDialogs19('Lock keyboard');
-  if (LastKey = 13) and (LogCArea2 <> 0) then
-  begin
-    WriteMemory(CentreCol - 9, 7, CentreCol + 9, 11, 112, 112, 3, 2, 112, '');
-    ColoSeleUpdateColoSele22;
-    ColoSeleUpdateColoSele14(2, 2, 'Keyboard locked');
-    DosUti28ReadTimeDosUti28(6);
+  PbFiArea2 := ShowDialogsPassword('Lock keyboard');
+  if (LastKey=13) and (PbFiArea2Ch<>#0) then begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-9, 7, char(CentreCol+9), char(11), char(112), char(112), 3, 2, char(112), '');
+    RunWindows4;
+    WriteAt(2, 2, 'Keyboard locked');
+    StartClock(6);
     repeat
-      GetDosUti27;
-      DownArea23Text := DialogsGetDialogs19('Unlock keyboard');
-      { Check the keyboard input. }
-      if (LastKey = 13) and (DownArea23 <> 0) and (LogCArea2Text<>DownArea23Text) then
-      begin
-        for SetuArea9Index := 1 to 3 do
-        begin
-          for WritArea38Index := 1200 downto 800 do
-          begin
-            RunSoundQ3(WritArea38);
-            WaitMillis(2);
-            RunSoundQ3(1300 - WritArea38);
-            WaitMillis(2);
+      ScreSaveGetScreSave;
+      ImpoArea3 := ShowDialogsPassword('Unlock keyboard');
+      if (LastKey=13) and ((ImpoArea3Value<>0) and (PbFiArea2<>ImpoArea3)) then begin
+        for UserArea12 := 1 to 3 do begin
+          for CallArea4 := 1200 downto 800 do begin
+            RunSoundQ3(CallArea4);
+            UpdateOpCrt11(2);
+            RunSoundQ3(1300-CallArea4);
+            UpdateOpCrt11(2);
           end;
         end;
-        SoundQUpdateSoundQ18;
+        SoundQUpdateSoundQ20;
       end;
-      DosUti26UpdateDosUti2610;
-    until LogCArea2Text=DownArea23Text;
-    ColoSeleUpdateColoSele28;
+      WinPickUpdateWinPick20;
+    until PbFiArea2=ImpoArea3;
+    CloseWindow;
   end;
 end;
 
-{$F+}
-procedure TermScrUpdateTermScr6;
-  {$F+}
+
+procedure TermScrUpdateTermScr14;
+
   procedure SetData;
   var
-    Value4: Word;
-    Temp2: Word;
-    Temp25: TByteArray130;
-    Temp26: TByteArray256;
-    Temp27: TByteArray1;
-    Temp28: TByteArray1;
-    Temp29: TFile absolute Temp25;
-    Num5: Word absolute Temp28;
-    Value22: Byte absolute Temp26;
-    Temp30: TItems absolute Temp27;
+    Temp2: word;
+    Num2: word;
+    Temp24: TByteArray130;
+    Temp25: TByteArray256;
+    Num7: word;
+    Temp26: TFields4 absolute Temp24;
+    Temp27: TFields3 absolute Num7;
+
   begin
-    ChangeClosRes9(2);
-    if LogCArea2 <> 0 then
-    begin
-      Assign(Temp29, LogCArea2Text);                                  { Associate the file with its DOS name. }
-      Reset(Temp29, 1);
-      if IOResult = 0 then
-      begin
-        Num5 := DialogsGetDialogs13('Select speed', 'Slowest', 'Medium', 'Fastest', 0, 1);
-        if Num5 <> 0 then
-        begin
-          DosUti28ReadTimeDosUti28(6);
+    ChangeFileMgr(2);
+    if PbFiArea2Ch<>#0 then begin
+      assign(Temp26, PbFiArea2);                                      { Associate the file with its DOS name. }
+      reset(Temp26, 1);
+      if ioresult=0 then begin
+        Num7 := ord(ShowDialogs2('Select speed', 'Slowest', 'Medium', 'Fastest', 0, 1));
+        if Num7<>0 then begin
+          StartClock(6);
           LastKey := 0;
           repeat
-            BlockRead(Temp29, Value22, 256, Value4);                  { Read the next block. }
-            for Temp2 := 1 to Value4 do
-            begin
-              WritArea79(Temp30[Temp2]);
-              WritReseUpdateScroll;
-              if Num5 = 1 then
-              begin
-                WaitMillis(5);
-              end
-              else if Num5 = 2 then
-              begin
-                WaitMillis(2);
+            blockread(Temp26, Temp25, 256, Temp2);
+            for Num2 := 1 to Temp2 do begin
+              EngArea49(Temp27.f[Num2]);
+              UpdateScroll;
+              if Num7=1 then begin
+                UpdateOpCrt11(5);
+              end else if Num7=2 then begin
+                UpdateOpCrt11(2);
               end;
             end;
-            if KeyReady <> 0 then
-            begin
-              LastKey := GetDosUti27;                                 { Check the keyboard input. }
+            if GetScreSave then begin
+              LastKey := ScreSaveGetScreSave;                         { Check the keyboard input. }
             end;
-          until (LastKey = 27) or (Value4 = 0) or (Value4 <> 256);
-          if LastKey <> 27 then
-          begin
-            TermKeysUpdateTermKeys9('Data pumped through in '+StriMessGetStriMess2(DosUti28GetDosUti28(6))+' seconds', 50,
-  1);
+          until (LastKey=27) or ((Temp2=0) or (Temp2<>256));
+          if LastKey<>27 then begin
+            TermKeysUpdateTermKeys20('Data pumped through in '+LongStr(ElapsedSecs(6))+' seconds', 50, 1);
           end;
         end;
-        Close(Temp29);
-        KeysArea22 := IOResult;
+        close(Temp26);
+        NodeArea8 := ioresult;
       end;
     end;
   end;
 
-  {$F+}
-  procedure TermScrUpdateTermScr5;
+
+  procedure TermScrUpdateTermScr13;
   var
-    Value4: Word;
-    Temp31: TByteArray14;
-    Idx: Integer absolute Value4;
-    Value23: Byte absolute Value4;
-    Temp32: TItems absolute Temp31;
-    {$F+}
-    function GetWait(cC: Byte; var Temp33): Byte;
-    var
-      Temp34: TByteArray1;
+    Temp2: word;
+    Temp28: TByteArray14;
+    Value13: byte absolute Temp2;
+
+    function GetWait(Arg21: byte; var Arg22): boolean;
+
     begin
-      GetWait := 0;
-      WritReseUpdateDial('ATS'+StriMessGetStriMess2(cC)+'?'+#13, 0);
-      UpdateDosUti28(10);
-      DosUti28ReadTimeDosUti28(6);
-      LogCArea2 := 0;
-      DownArea23 := 0;
-      ClosArea72 := 0;
-      ImpoArea := 0;
+      GetWait := false;
+      TermEngWriteWrite10('ATS'+LongStr(word(Arg21))+'?'+#13, 0);
+      WaitTicks(10);
+      StartClock(6);                                                  { Mark the start of the interval. }
+      PbFiArea2Ch := chr(0);
+      ImpoArea3Value := 0;
+      FidoArea18 := false;
+      ImpoArea := false;
       repeat
-        if GetWritRese(FidoArea4) <> 0 then
-        begin
-          if FidoArea4 in [48..57] then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
-            ClosArea72 := 1;
-          end
-          else if (ClosArea72 <> 0) and not (FidoArea4 in [48..57]) then
-          begin
-            ImpoArea := 1;
+        if TermEngGetTermEng9(InfoArea4) then begin
+          if InfoArea4 in ['0'..'9'] then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
+            FidoArea18 := true;
+          end else if FidoArea18 and not (InfoArea4 in ['0'..'9']) then begin
+            ImpoArea := true;
           end;
         end;
-      until (ImpoArea <> 0) or (DosUti28GetDosUti28(6)>3) or (KeyReady <> 0);
-      if KeyReady <> 0 then
-      begin
-        SetuArea9 := GetDosUti27;
+      until ImpoArea or ((ElapsedSecs(6)>3) or GetScreSave);
+      if GetScreSave then begin
+        UserArea12 := ScreSaveGetScreSave;
       end;
-      if ImpoArea <> 0 then
-      begin
-        GetWait := 1;
-        Word(Temp33) := Word(StriMessGetStriMess5(LogCArea2Text));
+      if ImpoArea then begin
+        GetWait := true;
+        word(Arg22) := LeadingNumber(PbFiArea2);
       end;
     end;
+
 
   begin
-    ColoSeleUpdateColoSele30;
-    WriteMemory(CentreCol - 27, 1, CentreCol + 27, 21, CostArea20, CostArea21, 3, 1, HostArea15, ' S-registers ');
-    ColoSeleUpdateColoSele22;
-    ColoSeleUpdateColoSele14(2, 1, 'Reg Default Current Command');
-    ColoSeleUpdateColoSele14(2, 3, 'S0        0         Rings to answer');
-    ColoSeleUpdateColoSele14(2, 4, 'S1        0         Ring counter');
-    ColoSeleUpdateColoSele14(2, 5, 'S2       43         Escape code (ASCII 0-127)');
-    ColoSeleUpdateColoSele14(2, 6, 'S3       13         Carriage return (ASCII 0-127)');
-    ColoSeleUpdateColoSele14(2, 7, 'S4       10         Line feed (ASCII 0-127)');
-    ColoSeleUpdateColoSele14(2, 8, 'S5        8         Backspace (ASCII 0-33)');
-    ColoSeleUpdateColoSele14(2, 9, 'S6        2         Wait period for dialtone');
-    ColoSeleUpdateColoSele14(2, 10, 'S7       30         Wait for ring-back/carrier');
-    ColoSeleUpdateColoSele14(2, 11, 'S8        2         Comma pause time');
-    ColoSeleUpdateColoSele14(2, 12, 'S9        6         Carrier recognize wait');
-    ColoSeleUpdateColoSele14(2, 13, 'S10       7         Carrier loss wait');
-    ColoSeleUpdateColoSele14(2, 14, 'S11      70         Reserved (Dial speed)');
-    ColoSeleUpdateColoSele14(2, 15, 'S12      50         Escape code guard time');
-    ColoSeleUpdateColoSele14(2, 17, 'S?');
-    ColoSeleUpdateColoSele14(2, 19, 'Save in modem');
-    CostArea99 := CostArea22;
-    WritReseUpdateDial('ATE0'#13, 0);
-    UpdateDosUti28(50);
-    DosUti24UpdateDosUti2412(WritArea15);
-    for Idx := 0 to 12 do
-    begin
-      if KeyReady <> 0 then
-      begin
-        LastKey := GetDosUti27;                                       { Check the keyboard input. }
+    WinPickUpdateWinPick17;
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-27, 1, char(CentreCol+27), char(21), UserArea26, UserArea28, 3, 1, UserArea27, ' S-registers ');
+    RunWindows4;
+    WriteAt(2, 1, 'Reg Default Current Command');
+    WriteAt(2, 3, 'S0        0         Rings to answer');
+    WriteAt(2, 4, 'S1        0         Ring counter');
+    WriteAt(2, 5, 'S2       43         Escape code (ASCII 0-127)');
+    WriteAt(2, 6, 'S3       13         Carriage return (ASCII 0-127)');
+    WriteAt(2, 7, 'S4       10         Line feed (ASCII 0-127)');
+    WriteAt(2, 8, 'S5        8         Backspace (ASCII 0-33)');
+    WriteAt(2, 9, 'S6        2         Wait period for dialtone');
+    WriteAt(2, 10, 'S7       30         Wait for ring-back/carrier');
+    WriteAt(2, 11, 'S8        2         Comma pause time');
+    WriteAt(2, 12, 'S9        6         Carrier recognize wait');
+    WriteAt(2, 13, 'S10       7         Carrier loss wait');
+    WriteAt(2, 14, 'S11      70         Reserved (Dial speed)');
+    WriteAt(2, 15, 'S12      50         Escape code guard time');
+    WriteAt(2, 17, 'S?');
+    WriteAt(2, 19, 'Save in modem');
+    UserArea76 := SetuArea17;
+    TermEngWriteWrite10('ATE0'#13, 0);
+    WaitTicks(50);
+    FlushInBuffer(longint(EngArea8));
+    for Temp2 := 0 to 12 do begin
+      if GetScreSave then begin
+        LastKey := ScreSaveGetScreSave;                               { Check the keyboard input. }
       end;
-      if LastKey = 27 then
-      begin
-        Value4 := 12;
-      end
-      else
-      begin
-        if GetWait(Value23, DownArea21Value) <> 0 then
-        begin
-          Temp32[Value4] := DownArea21Value;
-          ColoSeleUpdateColoSele14(18, Value4 + 3, StriMessGetStriMess(Temp32[Value4], 3));
+      if LastKey=27 then begin
+        Temp2 := 12;
+      end else begin
+        if GetWait(Value13, PbFiArea) then begin
+          Temp28[Temp2] := PbFiAreaValue;
+          WriteAt(18, Temp2+3, NumberField(word(Temp28[Temp2]), 3));
         end;
-        DosUti24UpdateDosUti2412(WritArea15);
-        UpdateDosUti28(20);
-        while GetWritRese(FileArea50) <> 0 do
-        begin
+        FlushInBuffer(longint(EngArea8));
+        WaitTicks(20);
+        while TermEngGetTermEng9(HostArea12) do begin
         end;
       end;
     end;
-    DosUti24UpdateDosUti2412(WritArea15);
-    DownArea23 := 0;
-    ClosArea71 := 1;
+    FlushInBuffer(longint(EngArea8));
+    ImpoArea3Value := 0;
+    FileArea19 := chr(1);
     repeat
-      ScrArea26 := 0;
-      ScrArea27 := 0;
-      DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-M^n');
-      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-      { Check the keyboard input. }
-      LastKey := DosUti26ClearDosUti26(3, 17, ClosArea71, CostArea23, 2, 5, 0);
-      if LastKey = 13 then
-      begin
-        if ClosArea71 = 15 then
-        begin
-          DownArea21Word := 0;
-          if DosUti26GetDosUti2614(18, 17, CostArea22, SetuArea17, 3, 999, DownArea21Value) = 13 then
-          begin
-            if GetWait(DownArea21Value, DownArea21Value) <> 0 then
-            begin
-              ColoSeleUpdateColoSele14(22, 17, '= '+StriMessGetStriMess(DownArea21Word, 3));
-            end
-            else
-            begin
-              ColoSeleUpdateColoSele14(18, 17, '            ');
+      ModeArea18 := 0;
+      ModeArea19 := 0;
+      SetHelpTopic('TERMINAT.HLP', '^hAlt-M^n');                      { Select help for this screen. }
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(3, 17, FileArea19, ord(ModeArea38), 2, 5, 0);
+      if LastKey=13 then begin
+        if FileArea19=#15 then begin
+          PbFiArea := 0;
+          if DrawWinPick4(18, 17, ord(SetuArea17), SetuArea18, 3, 999, PbFiArea)=13 then begin
+            if GetWait(PbFiAreaValue, PbFiArea) then begin
+              WriteAt(22, 17, '= '+NumberField(PbFiArea, 3));
+            end else begin
+              WriteAt(18, 17, '            ');
             end;
           end;
-        end
-        else if ClosArea71 = 17 then
-        begin
-          DownArea23Text := 'AT&W'#13;
-          SetuArea9 := WritReseGetWritRese2(18, 19, 30, DownArea23Text);
-        end
-        else
-        begin
-          DownArea21Word := Temp32[ClosArea71 - 1];
-          SetuArea9 := DosUti26GetDosUti2614(18, ClosArea71 + 2, CostArea22, SetuArea17, 3, 999, DownArea21Value);
-          WritReseUpdateDial('ATS'+StriMessGetStriMess2(ClosArea71 - 1)+'='+StriMessGetStriMess2(DownArea21Word)+#13, 0);
-          UpdateDosUti28(50);
-          DosUti24UpdateDosUti2412(WritArea15);
-          if GetWait(ClosArea71 - 1, DownArea21Value) <> 0 then
-          begin
-            Temp32[ClosArea71 - 1] := DownArea21Value;
+        end else if FileArea19=#17 then begin
+          ImpoArea3 := 'AT&W'#13;
+          UserArea12 := GetTermEng3(18, 19, 30, ImpoArea3);
+        end else begin
+          PbFiArea := Temp28[ord(FileArea19)-1];
+          UserArea12 := DrawWinPick4(18, ord(FileArea19)+1+1, ord(SetuArea17), SetuArea18, 3, 999, PbFiArea);
+          TermEngWriteWrite10('ATS'+LongStr(ord(FileArea19)-1)+'='+LongStr(PbFiArea)+#13, 0);
+          WaitTicks(50);
+          FlushInBuffer(longint(EngArea8));
+          if GetWait(ord(FileArea19)-1, PbFiArea) then begin
+            Temp28[ord(FileArea19)-1] := PbFiAreaValue;
           end;
-          ColoSeleUpdateColoSele14(18, ClosArea71 + 2, StriMessGetStriMess(Temp32[ClosArea71 - 1], 3));
+          WriteAt(18, ord(FileArea19)+1+1, NumberField(word(Temp28[ord(FileArea19)-1]), 3));
         end;
       end;
-    until LastKey = 27;                                               { Check the keyboard input. }
-    ColoSeleUpdateColoSele28;
-    ColoSeleUpdateColoSele31;
-    WritReseUpdateDial('ATE1'#13, 0);
-    UpdateDosUti28(25);
-    if DownArea23 <> 0 then
-    begin
-      WritReseUpdateDial(DownArea23Text, 0);
-      UpdateDosUti28(25);
+    until LastKey=27;                                                 { Check the keyboard input. }
+    CloseWindow;
+    WinPickUpdateWinPick18;
+    TermEngWriteWrite10('ATE1'#13, 0);
+    WaitTicks(25);
+    if ImpoArea3Value<>0 then begin
+      TermEngWriteWrite10(ImpoArea3, 0);
+      WaitTicks(25);
     end;
-    DosUti24UpdateDosUti2412(WritArea15);
+    FlushInBuffer(longint(EngArea8));
   end;
 
-  {$F+}
+
   procedure TermScrWritePhone;
   var
-    Value3: Byte;
-    Value4: Byte;
-    Temp2: Word;
-    Value24: Byte;
+    Value4: byte;
+    Temp2: byte;
+    Num2: word;
+    Value14: byte;
+
   begin
-    Value24 := ScrArea35;
-    ScrArea35 := 1;
-    if ScrArea37Value = 0 then
-    begin
-      ScrArea37 := 'ATM0S0=0S7=1^M';
+    Value14 := ScrArea21;
+    ScrArea21 := 1;
+    if ScrArea23=0 then begin
+      ScrArea23View := 'ATM0S0=0S7=1^M';
     end;
-    WriteMemory(CentreCol - 30, 2, CentreCol + 30, 20, CostArea20, CostArea21, 3, 1, HostArea15, ' Auto pickup phone ');
-    ColoSeleUpdateColoSele16(0, 3, CostArea20, Chr(CostArea6)+ClearStriMess(InfoArea, 59)+Chr(CostArea7));
-    ColoSeleUpdateColoSele15(19, 0, Chr(CostArea3)+Chr(CostArea5)+Chr(CostArea5)+#193);
-    ColoSeleUpdateColoSele16(2, 1, CostArea21, 'Start');
-    ColoSeleUpdateColoSele14(2, 2, 'Init string');
-    ColoSeleUpdateColoSele16(21, 2, CostArea22, ScrArea37);
-    LastKey := 0;                                                     { Check the keyboard input. }
-    Value4 := 1;
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-30, 2, char(CentreCol+30), char(20), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Auto pickup phone ');
+    WriteColourAt(0, 3, UserArea26, UserArea11+RepeatChar(ord(UserArea10), 59)+SmarArea3);
+    WindowsUpdateWindows44(19, 0, ModeArea2+DialArea4+DialArea4+'¡');
+    WriteColourAt(2, 1, UserArea28, 'Start');
+    WriteAt(2, 2, 'Init string');
+    WriteColourAt(21, 2, SetuArea17, ScrArea23View);
+    LastKey := 0;
+    Temp2 := 1;
     repeat
-      DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hPrivacy Insurance^n');
-      SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-      LastKey := DosUti26ClearDosUti26(1, 2, Value4, CostArea23, 1, 18, 0);
-      if LastKey = 13 then
-      begin
-        if Value4 = 1 then
-        begin
-          Randomize;
-          Temp2 := 0;
-          WriteMemory(CentreCol - 28, 6, CentreCol + 28, 19, CostArea20, CostArea21, 0, 0, HostArea15, '');
+      SetHelpTopic('TERMINAT.HLP', '^hPrivacy Insurance^n');
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      { Check the keyboard input. }
+      LastKey := PickItem(1, 2, Temp2, ord(ModeArea38), 1, 18, 0);
+      if LastKey=13 then begin
+        if Temp2=1 then begin
+          randomize;
+          Num2 := 0;
+          OpenWindow(CentreCol-28, 6, char(CentreCol+28), char(19), UserArea26, UserArea28, 0, 0, UserArea27, '');
           repeat
-            WritReseUpdateDial(ScrArea37, 0);
-            Value3 := Random(5) + 1;
-            {$I+}WriteLn(#13#10'Next call will be answered on ring '+StriMessGetStriMess2(Value3));
-            ClosArea72 := 0;
-            while (KeyReady = 0) and (ClosArea72 = 0) do
-            begin
-              while GetWritRese(FileArea50) <> 0 do
-              begin
-                Write(Chr(FileArea50));                               { Send the next part of the output. }
+            TermEngWriteWrite10(ScrArea23View, 0);
+            Value4 := random(5)+1;
+            {$I+}writeln(StdOutput, #13#10'Next call will be answered on ring '+LongStr(word(Value4))); {$I-}
+            FidoArea18 := false;
+            while not GetScreSave and not FidoArea18 do begin
+              while TermEngGetTermEng9(HostArea12) do begin
+                {$I+}write(StdOutput, HostArea12); {$I-}
               end;
-              if WritReseGetRing <> 0 then
-              begin
-                Dec(Value3);
-                if Value3 = 0 then
-                begin
-                  DrawDialogsCall(LogCArea2Text);
-                  ClosArea72 := 1;
-                  DialogsUpdateCarrier2(1);
+              if UpperTermEng then begin
+                dec(Value4);
+                if Value4=0 then begin
+                  DrawDialogsCall(PbFiArea2);
+                  FidoArea18 := true;
+                  ReportDialogsCarrier2(1);
                 end;
-                WritReseClearWritRese;
+                TermEngClearBuffer;
               end;
             end;
-            if KeyReady <> 0 then
-            begin
-              LastKey := GetDosUti27;                                 { Check the keyboard input. }
+            if GetScreSave then begin
+              LastKey := ScreSaveGetScreSave;                         { Check the keyboard input. }
             end;
-          until LastKey = 27;
-          ColoSeleUpdateColoSele28;
-          DialogsUpdateCarrier3(ModeArea53, ModeArea67, 1);
-        end
-        else
-        begin
-          LastKey := DosUti26GetDosUti2611(21, 2, CostArea22, SetuArea17, 20, ScrArea37, AllCharsView);
+          until LastKey=27;
+          CloseWindow;
+          ReportDialogsCarrier3(ModeArea39, ModeArea50, 1);
+        end else begin
+          LastKey := WinPickGetWinPick22(21, 2, SetuArea17, char(SetuArea18), 20, ScrArea23View, SetuArea);
         end;
-        LastKey := 0;                                                 { Check the keyboard input. }
+        LastKey := 0;
       end;
-    until LastKey = 27;
-    ColoSeleUpdateColoSele28;
-    ScrArea35 := Value24;
+    until LastKey=27;                                                 { Check the keyboard input. }
+    CloseWindow;
+    ScrArea21 := Value14;
   end;
 
-  {$F+}
+
   procedure TermScrReadSend;
   var
-    Value3: Byte;
-    Temp2: TByteArray3;
-    Num2: Word;
-    Num6: Word;
-    Temp6: TStr13;
-    Temp10: TStr25;
-    Temp35: TStr25;
-    Temp36: TStr25;
-    Value25: Byte absolute Num6;
-    Temp37: TStr12 absolute Temp36;
-    Num7: Word absolute Temp2;
-    Temp38: TFields19 absolute Temp36;
-    Temp39: TStr12 absolute Temp35;
-    Temp40: TFields19 absolute Temp35;
-    Temp41: TStr12 absolute Temp10;
-    Temp42: TFields19 absolute Temp10;
-    Temp43: TStr12 absolute Temp6;
-    Temp44: TFields20 absolute Temp36;
-    Temp45: TFields20 absolute Temp35;
-    Temp46: TFields20 absolute Temp10;
-    Temp47: TItems5 absolute Temp36;
+    Value4: byte;
+    Temp2: TByteArray1;
+    Num2: word;
+    Num3: word;
+    Num8: word;
+    Temp29: TByteArray1;
+    Temp10: TStr12;
+    Temp14: TByteArray26;
+    Temp30: TByteArray26;
+    Temp31: TByteArray26;
+    Temp32: TStr12 absolute Temp31;
+    Temp33: TFields5 absolute Temp31;
+    Temp34: TStr12 absolute Temp30;
+    Temp35: TFields5 absolute Temp30;
+    Temp36: TStr12 absolute Temp14;
+    Temp37: TFields5 absolute Temp14;
+    Temp38: TItems3 absolute Temp31;
+
   begin
-    UpdateDosUti31(CostArea53Word, Value25);
-    Temp37 := StriMessGetStriMess3(Num7, 2)+'-'+StriMessGetStriMess3(Num2, 2)+'-'+StriMessGetStriMess3(Num6, 2);
-    Temp38.v := StriMessGetStriMess3(Num6, 2)+'-'+StriMessGetStriMess3(Num2, 2)+'-'+StriMessGetStriMess3(Num7, 2);
-    Temp39 := StriMessGetStriMess3(Num2, 2)+'-'+StriMessGetStriMess3(Num7, 2)+'-'+StriMessGetStriMess3(Num6, 2);
-    Temp40.v := StriMessGetStriMess3(Num7, 2)+StriMessGetStriMess3(Num2, 2)+StriMessGetStriMess3(Num6, 2);
-    Temp41 := StriMessGetStriMess3(Num6, 2)+StriMessGetStriMess3(Num2, 2)+StriMessGetStriMess3(Num7, 2);
-    Temp42.v := StriMessGetStriMess3(Num2, 2)+StriMessGetStriMess3(Num7, 2)+StriMessGetStriMess3(Num6, 2);
-    Temp43 := StriMessGetStriMess3(Num7, 2)+'-'+MonthAbbrevView[Num2]+'-19'+StriMessGetStriMess3(Num6, 2);
-    DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-M^n');
-    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-    Value3 := DialogsGetDialogs17('Send birthdate              ', 'DD-MM-YY      : '+Temp36, 'YY-MM-DD      : '+Temp44.v,
-'MM-DD-YY      : '+Temp35, 'DDMMYY        : '+Temp45.v, 'YYMMDD        : '+Temp10, 'MMDDYY        : '+
-Temp46.v, 'DD-Mon-YYYY   : '+Temp6, 0, ScrArea42);
-    if Value3 > 0 then
-    begin
-      ScrArea42 := Value3;
-      WritReseUpdateDial(Temp47[Value3], 0);
+    DaysToDate(UserArea48, Num8);
+    Temp32 := ZeroPad(Num2, 2)+'-'+ZeroPad(Num3, 2)+'-'+ZeroPad(Num8, 2);
+    Temp33.f := ZeroPad(Num8, 2)+'-'+ZeroPad(Num3, 2)+'-'+ZeroPad(Num2, 2);
+    Temp34 := ZeroPad(Num3, 2)+'-'+ZeroPad(Num2, 2)+'-'+ZeroPad(Num8, 2);
+    Temp35.f := ZeroPad(Num2, 2)+ZeroPad(Num3, 2)+ZeroPad(Num8, 2);
+    Temp36 := ZeroPad(Num8, 2)+ZeroPad(Num3, 2)+ZeroPad(Num2, 2);
+    Temp37.f := ZeroPad(Num3, 2)+ZeroPad(Num2, 2)+ZeroPad(Num8, 2);
+    Temp10 := ZeroPad(Num2, 2)+'-'+MonthAbbrevView[Num3]+'-19'+ZeroPad(Num8, 2);
+    SetHelpTopic('TERMINAT.HLP', '^hAlt-M^n');                        { Select help for this screen. }
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    Value4 := DialogsGetDialogs26('Send birthdate              ', 'DD-MM-YY      : '+Temp32, 'YY-MM-DD      : '+Temp33.f,
+    'MM-DD-YY      : '+Temp34, 'DDMMYY        : '+Temp35.f, 'YYMMDD        : '+Temp36, 'MMDDYY        : '+
+    Temp37.f, 'DD-Mon-YYYY   : '+Temp10, 0, ScrArea28);
+    if Value4>0 then begin
+      ScrArea28 := Value4;
+      TermEngWriteWrite10(Temp38[Value4], 0);
     end;
   end;
 
+
 begin
-  WriteMemory(2, 1, 30, 25, CostArea20, CostArea21, 3, 0, HostArea15, ' Miscellaneous functions ');
-  ColoSeleUpdateColoSele16(0, 16, CostArea20, Chr(CostArea6)+ClearStriMess(InfoArea, 27)+Chr(CostArea7));
-  CostArea99 := CostArea21;
+  { Save the screen for the dialogue. }
+  OpenWindow(2, 1, char(30), char(25), UserArea26, UserArea28, 3, 0, UserArea27, ' Miscellaneous functions ');
+  WriteColourAt(0, 16, UserArea26, UserArea11+RepeatChar(ord(UserArea10), 27)+SmarArea3);
+  UserArea76 := UserArea28;
   TermKeysUpdateTermKeys16(2, 1, 'M', 'Modem reset/Init device');
   TermKeysUpdateTermKeys16(2, 2, 'A', 'Answer call at once');
   TermKeysUpdateTermKeys16(2, 3, 'H', 'Hostmode (Alt-F8)');
@@ -1692,747 +1278,589 @@ begin
   TermKeysUpdateTermKeys16(2, 21, 'O', 'O');
   TermKeysUpdateTermKeys16(2, 22, 'E', 'E');
   TermKeysUpdateTermKeys16(2, 23, 'X', 'X');
-  for WritArea38Index := 1 to 4 do
-  begin
-    ColoSeleUpdateColoSele14(4, WritArea38 + 19, ScrArea32View[WritArea38]);
+  for CallArea4 := 1 to 4 do begin
+    WriteAt(4, CallArea4+19, CnstArea37View[CallArea4]);
   end;
-  ModeArea3 := 0;
-  ScrArea27 := 0;
-  LogCArea2Text := 'MAHFRKBCSTLGPDI'#0'234VOEX';
-  Move(CostArea8, CostArea9, LogCArea2);                              { Copy the data to the destination. }
-  DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-M^n');
-  SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-  LastKey := DosUti26ClearDosUti26(1, 23, ScrArea38, CostArea23, 1, 0, 0);
-  ColoSeleUpdateColoSele28;
-  if LastKey = 13 then
-  begin
-    case ScrArea38 of
-      1:
-        begin
-          WritReseUpdateWritRese21;
-          WritReseUpdateOpen(1);
-          LastKey := ModemEdGetSend(ScrArea40, 1);                    { Check the keyboard input. }
-          DownArea13 := 1;
-          if LastKey = 13 then
-          begin
-            WritReseUpdateDial(PhonArea36View[ScrArea40], 0);
-          end
-          else if LastKey = 83 then
-          begin
-            DialogsUpdateCarrier3(1, 1, 1);
+  SetuArea9 := 0;
+  ModeArea19 := 0;
+  PbFiArea2 := 'MAHFRKBCSTLGPDI'#0'234VOEX';
+  move(HostArea11, HostArea27, ord(PbFiArea2Ch));                     { Copy the data to the destination. }
+  SetHelpTopic('TERMINAT.HLP', '^hAlt-M^n');
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  LastKey := PickItem(1, 23, ScrArea24, ord(ModeArea38), 1, 0, 0);
+  CloseWindow;
+  if LastKey=13 then begin
+    case ScrArea24 of
+      1: begin
+        RunTermEng7;
+        ReportTermEngAddress(1);
+        LastKey := ModemEdGetSend(ScrArea26, 1);                      { Check the keyboard input. }
+        SessArea8 := 1;
+        if LastKey=13 then begin
+          TermEngWriteWrite10(StarArea44View[ScrArea26], 0);
+        end else if LastKey=83 then begin
+          ReportDialogsCarrier3(1, 1, 1);
+        end;
+        SessArea8 := 0;
+      end;
+      2: begin
+        TermEngWriteWrite10(ModeArea46, 0);
+      end;
+      3: begin
+        HostMailUpdateHostMail15;
+      end;
+      4: begin
+        FaxRecvAllocBufferFile;
+      end;
+      5: begin
+        SetHelpTopic('FILEPATH.HLP', 'Download manager^n');           { Select help for this screen. }
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+        if ConfirmChoice('Powerful function! Read Online Help first! Continue ?', 0, 1) then begin
+          XferWinSetDownload2(1);
+        end;
+      end;
+      6: begin
+        TermScrUpdateKeyboard;
+      end;
+      7: begin
+        TermScrUpdateTermScr15(1, 1, 1);
+      end;
+      8: begin
+        HostArea12 := chr(0);
+        UserArea12 := WinPickGetAscii(40, 2, ord(ModeArea38), UserArea26, SetuArea17, ord(UserArea27), HostArea12, 0);
+        if UserArea12<>27 then begin
+          FaxCArea30(EngArea8, ord(HostArea12));
+        end;
+      end;
+      9: begin
+        TermScrUpdateTermScr13;
+      end;
+      10: begin
+        SetData;
+      end;
+      11: begin
+        RunDialogs2;
+      end;
+      12: begin
+        ShowZonesTime;
+      end;
+      13: begin
+        TermScrWritePhone;
+      end;
+      14: begin
+        TermScrReadSend;
+      end;
+      15: begin
+        ProtoMsgOpenTime;
+      end;
+      17..23: begin
+        if SessArea7 then begin
+          CloseWindow;
+        end;
+        case ScrArea24 of
+          17: begin
+            WindowsUpdateWindows41;
           end;
-          DownArea13 := 0;
-        end;
-      2:
-        begin
-          WritReseUpdateDial(ModeArea63, 0);
-        end;
-      3:
-        begin
-          FileClosUpdateFileClos11;
-        end;
-      4:
-        begin
-          FileSendWriteFile;
-        end;
-      5:
-        begin
-          DosUti26UpdateDosUti2611('FILEPATH.HLP', 'Download manager^n');
-          SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-          if DialogsGetDialogs11('Powerful function! Read Online Help first! Continue ?', 0, 1) <> 0 then
-          begin
-            SetDownload(1);
+          18: begin
+            ProcessWindows4;
           end;
-        end;
-      6:
-        begin
-          TermScrUpdateKeyboard;
-        end;
-      7:
-        begin
-          TermScrUpdateTermScr7(1, 1);
-        end;
-      8:
-        begin
-          FileArea50 := 0;
-          SetuArea9 := GetAscii(40, 2, CostArea23, CostArea20, CostArea22, HostArea15, FileArea50, 0);
-          if SetuArea9 <> 27 then
-          begin
-            FaxCArea26(WritArea15, FileArea50);
+          19: begin
+            WindowsUpdateWindows42;
           end;
-        end;
-      9:
-        begin
-          TermScrUpdateTermScr5;
-        end;
-      10:
-        begin
-          SetData;
-        end;
-      11:
-        begin
-          DialogsUpdateDialogs14;
-        end;
-      12:
-        begin
-          ZonesClearTime2;
-        end;
-      13:
-        begin
-          TermScrWritePhone;
-        end;
-      14:
-        begin
-          TermScrReadSend;
-        end;
-      15:
-        begin
-          OpenTime;
-        end;
-      17..23:
-        begin
-          if DownArea11 <> 0 then
-          begin
-            ColoSeleUpdateColoSele28;
-          end;
-          case ScrArea38 of
-            17:
-              begin
-                ColoSeleUpdateColoSele4;
-              end;
-            18:
-              begin
-                ColoSeleUpdateColoSele5;
-              end;
-            19:
-              begin
-                ColoSeleUpdateColoSele6;
-              end;
-            20..23:
-              begin
-                if ScrArea38 = 10 then
-                begin
-                  DialogsUpdateSetup(1);
-                end
-                else
-                begin
-                  SetuArea9 := (ScrArea38 - 20) shl 2;
-                  ClosArea72 := 0;
-                  for WritArea38Index := 1 to 4 do
-                  begin
-                    if DialArea10View[WritArea38 + SetuArea9] <> 0 then
-                    begin
-                      ClosArea72 := 1;
-                    end;
-                  end;
-                  if ClosArea72 <> 0 then
-                  begin
-                    ScrArea44Word := DialArea10View[SetuArea9 + 1];
-                    DialArea58 := DialArea10View[SetuArea9 + 2];
-                    DialArea59 := DialArea10View[SetuArea9 + 3];
-                    WritArea127Word := DialArea10View[SetuArea9 + 4];
-                    Intr(16, Registers(ScrArea44View));               { Call the Video BIOS. }
-                  end;
-                  if HostArea27 <> 0 then
-                  begin
-                    ColoSeleUpdateColoSele39(1);
-                  end;
+          20..23: begin
+            if ScrArea24=10 then begin
+              DialogsUpdateSetup(1);
+            end else begin
+              UserArea12 := (ScrArea24-20)*4;
+              FidoArea18 := false;
+              for CallArea4 := 1 to 4 do begin
+                if CnstArea29View[CallArea4+UserArea12]<>0 then begin
+                  FidoArea18 := true;
                 end;
               end;
-          end;
-          WritArea38 := ScreenCols;
-          ColoSeleUpdateColoSele3;
-          if ScreenCols <> WritArea38 then                            { Allow for the width of the current screen. }
-          begin
-            WritArea75Ptr := nil;
-            for SetuArea9 := 0 to MainArea8Word - 1 do
-            begin
-              PFields(SetuArea10Ptr)^[SetuArea9] := 32;
-              PFields(BaudRatesPtr)^[SetuArea9] := KeysArea10;
+              if FidoArea18 then begin
+                DialArea75 := CnstArea29View[UserArea12+1];
+                DialArea76 := CnstArea29View[UserArea12+1+1];
+                DialArea77 := CnstArea29View[UserArea12+3];
+                DialArea78 := CnstArea29View[UserArea12+4];
+                Intr(16, DialArea75);                                 { Call the Video BIOS. }
+              end;
+              if UserArea42<>0 then begin
+                WindowsCallDos6(1);
+              end;
             end;
           end;
-          DialogsUpdateDialogs12;
-          WritArea64Value := 0;
-          DialogsUpdateDialogs13;
-          WritArea90 := (ScreenRows - 1) shl 8 + ScreenCols - 1;      { Allow for the width of the current screen. }
-          TermKeysUpdateTermKeys12;
-          if DownArea11 <> 0 then
-          begin
-            DownArea11 := 0;
-            TermScrUpdateAbort(0);
-          end;
-          if MousArea8 <> 0 then
-          begin
-            MousAsseUpdateMousAsse;
-            MousAsseUpdateMousAsse5;
-            MousAsseUpdateMousAsse4;
-            MousAsseUpdateMousAsse15(1, 1, ScreenCols, ScreenRows);
-          end;
-          ColoSeleUpdateColoSele21;
-          if KeysArea24 in [1..9, 12] then
-          begin
-            RunTermEmul11(0, 0);
+        end;
+        CallArea4 := ord(ScreenCols);
+        WindowsCallDos;
+        if ord(ScreenCols)<>CallArea4 then begin                      { Allow for the width of the current screen. }
+          EngArea47 := 0;
+          for UserArea12 := 0 to SetuArea20-1 do begin
+            PCharArray2(ScrArea11)^[UserArea12] := chr(32);
+            PCharArray2(BaudRates)^[UserArea12] := KeysArea9;
           end;
         end;
+        DialogsUpdateDialogs17;
+        EngArea36 := 0;
+        DialogsUpdateDialogs18;
+        ScrArea16 := (ord(ScreenRows)-1)*256+ord(ScreenCols)-1;       { Allow for the width of the current screen. }
+        TermKeysUpdateTermKeys22;
+        if SessArea7 then begin
+          SessArea7 := false;
+          TermScrUpdateAbort(0);
+        end;
+        if MousArea6<>0 then begin
+          MouseDrvUpdateMouseDrv17;
+          SetMouseDrv2;
+          SetMouseDrv;
+          SetMouseWindow(1, 1, ord(ScreenCols), ord(ScreenRows));
+        end;
+        RunWindows3;
+        if KeysArea27 in [1..9, 12] then begin
+          RunTermEmul11(0, 0);
+        end;
+      end;
     end;
   end;
-  if LastKey <> 65535 then                                            { Check the keyboard input. }
-  begin
+  if LastKey<>65535 then begin                                        { Check the keyboard input. }
     LastKey := 0;
   end;
 end;
 
-{$F+}
+
 procedure SetHistory;
 var
-  Value5: Byte;
-  Temp48: TStr80;
-  Temp49: TStr79 absolute Temp48;
+  Value: byte;
+  Temp39: TByteArray1;
+  Temp40: TStr79;
+
 begin
-  WriteMemory(1, 1, ScreenCols, 25, InfoArea7, InfoArea7, 0, 0, 0, '');
-  ColoSeleUpdateColoSele16(1, 22, InfoArea7, #218+ClearStriMess(InfoArea, ScreenCols - 2)+#191);
-  ColoSeleUpdateColoSele14(1, 23, Chr(CostArea5));
-  ColoSeleUpdateColoSele14(ScreenCols, 23, Chr(CostArea5));
-  ColoSeleUpdateColoSele14(1, 24, Chr(CostArea5));
-  ColoSeleUpdateColoSele14(ScreenCols, 24, Chr(CostArea5));
-  ColoSeleUpdateColoSele16(1, 25, InfoArea7, #192+ClearStriMess(InfoArea, ScreenCols - 2)+#217);
-  ColoSeleUpdateColoSele16(CentreCol - 37, 23, InfoArea8, ('Return edit  Space send  L Load  S Sav'+
-  'e  I Import desc.  C Clear    Esc Exit'));
-  ColoSeleUpdateColoSele14(CentreCol - 37, 24, ('R Remove first word  Ins/Del  Alt-A Sm'+
-  'artPad (Cursor-UP will recall strings)'));
-  ColoSeleUpdateColoSele10(CentreCol - 37, 23, CentreCol - 32, 23, ScrArea30);
-  ColoSeleUpdateColoSele10(CentreCol - 24, 23, CentreCol - 20, 23, ScrArea30);
-  ColoSeleUpdateColoSele9(CentreCol - 12, 23, ScrArea30);
-  ColoSeleUpdateColoSele9(CentreCol - 4, 23, ScrArea30);
-  ColoSeleUpdateColoSele9(CentreCol + 4, 23, ScrArea30);
-  ColoSeleUpdateColoSele9(CentreCol + 20, 23, ScrArea30);
-  ColoSeleUpdateColoSele10(CentreCol + 31, 23, CentreCol + 33, 23, ScrArea30);
-  ColoSeleUpdateColoSele9(CentreCol - 37, 24, ScrArea30);
-  ColoSeleUpdateColoSele10(CentreCol - 16, 24, CentreCol - 10, 24, ScrArea30);
-  ColoSeleUpdateColoSele10(CentreCol - 7, 24, CentreCol - 3, 24, ScrArea30);
-  CostArea99 := InfoArea8;
-  for WritArea38Index := 1 to 21 do
-  begin
-    ColoSeleUpdateColoSele14(1, WritArea38Value, DialArea9View2[WritArea38]);
+  { Save the screen for the dialogue. }
+  OpenWindow(1, 1, ScreenCols, char(25), ProtArea10, ProtArea10, 0, 0, char(0), '');
+  WriteColourAt(1, 22, ProtArea10, '⁄'+RepeatChar(ord(UserArea10), ord(ScreenCols)-1-1)+'ø');
+  WriteAt(1, 23, DialArea4);
+  WriteAt(ord(ScreenCols), 23, DialArea4);
+  WriteAt(1, 24, DialArea4);
+  WriteAt(ord(ScreenCols), 24, DialArea4);
+  WriteColourAt(1, 25, ProtArea10, '¿'+RepeatChar(ord(UserArea10), ord(ScreenCols)-1-1)+'Ÿ');
+  WriteColourAt(CentreCol-37, 23, NodeArea11,
+  'Return edit  Space send  L Load  S Save  I Import desc.  C Clear    Esc Exit');
+  WriteAt(CentreCol-37, 24, 'R Remove first word  Ins/Del  Alt-A SmartPad (Cursor-UP will recall strings)');
+  ColourRect(CentreCol-37, 23, CentreCol-32, 23, ord(ScrArea17));
+  ColourRect(CentreCol-24, 23, CentreCol-20, 23, ord(ScrArea17));
+  PutCellAttr(CentreCol-12, 23, ScrArea17);
+  PutCellAttr(CentreCol-4, 23, ScrArea17);
+  PutCellAttr(CentreCol+4, 23, ScrArea17);
+  PutCellAttr(CentreCol+20, 23, ScrArea17);
+  ColourRect(CentreCol+31, 23, CentreCol+33, 23, ord(ScrArea17));
+  PutCellAttr(CentreCol-37, 24, ScrArea17);
+  ColourRect(CentreCol-16, 24, CentreCol-10, 24, ord(ScrArea17));
+  ColourRect(CentreCol-7, 24, CentreCol-3, 24, ord(ScrArea17));
+  UserArea76 := NodeArea11;
+  for CallArea4 := 1 to 21 do begin
+    WriteAt(1, ord(CallArea4Ch), CnstArea31View[CallArea4]);
   end;
   repeat
-    ModeArea4 := 1;
-    ModeArea40Count := 4980768;
+    ModeArea := 1;
+    ModeArea35 := 4980768;
     SetuArea15 := 4784211;
-    ModeArea42 := 5374019;
-    ModeArea43 := 22217042;
-    EntrArea8Word := 286;
-    DosUti26UpdateDosUti2611('TERMINAT.HLP', '^hAlt-F9^n');
-    SetuArea13Ptr := @SetupIntlUpdateSetupIntl9;
-    { Allow for the width of the current screen. }
-    LastKey := DosUti26ClearDosUti26(1, 21, ScrArea39, CostArea23, 1, ScreenCols, 0);
-    if LastKey = 286 then
-    begin
+    SetuArea16 := 5374019;
+    ModeArea36 := 22217042;
+    UserArea16 := 286;
+    SetHelpTopic('TERMINAT.HLP', '^hAlt-F9^n');                       { Select help for this screen. }
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 21, ScrArea25, ord(ModeArea38), 1, ord(ScreenCols), 0);
+    if LastKey=286 then begin
       LastKey := 27;
-      if ClosArea41 = 0 then
-      begin
-        DownArea9 := 286;
+      if SmarArea=0 then begin
+        SessArea5 := 286;
       end;
-    end
-    else if LastKey = 13 then
-    begin
-      CostArea2 := 0;
+    end else if LastKey=13 then begin
+      UserArea6 := 0;
       { Allow for the width of the current screen. }
-      LastKey := DosUti26GetDosUti2611(1, ScrArea39, InfoArea8, ScrArea30, ScreenCols - 1, DialArea9View2[ScrArea39],
-  AllCharsView);
-      CostArea2 := 1;
+      LastKey := WinPickGetWinPick22(1, ScrArea25, NodeArea11, ScrArea17, ord(ScreenCols)-1, CnstArea31View[ScrArea25],
+  SetuArea);
+      UserArea6 := 1;
       LastKey := 0;
-    end
-    else if LastKey = 338 then
-    begin
-      for WritArea38 := 21 downto ScrArea39 do
-      begin
-        DialArea9View2[WritArea38] := DialArea9View2[WritArea38 - 1];
+    end else if LastKey=338 then begin
+      for CallArea4 := 21 downto ScrArea25 do begin
+        CnstArea31View[CallArea4] := CnstArea31View[CallArea4-1];
       end;
-      DialArea9View[ScrArea39].v := 0;
-      for WritArea38Index := 1 to 21 do
-      begin
-        ColoSeleUpdateColoSele14(1, WritArea38Value, StriMessClearStriMess(DialArea9View2[WritArea38], ScreenCols));
+      CnstArea31View3[ScrArea25].a := 0;
+      for CallArea4 := 1 to 21 do begin
+        WriteAt(1, ord(CallArea4Ch), PadRight(CnstArea31View[CallArea4], ord(ScreenCols)));
       end;
-    end
-    else if LastKey = 339 then
-    begin
-      for WritArea38 := ScrArea39 to 20 do
-      begin
-        DialArea9View2[WritArea38] := DialArea9View2[WritArea38 + 1];
+    end else if LastKey=339 then begin
+      for CallArea4 := ScrArea25 to 20 do begin
+        CnstArea31View[CallArea4] := CnstArea31View[CallArea4+1];
       end;
-      ScrArea28Value := 0;
-      for WritArea38Index := 1 to 21 do
-      begin
-        ColoSeleUpdateColoSele14(1, WritArea38Value, StriMessClearStriMess(DialArea9View2[WritArea38], ScreenCols));
+      ScrArea14 := 0;
+      for CallArea4 := 1 to 21 do begin
+        WriteAt(1, ord(CallArea4Ch), PadRight(CnstArea31View[CallArea4], ord(ScreenCols)));
       end;
-    end
-    else if DosUti26GetDosUti2619(LastKey) = 76 then
-    begin
-      CostArea2 := 0;
-      Temp49 := ScrArea36;
-      ChangeClosRes9(2);
-      if (LogCArea2 <> 0) and (DialogsGetDialogs11('Load '+StriHelpGetStriHelp5(LogCArea2Text)+' into history', 0, 1) <>
-  0) then
-      begin
-        ScrArea36 := LogCArea2Text;
-        if DialogsAssignFile2(1) <> 0 then
-        begin
-          CostArea99 := InfoArea8;
-          for WritArea38Index := 1 to 21 do
-          begin
-            ColoSeleUpdateColoSele14(1, WritArea38Value, StriMessClearStriMess(DialArea9View2[WritArea38], ScreenCols));
+    end else if GetWinPick10(LastKey)=76 then begin
+      UserArea6 := 0;
+      Temp40 := ScrArea22;
+      ChangeFileMgr(2);
+      if (PbFiArea2Ch<>#0) and ConfirmChoice('Load '+ApmiApmoGetApmiApmo6(PbFiArea2)+' into history', 0, 1) then begin
+        ScrArea22 := PbFiArea2;
+        if DialogsAssignFile2(1) then begin
+          UserArea76 := NodeArea11;
+          for CallArea4 := 1 to 21 do begin
+            WriteAt(1, ord(CallArea4Ch), PadRight(CnstArea31View[CallArea4], ord(ScreenCols)));
           end;
-          if (Temp48<>ScrArea36) and (DialogsGetDialogs11('Use this as history file', 0, 0) = 0) then
-          begin
-            ScrArea36 := Temp48;
+          if (Temp40<>ScrArea22) and not ConfirmChoice('Use this as history file', 0, 0) then begin
+            ScrArea22 := Temp40;
           end;
         end;
       end;
-      CostArea2 := 1;
+      UserArea6 := 1;
       LastKey := 0;                                                   { Check the keyboard input. }
-    end
-    else if DosUti26GetDosUti2619(LastKey) = 83 then
-    begin
-      CostArea2 := 0;
-      DownArea23Text := ScrArea36;
-      if TermKeysGetTermKeys18(ScrArea36Value, ' Save history in file ', 0) <> 0 then
-      begin
+    end else if GetWinPick10(LastKey)=83 then begin
+      UserArea6 := 0;
+      ImpoArea3 := ScrArea22;
+      if TermKeysGetTermKeys31(ScrArea22, ' Save history in file ', 0) then begin
         DialogsSetClose5;
-        if (DownArea23Text<>ScrArea36) and (DialogsGetDialogs11('Use this as history file', 0, 0) = 0) then
-        begin
-          ScrArea36 := DownArea23Text;
+        if (ImpoArea3<>ScrArea22) and not ConfirmChoice('Use this as history file', 0, 0) then begin
+          ScrArea22 := ImpoArea3;
         end;
       end;
-      CostArea2 := 1;
+      UserArea6 := 1;
       LastKey := 0;                                                   { Check the keyboard input. }
-    end
-    else if DosUti26GetDosUti2619(LastKey) = 82 then
-    begin
-      DialArea9View2[ScrArea39] := StriMessGetStriMess16(StriMessGetStriMess30(DialArea9View2[ScrArea39], 1));
-      ColoSeleUpdateColoSele14(1, ScrArea39, StriMessClearStriMess(DialArea9View2[ScrArea39], ScreenCols));
-    end
-    else if DosUti26GetDosUti2619(LastKey) = 67 then
-    begin
-      for WritArea38Index := 1 to 25 do
-      begin
-        DialArea9View[WritArea38].v := 0;
-        ColoSeleUpdateColoSele14(1, WritArea38Value, StriMessClearStriMess(DialArea9View2[WritArea38], ScreenCols));
+    end else if GetWinPick10(LastKey)=82 then begin
+      CnstArea31View[ScrArea25] := TrimLeft(SkipWord(CnstArea31View[ScrArea25], 1));
+      WriteAt(1, ScrArea25, PadRight(CnstArea31View[ScrArea25], ord(ScreenCols)));
+    end else if GetWinPick10(LastKey)=67 then begin
+      for CallArea4 := 1 to 21 do begin
+        fillchar(WinPArea22, 3325, 0);
+        WriteAt(1, ord(CallArea4Ch), PadRight(CnstArea31View[CallArea4], ord(ScreenCols)));
       end;
-    end
-    else if DosUti26GetDosUti2619(LastKey) = 73 then
-    begin
-      ChangeClosRes9(2);
-      if LogCArea2 <> 0 then
-      begin
-        DownArea23Text := LogCArea2Text;
-        Value5 := 0;
+    end else if GetWinPick10(LastKey)=73 then begin
+      ChangeFileMgr(2);
+      if PbFiArea2Ch<>#0 then begin
+        ImpoArea3 := PbFiArea2;
+        Value := 0;
         { Associate the file with its DOS name. }
-        Assign(LogCArea20, StriHelpGetStriHelp8(StriHelpGetStriHelp7(DownArea23Text))+'FILES.BBS');
-        SetTextBuf(LogCArea20, SetuArea110Value, 4096);
-        {$I-}Reset(LogCArea20);
-        KeysArea22 := IOResult;
-        if KeysArea22 <> 0 then
-        begin
-          Assign(LogCArea20, StriHelpGetStriHelp8(StriHelpGetStriHelp7(DownArea23Text))+'DESCRIPT.ION');
-          {$I+}SetTextBuf(LogCArea20, SetuArea110Value, 4096);
-          {$I-}Reset(LogCArea20);
-          KeysArea22 := IOResult;
-          Value5 := 1;
+        assign(PbFiArea18, ApmiApmoGetApmiApmo9(ApmiApmoGetApmiApmo8(ImpoArea3))+'FILES.BBS');
+        {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
+        reset(PbFiArea18);
+        NodeArea8 := ioresult;
+        if NodeArea8<>0 then begin
+          assign(PbFiArea18, ApmiApmoGetApmiApmo9(ApmiApmoGetApmiApmo8(ImpoArea3))+'DESCRIPT.ION');
+          {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
+          reset(PbFiArea18);
+          NodeArea8 := ioresult;
+          Value := 1;
         end;
-        if KeysArea22 = 0 then
-        begin
-          DownArea23Text := StriHelpGetStriHelp5(DownArea23Text);
-          ClosArea72 := 0;
-          LogCArea2 := 0;
-          {$I+}while (Byte(Eof(LogCArea20)) = 0) and (Pos(DownArea23Text, StriHelpGetStriHelp12(LogCArea2Text)) = 0) do
-          begin
-            ReadLn(LogCArea20, LogCArea2Text);                        { Read through the end of the line. }
+        if NodeArea8=0 then begin
+          ImpoArea3 := ApmiApmoGetApmiApmo6(ImpoArea3);
+          FidoArea18 := false;
+          PbFiArea2Ch := chr(0);
+          {$I+}while not eof(PbFiArea18) and (pos(ImpoArea3, UpdateApmiApmo4(PbFiArea2))=0) do begin{$I-}
+            {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
           end;
-          if Pos(DownArea23Text, StriHelpGetStriHelp12(LogCArea2Text)) = 1 then
-          begin
-            if Value5 = 1 then
-            begin
-              DosUti26UpdateDosUti265(LogCArea2Text);
-            end
-            else
-            begin
-              for WritArea38Index := 1 to 25 do
-              begin
-                DialArea9View[WritArea38].v := 0;
+          { Locate the text in the string. }
+          if pos(ImpoArea3, UpdateApmiApmo4(PbFiArea2))=1 then begin
+            if Value=1 then begin
+              WinPickCopyText(PbFiArea2);
+            end else begin
+              for CallArea4 := 1 to 25 do begin
+                CnstArea31View3[CallArea4].a := 0;
               end;
-              CostArea99 := CostArea22;
-              WritArea38 := 0;
-              { Check for the end of the file. }
-              while (Byte(Eof(LogCArea20)) = 0) and (WritArea38 < 25) do
-              begin
-                if LogCArea2 <> 0 then
-                begin
-                  Inc(WritArea38);
-                  DialArea9View2[WritArea38] := Copy(LogCArea2Text, 1, ScreenCols);
+              UserArea76 := SetuArea17;
+              CallArea4 := 0;
+              {$I+}while not eof(PbFiArea18) and (CallArea4<25) do begin{$I-}
+                if PbFiArea2Ch<>#0 then begin
+                  inc(CallArea4);
+                  { Allow for the width of the current screen. }
+                  CnstArea31View[CallArea4] := copy(PbFiArea2, 1, ord(ScreenCols));
                 end;
-                ReadLn(LogCArea20, LogCArea2Text);
+                {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
               end;
-              for WritArea38Index := 1 to 25 do
-              begin
-                ColoSeleUpdateColoSele14(1, WritArea38Value, StriMessClearStriMess(DialArea9View2[WritArea38],
-  ScreenCols));
+              for CallArea4 := 1 to 25 do begin
+                WriteAt(1, ord(CallArea4Ch), PadRight(CnstArea31View[CallArea4], ord(ScreenCols)));
               end;
             end;
           end;
-          {$I-}Close(LogCArea20);
-          KeysArea22 := IOResult;                                     { Check the file operation. }
+          close(PbFiArea18);
+          NodeArea8 := ioresult;                                      { Check the file operation. }
         end;
       end;
       LastKey := 0;
     end;
-  until (LastKey = 27) or (LastKey = 32);
-  if LastKey = 32 then
-  begin
-    DosUti24UpdateDosUti249(WritArea15Ptr, DialArea9View2[ScrArea39]);
+  until (LastKey=27) or (LastKey=32);
+  if LastKey=32 then begin
+    PutString(EngArea8, CnstArea31View[ScrArea25]);
   end;
-  ColoSeleUpdateColoSele28;
+  CloseWindow;
   LastKey := 0;                                                       { Check the keyboard input. }
 end;
 
-{$F+}
-procedure TermScrUpdateAbort(Arg2: Byte);
+
+procedure TermScrUpdateAbort(Arg7: byte);
+
 begin
-  WritReseClearWritRese;
-  DownArea11Flag := DownArea11 = 0;
-  if DownArea11 <> 0 then
-  begin
-    UpdateConnStri(1);
-    if FileArea45 <> 0 then
-    begin
-      ColoArea36 := 0;
-      PhonArea28 := 0;
+  TermEngClearBuffer;
+  SessArea7 := not SessArea7;
+  if SessArea7 then begin
+    UpdateDeviDial(1);
+    if ExtPArea26<>0 then begin
+      OpCrArea12 := 0;
+      StarArea29 := 0;
     end;
-    WriteMemory(1, 2, ScreenCols, ScreenRows - 3, CostArea20, CostArea21, 0, 0, 0, '');
-    ColoSeleUpdateColoSele10(1, 2, ScreenCols, (ScreenRows - 4) shr 1, InfoArea16);
-    ColoSeleUpdateColoSele10(1, (ScreenRows - 5) shr 1 + 2, ScreenCols, ScreenRows - 5, InfoArea17);
-    CostArea99 := InfoArea7;
-    ColoSeleUpdateColoSele13(1, 1, FrameBlanksValue, ScreenCols);
-    ColoSeleUpdateColoSele13(1, (ScreenRows - 5) shr 1 + 1, FrameBlanksValue, ScreenCols);
-    ColoSeleUpdateColoSele13(1, ScreenRows - 4, FrameBlanksValue, ScreenCols);
-    ColoSeleUpdateColoSele16(CentreCol - 10, ScreenRows - 4, ScrArea30, ' Alt-Y to abort chat ');
-    CostArea99 := InfoArea7;
-    ColoSeleUpdateColoSele14(CentreCol - 27, (ScreenRows - 5) shr 1 + 1, Chr(ScrArea22)+' '#25' Local '#25' '+Chr(
-  ScrArea21)+ClearStriMess(FrameBlanksValue, 5)+Chr(
-ScrArea22)+' Split screen chat '+Chr(ScrArea21)+ClearStriMess(FrameBlanksValue, 5)+Chr(ScrArea22)+' '#24' Remote '#24' '+
-  Chr(ScrArea21));
-    ColoSeleUpdateColoSele10(CentreCol - 26, (ScreenRows - 5) shr 1 + 1, CentreCol - 16, (ScreenRows - 5) shr 1 + 1,
-  InfoArea8);
-    ColoSeleUpdateColoSele10(CentreCol + 18, (ScreenRows - 5) shr 1 + 1, CentreCol + 29, (ScreenRows - 5) shr 1 + 1,
-  InfoArea8);
-    ScrArea25Value := WritArea59;
-    WritArea59 := 0;
-    WritArea71 := 1;
-    WritArea72 := 1;
-    WritArea73 := 1;
-    WritArea74 := 1;
-    MoveCursor(1, 2);                                                 { Position the cursor in the window. }
-    ColoArea12 := 0;
-    if (Arg2 <> 0) and (DownArea50View[DosUArea45].v <> 0) then
-    begin
-      WritReseUpdateDial('**EMSI_CHTF5D4'#13, 0);
-      DosUti28ReadTimeDosUti28(6);
-      ClosArea72 := 0;
-      while (DosUti28GetDosUti28(6)<2) and (ClosArea72 = 0) do
-      begin
-        while (GetWritRese(FileArea50) <> 0) and (DosUti28GetDosUti28(6)<3) do
-        begin
-          TimeSlicUpdateTimeSlic;
+    { Save the screen for the dialogue. }
+    OpenWindow(1, 2, ScreenCols, char(ord(ScreenRows)-3), UserArea26, UserArea28, 0, 0, char(0), '');
+    ColourRect(1, 2, ord(ScreenCols), (ord(ScreenRows)-4) shr 1, ord(ProtArea18));
+    ColourRect(1, (ord(ScreenRows)-5) shr 1+1+1, ord(ScreenCols), ord(ScreenRows)-5, ord(ProtArea19));
+    UserArea76 := ProtArea10;
+    ProcessWindows3(1, 1, FrameBlanks, ord(ScreenCols));
+    ProcessWindows3(1, (ord(ScreenRows)-5) shr 1+1, FrameBlanks, ord(ScreenCols));
+    ProcessWindows3(1, ord(ScreenRows)-4, FrameBlanks, ord(ScreenCols));
+    WriteColourAt(CentreCol-10, ord(ScreenRows)-4, ScrArea17, ' Alt-Y to abort chat ');
+    UserArea76 := ProtArea10;
+    WriteAt(CentreCol-27, (ord(ScreenRows)-5) shr 1+1, ScrArea7+' '#25' Local '#25' '+ScrArea6+RepeatChar(FrameBlanks, 5)+
+  ScrArea7+
+    ' Split screen chat '+ScrArea6+RepeatChar(FrameBlanks, 5)+ScrArea7+' '#24' Remote '#24' '+ScrArea6);
+    ColourRect(CentreCol-26, (ord(ScreenRows)-5) shr 1+1, CentreCol-16, (ord(ScreenRows)-5) shr 1+1, ord(NodeArea11));
+    ColourRect(CentreCol+18, (ord(ScreenRows)-5) shr 1+1, CentreCol+29, (ord(ScreenRows)-5) shr 1+1, ord(NodeArea11));
+    ScrArea10 := EngArea33;
+    EngArea33 := false;
+    EngArea43 := chr(1);
+    EngArea44 := 1;
+    EngArea45 := chr(1);
+    EngArea46 := 1;
+    UpdateOpCrt5(1, 2);
+    WinPArea18 := false;
+    if (Arg7<>0) and (CnstArea38View[ord(IemsArea13)].a<>0) then begin
+      TermEngWriteWrite10('**EMSI_CHTF5D4'#13, 0);
+      StartClock(6);                                                  { Mark the start of the interval. }
+      FidoArea18 := false;
+      while (ElapsedSecs(6)<2) and not FidoArea18 do begin
+        while TermEngGetTermEng9(HostArea12) and (ElapsedSecs(6)<3) do begin
+          TaskEnvUpdateTaskEnv5;
         end;
-        { Locate the text in the string. }
-        if Pos('**EMSI_ACKA490'#13, StriHelpGetStriHelp12(DownArea7Text)) <> 0 then
-        begin
-          ClosArea72 := 1;
-          TermKeysUpdateTermKeys8('IEMSI chatter started in other end', 0);
+        if pos('**EMSI_ACKA490'#13, UpdateApmiApmo4(HostLine))<>0 then begin
+          FidoArea18 := true;
+          TermKeysUpdateTermKeys19('IEMSI chatter started in other end', 0);
         end;
       end;
-      if ClosArea72 = 0 then
-      begin
-        DosUti24UpdateDosUti249(WritArea15Ptr, 'Terminate full duplex chatter, please start your chatter'#13#10);
-        TermKeysUpdateTermKeys8('No auto-chatter in other end', 0);
+      if not FidoArea18 then begin
+        PutString(EngArea8, 'Terminate full duplex chatter, please start your chatter'#13#10);
+        TermKeysUpdateTermKeys19('No auto-chatter in other end', 0);
       end;
     end;
-  end
-  else
-  begin
-    UpdateConnStri(0);
-    UpdatePhoneUI;
-    ColoSeleUpdateColoSele28;
-    WritArea59 := ScrArea25Value;
+  end else begin
+    UpdateDeviDial(0);
+    StartupUpdateStartup7;
+    CloseWindow;
+    EngArea33 := ScrArea10;
   end;
-  WritReseUpdateWritRese15;
+  TermEngUpdateTermEng28;
 end;
 
-{$F+}
-procedure TermScrUpdateTermScr7(Arg: Word; Arg2: Byte);
+
+procedure TermScrUpdateTermScr15(Arg6: byte; Arg8: byte; Arg7: byte);
 var
-  Addr: Pointer;
-  Value26: Byte;
-  Value2: Byte;
-  Value27: Byte;
-  Temp50: TByteArray3;
-  Num3: Word;
-  Temp51: TByteArray2;
-  Value28: Byte;
-  vAw: Word absolute Temp50;
-  vAi: Integer absolute Temp50;
-  Value29: Byte absolute Arg;
-  {$F+}
+  Addr: pointer;
+  Value15: byte;
+  Value3: byte;
+  Value16: byte;
+  Temp4: TByteArray1;
+  Idx: integer;
+  Num4: word;
+  Temp41: TByteArray2;
+  Value17: byte;
+
   procedure ClearTermScr;
+
   begin
-    if DosUti28GetDosUti28(7)>5 then
-    begin
-      if FindWritRese <> 0 then
-      begin
-        FileArea47 := 249;
+    if ElapsedSecs(7)>5 then begin
+      if TermEngSetReset then begin
+        HostArea6 := 249;
       end;
-      DosUti28ReadTimeDosUti28(7);
+      StartClock(7);                                                  { Mark the start of the interval. }
     end;
-    if (Value29 <> 0) and (WritArea102 > 0) and (WritArea102<DosUti28GetDosUti28(6)) then
-    begin
-      FileArea47 := 250;
+    if (Arg6<>0) and ((ScrArea18>0) and (ScrArea18<ElapsedSecs(6))) then begin
+      HostArea6 := 250;
     end;
-    if FileArea47 <> 0 then
-    begin
-      Value28 := 1;
+    if HostArea6<>0 then begin
+      Value17 := 1;
     end;
-    if (KeyReady <> 0) or (GetMousAsse <> 0) or (DosUti26GetDosUti266 <> 0) or (DosUti26GetDosUti263 <> 0) or (
-  DosUti26GetDosUti262 <> 0) or (
-ClosArea157(WritArea15) <> 0) then
-    begin
-      Value28 := 1;
+    if GetScreSave or (GetMouseDrv or (GetWinPick4 or (WinPickGetWinPick19 or (GetWinPick2 or (CompArea5(
+  EngArea8)<>0))))) then begin
+      Value17 := 1;
     end;
   end;
+
 
 begin
-  ScrArea29 := @DosUti26UpdateDosUti26;
-  Value28 := 0;
-  Randomize;
-  if CpuPArea < 6 then
-  begin
-    Value27 := 5;
-  end
-  else if CpuPArea < 7 then
-  begin
-    Value27 := StriMessGetStriMess41(3) + 10;
-  end
-  else
-  begin
-    Value27 := ScreenRows - StriMessGetStriMess41(10);                { Allow for the current screen height. }
+  ScrArea15 := longint(@WinPickUpdateWinPick16);
+  Value17 := 0;
+  randomize;
+  if ScrArea5<6 then begin
+    Value16 := 5;
+  end else if ScrArea5<7 then begin
+    Value16 := RunStrUtil(3)+10;
+  end else begin
+    Value16 := ord(ScreenRows)-RunStrUtil(10);                        { Allow for the current screen height. }
   end;
-  if Value27 > 50 then
-  begin
-    Value27 := 50;
+  if Value16>50 then begin
+    Value16 := 50;
   end;
-  GetMem(Addr, 9100);
-  FillChar(PByte(Addr)^, 9000, 0);
-  ClosArea72 := DialArea3;
-  DialArea3 := 1;
-  vAw := StriMessGetStriMess41(4);
-  case vAw of
-    0:
-      begin
-        for vAi := 1 to 50 do
-        begin
-          PFields3(Addr)^.v[vAw] := StriMessGetStriMess41(15) + 1;
-        end;
+  getmem(Addr, 9100);
+  fillchar(PByte(Addr)^, 9000, 0);
+  FidoArea18 := DialArea3;
+  DialArea3 := true;
+  Idx := RunStrUtil(4);
+  case Idx of
+    0: begin
+      for Idx := 1 to 50 do begin
+        PFields8(Addr)^.f[Idx] := char(RunStrUtil(15)+1);
       end;
-    1:
-      begin
-        for vAi := 1 to 50 do
-        begin
-          PFields3(Addr)^.v[vAw] := 4;
-        end;
-        Value27 := 1;
+    end;
+    1: begin
+      for Idx := 1 to 50 do begin
+        PFields8(Addr)^.f[Idx] := chr(4);
       end;
-    2:
-      begin
-        for vAi := 1 to 50 do
-        begin
-          PFields3(Addr)^.v[vAw] := 6;
-        end;
+      Value16 := 1;
+    end;
+    2: begin
+      for Idx := 1 to 50 do begin
+        PFields8(Addr)^.f[Idx] := chr(6);
       end;
-    3:
-      begin
-        for vAi := 1 to 50 do
-        begin
-          PFields3(Addr)^.v[vAw] := 7;
-        end;
+    end;
+    3: begin
+      for Idx := 1 to 50 do begin
+        PFields8(Addr)^.f[Idx] := chr(7);
       end;
-  end;
-  WriteMemory(1, 1, ScreenCols, ScreenRows, 7, 7, 0, 0, 0, '');
-  ColoSeleUpdateColoSele22;
-  Value2 := 100;
-  for vAi := 1 to 50 do
-  begin
-    PFields4(Addr)^.v[vAw] := 6;
-  end;
-  if (ScrArea31Value <> 0) and (Arg2 <> 0) then
-  begin
-    RunExternalProgram('', ScrArea31, 0, 0, 1);
-  end
-  else if HostArea22 <> 0 then
-  begin
-    DosUti28ReadTimeDosUti28(7);
-    repeat
-      for Value26 := 1 to Value27 do
-      begin
-        for vAi := PFields5(Addr)^.v[Value26] + 1 downto PFields5(Addr)^.v[Value26] do
-        begin
-          if (PFields6(Addr)^.v[Value26][vAw].v > 0) and (
-PFields7(Addr)^.v[Value26][vAw].v > 0) and (PFields6(
-Addr)^.v[Value26][vAw].v < ScreenCols) and (PFields7(Addr)^.v[Value26][vAw].v < ScreenRows) then
-          begin
-            ColoSeleUpdateColoSele14(PFields8(Addr)^.v[Value26][vAw].v, PFields9(
-Addr)^.v[Value26][vAw].v, '  ');
-          end;
-        end;
-        if PFields10(Addr)^[Value26].v >= ScreenCols - 4 then         { Allow for the width of the current screen. }
-        begin
-          PFields11(Addr)^.v[Value26].v := 255;
-        end;
-        if PFields10(Addr)^[Value26].v <= 4 then
-        begin
-          PFields11(Addr)^.v[Value26].v := 1;
-        end;
-        if PFields12(Addr)^.v[Value26].v >= ScreenRows - 5 then
-        begin
-          PFields13(Addr)^.v[Value26].v := 255;
-        end;
-        if PFields12(Addr)^.v[Value26].v <= 3 then
-        begin
-          PFields13(Addr)^.v[Value26].v := 1;
-        end;
-        for vAi := 30 downto 2 do
-        begin
-          PFields14(Addr)^.v[Value26][vAw] := PFields14(Addr)^.v[Value26][vAw - 1];
-        end;
-        if Random(10) = 1 then
-        begin
-          PFields13(Addr)^.v[Value26].v := StriMessGetStriMess41(3) - 1;
-          PFields11(Addr)^.v[Value26].v := StriMessGetStriMess41(3) - 1;
-          Value2 := StriMessGetStriMess41(100) + 50;
-          Num3 := StriMessGetStriMess41(2);
-          if PFields5(Addr)^.v[Value26] <= 3 then
-          begin
-            Inc(PFields4(Addr)^.v[Value26]);
-          end
-          else if PFields5(Addr)^.v[Value26] >= 29 then
-          begin
-            Dec(PFields4(Addr)^.v[Value26]);
-          end
-          else if Num3 = 0 then
-          begin
-            Inc(PFields4(Addr)^.v[Value26]);
-          end
-          else
-          begin
-            Dec(PFields4(Addr)^.v[Value26]);
-          end;
-        end;
-        PFields15(Addr)^[Value26].v := PFields10(Addr)^[Value26].v +
-PFields16(Addr)^.v[Value26][vAw].v;
-        PFields17(Addr)^.v[Value26].v := PFields12(Addr)^.v[Value26].v +
-PFields18(Addr)^.v[Value26][vAw].v;
-        for vAi := PFields5(Addr)^.v[Value26] downto 1 do
-        begin
-          CostArea99 := PFields3(Addr)^.v[Value26];
-          if vAi < 5 then
-          begin
-            ColoSeleUpdateColoSele14(PFields8(Addr)^.v[Value26][vAw].v, PFields9(
-Addr)^.v[Value26][vAw].v, ScreenShadesView[vAw]);
-          end
-          else
-          begin
-            ColoSeleUpdateColoSele14(PFields8(Addr)^.v[Value26][vAw].v, PFields9(
-Addr)^.v[Value26][vAw].v, #176#176);
-          end;
-        end;
-      end;
-      if ScrArea18View <= 0 then
-      begin
-        WaitMillis(Value2);
-      end
-      else
-      begin
-        TimeSlicUpdateTimeSlic;
-      end;
-      ClearTermScr;
-    until Value28 <> 0;
-  end
-  else
-  begin
-    repeat
-      for vAi := 1 to 50 do
-      begin
-        TimeSlicUpdateTimeSlic;
-      end;
-      ClearTermScr;
-    until Value28 <> 0;
-  end;
-  ScanInfoText;
-  ColoSeleUpdateColoSele28;
-  DialArea3 := ClosArea72;
-  FreeMem(Addr, 9100);                                                { Return the work area to the heap. }
-  if KeyReady <> 0 then
-  begin
-    LastKey := GetDosUti27;
-  end;
-  if FileArea47 <> 0 then
-  begin
-    PhoneUIUpdatePhoneUI4;
-    Halt(FileArea47);
-  end
-  else
-  begin
-    while TermKeysGetTermKeys2(5) = 0 do
-    begin
     end;
   end;
-  DosUti28ReadTimeDosUti28(6);
-  ScrArea29 := @WritReseUpdateWritRese23;
-end;
-
-{$F+}
-procedure TermScrUpdateTermScr8;
-begin
-  WriteMemory(1, 1, 80, 9, 112, 112, 3, 0, 0, '');
-  ColoSeleUpdateColoSele22;
-  ColoSeleUpdateColoSele14(2, 2, StriMessGetStriMess35((']l"='#215'@'#255#173'h'#157#239#244':'#145#145#21+
-'C'#132#226#213#233'Q'#250#144#27#152#174#245#214#225#212'&'#252), 2334));
-  ColoSeleUpdateColoSele14(2, 3, StriMessGetStriMess35((#135#197#215#227' _'#226#235'x'#249'#Mj'#210'U['+
-#215'W'#128#214#234')NH'#243#136#18#189'E'#157#147#209'I'+#170#226'm'#222#2#142'1'#136#170#153#153#236#250#201'H'#11+
-'amx7'#220#1'&K'#167#217'aC'#129#152#199#25#176), 23453425));
-  ColoSeleUpdateColoSele14(2, 4, StriMessGetStriMess35((#197#231#30#151'Z'#218#5#129'q'#231#188#18#189#156'#'+
-','#198#21#3'O`5'#217#0#171#254#250#219#215#5+#131#137#198#175#243'85*'#234#196#13#150'w'#241'%'+
-#144#154#204#18#16#28'?'#208#166#213#147#173#8#144#31), 999));
-  ColoSeleUpdateColoSele14(2, 6, StriMessGetStriMess37(('w'#219#241#149'*3h'#242#170#164#156#196'Z'#228'x'#149+
-#19'w7'#146#255#24#137'SG`'#147#174#235#142#243#193#213+'="'#132'{p$'#232#233'('#146#8#1'm'#255't'#244+
-'fQb'#7#21#155#161#166#217#229'r'#147#223#139'dZx'), 23194, -1161895610));
-  ColoSeleUpdateColoSele14(29, 8, StriMessGetStriMess37('qm'#160'^'#14#134#167'd'#228#6'B'#190#155#27#150, 31665,
-  -1161951896));
-  DosUti28ReadTimeDosUti28(1);
-  while (KeyReady = 0) and (DosUti28GetDosUti28(1)<60) do
-  begin
-    TimeSlicUpdateTimeSlic;
+  { Save the screen for the dialogue. }
+  OpenWindow(1, 1, ScreenCols, ScreenRows, char(7), char(7), 0, 0, char(0), '');
+  RunWindows4;
+  Value3 := 100;
+  for Idx := 1 to 50 do begin
+    PFields9(Addr)^.f[Idx] := 6;
   end;
-  DosUti26UpdateDosUti2610;
-  ColoSeleUpdateColoSele28;
+  if (UserArea36<>0) and (Arg8<>0) then begin
+    RunExternalProgram('', UserArea36View, 0, 0, 1);
+  end else if UserArea35<>0 then begin
+    StartClock(7);
+    repeat
+      for Value15 := 1 to Value16 do begin
+        for Idx := PFields9(Addr)^.f[Value15]+1 downto PFields9(Addr)^.f[Value15] do begin
+          { Allow for the width of the current screen. }
+          if (PFields11(Addr)^.f[Value15][Idx].a>0) and ((PFields12(Addr)^.f[Value15][Idx].a>0) and ((PFields11(
+  Addr)^.f[Value15][Idx].a<ord(ScreenCols))
+    and (PFields12(Addr)^.f[Value15][Idx].a<ord(ScreenRows)))) then begin
+            WriteAt(PFields14(Addr)^.f[Value15][Idx].a, PFields15(Addr)^.f[Value15][Idx].a, '  ');
+          end;
+        end;
+        if PItems7(Addr)^[Value15].a>=ord(ScreenCols)-4 then begin
+          PFields18(Addr)^.f[Value15].a := 255;
+        end;
+        if PItems7(Addr)^[Value15].a<=4 then begin
+          PFields18(Addr)^.f[Value15].a := 1;
+        end;
+        { Allow for the current screen height. }
+        if PFields19(Addr)^.f[Value15].a>=ord(ScreenRows)-5 then begin
+          PFields20(Addr)^.f[Value15].a := 255;
+        end;
+        if PFields19(Addr)^.f[Value15].a<=3 then begin
+          PFields20(Addr)^.f[Value15].a := 1;
+        end;
+        for Idx := 30 downto 2 do begin
+          PFields21(Addr)^.f[Value15][Idx] := PFields21(Addr)^.f[Value15][Idx-1];
+        end;
+        if random(10)=1 then begin
+          PFields20(Addr)^.f[Value15].a := RunStrUtil(3)-1;
+          PFields18(Addr)^.f[Value15].a := RunStrUtil(3)-1;
+          Value3 := RunStrUtil(100)+50;
+          Num4 := RunStrUtil(2);
+          if PFields9(Addr)^.f[Value15]<=3 then begin
+            inc(PFields9(Addr)^.f[Value15]);
+          end else if PFields9(Addr)^.f[Value15]>=29 then begin
+            dec(PFields9(Addr)^.f[Value15]);
+          end else if Num4=0 then begin
+            inc(PFields9(Addr)^.f[Value15]);
+          end else begin
+            dec(PFields9(Addr)^.f[Value15]);
+          end;
+        end;
+        PItems7(Addr)^[Value15].a := PItems7(Addr)^[Value15].a+PFields23(Addr)^.f[Value15][Idx].a;
+        PFields19(Addr)^.f[Value15].a := PFields19(Addr)^.f[Value15].a+PFields24(Addr)^.f[Value15][Idx].a;
+        for Idx := PFields9(Addr)^.f[Value15] downto 1 do begin
+          UserArea76 := PFields8(Addr)^.f[Value15];
+          if Idx<5 then begin
+            WriteAt(PFields14(Addr)^.f[Value15][Idx].a, PFields15(Addr)^.f[Value15][Idx].a, ScreenShadesView[Idx]);
+          end else begin
+            WriteAt(PFields14(Addr)^.f[Value15][Idx].a, PFields15(Addr)^.f[Value15][Idx].a, '∞∞');
+          end;
+        end;
+      end;
+      if TaskArea<=0 then begin
+        UpdateOpCrt11(Value3);
+      end else begin
+        TaskEnvUpdateTaskEnv5;
+      end;
+      ClearTermScr;
+    until Value17<>0;
+  end else begin
+    repeat
+      for Idx := 1 to 50 do begin
+        TaskEnvUpdateTaskEnv5;
+      end;
+      ClearTermScr;
+    until Value17<>0;
+  end;
+  ProtoMsgUpdateProtoMsg25;
+  CloseWindow;
+  DialArea3 := FidoArea18;
+  freemem(Addr, 9100);                                                { Return the work area to the heap. }
+  if GetScreSave then begin
+    LastKey := ScreSaveGetScreSave;
+  end;
+  if HostArea6<>0 then begin
+    RunStartup3;
+    halt(HostArea6);
+  end else if Arg7<>0 then begin
+    while not TermKeysGetTermKeys22(5) do begin
+    end;
+  end;
+  StartClock(6);                                                      { Mark the start of the interval. }
+  ScrArea15 := longint(@RunTermEng8);
 end;
 
-{$F+}
+
+procedure TermScrUpdateTermScr16;
+
+begin
+  OpenWindow(1, 1, char(80), char(9), char(112), char(112), 3, 0, char(0), '');
+  RunWindows4;
+  WriteAt(2, 2, GetStrUtil13(']l"=◊@ˇ≠hùÔÙ:ëë'#21'CÑ‚’ÈQ˙ê'#27'òÆı÷·‘&¸', ptr(0, 2334)));
+  WriteAt(2, 3, GetStrUtil13('á≈◊„ _‚Îx˘#Mj“U[◊WÄ÷Í)NHÛà'#18'ΩEùì—I™‚mﬁ'#2'é1à™ôôÏ˙…H'#11'amx7‹'#1'&KßŸaCÅò«'#25'∞',
+    pointer(23453425)));
+  WriteAt(2, 4, GetStrUtil13(
+    '≈Á'#30'óZ⁄'#5'ÅqÁº'#18'Ωú#,∆'#21#3'O`5Ÿ'#0'´˛˙€◊'#5'Éâ∆ØÛ85*Íƒ'#13'ñwÒ%êöÃ'#18#16#28'?–¶’ì≠'#8'ê'#31, ptr(0, 999)));
+  WriteAt(2, 6, GetStrUtil14('w€Òï*3hÚ™§úƒZ‰xï'#19'w7íˇ'#24'âSG`ìÆÎéÛ¡’="Ñ{p$ËÈ(í'#8#1'mˇtÙfQb'#7#21'õ°¶ŸÂrìﬂãdZx',
+    23194, -1161895610));
+  WriteAt(29, 8, GetStrUtil14('qm†^'#14'Üßd‰'#6'Bæõ'#27'ñ', 31665, -1161951896));
+  StartClock(1);                                                      { Mark the start of the interval. }
+  while not GetScreSave and (ElapsedSecs(1)<60) do begin
+    TaskEnvUpdateTaskEnv5;
+  end;
+  WinPickUpdateWinPick20;
+  CloseWindow;
+end;
+
+
 procedure TermScrUpdateTermScr9;
+
 begin
-  LogCArea2 := 0;
-  ModemEdUpdateModemEd3('Keyboards', PbFiArea19, 'KBD', 0, LogCArea2);
-  if LogCArea2 <> 0 then
-  begin
-    ClearLoad(LogCArea2Text);
+  PbFiArea2Ch := chr(0);
+  ModemEdUpdateModemEd21('Keyboards', PhonArea16, 'KBD', 0, PbFiArea2);
+  if PbFiArea2Ch<>#0 then begin
+    ClearLoad(PbFiArea2);
   end;
 end;
 

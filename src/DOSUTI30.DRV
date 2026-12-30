@@ -1,9 +1,0 @@
-{ Link the DosUti30 routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, DosUti30;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @UpdateDosUti30;
-p := @DosUti30UpdateDosUti30;
-end;
-begin Q end.

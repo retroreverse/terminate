@@ -1,0 +1,50 @@
+{ Declarations for MenuFmt. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields2 = record Filler: array[0..1] of byte; f: byte end;
+  TByteArray1 = array[0..0] of byte;
+  TStr10 = string[10];
+  TByteArray2 = array[0..1] of byte;
+  TByteArray3 = array[0..2] of byte;
+  TItems = array[0..1] of longint;
+  TStr1 = string[1];
+  TItems2 = array[0..1] of string[3];
+var StopTimes: TItems;
+var StartTimes: TItems;
+var MenuArea2: TStr1;
+var MenuArea: boolean;
+var FidoArea14: byte;
+var NodeArea7: TStr1;
+var MonthAbbrevView: TItems2;
+procedure GetTime(var Arg; var Arg2; var Arg3; var Arg4);
+function ZeroPad(Number: longint; Width: byte): string;
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+function NumberField(Number: longint; Width: byte): string;
+function LongStr(Number: longint): string;
+procedure TaskEnvUpdateTaskEnv5;
+function GetScreSave: boolean;
+procedure PackTime(var Arg3; var Arg4);
+function PadRight(S: string; Width: byte): string;
+implementation
+procedure GetTime(var Arg; var Arg2; var Arg3; var Arg4);
+begin end;
+function ZeroPad(Number: longint; Width: byte): string;
+begin end;
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+begin end;
+function NumberField(Number: longint; Width: byte): string;
+begin end;
+function LongStr(Number: longint): string;
+begin end;
+procedure TaskEnvUpdateTaskEnv5;
+begin end;
+function GetScreSave: boolean;
+begin end;
+procedure PackTime(var Arg3; var Arg4);
+begin end;
+function PadRight(S: string; Width: byte): string;
+begin end;
+end.

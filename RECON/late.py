@@ -157,11 +157,12 @@ def branches(text):
 
     def sub(m):
         t = m[0]
-        if not t.startswith("@@"):
+        if not t.startswith("@"):
             return t
-        return labels.setdefault(t, "@@Branch" + str(len(labels) + 1))
+        prefix = "@@Branch" if t.startswith("@@") else "@Branch"
+        return labels.setdefault(t, prefix + str(len(labels) + 1))
 
-    return re.sub(r"'(?:[^'\n]|'')*'|@@[a-fA-F0-9]+\b", sub, text)
+    return re.sub(r"'(?:[^'\n]|'')*'|(@@[a-fA-F0-9]+|@[a-fA-F0-9]{4})\b", sub, text)
 
 
 def local3(text, names, asm):

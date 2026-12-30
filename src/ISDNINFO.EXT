@@ -1,0 +1,9 @@
+{ Declarations for IsdnInfo. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray2 = array[0..1] of byte;
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+implementation
+end.

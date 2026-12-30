@@ -1,0 +1,13 @@
+{ Declarations for ScriStac. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..3] of byte; f: pointer end;
+  PFields = ^TFields;
+  PPointer = ^pointer;
+  PByte = ^byte;
+  PString = ^string;
+  PLongint = ^longint;
+implementation
+end.

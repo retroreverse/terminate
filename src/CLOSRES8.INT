@@ -1,9 +1,0 @@
-{ ClosRes8 interface. }
-{$F+,O+}
-unit ClosRes8;
-interface
-uses TTypes;
-procedure ClosRes8UpdateClosRes810;
-implementation
-procedure ClosRes8UpdateClosRes810; begin end;
-end.

@@ -1,0 +1,33 @@
+{ Declarations for TFax. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TByteArray1 = array[0..0] of byte;
+  TStr160 = string[160];
+  TStr32 = string[32];
+  TStr62 = string[62];
+var CentreCol: byte;
+var ScreenCols: char;
+var OpCrArea13: boolean;
+var VideoSeg: word;
+var ErrTArea: boolean;
+var UserArea76: char;
+procedure WaitRetrace;
+procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
+function RepeatChar(Code: byte; Width: byte): string;
+procedure WriteAt(Col: byte; Row: byte; S: string);
+procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
+implementation
+procedure WaitRetrace;
+begin end;
+procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
+begin end;
+function RepeatChar(Code: byte; Width: byte): string;
+begin end;
+procedure WriteAt(Col: byte; Row: byte; S: string);
+begin end;
+procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
+begin end;
+end.
