@@ -46,6 +46,10 @@ def audit(src):
             declared = re.search(r"(?im)^(?:unit|program)\s+(\w+);", text)
             if not declared or declared[1].upper() != path.stem:
                 problems.append(f"{path.name}: unit name")
+        if not asm:
+            for label in re.findall(r"(?im)^\s*(@[0-9]\w{3,}):", text):
+                counts["old"] += 1
+                problems.append(f"{path.name}: inline label {label}")
         comments = 0
         for m in (ASM_TOKEN if asm else TOKEN).finditer(text):
             token = m[0]

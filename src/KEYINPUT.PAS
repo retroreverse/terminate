@@ -1,92 +1,74 @@
 { Keyboard input and idle processing. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit KeyInput;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function ReadKeyCode: integer;
+uses TTypes;
+function ReadKeyCode: word;
 implementation
-uses TaskEnv, WinPick, OpCrt;
-type
-  NQ=procedure;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  TVariantFieldRec=record case word of 0: (Temp: TByteArray20);
-    1: (Val: byte);
-    2: (Buf2: array[1..20] of byte);
-    3: (Filler: array[1..1] of byte; Val2: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, WinPick, TaskEnv, OpCrt;
 var
-  WinPLongView: NQ absolute WinPLong;
-  WinPLong2View: NQ absolute WinPLong2;
-  StarLong4View: NQ absolute StarLong4;
-  KeysFlag3Value: byte absolute KeysFlag3;
-  KeysFlag4Value: byte absolute KeysFlag4;
-  KeyIFlagValue: byte absolute KeyIFlag;
-  KeyIFlag2Value: byte absolute KeyIFlag2;
-  StarFlag2Value: byte absolute StarFlag2;
-  KeysFlag5Value: byte absolute KeysFlag5;
-  KeyIFlagIndex: integer absolute KeyIFlag;
   KeyIFlagWord: word absolute KeyIFlag;
-{$F+}
+  WinPAddrView: TCallBack15 absolute WinPAddr;
+  UIAddrView: TCallBack15 absolute UIAddr;
+  StarAddrView: TCallBack15 absolute StarAddr;
 { Read a normal or extended key. }
-function ReadKeyCode: integer;
-var Idx: integer;
-  Num7: word absolute Idx;
-  Temp2: TVariantFieldRec;
+function ReadKeyCode: word;
+var
+  Buf190: array[1..2] of byte;
+  Num6: word absolute Buf190;
+  Buf191: array[1..18] of byte;
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Temp: TByteArray20 absolute Val3;
 begin
-  if (KeysFlag5Value<>0) then
-  begin
-    Temp2.Val2 := 0;
-    intr(22, Registers(Temp2.Temp));
-    if (Temp2.Val=0) then
-      Idx := (Temp2.Val2 * 256)
-    else
-      Idx := Temp2.Val;
-  end
-  else
-  begin
+  if DialFlag3<>0 then begin
+    Val2 := 0;
+    intr(22, Registers(Temp));
+    if Val4=0 then begin
+      Num6 := Val2 * 256;
+    end else begin
+      Num6 := Val4;
+    end;
+  end else begin
     repeat
-      WinPLongView;
-      while (KeyReady=0) do
-      begin
-        WinPLong2View;
+      WinPAddrView;
+      while KeyReady=0 do begin
+        UIAddrView;
         RunTaskEnv2;
       end;
-      if ExtendedKeyboard then
-      begin
-        Temp2.Val2 := 16;
-        intr(22, Registers(Temp2.Temp));
-        KeyIFlagIndex := ((Temp2.Val2 * 256) + Temp2.Val);
-      end
-      else
-        KeyIFlagIndex := ReadKeyWord;
-      if ((KeyIFlagValue=0) or (KeyIFlagValue=224)) then
-        Idx := (KeyIFlag2Value + 256)
-      else
-        Idx := KeyIFlagValue;
-      if ((KeysFlag3Value<>0) and (KeyIFlagValue=224)) then
-        KeyIFlagWord := (word(KeyIFlagIndex) and 65280);
-      if ((Idx=293) and (KeysFlag4Value<>0)) then
-      begin
+      if ExtendedKeyboard<>0 then begin
+        Val2 := 16;
+        intr(22, Registers(Temp));
+        KeyIFlagWord := (Val2 * 256) + Val4;
+      end else begin
+        KeyIFlagWord := ReadKeyWord;
+      end;
+      if (KeyIFlag=0) or (KeyIFlag=224) then begin
+        Num6 := KeyIFlag2 + 256;
+      end else begin
+        Num6 := KeyIFlag;
+      end;
+      if (KeysFlag3<>0) and (KeyIFlag=224) then begin
+        KeyIFlagWord := KeyIFlagWord and 65280;
+      end;
+      if (Num6=293) and (KeysFlag5<>0) then begin
         RunWinPick3;
-        Num7 := 56832;
-      end
-      else
-      begin
-        if ((Idx=27) and GetWinPick4) then
-        begin
-          StarLong4View;
-          Idx := 0;
+        Num6 := 56832;
+      end else begin
+        if (Num6=27) and (GetWinPick4<>0) then begin
+          StarAddrView;
+          Num6 := 0;
         end;
       end;
-    until (word(Idx)<>56832);
+    until Num6<>56832;
   end;
-  if (StarFlag2Value<>0) then
-  begin
+  if StarFlag3<>0 then begin
     StartTone(500);
     WaitMillis(8);
     StopTone;
   end;
-  ReadKeyCode := Idx;
+  ReadKeyCode := Num6;
 end;
 end.

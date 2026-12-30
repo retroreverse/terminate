@@ -8,7 +8,7 @@ goto compile
 passone %1
 if errorlevel 1 goto failed
 :compile
-tpc /GD /L %1.PAS
+tpc /GS %1.PAS
 if not errorlevel 1 goto end
 :failed
 echo %1>FAILED

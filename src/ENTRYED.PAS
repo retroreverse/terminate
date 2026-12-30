@@ -1,79 +1,51 @@
 { Phonebook entry editor. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit EntryEd;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure RunEntryEd(Arg: TStr80; Arg2: byte);
 implementation
-uses Startup, TermHelp, Dialogs, TermUtil, WinPick, Windows, StrUtil;
-type
-  TBlock21=record case byte of 0: (f: byte); 1: (x: array[1..21] of byte) end;
-  TBlock41=record case byte of 0: (f: byte); 1: (x: array[1..41] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Val: byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, TermHelp, Dialogs, TermUtil, WinPick, Windows, StrUtil;
 var
-  ConfFlag8Buffer: array[0..65519] of byte absolute ConfFlag8;
-  DialBuf4Buffer: array[0..3119] of TBlock21 absolute DialBuf4;
-  InfoBuf4Buffer: array[0..1597] of TBlock41 absolute InfoBuf4;
-  ConfFlagValue: byte absolute ConfFlag;
-  ConfFlag2Value: byte absolute ConfFlag2;
-  ConfFlag18Value: byte absolute ConfFlag18;
-  EntrFlagValue: byte absolute EntrFlag;
-  EntrFlag2Value: byte absolute EntrFlag2;
-  EntrBufValue: byte absolute EntrBuf;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  DialBuf5Value: byte absolute DialBuf5;
-  MainFlag9Value: byte absolute MainFlag9;
-  InfoFlag9Value: byte absolute InfoFlag9;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  MainFlag18Value: byte absolute MainFlag18;
-  AllCharsView: TSB absolute AllChars;
-  InfoBuf7View: file absolute InfoBuf7;
-  InfoBuf7View2: TDataFile absolute InfoBuf7;
-  LastKeyIndex: integer absolute LastKey;
-  ConfNum2Index: integer absolute ConfNum2;
-  ConfNum3Index: integer absolute ConfNum3;
-  UINum10Index: integer absolute UINum10;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  HelpBuf4Ptr: pointer absolute HelpBuf4;
-  EntrBuf3View: TStr40 absolute EntrBuf3;
+  AllCharsView: ZSet absolute AllChars;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  HelpBufPtr: pointer absolute HelpBuf;
+  ConfFlag4Buffer: array[0..1] of byte absolute ConfFlag4;
+  ConfNumCount: longint absolute ConfNum;
+  SetuTotalWord: word absolute SetuTotal;
+  EntrBufBuffer: array[0..1] of TStr20 absolute EntrBuf;
+  EntrBufBuffer2: array[0..1] of TByteArray21 absolute EntrBuf;
   EntrBuf2Text: string absolute EntrBuf2;
   EntrFlag3Text: string absolute EntrFlag3;
-  DialBuf33Text: string absolute DialBuf33;
-  EntrBuf3Text: string absolute EntrBuf3;
-{$F+}
+  EntrBuf3Buffer: array[0..1] of TStr40 absolute EntrBuf3;
+  EntrBuf3Buffer2: array[0..1] of TByteArray41 absolute EntrBuf3;
+  EntrAreaText: string absolute EntrArea;
+  InfoArea8View: FByte absolute InfoArea8;
 { Run entry ed. }
 procedure RunEntryEd(Arg: TStr80; Arg2: byte);
-var Val2: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
   Val3: byte;
+  Val4: byte absolute Val3;
   { Edit keyboard settings and help. }
   function EntryEdCreateFileKeyboard(Temp: TStr40): TStr80;
-  var Temp2: TDataView absolute Temp;
   begin
-    if (Temp2.Val<=10) then
-      EntryEdCreateFileKeyboard := PadRight(Temp, 10)
-    else
+    if (TOctetView10(Temp).v)<=10 then begin
+      EntryEdCreateFileKeyboard := PadRight(Temp, 10);
+    end else begin
       EntryEdCreateFileKeyboard := copy(Temp, 1, 9)+#16;
+    end;
   end;
 begin
   TermUtilAssignFile4(Arg);
-  OpenWindow(1, 1, ScreenColsValue, ScreenRowsValue, ConfFlag33Value, ConfFlag35Value, 0, 0, ConfFlag34Value, '');
-  OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 25, ConfFlag33Value, ConfFlag35Value, 0, 0, ConfFlag34Value,
-  '');
-  WriteColourAt(1, 25, MainFlag9Value, PadRight('Esc=Exit Enter=Edit³Comment: '+copy(EntrBuf3Text, 1, 35), (
-  ScreenColsValue - 15))+'³ '+PadRight(Arg+
-  '.KBD', 12)+' ');
-  PutCellAttr(21, 25, InfoFlag9Value);
-  MainFlag18Value := ConfFlag35Value;
+  OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  WriteColourAt(1, 25, InfoFlag16, PadRight('Esc=Exit Enter=Edit³Comment: '+copy(EntrAreaText, 1, 35), ScreenCols - 15)+
+  '³ '+
+PadRight(Arg+'.KBD', 12)+' ');
+  PutCellAttr(21, 25, InfoFlag17);
+  UserFlag51 := SetuFlag33;
   WriteAt(1, 1, 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÂÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ');
   WriteAt(1, 2, '³                    ³ F1                  Sh-F1                C-F1');
   WriteAt(1, 3, '³  Keyboard mapping  ³ F2                  Sh-F2                C-F2');
@@ -98,174 +70,159 @@ begin
   WriteAt(1, 22, 'C-PgUp               ³ Keypad 7            Grey End');
   WriteAt(1, 23, 'C-PgDn               ³ Keypad 8            Grey PgUp            Enter');
   WriteAt(1, 24, 'C-Bckspc             ³ Keypad 9            Grey PgDn');
-  ColourRect(1, 1, 80, 1, ConfFlag33Value);
-  ColourRect(1, 2, 1, 4, ConfFlag33Value);
-  ColourRect(1, 14, 80, 14, ConfFlag33Value);
-  ColourRect(1, 5, 21, 5, ConfFlag33Value);
-  ColourRect(22, 2, 22, 24, ConfFlag33Value);
-  MainFlag18Value := ConfFlag36Value;
-  for ConfNum7Index := 1 to 6 do
-    WriteAt(11, (ConfNum7Index + 6), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 7 to 16 do
-    WriteAt(11, (ConfNum7Index + 8), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 17 to 28 do
-    WriteAt(33, (ConfNum7Index - 15), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 29 to 38 do
-    WriteAt(33, (ConfNum7Index - 14), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 39 to 50 do
-    WriteAt(54, (ConfNum7Index - 37), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 51 to 60 do
-    WriteAt(54, (ConfNum7Index - 36), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
-  for ConfNum7Index := 61 to 64 do
-    WriteAt(71, (ConfNum7Index - 46), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[ConfNum7Index].f)^));
+  ColourRect(1, 1, 80, 1, SetuFlag31);
+  ColourRect(1, 2, 1, 4, SetuFlag31);
+  ColourRect(1, 14, 80, 14, SetuFlag31);
+  ColourRect(1, 5, 21, 5, SetuFlag31);
+  ColourRect(22, 2, 22, 24, SetuFlag31);
+  UserFlag51 := SetuFlag34;
+  for FileNum19 := 1 to 6 do begin
+    WriteAt(11, FileNum19 + 6, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 7 to 16 do begin
+    WriteAt(11, FileNum19 + 8, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 17 to 28 do begin
+    WriteAt(33, FileNum19 - 15, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 29 to 38 do begin
+    WriteAt(33, FileNum19 - 14, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 39 to 50 do begin
+    WriteAt(54, FileNum19 - 37, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 51 to 60 do begin
+    WriteAt(54, FileNum19 - 36, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
+  for FileNum19 := 61 to 64 do begin
+    WriteAt(71, FileNum19 - 46, EntryEdCreateFileKeyboard(EntrBufBuffer[FileNum19]));
+  end;
   WriteAt(71, 20, EntryEdCreateFileKeyboard(EntrBuf2Text));
   WriteAt(71, 21, EntryEdCreateFileKeyboard(EntrFlag3Text));
-  WriteAt(71, 23, EntryEdCreateFileKeyboard(DialBuf33Text));
-  for ConfNum7Index := 1 to 12 do
-    WriteAt(71, (ConfNum7Index + 1), EntryEdCreateFileKeyboard(PString(@InfoBuf4Buffer[ConfNum7Index].f)^));
+  WriteAt(71, 23, EntryEdCreateFileKeyboard(DialArea28));
+  for FileNum19 := 1 to 12 do begin
+    WriteAt(71, FileNum19 + 1, EntryEdCreateFileKeyboard(EntrBuf3Buffer[FileNum19]));
+  end;
   Val2 := 1;
-  Val3 := 1;
+  Val4 := 1;
   SetHelpTopic('EMULATIO.HLP', '^hEdit keyboard^n');                    { Select help for this screen. }
   repeat
-    HelpBuf4Ptr := @ShowContextHelp;
-    ConfFlag2Value := 1;
-    ConfNum2Index := 331;
-    ConfNum3Index := 333;
-    UINum10Index := 67;
-    ConfFlagValue := 0;
+    HelpBufPtr := @ShowContextHelp;
+    ConfFlag3 := 1;
+    ConfNumCount := 21823819;
+    SetuTotalWord := 67;
+    ConfFlag2 := 0;
     case Val2 of
-      1:
-      begin
-        ConfFlagValue := 0;
-        for ConfNum7Index := 1 to 5 do
-          ConfFlag8Buffer[ConfNum7Index] := 0;
-        ConfFlag18Value := 0;
-        EntrFlagValue := 0;
-        LastKeyIndex := PickItem(2, 23, Val3, ConfFlag39Value, 1, 8, 0);
-        if (LastKeyIndex=13) then
-        begin
+      1: begin
+        ConfFlag2 := 0;
+        for FileNum19 := 1 to 5 do begin
+          ConfFlag4Buffer[FileNum19] := 0;
+        end;
+        ConfFlag12 := 0;
+        EntrFlag := 0;
+        LastKey := PickItem(2, 23, Val4, SetuFlag36, 1, 8, 0);
+        if LastKey=13 then begin
           Arg2 := 1;
-          case Val3 of
-            6..11:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 - 5)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(11, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 - 5)].f)^));
+          case Val4 of
+            6..11: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 - 5], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(11, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 - 5]));
             end;
-            14..23:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 - 7)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(11, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 - 7)].f)^));
+            14..23: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 - 7], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(11, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 - 7]));
             end;
           end;
         end;
       end;
-      2:
-      begin
-        EntrFlagValue := 0;
-        LastKeyIndex := PickItem(2, 23, Val3, ConfFlag39Value, 24, 31, 0);
-        if (LastKeyIndex=13) then
-        begin
+      2: begin
+        EntrFlag := 0;
+        LastKey := PickItem(2, 23, Val4, SetuFlag36, 24, 31, 0);
+        if LastKey=13 then begin
           Arg2 := 1;
-          case Val3 of
-            1..12:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 16)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(33, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 16)].f)^));
+          case Val4 of
+            1..12: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 16], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(33, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 16]));
             end;
-            14..23:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 15)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(33, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 15)].f)^));
+            14..23: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 15], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(33, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 15]));
             end;
           end;
         end;
       end;
-      3:
-      begin
-        EntrFlagValue := 0;
-        LastKeyIndex := PickItem(2, 23, Val3, ConfFlag39Value, 44, 52, 0);
-        if (LastKeyIndex=13) then
-        begin
+      3: begin
+        EntrFlag := 0;
+        LastKey := PickItem(2, 23, Val4, SetuFlag36, 44, 52, 0);
+        if LastKey=13 then begin
           Arg2 := 1;
-          case Val3 of
-            1..12:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 38)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(54, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 38)].f)^));
+          case Val4 of
+            1..12: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 38], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(54, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 38]));
             end;
-            14..23:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 37)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(54, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 37)].f)^));
+            14..23: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 37], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(54, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 37]));
             end;
           end;
         end;
       end;
-      4:
-      begin
-        EntrFlagValue := 0;
-        EntrFlag2Value := 0;
-        EntrBufValue := 0;
-        LastKeyIndex := PickItem(2, 22, Val3, ConfFlag39Value, 65, 69, 0);
-        if (LastKeyIndex=13) then
-        begin
+      4: begin
+        EntrFlag := 0;
+        EntrFlag2 := 0;
+        SetuFlag9 := 0;
+        LastKey := PickItem(2, 22, Val4, SetuFlag36, 65, 69, 0);
+        if LastKey=13 then begin
           Arg2 := 1;
-          case Val3 of
-            1..12:
-            begin
-              ConfNum8Index := ShowTermUtil2(InfoBuf4Buffer[Val3].f, ' Alt-A = ASCII ', 40, AllCharsView);
-              WriteAt(71, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@InfoBuf4Buffer[Val3].f)^));
+          case Val4 of
+            1..12: begin
+              SetuNum5 := ShowTermUtil2(EntrBuf3Buffer2[Val4], ' Alt-A = ASCII ', 40, AllCharsView);
+              WriteAt(71, Val4 + 1, EntryEdCreateFileKeyboard(EntrBuf3Buffer[Val4]));
             end;
-            14..17:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 47)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(71, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 47)].f)^));
+            14..17: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 47], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(71, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 47]));
             end;
-            19..20:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 46)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(71, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 46)].f)^));
+            19..20: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 46], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(71, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 46]));
             end;
-            22:
-            begin
-              ConfNum8Index := ShowTermUtil2(DialBuf4Buffer[(Val3 + 45)].f, ' Alt-A = ASCII ', 20, AllCharsView);
-              WriteAt(71, (Val3 + 1), EntryEdCreateFileKeyboard(PString(@DialBuf4Buffer[(Val3 + 45)].f)^));
+            22: begin
+              SetuNum5 := ShowTermUtil2(EntrBufBuffer2[Val4 + 45], ' Alt-A = ASCII ', 20, AllCharsView);
+              WriteAt(71, Val4 + 1, EntryEdCreateFileKeyboard(EntrBufBuffer[Val4 + 45]));
             end;
           end;
         end;
       end;
     end;
-    if (GetWinPick10(LastKeyIndex)=67) then
-    begin
+    if GetWinPick10(LastKey)=67 then begin
       Arg2 := 1;
-      RunWinPick4(30, 25, MainFlag9Value, InfoFlag9Value, 35, EntrBuf3View, AllCharsView);
-    end
-    else
-    begin
-      if (LastKeyIndex=331) then
-      begin
+      RunWinPick4(30, 25, InfoFlag16, InfoFlag17, 35, EntrArea, AllCharsView);
+    end else begin
+      if LastKey=331 then begin
         dec(Val2);
-        if (Val2=0) then
+        if Val2=0 then begin
           Val2 := 4;
-      end
-      else
-      begin
-        if (LastKeyIndex=333) then
-        begin
+        end;
+      end else begin
+        if LastKey=333 then begin
           inc(Val2);
-          if (Val2=5) then
+          if Val2=5 then begin
             Val2 := 1;
+          end;
         end;
       end;
     end;
-  until (LastKeyIndex=27);
-  if ((Arg2<>0) and (ConfirmChoice('Save changes ?', 0, 1)<>0)) then
-  begin
-    rewrite(InfoBuf7View, 2000);
-    write(InfoBuf7View2, DialBuf5Value);
-    close(InfoBuf7View);
-    if (ioresult<>0) then
+  until LastKey=27;
+  if (Arg2<>0) and (ConfirmChoice('Save changes ?', 0, 1)<>0) then begin
+    rewrite(InfoArea8, 2000);
+    write(InfoArea8View, InfoFlag13);
+    close(InfoArea8);
+    if ioresult<>0 then begin
       ShowErrorMessage('Could not write file', 1);
+    end;
   end;
   CloseWindow;
   CloseWindow;

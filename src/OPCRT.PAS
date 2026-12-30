@@ -1,222 +1,214 @@
 { Text display, keyboard and screen windows. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O-,R-,S-,V-,X+}
+{$O-,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit OpCrt;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 function CheckMono: byte;
 procedure SetMonoCursor(Arg: byte);
-function ExtendedKeyboard: boolean;
+function ExtendedKeyboard: byte;
 procedure InitCrt;
-procedure MoveCursor(Col: byte; Row: byte);
 function KeyReady: byte;
-procedure WaitMillis(Millis: integer);
-procedure ClearWindow;
-procedure InitVideo;
-procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte);
+function ReadKeyWord: word;
 function ReadKeyChar: byte;
-procedure StopTone;
-function CursorRow: byte;
-function CursorCol: byte;
-procedure StartTone(Frequency: integer);
-procedure SetTextMode(Arg: integer);
-function ReadKeyWord: integer;
 procedure AssignConsole(var Arg);
+procedure InitVideo;
+procedure MoveCursor(Col: byte; Row: byte);
+function CursorCol: byte;
+function CursorRow: byte;
+procedure SetTextMode(Arg: word);
+procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte);
+procedure ClearWindow;
+procedure WaitMillis(Millis: word);
+procedure StartTone(Frequency: word);
+procedure StopTone;
 implementation
-uses BootInit;
-type
-  TDataFile=file of byte;
-  Temp=array[1..6] of char;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  POctet=^byte;
-  PInteger=^integer;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars;
 var
-  OpCrNumValue: byte absolute OpCrNum;
-  OpCrFlagValue: byte absolute OpCrFlag;
-  MainFlag17Value: byte absolute MainFlag17;
-  OpCrFlag2Value: byte absolute OpCrFlag2;
-  OpCrFlag3Value: byte absolute OpCrFlag3;
-  OpCrFlag4Value: byte absolute OpCrFlag4;
-  OpCrFlag5Value: byte absolute OpCrFlag5;
-  OpCrFlag7Value: byte absolute OpCrFlag7;
-  OpCrBufValue: byte absolute OpCrBuf;
-  OpCrBuf2Value: byte absolute OpCrBuf2;
-  StdInput: byte absolute Input;
-  StdOutput: byte absolute Output;
-  TimeNumIndex: integer absolute TimeNum;
-  VideoPageFlagsIndex: integer absolute VideoPageFlags;
-  OpCrNum2Index: integer absolute OpCrNum2;
-  OpCrBufView: Temp absolute OpCrBuf;
-  OpCrBuf2View: Temp absolute OpCrBuf2;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  OpCrLongCount: longint absolute OpCrLong;
-  OpCrFlag6Flag: boolean absolute OpCrFlag6;
-  OpCrFlag7Flag: boolean absolute OpCrFlag7;
-  Addr: pointer absolute ExitProc;
-  OpCrLong2Ptr: pointer absolute OpCrLong2;
-  InputFile: text absolute Input;
-  OutputFile: text absolute Output;
-  OpCrNum2Word: word absolute OpCrNum2;
-  vInput: record case byte of
-    0: (Buf2: array[1..22] of byte; Idx: integer);
-    1: (Buf3: array[1..22] of byte; Num7: word);
-  end absolute Input;
+  Slot5: pointer absolute ExitProc;
+  OpCrTotal2Ptr: pointer absolute OpCrTotal2;
+  OpCrFlag9View: TCharArray6 absolute OpCrFlag9;
+  OpCrFlag10View: TCharArray6 absolute OpCrFlag10;
+  Slot176: byte absolute Input;
+  Slot177: text absolute Input;
+Slot178: record case byte of 0: (p: array[1..22] of byte); 1: (q: array[1..22] of byte; v: word) end absolute Input;
+  Slot179: byte absolute Output;
+  Slot180: text absolute Output;
+{$L CRTA}
+{$F-}
+function GetAdapterType: byte; forward;
+procedure SaveCrtState; forward;
+procedure FlushScreen; forward;
+procedure DoneCrt; forward;
+procedure ResetConsole; forward;
 {$F+}
-{$F-}function GetAdapterType: byte; forward; {$F+}
-{$F-}procedure SaveCrtState; forward; {$F+}
-{$F-}procedure FlushScreen; forward; {$F+}
-{$F-}procedure DoneCrt; forward; {$F+}
-procedure MoveCursor(Col: byte; Row: byte); external;
-function KeyReady: byte; external;
-procedure WaitMillis(Millis: integer); external;
-procedure ClearWindow; external;
-procedure InitVideo; external;
-procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte); external;
-function ReadKeyChar: byte; external;
-procedure StopTone; external;
-function CursorRow: byte; external;
-function CursorCol: byte; external;
-procedure StartTone(Frequency: integer); external;
-procedure SetTextMode(Arg: integer); external;
-function ReadKeyWord: integer; external;
-{$F-}procedure ResetConsole; external; {$F+}
-procedure AssignConsole(var Arg); external;
 { Check mono. }
 function CheckMono: byte;
 begin
   asm
     xor bx,bx
-    int 11h
-    and ax,30h
-    cmp ax,30h
-    jne @3
-    mov dx,3BAh
+    int $11
+    and ax,$30
+    cmp ax,$30
+    jne @StepC
+    mov dx,$3BA
     in al,dx
-    and al,80h
+    and al,$80
     mov ah,al
-    mov cx,8000h
-@1: in al,dx
-    and al,80h
+    mov cx,$8000
+  @ReadPortA: in al,dx
+    and al,$80
     cmp al,ah
-    jne @2
-    loop @1
-    jmp near ptr @3
-@2: inc bx
-@3: mov @Result,bl
+    jne @AdvanceB
+    loop @ReadPortA
+    jmp near ptr @StepC
+  @AdvanceB: inc bx
+  @StepC: mov @Result,bl
   end;
 end;
 {$F-}
 { Get adapter type. }
 function GetAdapterType: byte;
 begin
-  if (OpCrFlag4Value<>0) or (CheckMono=0) then GetAdapterType := 0
-  else if OpCrFlag4Value=0 then
-    asm
-      mov dx,3BAh
-      in al,dx
-      mov ah,al
-      and ah,70h
-      mov al,3
-      cmp ah,50h
-      je @1
-      dec al
-      cmp ah,10h
-      je @1
-      dec al
-@1:   mov @Result,al
-    end
-  else GetAdapterType := 1;
+  if (OpCrFlag5<>0) or (CheckMono=0) then begin
+    GetAdapterType := 0;
+  end else begin
+    if OpCrFlag5=0 then begin
+      asm
+        mov dx,$3BA
+        in al,dx
+        mov ah,al
+        and ah,$70
+        mov al,3
+        cmp ah,$50
+        je @StepA
+        dec al
+        cmp ah,$10
+        je @StepA
+        dec al
+      @StepA: mov @Result,al
+      end;
+    end else begin
+      GetAdapterType := 1;
+    end;
+  end;
 end;
 {$F+}
 { Set mono cursor. }
 procedure SetMonoCursor(Arg: byte);
 begin
   asm
-    mov ah,byte ptr Arg
+    mov ah,Arg
     xor ah,1
     mov cl,5
     shl ah,cl
-    mov al,byte ptr OpCrFlagValue
-    and al,31
+    mov al,OpCrFlag2
+    and al,$1F
     or ah,al
-    mov byte ptr OpCrFlagValue,ah
-    mov al,23
-    mov dx,948
+    mov OpCrFlag2,ah
+    mov al,$17
+    mov dx,$3B4
     out dx,ax
-end;
+  end;
 end;
 {$F-}
 { Copy the data to the destination. }
 procedure SaveCrtState;
 begin
-  OpCrLong2Ptr := ptr(TimeNumIndex, 96);
-  move(POctet(ptr(VideoPageFlagsIndex, 65514))^, OpCrBufValue, 6);
-  move(POctet(ptr(VideoPageFlagsIndex, 45056))^, OpCrBuf2Value, 6);
+  OpCrTotal2Ptr := ptr(TimeNum, 96);
+  move(ptr(OpCrNum, 65514)^, OpCrFlag9, 6);
+  move(ptr(OpCrNum, 45056)^, OpCrFlag10, 6);
 end;
 {$F+}
 {$F-}
 { Write a line of text. }
 procedure FlushScreen;
 begin
-  if ((OpCrNumValue<>0) and ((cseg<>word(vInput.Idx)) and (vInput.Idx<>OpCrNum2Index))) then
-  begin
-    writeln('Screen unit error!');
+  if (OpCrFlag<>0) and (cseg<>Slot178.v) and (Slot178.v<>OpCrNum2) then begin
+    writeln(output, 'Screen unit error!');
     halt(1);
   end;
 end;
 {$F+}
 { Extended keyboard. }
-function ExtendedKeyboard: boolean;
+function ExtendedKeyboard: byte;
 begin
-  ExtendedKeyboard := ((POctet(ptr(TimeNumIndex, 150))^ and 16)<>0);
+  ExtendedKeyboard := byte(((POctetAt03(ptr(TimeNum, 150))^) and 16)<>0);
 end;
 {$F-}
 { Done crt. }
 procedure DoneCrt;
-var Addr2: pointer;
+var
+  Buf190: array[1..4] of byte;
+  Addr: pointer absolute Buf190;
 begin
-  mark(Addr2);
-  inline($E8/$00/$00/
-    $5B/
-    $2E/$8B/$47/<-5/
-    $A3/>OpCrNum2Word);
-  if vInput.Num7<>OpCrNum2Word then FlushScreen;
+  mark(Addr);
+  asm
+    call @RestoreA
+  @RestoreA: pop bx
+    mov ax,word ptr cs:[bx-5]
+    mov OpCrNum2,ax
+  end;
+  if Slot178.v<>OpCrNum2 then begin
+    FlushScreen;
+  end;
 end;
 {$F+}
-{ Install the service routine. }
+{ Init crt. }
 procedure InitCrt;
 begin
-  ExitAddress := OpCrLongCount;
-  setcbreak(OpCrFlag6Flag);
+  ExitAddress := OpCrTotal;
+  setcbreak(boolean(OpCrFlag7));
 end;
-{$L CrtA.OBJ}
+function KeyReady: byte; external;
+function ReadKeyWord: word; external;
+function ReadKeyChar: byte; external;
+procedure AssignConsole(var Arg); external;
+procedure InitVideo; external;
+{$F-}
+procedure ResetConsole; external;
+{$F+}
+procedure MoveCursor(Col: byte; Row: byte); external;
+function CursorCol: byte; external;
+function CursorRow: byte; external;
+procedure SetTextMode(Arg: word); external;
+procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte); external;
+procedure ClearWindow; external;
+procedure WaitMillis(Millis: word); external;
+procedure StartTone(Frequency: word); external;
+procedure StopTone; external;
 begin
   SaveCrtState;
   DoneCrt;
-  MainFlag17Value := 1;
-  OpCrFlag2Value := 0;
-  getcbreak(OpCrFlag6Flag);
-  setcbreak(false);
-  OpCrLongCount := ExitAddress;
-  Addr := @InitCrt;
-  OpCrFlag7Flag := (OpCrBufView='COMPAQ');
-  if (OpCrBuf2View='Zenith') then
-    OpCrFlag7Value := 1;
-  ResetConsole;
-  Port[97] := (Port[97] and 252);
-  if (OpCrFlag5Value=3) then
+  MainFlag11 := 1;
+  OpCrFlag3 := 0;
+  getcbreak(boolean(OpCrFlag7));
+  setcbreak(boolean(0));
+  OpCrTotal := ExitAddress;
+  Slot5 := @InitCrt;
+  OpCrFlag8 := byte(OpCrFlag9View='COMPAQ');
+  if OpCrFlag10View='Zenith' then begin
+    OpCrFlag8 := 1;
+  end;
+  asm
+    call ResetConsole
+  end;
+  port[97] := port[97] and 252;
+  if OpCrFlag6=3 then begin
     SetMonoCursor(1);
-  AssignConsole(StdInput);
-  reset(InputFile);
-  AssignConsole(StdOutput);
-  rewrite(OutputFile);
-  case PInteger(OpCrLong2Ptr)^ of
-    1543:
-    begin
-      if (OpCrFlag3Value=7) then
-        PInteger(OpCrLong2Ptr)^ := 2828;
+  end;
+  AssignConsole(Slot176);
+  reset(Slot177);
+  AssignConsole(Slot179);
+  rewrite(Slot180);
+  case PWordAt02(OpCrTotal2)^ of
+    1543: begin
+      if OpCrFlag4=7 then begin
+        PWordAt02(OpCrTotal2)^ := 2828;
+      end;
     end;
-    103:
-      PInteger(OpCrLong2Ptr)^ := 1543;
+    103: begin
+      PWordAt02(OpCrTotal2)^ := 1543;
+    end;
   end;
 end.

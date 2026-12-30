@@ -423,6 +423,10 @@ def local_names(text, names, asm):
         for m in pattern.finditer(text)
         if re.fullmatch(r"(?:z?[a-z]{1,2}|uu)[LMP][A-F]{1,4}", m[0])
     }
+    declared_types = {
+        k.upper(): t
+        for k, t in re.findall(r"(?im)^([a-z]\w*)=(record|procedure|function)", text)
+    }
     for key in dict.fromkeys(ids):
         if key in ("UPDATECRC32", "INC64", "DEC64", "INT2F", "SEG0040", "TEST8086"):
             continue
@@ -474,6 +478,8 @@ def local_names(text, names, asm):
             stem = "Branch"
         elif re.fullmatch("W[0-9A-F]{4}_[0-9A-F]{4}_.*", key):
             stem = "PFields" if key.endswith("P") else "TFields"
+        elif key in declared_types:
+            stem = "TDataFields" if declared_types[key] == "record" else "THandler"
         elif key.startswith("V") and "_" in key:
             stem = "Item" + TYPE_SUFFIX.get(kinds.get(key), "Field")
         else:
@@ -520,6 +526,8 @@ def wrap(text):
 def transform(path, text, names, unit):
     asm = path.suffix == ".ASM"
     regex = ASM_TOKEN if asm else TOKEN
+    if path.parent.parent.name == "terminate-150" and not asm:
+        text = style.inline_labels(text)
     local = local_names(text, names, asm)
 
     def rename(match):
@@ -543,6 +551,8 @@ def transform(path, text, names, unit):
     changed = regex.sub(rename, text)
     if not asm:
         changed = style.format_pascal(changed)
+        if path.parent.parent.name == "terminate-150":
+            changed = style.declarations(changed)
     header = style.title(unit, SEMANTIC, ROLES)
     if asm:
         changed = re.sub(
@@ -587,7 +597,11 @@ def main():
     else:
         manifest = json.loads((src / "manifest.json").read_text())
         raw = (src / "SYSTEM.CFG").read_bytes()
-        (output / "SYSTEM.CFG").write_bytes(raw)
+        (output / "SYSTEM.CFG").write_bytes(
+            b"; System identification text.\r\n"
+            + next(line for line in raw.splitlines() if line.startswith(b"copyright="))
+            + b"\r\n"
+        )
         manifest["link_order"] = [
             units.get(name, name) for name in manifest["link_order"]
         ]

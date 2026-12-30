@@ -1,858 +1,739 @@
 { Nodelist / outbound / PKT bundling. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit NodeList;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function NodeListExpandPath(Arg: integer): string;
+uses TTypes;
+function NodeListExpandPath(Arg: word): string;
 function NodeListExpandPath3(Arg: TByteArray8): TStr79;
 function NodeListExpandPath2(Arg: TByteArray8): TStr79;
 procedure RunNodeList2(Arg: byte);
 function ShowNodeList: byte;
-function RunNodeList3(var Arg2; var Arg3; var Arg4; var Arg5; var Arg6; Arg7: byte; Arg8: string; Arg: integer): boolean;
+function RunNodeList3(var Arg; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte; Arg7: string; Arg8: word): byte;
+procedure DrawNodeList(Arg: byte);
 implementation
-uses CdPlayer, Dialogs, TermUtil, FileUtil, PhoneIO, WinPick, KeyInput, Windows, StrUtil, HexTools, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, Dialogs, PhoneIO, TermUtil, FileUtil, WinPick, KeyInput, Windows, StrUtil,
+  HexTools, OpCrt;
 type
-  TBlock21=record case byte of 0: (f: byte); 1: (x: array[1..21] of byte) end;
-  TBlock212=record case byte of 0: (f: integer); 1: (x: array[1..21] of byte) end;
-  TBlock213=record case byte of 0: (f: longint); 1: (x: array[1..21] of byte) end;
-  TBlock214=record case byte of 0: (f: TStr3); 1: (x: array[1..21] of byte) end;
-  TBlock215=record case byte of 0: (f: word); 1: (x: array[1..21] of byte) end;
-  TBlock216=record case byte of 0: (f: TByteArray8); 1: (x: array[1..21] of byte) end;
-  TBlock26=record case byte of 0: (f: byte); 1: (x: array[1..26] of byte) end;
-  TBlock31=record case byte of 0: (f: byte); 1: (x: array[1..31] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Idx: integer);
-    1: (Buf2: array[1..3095] of TBlock215);
-    2: (Val: byte);
-    3: (Buf3: array[0..19] of byte);
-    4: (Buf4: array[1..3095] of TBlock216);
-    5: (Buf5: array[1..3095] of TBlock21);
-    6: (Buf6: array[1..3095] of TBlock212);
-    7: (Buf7: array[1..3095] of TByteArray21);
-    8: (Filler: array[1..1] of byte; Val2: byte);
-    9: (Filler2: array[1..2] of byte; Idx2: integer);
-    10: (Filler3: array[1..2] of byte; Buf8: array[1..3095] of TBlock215);
-    11: (Filler4: array[1..2] of byte; Buf9: array[1..3095] of TBlock212);
-    12: (Filler5: array[1..4] of byte; Idx3: integer);
-    13: (Filler6: array[1..4] of byte; Buf10: array[1..3095] of TBlock215);
-    14: (Filler7: array[1..4] of byte; Buf11: array[1..3095] of TBlock212);
-    15: (Filler8: array[1..6] of byte; Idx4: integer);
-    16: (Filler9: array[1..6] of byte; Buf12: array[1..3094] of TBlock215);
-    17: (Filler10: array[1..6] of byte; Buf13: array[1..3094] of TBlock212);
-    18: (Filler11: array[1..8] of byte; Buf14: array[1..3094] of TBlock21);
-    19: (Filler12: array[1..8] of byte; Buf15: array[1..3094] of TBlock214);
-    20: (Filler13: array[1..10] of byte; Val3: byte);
-    21: (Filler14: array[1..12] of byte; Buf16: array[1..3094] of TBlock215);
-    22: (Filler15: array[1..12] of byte; Buf17: array[1..3094] of TBlock212);
-    23: (Filler16: array[1..14] of byte; Buf18: array[1..3094] of TBlock213);
-    24: (Filler17: array[1..18] of byte; Buf19: array[1..3094] of TBlock21);
-    25: (Filler18: array[1..19] of byte; Buf20: array[1..3094] of TBlock21);
-    26: (Filler19: array[1..20] of byte; Buf21: array[1..3094] of TBlock21);
-    27: (Filler20: array[1..33] of byte; Temp: TStr24);
-    28: (Filler21: array[1..33] of byte; Temp2: string);
-    29: (Filler22: array[1..77] of byte; Val4: byte);
-    30: (Filler23: array[1..78] of byte; Temp3: string) end;
-  TVariantFieldRec=record case word of 0: (Temp4: TByteArray43);
-    1: (Buf22: array[1..44] of byte);
-    2: (Filler24: array[1..26] of byte; Total: longint) end;
-  TVariantFieldRec2=record case word of 0: (Temp5: TByteArray43);
-    1: (Buf23: array[1..44] of byte);
-    2: (Filler25: array[1..21] of byte; Val5: byte);
-    3: (Filler26: array[1..26] of byte; Total2: longint);
-    4: (Filler27: array[1..30] of byte; Temp6: TStr13);
-    5: (Filler28: array[1..30] of byte; Val6: byte);
-    6: (Filler29: array[1..40] of byte; Val7: byte) end;
-  TVariantFieldRec3=record case word of 0: (Temp7: TByteArray43);
-    1: (Buf24: array[1..44] of byte);
-    2: (Filler30: array[1..26] of byte; Total3: longint);
-    3: (Filler31: array[1..30] of byte; Temp8: TStr13);
-    4: (Filler32: array[1..30] of byte; Val8: byte) end;
-  TVariantFieldRec4=record case word of 0: (Temp9: string);
-    1: (Val9: byte);
-    2: (Buf25: array[1..256] of byte);
-    3: (Filler33: array[1..1] of byte; Val10: byte) end;
-  POctet=^byte;
-  PString=^string;
-  PDataView=^TDataView;
+  TBlock0=array[1..2] of TByteArray21; PField=^TBlock0;
+  TBlock12=record case byte of 0: (p: array[0..17] of byte; v: array[1..2] of record v: byte; f: array[1..20] of byte end)
+end; PField2=^TBlock12;
+  TBlock8=record case byte of 0: (p: array[0..7] of byte; v: array[1..2] of record v: TStr3; f: array[1..17] of byte end)
+end; PField3=^TBlock8;
+  TDataFields=record case byte of 0: (p: array[0..11] of byte; v: array[1..2] of record v: word; f: array[1..19] of byte
+  end)
+end; PField4=^TDataFields;
+  TDataFields2=record case byte of 0: (z: array[1..21] of byte); 1: (v: array[0..1] of byte) end;
 var
-  FidoFlag14Buffer: array[0..65519] of byte absolute FidoFlag14;
-  UserBuf38Buffer: array[0..2519] of TBlock26 absolute UserBuf38;
-  UserBuf39Buffer: array[0..2519] of TBlock26 absolute UserBuf39;
-  UserBuf40Buffer2: array[0..2519] of TBlock26 absolute UserBuf40;
-  UserBuf41Buffer2: array[0..2519] of TBlock26 absolute UserBuf41;
-  ModeBuf15Buffer: array[0..2112] of TBlock31 absolute ModeBuf15;
-  PhonBuf9Buffer: array[0..16379] of pointer absolute PhonBuf9;
-  NodeFlagValue: byte absolute NodeFlag;
-  NodeFlag2Value: byte absolute NodeFlag2;
-  NodeFlag3Value: byte absolute NodeFlag3;
-  NodeFlag4Value: byte absolute NodeFlag4;
-  NodeFlag5Value: byte absolute NodeFlag5;
-  NodeFlag6Value: byte absolute NodeFlag6;
-  HelpFlagValue: byte absolute HelpFlag;
-  Val11: byte absolute FileMode;
-  FidoFlag7Value: byte absolute FidoFlag7;
-  FidoFlag8Value: byte absolute FidoFlag8;
-  FidoFlag9Value: byte absolute FidoFlag9;
-  NodeNumValue: byte absolute NodeNum;
-  NodeBufValue: byte absolute NodeBuf;
-  ConfFlag20Value: byte absolute ConfFlag20;
-  ConfFlag21Value: byte absolute ConfFlag21;
-  ConfFlag22Value: byte absolute ConfFlag22;
-  ScreenColsValue: byte absolute ScreenCols;
-  ScreenRowsValue: byte absolute ScreenRows;
-  DialFlag15Value: byte absolute DialFlag15;
-  HelpFlag2Value: byte absolute HelpFlag2;
-  HelpFlag3Value: byte absolute HelpFlag3;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  ConfFlag46Value: byte absolute ConfFlag46;
-  InfoFlag107Value: byte absolute InfoFlag107;
-  FidoBuf8Value: byte absolute FidoBuf8;
-  NodeBuf2Value: byte absolute NodeBuf2;
-  ConfFlag47Value: byte absolute ConfFlag47;
-  HelpBuf8Value: byte absolute HelpBuf8;
-  ConfNum7Value: byte absolute ConfNum7;
-  ConfNum8Value: byte absolute ConfNum8;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  NodeNum2Value: byte absolute NodeNum2;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  UIFlag44Value: byte absolute UIFlag44;
-  ImpoFlag4Value: byte absolute ImpoFlag4;
-  NodeFlag7Value: byte absolute NodeFlag7;
-  NodeFlag8Value: byte absolute NodeFlag8;
-  ImpoFlag5Value: byte absolute ImpoFlag5;
-  ImpoNum2Value: byte absolute ImpoNum2;
-  FileFlag16Value: byte absolute FileFlag16;
-  InfoFlag170Value: byte absolute InfoFlag170;
-  ImpoFlag6Value: byte absolute ImpoFlag6;
-  NodeFlag9Value: byte absolute NodeFlag9;
-  NodeBuf3Value: byte absolute NodeBuf3;
-  StarFlag21Value: byte absolute StarFlag21;
-  FidoNum8Value: byte absolute FidoNum8;
-  MainFlag18Value: byte absolute MainFlag18;
-  AllCharsView: TSB absolute AllChars;
-  LastKeyIndex: integer absolute LastKey;
-  PhonNum6Index: integer absolute PhonNum6;
-  InfoNum17Index: integer absolute InfoNum17;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  UINum17Index: integer absolute UINum17;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  HostNum2Count: longint absolute HostNum2;
-  NodeNum2Flag: boolean absolute NodeNum2;
-  FidoLongPtr: pointer absolute FidoLong;
-  PhonBuf9Ptr: pointer absolute PhonBuf9;
-  UtilBuf7Text: string absolute UtilBuf7;
-  UtilBuf8Text: string absolute UtilBuf8;
-  NodeBufText: string absolute NodeBuf;
-  UtilBuf9Text: string absolute UtilBuf9;
-  ModeBuf16Text: string absolute ModeBuf16;
-  InfoFlag170View: TStr79 absolute InfoFlag170;
-  FidoBuf9View: TStr79 absolute FidoBuf9;
-  FidoBuf10View2: TStr79 absolute FidoBuf10;
-  NodeFlag9View: TStr79 absolute NodeFlag9;
-  FidoBuf12View: TStr79 absolute FidoBuf12;
-  FidoFlag9View: TStr8 absolute FidoFlag9;
-  UserBuf37Text: string absolute UserBuf37;
-  UserBuf39Text: string absolute UserBuf39;
-  FidoBuf8Text: string absolute FidoBuf8;
-  NodeBuf2Text: string absolute NodeBuf2;
-  FileFlag15Text: string absolute FileFlag15;
-  InfoFlag170Text: string absolute InfoFlag170;
-  NodeFlag9Text: string absolute NodeFlag9;
-  FidoBuf12Text: string absolute FidoBuf12;
-  FidoFlag14Text: string absolute FidoFlag14;
-  DialBuf39File: text absolute DialBuf39;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  UILong4Word: word absolute UILong4;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-  FidoNum8View: TByteArray8 absolute FidoNum8;
-{$F+}
-procedure DrawNodeList(Arg: byte); forward;
+  AllCharsView: ZSet absolute AllChars;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  Slot27: byte absolute FileMode;
+  FidoTotalPtr: pointer absolute FidoTotal;
+  FidoFlag8View: TStr8 absolute FidoFlag8;
+  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
+  UtilArea4Value: byte absolute UtilArea4;
+  DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
+  InfoBuf7View: TStr30 absolute InfoBuf7;
+  Slot110: array[0..1] of record v: byte; f: array[1..25] of byte end absolute UserBuf15;
+  UserArea16Buffer: array[0..1] of TStr25 absolute UserArea16;
+  UserBuf16Buffer: array[0..1] of TStr25 absolute UserBuf16;
+  UserBuf17Buffer: array[0..1] of TStr25 absolute UserBuf17;
+  NodeFlag8Text: string absolute NodeFlag8;
+  FileNum19Value: byte absolute FileNum19;
+  SetuNum5Value: byte absolute SetuNum5;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  InfoFlag90View: TStr79 absolute InfoFlag90;
+  NodeFlag11View: TStr79 absolute NodeFlag11;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  FidoFlag27Buffer: array[0..1] of byte absolute FidoFlag27;
+  FidoFlag27Text: string absolute FidoFlag27;
+  FidoFlag28View: TByteArray8 absolute FidoFlag28;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Extract the required part of the string. }
-function NodeListExpandPath(Arg: integer): string;
+function NodeListExpandPath(Arg: word): string;
 begin
-  if (Arg=InfoNum17Index) then
-    NodeListExpandPath := AddBackslash(fexpand(UserBuf37Text))
-  else
-    NodeListExpandPath := AddBackslash(StripBackslash(fexpand(UserBuf37Text))+'.'+copy(HexWord(Arg), 2, 3));
+  if Arg=FidoNum2 then begin
+    NodeListExpandPath := AddBackslash(fexpand(NodeArea));
+  end else begin
+    NodeListExpandPath := AddBackslash(StripBackslash(fexpand(NodeArea))+'.'+copy(HexWord(Arg), 2, 3));
+  end;
 end;
 { Extract the required part of the string. }
 function NodeListExpandPath2(Arg: TByteArray8): TStr79;
-var Temp10: TStr79;
-  Temp11: string absolute Temp10;
-  Temp12: TDataView absolute Arg;
+var
+  Buf190: array[1..80] of byte;
+  Temp: TStr79 absolute Buf190;
 begin
-  if (Temp12.Idx=InfoNum17Index) then
-    Temp10 := AddBackslash(fexpand(UserBuf37Text))
-  else
-    Temp10 := AddBackslash(StripBackslash(fexpand(UserBuf37Text))+'.'+copy(HexWord(Temp12.Idx), 2, 3));
-  Temp10 := Temp11+HexWord(Temp12.Idx2)+HexWord(Temp12.Idx3);
-  if (Temp12.Idx4<>0) then
-    Temp10 := Temp11+'.PNT\0000'+HexWord(Temp12.Idx4);
-  Temp10 := Temp11+'.';
-  NodeListExpandPath2 := Temp11;
+  if (TWordView3(Arg).v)=FidoNum2 then begin
+    Temp := AddBackslash(fexpand(NodeArea));
+  end else begin
+    Temp := AddBackslash(StripBackslash(fexpand(NodeArea))+'.'+copy(HexWord(TWordView3(Arg).v), 2, 3));
+  end;
+  Temp := Temp+HexWord(TWordView4(Arg).v)+HexWord(TWordView5(Arg).v);
+  if (TWordView6(Arg).v)<>0 then begin
+    Temp := Temp+'.PNT\0000'+HexWord(TWordView6(Arg).v);
+  end;
+  Temp := Temp+'.';
+  NodeListExpandPath2 := Temp;
 end;
 { Extract the required part of the string. }
 function NodeListExpandPath3(Arg: TByteArray8): TStr79;
-var Temp10: TStr79;
-  Temp11: string absolute Temp10;
-  Temp12: TDataView absolute Arg;
+var
+  Buf190: array[1..80] of byte;
+  Temp: TStr79 absolute Buf190;
 begin
-  if (Temp12.Idx=InfoNum17Index) then
-    Temp10 := AddBackslash(fexpand(UserBuf37Text))
-  else
-    Temp10 := AddBackslash(StripBackslash(fexpand(UserBuf37Text))+'.'+copy(HexWord(Temp12.Idx), 2, 3));
-  if (Temp12.Idx4<>0) then
-    Temp10 := Temp11+HexWord(Temp12.Idx2)+HexWord(Temp12.Idx3)+'.PNT\';
-  NodeListExpandPath3 := Temp11;
+  if (TWordView3(Arg).v)=FidoNum2 then begin
+    Temp := AddBackslash(fexpand(NodeArea));
+  end else begin
+    Temp := AddBackslash(StripBackslash(fexpand(NodeArea))+'.'+copy(HexWord(TWordView3(Arg).v), 2, 3));
+  end;
+  if (TWordView6(Arg).v)<>0 then begin
+    Temp := Temp+HexWord(TWordView4(Arg).v)+HexWord(TWordView5(Arg).v)+'.PNT\';
+  end;
+  NodeListExpandPath3 := Temp;
 end;
 { Allow for the current screen height. }
 procedure DrawNodeList(Arg: byte);
-var Val12: byte;
-  Val13: byte;
-  Val14: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Val5: byte;
+  Val6: byte absolute Val5;
 begin
-  if (Arg<>0) then
-  begin
-    Val14 := 0;
-    Val12 := (ScreenRowsValue - 2);
-    Val13 := 2;
-  end
-  else
-  begin
-    Val14 := 1;
-    Val13 := 23;
-    Val12 := 14;
-    ProcessWindows2(23, 2, 78, 15, ConfFlag35Value, 32);
+  if Arg<>0 then begin
+    Val6 := 0;
+    Val2 := ScreenRows - 2;
+    Val4 := 2;
+  end else begin
+    Val6 := 1;
+    Val4 := 23;
+    Val2 := 14;
+    ProcessWindows2(23, 2, 78, 15, SetuFlag33, 32);
   end;
-  MainFlag18Value := ConfFlag36Value;
-  UILong4Index := FidoFlag7Value;
-  if (Val12<UILong4Word) then
-    UILong4Index := Val12;
-  for ConfNum8Word := 1 to UILong4Word do
-  begin
-    if (PDataView(FidoLongPtr)^.Buf21[ConfNum8Index].f<>0) then
-      WriteAt((Val13 + 1), (Val14 + ConfNum8Index), 'Manual')
-    else
-      WriteAt(Val13, (Val14 + ConfNum8Index), NumberField(PDataView(FidoLongPtr)^.Buf2[ConfNum8Index].f, 4)+':'+LongStr(
-  PDataView(
-  FidoLongPtr)^.Buf8[ConfNum8Index].f)+'/'+LongStr(PDataView(FidoLongPtr)^.Buf10[ConfNum8Index].f)+'.'+LongStr(PDataView(
-  FidoLongPtr)^.Buf12[ConfNum8Index].f));
-    WriteAt((Val13 + 26), (Val14 + ConfNum8Index), NumberField(PDataView(FidoLongPtr)^.Buf16[ConfNum8Index].f, 5));
-    WriteAt((Val13 + 32), (Val14 + ConfNum8Index), StrUtilCopyText3(PDataView(FidoLongPtr)^.Buf18[ConfNum8Index].f, 11));
-    FileFlag15Text := 'תתתתתתת';
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlag6Value)=NodeFlag6Value) then
-      UIFlag43Value := 73;
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlag4Value)=NodeFlag4Value) then
-      UIFlag44Value := 82;
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlag2Value)=NodeFlag2Value) then
-      ImpoFlag4Value := 67;
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlag3Value)=NodeFlag3Value) then
-      NodeFlag7Value := 72;
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlagValue)=NodeFlagValue) then
-      NodeFlag8Value := 70;
-    if ((PDataView(FidoLongPtr)^.Buf19[ConfNum8Index].f and NodeFlag5Value)=NodeFlag5Value) then
-      ImpoFlag5Value := 68;
-    if (copy(PString(@PDataView(FidoLongPtr)^.Buf14[ConfNum8Index].f)^, 2, 2)='UT') then
-      ImpoNum2Value := 77;
-    WriteAt((Val13 + 47), (Val14 + ConfNum8Index), FileFlag15Text);
+  UserFlag51 := SetuFlag34;
+  PhonNum3 := NodeFlag7;
+  if Val2<PhonNum3 then begin
+    PhonNum3 := Val2;
   end;
-  if (Arg=0) then
-  begin
-    if (FidoFlag7Value>14) then
-      WriteColourAt(78, 15, ConfFlag37Value, #25);
-  end
-  else
-  begin
-    if (FidoFlag7Value>(ScreenRowsValue - 2)) then
-      WriteColourAt(56, (ScreenRowsValue - 2), ConfFlag37Value, #25);
+  for SetuNum5 := 1 to PhonNum3 do begin
+    if (POctetAt20(FidoTotal)^.v[SetuNum5].v)<>0 then begin
+      WriteAt(Val4 + 1, Val6 + SetuNum5, 'Manual');
+    end else begin
+      WriteAt(Val4, Val6 + SetuNum5, NumberField(PWordAt0(FidoTotal)^[SetuNum5].v, 4)+':'+LongStr(PWordAt2(
+FidoTotal)^.v[SetuNum5].v)+'/'+LongStr(PWordAt4(FidoTotal)^.v[SetuNum5].v)+'.'+LongStr(PWordAt6(
+FidoTotal)^.v[SetuNum5].v));
+    end;
+    WriteAt(Val4 + 26, Val6 + SetuNum5, NumberField(PField4(FidoTotal)^.v[SetuNum5].v, 5));
+    WriteAt(Val4 + 32, Val6 + SetuNum5, StrUtilCopyText3(PLongAt14(FidoTotal)^.v[SetuNum5].v, 11));
+    ImpoFlag7Text := 'תתתתתתת';
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag6)=NodeFlag6 then begin
+      FidoFlag24 := 73;
+    end;
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag4)=NodeFlag4 then begin
+      ImpoFlag8 := 82;
+    end;
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag2)=NodeFlag2 then begin
+      ImpoFlag9 := 67;
+    end;
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag3)=NodeFlag3 then begin
+      NodeFlag9 := 72;
+    end;
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag)=NodeFlag then begin
+      NodeFlag10 := 70;
+    end;
+    if ((PField2(FidoTotal)^.v[SetuNum5].v) and NodeFlag5)=NodeFlag5 then begin
+      ImpoFlag10 := 68;
+    end;
+    if copy(PText20At8(FidoTotal)^.v[SetuNum5], 2, 2)='UT' then begin
+      ImpoFlag11 := 77;
+    end;
+    WriteAt(Val4 + 47, Val6 + SetuNum5, ImpoFlag7Text);
+  end;
+  if Arg=0 then begin
+    if NodeFlag7>14 then begin
+      WriteColourAt(78, 15, FileFlag16, #25);
+    end;
+  end else begin
+    if NodeFlag7>(ScreenRows - 2) then begin
+      WriteColourAt(56, ScreenRows - 2, FileFlag16, #25);
+    end;
   end;
 end;
 { Save the screen for the dialogue. }
 function ShowNodeList: byte;
-var Val13: byte;
-  Val14: byte;
+var
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Val5: byte;
+  Val6: byte absolute Val5;
 begin
   ShowNodeList := 0;
-  Val13 := 1;
-  Val14 := FidoFlag7Value;
-  if (Val14>14) then
-  begin
-    if (Val14>(ScreenRowsValue - 2)) then
-      Val14 := (ScreenRowsValue - 2);
-    OpenWindow(23, 1, ScreenColsValue, (Val14 + 2), ConfFlag33Value, ConfFlag35Value, 3, 0, ConfFlag34Value, '');
+  Val4 := 1;
+  Val6 := NodeFlag7;
+  if Val6>14 then begin
+    if Val6>(ScreenRows - 2) then begin
+      Val6 := ScreenRows - 2;
+    end;
+    OpenWindow(23, 1, ScreenCols, Val6 + 2, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, '');
     DrawNodeList(1);
-    ConfNum8Index := PickItem(1, Val14, Val13, ConfFlag39Value, 1, 0, 0);
-    if (ConfNum8Index<>27) then
-      ShowNodeList := Val13;
+    SetuNum5 := PickItem(1, Val6, Val4, SetuFlag36, 1, 0, 0);
+    if SetuNum5<>27 then begin
+      ShowNodeList := Val4;
+    end;
     CloseWindow;
-  end
-  else
-  begin
-    ConfNum8Index := PickItem(2, Val14, Val13, ConfFlag39Value, 23, 0, 0);
-    if (ConfNum8Index<>27) then
-      ShowNodeList := Val13;
+  end else begin
+    SetuNum5 := PickItem(2, Val6, Val4, SetuFlag36, 23, 0, 0);
+    if SetuNum5<>27 then begin
+      ShowNodeList := Val4;
+    end;
   end;
 end;
 { Run node list. }
 procedure RunNodeList2(Arg: byte);
-var Temp13: TVariantFieldRec;
-  Temp14: TByteArray21;
-  Idx5: integer;
+var
+  Buf191: array[1..18] of byte;
+  Total8: longint absolute Buf191;
+  Buf192: array[1..26] of byte;
+  Temp2: TByteArray43 absolute Buf192;
+  Buf193: array[1..22] of byte;
+  Temp3: TByteArray21 absolute Buf193;
+  Buf194: array[1..2] of byte;
+  Num6: word absolute Buf194;
   { Extract the required part of the string. }
-  function NodeListCopyText(Val15: TStr12): word;
+  function NodeListCopyText(Val7: TStr12): word;
   begin
-    NodeListCopyText := HexToLong(copy(Val15, 1, 4));
+    NodeListCopyText := HexToLong(copy(Val7, 1, 4));
   end;
   { Extract the required part of the string. }
-  function NodeListCopyText2(Val15: TStr12): word;
+  function NodeListCopyText2(Val7: TStr12): word;
   begin
-    NodeListCopyText2 := HexToLong(copy(Val15, 5, 4));
+    NodeListCopyText2 := HexToLong(copy(Val7, 5, 4));
   end;
   { Get node list. }
-  function GetNodeList(Val15: TStr20): boolean;
-  var Val16: byte;
-    Temp15: TDataView absolute Val15;
+  function GetNodeList(Val7: TStr20): byte;
+  var
+    Val8: byte;
+    Val9: byte absolute Val8;
   begin
-    for Val16 := 1 to Temp15.Val do
-    begin
-      if (not (Temp15.Buf3[Val16] in [48..57, 65..70, 97..102])) then
-      begin
-        GetNodeList := false;
+    for Val9 := 1 to TOctetView3(Val7).v do begin
+      if not ((TDataFields2(Val7).v[Val9]) in [48..57, 65..70, 97..102]) then begin
+        GetNodeList := 0;
         exit;
       end;
     end;
-    GetNodeList := true;
+    GetNodeList := 1;
   end;
   { Run node list. }
-  procedure RunNodeList(QA: TStr79; Val15: integer);
-  var Temp16: TVariantFieldRec2;
-    Temp17: TVariantFieldRec3;
-    Temp18: TVariantFieldRec4;
+  procedure RunNodeList(Val7: TStr79; Num7: word);
+  var
+    Val10: array[1..4] of byte;
+    Val11: byte absolute Val10;
+    Buf195: array[1..10] of byte;
+    Val12: byte absolute Buf195;
+    Temp4: string absolute Buf195;
+    Buf196: array[1..4] of byte;
+    Total9: longint absolute Buf196;
+    Buf197: array[1..4] of byte;
+    Val13: byte;
+    Val14: byte absolute Val13;
+    Buf198: array[1..21] of byte;
+    Temp5: TByteArray43 absolute Buf198;
+    Buf199: array[1..14] of byte;
+    Val15: byte absolute Buf199;
+    Temp6: string absolute Buf199;
+    Buf200: array[1..4] of byte;
+    Total10: longint absolute Buf200;
+    Buf201: array[1..26] of byte;
+    Temp7: TByteArray43 absolute Buf201;
+    Buf202: array[1..254] of byte;
+    Val16: byte;
+    Val17: byte absolute Val16;
+    Val18: byte;
+    Val19: byte absolute Val18;
+    Temp8: string absolute Val18;
     { Start the directory search. }
-    procedure NodeListFindFile(RC: TStr12; Total4: longint);
-    var uRC: TDataView absolute RC;
+    procedure NodeListFindFile(TCharArray1: TStr12; Total11: longint);
     begin
-      if (copy(RC, 10, 3)='REQ') then
-      begin
-        PDataView(FidoLongPtr)^.Buf18[FidoFlag7Value].f := Total4;
-        PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag4Value;
-        PDataView(FidoLongPtr)^.Buf20[FidoFlag7Value].f := 2;
-        assign(DialBuf39File, NodeListExpandPath2(PDataView(FidoLongPtr)^.Buf4[FidoFlag7Value].f)+'REQ');
-        reset(DialBuf39File);
-        if (ioresult=0) then
-        begin
-    {$I+}      while (not eof(DialBuf39File)) do{$I-}
-          begin
-            {$I+}readln(DialBuf39File, FidoBuf10View2); {$I-}
-            inc(PDataView(FidoLongPtr)^.Buf17[FidoFlag7Value].f);
+      if copy(TCharArray1, 10, 3)='REQ' then begin
+        PLongAt14(FidoTotal)^.v[NodeFlag7].v := Total11;
+        PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag4;
+        POctetAt19(FidoTotal)^.v[NodeFlag7].v := 2;
+        assign(FidoStream, NodeListExpandPath2(PFieldAt0(FidoTotal)^[NodeFlag7].v)+'REQ');
+        reset(FidoStream);
+        if ioresult=0 then begin
+          {$I+}while (byte(eof(FidoStream)))=0 do begin{$I-}
+            {$I+}readln(FidoStream, FidoArea4); {$I-}
+            inc(PField4(FidoTotal)^.v[NodeFlag7].v);
           end;
-          close(DialBuf39File);
-          UINum17Index := ioresult;
+          close(FidoStream);
+          FidoNum3 := ioresult;
         end;
-      end
-      else
-      begin
-        if (copy(RC, 11, 2)='LO') then
-        begin
-          case uRC.Val3 of
-            73:
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag6Value;
-            67:
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag2Value;
-            72:
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag3Value;
-            68:
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag5Value;
-            70:
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlagValue;
-          else
-            PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag2Value;
+      end else begin
+        if copy(TCharArray1, 11, 2)='LO' then begin
+          case TOctetView2(TCharArray1).v of
+            73: begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag6;
+            end;
+            67: begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag2;
+            end;
+            72: begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag3;
+            end;
+            68: begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag5;
+            end;
+            70: begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag;
+            end;
+            else begin
+              PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag2;
+            end;
           end;
-          if (uRC.Val3=72) then
-            PDataView(FidoLongPtr)^.Buf20[FidoFlag7Value].f := 3
-          else
-            PDataView(FidoLongPtr)^.Buf20[FidoFlag7Value].f := 1;
-          assign(DialBuf39File, NodeListExpandPath2(PDataView(FidoLongPtr)^.Buf4[FidoFlag7Value].f)+copy(RC, 10, 3));
-          reset(DialBuf39File);
-          if (ioresult=0) then
-          begin
-    {$I+}        while (not eof(DialBuf39File)) do{$I-}
-            begin
-              {$I+}readln(DialBuf39File, Temp18.Temp9); {$I-}
-              if ((Temp18.Val9<>0) and (Temp18.Val10 in [35, 94])) then
-                delete(Temp18.Temp9, 1, 1);
-              findfirst(Temp18.Temp9, 32, SearchRec(Temp13.Temp4));     { Start the directory search. }
-              while (DosStatus=0) do
-              begin
-                inc(PDataView(FidoLongPtr)^.Buf17[FidoFlag7Value].f);
-                inc(PDataView(FidoLongPtr)^.Buf18[FidoFlag7Value].f, Temp13.Total);
-                findnext(SearchRec(Temp13.Temp4));
+          if (TOctetView2(TCharArray1).v)=72 then begin
+            POctetAt19(FidoTotal)^.v[NodeFlag7].v := 3;
+          end else begin
+            POctetAt19(FidoTotal)^.v[NodeFlag7].v := 1;
+          end;
+          assign(FidoStream, NodeListExpandPath2(PFieldAt0(FidoTotal)^[NodeFlag7].v)+copy(TCharArray1, 10, 3));
+          reset(FidoStream);
+          if ioresult=0 then begin
+            {$I+}while (byte(eof(FidoStream)))=0 do begin{$I-}
+              {$I+}readln(FidoStream, Temp8); {$I-}
+              if (Val19<>0) and (Val17 in [35, 94]) then begin
+                delete(Temp8, 1, 1);
+              end;
+              findfirst(Temp8, 32, SearchRec(Temp2));                   { Start the directory search. }
+              while DosStatus=0 do begin
+                inc(PField4(FidoTotal)^.v[NodeFlag7].v);
+                inc(PLongAt14(FidoTotal)^.v[NodeFlag7].v, Total8);
+                findnext(SearchRec(Temp2));
               end;
             end;
-            close(DialBuf39File);
-            UINum17Index := ioresult;
+            close(FidoStream);
+            FidoNum3 := ioresult;
           end;
-        end
-        else
-        begin
-          if (copy(RC, 11, 2)='UT') then
-          begin
-            PDataView(FidoLongPtr)^.Buf17[FidoFlag7Value].f := 1;
-            PDataView(FidoLongPtr)^.Buf18[FidoFlag7Value].f := Total4;
-            case Temp16.Val7 of
-              73:
-                PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag6Value;
-              67:
-                PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag2Value;
-              72:
-                PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag3Value;
-              68:
-                PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag5Value;
-              70:
-                PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlagValue;
-            else
-              PDataView(FidoLongPtr)^.Buf19[FidoFlag7Value].f := NodeFlag2Value;
+        end else begin
+          if copy(TCharArray1, 11, 2)='UT' then begin
+            PField4(FidoTotal)^.v[NodeFlag7].v := 1;
+            PLongAt14(FidoTotal)^.v[NodeFlag7].v := Total11;
+            case Val11 of
+              73: begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag6;
+              end;
+              67: begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag2;
+              end;
+              72: begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag3;
+              end;
+              68: begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag5;
+              end;
+              70: begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag;
+              end;
+              else begin
+                PField2(FidoTotal)^.v[NodeFlag7].v := NodeFlag2;
+              end;
             end;
-            if (uRC.Val3=72) then
-              PDataView(FidoLongPtr)^.Buf20[FidoFlag7Value].f := 3
-            else
-              PDataView(FidoLongPtr)^.Buf20[FidoFlag7Value].f := 0;
-          end
-          else
-            dec(FidoFlag7Value);
+            if (TOctetView2(TCharArray1).v)=72 then begin
+              POctetAt19(FidoTotal)^.v[NodeFlag7].v := 3;
+            end else begin
+              POctetAt19(FidoTotal)^.v[NodeFlag7].v := 0;
+            end;
+          end else begin
+            dec(NodeFlag7);
+          end;
         end;
       end;
     end;
   begin
-    LastKeyIndex := 0;
-    Idx5 := 0;
-    findfirst(QA+'*.*', 48, SearchRec(Temp16.Temp5));                   { Start the directory search. }
-    if (DosStatus=3) then
-      ShowErrorMessage('Outbound not found: '+QA, 1)
-    else
-    begin
-      if (((DosStatus=2) or (DosStatus=18)) and (Val15<>InfoNum17Index)) then
-      begin
-        rmdir(StripBackslash(QA));
-        UINum17Index := ioresult;
-      end
-      else
-      begin
-        while ((DosStatus=0) and ((FidoFlag7Value<250) and (LastKeyIndex=0))) do
-        begin
-          if (((Temp16.Val5 and 16)=16) and (copy(Temp16.Temp6, 9, 4)='.PNT')) then
-          begin
-            inc(Idx5);
-            findfirst(QA+Temp16.Temp6+'\*.*', 32, SearchRec(Temp17.Temp7));
-            if ((DosStatus=2) or (DosStatus=18)) then
-            begin
-              rmdir(QA+Temp16.Temp6);
-              UINum17Index := ioresult;
-            end
-            else
-            begin
-              while ((DosStatus=0) and ((FidoFlag7Value<250) and (LastKeyIndex=0))) do
-              begin
-                if (GetNodeList(copy(Temp16.Temp6, 1, 8)) and (Temp17.Val8=12)) then
-                begin
-                  inc(FidoFlag7Value);
-                  fillchar(PDataView(FidoLongPtr)^.Buf5[FidoFlag7Value].f, 21, 0);
-                  if (Arg<>0) then
-                    WriteAt(21, 2, NumberField(FidoFlag7Value, 3));
-                  PDataView(FidoLongPtr)^.Buf6[FidoFlag7Value].f := Val15;
-                  PDataView(FidoLongPtr)^.Buf15[FidoFlag7Value].f := copy(Temp17.Temp8, 10, 3);
-                  PDataView(FidoLongPtr)^.Buf8[FidoFlag7Value].f := NodeListCopyText(Temp16.Temp6);
-                  PDataView(FidoLongPtr)^.Buf10[FidoFlag7Value].f := NodeListCopyText2(Temp16.Temp6);
-                  PDataView(FidoLongPtr)^.Buf12[FidoFlag7Value].f := NodeListCopyText2(Temp17.Temp8);
-                  NodeListFindFile(Temp17.Temp8, Temp17.Total3);
+    Num6 := 0;
+    findfirst(Val7+'*.*', 48, SearchRec(Temp5));                        { Start the directory search. }
+    if DosStatus=3 then begin
+      ShowErrorMessage('Outbound not found: '+Val7, 1);
+    end else begin
+      if ((DosStatus=2) or (DosStatus=18)) and (Num7<>FidoNum2) then begin
+        rmdir(StripBackslash(Val7));
+        FidoNum3 := ioresult;
+      end else begin
+        while (DosStatus=0) and (NodeFlag7<250) and (LastKey=0) do begin
+          if ((Val14 and 16)=16) and (copy(Temp4, 9, 4)='.PNT') then begin
+            inc(Num6);
+            findfirst(Val7+Temp4+'\*.*', 32, SearchRec(Temp7));
+            if (DosStatus=2) or (DosStatus=18) then begin
+              rmdir(Val7+Temp4);
+              FidoNum3 := ioresult;
+            end else begin
+              while (DosStatus=0) and (NodeFlag7<250) and (LastKey=0) do begin
+                if ((GetNodeList(copy(Temp4, 1, 8)))<>0) and (Val15=12) then begin
+                  inc(NodeFlag7);
+                  fillchar(PField(FidoTotal)^[NodeFlag7], 21, 0);
+                  if Arg<>0 then begin
+                    WriteAt(21, 2, NumberField(NodeFlag7, 3));
+                  end;
+                  PWordAt0(FidoTotal)^[NodeFlag7].v := Num7;
+                  PField3(FidoTotal)^.v[NodeFlag7].v := copy(Temp6, 10, 3);
+                  PWordAt2(FidoTotal)^.v[NodeFlag7].v := NodeListCopyText(Temp4);
+                  PWordAt4(FidoTotal)^.v[NodeFlag7].v := NodeListCopyText2(Temp4);
+                  PWordAt6(FidoTotal)^.v[NodeFlag7].v := NodeListCopyText2(Temp6);
+                  NodeListFindFile(Temp6, Total10);
                 end;
-                findnext(SearchRec(Temp17.Temp7));
+                findnext(SearchRec(Temp7));
+                if KeyReady<>0 then begin
+                  LastKey := ReadKeyCode;
+                end;
               end;
             end;
-          end
-          else
-          begin
-            if ((GetNodeList(copy(Temp16.Temp6, 1, 8)) and (Temp16.Val6=12)) or ((Val15=InfoNum17Index) and ((copy(
-  Temp16.Temp6, 1, 8)=
-  'MANUMAIL') and (DialFlag15Value=7)))) then
-            begin
-              inc(Idx5);
-              inc(FidoFlag7Value);
-              fillchar(PDataView(FidoLongPtr)^.Buf5[FidoFlag7Value].f, 21, 0);
-              if (Arg<>0) then
-                WriteAt(21, 2, NumberField(FidoFlag7Value, 3));
-              PDataView(FidoLongPtr)^.Buf6[FidoFlag7Value].f := Val15;
-              PDataView(FidoLongPtr)^.Buf15[FidoFlag7Value].f := copy(Temp16.Temp6, 10, 3);
-              if (copy(Temp16.Temp6, 1, 8)='MANUMAIL') then
-                PDataView(FidoLongPtr)^.Buf21[FidoFlag7Value].f := 1
-              else
-              begin
-                PDataView(FidoLongPtr)^.Buf8[FidoFlag7Value].f := NodeListCopyText(Temp16.Temp6);
-                PDataView(FidoLongPtr)^.Buf10[FidoFlag7Value].f := NodeListCopyText2(Temp16.Temp6);
+          end else begin
+            if (((GetNodeList(copy(Temp4, 1, 8)))<>0) and (Val12=12)) or ((Num7=FidoNum2) and (copy(Temp4, 1,
+8)='MANUMAIL') and (StarFlag16=7)) then begin
+              inc(Num6);
+              inc(NodeFlag7);
+              fillchar(PField(FidoTotal)^[NodeFlag7], 21, 0);
+              if Arg<>0 then begin
+                WriteAt(21, 2, NumberField(NodeFlag7, 3));
               end;
-              NodeListFindFile(Temp16.Temp6, Temp16.Total2);
+              PWordAt0(FidoTotal)^[NodeFlag7].v := Num7;
+              PField3(FidoTotal)^.v[NodeFlag7].v := copy(Temp4, 10, 3);
+              if copy(Temp4, 1, 8)='MANUMAIL' then begin
+                POctetAt20(FidoTotal)^.v[NodeFlag7].v := 1;
+              end else begin
+                PWordAt2(FidoTotal)^.v[NodeFlag7].v := NodeListCopyText(Temp4);
+                PWordAt4(FidoTotal)^.v[NodeFlag7].v := NodeListCopyText2(Temp4);
+              end;
+              NodeListFindFile(Temp4, Total9);
             end;
           end;
-          findnext(SearchRec(Temp16.Temp5));
-          if (KeyReady<>0) then
-            LastKeyIndex := ReadKeyCode;
+          findnext(SearchRec(Temp5));
+          if KeyReady<>0 then begin
+            LastKey := ReadKeyCode;
+          end;
         end;
       end;
     end;
-    if ((Idx5=0) and (Val15<>InfoNum17Index)) then
-    begin
-      rmdir(StripBackslash(QA));
-      UINum17Index := ioresult;
+    if (Num6=0) and (Num7<>FidoNum2) then begin
+      rmdir(StripBackslash(Val7));
+      FidoNum3 := ioresult;
     end;
     DosStatus := 0;
   end;
 begin
-  if (Arg<>0) then
+  if Arg<>0 then begin
     ShowTermUtil('Scanning outbound    ');
-  FidoFlag7Value := 0;
-  fillchar(POctet(FidoLongPtr)^, 5250, 0);
-  findfirst(UserBuf37Text+'*.*', 32, SearchRec(ConfBuf11View));         { Start the directory search. }
-  if (DosStatus=3) then
-    MakeDirectories(UserBuf37Text);
-  RunNodeList(UserBuf37Text, InfoNum17Index);
-  if (LastKeyIndex<>27) then
-  begin
-    FileFlag15Text := StripBackslash(fexpand(UserBuf37Text));
-    findfirst(FileFlag15Text+'.*', 16, SearchRec(ConfBuf11View));
-    while ((DosStatus=0) and ((LastKeyIndex<>27) and (FidoFlag7Value<250))) do
-    begin
-      ConfNum7Index := pos('.', FidoFlag14Text);
-      if ((ConfNum7Index<>0) and ((FidoFlag14Buffer[(ConfNum7Index + 1)] in [48..57, 65..70]) and ((FidoFlag14Buffer[(
-  ConfNum7Index + 2)] in [48..57, 65..70])
-  and (FidoFlag14Buffer[(ConfNum7Index + 3)] in [48..57, 65..70])))) then
-        RunNodeList(AddBackslash(copy(FileFlag15Text, 1, ((FileFlag15Value - ConfNum7Index) + 1))+FidoFlag14Text),
-  integer(HexToLong(copy(FidoFlag14Text, (ConfNum7Index + 1),
-  3))));
-      findnext(SearchRec(ConfBuf11View));
+  end;
+  NodeFlag7 := 0;
+  fillchar(FidoTotalPtr^, 5250, 0);
+  findfirst(NodeArea+'*.*', 32, SearchRec(ConfBuf9View));               { Start the directory search. }
+  if DosStatus=3 then begin
+    MakeDirectories(NodeArea);
+  end;
+  LastKey := 0;
+  RunNodeList(NodeArea, FidoNum2);
+  if LastKey<>27 then begin
+    ImpoFlag7Text := StripBackslash(fexpand(NodeArea));
+    findfirst(ImpoFlag7Text+'.*', 16, SearchRec(ConfBuf9View));
+    while (DosStatus=0) and (LastKey=0) and (NodeFlag7<250) do begin
+      FileNum19 := pos('.', FidoFlag27Text);
+      if (FileNum19<>0) and ((FidoFlag27Buffer[FileNum19 + 1]) in [48..57, 65..70]) and ((FidoFlag27Buffer[FileNum19 +
+  2]) in [48..57,
+65..70]) and ((FidoFlag27Buffer[FileNum19 + 3]) in [48..57, 65..70]) then begin
+        RunNodeList(AddBackslash(copy(ImpoFlag7Text, 1, (ImpoFlag7 - FileNum19) + 1)+FidoFlag27Text), word(HexToLong(copy(
+  FidoFlag27Text,
+FileNum19 + 1, 3))));
+      end;
+      findnext(SearchRec(ConfBuf9View));
+      if KeyReady<>0 then begin
+        LastKey := ReadKeyCode;
+      end;
     end;
   end;
-  if (FidoFlag7Value>1) then
-  begin
-    for ConfNum7Word := 1 to (FidoFlag7Value - 1) do
-    begin
-      for ConfNum8Word := (ConfNum7Word + 1) to FidoFlag7Value do
-      begin
-        if (HexWord(PDataView(FidoLongPtr)^.Buf6[ConfNum7Index].f)+HexWord(PDataView(FidoLongPtr)^.Buf9[ConfNum7Index].f)+
-  HexWord(PDataView(
-  FidoLongPtr)^.Buf11[ConfNum7Index].f)+HexWord(PDataView(FidoLongPtr)^.Buf13[ConfNum7Index].f)>HexWord(PDataView(
-  FidoLongPtr)^.Buf6[ConfNum8Index].f)+
-  HexWord(PDataView(FidoLongPtr)^.Buf9[ConfNum8Index].f)+HexWord(PDataView(FidoLongPtr)^.Buf11[ConfNum8Index].f)+HexWord(
-  PDataView(
-  FidoLongPtr)^.Buf13[ConfNum8Index].f)) then
-        begin
-          Temp14 := PDataView(FidoLongPtr)^.Buf7[ConfNum7Index];
-          PDataView(FidoLongPtr)^.Buf7[ConfNum7Index] := PDataView(FidoLongPtr)^.Buf7[ConfNum8Index];
-          PDataView(FidoLongPtr)^.Buf7[ConfNum8Index] := Temp14;
+  if NodeFlag7>1 then begin
+    for FileNum19 := 1 to word(NodeFlag7) - 1 do begin
+      for SetuNum5 := FileNum19 + 1 to NodeFlag7 do begin
+        if HexWord(PWordAt0(FidoTotal)^[FileNum19].v)+HexWord(PWordAt2(FidoTotal)^.v[FileNum19].v)+HexWord(
+PWordAt4(FidoTotal)^.v[FileNum19].v)+HexWord(PWordAt6(FidoTotal)^.v[FileNum19].v)>HexWord(PWordAt0(
+FidoTotal)^[SetuNum5].v)+HexWord(PWordAt2(FidoTotal)^.v[SetuNum5].v)+HexWord(PWordAt4(FidoTotal)^.v[SetuNum5].v)+
+HexWord(PWordAt6(FidoTotal)^.v[SetuNum5].v) then begin
+          Temp3 := PField(FidoTotal)^[FileNum19];
+          PField(FidoTotal)^[FileNum19] := PField(FidoTotal)^[SetuNum5];
+          PField(FidoTotal)^[SetuNum5] := Temp3;
         end;
       end;
     end;
-    for ConfNum7Word := 1 to (FidoFlag7Value - 1) do
-    begin
-      for ConfNum8Word := (ConfNum7Word + 1) to FidoFlag7Value do
-      begin
-        if ((PDataView(FidoLongPtr)^.Buf20[ConfNum7Index].f=2) and (PDataView(FidoLongPtr)^.Buf20[ConfNum8Index].f<>2))
-  then
-        begin
-          Temp14 := PDataView(FidoLongPtr)^.Buf7[ConfNum7Index];
-          PDataView(FidoLongPtr)^.Buf7[ConfNum7Index] := PDataView(FidoLongPtr)^.Buf7[ConfNum8Index];
-          PDataView(FidoLongPtr)^.Buf7[ConfNum8Index] := Temp14;
+    for FileNum19 := 1 to word(NodeFlag7) - 1 do begin
+      for SetuNum5 := FileNum19 + 1 to NodeFlag7 do begin
+        if ((POctetAt19(FidoTotal)^.v[FileNum19].v)=2) and ((POctetAt19(FidoTotal)^.v[SetuNum5].v)<>2) then begin
+          Temp3 := PField(FidoTotal)^[FileNum19];
+          PField(FidoTotal)^[FileNum19] := PField(FidoTotal)^[SetuNum5];
+          PField(FidoTotal)^[SetuNum5] := Temp3;
         end;
       end;
     end;
   end;
-  if (Arg<>0) then
-  begin
+  if Arg<>0 then begin
     CloseWindow;
     DrawNodeList(0);
   end;
 end;
 { Run node list. }
-function RunNodeList3(var Arg2; var Arg3; var Arg4; var Arg5; var Arg6; Arg7: byte; Arg8: string; Arg: integer): boolean;
-var Val17: byte;
-  Temp19: TDataView absolute Arg8;
+function RunNodeList3(var Arg; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte; Arg7: string; Arg8: word): byte;
+var
+  Val20: byte;
+  Val21: byte absolute Val20;
   { Save the screen for the dialogue. }
-  procedure NodeListAssignFileError(Val15: byte);
-  var Temp20: TStr80;
-    Temp21: string absolute Temp20;
-    Val18: byte absolute Temp20;
-    Val19: byte;
-    Val20: byte;
-    Val21: byte;
-    Val22: byte;
+  procedure NodeListAssignFileError(Val7: byte);
+  var
+    Buf203: array[1..82] of byte;
+    Val22: byte absolute Buf203;
+    Temp9: TStr80 absolute Buf203;
     Val23: byte;
+    Val24: byte absolute Val23;
+    Val10: byte;
+    Val11: byte absolute Val10;
+    Val25: byte;
+    Val26: byte absolute Val25;
+    Val27: byte;
+    Val28: byte absolute Val27;
+    Val29: byte;
+    Val30: byte absolute Val29;
   begin
-    FidoFlag9Value := 0;
-    ConfFlag47Value := ConfFlag46Value;
-    LastKeyIndex := 0;
-    NodeNum2Flag := FormatTermUtil2(NodeFlag9View, Arg);
-    TStr80(Arg5) := NodeFlag9Text;
-    ConfFlag48Value := Val11;
-    Val11 := 192;
-    Val19 := 1;
-    Val20 := 0;
+    FidoFlag8 := 0;
+    UserFlag46 := FidoFlag13;
+    LastKey := 0;
+    FileFlag34 := FormatTermUtil2(NodeFlag11View, Arg8);
+    TStr80(Arg4) := NodeFlag11View;
+    PhonFlag40 := Slot27;
+    Slot27 := 192;
+    Val24 := 1;
+    Val11 := 0;
     repeat
-      Temp20 := TermUtilFindFile2(Val19);
-      if (Val18<>0) then
-      begin
-        assign(DialBuf39File, Temp21);
-        {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-        reset(DialBuf39File);
-        UINum17Index := ioresult;
-        if (UINum17Index=0) then
-        begin
-          OpenWindow(10, 3, 70, 7, HelpFlag2Value, HelpFlag3Value, 2, 0, 0, '');
-          WriteAt(2, 1, Temp21);
-          WriteAt(2, 2, 'Searching for: '+NodeFlag9Text);
-          FileFlag16Value := 0;
-          HostNum2Count := 0;
-          LastKeyIndex := 0;
-          Val20 := 0;
-          LastKeyIndex := 0;
-          Val23 := 0;
-  {$I+}        while ((not eof(DialBuf39File)) and ((LastKeyIndex<>27) and (Val20=0))) do{$I-}
-          begin
-            FormatTermUtilHost(0);
-            Val22 := NodeNumValue;
-            if (((HostNum2Count mod 100)=0) or (Val22<>Val23)) then
-            begin
-              if (KeyReady<>0) then
-                LastKeyIndex := ReadKeyCode;
-              if (NodeNumValue<>0) then
-                WriteAt(2, 3, 'Point list   ('+LongStr(HostNum2Count)+')')
-              else
-                WriteAt(2, 3, 'Raw nodelist ('+LongStr(HostNum2Count)+')');
-              Val23 := Val22;
+      Temp9 := TermUtilFindFile2(Val24);
+      if Val22<>0 then begin
+        assign(FidoStream, Temp9);
+        {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+        reset(FidoStream);
+        FidoNum3 := ioresult;
+        if FidoNum3=0 then begin
+          OpenWindow(10, 3, 70, 7, InfoFlag14, InfoFlag15, 2, 0, 0, '');
+          WriteAt(2, 1, Temp9);
+          WriteAt(2, 2, 'Searching for: '+NodeFlag11View);
+          UIFlag45 := 0;
+          CallTotal3 := 0;
+          LastKey := 0;
+          Val11 := 0;
+          LastKey := 0;
+          Val30 := 0;
+          {$I+}while ((byte(eof(FidoStream)))=0) and (LastKey<>27) and (Val11=0) do begin{$I-}
+            {$I+}FormatTermUtilHost(0); {$I-}
+            Val28 := UtilFlag4;
+            if ((CallTotal3 mod 100)=0) or (Val28<>Val30) then begin
+              if KeyReady<>0 then begin
+                LastKey := ReadKeyCode;
+              end;
+              if UtilFlag4<>0 then begin
+                WriteAt(2, 3, 'Point list   ('+LongStr(CallTotal3)+')');
+              end else begin
+                WriteAt(2, 3, 'Raw nodelist ('+LongStr(CallTotal3)+')');
+              end;
+              Val30 := Val28;
             end;
-            if (FileFlag15Value<>0) then
-            begin
-              if (NodeNum2Value<>0) then
-              begin
-                if ((FileFlag15Value<>0) and GetTermUtil5) then
-                  Val20 := 1;
-              end
-              else
-              begin
-                if (pos(NodeFlag9Text, UpperString(FileFlag15Text))<>0) then
-                begin
-                  TStr80(Arg5) := UtilBuf7Text+':'+UtilBuf8Text+'/'+NodeBufText;
-                  if (UtilBuf9Text<>'0') then
-                    TStr80(Arg5) := string(Arg5)+'.'+UtilBuf9Text;
-                  Val20 := 1;
+            if ImpoFlag7<>0 then begin
+              if FileFlag34<>0 then begin
+                if (ImpoFlag7<>0) and (GetTermUtil5<>0) then begin
+                  Val11 := 1;
+                end;
+              end else begin
+                if (pos(NodeFlag11View, UpperString(ImpoFlag7Text)))<>0 then begin
+                  TStr80(Arg4) := UtilArea2+':'+UtilArea3+'/'+UtilArea4;
+                  if UtilArea5<>'0' then begin
+                    TStr80(Arg4) := string(Arg4)+'.'+UtilArea5;
+                  end;
+                  Val11 := 1;
                 end;
               end;
-              if ((Val20<>0) and (Val15<>0)) then
-              begin
-                if (NodeNumValue<>0) then
-                  WriteAt(2, 3, 'Point list   ('+LongStr(HostNum2Count)+')')
-                else
-                  WriteAt(2, 3, 'Raw nodelist ('+LongStr(HostNum2Count)+')');
-                ConfFlag20Value := 89;
-                ConfFlag21Value := 78;
-                ConfFlag22Value := 65;
-                ConfNum7Index := ShowDialogs2(copy(string(Arg5)+', '+copy(ReplaceChars(StrUtilCopyText4(FileFlag15Text,
-  5), [95], 32), 1, 35)+', '+copy(
-  ReplaceChars(StrUtilCopyText4(FileFlag15Text, 3), [95], 32), 1, 30), 1, (ScreenColsValue - 10)), 'Yes', 'No', 'Abort',
-  3, 1);
-                case ConfNum7Index of
-                  1:
-                    LastKeyIndex := 13;
-                  2:
-                    Val20 := 0;
-                  3:
-                    LastKeyIndex := 27;
+              if (Val11<>0) and (Val7<>0) then begin
+                if UtilFlag4<>0 then begin
+                  WriteAt(2, 3, 'Point list   ('+LongStr(CallTotal3)+')');
+                end else begin
+                  WriteAt(2, 3, 'Raw nodelist ('+LongStr(CallTotal3)+')');
                 end;
-              end;
-            end;
-          end;
-          close(DialBuf39File);
-          UINum17Index := ioresult;
-          CloseWindow;
-          if (Val20<>0) then
-          begin
-            for ConfNum7Index := 1 to 5 do
-            begin
-              ConfNum8Index := 8;
-              while (StrUtilCopyText4(FileFlag15Text, ConfNum8Value)<>'') do
-              begin
-                if (UpperString(StrUtilCopyText4(FileFlag15Text, ConfNum8Value))=PString(
-  @UserBuf40Buffer2[ConfNum7Index].f)^) then
-                  TStr80(Arg2) := PString(@UserBuf41Buffer2[ConfNum7Index].f)^;
-                inc(ConfNum8Index);
-              end;
-            end;
-            NodeFlag9View := copy(ReplaceChars(StrUtilCopyText4(FileFlag15Text, 3), [95], 32), 1, 30);
-            FidoBuf9View := copy(ReplaceChars(StrUtilCopyText4(FileFlag15Text, 5), [95], 32), 1, 35);
-            FidoBuf12View := copy(ReplaceChars(StrUtilCopyText4(FileFlag15Text, 6), [95], 32), 1, 25);
-            if TermUtilFindText3(FidoBuf12Text, Val21) then
-            begin
-              if (StarFlag21Value<>0) then
-                PDataView(PhonBuf9Ptr)^.Val4 := InfoFlag107Value;
-              FileFlag15Text := PString(@ModeBuf15Buffer[InfoFlag107Value].f)^;
-              delete(FidoBuf12Text, 1, UserBuf38Buffer[Val21].f);
-              FidoBuf12View := PString(@UserBuf39Buffer[Val21].f)^+FidoBuf12Text;
-              if (StarFlag21Value<>0) then
-                PDataView(PhonBuf9Ptr)^.Temp := FidoBuf12Text;
-            end
-            else
-            begin
-              if (StarFlag21Value<>0) then
-                PDataView(PhonBuf9Ptr)^.Val4 := 6;
-              FileFlag15Text := ModeBuf16Text;
-            end;
-            if ((Temp19.Val<>0) or (LastKeyIndex=13)) then
-            begin
-              TermUtilClearBuffer2(string(Arg5), FidoNum8Value);
-              byte(Arg4) := 0;
-              if TermUtilAssignFile(UserBuf39Text) then
-              begin
-                InfoFlag169Value := 0;
-  {$I+}              while ((not eof(DialBuf39File)) and (InfoFlag169Value=0)) do{$I-}
-                begin
-                  {$I+}readln(DialBuf39File, InfoFlag170View); {$I-}
-                  if ((InfoFlag170Value<>0) and ((not (ImpoFlag6Value in [37, 59])) and GetTermUtil7(WordAt(
-  InfoFlag170Text, 1), FidoNum8View))) then
-                  begin
-                    InfoFlag169Value := 1;
-                    TStr80(Arg4) := copy(WordAt(InfoFlag170Text, 2), 1, 25);
-                    FidoFlag9View := copy(WordAt(InfoFlag170Text, 3), 1, 8);
+                ConfFlag15 := 89;
+                ConfFlag16 := 78;
+                ConfFlag17 := 65;
+                FileNum19 := ShowDialogs2(copy(string(Arg4)+', '+copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 5),
+  [95], 32), 1, 35)+', '+
+copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 3), [95], 32), 1, 30), 1, ScreenCols - 10), 'Yes', 'No', 'Abort', 3, 1);
+                case FileNum19 of
+                  1: begin
+                    LastKey := 13;
+                  end;
+                  2: begin
+                    Val11 := 0;
+                  end;
+                  3: begin
+                    LastKey := 27;
                   end;
                 end;
-                close(DialBuf39File);
-                UINum17Index := ioresult;
               end;
-              RunNodeList3 := true;
-              if (Val17<>0) then
-                TStr80(Arg3) := FileFlag15Text+FidoBuf12Text
-              else
-                TStr80(Arg3) := FidoBuf12Text;
             end;
           end;
-        end
-        else
-          ShowErrorMessage('Error opening nodelist: '+Temp21, 1);
+          close(FidoStream);
+          FidoNum3 := ioresult;
+          CloseWindow;
+          if Val11<>0 then begin
+            for FileNum19 := 1 to 5 do begin
+              SetuNum5 := 8;
+              while StrUtilCopyText4(ImpoFlag7Text, SetuNum5Value)<>'' do begin
+                if UpperString(StrUtilCopyText4(ImpoFlag7Text, SetuNum5Value))=UserBuf16Buffer[FileNum19] then begin
+                  TStr80(Arg) := UserBuf17Buffer[FileNum19];
+                end;
+                inc(SetuNum5);
+              end;
+            end;
+            NodeFlag11View := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 3), [95], 32), 1, 30);
+            FidoArea3 := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 5), [95], 32), 1, 35);
+            NodeArea2 := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 6), [95], 32), 1, 25);
+            if TermUtilFindText4(NodeArea2, Val26)<>0 then begin
+              if FidoFlag26<>0 then begin
+                POctetAt77(DialTotal)^.v := UserFlag34;
+              end;
+              ImpoFlag7Text := DialArea29Buffer[UserFlag34];
+              delete(NodeArea2, 1, Slot110[Val26].v);
+              NodeArea2 := UserArea16Buffer[Val26]+NodeArea2;
+              if FidoFlag26<>0 then begin
+                PText24At33(DialTotal)^.v := NodeArea2;
+              end;
+            end else begin
+              if FidoFlag26<>0 then begin
+                POctetAt77(DialTotal)^.v := 6;
+              end;
+              ImpoFlag7Text := InfoBuf7View;
+            end;
+            if ((TOctetView5(Arg7).v)<>0) or (LastKey=13) then begin
+              TermUtilClearBuffer2(string(Arg4), FidoFlag28);
+              byte(Arg3) := 0;
+              if TermUtilAssignFile(UserArea16)<>0 then begin
+                FidoFlag23 := 0;
+                {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) do begin{$I-}
+                  {$I+}readln(FidoStream, InfoFlag90View); {$I-}
+                  if (InfoFlag90<>0) and (not (ImpoFlag13 in [37, 59])) and ((GetTermUtil10(WordAt(InfoFlag90View, 1),
+FidoFlag28View))<>0) then begin
+                    FidoFlag23 := 1;
+                    TStr80(Arg3) := copy(WordAt(InfoFlag90View, 2), 1, 25);
+                    FidoFlag8View := copy(WordAt(InfoFlag90View, 3), 1, 8);
+                  end;
+                end;
+                close(FidoStream);
+                FidoNum3 := ioresult;
+              end;
+              RunNodeList3 := 1;
+              if Val21<>0 then begin
+                TStr80(Arg2) := ImpoFlag7Text+NodeArea2;
+              end else begin
+                TStr80(Arg2) := NodeArea2;
+              end;
+            end;
+          end;
+        end else begin
+          ShowErrorMessage('Error opening nodelist: '+Temp9, 1);
+        end;
       end;
-      inc(Val19);
-    until ((Val20<>0) or ((Val19>3) or (LastKeyIndex=27)));
-    if ((LastKeyIndex<>27) and (Val20=0)) then
+      inc(Val24);
+    until (Val11<>0) or (Val24>3) or (LastKey=27);
+    if (LastKey<>27) and (Val11=0) then begin
       ShowErrorMessage('Could not find system', 1);
-    LastKeyIndex := 0;
-    Val11 := ConfFlag48Value;
+    end;
+    LastKey := 0;
+    Slot27 := PhonFlag40;
   end;
 begin
-  RunNodeList3 := false;
-  FidoFlag8Value := 0;
-  byte(Arg2) := 0;
-  Val17 := 1;
-  if ((Temp19.Val<>0) and (Temp19.Val2=255)) then
-  begin
-    Val17 := 0;
-    delete(Arg8, 1, 1);
+  RunNodeList3 := 0;
+  FidoFlag7 := 0;
+  byte(Arg) := 0;
+  Val21 := 1;
+  if ((TOctetView5(Arg7).v)<>0) and ((TOctetView6(Arg7).v)=255) then begin
+    Val21 := 0;
+    delete(Arg7, 1, 1);
   end;
-  if (Temp19.Val=0) then
-  begin
-    ConfNum7Index := 1;
-    if (FidoFlag7Value=0) then
-      ConfNum7Index := 2;
-    ConfFlag48Value := ShowDialogs2(' Destination ', 'Outbound', 'Nodelist', 'Manual', 4, ConfNum7Value);
-  end
-  else
-  begin
-    NodeFlag9View := Arg8;
+  if (TOctetView5(Arg7).v)=0 then begin
+    FileNum19 := 1;
+    if NodeFlag7=0 then begin
+      FileNum19 := 2;
+    end;
+    PhonFlag40 := ShowDialogs2(' Destination ', 'Outbound', 'Nodelist', 'Manual', 4, FileNum19Value);
+  end else begin
+    NodeFlag11View := Arg7;
     NodeListAssignFileError(0);
-    ConfFlag48Value := 4;
+    PhonFlag40 := 4;
   end;
-  case ConfFlag48Value of
-    1:
-    begin
-      if (FidoFlag7Value>0) then
-      begin
-        ConfFlag48Value := ShowNodeList;
-        if (ConfFlag48Value<>0) then
-        begin
-          if (PString(@PDataView(FidoLongPtr)^.Buf14[ConfFlag48Value].f)^<>'MAN') then
-          begin
-            Arg := PDataView(FidoLongPtr)^.Buf6[ConfFlag48Value].f;
-            NodeFlag9View := FormatTermUtil3(PDataView(FidoLongPtr)^.Buf4[ConfFlag48Value].f);
+  case PhonFlag40 of
+    1: begin
+      if NodeFlag7>0 then begin
+        PhonFlag40 := ShowNodeList;
+        if PhonFlag40<>0 then begin
+          if PText20At8(FidoTotal)^.v[PhonFlag40]<>'MAN' then begin
+            Arg8 := PWordAt0(FidoTotal)^[PhonFlag40].v;
+            NodeFlag11View := FormatTermUtil3(PFieldAt0(FidoTotal)^[PhonFlag40].v);
             NodeListAssignFileError(1);
-          end
-          else
-            FidoFlag8Value := 1;
+          end else begin
+            FidoFlag7 := 1;
+          end;
         end;
-      end
-      else
+      end else begin
         ShowErrorMessage('Nothing in outbound', 1);
+      end;
     end;
-    2:
-    begin
-      HelpFlagValue := 1;
-      ConfNum8Index := ShowTermUtil2(FidoBuf8Value, 'Node or searchstring', 25, AllCharsView);
-      NodeFlag9View := FidoBuf8Text;
-      HelpFlagValue := 0;
-      if ((ConfNum8Index<>27) and (NodeFlag9Value<>0)) then
+    2: begin
+      UserFlag := 1;
+      SetuNum5 := ShowTermUtil2(FidoArea, 'Node or searchstring', 25, AllCharsView);
+      NodeFlag11View := FidoArea;
+      UserFlag := 0;
+      if (SetuNum5<>27) and (NodeFlag11<>0) then begin
         NodeListAssignFileError(1);
+      end;
     end;
-    3:
-    begin
-      if (Arg7<>0) then
-      begin
-        NodeBufValue := 0;
-        byte(Arg4) := 0;
-        ConfNum8Index := ShowTermUtil2(NodeBuf2Value, 'Number or Phone entry (P+num, P12,P14)', 40, AllCharsView);
-        NodeFlag9View := NodeBuf2Text;
-        if ((ConfNum8Index<>27) and (NodeFlag9Value<>0)) then
-        begin
-          if (DialFlag15Value=7) then
-          begin
-            FidoFlag8Value := 1;
-            case NodeBuf3Value of
-              80, 112:
-              begin
-                if (StarFlag21Value=0) then
-                  PhoneIOReadBlockPhonebook;
-                ConfNum7Index := StrUtilParseNumber(copy(NodeFlag9Text, 2, 255));
-                if ((ConfNum7Word>=1) and (longint(ConfNum7Word)<=PhonNum6Index)) then
-                begin
-                  TStr80(Arg3) := PString(@ModeBuf15Buffer[PDataView(PhonBuf9Buffer[ConfNum7Index])^.Val4].f)^+PDataView(
-  PhonBuf9Buffer[ConfNum7Index])^.Temp2;
-                  TStr80(Arg4) := PDataView(PhonBuf9Buffer[ConfNum7Index])^.Temp3;
-                  RunNodeList3 := true;
-                end
-                else
-                  ShowErrorMessage('Not in phonebook', 1);
+    3: begin
+      if Arg6<>0 then begin
+        UtilArea4Value := 0;
+        byte(Arg3) := 0;
+        SetuNum5 := ShowTermUtil2(NodeFlag8, 'Number or Phone entry (P+num, P12,P14)', 40, AllCharsView);
+        NodeFlag11View := NodeFlag8Text;
+        if (SetuNum5<>27) and (NodeFlag11<>0) then begin
+          if StarFlag16=7 then begin
+            FidoFlag7 := 1;
+            if NodeFlag12 in [80, 112] then begin
+              if FidoFlag26=0 then begin
+                PhoneIOReadBlockPhonebook;
               end;
-            else
-              TStr80(Arg3) := PString(@ModeBuf15Buffer[InfoFlag107Value].f)^+NodeFlag9Text;
-              RunNodeList3 := true;
+              FileNum19 := LeadingNumber(copy(NodeFlag11View, 2, 255));
+              if (FileNum19>=1) and (FileNum19<=PhonPosn) then begin
+                TStr80(Arg2) := DialArea29Buffer[POctetAt77(DialTotalBuffer[FileNum19])^.v]+PText255At33(
+  DialTotalBuffer[FileNum19])^.v;
+                TStr80(Arg3) := copy(PText255At78(DialTotalBuffer[FileNum19])^.v, 1, 8);
+                if ShowTermUtil2(Arg3, 'Password', 10, AllCharsView)=13 then begin
+                  RunNodeList3 := 1;
+                end;
+              end else begin
+                ShowErrorMessage('Not in phonebook', 1);
+              end;
+            end else begin
+              TStr80(Arg2) := DialArea29Buffer[UserFlag34]+NodeFlag11View;
+              RunNodeList3 := 1;
             end;
-          end
-          else
+          end else begin
             ShowDialogsConfiguration;
+          end;
         end;
-      end
-      else
-      begin
-        if (DialFlag15Value=7) then
-        begin
-          FidoFlag8Value := 1;
-          RunNodeList3 := true;
-        end
-        else
+      end else begin
+        if StarFlag16=7 then begin
+          FidoFlag7 := 1;
+          RunNodeList3 := 1;
+        end else begin
           ShowDialogsConfiguration;
+        end;
       end;
     end;
   end;

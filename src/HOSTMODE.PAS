@@ -1,1633 +1,1655 @@
 { Host sessions and remote commands. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit HostMode;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function UpperHostModeFax: boolean;
+uses TTypes;
+function UpperHostModeFax: byte;
 procedure RunHostMode;
 implementation
-uses EmsProbe, TermMain, TermHelp, Dialogs, TermUI, AnsiAttr, FaxRecv, TermUtil, NumFmt, XferWin, ApAbsPcl, ApCom,
-  FileUtil, WinPick, KeyInput, TaskEnv, Windows, MenuFmt, StrUtil, OpCrt;
-type
-  NlB=function(Arg: longint): byte;
-  TReadProc=procedure(Arg: longint; var Arg2);
-  TBlock10=record case byte of 0: (f: byte); 1: (x: array[1..10] of byte) end;
-  TBlock11=record case byte of 0: (f: byte); 1: (x: array[1..11] of byte) end;
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock2=record case byte of 0: (f: byte); 1: (x: array[1..2] of byte) end;
-  TBlock22=record case byte of 0: (f: char); 1: (x: array[1..2] of byte) end;
-  TBlock31=record case byte of 0: (f: byte); 1: (x: array[1..31] of byte) end;
-  TBlock4=record case byte of 0: (f: byte); 1: (x: array[1..4] of byte) end;
-  TBlock54=record case byte of 0: (f: byte); 1: (x: array[1..54] of byte) end;
-  TBlock80=record case byte of 0: (f: byte); 1: (x: array[1..80] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  TVariantFieldRec=record case word of 0: (Temp: TStr46);
-    1: (Temp2: TStr47);
-    2: (Buf2: array[1..48] of byte);
-    3: (Filler: array[1..1] of byte; Val: byte) end;
-  TVariantFieldRec2=record case word of 0: (Temp3: TByteArray43);
-    1: (Buf3: array[1..44] of byte);
-    2: (Filler2: array[1..21] of byte; Val2: byte);
-    3: (Filler3: array[1..30] of byte; Temp4: TStr13) end;
-  TVariantFieldRec3=record case word of 0: (Val3: byte);
-    1: (Buf4: array[1..4] of byte);
-    2: (Filler4: array[1..1] of byte; Val4: byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, TermUI, RegInfo, TermUtil, AnsiAttr, FaxRecv,
+  FaxSetup, FaxClass, TermEng, TermEmul, CpuProbe, NumFmt, XferWin, FileUtil, ApAbsPcl, ApCom, WinPick, KeyInput, TaskEnv,
+  Windows, MenuFmt, StrUtil, OpCrt;
 var
-  UILong2View: NlB absolute UILong2;
-  RegFLongView: TReadProc absolute RegFLong;
-  WeekdayNamesBuffer: array[0..6551] of TBlock10 absolute WeekdayNames;
-  CpuNamesBuffer: array[0..5955] of TBlock11 absolute CpuNames;
-  UserBuf24Buffer: array[0..343] of TBlock190 absolute UserBuf24;
-  UserNum2Buffer: array[0..343] of TBlock190 absolute UserNum2;
-  UserFlag13Buffer: array[0..343] of TBlock190 absolute UserFlag13;
-  UserFlag14Buffer: array[0..343] of TBlock190 absolute UserFlag14;
-  UserFlag15Buffer: array[0..343] of TBlock190 absolute UserFlag15;
-  UserBuf29Buffer: array[0..343] of TBlock190 absolute UserBuf29;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  BusySpinnerBuffer: array[0..65519] of char absolute BusySpinner;
-  ProtFlag20Buffer: array[0..32759] of TBlock2 absolute ProtFlag20;
-  ProtFlag21Buffer: array[0..32759] of TBlock2 absolute ProtFlag21;
-  ProtFlag21Buffer2: array[0..32759] of TBlock22 absolute ProtFlag21;
-  ModeBuf15Buffer: array[0..2112] of TBlock31 absolute ModeBuf15;
-  MonthAbbrevBuffer: array[0..16379] of TBlock4 absolute MonthAbbrev;
-  UserBuf18Buffer: array[0..1212] of TBlock54 absolute UserBuf18;
-  UserBuf20Buffer: array[0..1212] of TBlock54 absolute UserBuf20;
-  InfoBuf212Buffer: array[0..818] of TBlock80 absolute InfoBuf212;
-  InfoBuf212Buffer2: array[0..818] of TStr79 absolute InfoBuf212;
-  HostNumValue: byte absolute HostNum;
-  XferNumValue: byte absolute XferNum;
-  LastKeyValue: byte absolute LastKey;
-  StarFlag5Value: byte absolute StarFlag5;
-  HostLongValue: byte absolute HostLong;
-  HostBuf3Value: byte absolute HostBuf3;
-  UINum16Value: byte absolute UINum16;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  DialFlag15Value: byte absolute DialFlag15;
-  InfoFlag6Value: byte absolute InfoFlag6;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  InfoFlag10Value: byte absolute InfoFlag10;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  SetuFlag23Value: byte absolute SetuFlag23;
-  SetuFlag24Value: byte absolute SetuFlag24;
-  ModeFlag4Value: byte absolute ModeFlag4;
-  ConfFlag43Value: byte absolute ConfFlag43;
-  HostFlagValue: byte absolute HostFlag;
-  UserBuf14Value: byte absolute UserBuf14;
-  InfoFlag98Value: byte absolute InfoFlag98;
-  UserFlag3Value: byte absolute UserFlag3;
-  InfoFlag99Value: byte absolute InfoFlag99;
-  HelpBuf8Value: byte absolute HelpBuf8;
-  DialFlag33Value: byte absolute DialFlag33;
-  ConfNum7Value: byte absolute ConfNum7;
-  ConfNum8Value: byte absolute ConfNum8;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  HostNum2Value: byte absolute HostNum2;
-  DialFlag34Value: byte absolute DialFlag34;
-  RegFFlag2Value: byte absolute RegFFlag2;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  IrqPFlag2Value: byte absolute IrqPFlag2;
-  NodeNum2Value: byte absolute NodeNum2;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  UIFlag44Value: byte absolute UIFlag44;
-  InfoBuf213Value: byte absolute InfoBuf213;
-  InfoFlag170Value: byte absolute InfoFlag170;
-  HostBuf5Value: byte absolute HostBuf5;
-  HostBuf6Value: byte absolute HostBuf6;
-  FidoBuf9Value: byte absolute FidoBuf9;
-  FidoBuf12Value: byte absolute FidoBuf12;
-  UIFlag45Value: byte absolute UIFlag45;
-  KeysFlag21Value: byte absolute KeysFlag21;
-  HostFlag2Value: byte absolute HostFlag2;
-  ConfFlag54Value: byte absolute ConfFlag54;
-  ConfFlag55Value: byte absolute ConfFlag55;
-  ConfFlag56Value: byte absolute ConfFlag56;
-  MainFlag18Value: byte absolute MainFlag18;
-  ConfFlag5Ch: char absolute ConfFlag5;
-  ConfFlag6Ch: char absolute ConfFlag6;
-  RegFFlag2Ch: char absolute RegFFlag2;
-  ConfFlag57Ch: char absolute ConfFlag57;
-  DialBuf39View: file absolute DialBuf39;
-  ConfBuf10View: file absolute ConfBuf10;
-  UINum14View: shortint absolute UINum14;
-  FileNum3Index: integer absolute FileNum3;
-  LastKeyIndex: integer absolute LastKey;
-  SwapBytesIndex: integer absolute SwapBytes;
-  DialNum3Index: integer absolute DialNum3;
-  CpuPNumIndex: integer absolute CpuPNum;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UINum17Index: integer absolute UINum17;
-  HostNum2Index: integer absolute HostNum2;
-  HostNum3Index: integer absolute HostNum3;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  SwapBytesCount: longint absolute SwapBytes;
-  HostLongCount: longint absolute HostLong;
-  FidoLong3Count: longint absolute FidoLong3;
-  InfoLong5Count: longint absolute InfoLong5;
-  HostNum2Count: longint absolute HostNum2;
-  PhonLong17Count: longint absolute PhonLong17;
-  DialLongCount: longint absolute DialLong;
-  HostLong2Count: longint absolute HostLong2;
-  DialLong2Count: longint absolute DialLong2;
-  HelpLong2Count: longint absolute HelpLong2;
-  ConfLong2Count: longint absolute ConfLong2;
-  HostFlagFlag: boolean absolute HostFlag;
-  SwapBytesPtr: pointer absolute SwapBytes;
-  HostLongPtr: pointer absolute HostLong;
-  FidoLong3Ptr: pointer absolute FidoLong3;
-  BlankFieldText: string absolute BlankField;
-  HostBuf4View: TStr30 absolute HostBuf4;
-  StarFlag6Text: string absolute StarFlag6;
-  DialFlag22Text: string absolute DialFlag22;
-  ModeBuf17Text: string absolute ModeBuf17;
-  ModeBuf23Text: string absolute ModeBuf23;
-  ModeBuf24Text: string absolute ModeBuf24;
-  ModeBuf25Text: string absolute ModeBuf25;
-  ModeBuf26Text: string absolute ModeBuf26;
-  SetuBuf20Text: string absolute SetuBuf20;
-  InfoFlag71Text: string absolute InfoFlag71;
-  InfoBuf213View: TStr79 absolute InfoBuf213;
-  InfoFlag170View: TStr79 absolute InfoFlag170;
-  HostBuf5View: TStr79 absolute HostBuf5;
-  HostBuf6View: TStr79 absolute HostBuf6;
-  FidoBuf9View: TStr79 absolute FidoBuf9;
-  HostBuf3View: TStr80 absolute HostBuf3;
-  UserBuf11Text: string absolute UserBuf11;
-  UserBuf12Text: string absolute UserBuf12;
-  UserBuf13Text: string absolute UserBuf13;
-  UserBuf14Text: string absolute UserBuf14;
-  UserBuf15Text: string absolute UserBuf15;
-  UserBuf16Text: string absolute UserBuf16;
-  UserBuf19Text: string absolute UserBuf19;
-  InfoBuf141Text: string absolute InfoBuf141;
-  InfoBuf143Text: string absolute InfoBuf143;
-  InfoBuf145Text: string absolute InfoBuf145;
-  HostBuf4Text: string absolute HostBuf4;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  InfoBuf213Text: string absolute InfoBuf213;
-  InfoFlag170Text: string absolute InfoFlag170;
-  HostBuf5Text: string absolute HostBuf5;
-  HostBuf6Text: string absolute HostBuf6;
-  FidoBuf9Text: string absolute FidoBuf9;
-  FidoBuf12Text: string absolute FidoBuf12;
-  FidoFlag14Text: string absolute FidoFlag14;
-  ProgBuf2Text: string absolute ProgBuf2;
-  DialBuf39File: text absolute DialBuf39;
-  LastKeyWord: word absolute LastKey;
-  SetuNum5Word: word absolute SetuNum5;
-  ModeNumWord: word absolute ModeNum;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  EmsiNum3Word: word absolute EmsiNum3;
-  HostNum3Word: word absolute HostNum3;
-  EmsiNum4Word: word absolute EmsiNum4;
-  EmsiNum5Word: word absolute EmsiNum5;
-  EmsiNum6Word: word absolute EmsiNum6;
-  EmsiNum3View: TByteArray12 absolute EmsiNum3;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
+  ConfFlagCount: longint absolute ConfFlag;
+  ConfFlagPtr: pointer absolute ConfFlag;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
+  WeekdayNamesBuffer: array[0..1] of TStr9 absolute WeekdayNames;
+  BusySpinnerBuffer: array[0..1] of byte absolute BusySpinner;
+  FaxRAddrValue: byte absolute FaxRAddr;
+  FaxRAddrCount: longint absolute FaxRAddr;
+  CpuPPosnValue: byte absolute CpuPPosn;
+  XferArea2Value: byte absolute XferArea2;
+  XferAddrCount: longint absolute XferAddr;
+  TaskFlagView: shortint absolute TaskFlag;
+  EngTotalPtr: pointer absolute EngTotal;
+  KeysFlag11Text: string absolute KeysFlag11;
+  DialFlag11View: TStr1 absolute DialFlag11;
+  DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
+  DialBuf3View: TStr20 absolute DialBuf3;
+  UtilFlag6View: TStr46 absolute UtilFlag6;
+  Slot17: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag30;
+  Slot18: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag31;
+  UserArea9Value: byte absolute UserArea9;
+  UserBuf2Text: string absolute UserBuf2;
+  UserBuf3Buffer: array[0..1] of TStr53 absolute UserBuf3;
+  InfoBuf9View: TStr50 absolute InfoBuf9;
+  Slot129: array[0..1] of record v: byte; f: array[1..53] of byte end absolute UserBuf4;
+  UserBuf4Buffer: array[0..1] of TStr53 absolute UserBuf4;
+  UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
+  Slot73: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf8;
+  UserBuf8Buffer: array[0..1] of TStr189 absolute UserBuf8;
+  Slot85: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserFlag25;
+  Slot86: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserFlag26;
+  Slot87: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserFlag27;
+  UserBuf10Buffer: array[0..1] of TStr189 absolute UserBuf10;
+  FidoStreamValue: byte absolute FidoStream;
+  FidoStreamView: file absolute FidoStream;
+  FileNum19Value: byte absolute FileNum19;
+  SetuNum5Value: byte absolute SetuNum5;
+  CallTotal3Value: byte absolute CallTotal3;
+  CallTotal3Word: word absolute CallTotal3;
+  EmsiNum2View: TByteArray12 absolute EmsiNum2;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIFlag45Text: string absolute UIFlag45;
+  Slot106: array[0..1] of record v: byte; f: array[1..79] of byte end absolute HostBuf3;
+  HostBuf3Buffer: array[0..1] of TStr79 absolute HostBuf3;
+  InfoArea191Value: byte absolute InfoArea191;
+  InfoFlag90View: TStr79 absolute InfoFlag90;
+  InfoArea192Value: byte absolute InfoArea192;
+  InfoArea193Value: byte absolute InfoArea193;
+  FidoArea3Value: byte absolute FidoArea3;
+  NodeArea2Value: byte absolute NodeArea2;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  FidoFlag27Text: string absolute FidoFlag27;
+  ProgFlagView: TStr80 absolute ProgFlag;
+  InfoAddrView: TCallBack absolute InfoAddr;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Fold the text to upper case. }
-function UpperHostModeFax: boolean;
+function UpperHostModeFax: byte;
 begin
-  UpperHostModeFax := false;
-  if ((UserFlag3Value<>0) and ((pos(TermUtilFindText(UserBuf16Text), UpperString(StarFlag6Text))<>0) or (pos('+FCON',
-  StarFlag6Text)<>0))) then
-  begin
-    TermUtilClearBuffer;
-    if (InfoFlag99Value<>0) then
-      RunFaxRecv
-    else
-      RunExternalProgram('', UserBuf19Text, 0, 0, 1);
-    UpperHostModeFax := true;
+  UpperHostModeFax := 0;
+  if (HostFlag5<>0) and (((pos(TermUtilFindText(UserBuf2Text), UpperString(KeysFlag11Text)))<>0) or (pos('+FCON',
+  KeysFlag11Text)<>0) or (
+pos('FAX', KeysFlag11Text)<>0) or (pos('CED', KeysFlag11Text)<>0)) then begin
+    TermEngClearBuffer;
+    if UserFlag12<>0 then begin
+      RunFaxRecv6(1);
+    end else begin
+      RunExternalProgram('', InfoBuf9View, 0, 0, 1);
+    end;
+    UpperHostModeFax := 1;
   end;
 end;
 { Call the host session. }
 procedure RunHostMode;
-var Val5: byte;
-  Val6: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Val5: byte;
+  Val6: byte absolute Val5;
   Val7: byte;
-  Val8: byte;
+  Val8: byte absolute Val7;
   Val9: byte;
-  Temp5: boolean absolute Val9;
-  Val10: byte;
-  Temp6: TVariantFieldRec;
-  Temp7: TStr46;
-  Temp8: string absolute Temp7;
+  Val10: byte absolute Val9;
   Val11: byte;
+  Val12: byte absolute Val11;
+  Buf190: array[1..46] of byte;
+  Val13: byte;
+  Val14: byte absolute Val13;
+  Val15: byte;
+  Temp: TStr46 absolute Val15;
+  Buf191: array[1..48] of byte;
+  Temp2: TStr46 absolute Buf191;
+  Val16: byte;
+  Val17: byte absolute Val16;
+  Val18: byte;
+  Val19: byte absolute Val18;
+  Val20: byte;
+  Val21: byte absolute Val20;
   { Set the host session. }
-  procedure SetHostMode;
+  procedure SetHostMode2;
   begin
-    if (Val9<>0) then
-      PutString(SwapBytesPtr, #12);
+    if Val10<>0 then begin
+      if Val21<>0 then begin
+        PutString(EngTotalPtr, #27'[2J');
+      end else begin
+        PutString(EngTotalPtr, #12);
+      end;
+    end;
     ClearWindow;
-    Val5 := 0;
-    InfoFlag169Value := 0;
+    RunTermEmul11(1, 1);
+    Val2 := 0;
+    FidoFlag23 := 0;
   end;
   { Scan the host session. }
-  procedure ScanHostMode;
+  procedure ScanHostMode2;
   begin
-    ScanWinPick;
-    if (Val9<>0) then
-    begin
-      while TermUtilCopyData(RegFFlag2Value) do
-      begin
+    ScanWinPick2;
+    if Val10<>0 then begin
+      while TermEngCopyData(HostFlag6)<>0 do begin
       end;
-      TermUtilClearBuffer;
+      TermEngClearBuffer;
     end;
   end;
   { Return the host session. }
-  function GetHostMode: boolean;
+  function GetHostMode2(Val22: string): string;
+  var
+    Buf192: array[1..80] of byte;
+    Val23: byte absolute Buf192;
+    Temp3: TStr79 absolute Buf192;
   begin
-    GetHostMode := ((KeyReady<>0) or (UILong2View(SwapBytesCount)<>0));
+    Val23 := 0;
+    if Val21<>0 then begin
+      if TermUtilFindFile(Val22+'.ANS')<>0 then begin
+        Temp3 := UtilFlag6View+Val22+'.ANS';
+      end else begin
+        if FileExists(Val22+'.ANS')<>0 then begin
+          Temp3 := Val22+'.ANS';
+        end;
+      end;
+    end;
+    if (Val21=0) or (Val23=0) then begin
+      if TermUtilFindFile(Val22+'.ASC')<>0 then begin
+        Temp3 := UtilFlag6View+Val22+'.ASC';
+      end else begin
+        if FileExists(Val22+'.ASC')<>0 then begin
+          Temp3 := Val22+'.ASC';
+        end;
+      end;
+    end;
+    GetHostMode2 := Temp3;
+  end;
+  { Return the host session. }
+  function GetHostMode: byte;
+  begin
+    GetHostMode := byte((KeyReady<>0) or (UIAddr3View(EngTotal)<>0));
   end;
   { Allow for the width of the current screen. }
-  function DrawHostMode(Val12: byte): integer;
+  function DrawHostMode(Val22: byte): word;
   begin
-    LastKeyIndex := 0;
-    while (LastKeyIndex=0) do
-    begin
-      if ((KeyReady=0) and ((Val9<>0) and (not GetApCom3(DialNum3Index, SwapBytesIndex)))) then
-      begin
-        if (InfoFlag98Value<>0) then
+    LastKey := 0;
+    while LastKey=0 do begin
+      if (KeyReady=0) and (Val10<>0) and (GetApCom3(EngTotal)=0) then begin
+        if UserFlag10<>0 then begin
           ShowTermUtilTransfer(3);
+        end;
         ReportDialogsCarrier2(0);
-        LastKeyIndex := 291;
+        LastKey := 291;
       end;
-      if (LastKeyIndex<>291) then
-      begin
-        if (KeyReady<>0) then
-        begin
-          LastKeyIndex := ReadKeyCode;
-          if (LastKeyIndex=292) then
-            ShellInDirectory(SetuBuf20Text)
-          else
-          begin
-            if (LastKeyIndex=277) then
-            begin
-              WriteColourAt((ScreenColsValue - 10), (ScreenRowsValue - 2), ConfFlag37Value, '         ');
-              MainFlag18Value := ConfFlag35Value;
-              SetHostMode;
+      if LastKey<>291 then begin
+        if KeyReady<>0 then begin
+          LastKey := ReadKeyCode;
+          if LastKey=292 then begin
+            ShellInDirectory(SetuArea3);
+          end else begin
+            if LastKey=277 then begin
+              WriteColourAt(ScreenCols - 10, ScreenRows - 2, FileFlag16, '         ');
+              UserFlag51 := SetuFlag33;
+              SetHostMode2;
               ShowTermUIScreen(1);
-              LastKeyIndex := 0;
-              while (LastKeyIndex<>277) do
-              begin
-                while (KeyReady<>0) do
-                begin
-                  LastKeyIndex := ReadKeyCode;
-                  if (LastKeyIndex<>277) then
-                    PositionTermUtil3(LastKeyValue);
+              LastKey := 0;
+              while LastKey<>277 do begin
+                while KeyReady<>0 do begin
+                  LastKey := ReadKeyCode;
+                  if LastKey<>277 then begin
+                    PositionTermEng3(WinPFlag8);
+                  end;
                 end;
-                while TermUtilCopyData(RegFFlag2Value) do
-                  PositionTermUtil4(RegFFlag2Value);
+                while TermEngCopyData(HostFlag6)<>0 do begin
+                  PositionTermEng4(HostFlag6);
+                end;
               end;
-              PutString(SwapBytesPtr, '**EMSI_TCH3C60'#13);
+              PutString(EngTotalPtr, '**EMSI_TCH3C60'#13);
               ShowTermUIScreen(0);
               WaitTicks(50);
-              TermUtilClearBuffer;
-              ScanHostMode;
-              LastKeyIndex := 13;
+              TermEngClearBuffer;
+              ScanHostMode2;
+              LastKey := 13;
             end;
           end;
-        end
-        else
-        begin
-          if (UILong2View(SwapBytesCount)<>0) then
-          begin
-            RegFLongView(SwapBytesCount, RegFFlag2Value);
-            LastKeyIndex := RegFFlag2Value;
+        end else begin
+          if UIAddr3View(EngTotal)<>0 then begin
+            InfoAddrView(EngTotal, @HostFlag6);
+            LastKey := HostFlag6;
           end;
         end;
       end;
     end;
-    if (Val12<>0) then
-      LastKeyWord := GetWinPick10(LastKeyIndex);
-    DrawHostMode := LastKeyIndex;
+    if Val22<>0 then begin
+      LastKey := GetWinPick10(LastKey);
+    end;
+    DrawHostMode := LastKey;
   end;
   { Write host text. }
-  procedure WriteHostText(Val12: string);
+  procedure WriteHostText(Val22: string);
+  var
+    Val24: byte;
+    Val25: byte absolute Val24;
   begin
-    write(Val12);
-    if (Val9<>0) then
-      PutString(SwapBytesPtr, Val12);
+    for Val25 := 1 to TOctetView5(Val22).v do begin
+      PositionTermEng4(TOctetView4(Val22).v[Val25]);
+    end;
+    if Val10<>0 then begin
+      PutString(EngTotalPtr, Val22);
+    end;
+  end;
+  { Check the file operation. }
+  procedure HostModeAssignFilePath(Val22: string);
+  var
+    Buf193: array[1..256] of byte;
+    Temp4: text absolute Buf193;
+    Buf194: array[1..258] of byte;
+    Buf195: array[0..1] of byte absolute Buf194;
+    Val26: byte absolute Buf194;
+    Temp5: string absolute Buf194;
+  begin
+    Temp5 := GetHostMode2(Val22);
+    if Val26<>0 then begin
+      assign(Temp4, Temp5);
+      reset(Temp4);
+      if ioresult=0 then begin
+        {$I+}while (byte(eof(Temp4)))=0 do begin{$I-}
+          {$I+}readln(Temp4, Temp5); {$I-}
+          FileNum19 := pos('$PATH', Temp5);
+          if FileNum19<>0 then begin
+            delete(Temp5, FileNum19, 5);
+            insert(Temp, Temp5, FileNum19);
+          end;
+          FileNum19 := pos('$X', Temp5);
+          if (FileNum19<>0) and ((Buf195[FileNum19 + 2]) in [49..51]) then begin
+            delete(Temp5, FileNum19, 15);
+            insert(PadRight(UserBuf3Buffer[word(LeadingNumber(chr(Buf195[FileNum19 + 2])))], 15), Temp5, FileNum19);
+          end;
+          WriteHostText(Temp5+#13#10);
+        end;
+        {$I+}close(Temp4); {$I-}
+        close(FidoStream);
+        FidoNum3 := ioresult;
+      end;
+    end else begin
+      WriteHostText(Val22+' menu not found'+#13#10);
+    end;
   end;
   { Send host mode. }
   procedure SendHostMode;
   begin
-    Val5 := 0;
+    Val2 := 0;
+    if Val21<>0 then begin
+      WriteHostText(RunAnsiAttr(7));
+    end;
     WriteHostText(#13'Press ENTER to continue');
     DrawHostMode(0);
     WriteHostText(#13#10);
   end;
   { Remove characters from the string. }
-  function SendHostMode2(var QC: openstring; QA: byte; Val12: byte): integer;
-  var Val13: byte;
-    Temp9: char absolute Val13;
+  function SendHostMode2(var Val22: openstring; Val27: byte; Val28: byte): word;
+  var
+    Val29: byte;
+    Val30: byte absolute Val29;
   begin
-    Val13 := 0;
-    WriteHostText(QC);
-    if (QA<byte(QC[0])) then
-      QA := byte(QC[0]);
+    Val30 := 0;
+    WriteHostText(Val22);
+    if Val27<byte(Val22[0]) then begin
+      Val27 := byte(Val22[0]);
+    end;
     repeat
-      LastKeyIndex := DrawHostMode(0);
-      if (LastKeyIndex<>291) then
-      begin
-        Val13 := LastKeyValue;
-        if (Val6<>0) then
-          Val13 := UpperCode(Val13);
-        if (Val13=8) then
-        begin
-          if (byte(QC[0])>0) then
-          begin
-            delete(QC, byte(QC[0]), 1);
-            if (DialFlag33Value<>0) then
-              WriteHostText(#8)
-            else
-              WriteHostText(#8' '#8);
+      LastKey := DrawHostMode(0);
+      if LastKey<>291 then begin
+        Val30 := WinPFlag8;
+        if Val4<>0 then begin
+          Val30 := UpperCode(Val30);
+        end;
+        if (Val30=8) and (byte(Val22[0])>0) then begin
+          delete(Val22, byte(Val22[0]), 1);
+          if KeysFlag19<>0 then begin
+            WriteHostText(#8);
+          end else begin
+            WriteHostText(#8' '#8);
           end;
         end;
-        if (Val13=0) then
-        begin
-          Val13 := ReadKeyChar;
-          Val13 := 0;
+        if Val30=0 then begin
+          Val30 := ReadKeyChar;
+          Val30 := 0;
         end;
-        if ((Val13 in [32..255]) and (byte(QC[0])<QA)) then
-        begin
-          QC := QC+Temp9;
-          if (Val12<>0) then
-            WriteHostText('.')
-          else
-            WriteHostText(Temp9);
+        if (Val30 in [32..255]) and (byte(Val22[0])<Val27) then begin
+          Val22 := Val22+chr(Val30);
+          if Val28<>0 then begin
+            WriteHostText('.');
+          end else begin
+            WriteHostText(chr(Val30));
+          end;
         end;
       end;
-    until ((byte(QC[0])>=QA) or ((Val13=13) or (LastKeyIndex=291)));
+    until (byte(Val22[0])>=Val27) or (Val30=13) or (LastKey=291);
   end;
   { Send host mode. }
   procedure SendHostMode3;
   begin
-    if (Val5>20) then
-    begin
-      if (Val5=255) then exit;
-      Val5 := 0;
+    if Val2>20 then begin
+      if Val2=255 then begin
+        exit;
+      end;
+      Val2 := 0;
       WriteHostText(#13'More (Y/n/=)');
-      LastKeyIndex := DrawHostMode(1);
+      LastKey := DrawHostMode(1);
       WriteHostText(#13'            '#13);
-      case LastKeyIndex of
-        78:
-          InfoFlag169Value := 1;
-        61:
-          Val5 := 255;
+      case LastKey of
+        78: begin
+          FidoFlag23 := 1;
+        end;
+        61: begin
+          Val2 := 255;
+        end;
       end;
       WriteHostText(#13);
-    end
-    else
-      inc(Val5);
-    if (LastKeyIndex<>291) then
-      LastKeyIndex := 0;
+    end else begin
+      inc(Val2);
+    end;
+    if LastKey<>291 then begin
+      LastKey := 0;
+    end;
   end;
   { Start the directory search. }
-  procedure HostModeFindFileDirectory(Val12: TStr79);
-  var Temp10: TVariantFieldRec2;
+  procedure HostModeFindFileDirectory(Val22: TStr79);
+  var
+    Buf196: array[1..14] of byte;
+    Temp6: string absolute Buf196;
+    Buf190: array[1..8] of byte;
+    Val31: byte;
+    Val32: byte absolute Val31;
+    Buf197: array[1..21] of byte;
+    Temp7: TByteArray43 absolute Buf197;
   begin
-    inc(ConfNum7Index);
-    if (ConfNum7Word>4) then
-      ConfNum7Index := 1;
-    WriteHostText(#13+BusySpinnerBuffer[ConfNum7Index]);
-    findfirst(Val12+'\'+FileFlag16Text, 63, SearchRec(ConfBuf11View));
-    while ((DosStatus=0) and (InfoFlag169Value=0)) do
-    begin
-      if ((HostFlag2Value and 16)=16) then
-        WriteHostText(#13'     DIRECTORY  '+Val12+'\'+FidoFlag14Text+#13#10)
-      else
-        WriteHostText(#13+StrUtilCopyText3(HelpLong2Count, 14)+'  '+Val12+'\'+FidoFlag14Text+#13#10);
-      SendHostMode3;
-      findnext(SearchRec(ConfBuf11View));
+    inc(FileNum19);
+    if FileNum19>4 then begin
+      FileNum19 := 1;
     end;
-    findfirst(Val12+'\*.*', 63, SearchRec(Temp10.Temp3));
-    while ((DosStatus=0) and (not GetHostMode)) do
-    begin
-      if ((Temp10.Temp4<>'.') and ((Temp10.Temp4<>'..') and ((Temp10.Val2 and 16)=16))) then
-        HostModeFindFileDirectory(Val12+'\'+Temp10.Temp4);
-      findnext(SearchRec(Temp10.Temp3));
+    WriteHostText(#13+chr(BusySpinnerBuffer[FileNum19]));
+    findfirst(Val22+'\'+UIFlag45Text, 63, SearchRec(ConfBuf9View));
+    while (DosStatus=0) and (FidoFlag23=0) do begin
+      if (FileFlag40 and 16)=16 then begin
+        WriteHostText(#13'     DIRECTORY  '+Val22+'\'+FidoFlag27Text+#13#10);
+      end else begin
+        WriteHostText(#13+StrUtilCopyText3(HostTotal, 14)+'  '+Val22+'\'+FidoFlag27Text+#13#10);
+      end;
+      SendHostMode3;
+      findnext(SearchRec(ConfBuf9View));
+    end;
+    findfirst(Val22+'\*.*', 63, SearchRec(Temp7));                      { Start the directory search. }
+    while (DosStatus=0) and (GetHostMode=0) do begin
+      if (Temp6<>'.') and (Temp6<>'..') and ((Val32 and 16)=16) then begin
+        HostModeFindFileDirectory(Val22+'\'+Temp6);
+      end;
+      findnext(SearchRec(Temp7));
     end;
   end;
   { Display the text with its screen attribute. }
-  procedure DrawHostMode2(Val12: string);
+  procedure DrawHostMode3(Val22: string);
   begin
-    WriteColourAt(4, 6, ConfFlag35Value, PadRight(copy(Val12, 1, 27), 27));
+    WriteColourAt(4, 6, SetuFlag33, PadRight(copy(Val22, 1, 27), 27));
   end;
-  { Mark the start of the interval. }
-  function TimeHostModeModem(Val12: byte): boolean;
-  var Val14: byte;
-    Val13: byte;
+  { Fax Receive settings and help. }
+  function TimeHostModeModem(Val22: byte): byte;
+  var
+    Buf198: byte;
+    Val33: byte absolute Buf198;
+    Val29: byte;
+    Val30: byte absolute Val29;
   begin
     StartClock(6);
-    while (TermUtilCopyData(RegFFlag2Value) and (ElapsedSecs(6)<5)) do
-    begin
+    while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(6)<5) do begin
     end;
-    TermUtilClearBuffer;
-    TimeHostModeModem := false;
-    Val14 := 0;
-    Val13 := 0;
-    if (Val12<>0) then
-      DrawHostMode2('Initialising modem');
-    while ((Val13<5) and ((Val14=0) and (KeyReady=0))) do
-    begin
-      inc(Val13);
-      if ((Val13>1) and (Val12<>0)) then
-        DrawHostMode2('Initialise failure (#'+LongStr((Val13 - 1))+')');
-      TermUtilClearBuffer;
-      UpperTermUtilDial(UserBuf11Text, 0);
-      write(chr(13));
-      if (UserFlag3Value<>0) then
-      begin
-        WaitTicks(50);
-        PutString(SwapBytesPtr, 'AT+FCLASS=2'#13);
-        WaitTicks(20);
-        PutString(SwapBytesPtr, 'AT+FCR=1'#13);
-        WaitTicks(20);
-        PutString(SwapBytesPtr, 'AT+FBOR=0'#13);
-        WaitTicks(20);
-        PutString(SwapBytesPtr, 'AT+FAA=1'#13);
-        WaitTicks(20);
-        PutString(SwapBytesPtr, 'AT+FDCC=1,2,0,2,0,0,0,4'#13);
-        WaitTicks(20);
-        UpperTermUtilDial(UserBuf15Text, 0);
-        write(chr(13));
+    ClearWindow;
+    TermEngClearBuffer;
+    TimeHostModeModem := 0;
+    Val33 := 0;
+    Val30 := 0;
+    if Val22<>0 then begin
+      DrawHostMode3('Initialising modem');
+    end;
+    while (Val30<5) and (Val33=0) and (KeyReady=0) do begin
+      inc(Val30);
+      if (Val30>1) and (Val22<>0) then begin
+        DrawHostMode3('Initialise try (#'+LongStr(Val30 - 1)+')');
       end;
+      TermEngClearBuffer;
+      UpperTermEngDial(UserArea6, 0);
+      {$I+}write(output, chr(13)); {$I-}
       StartClock(6);                                                    { Mark the start of the interval. }
-      while ((ElapsedSecs(6)<5) and ((Val14=0) and (KeyReady=0))) do
-      begin
-        while (TermUtilCopyData(RegFFlag2Value) and (ElapsedSecs(6)<4)) do
-          write(RegFFlag2Ch);
-        if (pos(GetTermUtil2(ModeBuf24Text), UpperString(StarFlag6Text))<>0) then
-        begin
-          TimeHostModeModem := true;
-          Val14 := 1;
+      while (ElapsedSecs(6)<5) and (Val33=0) and (KeyReady=0) do begin
+        while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(6)<4) do begin
+          {$I+}write(output, chr(HostFlag6)); {$I-}
+        end;
+        if (pos(GetTermUtil2(ModeArea10), UpperString(KeysFlag11Text)))<>0 then begin
+          TimeHostModeModem := 1;
+          Val33 := 1;
+        end;
+      end;
+      if HostFlag5<>0 then begin
+        if FaxSFlag2=0 then begin
+          ShowFaxSetupError;
+        end;
+        FaxClassSetStatus9(FaxRAddrValue, '', EngTotal);
+        if FaxRAddrCount<>0 then begin
+          FaxRFlag14 := GetFaxClass(FaxRAddr, FaxSFlag2);
+          SetFaxClass11(FaxRAddr, 1);
+          FidoFlag23 := 1;
+          if FaxRFlag14 in [2..3] then begin
+            if FaxRFlag14=2 then begin
+              FidoFlag23 := FaxClassSetStatus4(FaxRAddr, 'AT+FAE=1');
+            end else begin
+              FidoFlag23 := FaxClassSetStatus4(FaxRAddr, 'AT+FAA=1');
+            end;
+            if FidoFlag23=0 then begin
+              {$I+}writeln(output, 'Cannot use adaptive answer'); {$I-}
+              {$I+}writeln(output, 'Press F1 for information'); {$I-}
+              SetHelpTopic('HOSTSETT.HLP', '^hFax Receive^n');          { Select help for this screen. }
+            end else begin
+              if GetFaxClass6(FaxRAddr)=0 then begin
+                {$I+}writeln(output, 'Fax init error'); {$I-}
+              end;
+            end;
+          end else begin
+            {$I+}writeln(output, 'Not a faxmodem'); {$I-}
+          end;
+          FreeFaxClass3(FaxRAddrValue);
         end;
       end;
     end;
   end;
   { Mark the start of the interval. }
-  function ReportHostModePassword(Val12: byte): boolean;
+  function ReportHostModePassword2(Val22: byte): byte;
+  var
+    Buf199: array[1..27] of byte;
+    Val34: byte absolute Buf199;
+    Temp8: TStr25 absolute Buf199;
   begin
-    ReportHostModePassword := false;
-    RunTermUtil2('Callback in progress, calling '+PString(@UserBuf29Buffer[Val12].f)^);
-    SetHostMode;
-    WriteHostText('Call back in progress, be ready to pick up the phone'#13#10);
-    WaitTicks(200);
-    ReportDialogsCarrier2(0);
-    UpperTermUtilDial(ModeBuf25Text, 0);
-    WaitTicks(100);
-    ReportDialogsCarrier3(0, ModeFlag4Value);
-    WaitTicks(100);
-    if GetApCom3(DialNum3Index, SwapBytesIndex) then
-    begin
-      ShowErrorMessage('The carrier is still high or could not initialize modem', 1);
-      RunTermUtil2('Aborted');
-    end
-    else
-    begin
-      FlushInBuffer(DialNum3Index, SwapBytesIndex);
-      WaitTicks(200);
-      StartClock(8);
-      UpperTermUtilDial(PString(@ModeBuf15Buffer[UserFlag15Buffer[Val12].f].f)^+PString(@UserBuf29Buffer[Val12].f)^+
-  ModeBuf17Text, 0);
-      write('Aborting in ');
-      while ((ModeNumWord>ElapsedSecs(8)) and ((not GetApCom3(DialNum3Index, SwapBytesIndex)) and (LastKeyIndex<>27))) do
-      begin
-        MoveCursor(14, CursorRow);
-        write(NumberField((ModeNumWord - ElapsedSecs(8)), 3));
-        ScanMenuFmt(100);
-        if (KeyReady<>0) then
-          LastKeyIndex := ReadKeyCode;
+    ReportHostModePassword2 := 0;
+    Val34 := 0;
+    if Slot86[Val22].v=1 then begin
+      Temp8 := UserBuf10Buffer[Val22];
+    end else begin
+      WriteHostText(#13#10#10'Number to call: (Press RETURN to enter hostmode now): ');
+      TermEngClearBuffer;
+      SendHostMode2(Temp8, 25, 0);
+      WriteHostText(#13#10);
+      if Val34=0 then begin
+        ReportHostModePassword2 := 1;
+        exit;
       end;
-      LastKeyIndex := 0;
-      if GetApCom3(DialNum3Index, SwapBytesIndex) then
-      begin
-        RunTermUtil2('Got carrier');
-        WaitTicks(200);
-        TermUtilClearBuffer;
-        FlushInBuffer(DialNum3Index, SwapBytesIndex);
-        SetHostMode;
-        WriteHostText('Terminate callback procedure in progress'#13#10#10);
-        WriteHostText('Password: ');
-        FileFlag15Value := 0;
-        TermUtilClearBuffer;
-        SendHostMode2(FileFlag15Text, 30, 1);
-        if (UpperString(FileFlag15Text)=UpperString(PString(@UserNum2Buffer[Val12].f)^)) then
-          ReportHostModePassword := true
-        else
-        begin
-          RunTermUtil2('Wrong password, disconnecting');
-          WriteHostText(#13#10#10'Sorry wrong password, try again, aborting callback'#13#10);
-          WaitTicks(200);
-          ReportDialogsCarrier2(0);
+    end;
+    if Val34=0 then begin
+      ImpoFlag7Text := 'No number defined, hanging up';
+      RunTermEng3(ImpoFlag7Text);
+      SetHostMode2;
+      WriteHostText(ImpoFlag7Text+#13#10);
+      WaitTicks(200);
+      ReportDialogsCarrier2(0);
+    end else begin
+      RunTermEng3('Callback in progress, calling '+Temp8);
+      SetHostMode2;
+      WriteHostText('Call back in progress, be ready to pick up the phone'#13#10);
+      WaitTicks(200);
+      ReportDialogsCarrier2(0);
+      UpperTermEngDial(DialArea30, 0);
+      WaitTicks(100);
+      if HostFlag4=0 then begin
+        {$I+}writeln(output, 'No security wait, calling back at once'); {$I-}
+      end else begin
+        {$I+}writeln(output, 'Security wait in progress! Esc to abort, SPACE to skip'); {$I-}
+        StartClock(8);                                                  { Mark the start of the interval. }
+        {$I+}write(output, 'Starting in '); {$I-}
+        LastKey := 0;
+        while (HostFlag4>ElapsedSecs(8)) and (LastKey<>27) and (LastKey<>32) do begin
+          MoveCursor(14, CursorRow);
+          {$I+}write(output, NumberField(HostFlag4 - ElapsedSecs(8), 3)); {$I-}
+          ScanMenuFmt(100);
+          if KeyReady<>0 then begin
+            LastKey := ReadKeyCode;
+          end;
+        end;
+        if LastKey=27 then begin
           exit;
         end;
-        RunTermUtil2('Password matched');
-      end
-      else
-        RunTermUtil2('No connection, aborting');
+        LastKey := 0;
+      end;
+      {$I+}writeln(output); {$I-}
+      ReportDialogsCarrier3(0, ModeFlag9);
+      WaitTicks(100);
+      if GetApCom3(EngTotal)<>0 then begin
+        ShowErrorMessage('The carrier is still high or could not initialize modem', 1);
+        RunTermEng3('Aborted');
+      end else begin
+        FlushInBuffer(EngTotal);
+        WaitTicks(200);
+        StartClock(8);
+        UpperTermEngDial(DialArea29Buffer[Slot87[Val22].v]+Temp8+ModeArea, 0);
+        {$I+}write(output, 'Aborting in '); {$I-}
+        while (DialNum9>ElapsedSecs(8)) and (GetApCom3(EngTotal)=0) and (LastKey<>27) do begin
+          MoveCursor(14, CursorRow);
+          {$I+}write(output, NumberField(DialNum9 - ElapsedSecs(8), 3)); {$I-}
+          ScanMenuFmt(100);
+          if KeyReady<>0 then begin
+            LastKey := ReadKeyCode;
+          end;
+        end;
+        LastKey := 0;
+        if GetApCom3(EngTotal)<>0 then begin
+          RunTermEng3('Got carrier');
+          WaitTicks(200);
+          TermEngClearBuffer;
+          FlushInBuffer(EngTotal);
+          SetHostMode2;
+          WriteHostText('Terminate callback procedure in progress'#13#10#10);
+          WriteHostText('Password: ');
+          ImpoFlag7 := 0;
+          TermEngClearBuffer;
+          SendHostMode2(ImpoFlag7Text, 30, 1);
+          if UpperString(ImpoFlag7Text)=UpperString(UserBuf8Buffer[Val22]) then begin
+            ReportHostModePassword2 := 1;
+          end else begin
+            RunTermEng3('Wrong password, disconnecting');
+            WriteHostText(#13#10#10'Sorry wrong password, try again, aborting callback'#13#10);
+            WaitTicks(200);
+            ReportDialogsCarrier2(0);
+            exit;
+          end;
+          RunTermEng3('Password matched');
+        end else begin
+          RunTermEng3('No connection, aborting');
+        end;
+      end;
     end;
   end;
   { Send host mode protocol. }
-  function SendHostModeProtocol(var Val12): boolean;
-  var Val14: byte;
+  function SendHostModeProtocol(var Val22): byte;
+  var
+    Buf198: byte;
+    Val33: byte absolute Buf198;
   begin
-    SendHostModeProtocol := false;
-    byte(Val12) := 255;
-    SetHostMode;
+    SendHostModeProtocol := 0;
+    byte(Val22) := 255;
+    SetHostMode2;
     WriteHostText(#13#10#10'Choose protocol ?'#13#10#10);
-    for ConfNum7Index := 1 to 9 do
-    begin
-      if ((ProtFlag20Buffer[ConfNum7Index].f<>0) or (ConfNum7Index=1)) then
-        WriteHostText('('+ProtFlag21Buffer2[ConfNum7Index].f+') '+GetDialogsProtocol(ConfNum7Value)+#13#10);
-    end;
-    LastKeyWord := GetWinPick10(DrawHostMode(1));
-    if (LastKeyIndex=13) then exit;
-    Val14 := LastKeyValue;
-    for ConfNum7Index := 1 to 9 do
-    begin
-      if (((ProtFlag20Buffer[ConfNum7Index].f<>0) or (ConfNum7Index=1)) and (Val14=ProtFlag21Buffer[ConfNum7Index].f))
-  then
-      begin
-        byte(Val12) := ConfNum7Value;
-        ConfNum7Index := 9;
+    for FileNum19 := 1 to 9 do begin
+      if (Slot17[FileNum19].v<>0) or (FileNum19=1) then begin
+        WriteHostText('('+chr(Slot18[FileNum19].v)+') '+GetDialogsProtocol(FileNum19Value)+#13#10);
       end;
     end;
-    if (byte(Val12)<>255) then
-      SendHostModeProtocol := true;
+    LastKey := GetWinPick10(DrawHostMode(1));
+    if LastKey=13 then begin
+      exit;
+    end;
+    Val33 := WinPFlag8;
+    for FileNum19 := 1 to 9 do begin
+      if ((Slot17[FileNum19].v<>0) or (FileNum19=1)) and (Val33=Slot18[FileNum19].v) then begin
+        byte(Val22) := FileNum19Value;
+        FileNum19 := 9;
+      end;
+    end;
+    if byte(Val22)<>255 then begin
+      SendHostModeProtocol := 1;
+    end;
   end;
   { Host mode get directory drive. }
   procedure HostModeGetDirectoryDrive;
-  var Temp11: TVariantFieldRec3;
-    Buf5: array[1..24] of byte;
-    Buf6: array[3..32759] of byte absolute Buf5;
+  var
+    Buf190: array[1..2] of byte;
+    Val29: byte;
+    Val30: byte absolute Val29;
+    Val35: byte;
+    Val36: byte absolute Val35;
+    Buf200: array[1..24] of byte;
+    Buf201: array[3..4] of byte absolute Buf200;
   begin
-    for HostNum2Count := 3 to 26 do
-    begin
-      PhonLong17Count := (longint(1) shl HostNum2Count);
-      if ((InfoLong5Count and PhonLong17Count)<>0) then
-      begin
-        if (DriveCapacity(HostNum2Value)<>(-1)) then
-          Buf6[HostNum2Index] := 1
-        else
-          Buf6[HostNum2Index] := 0;
+    for CallTotal3 := 3 to 26 do begin
+      CallTotal4 := longint(1) shl CallTotal3;
+      if (InfoTotal9 and CallTotal4)<>0 then begin
+        if DriveCapacity(CallTotal3Value)<>(-1) then begin
+          Buf201[CallTotal3Word] := 1;
+        end else begin
+          Buf201[CallTotal3Word] := 0;
+        end;
       end;
     end;
-    SetHostMode;
+    SetHostMode2;
     WriteHostText('Drive  Size          Free  Current dir'#13#10#10);
-    InfoFlag169Value := 0;
-    IrqPFlag2Value := 0;
-    NodeNum2Value := 0;
-    for ConfNum7Index := 3 to 26 do
-    begin
-      if NumFmtCallDos2(ConfNum7Value) then
-      begin
-        HostNumValue := (ConfNum7Index - 1);
-        SetNumFmt(NumFmtCallDos6, Temp11.Val3);
-        HostNum2Count := (((Temp11.Val4 + (longint(Temp11.Val3) * 60)) * 75) * word(NumFmtCallDos5(0)));
-        getdir(ConfNum7Value, FileFlag15Text);
-        WriteHostText(PadRight('  '+chr((ConfNum7Index + 64))+'  CD-ROM  App. '+NumberField((HostNum2Count div 1000000),
-  4)+' MB', 27)+
-  FileFlag15Text+#13#10);
-      end
-      else
-      begin
-        if ((Buf6[ConfNum7Index]<>0) and (DriveCapacity(ConfNum7Value)<>(-1))) then
-        begin
-          FileFlag15Text := '  '+chr((ConfNum7Index + 64))+' ';
-          if (DriveCapacity(ConfNum7Value)=1) then
-          begin
-            FileFlag15Text := FileFlag15Text+'>1 Giga';
-            IrqPFlag2Value := 1;
-          end
-          else
-            FileFlag15Text := FileFlag15Text+'  '+NumberField((DriveCapacity(ConfNum7Value) div 1000000), 4)+'M';
-          if (DriveFree(ConfNum7Value)=1) then
-          begin
-            FileFlag15Text := FileFlag15Text+'       >1 Giga';
-            NodeNum2Value := 1;
-          end
-          else
-            FileFlag15Text := FileFlag15Text+StrUtilCopyText3(DriveFree(ConfNum7Value), 14);
-          getdir(ConfNum7Value, InfoBuf213View);
-          FileFlag16Text := AddBackslash(InfoBuf213Text)+'.';
-          if CanonicalPath(FileFlag16Text) then
-            InfoBuf213View := FileFlag16Text;
-          FileFlag15Text := FileFlag15Text+'  '+InfoBuf213Text;
-          WriteHostText(FileFlag15Text+#13#10);
+    FidoFlag23 := 0;
+    FileFlag33 := 0;
+    FileFlag34 := 0;
+    for FileNum19 := 3 to 26 do begin
+      if NumFmtCallDos2(FileNum19Value)<>0 then begin
+        NumFFlag := FileNum19 - 1;
+        SetNumFmt(NumFmtCallDos6, Val36);
+        CallTotal3 := ((Val30 + (longint(Val36) * 60)) * 75) * NumFmtCallDos5(0);
+        getdir(FileNum19Value, ImpoFlag7Text);
+        WriteHostText(PadRight('  '+chr(FileNum19 + 64)+'  CD-ROM  App. '+NumberField(CallTotal3 div 1000000, 4)+' MB',
+  27)+
+ImpoFlag7Text+#13#10);
+      end else begin
+        if (Buf201[FileNum19]<>0) and (DriveCapacity(FileNum19Value)<>(-1)) then begin
+          ImpoFlag7Text := '  '+chr(FileNum19 + 64)+' ';
+          if DriveCapacity(FileNum19Value)=1 then begin
+            ImpoFlag7Text := ImpoFlag7Text+'>1 Giga';
+            FileFlag33 := 1;
+          end else begin
+            ImpoFlag7Text := ImpoFlag7Text+'  '+NumberField(DriveCapacity(FileNum19Value) div 1000000, 4)+'M';
+          end;
+          if DriveFree(FileNum19Value)=1 then begin
+            ImpoFlag7Text := ImpoFlag7Text+'       >1 Giga';
+            FileFlag34 := 1;
+          end else begin
+            ImpoFlag7Text := ImpoFlag7Text+StrUtilCopyText3(DriveFree(FileNum19Value), 14);
+          end;
+          getdir(FileNum19Value, InfoArea191);
+          UIFlag45Text := AddBackslash(InfoArea191)+'.';
+          if CanonicalPath(UIFlag45Text)<>0 then begin
+            InfoArea191 := UIFlag45Text;
+          end;
+          ImpoFlag7Text := ImpoFlag7Text+'  '+InfoArea191;
+          WriteHostText(ImpoFlag7Text+#13#10);
         end;
       end;
     end;
-    HostNum2Count := 0;
-    PhonLong17Count := 0;
-    for ConfNum7Index := 3 to 26 do
-    begin
-      if (Buf6[ConfNum7Index]<>0) then
-      begin
-        DialLongCount := DriveCapacity(ConfNum7Value);
-        HostLong2Count := DriveFree(ConfNum7Value);
-        inc(HostNum2Count, DialLongCount);
-        inc(PhonLong17Count, HostLong2Count);
-        Buf6[ConfNum7Index] := 0;
-        for ConfNum8Index := 3 to 26 do
-        begin
-          if ((Buf6[ConfNum8Index]<>0) and (DriveFree(ConfNum8Value)=HostLong2Count)) then
-            Buf6[ConfNum8Index] := 0;
+    CallTotal3 := 0;
+    CallTotal4 := 0;
+    for FileNum19 := 3 to 26 do begin
+      if Buf201[FileNum19]<>0 then begin
+        CallTotal5 := DriveCapacity(FileNum19Value);
+        CallTotal6 := DriveFree(FileNum19Value);
+        inc(CallTotal3, CallTotal5);
+        inc(CallTotal4, CallTotal6);
+        Buf201[FileNum19] := 0;
+        for SetuNum5 := 3 to 26 do begin
+          if (Buf201[SetuNum5]<>0) and (DriveFree(SetuNum5Value)=CallTotal6) then begin
+            Buf201[SetuNum5] := 0;
+          end;
         end;
       end;
     end;
-    FileFlag15Text := 'Total:  ';
-    if (IrqPFlag2Value<>0) then
-      FileFlag15Text := FileFlag15Text+'>1 Giga   '
-    else
-      FileFlag15Text := FileFlag15Text+NumberField((HostNum2Count div 1000000), 5)+'M';
-    FileFlag15Text := FileFlag15Text+'   Free:  ';
-    if (NodeNum2Value<>0) then
-      FileFlag15Text := FileFlag15Text+'>1 Giga'
-    else
-      FileFlag15Text := FileFlag15Text+StrUtilCopyText3(PhonLong17Count, 14);
-    WriteHostText(#10+FileFlag15Text+#13#10);
-    if ((IrqPFlag2Value<>0) or (NodeNum2Value<>0)) then
+    ImpoFlag7Text := 'Total:  ';
+    if FileFlag33<>0 then begin
+      ImpoFlag7Text := ImpoFlag7Text+'>1 Giga   ';
+    end else begin
+      ImpoFlag7Text := ImpoFlag7Text+NumberField(CallTotal3 div 1000000, 5)+'M';
+    end;
+    ImpoFlag7Text := ImpoFlag7Text+'   Free:  ';
+    if FileFlag34<>0 then begin
+      ImpoFlag7Text := ImpoFlag7Text+'>1 Giga';
+    end else begin
+      ImpoFlag7Text := ImpoFlag7Text+StrUtilCopyText3(CallTotal4, 14);
+    end;
+    WriteHostText(#10+ImpoFlag7Text+#13#10);
+    if (FileFlag33<>0) or (FileFlag34<>0) then begin
       WriteHostText('(OS fails to report larger than 1 Giga)'#13#10);
+    end;
     SendHostMode;
   end;
-  { Using the hostmode settings and help. }
+  { Save the screen for the dialogue. }
   procedure HostModeFindFileFiles;
-  var Num7: word;
-    Idx: integer absolute Num7;
-    Val14: byte absolute Num7;
-    Val13: byte;
-    Val15: byte;
-    Val16: byte;
+  var
+    Buf198: array[1..2] of byte;
+    Val33: byte absolute Buf198;
+    Idx: integer absolute Buf198;
+    Val29: byte;
+    Val30: byte absolute Val29;
+    Val35: byte;
+    Val36: byte absolute Val35;
+    Val37: byte;
+    Val38: byte absolute Val37;
+    Buf202: array[1..53] of byte;
+    Val39: byte absolute Buf202;
+    Temp9: TStr50 absolute Buf202;
   begin
-    TermUtilClearBuffer;
-    RunTermUtil2('User online');
-    WriteColourAt(1, ScreenRowsValue, ConfFlag37Value, PadRight('Alt-H Hangup  Alt-Y Toggle chatter  Alt-J DOS',
-  ScreenColsValue));
-    OpenWindow(1, 3, ScreenColsValue, (ScreenRowsValue - 2), ConfFlag33Value, ConfFlag35Value, 0, 0, ConfFlag34Value, '');
+    TermEngClearBuffer;
+    RunTermEng3('User online');
+    WriteColourAt(1, ScreenRows, 112, PadRight('Alt-H Hangup  Alt-Y Toggle chatter  Alt-J DOS', ScreenCols));
+    OpenWindow(1, 1, ScreenCols, ScreenRows - 1, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
     RunWindows3;
-    SetHostMode;
-    if TermUtilFindFile('WELCOME.ASC') then
-      assign(DialBuf39File, InfoFlag71Text+'WELCOME.ASC')
-    else
-      assign(DialBuf39File, 'WELCOME.ASC');
-    reset(DialBuf39File);
-    if (ioresult=0) then
-    begin
-  {$I+}    while (not eof(DialBuf39File)) do{$I-}
-      begin
-        {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-        WriteHostText(FileFlag15Text+#13#10);
+    SetHostMode2;
+    if Val10<>0 then begin
+      Val21 := 0;
+      PutString(EngTotalPtr, #27'[6n');
+      StartClock(8);
+      Val39 := 0;
+      while (ElapsedSecs(8)<4) and (Val21=0) do begin
+        if (TermEngCopyData(ImpoFlag6)<>0) and (Val39<40) then begin
+          Temp9 := Temp9+chr(ImpoFlag6);
+          if (pos(#27'[', Temp9)<>0) and (pos('R', Temp9)<>0) then begin
+            Val21 := 1;
+          end;
+        end;
       end;
-      close(DialBuf39File);
-      UINum17Index := ioresult;
+    end else begin
+      Val21 := 1;
     end;
-    WriteHostText('Welcome to Terminate '+BlankFieldText+' hostmode'+#13#10);
-    WriteHostText(RepeatChar(SetuFlag23Value, 35)+#13#10#13#10);
-    if (DialFlag15Value=3) then
+    HostModeAssignFilePath('WELCOME');
+    WriteHostText('Welcome to Terminate '+UtilArea+' hostmode'+#13#10);
+    WriteHostText(RepeatChar(CallFlag2, 35)+#13#10#13#10);
+    if StarFlag16=3 then begin
       WriteHostText('Unregistered evaluation copy'#13#10);
-    Num7 := 65535;
-    Val13 := 0;
-    LastKeyIndex := 0;
-    while ((Val13<3) and ((Idx<0) and (LastKeyIndex<>291))) do
-    begin
-      FileFlag15Value := 0;
-      while ((FileFlag15Value=0) and (LastKeyIndex<>291)) do
-      begin
-        WriteHostText(#13#10'Name    : ');
-        TermUtilClearBuffer;
-        SendHostMode2(FileFlag15Text, 30, 0);
-        RunTermUtil2('Name entered: '+FileFlag15Text);
-      end;
-      FileFlag16Text := FileFlag15Text;
-      if (HostFlagValue<>0) then
-        Idx := 0;
-      for ConfNum7Index := 1 to 10 do
-      begin
-        if (UpperString(FileFlag15Text)=UpperString(PString(@UserBuf24Buffer[ConfNum7Index].f)^)) then
-          Idx := ConfNum7Index;
-      end;
-      if ((HostFlagValue=0) and (Idx=0)) then
-        WriteHostText(#13#10'This is a closed system, you must have a username'#13#10);
-      inc(Val13);
+    end else begin
+      WriteHostText(GetStrUtil14('ýQ¿—ÖÞtÑ&'#31'~\ºW', 72230, -1161951194)+RegistrationLine(1, 1)+#13#10);
     end;
-    if ((Idx<0) or (LastKeyIndex=291)) then
-    begin
-      RunTermUtil2('Closed system, disconnecting');
-      if (LastKeyIndex<>291) then
+    Idx := -1;
+    Val30 := 0;
+    LastKey := 0;
+    while (Val30<3) and (Idx<0) and (LastKey<>291) do begin
+      ImpoFlag7 := 0;
+      while (ImpoFlag7=0) and (LastKey<>291) do begin
+        WriteHostText(#13#10'Name    : ');
+        TermEngClearBuffer;
+        SendHostMode2(ImpoFlag7Text, 30, 0);
+        RunTermEng3('Name entered: '+ImpoFlag7Text);
+      end;
+      UIFlag45Text := ImpoFlag7Text;
+      if HostFlag3<>0 then begin
+        Idx := 0;
+      end;
+      for FileNum19 := 1 to 10 do begin
+        if UpperString(ImpoFlag7Text)=UpperString(UserBuf5Buffer[FileNum19]) then begin
+          Idx := FileNum19;
+        end;
+      end;
+      if (HostFlag3=0) and (Idx=0) then begin
+        WriteHostText(#13#10'This is a closed system, you must have a username'#13#10);
+      end;
+      inc(Val30);
+    end;
+    if (Idx<0) or (LastKey=291) then begin
+      RunTermEng3('Closed system, disconnecting');
+      if LastKey<>291 then begin
         WriteHostText(#13#10'Sorry this is a closed system, you must have a username and a password'#13#10);
+      end;
       WaitTicks(100);
-      if (Val9<>0) then
+      if Val10<>0 then begin
         ReportDialogsCarrier2(0);
+      end;
       CloseWindow;
       exit;
-    end
-    else
-    begin
-      Val10 := 0;
-      if (Idx>0) then
-      begin
-        if (UserNum2Buffer[Idx].f=0) then
-        begin
-          InfoBuf213View := 'No password defined for this user, disconnecting';
-          RunTermUtil2(InfoBuf213Text);
-          WriteHostText(#13#10+InfoBuf213Text+#13#10);
+    end else begin
+      Val12 := 0;
+      if Idx>0 then begin
+        if Slot73[Idx].v=0 then begin
+          InfoArea191 := 'No password defined for this user, disconnecting';
+          RunTermEng3(InfoArea191);
+          WriteHostText(#13#10+InfoArea191+#13#10);
           WaitTicks(100);
-          if (Val9<>0) then
+          if Val10<>0 then begin
             ReportDialogsCarrier2(0);
+          end;
           CloseWindow;
           exit;
         end;
-        Val13 := 0;
-        InfoFlag169Value := 0;
+        Val30 := 0;
+        FidoFlag23 := 0;
         repeat
-          FileFlag15Value := 0;
-          while ((FileFlag15Value=0) and (LastKeyIndex<>291)) do
-          begin
+          ImpoFlag7 := 0;
+          while (ImpoFlag7=0) and (LastKey<>291) do begin
             WriteHostText(#13#10'Password: ');
-            TermUtilClearBuffer;
-            SendHostMode2(FileFlag15Text, 30, 1);
+            TermEngClearBuffer;
+            SendHostMode2(ImpoFlag7Text, 30, 1);
           end;
-          if (UpperString(FileFlag15Text)=UpperString(PString(@UserNum2Buffer[Idx].f)^)) then
-            InfoFlag169Value := 1;
-          inc(Val13);
-        until ((InfoFlag169Value<>0) or (Val13>2));
-        if ((Val13=3) or (LastKeyIndex=291)) then
-        begin
-          RunTermUtil2('Password error, disconnecting');
+          if UpperString(ImpoFlag7Text)=UpperString(UserBuf8Buffer[Idx]) then begin
+            FidoFlag23 := 1;
+          end;
+          inc(Val30);
+        until (FidoFlag23<>0) or (Val30>2);
+        if (Val30=3) or (LastKey=291) then begin
+          RunTermEng3('Password error, disconnecting');
           WriteHostText(#13#10'Disconnecting'#13#10);
           WaitTicks(100);
-          if (Val9<>0) then
+          if Val10<>0 then begin
             ReportDialogsCarrier2(0);
+          end;
           CloseWindow;
           exit;
         end;
-        if ((UserFlag14Buffer[Idx].f<>0) and (not ReportHostModePassword(Val14))) then
-        begin
-          if (Val9<>0) then
+        if (Slot86[Idx].v>0) and (ReportHostModePassword2(Val33)=0) then begin
+          if Val10<>0 then begin
             ReportDialogsCarrier2(0);
+          end;
           CloseWindow;
           exit;
         end;
-        Val10 := UserFlag13Buffer[Idx].f;
+        Val12 := Slot85[Idx].v;
       end;
-      if (Val10<>0) then
-      begin
+      if Val12<>0 then begin
         WriteHostText(#13#10'Welcome supervisor, you have total access to this computer'#13#10);
-        RunTermUtil2('Supervisor status');
-      end
-      else
-      begin
+        RunTermEng3('Supervisor status');
+      end else begin
         WriteHostText(#13#10'Welcome you have normal access'#13#10);
-        RunTermUtil2('Normal status');
+        RunTermEng3('Normal status');
       end;
-      WriteHostText('Lastcaller: '+HostBuf4Text);
-      HostBuf4View := FileFlag16Text;
+      WriteHostText('Lastcaller: '+HostArea);
+      HostArea := UIFlag45Text;
       TermUtilAssignFile3(0);
     end;
-    if ((Val9<>0) and ((InfoFlag6Value<>0) and (Val10<>0))) then
-    begin
+    if (Val10<>0) and (SetuFlag3<>0) and (Val12<>0) then begin
       WriteHostText(#13#10#10'!!! Supervisor access is only available in Terminate PROFESSIONAL !!!'#13#10);
-      Val10 := 0;
+      Val12 := 0;
     end;
-    Temp6.Temp := AddBackslash(fexpand(UserBuf12Text));
-    Temp7 := AddBackslash(fexpand(UserBuf13Text));
+    Temp := AddBackslash(fexpand(UserArea7));
+    Temp2 := AddBackslash(fexpand(UserArea8));
     repeat
-      WriteHostText(#13#10#13#10'Options   : (C)hat  (M)essage  (F)iles  (T)ype  (D)ownload  (U)pload  (G)oodbye'#13#10);
-      if (Val10<>0) then
-      begin
-        WriteHostText('Supervisor: (E)rase (H)D-free  (L)ocate (R)ead  (S)hutdown  (N)ew dir (I)nfo-HD'#13#10);
-        WriteHostText('            (1) '+PadRight(InfoBuf141Text, 15)+'(2) '+PadRight(InfoBuf143Text, 13)+'(3) '+
-  InfoBuf145Text+#13#10);
-        WriteHostText(#13#10'Path      : '+Temp6.Temp2+#13#10);
+      if Val12<>0 then begin
+        HostModeAssignFilePath('SUPERVIS');
+      end else begin
+        HostModeAssignFilePath('NORMAL');
       end;
-      WriteHostText(#13#10'Command   : ');
-      LastKeyIndex := DrawHostMode(1);
-      case LastKeyWord of
-        67:
-        begin
-          RunTermUtil2('Wants chat');
-          WriteColourAt((ScreenColsValue - 10), (ScreenRowsValue - 2), (ConfFlag37Value or 128), 'WANT CHAT');
-          MainFlag18Value := 7;
-          if (InfoFlag98Value<>0) then
+      LastKey := DrawHostMode(1);
+      case LastKey of
+        67: begin
+          RunTermEng3('Wants chat');
+          WriteColourAt(ScreenCols - 10, ScreenRows, 240, 'WANT CHAT');
+          UserFlag51 := 7;
+          if UserFlag10<>0 then begin
             ShowTermUtilTransfer(0);
+          end;
           WriteHostText(#13#10'Operator paged'#13#10);
         end;
-        77:
-        begin
-          SetHostMode;
+        77: begin
+          SetHostMode2;
           WriteHostText('Enter up to 10 lines of text, empty line to stop'#13#10#13#10);
-          fillchar(InfoBuf213Value, 800, 0);
-          ConfNum7Index := 0;
-          InfoFlag169Value := 0;
+          fillchar(InfoArea191, 800, 0);
+          FileNum19 := 0;
+          FidoFlag23 := 0;
           repeat
-            inc(ConfNum7Index);
-            WriteHostText(NumberField(ConfNum7Word, 2)+' > ');
-            SendHostMode2(InfoBuf212Buffer2[ConfNum7Index], 70, 0);
+            inc(FileNum19);
+            WriteHostText(NumberField(FileNum19, 2)+' > ');
+            SendHostMode2(HostBuf3Buffer[FileNum19], 70, 0);
             WriteHostText(#13#10);
-            if ((ConfNum7Word>1) and ((InfoBuf212Buffer[ConfNum7Index].f=0) or (ConfNum7Index=10))) then
-            begin
+            if (FileNum19>1) and ((Slot106[FileNum19].v=0) or (FileNum19=10)) then begin
               WriteHostText(#13#10'(S)ave, (A)bort: ');
-              LastKeyIndex := 0;
+              LastKey := 0;
               repeat
-                LastKeyIndex := DrawHostMode(1);
-              until ((LastKeyIndex=291) or ((LastKeyIndex=65) or (LastKeyIndex=83)));
-              InfoFlag169Value := 1;
+                LastKey := DrawHostMode(1);
+              until (LastKey=291) or (LastKey=65) or (LastKey=83);
+              FidoFlag23 := 1;
             end;
-          until ((InfoFlag169Value<>0) or ((LastKeyIndex=291) or (InfoBuf213Value=0)));
-          if ((LastKeyIndex=291) or (LastKeyIndex=83)) then
-          begin
-            RunTermUtil2('Message written');
+          until (FidoFlag23<>0) or (LastKey=291) or (InfoArea191Value=0);
+          if (LastKey=291) or (LastKey=83) then begin
+            RunTermEng3('Message written');
             WriteHostText(#13#10'Saving'#13#10);
-            TermUtilAssignFile2(ProgBuf2Text+'HOSTMODE.MSG', 1);
-            {$I+}writeln(DialBuf39File, #13#10+MenuFmtReadDate+' '+MenuFmtReadTime2+' Message from '+HostBuf4Text); {$I-}
-            {$I+}writeln(DialBuf39File, RepeatChar(SetuFlag23Value, 79)); {$I-}
-            for ConfNum8Word := 1 to (ConfNum7Word - 1) do
-            begin
-              {$I+}writeln(DialBuf39File, PString(@InfoBuf212Buffer[ConfNum8Index].f)^); {$I-}
+            TermUtilAssignFile2(ProgFlagView+'HOSTMODE.MSG', 1);
+            {$I+}writeln(FidoStream, #13#10+MenuFmtReadDate+' '+MenuFmtReadTime2+' Message from '+HostArea); {$I-}
+            {$I+}writeln(FidoStream, RepeatChar(CallFlag2, 79)); {$I-}
+            for SetuNum5 := 1 to FileNum19 - 1 do begin
+              {$I+}writeln(FidoStream, HostBuf3Buffer[SetuNum5]); {$I-}
             end;
-            if ((ConfNum7Index=10) and (FidoBuf12Value<>0)) then
-            begin
-              {$I+}writeln(DialBuf39File, FidoBuf12Text); {$I-}
+            if (FileNum19=10) and (NodeArea2Value<>0) then begin
+              {$I+}writeln(FidoStream, NodeArea2); {$I-}
             end;
-            {$I+}writeln(DialBuf39File, RepeatChar(SetuFlag23Value, 79)); {$I-}
-            close(DialBuf39File);
-            UINum17Index := ioresult;
-          end
-          else
+            {$I+}writeln(FidoStream, RepeatChar(CallFlag2, 79)); {$I-}
+            close(FidoStream);
+            FidoNum3 := ioresult;
+          end else begin
             WriteHostText(#13#10'Aborted');
-          LastKeyIndex := 0;
+          end;
+          LastKey := 0;
         end;
-        70:
-        begin
-          RunTermUtil2('Looked at files in : '+Temp6.Temp2);
-          SetHostMode;
-          findfirst(Temp6.Temp2+'FILES.BBS', 32, SearchRec(ConfBuf11View));
-          UINum17Index := DosStatus;
-          if (UINum17Index=0) then
-          begin
+        70: begin
+          RunTermEng3('Looked at files in : '+Temp);
+          SetHostMode2;
+          findfirst(Temp+'FILES.BBS', 32, SearchRec(ConfBuf9View));     { Start the directory search. }
+          FidoNum3 := DosStatus;
+          if FidoNum3=0 then begin
             WriteHostText(#13#10'FILES.BBS found, show instead (Y/n): ');
-            LastKeyIndex := DrawHostMode(1);
+            LastKey := DrawHostMode(1);
             WriteHostText(#13#10#13#10);
-            if (LastKeyIndex<>78) then
-            begin
-              assign(DialBuf39File, Temp6.Temp2+'FILES.BBS');
-              reset(DialBuf39File);
-              if (ioresult=0) then
-              begin
-                Val5 := 0;
-                InfoFlag169Value := 0;
-                InfoBuf213View := RunAnsiAttr2(15);
-                InfoFlag170View := RunAnsiAttr2(14);
-                HostBuf5View := RunAnsiAttr2(13);
-                HostBuf6View := RunAnsiAttr2(10);
-                FidoBuf9View := RunAnsiAttr2(11);
-                if (Val9=0) then
-                begin
-                  InfoBuf213Value := 0;
-                  InfoFlag170Value := 0;
-                  HostBuf5Value := 0;
-                  HostBuf6Value := 0;
-                  FidoBuf9Value := 0;
+            if LastKey<>78 then begin
+              assign(FidoStream, Temp+'FILES.BBS');
+              reset(FidoStream);
+              if ioresult=0 then begin
+                Val2 := 0;
+                FidoFlag23 := 0;
+                InfoArea191 := RunAnsiAttr(15);
+                InfoFlag90View := RunAnsiAttr(14);
+                InfoArea192 := RunAnsiAttr(13);
+                InfoArea193 := RunAnsiAttr(10);
+                FidoArea3 := RunAnsiAttr(11);
+                if Val21=0 then begin
+                  InfoArea191Value := 0;
+                  InfoFlag90 := 0;
+                  InfoArea192Value := 0;
+                  InfoArea193Value := 0;
+                  FidoArea3Value := 0;
                 end;
-  {$I+}              while ((not eof(DialBuf39File)) and ((InfoFlag169Value=0) and ((LastKeyIndex<>291) and (UILong2View(
-  SwapBytesCount)=0)))) do{$I-}
-                begin
-                  {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-                  if (FileFlag15Value<>0) then
-                  begin
-                    if (not (UIFlag43Value in [32, 45])) then
-                    begin
-                      findfirst(Temp6.Temp2+WordAt(FileFlag15Text, 1), 32, SearchRec(ConfBuf11View));
-                      if (DosStatus=0) then
-                      begin
-                        unpacktime(DialLong2Count, DateTime(EmsiNum3View));
-                        FileFlag16Text := NumberField(HelpLong2Count, 10)+' '+NumberField(EmsiNum4Word, 2)+DialFlag22Text+
-  PString(@MonthAbbrevBuffer[HostNum3Index].f)^+DialFlag22Text+copy(
-  LongStr(EmsiNum3Word), 3, 2)+' ';
-                        FileFlag15Text := PadRight(FileFlag15Text, 14);
-                        insert(FileFlag16Text, FileFlag15Text, 14);
-                      end
-                      else
-                        insert('             Offline ', FileFlag15Text, 14);
-                      insert(FidoBuf9Text, FileFlag15Text, 35);
-                      insert(HostBuf6Text, FileFlag15Text, 25);
-                      insert(HostBuf5Text, FileFlag15Text, 15);
-                      insert(InfoFlag170Text, FileFlag15Text, 1);
-                    end
-                    else
-                      FileFlag15Text := InfoBuf213Text+FileFlag15Text;
+                {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) and (LastKey<>291) and (UIAddr3View(EngTotal)=0)
+do begin{$I-}
+                  {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+                  if ImpoFlag7<>0 then begin
+                    if not (FidoFlag24 in [32, 45]) then begin
+                      findfirst(Temp+WordAt(ImpoFlag7Text, 1), 32, SearchRec(ConfBuf9View));
+                      if DosStatus=0 then begin
+                        unpacktime(DialTotal4, DateTime(EmsiNum2View));
+                        UIFlag45Text := NumberField(HostTotal, 10)+' '+NumberField(EmsiNum3, 2)+DialFlag11View+
+  MonthAbbrevBuffer[HostNum]+
+DialFlag11View+copy(LongStr(EmsiNum2), 3, 2)+' ';
+                        ImpoFlag7Text := PadRight(ImpoFlag7Text, 14);
+                        insert(UIFlag45Text, ImpoFlag7Text, 14);
+                      end else begin
+                        insert('             Offline ', ImpoFlag7Text, 14);
+                      end;
+                      insert(FidoArea3, ImpoFlag7Text, 35);
+                      insert(InfoArea193, ImpoFlag7Text, 25);
+                      insert(InfoArea192, ImpoFlag7Text, 15);
+                      insert(InfoFlag90View, ImpoFlag7Text, 1);
+                    end else begin
+                      ImpoFlag7Text := InfoArea191+ImpoFlag7Text;
+                    end;
                   end;
-                  WriteHostText(TrimRight(FileFlag15Text)+#13#10);
+                  WriteHostText(TrimRight(ImpoFlag7Text)+#13#10);
                   SendHostMode3;
                 end;
-                close(DialBuf39File);
-                UINum17Index := ioresult;
-              end
-              else
+                close(FidoStream);
+                FidoNum3 := ioresult;
+              end else begin
                 WriteHostText(#13#10'Unable to open FILES.BBS'#13#10);
-            end
-            else
-              UINum17Index := 1;
+              end;
+            end else begin
+              FidoNum3 := 1;
+            end;
           end;
-          if (UINum17Index<>0) then
-          begin
-            findfirst(Temp6.Temp2+'DESCRIPT.ION', 34, SearchRec(ConfBuf11View));
-            UINum17Index := DosStatus;
-            if (UINum17Index=0) then
-            begin
+          if FidoNum3<>0 then begin
+            findfirst(Temp+'DESCRIPT.ION', 34, SearchRec(ConfBuf9View));
+            FidoNum3 := DosStatus;
+            if FidoNum3=0 then begin
               WriteHostText(#13#10'DESCRIPT.ION found, show instead (Y/n): ');
-              LastKeyIndex := DrawHostMode(1);
+              LastKey := DrawHostMode(1);
               WriteHostText(#13#10#13#10);
-              if (LastKeyIndex<>78) then
-              begin
-                assign(DialBuf39File, Temp6.Temp2+'DESCRIPT.ION');
-                reset(DialBuf39File);
-                if (ioresult=0) then
-                begin
-                  Val5 := 0;
-                  InfoFlag169Value := 0;
-                  if (Val9=0) then
-                  begin
-                    InfoBuf213Value := 0;
-                    InfoFlag170Value := 0;
-                    HostBuf5Value := 0;
-                    HostBuf6Value := 0;
-                    FidoBuf9Value := 0;
-                  end;
-  {$I+}                while ((not eof(DialBuf39File)) and ((InfoFlag169Value=0) and ((LastKeyIndex<>291) and (
-  UILong2View(SwapBytesCount)=0)))) do{$I-}
-                  begin
-                    {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-                    if (FileFlag15Value<>0) then
-                    begin
-                      findfirst(Temp6.Temp2+WordAt(FileFlag15Text, 1), 32, SearchRec(ConfBuf11View));
-                      if (DosStatus=0) then
-                      begin
-                        unpacktime(DialLong2Count, DateTime(EmsiNum3View));
-                        FileFlag16Text := NumberField(HelpLong2Count, 10)+' '+NumberField(EmsiNum4Word, 2)+DialFlag22Text+
-  PString(@MonthAbbrevBuffer[HostNum3Index].f)^+DialFlag22Text+copy(
-  LongStr(EmsiNum3Word), 3, 2)+' ';
-                        FileFlag15Text := PadRight(FileFlag15Text, 14);
-                        ConfNum7Index := 1;
-                        while (FileFlag15Buffer[ConfNum7Index]<>32) do
-                          inc(ConfNum7Index);
-                        FileFlag15Text := PadRight(copy(WordAt(FileFlag15Text, 1), 1, 13), 13)+FileFlag16Text+copy(
-  FileFlag15Text, (ConfNum7Index + 1), 255);
+              if LastKey<>78 then begin
+                assign(FidoStream, Temp+'DESCRIPT.ION');
+                reset(FidoStream);
+                if ioresult=0 then begin
+                  Val2 := 0;
+                  FidoFlag23 := 0;
+                  {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) and (LastKey<>291) and (UIAddr3View(EngTotal)=
+  0)
+do begin{$I-}
+                    {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+                    if ImpoFlag7<>0 then begin
+                      findfirst(Temp+WordAt(ImpoFlag7Text, 1), 32, SearchRec(ConfBuf9View));
+                      if DosStatus=0 then begin
+                        unpacktime(DialTotal4, DateTime(EmsiNum2View));
+                        UIFlag45Text := NumberField(HostTotal, 10)+' '+NumberField(EmsiNum3, 2)+DialFlag11View+
+  MonthAbbrevBuffer[HostNum]+
+DialFlag11View+copy(LongStr(EmsiNum2), 3, 2)+' ';
+                        ImpoFlag7Text := PadRight(ImpoFlag7Text, 14);
+                        FileNum19 := 1;
+                        while ImpoFlag7Buffer[FileNum19]<>32 do begin
+                          inc(FileNum19);
+                        end;
+                        ImpoFlag7Text := PadRight(copy(WordAt(ImpoFlag7Text, 1), 1, 13), 13)+UIFlag45Text+copy(
+  ImpoFlag7Text,
+FileNum19 + 1, 255);
                       end;
                     end;
-                    WriteHostText(TrimRight(FileFlag15Text)+#13#10);
+                    WriteHostText(TrimRight(ImpoFlag7Text)+#13#10);
                     SendHostMode3;
                   end;
-                  close(DialBuf39File);
-                  UINum17Index := ioresult;
-                end
-                else
+                  close(FidoStream);
+                  FidoNum3 := ioresult;
+                end else begin
                   WriteHostText(#13#10'Unable to open FILES.BBS'#13#10);
-              end
-              else
-                UINum17Index := 1;
+                end;
+              end else begin
+                FidoNum3 := 1;
+              end;
             end;
           end;
-          if (UINum17Index<>0) then
-          begin
+          if FidoNum3<>0 then begin
             WriteHostText(#13#10'Wildcard, (RETURN = *.*) : ');
-            TermUtilClearBuffer;
-            FileFlag15Value := 0;
-            Val6 := 1;
-            SendHostMode2(FileFlag15Text, 12, 0);
-            Val6 := 0;
+            TermEngClearBuffer;
+            ImpoFlag7 := 0;
+            Val4 := 1;
+            SendHostMode2(ImpoFlag7Text, 12, 0);
+            Val4 := 0;
             WriteHostText(#13#10#10);
-            if ((FileFlag15Value=0) or (FileFlag15Text='*')) then
-              FileFlag15Text := '*.*'
-            else
-            begin
-              if GetStrUtil8([58, 92], FileFlag15Text) then
-                FileFlag15Text := '*.*';
+            InfoArea191 := RunAnsiAttr(15);
+            InfoFlag90View := RunAnsiAttr(14);
+            InfoArea192 := RunAnsiAttr(3);
+            if Val21=0 then begin
+              InfoArea191Value := 0;
+              InfoFlag90 := 0;
+              InfoArea192Value := 0;
             end;
-            findfirst(Temp6.Temp2+FileFlag15Text, 63, SearchRec(ConfBuf11View));
-            InfoFlag169Value := 0;
-            Val5 := 0;
-            while ((DosStatus=0) and ((InfoFlag169Value=0) and ((LastKeyIndex<>291) and (UILong2View(SwapBytesCount)=
-  0)))) do
-            begin
-              unpacktime(DialLong2Count, DateTime(EmsiNum3View));
-              if ((HostNum3Word>=1) and (HostNum3Word<=12)) then
-                FileFlag15Text := '   '+NumberField(EmsiNum4Word, 2)+'-'+PString(@MonthAbbrevBuffer[HostNum3Index].f)^+'-'+
-  copy(LongStr(EmsiNum3Word), 3, 2)+' '+
-  NumberField(EmsiNum5Word, 2)+':'+ZeroPad(EmsiNum6Word, 2)
-              else
-                FileFlag15Value := 0;
-              if ((HostFlag2Value and 16)=16) then
-                WriteHostText(PadRight(FidoFlag14Text, 14)+'             '+FileFlag15Text+'  DIRECTORY'+#13#10)
-              else
-                WriteHostText(PadRight(FidoFlag14Text, 14)+NumberField(HelpLong2Count, 13)+FileFlag15Text+#13#10);
-              findnext(SearchRec(ConfBuf11View));
+            if (ImpoFlag7=0) or (ImpoFlag7Text='*') then begin
+              ImpoFlag7Text := '*.*';
+            end else begin
+              if GetStrUtil8([58, 92], ImpoFlag7Text)<>0 then begin
+                ImpoFlag7Text := '*.*';
+              end;
+            end;
+            findfirst(Temp+ImpoFlag7Text, 63, SearchRec(ConfBuf9View)); { Start the directory search. }
+            FidoFlag23 := 0;
+            Val2 := 0;
+            while (DosStatus=0) and (FidoFlag23=0) and (LastKey<>291) and (UIAddr3View(EngTotal)=0) do begin
+              unpacktime(DialTotal4, DateTime(EmsiNum2View));
+              if (HostNum>=1) and (HostNum<=12) then begin
+                ImpoFlag7Text := '   '+NumberField(EmsiNum3, 2)+'-'+MonthAbbrevBuffer[HostNum]+'-'+copy(LongStr(EmsiNum2), 3,
+  2)+
+' '+NumberField(EmsiNum4, 2)+':'+ZeroPad(EmsiNum5, 2);
+              end else begin
+                ImpoFlag7 := 0;
+              end;
+              if (FileFlag40 and 16)=16 then begin
+                ImpoFlag7Text := PadRight(FidoFlag27Text, 14)+'             '+ImpoFlag7Text+'  DIRECTORY';
+              end else begin
+                ImpoFlag7Text := PadRight(FidoFlag27Text, 14)+NumberField(HostTotal, 13)+ImpoFlag7Text;
+              end;
+              insert(InfoArea192, ImpoFlag7Text, 28);
+              insert(InfoFlag90View, ImpoFlag7Text, 15);
+              insert(InfoArea191, ImpoFlag7Text, 1);
+              WriteHostText(ImpoFlag7Text+#13#10);
+              findnext(SearchRec(ConfBuf9View));
               SendHostMode3;
             end;
           end;
-          if (LastKeyIndex<>291) then
+          if LastKey<>291 then begin
             SendHostMode;
-        end;
-        84:
-        begin
-          FileFlag15Value := 0;
-          WriteHostText(#13#10'File to type : ');
-          Val6 := 1;
-          SendHostMode2(FileFlag15Text, 46, 0);
-          Val6 := 0;
-          WriteHostText(#13#10);
-          if (Val10=0) then
-            assign(DialBuf39File, Temp6.Temp2+TrimChars(FileFlag15Text, [58, 92]))
-          else
-          begin
-            if ((pos(':', FileFlag15Text)<>0) or (pos(':', FileFlag15Text)<>0)) then
-              assign(DialBuf39File, FileFlag15Text)
-            else
-              assign(DialBuf39File, Temp6.Temp2+FileFlag15Text);
           end;
-          {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-          reset(DialBuf39File);
-          if (ioresult=0) then
-          begin
-            RunTermUtil2('Typed file : '+Temp6.Temp2+FileFlag15Text);
-            Val5 := 0;
-            InfoFlag169Value := 0;
-  {$I+}          while ((not eof(DialBuf39File)) and ((InfoFlag169Value=0) and ((not TermUtilCopyData(RegFFlag2Value))
-  and (KeyReady=0)))) do{$I-}
-            begin
-              {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-              WriteHostText(FileFlag15Text+#13#10);
+        end;
+        84: begin
+          ImpoFlag7 := 0;
+          WriteHostText(#13#10'File to type : ');
+          Val4 := 1;
+          SendHostMode2(ImpoFlag7Text, 46, 0);
+          Val4 := 0;
+          WriteHostText(#13#10);
+          if Val12=0 then begin
+            assign(FidoStream, Temp+TrimChars(ImpoFlag7Text, [58, 92]));
+          end else begin
+            if (pos(':', ImpoFlag7Text)<>0) or (pos(':', ImpoFlag7Text)<>0) then begin
+              assign(FidoStream, ImpoFlag7Text);
+            end else begin
+              assign(FidoStream, Temp+ImpoFlag7Text);
+            end;
+          end;
+          {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+          reset(FidoStream);
+          if ioresult=0 then begin
+            RunTermEng3('Typed file : '+Temp+ImpoFlag7Text);
+            Val2 := 0;
+            FidoFlag23 := 0;
+            {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) and (TermEngCopyData(HostFlag6)=0) and (KeyReady=0)
+  do
+begin{$I-}
+              {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+              WriteHostText(ImpoFlag7Text+#13#10);
               SendHostMode3;
             end;
-            close(DialBuf39File);
-            UINum17Index := ioresult;
-          end
-          else
+            close(FidoStream);
+            FidoNum3 := ioresult;
+          end else begin
             WriteHostText(#13#10'Could not open file'#13#10);
-        end;
-        71:
-        begin
-          WriteHostText(#13#10'Say goodbye (y/N): ');
-          LastKeyIndex := DrawHostMode(1);
-          if (LastKeyIndex=89) then
-          begin
-            if (Val9<>0) then
-              ReportDialogsCarrier2(0);
-            RunTermUtil2('User off-line');
-            LastKeyIndex := 291;
           end;
         end;
-        85:
-        begin
-          if SendHostModeProtocol(Val16) then
-          begin
-            LastKeyIndex := 0;
-            if (Val10<>0) then
-            begin
+        71: begin
+          WriteHostText(#13#10'Say goodbye (y/N): ');
+          LastKey := DrawHostMode(1);
+          if LastKey=89 then begin
+            if Val10<>0 then begin
+              ReportDialogsCarrier2(0);
+            end;
+            RunTermEng3('User off-line');
+            LastKey := 291;
+          end;
+        end;
+        85: begin
+          if SendHostModeProtocol(Val38)<>0 then begin
+            LastKey := 0;
+            if Val12<>0 then begin
               WriteHostText(#13#10#10'Where to put uploads ?'#13#10#10);
-              WriteHostText('(1) '+Temp8+#13#10);
-              WriteHostText('(2) '+Temp6.Temp2+#13#10);
-              LastKeyIndex := DrawHostMode(1);
-              case LastKeyIndex of
-                49:
-                  FileFlag15Text := Temp8;
-                50:
-                  FileFlag15Text := Temp6.Temp2;
-              else
-                LastKeyIndex := 4095;
+              WriteHostText('(1) '+Temp2+#13#10);
+              WriteHostText('(2) '+Temp+#13#10);
+              LastKey := DrawHostMode(1);
+              case LastKey of
+                49: begin
+                  ImpoFlag7Text := Temp2;
+                end;
+                50: begin
+                  ImpoFlag7Text := Temp;
+                end;
+                else begin
+                  LastKey := 4095;
+                end;
               end;
-            end
-            else
-              FileFlag15Text := Temp8;
-            if ((LastKeyIndex<>291) and (LastKeyIndex<>4095)) then
-            begin
-              SetHostMode;
-              if (Val16 in [1..2, 7..9]) then
-              begin
-                WriteHostText('Protocol: '+GetDialogsProtocol(Val16)+#13#10);
+            end else begin
+              ImpoFlag7Text := Temp2;
+            end;
+            if (LastKey<>291) and (LastKey<>4095) then begin
+              SetHostMode2;
+              if Val38 in [1..2, 7..9] then begin
+                WriteHostText('Protocol: '+GetDialogsProtocol(Val38)+#13#10);
                 WriteHostText('Start sending file(s), hold down CTRL-X to abort'#13#10);
-                case Val16 of
-                  1:
-                    ConfFlag48Value := 6;
-                  2:
-                    ConfFlag48Value := 9;
-                  7:
-                    ConfFlag48Value := 4;
-                  8:
-                    ConfFlag48Value := 5;
-                  9:
-                    ConfFlag48Value := 7;
-                end;
-                RunXferWin3(DialNum3Index, SwapBytesIndex, 1, ConfFlag48Value, 2, FileFlag15Text);
-                DialFlag34Value := 18;
-              end
-              else
-              begin
-                WriteHostText('Protocol: '+GetDialogsProtocol(Val16)+#13#10);
-                WriteHostText(#13#10'File    : ');
-                TermUtilClearBuffer;
-                HostBuf3Value := 0;
-                SendHostMode2(HostBuf3View, 12, 0);
-                if (HostBuf3Value<>0) then
-                begin
-                  WriteHostText(#13#10#10'Start sending file(s), hold down CTRL-X to abort'#13#10);
-                  case Val16 of
-                    3:
-                      ConfFlag48Value := 8;
-                    4:
-                      ConfFlag48Value := 0;
-                    5:
-                      ConfFlag48Value := 2;
-                    6:
-                      ConfFlag48Value := 3;
+                case Val38 of
+                  1: begin
+                    PhonFlag40 := 6;
                   end;
-                  RunXferWin3(DialNum3Index, SwapBytesIndex, 1, ConfFlag48Value, 2, '');
+                  2: begin
+                    PhonFlag40 := 10;
+                  end;
+                  7: begin
+                    PhonFlag40 := 4;
+                  end;
+                  8: begin
+                    PhonFlag40 := 5;
+                  end;
+                  9: begin
+                    PhonFlag40 := 7;
+                  end;
                 end;
-                DialFlag34Value := 18;
+                OpenWindow(1, ScreenRows, ScreenCols, ScreenRows, InfoFlag16, InfoFlag16, 0, 0, 0, '');
+                RunXferWin4(EngTotal, 1, PhonFlag40, 2, ImpoFlag7Text);
+                CloseWindow;
+                ImpoFlag6 := 18;
+              end else begin
+                WriteHostText('Protocol: '+GetDialogsProtocol(Val38)+#13#10);
+                WriteHostText(#13#10'File    : ');
+                TermEngClearBuffer;
+                XferArea2Value := 0;
+                SendHostMode2(XferArea2, 12, 0);
+                if XferArea2Value<>0 then begin
+                  WriteHostText(#13#10#10'Start sending file(s), hold down CTRL-X to abort'#13#10);
+                  case Val38 of
+                    3: begin
+                      PhonFlag40 := 8;
+                    end;
+                    4: begin
+                      PhonFlag40 := 0;
+                    end;
+                    5: begin
+                      PhonFlag40 := 2;
+                    end;
+                    6: begin
+                      PhonFlag40 := 3;
+                    end;
+                  end;
+                  OpenWindow(1, ScreenRows, ScreenCols, ScreenRows, InfoFlag16, InfoFlag16, 0, 0, 0, '');
+                  RunXferWin4(EngTotal, 1, PhonFlag40, 2, '');
+                  CloseWindow;
+                end;
+                ImpoFlag6 := 18;
               end;
-              FlushInBuffer(DialNum3Index, SwapBytesIndex);
-              TermUtilClearBuffer;
+              FlushInBuffer(EngTotal);
+              TermEngClearBuffer;
             end;
           end;
         end;
-        68:
-        begin
-          if SendHostModeProtocol(Val16) then
-          begin
-            SetHostMode;
+        68: begin
+          if SendHostModeProtocol(Val38)<>0 then begin
+            SetHostMode2;
             WriteHostText('Download from current directory, wildcards (*,?) are allowed'#13#10#10);
-            FileFlag15Value := 0;
+            ImpoFlag7 := 0;
             WriteHostText('Files: ');
-            Val6 := 1;
-            SendHostMode2(FileFlag15Text, 70, 0);
-            Val6 := 0;
+            Val4 := 1;
+            SendHostMode2(ImpoFlag7Text, 70, 0);
+            Val4 := 0;
             WriteHostText(#13#10#10);
-            if (FileFlag15Value<>0) then
-            begin
-              FileNum3Index := 5000;
-              ApAbsPclSetStatus2(FidoLong3Ptr, HostLongValue, FileNum3Index);
-              ConfNum7Index := 1;
-              HostNum2Count := 0;
-              while (WordAt(FileFlag15Text, ConfNum7Value)<>'') do
-              begin
-                findfirst(Temp6.Temp2+WordAt(FileFlag15Text, ConfNum7Value), 32, SearchRec(ConfBuf11View));
-                while (DosStatus=0) do
-                begin
-                  ApAbsPclSetStatus3(FidoLong3Ptr, HostLongPtr, Temp6.Temp2+FidoFlag14Text);
-                  inc(HostNum2Count, HelpLong2Count);
-                  WriteHostText(StrUtilCopyText3(HelpLong2Count, 14)+' '+FidoFlag14Text+#13#10);
-                  findnext(SearchRec(ConfBuf11View));
+            if ImpoFlag7<>0 then begin
+              FileNum2 := 5000;
+              ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
+              FileNum19 := 1;
+              CallTotal3 := 0;
+              while WordAt(ImpoFlag7Text, FileNum19Value)<>'' do begin
+                findfirst(Temp+WordAt(ImpoFlag7Text, FileNum19Value), 32, SearchRec(ConfBuf9View));
+                while DosStatus=0 do begin
+                  ApAbsPclSetStatus3(XferAddr, ConfFlagPtr, Temp+FidoFlag27Text);
+                  inc(CallTotal3, HostTotal);
+                  WriteHostText(StrUtilCopyText3(HostTotal, 14)+' '+FidoFlag27Text+#13#10);
+                  findnext(SearchRec(ConfBuf9View));
                 end;
-                inc(ConfNum7Index);
+                inc(FileNum19);
               end;
-              if ((HostLongCount<>0) and (HostNum2Count>0)) then
-              begin
-                WriteHostText(#10'Total size : '+StrUtilCopyText3(HostNum2Count, 14)+#13#10);
+              if (ConfFlagCount<>0) and (CallTotal3>0) then begin
+                WriteHostText(#10'Total size : '+StrUtilCopyText3(CallTotal3, 14)+#13#10);
                 WriteHostText(#10'RETURN to start, (G)oodbye after transfer, (A)bort'#13#10#10);
-                LastKeyIndex := 0;
-                while ((LastKeyIndex<>13) and ((LastKeyIndex<>65) and ((LastKeyIndex<>71) and (LastKeyIndex<>291)))) do
-                  LastKeyIndex := DrawHostMode(1);
-                Val15 := 0;
-                if (LastKeyIndex=71) then
-                begin
-                  LastKeyIndex := 13;
-                  Val15 := 1;
+                LastKey := 0;
+                while (LastKey<>13) and (LastKey<>65) and (LastKey<>71) and (LastKey<>291) do begin
+                  LastKey := DrawHostMode(1);
                 end;
-                if (LastKeyIndex=13) then
-                begin
-                  WriteHostText('Protocol: '+GetDialogsProtocol(Val16)+#13#10);
-                  case Val16 of
-                    1:
-                      ConfFlag48Value := 6;
-                    2:
-                    begin
-                      ConfFlag48Value := 9;
-                      PutString(SwapBytesPtr, 'ZAP');
+                Val36 := 0;
+                if LastKey=71 then begin
+                  LastKey := 13;
+                  Val36 := 1;
+                end;
+                if LastKey=13 then begin
+                  WriteHostText('Protocol: '+GetDialogsProtocol(Val38)+#13#10);
+                  case Val38 of
+                    1: begin
+                      PhonFlag40 := 6;
                     end;
-                    3:
-                      ConfFlag48Value := 8;
-                    4:
-                      ConfFlag48Value := 0;
-                    5:
-                      ConfFlag48Value := 2;
-                    6:
-                      ConfFlag48Value := 3;
-                    7:
-                      ConfFlag48Value := 4;
-                    8:
-                      ConfFlag48Value := 5;
-                    9:
-                      ConfFlag48Value := 7;
+                    2: begin
+                      PhonFlag40 := 10;
+                      PutString(EngTotalPtr, 'ZAP');
+                    end;
+                    3: begin
+                      PhonFlag40 := 8;
+                    end;
+                    4: begin
+                      PhonFlag40 := 0;
+                    end;
+                    5: begin
+                      PhonFlag40 := 2;
+                    end;
+                    6: begin
+                      PhonFlag40 := 3;
+                    end;
+                    7: begin
+                      PhonFlag40 := 4;
+                    end;
+                    8: begin
+                      PhonFlag40 := 5;
+                    end;
+                    9: begin
+                      PhonFlag40 := 7;
+                    end;
                   end;
                   WriteHostText('Start receiving file(s), hold down CTRL-X to abort'#13#10);
-                  RunXferWin3(DialNum3Index, SwapBytesIndex, 0, ConfFlag48Value, 0, '');
-                  TermUtilClearBuffer;
-                  if (Val15<>0) then
-                  begin
-                    if (Val9<>0) then
+                  RunXferWin4(EngTotal, 0, PhonFlag40, 0, '');
+                  TermEngClearBuffer;
+                  if Val36<>0 then begin
+                    if Val10<>0 then begin
                       ReportDialogsCarrier2(0);
-                    LastKeyIndex := 291;
+                    end;
+                    LastKey := 291;
                   end;
                 end;
               end;
-              FreeApAbsPcl2(FidoLong3Count, HostLongCount, FileNum3Index);
+              FreeApAbsPcl5(XferAddrCount, ConfFlag, FileNum2);
             end;
           end;
         end;
-        73:
-        begin
-          if (Val10<>0) then
+        73: begin
+          if Val12<>0 then begin
             HostModeGetDirectoryDrive;
+          end;
         end;
-        82:
-        begin
-          if (Val10<>0) then
-          begin
-            SetHostMode;
-            InfoFlag169Value := 0;
-            Val5 := 0;
-            assign(DialBuf39File, ProgBuf2Text+'HOSTMODE.MSG');
-            {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-            reset(DialBuf39File);
-            if (ioresult=0) then
-            begin
-              RunTermUtil2('Reading messages');
-  {$I+}            while ((not eof(DialBuf39File)) and (InfoFlag169Value=0)) do{$I-}
-              begin
-                {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-                WriteHostText(FileFlag15Text+#13#10);
+        82: begin
+          if Val12<>0 then begin
+            SetHostMode2;
+            FidoFlag23 := 0;
+            Val2 := 0;
+            assign(FidoStream, ProgFlagView+'HOSTMODE.MSG');
+            {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+            reset(FidoStream);
+            if ioresult=0 then begin
+              RunTermEng3('Reading messages');
+              {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) do begin{$I-}
+                {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+                WriteHostText(ImpoFlag7Text+#13#10);
                 SendHostMode3;
               end;
-              close(DialBuf39File);
-              UINum17Index := ioresult;
-            end
-            else
+              close(FidoStream);
+              FidoNum3 := ioresult;
+            end else begin
               WriteHostText(#13#10'No messages'#13#10);
+            end;
           end;
         end;
-        83:
-        begin
-          if (Val10<>0) then
-          begin
-            if (UserBuf14Value=0) then
-              WriteHostText(#13#10'You must define a password first'#13#10)
-            else
-            begin
-              FileFlag15Value := 0;
+        83: begin
+          if Val12<>0 then begin
+            if UserArea9Value=0 then begin
+              WriteHostText(#13#10'You must define a password first'#13#10);
+            end else begin
+              ImpoFlag7 := 0;
               WriteHostText(#13#10'Shutdown password : ');
-              Val6 := 1;
-              SendHostMode2(FileFlag15Text, 24, 1);
-              Val6 := 0;
-              if (FileFlag15Text=UpperString(UserBuf14Text)) then
-              begin
-                if (Val9<>0) then
+              Val4 := 1;
+              SendHostMode2(ImpoFlag7Text, 24, 1);
+              Val4 := 0;
+              if ImpoFlag7Text=UpperString(UserArea9) then begin
+                if Val10<>0 then begin
                   ReportDialogsCarrier2(0);
-                RunTermUtil2('System shut down. Terminate terminated.');
-                LastKeyWord := 65535;
+                end;
+                RunTermEng3('Supervisor shut down');
+                HostFlag := 248;
               end;
             end;
           end;
         end;
-        72:
-        begin
-          if (Val10<>0) then
-          begin
-            ConfNum7Index := (Temp6.Val - 64);
-            if NumFmtCallDos2(ConfNum7Value) then
-              FileFlag15Text := 'CD-ROM drive no free space'
-            else
-            begin
-              if (diskfree(ConfNum7Value)<>(-1)) then
-              begin
-                if (diskfree(ConfNum7Value)=1073725440) then
-                  FileFlag15Text := 'More than 1 Giga free'
-                else
-                  FileFlag15Text := 'Free space: '+StrUtilCopyText3(diskfree(ConfNum7Value), 15)+' bytes';
-              end
-              else
-                FileFlag15Text := 'Drive not found';
+        72: begin
+          if Val12<>0 then begin
+            FileNum19 := Val14 - 64;
+            if NumFmtCallDos2(FileNum19Value)<>0 then begin
+              ImpoFlag7Text := 'CD-ROM drive no free space';
+            end else begin
+              if diskfree(FileNum19Value)<>(-1) then begin
+                if diskfree(FileNum19Value)=1073725440 then begin
+                  ImpoFlag7Text := 'More than 1 Giga free';
+                end else begin
+                  ImpoFlag7Text := 'Free space: '+StrUtilCopyText3(diskfree(FileNum19Value), 15)+' bytes';
+                end;
+              end else begin
+                ImpoFlag7Text := 'Drive not found';
+              end;
             end;
-            RunTermUtil2(FileFlag15Text);
-            WriteHostText(#13#10+FileFlag15Text+#13#10);
+            RunTermEng3(ImpoFlag7Text);
+            WriteHostText(#13#10+ImpoFlag7Text+#13#10);
           end;
         end;
-        78:
-        begin
-          if (Val10<>0) then
-          begin
+        78: begin
+          if Val12<>0 then begin
             WriteHostText(#13#10'New path  : ');
-            FileFlag15Text := Temp6.Temp2;
-            Val6 := 1;
-            SendHostMode2(FileFlag15Text, 46, 0);
-            Val6 := 0;
-            if (FileFlag15Text<>Temp6.Temp2) then
-            begin
-              FileFlag15Text := fexpand(AddBackslash(UpperString(FileFlag15Text)));
-              findfirst(FileFlag15Text+'*.*', 63, SearchRec(ConfBuf11View));
-              if ((DosStatus=0) or (DosStatus=18)) then
-              begin
-                Temp6.Temp := FileFlag15Text;
-                RunTermUtil2('Change directory : '+Temp6.Temp2);
-              end
-              else
+            ImpoFlag7Text := Temp;
+            Val4 := 1;
+            SendHostMode2(ImpoFlag7Text, 46, 0);
+            Val4 := 0;
+            if ImpoFlag7Text<>Temp then begin
+              ImpoFlag7Text := fexpand(AddBackslash(UpperString(ImpoFlag7Text)));
+              findfirst(ImpoFlag7Text+'*.*', 63, SearchRec(ConfBuf9View));
+              if (DosStatus=0) or (DosStatus=18) then begin
+                Temp := ImpoFlag7Text;
+                RunTermEng3('Change directory : '+Temp);
+              end else begin
                 WriteHostText(#13#10'Path not found'#13#10);
+              end;
             end;
           end;
         end;
-        69:
-        begin
-          if (Val10<>0) then
-          begin
+        69: begin
+          if Val12<>0 then begin
             WriteHostText(#13#10'Erase     : ');
-            FileFlag15Value := 0;
-            Val6 := 1;
-            SendHostMode2(FileFlag15Text, 46, 0);
-            Val6 := 0;
-            FileFlag15Text := TrimChars(FileFlag15Text, [58, 92]);
-            if (FileFlag15Value<>0) then
-            begin
-              assign(DialBuf39File, Temp6.Temp2+FileFlag15Text);
-              setfattr(DialBuf39View, 32);
-              UINum17Index := ioresult;
-              if (UINum17Index=0) then
-              begin
-                erase(DialBuf39View);
-                UINum17Index := ioresult;
-                if (UINum17Index=0) then
-                begin
+            ImpoFlag7 := 0;
+            Val4 := 1;
+            SendHostMode2(ImpoFlag7Text, 46, 0);
+            Val4 := 0;
+            ImpoFlag7Text := TrimChars(ImpoFlag7Text, [58, 92]);
+            if ImpoFlag7<>0 then begin
+              assign(FidoStream, Temp+ImpoFlag7Text);
+              setfattr(FidoStreamValue, 32);
+              FidoNum3 := ioresult;
+              if FidoNum3=0 then begin
+                erase(FidoStreamView);
+                FidoNum3 := ioresult;
+                if FidoNum3=0 then begin
                   WriteHostText(#13#10'File erased'#13#10);
-                  RunTermUtil2('Erased : '+Temp6.Temp2+FileFlag15Text);
+                  RunTermEng3('Erased : '+Temp+ImpoFlag7Text);
                 end;
               end;
-              if (UINum17Index<>0) then
+              if FidoNum3<>0 then begin
                 WriteHostText(#13#10'Could not erase file'#13#10);
+              end;
             end;
           end;
         end;
-        76:
-        begin
-          if (Val10<>0) then
-          begin
-            SetHostMode;
+        76: begin
+          if Val12<>0 then begin
+            SetHostMode2;
             WriteHostText('Enter wildcard (CONFIG.SYS, D:AUTO*.*, E:HELLO?.TXT). Any key to stop search'#13#10);
             WriteHostText('Wildcard: ');
-            FileFlag15Value := 0;
-            Val6 := 1;
-            SendHostMode2(FileFlag15Text, 14, 0);
-            Val6 := 0;
+            ImpoFlag7 := 0;
+            Val4 := 1;
+            SendHostMode2(ImpoFlag7Text, 14, 0);
+            Val4 := 0;
             WriteHostText(#13#10#10);
-            if (FileFlag15Value<>0) then
-            begin
-              RunTermUtil2('Locating : '+FileFlag15Text);
-              ConfNum7Index := FileFlag15Value;
-              while ((ConfNum7Word>1) and (not (FileFlag15Buffer[(ConfNum7Index - 1)] in [58, 92]))) do
-                dec(ConfNum7Index);
-              FileFlag16Text := copy(FileFlag15Text, ConfNum7Index, 255);
-              ConfNum7Index := 0;
-              if ((FileFlag15Value>1) and ((UIFlag43Value in [65..90]) and (UIFlag44Value=58))) then
-                HostModeFindFileDirectory(copy(FileFlag15Text, 1, 2))
-              else
-                HostModeFindFileDirectory(copy(Temp6.Temp2, 1, 2));
+            if ImpoFlag7<>0 then begin
+              RunTermEng3('Locating : '+ImpoFlag7Text);
+              FileNum19 := ImpoFlag7;
+              while (FileNum19>1) and (not ((ImpoFlag7Buffer[FileNum19 - 1]) in [58, 92])) do begin
+                dec(FileNum19);
+              end;
+              UIFlag45Text := copy(ImpoFlag7Text, FileNum19, 255);
+              FileNum19 := 0;
+              if (ImpoFlag7>1) and (FidoFlag24 in [65..90]) and (ImpoFlag8=58) then begin
+                HostModeFindFileDirectory(copy(ImpoFlag7Text, 1, 2));
+              end else begin
+                HostModeFindFileDirectory(copy(Temp, 1, 2));
+              end;
               WriteHostText(#13' '#13#10);
             end;
           end;
         end;
-        49..51:
-        begin
-          if (Val10<>0) then
-          begin
-            ConfNum7Index := (LastKeyIndex - 48);
-            if (UserBuf20Buffer[ConfNum7Index].f<>0) then
-            begin
-              RunTermUtil2('Calling external: '+PString(@UserBuf18Buffer[ConfNum7Index].f)^);
+        49..51: begin
+          if Val12<>0 then begin
+            FileNum19 := LastKey - 48;
+            if Slot129[FileNum19].v<>0 then begin
+              RunTermEng3('Calling external: '+UserBuf3Buffer[FileNum19]);
               TermUtilAssignFile3(0);
-              if RunExternalProgram('', PString(@UserBuf20Buffer[ConfNum7Index].f)^, 0, 0, 1) then;
-            end
-            else
+              if RunExternalProgram('', UserBuf4Buffer[FileNum19], 0, 0, 1)<>0 then begin
+              end;
+            end else begin
               WriteHostText(#13#10'No command defined'#13#10);
+            end;
           end;
         end;
       end;
-      if ((LastKeyIndex<>291) and (word(LastKeyIndex)<>65535)) then
-        ScanHostMode;
-    until ((LastKeyIndex=291) or (word(LastKeyIndex)=65535));
-    if ((LastKeyIndex=291) and (Val9<>0)) then
+      if (LastKey<>291) and (HostFlag=0) then begin
+        ScanHostMode2;
+      end;
+    until (LastKey=291) or (HostFlag<>0);
+    if (LastKey=291) and (Val10<>0) then begin
       ReportDialogsCarrier2(0);
+    end;
     CloseWindow;
   end;
-begin
-  Val11 := ConfFlag43Value;
-  ConfFlag43Value := 0;
-  Val6 := 0;
-  LastKeyIndex := 0;
-  if (UIFlag45Value<>0) then
-    ShowTermUIScreen(0);
-  Val8 := KeysFlag21Value;
-  KeysFlag21Value := 0;
-  Val9 := 1;
-  XferNumValue := 0;
-  OpenWindow(1, 1, ScreenColsValue, ScreenRowsValue, ConfFlag33Value, ConfFlag35Value, 0, 0, ConfFlag34Value, '');
-  RunWindows4;
-  WriteColourAt(1, 1, ConfFlag37Value, PadRight(CentreText('Terminate Host Mode', CentreColValue), ScreenColsValue));
-  WriteColourAt(1, 2, InfoFlag10Value, RepeatChar(196, ScreenColsValue));
-  ProcessWindows2(1, 3, ScreenColsValue, (ScreenRowsValue - 2), 7, SetuFlag24Value);
-  WriteColourAt(1, (ScreenRowsValue - 1), InfoFlag10Value, RepeatChar(205, ScreenColsValue));
-  DrawWindows(2, 4, 32, 8, ConfFlag33Value, 3, 1);
-  DrawWindows(2, 10, 32, 16, ConfFlag33Value, 3, 1);
-  DrawWindows(2, 18, 32, 22, ConfFlag33Value, 3, 1);
-  DrawWindows((ScreenColsValue - 42), 4, (ScreenColsValue - 1), 22, ConfFlag33Value, 3, 1);
-  MainFlag18Value := ConfFlag33Value;
-  WriteAt(22, 4, ConfFlag6Ch+' Status '+ConfFlag5Ch);
-  ColourRect(23, 4, 30, 4, ConfFlag34Value);
-  WriteAt(23, 10, ConfFlag6Ch+' Modem '+ConfFlag5Ch);
-  ColourRect(24, 10, 30, 10, ConfFlag34Value);
-  WriteAt(24, 18, ConfFlag6Ch+' Time '+ConfFlag5Ch);
-  ColourRect(25, 18, 30, 18, ConfFlag34Value);
-  WriteAt((ScreenColsValue - 11), 4, ConfFlag6Ch+' System '+ConfFlag5Ch);
-  ColourRect((ScreenColsValue - 10), 4, (ScreenColsValue - 3), 4, ConfFlag34Value);
-  MainFlag18Value := ConfFlag35Value;
-  WriteAt((ScreenColsValue - 40), 5, 'Environment : '+GetTaskEnv(UINum14View)+' ('+PString(
-  @CpuNamesBuffer[CpuPNumIndex].f)^+')');
-  WriteAt((ScreenColsValue - 40), 6, 'Comm.       : COM'+LongStr(ConfFlag54Value)+','+LongStr(ConfLong2Count)+' '+LongStr(
-  ConfFlag55Value)+ConfFlag57Ch+
-  LongStr(ConfFlag56Value));
-  for ConfNum7Index := 1 to 10 do
+  { Using the hostmode settings and help. }
+  procedure HostModeFindFileSystem;
+  var
+    Arg: array[1..4] of byte;
   begin
-    if (UserFlag13Buffer[ConfNum7Index].f<>0) then
-      FileFlag15Text := 'Supervisor'
-    else
-      FileFlag15Text := 'Normal';
-    WriteAt((ScreenColsValue - 40), (ConfNum7Index + 11), PadRight(FileFlag15Text, 11)+YesNo(
-  UserFlag14Buffer[ConfNum7Index].f)+'  '+copy(PString(
-  @UserBuf24Buffer[ConfNum7Index].f)^, 1, 22));
-  end;
-  WriteColourAt((ScreenColsValue - 40), 11, ConfFlag36Value, 'Status     Call Username');
-  SetWindow(4, 11, 30, 15);
-  MoveCursor(1, 1);
-  {$I+}writeln(#10#10#10#13); {$I-}
-  if (StarFlag5Value<>0) then
-  begin
-    Temp5 := GetApCom3(DialNum3Index, SwapBytesIndex);
-    WaitTicks(50);
-    if (GetApCom3(DialNum3Index, SwapBytesIndex)<>Temp5) then
-      Val9 := 1;
     HostModeFindFileFiles;
-  end
-  else
-  begin
-    if GetApCom3(DialNum3Index, SwapBytesIndex) then
-    begin
-      FileFlag15Text := 'Carrier is high, logging in';
-      RunTermUtil2(FileFlag15Text);
-      ShowErrorMessage(FileFlag15Text, 0);
-      if (KeyReady<>0) then
-        LastKeyIndex := ReadKeyCode;
-      if (LastKeyIndex<>27) then
-        HostModeFindFileFiles;
+  end;
+begin
+  PhonFlag40 := 1;
+  ReportTermUtil(PhonFlag40);
+  Val17 := XferFlag20;
+  XferFlag20 := 1;
+  Val4 := 0;
+  LastKey := 0;
+  if KeysFlag22<>0 then begin
+    ShowTermUIScreen(0);
+  end;
+  Val8 := EngFlag34;
+  EngFlag34 := 0;
+  Val10 := 1;
+  XferFlag := 0;
+  OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  RunWindows4;
+  WriteColourAt(1, 1, FileFlag16, 'Terminate Host Mode');
+  WriteColourAt(1, 2, InfoFlag18, RepeatChar(196, ScreenCols));
+  ProcessWindows2(1, 3, ScreenCols, ScreenRows - 2, 7, InfoFlag42);
+  WriteColourAt(1, ScreenRows - 1, InfoFlag18, RepeatChar(205, ScreenCols));
+  DrawWindows(2, 4, ScreenCols - 44, 8, SetuFlag31, 3, 1);
+  DrawWindows(2, 10, ScreenCols - 44, 22, SetuFlag31, 3, 1);
+  DrawWindows(ScreenCols - 42, 4, ScreenCols - 1, 22, SetuFlag31, 3, 1);
+  UserFlag51 := SetuFlag31;
+  WriteAt(4, 4, chr(HelpFlag3)+' Status '+chr(HelpFlag2));
+  ColourRect(5, 4, 12, 4, SetuFlag32);
+  WriteAt(4, 10, chr(HelpFlag3)+' Modem '+chr(HelpFlag2));
+  ColourRect(5, 10, 11, 10, SetuFlag32);
+  WriteAt(ScreenCols - 11, 4, chr(HelpFlag3)+' System '+chr(HelpFlag2));
+  ColourRect(ScreenCols - 10, 4, ScreenCols - 3, 4, SetuFlag32);
+  UserFlag51 := SetuFlag33;
+  WriteAt(ScreenCols - 40, 5, 'Environment : '+GetTaskEnv(TaskFlagView)+' ('+GetCpuProbe(CpuPPosnValue)+')');
+  WriteAt(ScreenCols - 40, 6, 'Comm.       : COM'+LongStr(ConfFlag33)+','+LongStr(ConfTotal5)+' '+LongStr(ConfFlag34)+
+chr(ConfFlag36)+LongStr(ConfFlag35));
+  for FileNum19 := 1 to 10 do begin
+    if Slot85[FileNum19].v<>0 then begin
+      ImpoFlag7Text := 'Supervisor';
+    end else begin
+      ImpoFlag7Text := 'Normal';
     end;
-    FileFlag15Value := 0;
-    if (LastKeyIndex<>27) then
-    begin
+    WriteAt(ScreenCols - 40, FileNum19 + 11, PadRight(ImpoFlag7Text, 11)+GetTermUtil11(Slot86[FileNum19].v)+'  '+copy(
+UserBuf5Buffer[FileNum19], 1, 22));
+  end;
+  WriteColourAt(ScreenCols - 40, 11, SetuFlag34, 'Status     Call Username');
+  SetWindow(4, 11, ScreenCols - 46, 21);
+  MoveCursor(1, 1);
+  if HostFlag2<>0 then begin
+    Val10 := GetApCom3(EngTotal);
+    WaitTicks(50);
+    if GetApCom3(EngTotal)<>Val10 then begin
+      Val10 := 1;
+    end;
+    HostModeFindFileFiles;
+  end else begin
+    if GetApCom3(EngTotal)<>0 then begin
+      ImpoFlag7Text := 'Carrier is high, logging in';
+      RunTermEng3(ImpoFlag7Text);
+      ShowErrorMessage(ImpoFlag7Text, 0);
+      if KeyReady<>0 then begin
+        LastKey := ReadKeyCode;
+      end;
+      if LastKey<>27 then begin
+        HostModeFindFileFiles;
+      end;
+    end;
+    ImpoFlag7 := 0;
+    if LastKey<>27 then begin
       repeat
         SetHelpTopic('HOSTSETT.HLP', '^hUsing the hostmode^n');         { Select help for this screen. }
         StartClock(6);
-        WriteColourAt(1, ScreenRowsValue, ConfFlag37Value, PadRight(
-  'Esc-Exit  L-Logon  E-Edit messages  O-Open system  Alt-J DOS', ScreenColsValue));
-        if ((not TimeHostModeModem(1)) and (KeyReady=0)) then
+        WriteColourAt(1, ScreenRows, FileFlag16, PadRight('Esc-Exit  L-Logon  E-Edit messages  O-Open system  Alt-J DOS',
+ScreenCols));
+        if (TimeHostModeModem(1)=0) and (KeyReady=0) then begin
           ShowErrorMessage('Unable to initialise modem, retrying in 3 minutes', 1);
-        DrawHostMode2('Waiting for a call');
-        findfirst(ProgBuf2Text+'HOSTMODE.MSG', 32, SearchRec(ConfBuf11View));
-        Val7 := 0;
-        if (DosStatus=0) then
-          Val7 := 1;
-        MainFlag18Value := ConfFlag35Value;
-        WriteAt((ScreenColsValue - 40), 7, 'Last caller : '+PadRight(copy(HostBuf4Text, 1, 24), 24));
-        WriteAt((ScreenColsValue - 40), 8, 'Open system : '+YesNo(HostFlagValue));
-        WriteAt((ScreenColsValue - 40), 9, 'Messages    : '+YesNo(Val7));
-        WriteAt((ScreenColsValue - 40), 10, 'Fax receive : '+YesNo(UserFlag3Value));
-        while ((KeyReady=0) and (not GetApCom3(DialNum3Index, SwapBytesIndex))) do
-        begin
-          if ((SetuNum5Word>0) and (SetuNum5Word<ElapsedSecs(6))) then
-            RunTermUI7;
-          FileFlag16Text := MenuFmtReadTime2+' ('+copy(PString(@WeekdayNamesBuffer[MenuFmtReadDate2].f)^, 1, 3)+')  '+
-  MenuFmtReadDate;
-          if (FileFlag15Text<>FileFlag16Text) then
-          begin
-            UINum16Value := 0;
-            WriteColourAt(5, 20, ConfFlag35Value, FileFlag16Text);
-            UINum16Value := 1;
-            FileFlag15Text := FileFlag16Text;
-          end;
-          SetTermUtil6;
-          if (UILong2View(SwapBytesCount)<>0) then
-          begin
-            WaitTicks(50);
-            while TermUtilCopyData(RegFFlag2Value) do
-            begin
-              {$I+}write(RegFFlag2Ch); {$I-}
+        end;
+        DrawHostMode3('Waiting for a call');
+        findfirst(ProgFlagView+'HOSTMODE.MSG', 32, SearchRec(ConfBuf9View));
+        Val6 := 0;
+        if DosStatus=0 then begin
+          Val6 := 1;
+        end;
+        UserFlag51 := SetuFlag33;
+        WriteAt(ScreenCols - 40, 7, 'Last caller : '+PadRight(copy(HostArea, 1, 24), 24));
+        WriteAt(ScreenCols - 40, 8, 'Open system : '+YesNo(HostFlag3));
+        WriteAt(ScreenCols - 40, 9, 'Messages    : '+YesNo(Val6));
+        WriteAt(ScreenCols - 40, 10, 'Fax receive : '+YesNo(HostFlag5));
+        StartClock(7);
+        Val19 := 0;
+        while (KeyReady=0) and (GetApCom3(EngTotal)=0) and (HostFlag=0) do begin
+          if ElapsedSecs(7)>5 then begin
+            if TermEngFindFile<>0 then begin
+              HostFlag := 249;
             end;
-            FileFlag15Value := 0;
-            ConfNum7Index := pos(TermUtilFindText(ModeBuf23Text), UpperString(StarFlag6Text));
-            if (ConfNum7Index=0) then
-            begin
-              ConfNum7Index := pos('RING ', UpperString(StarFlag6Text));
-              if (ConfNum7Index<>0) then
-              begin
-                FileFlag15Text := copy(StarFlag6Text, (ConfNum7Index + 5), 255);
-                ConfNum8Index := pos(#13, FileFlag15Text);
-                if ((ConfNum8Index=0) or (not (UIFlag43Value in [48..57]))) then
-                  ConfNum7Index := 0
-                else
-                  FileFlag15Text := copy(FileFlag15Text, 1, (ConfNum8Index - 1));
+            StartClock(7);
+          end;
+          if (EngNum5>0) and (EngNum5<ElapsedSecs(6)) then begin
+            RunTermUI7(0);
+          end;
+          UIFlag45Text := MenuFmtReadTime2+' ('+copy(WeekdayNamesBuffer[MenuFmtReadDate2], 1, 3)+')  '+MenuFmtReadDate;
+          if ImpoFlag7Text<>UIFlag45Text then begin
+            WindFlag24 := 0;
+            WriteColourAt(ScreenCols - 24, 1, SetuFlag34, UIFlag45Text);
+            WindFlag24 := 1;
+            ImpoFlag7Text := UIFlag45Text;
+          end;
+          SetTermEng6;
+          if UIAddr3View(EngTotal)<>0 then begin
+            WaitTicks(50);
+            UserFlag51 := SetuFlag33;
+            while TermEngCopyData(HostFlag6)<>0 do begin
+              {$I+}write(output, chr(HostFlag6)); {$I-}
+            end;
+            ImpoFlag7 := 0;
+            FileNum19 := pos(TermUtilFindText(ModeArea9), UpperString(KeysFlag11Text));
+            if FileNum19=0 then begin
+              FileNum19 := pos('RING ', UpperString(KeysFlag11Text));
+              if FileNum19<>0 then begin
+                ImpoFlag7Text := copy(KeysFlag11Text, FileNum19 + 5, 255);
+                SetuNum5 := pos(#13, ImpoFlag7Text);
+                if (SetuNum5=0) or (not (FidoFlag24 in [48..57])) then begin
+                  FileNum19 := 0;
+                end else begin
+                  ImpoFlag7Text := copy(ImpoFlag7Text, 1, SetuNum5 - 1);
+                end;
               end;
             end;
-            if (ConfNum7Index<>0) then
-            begin
-              TermUtilClearBuffer;
-              if (FileFlag15Value<>0) then
-              begin
-                FileFlag15Text := 'CallerID: '+FileFlag15Text;
-                RunTermUtil2(FileFlag15Text);
-                {$I+}writeln(#13+FileFlag15Text); {$I-}
+            if FileNum19<>0 then begin
+              inc(Val19);
+              if UserFlag11=0 then begin
+                FileNum19 := 0;
+              end else begin
+                if Val19<UserFlag11 then begin
+                  FileNum19 := 0;
+                end;
+              end;
+            end;
+            if FileNum19<>0 then begin
+              TermEngClearBuffer;
+              if ImpoFlag7<>0 then begin
+                ImpoFlag7Text := 'CallerID: '+ImpoFlag7Text;
+                RunTermEng3(ImpoFlag7Text);
+                {$I+}writeln(output, #13+ImpoFlag7Text); {$I-}
               end;
               WaitTicks(50);
-              UpperTermUtilDial(ModeBuf26Text, 0);
-              DrawHostMode2('Picking up phone');
+              UpperTermEngDial(DialBuf3View, 0);
+              DrawHostMode3('Picking up phone');
             end;
-            if UpperHostModeFax then
+            if UpperHostModeFax<>0 then begin
               TimeHostModeModem(1);
+            end;
           end;
           RunTaskEnv2;
         end;
-        if (KeyReady<>0) then
-        begin
-          LastKeyIndex := ReadKeyCode;
-          case LastKeyIndex of
-            292:
-              ShellInDirectory(SetuBuf20Text);
-            315:
+        if KeyReady<>0 then begin
+          LastKey := ReadKeyCode;
+          case LastKey of
+            292: begin
+              ShellInDirectory(SetuArea3);
+            end;
+            315: begin
               ShowContextHelp;
-            79, 111:
-              HostFlagFlag := (HostFlagValue=0);
-            69, 101:
-            begin
-              if ReportDialogsEditor(ProgBuf2Text+'HOSTMODE.MSG') then;
-              if (ConfirmChoice('Delete messages', 0, 0)<>0) then
-              begin
-                assign(ConfBuf10View, ProgBuf2Text+'HOSTMODE.MSG');
-                erase(ConfBuf10View);
-                UINum17Index := ioresult;
+            end;
+            79, 111: begin
+              HostFlag3 := byte(HostFlag3=0);
+            end;
+            69, 101: begin
+              if ReportDialogsEditor(ProgFlagView+'HOSTMODE.MSG')<>0 then begin
+              end;
+              if ConfirmChoice('Delete messages', 0, 0)<>0 then begin
+                assign(ImpoArea5, ProgFlagView+'HOSTMODE.MSG');
+                erase(ImpoArea5);
+                FidoNum3 := ioresult;
               end;
             end;
-            76, 108:
-            begin
-              Val9 := 0;
-              RunTermUtil2('Local login');
+            76, 108: begin
+              Val10 := 0;
+              RunTermEng3('Local login');
               HostModeFindFileFiles;
-              Val9 := 1;
+              Val10 := 1;
             end;
-            301:
-              ConfirmTermUtil;
+            301: begin
+              ConfirmTermEng;
+            end;
           end;
-          if ((word(LastKeyIndex)<>65535) and (LastKeyIndex<>27)) then
-            LastKeyIndex := 0;
-        end
-        else
-        begin
-          if GetApCom3(DialNum3Index, SwapBytesIndex) then
-          begin
+          if (HostFlag=0) and (LastKey<>27) then begin
+            LastKey := 0;
+          end;
+        end else begin
+          if GetApCom3(EngTotal)<>0 then begin
             UpperHostModeFax;
             StartClock(6);                                              { Mark the start of the interval. }
-            while ((ElapsedSecs(6)<2) and (KeyReady=0)) do
+            while (ElapsedSecs(6)<2) and (KeyReady=0) do begin
               RunTaskEnv2;
-            if (KeyReady<>0) then
-              LastKeyIndex := ReadKeyCode;
-            if (LastKeyIndex<>27) then
-              HostModeFindFileFiles;
+            end;
+            if KeyReady<>0 then begin
+              LastKey := ReadKeyCode;
+            end;
+            if LastKey<>27 then begin
+              HostModeFindFileSystem;
+            end;
           end;
         end;
-      until ((LastKeyIndex=27) or ((word(LastKeyIndex)=65535) or (LastKeyIndex=301)));
+      until (LastKey=27) or (LastKey=301) or (HostFlag<>0);
     end;
   end;
-  if ((LastKeyIndex=301) or (StarFlag5Value<>0)) then
-    LastKeyWord := 65535;
+  if (LastKey=301) or (HostFlag2<>0) then begin
+    HostFlag := 248;
+  end;
   CloseWindow;
-  KeysFlag21Value := Val8;
-  if (StarFlag5Value=0) then
-    ReportDialogsCarrier3(0, ModeFlag4Value);
-  ConfFlag43Value := Val11;
+  EngFlag34 := Val8;
+  if HostFlag2=0 then begin
+    ReportDialogsCarrier3(0, ModeFlag9);
+  end;
+  XferFlag20 := Val17;
+  ReportTermUtil(StarFlag22);
+  PositionTermUtil5;
 end;
 end.

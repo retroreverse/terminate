@@ -1,296 +1,224 @@
 { Com-port setup. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit PortCfg;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure RunPortCfg2;
 implementation
-uses IrqProbe, Config, TermHelp, Dialogs, InfoText, TermUtil, ApUart, HelpList, LoginMac, WinPick, KeyInput, Windows,
-  MenuFmt, StrUtil, HexTools, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, Config, TermHelp, Dialogs, InfoText, IrqProbe, TermUtil, HelpList, TermEng, ApUart,
+  WinPick, KeyInput, Windows, MenuFmt, StrUtil, HexTools, OpCrt;
 type
-  TBlock12=record case byte of 0: (f: byte); 1: (x: array[1..12] of byte) end;
-  TBlock13=record case byte of 0: (f: byte); 1: (x: array[1..13] of byte) end;
-  TBlock14=record case byte of 0: (f: byte); 1: (x: array[1..14] of byte) end;
-  TVariantFieldRec=record case word of 0: (ItemIndex: integer);
-    1: (Filler: array[1..2] of byte; ItemValue: byte);
-    2: (Filler2: array[1..3] of byte; ItemValue2: byte) end;
-  TBlock4=record case byte of 0: (f: TVariantFieldRec); 1: (x: array[1..4] of byte) end;
-  TBlock42=record case byte of 0: (f: byte); 1: (x: array[1..4] of byte) end;
-  TBlock43=record case byte of 0: (f: integer); 1: (x: array[1..4] of byte) end;
-  TBlock51=record case byte of 0: (f: byte); 1: (x: array[1..51] of byte) end;
-  TVariantFieldRec2=record case word of 0: (Filler3: array[1..23] of byte; ItemCount: longint);
-    1: (Filler4: array[1..28] of byte; ItemValue3: byte);
-    2: (Filler5: array[1..29] of byte; ItemCh: char);
-    3: (Filler6: array[1..30] of byte; ItemValue4: byte);
-    4: (Filler7: array[1..33] of byte; ItemWord: word);
-    5: (Filler8: array[1..36] of byte; ItemValue5: byte);
-    6: (Filler9: array[1..37] of byte; ItemValue6: byte);
-    7: (Filler10: array[1..38] of byte; ItemValue7: byte);
-    8: (Filler11: array[1..39] of byte; ItemValue8: byte);
-    9: (Filler12: array[1..40] of byte; ItemValue9: byte) end;
-  TBlock56=record case byte of 0: (f: TVariantFieldRec2); 1: (x: array[1..56] of byte) end;
-  TVariantFieldRec3=record case word of 0: (Filler13: array[1..43] of byte; ItemValue10: byte) end;
-  TBlock562=record case byte of 0: (f: TVariantFieldRec3); 1: (x: array[1..56] of byte) end;
-  TVariantFieldRec4=record case word of 0: (ItemValue11: byte);
-    1: (Filler14: array[1..1] of byte; ItemValue12: byte);
-    2: (Filler15: array[1..2] of byte; ItemField: TStr53);
-    3: (Filler16: array[1..2] of byte; ItemField2: TStr20);
-    4: (Filler17: array[1..23] of byte; ItemCount2: longint);
-    5: (Filler18: array[1..23] of byte; ItemValue13: byte);
-    6: (Filler19: array[1..27] of byte; ItemValue14: byte);
-    7: (Filler20: array[1..28] of byte; ItemValue15: byte);
-    8: (Filler21: array[1..29] of byte; ItemCh2: char);
-    9: (Filler22: array[1..29] of byte; ItemValue16: byte);
-    10: (Filler23: array[1..30] of byte; ItemValue17: byte);
-    11: (Filler24: array[1..31] of byte; ItemWord2: word);
-    12: (Filler25: array[1..31] of byte; ItemValue18: byte);
-    13: (Filler26: array[1..31] of byte; ItemIndex2: integer);
-    14: (Filler27: array[1..33] of byte; ItemValue19: byte);
-    15: (Filler28: array[1..33] of byte; ItemIndex3: integer);
-    16: (Filler29: array[1..33] of byte; ItemWord3: word);
-    17: (Filler30: array[1..35] of byte; ItemValue20: byte);
-    18: (Filler31: array[1..36] of byte; ItemValue21: byte);
-    19: (Filler32: array[1..37] of byte; ItemValue22: byte);
-    20: (Filler33: array[1..38] of byte; ItemValue23: byte);
-    21: (Filler34: array[1..39] of byte; ItemValue24: byte);
-    22: (Filler35: array[1..40] of byte; ItemValue25: byte);
-    23: (Filler36: array[1..41] of byte; ItemValue26: byte);
-    24: (Filler37: array[1..42] of byte; ItemValue27: byte);
-    25: (Filler38: array[1..43] of byte; ItemValue28: byte);
-    26: (Filler39: array[1..44] of byte; ItemValue29: byte);
-    27: (Filler40: array[1..45] of byte; ItemValue30: byte);
-    28: (Filler41: array[1..46] of byte; ItemField3: TStr9);
-    29: (Filler42: array[1..46] of byte; ItemValue31: byte);
-    30: (Filler43: array[1..55] of byte; ItemValue32: byte) end;
-  TBlock563=record case byte of 0: (f: TVariantFieldRec4); 1: (x: array[1..56] of byte) end;
-  TBlock564=record case byte of 0: (f: byte); 1: (x: array[1..56] of byte) end;
-  TBlock565=record case byte of 0: (f: char); 1: (x: array[1..56] of byte) end;
-  TBlock566=record case byte of 0: (f: longint); 1: (x: array[1..56] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue33: byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+  TFields=record case byte of 0: (Num6: word); 1: (Buf190: array[0..1] of byte; Val: byte); 2: (Buf191: array[0..2] of
+byte; Val2: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf192: array[0..22] of byte; Total8: longint); 1: (Buf193: array[0..27] of byte;
+Val3: byte); 2: (Buf194: array[0..29] of byte; Val4: byte); 3: (Buf195: array[0..28] of byte; Val5: byte); 4: (
+  Buf196: array[0..32] of byte; Num7: word); 5: (Buf197: array[0..35] of byte; Val6: byte); 6: (Buf198: array[0..36] of
+  byte;
+Val7: byte); 7: (Buf199: array[0..37] of byte; Val8: byte); 8: (Buf200: array[0..38] of byte; Val9: byte); 9: (
+  Buf201: array[0..39] of byte; Val10: byte) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf202: array[0..42] of byte; Val11: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Val12: byte); 1: (Buf203: array[0..0] of byte; Val13: byte); 2: (Buf204: array[0..1] of
+byte; Temp: string); 3: (Buf205: array[0..22] of byte; Total9: longint); 4: (Buf206: array[0..26] of byte; Val14: byte);
+  5: (
+  Buf207: array[0..27] of byte; Val15: byte); 6: (Buf208: array[0..29] of byte; Val16: byte); 7: (Buf209: array[0..28] of
+  byte;
+Val17: byte); 8: (Buf210: array[0..45] of byte; Temp2: string); 9: (Buf211: array[0..54] of byte; Val18: byte); 10: (
+  Buf212: array[0..30] of byte; Num8: word); 11: (Buf213: array[0..34] of byte; Val19: byte); 12: (Buf214: array[0..40] of
+byte; Val20: byte); 13: (Buf215: array[0..41] of byte; Val21: byte); 14: (Buf216: array[0..43] of byte; Val22: byte); 15:
+  (
+  Buf217: array[0..44] of byte; Val23: byte); 16: (Buf218: array[0..22] of byte; Val24: byte); 17: (Buf219: array[0..35]
+  of
+byte; Val25: byte); 18: (Buf220: array[0..36] of byte; Val26: byte); 19: (Buf221: array[0..37] of byte; Val27: byte); 20:
+  (
+  Buf222: array[0..38] of byte; Val28: byte); 21: (Buf223: array[0..1] of byte; Temp3: TStr20); 22: (Buf224: array[0..45]
+  of byte;
+ Val29: byte); 23: (Buf225: array[0..30] of byte; Val30: byte); 24: (Buf226: array[0..32] of byte; Val31: byte); 25: (
+  Buf227: array[0..32] of byte; Num9: word); 26: (Buf228: array[0..39] of byte; Val32: byte); 27: (Buf229: array[0..42] of
+byte; Val33: byte) end; PFields4=^TFields4;
 var
-  UartNamesBuffer: array[0..5459] of TBlock12 absolute UartNames;
-  PortBuf4Buffer: array[0..5039] of TBlock13 absolute PortBuf4;
-  DeviceNamesBuffer: array[0..4679] of TBlock14 absolute DeviceNames;
-  PortIrqsBuffer: array[0..65519] of byte absolute PortIrqs;
-  PortControlsBuffer: array[0..65519] of byte absolute PortControls;
-  PortAddressesBuffer: array[0..32759] of integer absolute PortAddresses;
-  InfoFlag14Buffer2: array[0..16379] of TBlock4 absolute InfoFlag14;
-  InfoFlag15Buffer: array[0..16379] of TBlock42 absolute InfoFlag15;
-  InfoBuf13Buffer2: array[0..16379] of TBlock42 absolute InfoBuf13;
-  InfoFlag14Buffer: array[0..16379] of TBlock43 absolute InfoFlag14;
-  ConfNum6Buffer: array[0..1283] of TBlock51 absolute ConfNum6;
-  PortFlag4Buffer4: array[0..1169] of TBlock56 absolute PortFlag4;
-  PortFlag4Buffer5: array[0..1169] of TBlock562 absolute PortFlag4;
-  PortFlag4Buffer6: array[0..1169] of TBlock563 absolute PortFlag4;
-  PortFlag4Buffer3: array[0..1169] of TBlock564 absolute PortFlag4;
-  ConfFlag32Buffer: array[0..1169] of TBlock564 absolute ConfFlag32;
-  StarFlag15Buffer: array[0..1169] of TBlock564 absolute StarFlag15;
-  ConfFlag40Buffer: array[0..1169] of TBlock564 absolute ConfFlag40;
-  ConfNum4Buffer: array[0..1169] of TBlock564 absolute ConfNum4;
-  ConfFlag41Buffer2: array[0..1169] of TBlock565 absolute ConfFlag41;
-  InfoBuf13Buffer: array[0..1169] of TBlock566 absolute InfoBuf13;
-  PortFlagValue: byte absolute PortFlag;
-  WinPFlag6Value: byte absolute WinPFlag6;
-  HelpFlagValue: byte absolute HelpFlag;
-  ConfFlagValue: byte absolute ConfFlag;
-  ConfFlag2Value: byte absolute ConfFlag2;
-  PortFlag2Value: byte absolute PortFlag2;
-  PortFlag3Value: byte absolute PortFlag3;
-  ConfFlag17Value: byte absolute ConfFlag17;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  ConfFlag38Value: byte absolute ConfFlag38;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  InfoBuf13Value: byte absolute InfoBuf13;
-  InfoFlag133Value: byte absolute InfoFlag133;
-  InfoFlag134Value: byte absolute InfoFlag134;
-  ConfNum7Value: byte absolute ConfNum7;
-  MainFlag16Value: byte absolute MainFlag16;
-  MainFlag18Value: byte absolute MainFlag18;
-  ConfFlag3Ch: char absolute ConfFlag3;
-  ConfFlag4Ch: char absolute ConfFlag4;
-  SetuFlag17Ch: char absolute SetuFlag17;
-  ProtocolCharsView: TSB absolute ProtocolChars;
-  LastKeyIndex: integer absolute LastKey;
-  ConfNum2Index: integer absolute ConfNum2;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  HelpBuf4Ptr: pointer absolute HelpBuf4;
-  InfoBuf194Text: string absolute InfoBuf194;
-  UserBuf30Text: string absolute UserBuf30;
-  UserBuf31Text: string absolute UserBuf31;
-  FileFlag15Text: string absolute FileFlag15;
-  ConfNum7Word: word absolute ConfNum7;
-{$F+}
+  UartNamesBuffer: array[0..1] of TStr11 absolute UartNames;
+  PortAddressesBuffer: array[0..1] of word absolute PortAddresses;
+  PortIrqsBuffer: array[0..1] of byte absolute PortIrqs;
+  PortControlsBuffer: array[0..1] of byte absolute PortControls;
+  ProtocolCharsView: ZSet absolute ProtocolChars;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  DeviceNamesBuffer: array[0..1] of TStr13 absolute DeviceNames;
+  HelpBufPtr: pointer absolute HelpBuf;
+  Slot68: array[0..1] of record v: byte; f: array[1..55] of byte end absolute PhonFlag22;
+  PhonFlag22Buffer: array[0..1] of TByteArray56 absolute PhonFlag22;
+  Slot7: array[0..1] of record v: byte; f: array[1..55] of byte end absolute SetuFlag28;
+  Slot8: array[0..1] of record v: byte; f: array[1..55] of byte end absolute SetuFlag29;
+  SetuFlag29Buffer: array[0..1] of TStr55 absolute SetuFlag29;
+  Slot31: array[0..1] of record v: word; f: array[1..2] of byte end absolute UIFlag33;
+  UIFlag33Buffer: array[0..1] of TByteArray4 absolute UIFlag33;
+  Slot32: array[0..1] of record v: byte; f: array[1..3] of byte end absolute InfoFlag24;
+  Slot33: array[0..1] of record v: byte; f: array[1..3] of byte end absolute ImpoFlag;
+  Slot9: array[0..1] of record v: longint; f: array[1..52] of byte end absolute ImpoFlag;
+  Slot10: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag29;
+  Slot11: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag30;
+  Slot12: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfBuf6;
+  Slot24: array[0..1] of record v: byte; f: array[1..50] of byte end absolute DialFlag12;
+  DialFlag12Buffer: array[0..1] of TStr50 absolute DialFlag12;
+  UserBuf11Buffer: array[0..1] of TStr12 absolute UserBuf11;
+  FileNum19Value: byte absolute FileNum19;
+  ImpoFlag7Text: string absolute ImpoFlag7;
 { Run port cfg. }
 procedure RunPortCfg2;
-var Val: byte;
-  Val2: byte;
-  Temp: shortint absolute Val2;
+var
+  Val34: byte;
+  Val35: byte absolute Val34;
+  Val36: byte;
+  Val37: byte absolute Val36;
+  Temp4: shortint absolute Val36;
   { Display the text with its screen attribute. }
   procedure DrawPortCfg;
   begin
-    MainFlag18Value := ConfFlag36Value;
-    if (StarFlag15Buffer[InfoBuf13Value].f=0) then
-      InfoBuf13Value := 1;
-    for ConfNum7Index := 1 to 10 do
-    begin
-      WriteAt(24, (ConfNum7Index + 2), RepeatChar(32, 52));
-      WriteAt(1, (ConfNum7Index + 2), ' '+PadRight(PString(@StarFlag15Buffer[ConfNum7Index].f)^, 20));
-      if (StarFlag15Buffer[ConfNum7Index].f<>0) then
-      begin
-        if (InfoBuf13Value=ConfNum7Index) then
-          WriteColourAt(1, (ConfNum7Index + 2), ConfFlag37Value, SetuFlag17Ch);
-        MainFlag18Value := ConfFlag36Value;
-        if (PortFlag4Buffer3[ConfNum7Index].f=1) then
-        begin
-          if (PortFlag2Value<>0) then
-            WriteAt(25, (ConfNum7Index + 2), 'Test skipped')
-          else
-          begin
-            Val2 := ClassifyUart(InfoFlag14Buffer[ConfFlag32Buffer[ConfNum7Index].f].f, 1);
-            WriteAt(25, (ConfNum7Index + 2), PString(@UartNamesBuffer[Temp].f)^);
-            if (Val2=4) then
-            begin
-              if FifoStatus(InfoFlag14Buffer[ConfFlag32Buffer[ConfNum7Index].f].f) then
-                FileFlag15Text := 'FIFO'
-              else
-                FileFlag15Text := 'fifo';
-              WriteAt(32, (ConfNum7Index + 2), FileFlag15Text);
+    UserFlag51 := SetuFlag34;
+    if Slot8[ImpoFlag].v=0 then begin
+      ImpoFlag := 1;
+    end;
+    for FileNum19 := 1 to 10 do begin
+      WriteAt(24, FileNum19 + 2, RepeatChar(32, 52));
+      WriteAt(1, FileNum19 + 2, ' '+PadRight(SetuFlag29Buffer[FileNum19], 20));
+      if Slot8[FileNum19].v<>0 then begin
+        if ImpoFlag=FileNum19 then begin
+          WriteColourAt(1, FileNum19 + 2, FileFlag16, chr(FileFlag17));
+        end;
+        UserFlag51 := SetuFlag34;
+        if Slot68[FileNum19].v=1 then begin
+          if PortFlag<>0 then begin
+            WriteAt(25, FileNum19 + 2, 'Test skipped');
+          end else begin
+            Val37 := ClassifyUart(Slot31[Slot7[FileNum19].v].v, 1);
+            WriteAt(25, FileNum19 + 2, UartNamesBuffer[Temp4]);
+            if Val37=4 then begin
+              if FifoStatus(Slot31[Slot7[FileNum19].v].v)<>0 then begin
+                ImpoFlag7Text := 'FIFO';
+              end else begin
+                ImpoFlag7Text := 'fifo';
+              end;
+              WriteAt(32, FileNum19 + 2, ImpoFlag7Text);
             end;
           end;
-          WriteAt(55, (ConfNum7Index + 2), '$'+HexWord(InfoFlag14Buffer[ConfFlag32Buffer[ConfNum7Index].f].f)+'    '+
-  HexOctet(
-  InfoFlag15Buffer[ConfFlag32Buffer[ConfNum7Index].f].f)+'     '+HexOctet(
-  InfoBuf13Buffer2[ConfFlag32Buffer[ConfNum7Index].f].f));
-        end
-        else
-          WriteAt(25, (ConfNum7Index + 2), PString(@DeviceNamesBuffer[PortFlag4Buffer3[ConfNum7Index].f].f)^);
-        WriteAt(40, (ConfNum7Index + 2), LongStr(ConfFlag32Buffer[ConfNum7Index].f)+' '+NumberField(
-  InfoBuf13Buffer[ConfNum7Index].f, 6)+'  '+LongStr(
-  ConfFlag40Buffer[ConfNum7Index].f)+ConfFlag41Buffer2[ConfNum7Index].f+LongStr(ConfNum4Buffer[ConfNum7Index].f));
+          WriteAt(55, FileNum19 + 2, '$'+HexWord(Slot31[Slot7[FileNum19].v].v)+'    '+HexOctet(
+Slot32[Slot7[FileNum19].v].v)+'     '+HexOctet(Slot33[Slot7[FileNum19].v].v));
+        end else begin
+          WriteAt(25, FileNum19 + 2, DeviceNamesBuffer[Slot68[FileNum19].v]);
+        end;
+        WriteAt(40, FileNum19 + 2, LongStr(Slot7[FileNum19].v)+' '+NumberField(Slot9[FileNum19].v, 6)+'  '+
+LongStr(Slot10[FileNum19].v)+chr(Slot11[FileNum19].v)+LongStr(Slot12[FileNum19].v));
       end;
     end;
   end;
-  { Comport settings settings and help. }
+  { Configure comports settings and help. }
   procedure ShowPortCfgAddress;
-  var Val3: byte;
-    Val4: byte;
-    Temp2: shortint absolute Val4;
+  var
+    Val38: byte;
+    Val39: byte absolute Val38;
+    Val40: byte;
+    Val41: byte absolute Val40;
+    Temp5: shortint absolute Val40;
   begin
-    Val3 := 1;
-    if (PortFlag3Value=0) then
-      RunTermUtil6;
-    OpenWindow((CentreColValue - 16), 7, (CentreColValue + 14), 18, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Comport settings ');
+    Val39 := 1;
+    if PortFlag2=0 then begin
+      RunTermEng7;
+    end;
+    OpenWindow(CentreCol - 16, 7, CentreCol + 14, 18, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Configure comports ');
     WriteAt(9, 1, 'Address  Irq  Vector');
-    MainFlag18Value := ConfFlag33Value;
+    UserFlag51 := SetuFlag31;
     WriteAt(0, 2, 'Ã'+RepeatChar(196, 29)+'´');
     WriteAt(7, 2, 'Â');
-    WriteAt(7, 11, ConfFlag4Ch);
+    WriteAt(7, 11, chr(UserFlag4));
     ProcessWindows(7, 3, 7, 10, 179);
-    for ConfNum7Index := 1 to 8 do
-    begin
-      WriteColourAt(2, (ConfNum7Index + 2), ConfFlag35Value, 'COM'+LongStr(ConfNum7Word));
-      WriteColourAt(9, (ConfNum7Index + 2), ConfFlag36Value, '$'+HexWord(InfoFlag14Buffer[ConfNum7Index].f)+'    '+
-  HexOctet(InfoFlag15Buffer[ConfNum7Index].f)+'     '+
-  HexOctet(InfoBuf13Buffer2[ConfNum7Index].f));
+    for FileNum19 := 1 to 8 do begin
+      WriteColourAt(2, FileNum19 + 2, SetuFlag33, 'COM'+LongStr(FileNum19));
+      WriteColourAt(9, FileNum19 + 2, SetuFlag34, '$'+HexWord(Slot31[FileNum19].v)+'    '+HexOctet(Slot32[FileNum19].v)+
+'     '+HexOctet(Slot33[FileNum19].v));
     end;
     FormatHelpListFiles(6);
     repeat
-      SetHelpTopic('COMMUNIC.HLP', '^hComport settings^n');
-      HelpBuf4Ptr := @ShowContextHelp;
-      LastKeyIndex := PickItem(3, 8, Val3, ConfFlag39Value, 1, 6, 1);
-      if (LastKeyIndex=13) then
-      begin
-        with InfoFlag14Buffer2[Val3].f do
-        begin
-          Val := 1;
-          HelpFlagValue := 1;
-          WinPFlag6Value := 0;
-          FileFlag15Text := HexWord(ItemIndex);
-          LastKeyIndex := RunWinPick4(10, (Val3 + 2), ConfFlag36Value, ConfFlag38Value, 4, FileFlag15Text, ProtocolCharsView);
-          ItemIndex := HexToLong(FileFlag15Text);
-          WriteColourAt(9, (Val3 + 2), ConfFlag36Value, '$'+HexWord(ItemIndex));
-          FileFlag15Text := HexOctet(ItemValue);
-          if (LastKeyIndex=13) then
-            LastKeyIndex := RunWinPick4(18, (Val3 + 2), ConfFlag36Value, ConfFlag38Value, 2, FileFlag15Text,
-  ProtocolCharsView);
-          ItemValue := HexToLong(FileFlag15Text);
-          WriteColourAt(18, (Val3 + 2), ConfFlag36Value, HexOctet(ItemValue));
-          if (ItemValue>15) then
-            ItemValue := 15;
-          if (ItemValue<8) then
-            FileFlag15Text := HexOctet((ItemValue + 8))
-          else
-            FileFlag15Text := HexOctet((ItemValue + 104));
-          if (LastKeyIndex=13) then
-            LastKeyIndex := RunWinPick4(25, (Val3 + 2), ConfFlag36Value, ConfFlag38Value, 2, FileFlag15Text,
-  ProtocolCharsView);
-          ItemValue2 := HexToLong(FileFlag15Text);
-          WriteColourAt(25, (Val3 + 2), ConfFlag36Value, HexOctet(ItemValue2));
+      SetHelpTopic('COMMUNIC.HLP', '^hConfigure comports^n');           { Select help for this screen. }
+      HelpBufPtr := @ShowContextHelp;
+      LastKey := PickItem(3, 8, Val39, SetuFlag36, 1, 6, 1);
+      if LastKey=13 then begin
+        with PFields(@UIFlag33Buffer[Val39])^ do begin
+          Val35 := 1;
+          UserFlag := 1;
+          WinPFlag9 := 0;
+          ImpoFlag7Text := HexWord(Num6);
+          LastKey := RunWinPick4(10, Val39 + 2, SetuFlag34, SetuFlag35, 4, ImpoFlag7Text, ProtocolCharsView);
+          Num6 := HexToLong(ImpoFlag7Text);
+          WriteColourAt(9, Val39 + 2, SetuFlag34, '$'+HexWord(Num6));
+          ImpoFlag7Text := HexOctet(Val);
+          if LastKey=13 then begin
+            LastKey := RunWinPick4(18, Val39 + 2, SetuFlag34, SetuFlag35, 2, ImpoFlag7Text, ProtocolCharsView);
+          end;
+          Val := word(HexToLong(ImpoFlag7Text));
+          WriteColourAt(18, Val39 + 2, SetuFlag34, HexOctet(Val));
+          if Val>15 then begin
+            Val := 15;
+          end;
+          if Val<8 then begin
+            ImpoFlag7Text := HexOctet(Val + 8);
+          end else begin
+            ImpoFlag7Text := HexOctet(Val + 104);
+          end;
+          if LastKey=13 then begin
+            LastKey := RunWinPick4(25, Val39 + 2, SetuFlag34, SetuFlag35, 2, ImpoFlag7Text, ProtocolCharsView);
+          end;
+          Val2 := word(HexToLong(ImpoFlag7Text));
+          WriteColourAt(25, Val39 + 2, SetuFlag34, HexOctet(Val2));
         end;
-        HelpFlagValue := 0;
-        LastKeyIndex := 0;
+        UserFlag := 0;
+        LastKey := 0;
       end;
-    until (LastKeyIndex=27);
-    LastKeyIndex := 0;
+    until LastKey=27;
+    LastKey := 0;
     CloseWindow;
-    for Val4 := 0 to 7 do
-    begin
-      PortAddressesBuffer[Temp2] := InfoFlag14Buffer[(Temp2 + 1)].f;
-      PortIrqsBuffer[Temp2] := InfoFlag15Buffer[(Temp2 + 1)].f;
-      PortControlsBuffer[Temp2] := InfoBuf13Buffer2[(Temp2 + 1)].f;
+    for Val41 := 0 to 7 do begin
+      PortAddressesBuffer[Temp5] := Slot31[Temp5 + 1].v;
+      PortIrqsBuffer[Temp5] := Slot32[Temp5 + 1].v;
+      PortControlsBuffer[Temp5] := Slot33[Temp5 + 1].v;
     end;
-    if (PortFlag3Value=0) then
-      ReportTermUtilAddress;
+    if PortFlag2=0 then begin
+      ReportTermEngAddress(1);
+    end;
     DrawPortCfg;
   end;
   { Run port cfg. }
-  procedure RunPortCfg(Val5: byte);
+  procedure RunPortCfg(Val42: byte);
     { Write the text in the active window. }
-    procedure DrawPortCfg2(Val6: byte);
+    procedure DrawPortCfg2(TCharArray1: byte);
     begin
-      MainFlag18Value := ConfFlag36Value;
-      with PortFlag4Buffer4[Val6].f do
-      begin
-        WriteAt(39, 4, PadRight(LongStr(ItemCount), 6));
-        WriteAt(39, 6, LongStr(ItemValue3)+','+LongStr(ItemValue4));
-        WriteAt(39, 7, ItemCh);
-        WriteAt(39, 10, LongStr(ItemWord)+'  ');
-        WriteAt(39, 12, OnOff(ItemValue5));
-        WriteAt(39, 13, OnOff(ItemValue6));
-        WriteAt(39, 14, LongStr(ItemValue7)+' ');
-        WriteAt(39, 15, YesNo(ItemValue8));
-        WriteAt(39, 16, YesNo(ItemValue9));
+      UserFlag51 := SetuFlag34;
+      with PFields2(@PhonFlag22Buffer[TCharArray1])^ do begin
+        WriteAt(39, 4, PadRight(LongStr(Total8), 6));
+        WriteAt(39, 6, LongStr(Val3)+','+LongStr(Val4)+','+chr(Val5));
+        WriteAt(39, 10, LongStr(Num7)+'  ');
+        WriteAt(39, 12, OnOff(Val6));
+        WriteAt(39, 13, OnOff(Val7));
+        WriteAt(39, 14, LongStr(Val8)+' ');
+        WriteAt(39, 15, YesNo(Val9));
+        WriteAt(39, 16, YesNo(Val10));
       end;
     end;
     { Device setup settings and help. }
     procedure ShowPortCfgDevice;
     begin
-      with PortFlag4Buffer5[Val5].f do
-      begin
-        WriteColourAt(39, 19, ConfFlag36Value, PadRight(copy(PString(@ConfNum6Buffer[ItemValue10].f)^, 1, 36), 37));
-        if (ConfNum6Buffer[ItemValue10].f>36) then
+      with PFields3(@PhonFlag22Buffer[Val42])^ do begin
+        WriteColourAt(39, 19, SetuFlag34, PadRight(copy(DialFlag12Buffer[Val11], 1, 36), 37));
+        if Slot24[Val11].v>36 then begin
           WriteAt(75, 19, #16);
+        end;
       end;
     end;
   begin
-    OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 23, ConfFlag33Value, ConfFlag35Value, 3, 0,
-  ConfFlag34Value, ' Device setup ');
-    MainFlag18Value := ConfFlag33Value;
-    WriteAt(37, 0, ConfFlag3Ch);
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 23, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Device setup ');
+    UserFlag51 := SetuFlag31;
+    WriteAt(37, 0, chr(UserFlag3));
     ProcessWindows(37, 1, 37, 21, 179);
-    WriteAt(37, 22, ConfFlag4Ch);
-    MainFlag18Value := ConfFlag35Value;
+    WriteAt(37, 22, chr(UserFlag4));
+    UserFlag51 := SetuFlag33;
     WriteAt(2, 1, 'Serial interface');
     WriteAt(2, 2, 'Comport');
     WriteAt(2, 3, 'Device name');
@@ -313,173 +241,167 @@ var Val: byte;
     WriteAt(2, 19, 'Init string');
     WriteAt(2, 20, 'Restore port on close');
     WriteAt(2, 21, 'Close port in shell');
-    DrawPortCfg2(Val5);
-    with PortFlag4Buffer6[Val5].f do
-    begin
-      WriteAt(39, 1, PString(@DeviceNamesBuffer[ItemValue11].f)^);
-      WriteAt(39, 2, LongStr(ItemValue12));
-      WriteAt(39, 3, ItemField);
-      WriteAt(39, 4, LongStr(ItemCount2));
-      WriteAt(39, 5, YesNo(ItemValue14));
-      WriteAt(39, 6, LongStr(ItemValue15)+','+LongStr(ItemValue17)+','+ItemCh2);
-      WriteAt(39, 7, ItemField3);
-      WriteAt(39, 8, PString(@PortBuf4Buffer[ItemValue32].f)^);
-      WriteAt(39, 9, LongStr(ItemWord2));
-      WriteAt(39, 11, OnOff(ItemValue20));
-      WriteAt(39, 17, LongStr(ItemValue26));
-      WriteAt(39, 18, LongStr(ItemValue27));
-      WriteAt(39, 20, YesNo(ItemValue29));
-      WriteAt(39, 21, YesNo(ItemValue30));
+    DrawPortCfg2(Val42);
+    with PFields4(@PhonFlag22Buffer[Val42])^ do begin
+      WriteAt(39, 1, DeviceNamesBuffer[Val12]);
+      WriteAt(39, 2, LongStr(Val13));
+      WriteAt(39, 3, Temp);
+      WriteAt(39, 4, LongStr(Total9));
+      WriteAt(39, 5, YesNo(Val14));
+      WriteAt(39, 6, LongStr(Val15)+','+LongStr(Val16)+','+chr(Val17));
+      WriteAt(39, 7, Temp2);
+      WriteAt(39, 8, UserBuf11Buffer[Val18]);
+      WriteAt(39, 9, LongStr(Num8));
+      WriteAt(39, 11, OnOff(Val19));
+      WriteAt(39, 17, LongStr(Val20));
+      WriteAt(39, 18, LongStr(Val21));
+      WriteAt(39, 20, YesNo(Val22));
+      WriteAt(39, 21, YesNo(Val23));
       ShowPortCfgDevice;
       repeat
         SetHelpTopic('COMMUNIC.HLP', '^hDevice setup^n');               { Select help for this screen. }
-        HelpBuf4Ptr := @ShowContextHelp;
+        HelpBufPtr := @ShowContextHelp;
         FormatHelpListFiles(5);
-        LastKeyIndex := PickItem(1, 21, InfoFlag134Value, ConfFlag39Value, 1, 36, 1);
-        if (LastKeyIndex=13) then
-        begin
-          case InfoFlag134Value of
-            1:
-            begin
-              inc(ItemValue11);
-              if (ItemValue11>4) then
-                ItemValue11 := 0;
-              WriteAt(39, 1, PadRight(PString(@DeviceNamesBuffer[ItemValue11].f)^, 20));
-              DispatchConfig(ItemValue11, ItemValue13);
-              if (ItemValue11<>1) then
-              begin
-                case ItemValue16 of
-                  77, 83:
-                    ItemValue16 := 78;
+        LastKey := PickItem(1, 21, PortFlag4, SetuFlag36, 1, 36, 1);
+        if LastKey=13 then begin
+          case PortFlag4 of
+            1: begin
+              inc(Val12);
+              if Val12>4 then begin
+                Val12 := 0;
+              end;
+              WriteAt(39, 1, PadRight(DeviceNamesBuffer[Val12], 20));
+              DispatchConfig(Val12, Val24);
+              if Val12<>1 then begin
+                if Val17 in [77, 83] then begin
+                  Val17 := 78;
                 end;
-                ItemValue21 := 0;
-                ItemValue22 := 0;
-                ItemValue23 := 0;
-                ItemValue24 := 0;
-              end
-              else
-              begin
-                ItemValue21 := 1;
-                ItemValue22 := 0;
-                ItemValue23 := 14;
-                ItemValue24 := 0;
+                Val25 := 0;
+                Val26 := 0;
+                Val27 := 0;
+                Val28 := 0;
+              end else begin
+                Val25 := 1;
+                Val26 := 0;
+                Val27 := 14;
+                Val28 := 0;
               end;
-              DrawPortCfg2(Val5);
+              DrawPortCfg2(Val42);
             end;
-            2:
-            begin
-              ShowConfig((ScreenColsValue - 20), ItemValue12);
-              WriteColourAt(39, 2, ConfFlag36Value, LongStr(ItemValue12));
+            2: begin
+              ShowConfig(ScreenCols - 20, Val13);
+              WriteColourAt(39, 2, SetuFlag34, LongStr(Val13));
             end;
-            3:
-              ConfNum8Index := GetTermUtil(39, 3, 20, ItemField2);
-            4:
-            begin
-              ShowConfigBaud((ScreenColsValue - 20), ItemValue13, ItemValue11);
-              WriteColourAt(39, 4, ConfFlag36Value, LongStr(ItemCount2)+'      ');
+            3: begin
+              SetuNum5 := GetTermEng3(39, 3, 20, Temp3);
             end;
-            5:
-              ToggleYesNo(39, 5, ItemValue14);
-            6:
-            begin
-              ShowConfig2((ScreenColsValue - 20), ItemValue15);
-              WriteColourAt(39, 6, ConfFlag36Value, LongStr(ItemValue15));
-              ShowConfig3((ScreenColsValue - 20), ItemValue17);
-              WriteColourAt(41, 6, ConfFlag36Value, LongStr(ItemValue17));
-              ShowConfig4((ScreenColsValue - 20), ItemValue16, ItemValue11);
-              WriteColourAt(43, 6, ConfFlag36Value, ItemCh2);
+            4: begin
+              ShowConfigBaud(ScreenCols - 20, Val24, Val12);
+              WriteColourAt(39, 4, SetuFlag34, LongStr(Total9)+'      ');
             end;
-            7:
-            begin
-              if ReportLoginMacPassword(2) then
-              begin
-                RunConfig2(ItemValue31);
-                WriteColourAt(39, 7, ConfFlag36Value, PadRight(ItemField3, 8));
+            5: begin
+              ToggleYesNo(39, 5, Val14);
+            end;
+            6: begin
+              ShowConfig2(ScreenCols - 20, Val15);
+              WriteColourAt(39, 6, SetuFlag34, LongStr(Val15));
+              ShowConfig3(ScreenCols - 20, Val16);
+              WriteColourAt(41, 6, SetuFlag34, LongStr(Val16));
+              ShowConfig4(ScreenCols - 20, Val17, Val12);
+              WriteColourAt(43, 6, SetuFlag34, chr(Val17));
+            end;
+            7: begin
+              if ReportTermUtilPassword(2)<>0 then begin
+                RunConfig2(Val29);
+                WriteColourAt(39, 7, SetuFlag34, PadRight(Temp2, 8));
               end;
             end;
-            8:
-            begin
-              ConfNum7Index := ShowDialogs2('Select costfile', InfoBuf194Text, UserBuf30Text, UserBuf31Text, 0, 1);
-              if (ConfNum7Word>0) then
-              begin
-                ItemValue32 := ConfNum7Value;
-                WriteColourAt(39, 8, ConfFlag36Value, PadRight(PString(@PortBuf4Buffer[ConfNum7Index].f)^, 12));
+            8: begin
+              FileNum19 := ShowDialogs2('Select costfile', UserArea11, UserArea12, UserArea13, 0, 1);
+              if FileNum19>0 then begin
+                Val18 := FileNum19Value;
+                WriteColourAt(39, 8, SetuFlag34, PadRight(UserBuf11Buffer[FileNum19], 12));
               end;
             end;
-            9:
-            begin
-              ConfNum8Index := DrawWinPick4(39, 9, ConfFlag36Value, ConfFlag38Value, 5, 8192, ItemValue18);
-              if (ItemWord2<2048) then
-                ItemIndex2 := 2048;
-              WriteAt(39, 9, LongStr(ItemWord2)+'    ');
+            9: begin
+              SetuNum5 := DrawWinPick4(39, 9, SetuFlag34, SetuFlag35, 5, 8192, Val30);
+              if Num8<2048 then begin
+                Num8 := 2048;
+              end;
+              WriteAt(39, 9, LongStr(Num8)+'    ');
             end;
-            10:
-            begin
-              ConfNum8Index := DrawWinPick4(39, 10, ConfFlag36Value, ConfFlag38Value, 5, 8192, ItemValue19);
-              if (ItemWord3<2048) then
-                ItemIndex3 := 2048;
-              WriteAt(39, 10, LongStr(ItemWord3)+'    ');
+            10: begin
+              SetuNum5 := DrawWinPick4(39, 10, SetuFlag34, SetuFlag35, 5, 8192, Val31);
+              if Num9<2048 then begin
+                Num9 := 2048;
+              end;
+              WriteAt(39, 10, LongStr(Num9)+'    ');
             end;
-            11:
-              ToggleOnOff(39, 11, ItemValue20);
-            12:
-              ToggleOnOff(39, 12, ItemValue21);
-            13:
-              ToggleOnOff(39, 13, ItemValue22);
-            14:
-            begin
-              ConfNum8Index := DrawWinPick3(39, 14, ConfFlag36Value, ConfFlag38Value, 2, 14, ItemValue23);
-              if (not (ItemValue23 in [1, 4, 8, 14])) then
-                ItemValue23 := 0;
-              WriteAt(39, 14, LongStr(ItemValue23)+' ');
+            11: begin
+              ToggleOnOff(39, 11, Val19);
             end;
-            15:
-              ToggleYesNo(39, 15, ItemValue24);
-            16:
-              ToggleYesNo(39, 16, ItemValue25);
-            17:
-            begin
-              ConfNum8Index := DrawWinPick3(39, 17, ConfFlag36Value, ConfFlag38Value, 2, 50, ItemValue26);
-              WriteAt(39, 17, LongStr(ItemValue26)+' ');
+            12: begin
+              ToggleOnOff(39, 12, Val25);
             end;
-            18:
-            begin
-              ConfNum8Index := DrawWinPick3(39, 18, ConfFlag36Value, ConfFlag38Value, 3, 128, ItemValue27);
-              if (not (ItemValue27 in [1..2, 4, 8, 16, 32, 64, 128])) then
-                ItemValue27 := 128;
-              PortFlagValue := ItemValue27;
-              MainFlag18Value := ConfFlag36Value;
-              WriteAt(39, 18, LongStr(ItemValue27)+'  ');
+            13: begin
+              ToggleOnOff(39, 13, Val26);
             end;
-            19:
-            begin
-              ShowConfigSend(ItemValue28, 0);
+            14: begin
+              SetuNum5 := DrawWinPick3(39, 14, SetuFlag34, SetuFlag35, 2, 14, Val27);
+              if not (Val27 in [1, 4, 8, 14]) then begin
+                Val27 := 0;
+              end;
+              WriteAt(39, 14, LongStr(Val27)+' ');
+            end;
+            15: begin
+              ToggleYesNo(39, 15, Val28);
+            end;
+            16: begin
+              ToggleYesNo(39, 16, Val32);
+            end;
+            17: begin
+              SetuNum5 := DrawWinPick3(39, 17, SetuFlag34, SetuFlag35, 2, 50, Val20);
+              WriteAt(39, 17, LongStr(Val20)+' ');
+            end;
+            18: begin
+              SetuNum5 := DrawWinPick3(39, 18, SetuFlag34, SetuFlag35, 3, 128, Val21);
+              if not (Val21 in [1..2, 4, 8, 16, 32, 64, 128]) then begin
+                Val21 := 128;
+              end;
+              ComFlag := Val21;
+              UserFlag51 := SetuFlag34;
+              WriteAt(39, 18, LongStr(Val21)+'  ');
+            end;
+            19: begin
+              ShowConfigSend(Val33, 0);
               ShowPortCfgDevice;
             end;
-            20:
-              ToggleYesNo(39, 20, ItemValue29);
-            21:
-              ToggleYesNo(39, 21, ItemValue30);
+            20: begin
+              ToggleYesNo(39, 20, Val22);
+            end;
+            21: begin
+              ToggleYesNo(39, 21, Val23);
+            end;
           end;
-          LastKeyIndex := 0;
+          LastKey := 0;
         end;
-      until (LastKeyIndex=27);
+      until LastKey=27;
     end;
     CloseWindow;
     DrawPortCfg;
-    LastKeyIndex := 0;
+    LastKey := 0;
   end;
 begin
-  Val := 0;
-  OpenWindow((CentreColValue - 38), 4, (CentreColValue + 38), 21, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value,
-  ' Communications setup ');
-  WriteColourAt(2, 1, ConfFlag35Value, 'Device name            Device       Port  Baud  Com  Address  Irq  Vector');
+  Val35 := 0;
+  OpenWindow(CentreCol - 38, 4, CentreCol + 38, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Communications setup ');
+  WriteColourAt(2, 1, SetuFlag33, 'Device name            Device       Port  Baud  Com  Address  Irq  Vector');
   WriteAt(2, 14, 'Configure comports');
   WriteAt(2, 15, 'Check IRQ');
   WriteAt(2, 16, 'Set default values');
-  WriteColourAt(23, 0, ConfFlag33Value, ConfFlag3Ch);
-  WriteAt(23, 17, ConfFlag4Ch);
-  ProcessWindows(23, 1, 23, 16, 179);
+  WriteAt(2, 17, 'Auto installation');
+  WriteColourAt(23, 0, SetuFlag31, chr(UserFlag3));
+  WriteAt(23, 18, chr(UserFlag4));
+  ProcessWindows(23, 1, 23, 17, 179);
   WriteAt(1, 2, RepeatChar(196, 75));
   WriteAt(0, 2, 'Ã');
   WriteAt(76, 2, '´');
@@ -489,95 +411,95 @@ begin
   WriteAt(76, 13, '´');
   WriteAt(23, 13, 'Å');
   DrawPortCfg;
-  WriteColourAt(39, 15, ConfFlag35Value, SetuFlag17Ch+' = Default device');
-  WriteColourAt(39, 14, 14, 'Async Professional');
-  if (KeyReady=0) then
+  WriteColourAt(39, 15, SetuFlag33, chr(FileFlag17)+' = Default device');
+  WriteColourAt(39, 14, 14, 'Async Professional 2.01');
+  if KeyReady=0 then begin
     WaitTicks(13);
-  ColourRect(39, 14, 57, 14, 10);
-  if (KeyReady=0) then
+  end;
+  ColourRect(39, 14, 62, 14, 10);
+  if KeyReady=0 then begin
     WaitTicks(13);
-  ColourRect(39, 14, 57, 14, 2);
-  if (KeyReady=0) then
+  end;
+  ColourRect(39, 14, 62, 14, 2);
+  if KeyReady=0 then begin
     WaitTicks(13);
-  ColourRect(39, 14, 57, 14, 8);
+  end;
+  ColourRect(39, 14, 62, 14, 8);
   repeat
     SetHelpTopic('COMMUNIC.HLP', '');                                   { Select help for this screen. }
-    HelpBuf4Ptr := @ShowContextHelp;
+    HelpBufPtr := @ShowContextHelp;
     FormatHelpListFiles(4);
-    ConfFlag2Value := 1;
-    ConfNum2Index := 32;
-    ConfFlagValue := 0;
-    ConfFlag17Value := 0;
-    LastKeyIndex := PickItem(3, 14, InfoFlag133Value, ConfFlag39Value, 1, 22, 1);
-    if ((LastKeyIndex=13) or (LastKeyIndex=32)) then
-    begin
-      if ((LastKeyIndex=32) and ((InfoFlag133Value<=10) and (StarFlag15Buffer[InfoFlag133Value].f<>0))) then
-      begin
-        WriteColourAt(1, (InfoBuf13Value + 2), ConfFlag36Value, ' ');
-        InfoBuf13Value := InfoFlag133Value;
-        WriteColourAt(1, (InfoBuf13Value + 2), ConfFlag37Value, SetuFlag17Ch);
-        if (PortFlag3Value=0) then
-        begin
-          RunTermUtil6;
-          SetTermUtil9(InfoBuf13Value);
-          ReportTermUtilAddress;
+    ConfFlag3 := 1;
+    ConfNum := 32;
+    ConfFlag2 := 0;
+    ConfFlag11 := 0;
+    LastKey := PickItem(3, 15, PortFlag3, SetuFlag36, 1, 22, 1);
+    if (LastKey=13) or (LastKey=32) then begin
+      if (LastKey=32) and (PortFlag3<=10) and (Slot8[PortFlag3].v<>0) then begin
+        WriteColourAt(1, ImpoFlag + 2, SetuFlag34, ' ');
+        ImpoFlag := PortFlag3;
+        WriteColourAt(1, ImpoFlag + 2, FileFlag16, chr(FileFlag17));
+        if PortFlag2=0 then begin
+          RunTermEng7;
+          SetTermEng9(ImpoFlag);
+          ReportTermEngAddress(1);
         end;
         DrawPortCfg;
-      end
-      else
-      begin
-        if (LastKeyIndex<>32) then
-        begin
-          case InfoFlag133Value of
-            1..10:
-            begin
-              RunPortCfg(InfoFlag133Value);
-              if ((MainFlag16Value=InfoBuf13Value) and (PortFlag3Value=0)) then
-              begin
-                RunTermUtil6;
-                SetTermUtil9(MainFlag16Value);
-                ReportTermUtilAddress;
+      end else begin
+        if LastKey<>32 then begin
+          case PortFlag3 of
+            1..10: begin
+              RunPortCfg(PortFlag3);
+              if (XferFlag22=ImpoFlag) and (PortFlag2=0) then begin
+                RunTermEng7;
+                SetTermEng9(XferFlag22);
+                ReportTermEngAddress(1);
               end;
             end;
-            12:
-            begin
+            12: begin
+              ShowTermUtil4;
               ShowPortCfgAddress;
-              if ((Val<>0) and (PortFlag3Value=0)) then
-              begin
-                RunTermUtil6;
-                SetTermUtil9(MainFlag16Value);
-                ReportTermUtilAddress;
+              if (Val35<>0) and (PortFlag2=0) then begin
+                RunTermEng7;
+                SetTermEng9(XferFlag22);
+                ReportTermEngAddress(1);
+              end;
+              CloseTermUtil;
+            end;
+            13: begin
+              if PortFlag2=0 then begin
+                ShowTermUtil4;
+                RunTermEng7;
+                OpenWindow(CentreCol - 35, 10, CentreCol + 35, 20, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
+  ' Check IRQ ');
+                ImpoFlag7 := 0;
+                RunIrqProbe(ImpoFlag7Text, 255);
+                LastKey := ReadKeyCode;
+                ReportTermEngAddress(1);
+                LastKey := 0;
+                CloseWindow;
+                CloseTermUtil;
+              end else begin
+                ShowErrorMessage('Not available when only configuring', 1);
               end;
             end;
-            13:
-            begin
-              if (PortFlag3Value=0) then
-              begin
-                RunTermUtil6;
-                OpenWindow((CentreColValue - 35), 10, (CentreColValue + 35), 20, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Check IRQ ');
-                RunIrqProbe;
-                LastKeyIndex := ReadKeyCode;
-                ReportTermUtilAddress;
-                LastKeyIndex := 0;
-                CloseWindow;
-              end
-              else
-                ShowErrorMessage('Not available when only configuring', 1);
-            end;
-            14:
-            begin
-              if (ConfirmChoice('Loose all current COM-settings ?', 0, 0)<>0) then
-              begin
-                FormatInfoTextModem;
+            14: begin
+              if ConfirmChoice('Lose all current COM-settings ?', 0, 0)<>0 then begin
+                FormatInfoTextModem2;
                 DrawPortCfg;
               end;
+            end;
+            15: begin
+              RunTermEng7;
+              RunInfoText;
+              SetTermEng9(ImpoFlag);
+              ReportTermEngAddress(1);
             end;
           end;
         end;
       end;
     end;
-  until (LastKeyIndex=27);
+  until LastKey=27;
   CloseWindow;
 end;
 end.

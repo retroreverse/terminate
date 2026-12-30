@@ -1,799 +1,740 @@
 { FOSSIL communications services. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApFossil;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure fInitPort(var Arg; Arg2: byte; Arg3: integer; Arg4: integer; Arg5: byte; Arg6: byte; Arg7: byte; Arg8: integer;
-  Arg9: integer;
-  Arg10: integer);
-procedure AllocateApFossil(var Arg7; Arg8: byte; Arg10: longint);
-procedure fDonePort(var Arg10);
-procedure SetApFossil3(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure fSetLine(Arg5: pointer; Arg7: longint; Arg8: byte; Arg9: byte; Arg10: byte);
-procedure DispatchApFossil(Arg: pointer; var Arg3; var Arg5; var Arg7; var Arg9; Arg10: byte);
-procedure SetApFossil4(var Arg8; Arg9: byte; Arg10: integer);
-procedure SetApFossil5(Arg5: integer; Arg6: integer; var Arg8; var Arg10);
-procedure fGetChar(Arg8: pointer; var Arg10);
-procedure fPutChar(Arg9: pointer; Arg10: byte);
-function fCharReady(Arg10: pointer): boolean;
-function fTransReady(var Arg10): boolean;
-procedure RunApFossil(Arg9: integer; Arg10: integer);
-procedure RunApFossil2(Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApFossil3(Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApFossil4(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApFossil5(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure SetApFossil6(Arg9: pointer; Arg10: integer);
-function GetApFossil2(Arg10: pointer): byte;
-function GetApFossil3(Arg10: pointer): byte;
-procedure SetApFossil7(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-function GetApFossil4(var Arg10): boolean;
-procedure SetApFossil8(var Arg6; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-function GetApFossil5(var Arg10): boolean;
-procedure RunApFossil6(Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure SetApFossil9(Arg2: pointer; var Arg4; var Arg6; var Arg8; var Arg10);
-procedure fBufferFlush(var Arg8; Arg9: byte; Arg10: byte);
+uses TTypes;
+procedure fInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
+procedure AllocateApFossil(var Arg; Arg2: byte; Arg3: longint);
+procedure fDonePort(var Arg);
+procedure SetApFossil11(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure fSetLine(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+procedure DispatchApFossil(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
+procedure SetApFossil12(var Arg; Arg2: byte; Arg3: byte);
+procedure SetApFossil5(Arg: longint; var Arg2; var Arg3);
+procedure fGetChar(Arg: longint; var Arg2);
+procedure fPutChar(Arg: longint; Arg2: byte);
+function fCharReady(Arg: pointer): byte;
+function fTransReady(var Arg): byte;
+procedure RunApFossil(Arg: longint);
+procedure RunApFossil7(Arg: word; Arg2: word; Arg3: word);
+procedure RunApFossil8(Arg: word; Arg2: word; Arg3: word);
+procedure RunApFossil9(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure RunApFossil10(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApFossil6(Arg: pointer; Arg2: word);
+function GetApFossil2(Arg: pointer): byte;
+function GetApFossil3(Arg: pointer): byte;
+procedure RunApFossil11(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function GetApFossil4(var Arg): byte;
+procedure SetApFossil8(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function GetApFossil5(var Arg): byte;
+procedure RunApFossil6(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApFossil9(Arg: longint; var Arg2; var Arg3; var Arg4; var Arg5);
+procedure fBufferFlush(var Arg; Arg2: byte; Arg3: byte);
 procedure SetApFossil10;
+procedure ApFossilCallDos2(var Arg);
+procedure SetApFossil(Arg: pointer);
+procedure ApFossilClearBuffer(Arg: pointer; var Arg2);
+function GetApFossil(Arg: longint; var Arg2): byte;
 implementation
-uses ApInt14, ApPort, HeapUtil;
+uses Dos, Overlay, TermCnst, TermVars, ApPort, HeapUtil;
 type
-  TReadProc=procedure(Arg11: longint; var Arg12);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Addr: pointer);
-    2: (Filler: array[1..22] of byte; Total2: longint);
-    3: (Filler2: array[1..74] of byte; Temp: shortint);
-    4: (Filler3: array[1..74] of byte; Val: byte);
-    5: (Filler4: array[1..78] of byte; Val2: byte);
-    6: (Filler5: array[1..80] of byte; Val3: byte);
-    7: (Filler6: array[1..82] of byte; Val4: byte);
-    8: (Filler7: array[1..84] of byte; Val5: byte);
-    9: (Filler8: array[1..104] of byte; Val6: byte) end;
-  TVariantFieldRec=record case word of 0: (Filler9: array[1..74] of byte; ItemField: shortint);
-    1: (Filler10: array[1..80] of byte; ItemValue: byte);
-    2: (Filler11: array[1..82] of byte; ItemValue2: byte) end;
-  TVariantFieldRec2=record case word of 0: (Filler12: array[1..107] of byte; ItemValue3: byte);
-    1: (Filler13: array[1..112] of byte; ItemField2: TReadProc);
-    2: (Filler14: array[1..112] of byte; ItemCount: longint);
-    3: (Filler15: array[1..116] of byte; ItemCount2: longint) end;
-  TVariantFieldRec3=record case word of 0: (Filler16: array[1..74] of byte; ItemField3: shortint);
-    1: (Filler17: array[1..104] of byte; ItemValue4: byte) end;
-  TVariantFieldRec4=record case word of 0: (Filler18: array[1..74] of byte; ItemField4: shortint);
-    1: (Filler19: array[1..84] of byte; ItemValue5: byte) end;
-  TVariantFieldRec5=record case word of 0: (Filler20: array[1..2] of byte; ItemIndex: integer) end;
-  TVariantFieldRec6=record case word of 0: (Filler21: array[1..74] of byte; ItemField5: shortint) end;
-  TVariantFieldRec7=record case word of 0: (Filler22: array[1..2] of byte; ItemIndex2: integer);
-    1: (Filler23: array[1..4] of byte; ItemWord: word);
-    2: (Filler24: array[1..6] of byte; ItemIndex3: integer);
-    3: (Filler25: array[1..8] of byte; ItemWord2: word);
-    4: (Filler26: array[1..10] of byte; ItemIndex4: integer);
-    5: (Filler27: array[1..22] of byte; ItemValue6: byte);
-    6: (Filler28: array[1..26] of byte; ItemCount3: longint);
-    7: (Filler29: array[1..30] of byte; ItemCount4: longint);
-    8: (Filler30: array[1..38] of byte; ItemCount5: longint);
-    9: (Filler31: array[1..42] of byte; ItemCount6: longint);
-    10: (Filler32: array[1..46] of byte; ItemCount7: longint);
-    11: (Filler33: array[1..54] of byte; ItemCount8: longint);
-    12: (Filler34: array[1..58] of byte; ItemCount9: longint);
-    13: (Filler35: array[1..62] of byte; ItemCount10: longint);
-    14: (Filler36: array[1..66] of byte; ItemCount11: longint);
-    15: (Filler37: array[1..74] of byte; ItemValue7: byte);
-    16: (Filler38: array[1..78] of byte; ItemValue8: byte);
-    17: (Filler39: array[1..81] of byte; ItemValue9: byte);
-    18: (Filler40: array[1..82] of byte; ItemValue10: byte);
-    19: (Filler41: array[1..84] of byte; ItemValue11: byte);
-    20: (Filler42: array[1..85] of byte; ItemValue12: byte);
-    21: (Filler43: array[1..86] of byte; ItemValue13: byte);
-    22: (Filler44: array[1..87] of byte; ItemValue14: byte);
-    23: (Filler45: array[1..88] of byte; ItemValue15: byte);
-    24: (Filler46: array[1..89] of byte; ItemValue16: byte);
-    25: (Filler47: array[1..90] of byte; ItemValue17: byte);
-    26: (Filler48: array[1..91] of byte; ItemValue18: byte);
-    27: (Filler49: array[1..93] of byte; ItemValue19: byte);
-    28: (Filler50: array[1..94] of byte; ItemValue20: byte);
-    29: (Filler51: array[1..96] of byte; ItemValue21: byte);
-    30: (Filler52: array[1..97] of byte; ItemValue22: byte);
-    31: (Filler53: array[1..98] of byte; ItemValue23: byte);
-    32: (Filler54: array[1..100] of byte; ItemValue24: byte);
-    33: (Filler55: array[1..102] of byte; ItemValue25: byte);
-    34: (Filler56: array[1..104] of byte; ItemValue26: byte);
-    35: (Filler57: array[1..105] of byte; ItemValue27: byte);
-    36: (Filler58: array[1..107] of byte; ItemValue28: byte);
-    37: (Filler59: array[1..108] of byte; ItemPtr: pointer);
-    38: (Filler60: array[1..112] of byte; ItemPtr2: pointer);
-    39: (Filler61: array[1..116] of byte; ItemCount12: longint);
-    40: (Filler62: array[1..120] of byte; ItemPtr3: pointer) end;
-  TVariantFieldRec8=record case word of 0: (Filler63: array[1..2] of byte; ItemIndex5: integer);
-    1: (Filler64: array[1..78] of byte; ItemValue29: byte) end;
-  TVariantFieldRec9=record case word of 0: (Filler65: array[1..22] of byte; ItemCount13: longint);
-    1: (Filler66: array[1..96] of byte; ItemValue30: byte);
-    2: (Filler67: array[1..97] of byte; ItemValue31: byte);
-    3: (Filler68: array[1..98] of byte; ItemValue32: byte) end;
-  TVariantFieldRec10=record case word of 0: (Filler69: array[1..22] of byte; ItemCount14: longint);
-    1: (Filler70: array[1..96] of byte; ItemValue33: byte);
-    2: (Filler71: array[1..97] of byte; ItemValue34: byte);
-    3: (Filler72: array[1..98] of byte; ItemValue35: byte) end;
-  TVariantFieldRec11=record case word of 0: (Filler73: array[1..74] of byte; ItemField6: shortint);
-    1: (Filler74: array[1..82] of byte; ItemValue36: byte) end;
-  TVariantFieldRec12=record case word of 0: (Filler75: array[1..74] of byte; ItemField7: shortint);
-    1: (Filler76: array[1..80] of byte; ItemValue37: byte);
-    2: (Filler77: array[1..82] of byte; ItemValue38: byte) end;
-  TVariantFieldRec13=record case word of 0: (Filler78: array[1..74] of byte; ItemField8: shortint);
-    1: (Filler79: array[1..80] of byte; ItemValue39: byte);
-    2: (Filler80: array[1..82] of byte; ItemValue40: byte) end;
-  TVariantFieldRec14=record case word of 0: (Filler81: array[1..74] of byte; ItemField9: shortint);
-    1: (Filler82: array[1..80] of byte; ItemValue41: byte);
-    2: (Filler83: array[1..82] of byte; ItemValue42: byte) end;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec2;
-  PVariant3=^TVariantFieldRec3;
-  PVariant4=^TVariantFieldRec5;
-  PVariant5=^TVariantFieldRec7;
-  PVariant6=^TVariantFieldRec8;
-  PVariant7=^TVariantFieldRec9;
-  PVariant8=^TVariantFieldRec10;
-  PVariant9=^TVariantFieldRec11;
-  PVariant10=^TVariantFieldRec12;
-  PVariant11=^TVariantFieldRec13;
+  TFields=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..73] of byte;
+Val4: byte); 2: (Buf192: array[0..80] of byte; Val5: byte); 3: (Buf193: array[0..83] of byte; Val6: byte); 4: (
+  Buf194: array[0..84] of byte; Val7: byte); 5: (Buf195: array[0..85] of byte; Val8: byte); 6: (Buf196: array[0..86] of
+  byte;
+Val9: byte); 7: (Buf197: array[0..87] of byte; Val10: byte); 8: (Buf198: array[0..101] of byte; Val11: byte); 9: (
+  Buf199: array[0..103] of byte; Val12: byte); 10: (Buf200: array[0..104] of byte; Val13: byte); 11: (Buf201:
+  array[0..99] of
+byte; Val14: byte); 12: (Buf202: array[0..1] of byte; Num6: word); 13: (Buf203: array[0..92] of byte; Val15: byte); 14: (
+  Buf204: array[0..88] of byte; Val16: byte); 15: (Buf205: array[0..89] of byte; Val17: byte); 16: (Buf206: array[0..90]
+  of
+byte; Val18: byte); 17: (Buf207: array[0..81] of byte; Val2: byte); 18: (Buf208: array[0..108] of byte; Addr: pointer);
+19: (Buf209: array[0..112] of byte; Addr2: pointer); 20: (Buf210: array[0..116] of byte; Total8: longint); 21: (
+  Buf211: array[0..120] of byte; Addr3: pointer); 22: (Buf212: array[0..106] of byte; Val19: byte); 23: (Buf213:
+  array[0..107]
+of byte; Val20: byte); 24: (Buf214: array[0..25] of byte; Total9: longint); 25: (Buf215: array[0..29] of byte;
+Total10: longint); 26: (Buf216: array[0..37] of byte; Total11: longint); 27: (Buf217: array[0..3] of byte; Num7: word);
+  28: (
+  Buf218: array[0..5] of byte; Num8: word); 29: (Buf219: array[0..41] of byte; Total12: longint); 30: (Buf220:
+  array[0..45] of
+byte; Total13: longint); 31: (Buf221: array[0..53] of byte; Total14: longint); 32: (Buf222: array[0..7] of byte; Num9:
+  word);
+33: (Buf223: array[0..9] of byte; Num10: word); 34: (Buf224: array[0..93] of byte; Val21: byte); 35: (Buf225:
+  array[0..57] of
+byte; Total15: longint); 36: (Buf226: array[0..61] of byte; Total16: longint); 37: (Buf227: array[0..65] of byte;
+Total17: longint); 38: (Buf228: array[0..21] of byte; Val22: byte); 39: (Buf229: array[0..95] of byte; Val23: byte); 40: (
+  Buf230: array[0..96] of byte; Val24: byte); 41: (Buf231: array[0..97] of byte; Val25: byte) end;
+  PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..1] of byte; Num6: word)
+end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf190: array[0..21] of byte; Total18: longint); 1: (Buf191: array[0..95] of byte;
+Val23: byte); 2: (Buf192: array[0..96] of byte; Val24: byte); 3: (Buf193: array[0..97] of byte; Val25: byte) end;
+  PFields4=^TFields4;
+  TFields5=record case byte of 0: (Buf190: array[0..21] of byte; Total18: longint); 1: (Buf191: array[0..95] of byte;
+Val23: byte); 2: (Buf192: array[0..96] of byte; Val24: byte); 3: (Buf193: array[0..97] of byte; Val25: byte) end;
+  PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..80] of byte;
+Val5: byte) end; PFields6=^TFields6;
+  TFields7=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
+Val2: byte) end; PFields7=^TFields7;
+  TFields8=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf190: array[0..112] of byte; Addr2: pointer); 1: (Buf191: array[0..112] of byte;
+Temp2: TCallBack); 2: (Buf192: array[0..116] of byte; Total8: longint); 3: (Buf193: array[0..106] of byte; Val19: byte)
+  end;
+  PFields11=^TFields11;
+  TFields12=record case byte of 0: (Buf190: array[0..83] of byte; Val6: byte) end; PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf232: array[0..73] of byte; Temp3: shortint); 1: (Buf233: array[0..103] of byte;
+Val26: byte) end; PFields13=^TFields13;
+  TFields14=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..103] of byte;
+Val12: byte); 2: (Buf192: array[0..83] of byte; Val6: byte) end; PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf190: array[0..1] of byte; Num6: word) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint) end; PFields16=^TFields16;
 var
-  PortNumBuffer: array[0..16379] of longint absolute PortNum;
-  FossFlagValue: byte absolute FossFlag;
-  FossFlag2Value: byte absolute FossFlag2;
-  ParityOptionsValue: byte absolute ParityOptions;
-  DigiFlagValue: byte absolute DigiFlag;
-  DigiFlag2Value: byte absolute DigiFlag2;
-  FossFlag3Value: byte absolute FossFlag3;
-  FossFlag4Value: byte absolute FossFlag4;
-  UtilNum2Index: integer absolute UtilNum2;
-  UtilLongIndex: integer absolute UtilLong;
-  FossFlag3Index: integer absolute FossFlag3;
-  FossNumIndex: integer absolute FossNum;
-  FossNum2Index: integer absolute FossNum2;
-  FossBufIndex: integer absolute FossBuf;
-  FossNum4Index: integer absolute FossNum4;
-  DigiNum3Index: integer absolute DigiNum3;
-  IrqPLongPtr: pointer absolute IrqPLong;
-  DigiNum2Ptr: pointer absolute DigiNum2;
-  IrqPLong2Ptr: pointer absolute IrqPLong2;
-  UtilLong10Ptr: pointer absolute UtilLong10;
-  DigiLongPtr: pointer absolute DigiLong;
-  UtilLong11Ptr: pointer absolute UtilLong11;
-  UtilLong12Ptr: pointer absolute UtilLong12;
-  RegFLongPtr: pointer absolute RegFLong;
-  UILongPtr: pointer absolute UILong;
-  UILong2Ptr: pointer absolute UILong2;
-  DigiLong2Ptr: pointer absolute DigiLong2;
-  KeysLong2Ptr: pointer absolute KeysLong2;
-  MainLongPtr: pointer absolute MainLong;
-  MainLong2Ptr: pointer absolute MainLong2;
-  MainLong3Ptr: pointer absolute MainLong3;
-  MainLong4Ptr: pointer absolute MainLong4;
-  DigiLong3Ptr: pointer absolute DigiLong3;
-  DigiLong4Ptr: pointer absolute DigiLong4;
-  DigiLong5Ptr: pointer absolute DigiLong5;
-  ComLong2Ptr: pointer absolute ComLong2;
-  DigiLong6Ptr: pointer absolute DigiLong6;
-  ComLong3Ptr: pointer absolute ComLong3;
-  DigiLong7Ptr: pointer absolute DigiLong7;
-  DigiLong8Ptr: pointer absolute DigiLong8;
-  DigiLong9Ptr: pointer absolute DigiLong9;
-  DigiLong10Ptr: pointer absolute DigiLong10;
-  DigiLong11Ptr: pointer absolute DigiLong11;
-  DigiLong12Ptr: pointer absolute DigiLong12;
-  FossLongWord: word absolute FossLong;
-  FossNum3Word: word absolute FossNum3;
-  DigiNum3Word: word absolute DigiNum3;
-{$F+}
-procedure ApFossilCallDos(var Arg10); forward;
-procedure SetApFossil(Arg10: pointer); forward;
-procedure SetApFossil2(Arg8: pointer; var Arg10); forward;
-function GetApFossil(Arg8: longint; var Arg10): boolean; forward;
+  FossFlag3Word: word absolute FossFlag3;
+  FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
+  DigiBufPtr: pointer absolute DigiBuf;
 { Flag is set. }
-function FlagIsSet(a, b: word): boolean; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
 { Call the Serial BIOS. }
-procedure ApFossilCallDos(var Arg10);
+procedure ApFossilCallDos2(var Arg);
 begin
-  intr(20, Registers(TByteArray20(Arg10)));
+  intr(20, Registers(TByteArray20(Arg)));
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil(Arg10: pointer);
+procedure SetApFossil(Arg: pointer);
 begin
-  with PVariant(Arg10)^ do
-  begin
-    FossFlag4Value := 3;
-    FossBufIndex := ItemField;
-    ApFossilCallDos(FossFlag3Value);
-    ItemValue := (FossFlag3Value and FossFlag2Value);
-    ItemValue2 := (FossFlag4Value and FossFlagValue);
+  with PFields(Arg)^ do begin
+    FossFlag4 := 3;
+    FossNum3 := Temp;
+    ApFossilCallDos2(FossFlag3);
+    Val := FossFlag3 and FossFlag2;
+    Val2 := FossFlag4 and FossFlag;
   end;
 end;
-{ Set the FOSSIL driver. }
-procedure SetApFossil2(Arg8: pointer; var Arg10);
+{ Initialise the work area. }
+procedure ApFossilClearBuffer(Arg: pointer; var Arg2);
 begin
-  FossNum3Word := seg(Arg10);
-  FossLongWord := ofs(byte(Arg10));
-  FossFlag4Value := 27;
-  FossNum2Index := 19;
-  FossBufIndex := PDataView(Arg8)^.Temp;
-  ApFossilCallDos(FossFlag3Value);
+  fillchar(Arg2, 21, 255);
+  FossNum5 := seg(Arg2);
+  FossNum4 := ofs(Arg2);
+  FossFlag4 := 27;
+  FossNum2 := 21;
+  FossNum3 := PFieldAt74(longint(Arg))^.v;
+  ApFossilCallDos2(FossFlag3);
 end;
 { Install the service routine. }
-procedure AllocateApFossil(var Arg7; Arg8: byte; Arg10: longint);
-var Val7: byte;
-  Val8: byte;
-  Temp2: shortint absolute Arg8;
+procedure AllocateApFossil(var Arg; Arg2: byte; Arg3: longint);
+var
+  Val27: byte;
+  Val28: byte absolute Val27;
+  Val29: byte;
+  Val30: byte absolute Val29;
 begin
-  DigiNum3Index := 0;
-  if (Temp2>7) then
-    DigiNum3Index := 8900
-  else
-  begin
-    FossFlag4Value := 4;
-    FossNumIndex := 0;
-    FossBufIndex := Temp2;
-    ApFossilCallDos(FossFlag3Value);
-    if (FossFlag3Index<>6484) then
-      DigiNum3Index := 2950
-    else
-    begin
-      if (not TryGetMem(Arg7, 136)) then
-        DigiNum3Index := 8
-      else
-      begin
-        with PVariant5(pointer(Arg7))^ do
-        begin
+  PortResult := 0;
+  FossFlag4 := 4;
+  FossNum := 0;
+  FossNum3 := shortint(Arg2);
+  ApFossilCallDos2(FossFlag3);
+  if FossFlag3Word<>6484 then begin
+    PortResult := 2950;
+  end else begin
+    if TryGetMem(Arg, 137)=0 then begin
+      PortResult := 8;
+    end else begin
+      with PFields2(pointer(Arg))^ do begin
+        Val28 := 0;
+        Val30 := 5;
+        while (Val28=0) and (Val30<=36) do begin
+          if FaxDFlag4Buffer[Val30]=0 then begin
+            Val3 := Val30;
+            FaxDFlag4Buffer[Val30] := longint(Arg);
+            Val28 := 1;
+          end else begin
+            inc(Val30);
+          end;
+        end;
+        if Val28=0 then begin
+          ReleaseMem(Arg, 137);
+          PortResult := 2900;
+        end else begin
+          Val4 := Arg2;
+          Val5 := 0;
+          Val6 := 0;
           Val7 := 0;
-          Val8 := 1;
-          while ((Val7=0) and (Val8<=36)) do
-          begin
-            if (PortNumBuffer[Val8]=0) then
-            begin
-              ItemValue8 := Val8;
-              PortNumBuffer[Val8] := longint(Arg7);
-              Val7 := 1;
-            end
-            else
-              inc(Val8);
-          end;
-          if (Val7=0) then
-          begin
-            ReleaseMem(Arg7, 136);
-            DigiNum3Index := 2900;
-          end
-          else
-          begin
-            ItemValue7 := Arg8;
-            ItemValue9 := 0;
-            ItemValue11 := 0;
-            ItemValue12 := 0;
-            ItemValue13 := 0;
-            ItemValue14 := DigiFlagValue;
-            ItemValue15 := DigiFlag2Value;
-            ItemValue25 := 0;
-            ItemValue26 := 0;
-            ItemValue27 := 0;
-            ItemValue24 := 0;
-            ItemIndex2 := (UtilLongIndex + UtilNum2Index);
-            ItemValue19 := 0;
-            ItemValue16 := 0;
-            ItemValue17 := 1;
-            ItemValue18 := 0;
-            ItemValue10 := 0;
-            ItemPtr := @fDonePort;
-            ItemPtr2 := @RunApPort;
-            ItemCount12 := 0;
-            ItemPtr3 := @GetApPort7;
-            ItemValue28 := 0;
-            ItemCount3 := 0;
-            ItemCount4 := 0;
-            ItemCount5 := 0;
-            ItemWord := 65535;
-            ItemIndex3 := 0;
-            ItemCount6 := 0;
-            ItemCount7 := 0;
-            ItemCount8 := 0;
-            ItemWord2 := 65535;
-            ItemIndex4 := 0;
-            ItemValue20 := 0;
-            ItemCount9 := 0;
-            ItemCount10 := 0;
-            ItemCount11 := 0;
-            DispatchApFossil(pointer(Arg7), ItemValue6, ItemValue21, ItemValue22, ItemValue23, 1);
-          end;
+          Val8 := 0;
+          Val9 := DigiFlag;
+          Val10 := DigiFlag2;
+          Val11 := 0;
+          Val12 := 0;
+          Val13 := 0;
+          Val14 := 0;
+          Num6 := EngNum3 + EngNum2;
+          Val15 := 0;
+          Val16 := 0;
+          Val17 := 1;
+          Val18 := 0;
+          Val2 := 0;
+          Addr := @fDonePort;
+          Addr2 := @RunApPort2;
+          Total8 := 0;
+          Addr3 := @NoAbortProc;
+          Val19 := 0;
+          Val20 := 0;
+          Total9 := 0;
+          Total10 := 0;
+          Total11 := 0;
+          Num7 := 65535;
+          Num8 := 0;
+          Total12 := 0;
+          Total13 := 0;
+          Total14 := 0;
+          Num9 := 65535;
+          Num10 := 0;
+          Val21 := 0;
+          Total15 := 0;
+          Total16 := 0;
+          Total17 := 0;
+          DispatchApFossil(pointer(Arg), Val22, Val23, Val24, Val25, 1);
         end;
       end;
     end;
   end;
 end;
 { Init port. }
-procedure fInitPort(var Arg; Arg2: byte; Arg3: integer; Arg4: integer; Arg5: byte; Arg6: byte; Arg7: byte; Arg8: integer;
-  Arg9: integer;
-  Arg10: integer);
-var Temp3: TDataView absolute Arg9;
-  Temp4: TDataView absolute Arg4;
+procedure fInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
 begin
-  DigiNum3Index := 0;
-  AllocateApFossil(Arg, Arg2, Temp3.Total);
-  if (DigiNum3Index<>0) then exit;
-  with PVariant6(pointer(Arg))^ do
-  begin
-    fSetLine(pointer(Arg), Temp4.Total, Arg5, Arg6, Arg7);
-    if (DigiNum3Index<>0) then
-    begin
-      ReleaseMem(Arg, 136);
-      PortNumBuffer[ItemValue29] := 0;
+  PortResult := 0;
+  AllocateApFossil(Arg, Arg2, Arg7);
+  if PortResult<>0 then begin
+    exit;
+  end;
+  with PFields3(pointer(Arg))^ do begin
+    fSetLine(pointer(Arg), Arg3, Arg4, Arg5, Arg6);
+    if PortResult<>0 then begin
+      ReleaseMem(Arg, 137);
+      FaxDFlag4Buffer[Val3] := 0;
     end;
-    ItemIndex5 := Arg10;
+    Num6 := Arg8;
   end;
 end;
 { Done port. }
-procedure fDonePort(var Arg10);
-var Idx: integer;
+procedure fDonePort(var Arg);
+var
+  Val29: array[1..2] of byte;
+  Num11: word absolute Val29;
 begin
-  DigiNum3Index := 0;
-  if (longint(Arg10)=0) then exit;
-  Idx := PDataView(pointer(Arg10))^.Val2;
-  FossFlag4Value := 5;
-  FossBufIndex := PDataView(pointer(Arg10))^.Temp;
-  ApFossilCallDos(FossFlag3Value);
-  ReleaseMem(Arg10, 136);
-  longint(Arg10) := 0;
-  PortNumBuffer[Idx] := 0;
+  PortResult := 0;
+  if longint(Arg)=0 then begin
+    exit;
+  end;
+  Num11 := POctetAt78(longint(Arg))^.v;
+  FossFlag4 := 5;
+  FossNum3 := PFieldAt74(longint(Arg))^.v;
+  ApFossilCallDos2(FossFlag3);
+  ReleaseMem(Arg, 137);
+  longint(Arg) := 0;
+  FaxDFlag4Buffer[Num11] := 0;
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil3(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure SetApFossil11(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 18911;
+  PortResult := 18911;
 end;
 { Return the FOSSIL driver. }
-function GetApFossil(Arg8: longint; var Arg10): boolean;
-var ParamView: integer absolute Arg8;
+function GetApFossil(Arg: longint; var Arg2): byte;
 begin
-  GetApFossil := true;
-  case ParamView of
-    300:
-      byte(Arg10) := 2;
-    600:
-      byte(Arg10) := 3;
-    1200:
-      byte(Arg10) := 4;
-    2400:
-      byte(Arg10) := 5;
-    4800:
-      byte(Arg10) := 6;
-    9600:
-      byte(Arg10) := 7;
-    19200:
-      byte(Arg10) := 0;
-  else
-    if (Arg8=38400) then
-      byte(Arg10) := 1
-    else
-    begin
-      byte(Arg10) := 0;
-      GetApFossil := false;
+  GetApFossil := 1;
+  case word(Arg div 10) of
+    30: begin
+      byte(Arg2) := 2;
+    end;
+    60: begin
+      byte(Arg2) := 3;
+    end;
+    120: begin
+      byte(Arg2) := 4;
+    end;
+    240: begin
+      byte(Arg2) := 5;
+    end;
+    480: begin
+      byte(Arg2) := 6;
+    end;
+    960: begin
+      byte(Arg2) := 7;
+    end;
+    1920: begin
+      byte(Arg2) := 0;
+    end;
+    3840: begin
+      byte(Arg2) := 1;
+    end;
+    else begin
+      byte(Arg2) := 0;
+      GetApFossil := 0;
     end;
   end;
 end;
 { Set line. }
-procedure fSetLine(Arg5: pointer; Arg7: longint; Arg8: byte; Arg9: byte; Arg10: byte);
-var Val7: byte;
-  Val8: byte;
-  Val9: byte;
-  Val10: byte;
-  Idx2: integer;
-  Temp5: shortint absolute Arg10;
-  Temp6: shortint absolute Arg9;
+procedure fSetLine(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+var
+  Val27: byte;
+  Val28: byte absolute Val27;
+  Val29: byte;
+  Val30: byte absolute Val29;
+  Val31: byte;
+  Val32: byte absolute Val31;
+  Val33: byte;
+  Val34: byte absolute Val33;
+  Buf234: array[1..2] of byte;
+  Num12: word absolute Buf234;
 begin
-  DigiNum3Index := 0;
-  FossFlag4Value := 0;
-  if (Arg7=0) then
-  begin
-    if GetApFossil(PDataView(Arg5)^.Total2, Val7) then;
-  end
-  else
-  begin
-    if (not GetApFossil(Arg7, Val7)) then
-    begin
-      SetApFossil6(Arg5, 8903);
+  PortResult := 0;
+  FossFlag4 := 0;
+  if Arg2=0 then begin
+    if (GetApFossil(PLongAt22(longint(Arg))^.v, Val28))<>0 then begin
+    end;
+  end else begin
+    if GetApFossil(Arg2, Val28)=0 then begin
+      SetApFossil6(Arg, 8903);
       exit;
     end;
   end;
-  case Arg8 of
-    0:
-      Val8 := 0;
-    1:
-      Val8 := 1;
-    2:
-      Val8 := 3;
-  else
-    SetApFossil6(Arg5, 8907);
-    exit;
+  case Arg3 of
+    0: begin
+      Val30 := 0;
+    end;
+    1: begin
+      Val30 := 1;
+    end;
+    2: begin
+      Val30 := 3;
+    end;
+    else begin
+      SetApFossil6(Arg, 8907);
+      exit;
+    end;
   end;
-  Val10 := (Temp5 - 1);
-  Val9 := (Temp6 - 5);
-  FossFlag3Value := (Val9 + (((Val7 shl 5) + (Val8 shl 3)) + (Val10 shl 2)));
-  FossBufIndex := shortint((PDataView(Arg5)^.Val and 7));
-  Idx2 := FossFlag3Index;
-  ApFossilCallDos(FossFlag3Value);
-  if (Idx2=FossFlag3Index) then
-    SetApFossil6(Arg5, 8900)
-  else
-  begin
-    with PVariant7(Arg5)^ do
-    begin
-      if (Arg7<>0) then
-        ItemCount13 := Arg7;
-      ItemValue30 := Arg8;
-      ItemValue31 := Arg9;
-      ItemValue32 := Arg10;
+  Val34 := shortint(Arg5) - 1;
+  Val32 := shortint(Arg4) - 5;
+  FossFlag3 := Val32 + (((Val28 shl 5) + (Val30 shl 3)) + (Val34 shl 2));
+  FossNum3 := shortint((POctetAt74(longint(Arg))^.v) and 7);
+  Num12 := FossFlag3Word;
+  ApFossilCallDos2(FossFlag3);
+  if Num12=FossFlag3Word then begin
+    SetApFossil6(Arg, 8900);
+  end else begin
+    with PFields4(Arg)^ do begin
+      if Arg2<>0 then begin
+        Total18 := Arg2;
+      end;
+      Val23 := Arg3;
+      Val24 := Arg4;
+      Val25 := Arg5;
     end;
   end;
 end;
 { Dispatch the FOSSIL driver. }
-procedure DispatchApFossil(Arg: pointer; var Arg3; var Arg5; var Arg7; var Arg9; Arg10: byte);
-var Val7: byte;
-  Buf2: array[1..18] of byte;
-  Val11: byte absolute Buf2;
+procedure DispatchApFossil(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
+var
+  Buf235: array[1..2] of byte;
+  Val31: byte;
+  Val32: byte absolute Val31;
+  Val35: byte;
+  Val36: array[1..16] of byte;
+  Val37: byte;
+  Val38: byte absolute Val37;
 begin
-  with PVariant8(Arg)^ do
-  begin
-    if (Arg10=0) then
-    begin
-      longint(Arg3) := ItemCount14;
-      byte(Arg5) := ItemValue33;
-      byte(Arg7) := ItemValue34;
-      byte(Arg9) := ItemValue35;
-      exit;
+  with PFields5(Arg)^ do begin
+    if Arg6=0 then begin
+      longint(Arg2) := Total18;
+      byte(Arg3) := Val23;
+      byte(Arg4) := Val24;
+      byte(Arg5) := Val25;
+    end else begin
+      ApFossilClearBuffer(Arg, Val38);
+      case Val32 shr 5 of
+        2: begin
+          longint(Arg2) := 300;
+        end;
+        3: begin
+          longint(Arg2) := 600;
+        end;
+        4: begin
+          longint(Arg2) := 1200;
+        end;
+        5: begin
+          longint(Arg2) := 2400;
+        end;
+        6: begin
+          longint(Arg2) := 4800;
+        end;
+        7: begin
+          longint(Arg2) := 9600;
+        end;
+        0: begin
+          longint(Arg2) := 19200;
+        end;
+        1: begin
+          longint(Arg2) := 38400;
+        end;
+      end;
+      byte(Arg3) := 0;
+      byte(Arg4) := 8;
+      byte(Arg5) := 1;
     end;
   end;
-  SetApFossil2(Arg, Val11);
-  case (Val7 shr 5) of
-    2:
-      longint(Arg3) := 300;
-    3:
-      longint(Arg3) := 600;
-    4:
-      longint(Arg3) := 1200;
-    5:
-      longint(Arg3) := 2400;
-    6:
-      longint(Arg3) := 4800;
-    7:
-      longint(Arg3) := 9600;
-    0:
-      longint(Arg3) := 19200;
-    1:
-      longint(Arg3) := 38400;
-  end;
-  byte(Arg5) := 0;
-  byte(Arg7) := 8;
-  byte(Arg9) := 1;
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil4(var Arg8; Arg9: byte; Arg10: integer);
+procedure SetApFossil12(var Arg; Arg2: byte; Arg3: byte);
 begin
-  with TDataView(Arg8) do
-  begin
-    FossFlag4Value := 6;
-    FossFlag3Value := Arg9;
-    FossBufIndex := Temp;
+  with TFields6(Arg) do begin
+    FossFlag4 := 6;
+    FossFlag3 := Arg2;
+    FossNum3 := Temp;
+    ApFossilCallDos2(FossFlag3);
+    if Arg2<>0 then begin
+      Val5 := Val5 or 1;
+    end else begin
+      Val5 := Val5 and 254;
+    end;
+    if Arg3<>0 then begin
+      Val5 := Val5 or 2;
+    end else begin
+      Val5 := Val5 and 253;
+    end;
   end;
-  ApFossilCallDos(FossFlag3Value);
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil5(Arg5: integer; Arg6: integer; var Arg8; var Arg10);
-var ParamView2: TDataView absolute Arg6;
+procedure SetApFossil5(Arg: longint; var Arg2; var Arg3);
 begin
-  SetApFossil6(ParamView2.Addr, 18911);
-  byte(Arg8) := 0;
-  byte(Arg10) := 0;
+  SetApFossil6(pointer(Arg), 18911);
+  byte(Arg2) := 0;
+  byte(Arg3) := 0;
 end;
 { Get char. }
-procedure fGetChar(Arg8: pointer; var Arg10);
+procedure fGetChar(Arg: longint; var Arg2);
 begin
-  DigiNum3Index := 0;
-  with PVariant9(Arg8)^ do
-  begin
-    if fCharReady(Arg8) then
-    begin
-      FossFlag4Value := 2;
-      FossBufIndex := ItemField6;
-      ApFossilCallDos(FossFlag3Value);
-      if ((FossFlag4Value and 7)=7) then
-      begin
-        byte(Arg10) := 255;
-        SetApFossil6(Arg8, 12923);
-      end
-      else
-      begin
-        byte(Arg10) := FossFlag3Value;
-        ItemValue36 := (FossFlag4Value and FossFlagValue);
+  PortResult := 0;
+  with PFields7(pointer(Arg))^ do begin
+    if (fCharReady(pointer(Arg)))<>0 then begin
+      FossFlag4 := 2;
+      FossNum3 := Temp;
+      ApFossilCallDos2(FossFlag3);
+      if (FossFlag4 and 7)=7 then begin
+        byte(Arg2) := 255;
+        SetApFossil6(pointer(Arg), 12923);
+      end else begin
+        byte(Arg2) := FossFlag3;
+        Val2 := FossFlag4 and FossFlag;
       end;
-      exit;
+    end else begin
+      SetApFossil6(pointer(Arg), 12922);
     end;
   end;
-  SetApFossil6(Arg8, 12922);
 end;
 { Put char. }
-procedure fPutChar(Arg9: pointer; Arg10: byte);
+procedure fPutChar(Arg: longint; Arg2: byte);
 begin
-  DigiNum3Index := 0;
-  with PVariant10(Arg9)^ do
-  begin
-    FossFlag3Value := Arg10;
-    if FlagIsSet(FossNum4Index, 8192) then
-      FossFlag4Value := 1
-    else
-      FossFlag4Value := 11;
-    FossBufIndex := ItemField7;
-    ApFossilCallDos(FossFlag3Value);
-    if ((not FlagIsSet(FossNum4Index, 8192)) and (FossFlag3Index=0)) then
-      SetApFossil6(Arg9, 12921)
-    else
-    begin
-      ItemValue37 := (FossFlag3Value and FossFlag2Value);
-      ItemValue38 := (FossFlag4Value and FossFlagValue);
+  PortResult := 0;
+  with PFields8(pointer(Arg))^ do begin
+    FossFlag3 := Arg2;
+    if FlagIsSet(FossNum6, 8192)<>0 then begin
+      FossFlag4 := 1;
+    end else begin
+      FossFlag4 := 11;
+    end;
+    FossNum3 := Temp;
+    ApFossilCallDos2(FossFlag3);
+    if (FlagIsSet(FossNum6, 8192)=0) and (FossFlag3Word=0) then begin
+      SetApFossil6(pointer(Arg), 12921);
+    end else begin
+      Val := FossFlag3 and FossFlag2;
+      Val2 := FossFlag4 and FossFlag;
     end;
   end;
 end;
 { Char ready. }
-function fCharReady(Arg10: pointer): boolean;
+function fCharReady(Arg: pointer): byte;
 begin
-  with PVariant11(Arg10)^ do
-  begin
-    FossFlag4Value := 3;
-    FossBufIndex := ItemField8;
-    ApFossilCallDos(FossFlag3Value);
-    ItemValue39 := (FossFlag3Value and FossFlag2Value);
-    ItemValue40 := (FossFlag4Value and FossFlagValue);
+  with PFields9(Arg)^ do begin
+    FossFlag4 := 3;
+    FossNum3 := Temp;
+    ApFossilCallDos2(FossFlag3);
+    Val := FossFlag3 and FossFlag2;
+    Val2 := FossFlag4 and FossFlag;
   end;
-  fCharReady := odd(FossFlag4Value);
+  fCharReady := byte(odd(FossFlag4));
 end;
 { Trans ready. }
-function fTransReady(var Arg10): boolean;
+function fTransReady(var Arg): byte;
 begin
-  with TVariantFieldRec14(Arg10) do
-  begin
-    FossFlag4Value := 3;
-    FossBufIndex := ItemField9;
-    ApFossilCallDos(FossFlag3Value);
-    ItemValue41 := (FossFlag3Value and FossFlag2Value);
-    ItemValue42 := (FossFlag4Value and FossFlagValue);
+  with TFields10(Arg) do begin
+    FossFlag4 := 3;
+    FossNum3 := Temp;
+    ApFossilCallDos2(FossFlag3);
+    Val := FossFlag3 and FossFlag2;
+    Val2 := FossFlag4 and FossFlag;
   end;
-  fTransReady := ((FossFlag4Value and 32)=32);
+  fTransReady := byte((FossFlag4 and 32)=32);
 end;
 { Call the FOSSIL driver. }
-procedure RunApFossil(Arg9: integer; Arg10: integer);
-var Temp7: TDataView absolute Arg10;
+procedure RunApFossil(Arg: longint);
 begin
-  SetApFossil6(Temp7.Addr, 18911);
+  SetApFossil6(pointer(Arg), 18911);
 end;
 { Call the FOSSIL driver. }
-procedure RunApFossil2(Arg8: integer; Arg9: integer; Arg10: integer);
-begin
-end;
-{ Call the FOSSIL driver. }
-procedure RunApFossil3(Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApFossil7(Arg: word; Arg2: word; Arg3: word);
 begin
 end;
 { Call the FOSSIL driver. }
-procedure RunApFossil4(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApFossil8(Arg: word; Arg2: word; Arg3: word);
 begin
 end;
 { Call the FOSSIL driver. }
-procedure RunApFossil5(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApFossil9(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+begin
+end;
+{ Call the FOSSIL driver. }
+procedure RunApFossil10(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil6(Arg9: pointer; Arg10: integer);
-var Val12: byte absolute Arg10;
+procedure SetApFossil6(Arg: pointer; Arg2: word);
 begin
-  DigiNum3Index := Arg10;
-  with PVariant2(Arg9)^ do
-  begin
-    if (longint(@RunApPort)<>ItemCount) then
-    begin
-      ItemField2(ItemCount2, Val12);
-      if (ItemValue3<>0) then
-        DigiNum3Word := (DigiNum3Word mod 10000);
+  PortResult := Arg2;
+  with PFields11(Arg)^ do begin
+    if @RunApPort2<>Addr2 then begin
+      Temp2(Total8, @Arg2);
+      if Val19<>0 then begin
+        PortResult := PortResult mod 10000;
+      end;
     end;
   end;
 end;
 { Return the FOSSIL driver. }
-function GetApFossil2(Arg10: pointer): byte;
+function GetApFossil2(Arg: pointer): byte;
 begin
-  SetApFossil(Arg10);
-  GetApFossil2 := PDataView(Arg10)^.Val4;
+  SetApFossil(Arg);
+  GetApFossil2 := POctetAt82(longint(Arg))^.v;
 end;
 { Return the FOSSIL driver. }
-function GetApFossil3(Arg10: pointer): byte;
+function GetApFossil3(Arg: pointer): byte;
 begin
-  SetApFossil(Arg10);
-  GetApFossil3 := PDataView(Arg10)^.Val3;
+  SetApFossil(Arg);
+  GetApFossil3 := POctetAt80(longint(Arg))^.v;
 end;
-{ Set the FOSSIL driver. }
-procedure SetApFossil7(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-begin
-  DigiNum3Index := 0;
-  with PVariant3(Arg6)^ do
+{ Call the FOSSIL driver. }
+procedure RunApFossil11(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+  { Set the FOSSIL driver. }
+  procedure SetApFossil13(var Temp4);
   begin
-    if (Arg7<>0) then
-    begin
-      if ((Arg10 and 10)<>10) then
-      begin
-        SetApFossil6(Arg6, 8904);
+    with PFields12(pointer(Arg))^ do begin
+      if FlagIsSet(Val6, 2)<>0 then begin
+        byte(Temp4) := byte(Temp4) or 1;
+      end;
+      if FlagIsSet(Val6, 1)<>0 then begin
+        byte(Temp4) := byte(Temp4) or 8;
+      end;
+    end;
+  end;
+begin
+  PortResult := 0;
+  with PFields13(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if (Arg5 and 10)<>10 then begin
+        SetApFossil6(pointer(Arg), 8904);
         exit;
       end;
-      FossFlag4Value := 15;
-      FossFlag3Value := 2;
-      FossBufIndex := ItemField3;
-      ApFossilCallDos(FossFlag3Value);
-      ItemValue4 := 1;
-    end
-    else
-    begin
-      FossFlag4Value := 15;
-      FossFlag3Value := 0;
-      FossBufIndex := ItemField3;
-      ApFossilCallDos(FossFlag3Value);
-      ItemValue4 := 0;
+      FossFlag4 := 15;
+      FossFlag3 := 2;
+      SetApFossil13(FossFlag3);
+      FossNum3 := Temp3;
+      ApFossilCallDos2(FossFlag3);
+      Val26 := 1;
+    end else begin
+      FossFlag4 := 15;
+      FossFlag3 := 0;
+      SetApFossil13(FossFlag3);
+      FossNum3 := Temp3;
+      ApFossilCallDos2(FossFlag3);
+      Val26 := 0;
     end;
   end;
 end;
 { Return the FOSSIL driver. }
-function GetApFossil4(var Arg10): boolean;
-var padL: array[1..4] of byte;
+function GetApFossil4(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  if (TDataView(Arg10).Val6=1) then
-    GetApFossil4 := true
-  else
-    GetApFossil4 := false;
+  if (TOctetAt104(Arg).v)=1 then begin
+    GetApFossil4 := 1;
+  end else begin
+    GetApFossil4 := 0;
+  end;
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil8(var Arg6; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-var Val12: byte absolute Arg10;
+procedure SetApFossil8(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 0;
-  with TVariantFieldRec4(Arg6) do
-  begin
-    if (Arg7<>0) then
-    begin
-      if FlagIsSet(Arg10, 2) then
-        FossFlag3Value := 1
-      else
-        FossFlag3Value := 0;
-      if FlagIsSet(Arg10, 1) then
-        FossFlag3Value := (FossFlag3Value or 8);
-      FossFlag4Value := 15;
-      FossBufIndex := ItemField4;
-      ApFossilCallDos(FossFlag3Value);
-      ItemValue5 := Val12;
-    end
-    else
-    begin
-      FossFlag4Value := 15;
-      FossFlag3Value := 0;
-      FossBufIndex := ItemField4;
-      ApFossilCallDos(FossFlag3Value);
-      ItemValue5 := 0;
+  PortResult := 0;
+  with PFields14(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if FlagIsSet(Arg5, 2)<>0 then begin
+        FossFlag3 := 1;
+      end else begin
+        FossFlag3 := 0;
+      end;
+      if FlagIsSet(Arg5, 1)<>0 then begin
+        FossFlag3 := FossFlag3 or 8;
+      end;
+      FossFlag4 := 15;
+      FossNum3 := Temp;
+      if Val12=1 then begin
+        FossFlag3 := FossFlag3 or 2;
+      end;
+      ApFossilCallDos2(FossFlag3);
+      Val6 := TFieldRec(Arg5).v;
+    end else begin
+      FossFlag4 := 15;
+      FossFlag3 := 0;
+      if Val12=1 then begin
+        FossFlag3 := FossFlag3 or 2;
+      end;
+      FossNum3 := Temp;
+      ApFossilCallDos2(FossFlag3);
+      Val6 := 0;
     end;
   end;
 end;
 { Return the FOSSIL driver. }
-function GetApFossil5(var Arg10): boolean;
-var padL: array[1..4] of byte;
+function GetApFossil5(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  if (TDataView(Arg10).Val5<>0) then
-    GetApFossil5 := true
-  else
-    GetApFossil5 := false;
+  if (TOctetAt84(Arg).v)<>0 then begin
+    GetApFossil5 := 1;
+  end else begin
+    GetApFossil5 := 0;
+  end;
 end;
 { Call the FOSSIL driver. }
-procedure RunApFossil6(Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-var ParamView3: TDataView absolute Arg7;
+procedure RunApFossil6(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
 begin
-  SetApFossil6(ParamView3.Addr, 18911);
+  SetApFossil6(pointer(Arg), 18911);
 end;
 { Set the FOSSIL driver. }
-procedure SetApFossil9(Arg2: pointer; var Arg4; var Arg6; var Arg8; var Arg10);
-var Buf3: array[1..5] of byte;
-  Idx3: integer absolute Buf3;
-  Num7: word absolute Buf3;
-  Idx4: integer;
-  Num8: word absolute Idx4;
-  Idx5: integer;
-  Idx6: integer;
-  Buf2: array[1..8] of byte;
-  Val11: byte absolute Buf2;
-  Idx7: integer;
-  Idx8: integer;
-  Buf4: array[1..4] of byte;
-  Idx9: integer absolute Buf4;
-  Num9: word absolute Buf4;
+procedure SetApFossil9(Arg: longint; var Arg2; var Arg3; var Arg4; var Arg5);
+var
+  Buf235: array[1..6] of byte;
+  Val39: byte;
+  Num13: word absolute Val39;
+  Val35: byte;
+  Val40: byte;
+  Num14: word absolute Val40;
+  Val36: byte;
+  Val41: byte;
+  Num15: word absolute Val41;
+  Val42: byte;
+  Val43: byte;
+  Num16: word absolute Val43;
+  Val44: byte;
+  Buf236: array[1..6] of byte;
+  Val37: byte;
+  Val38: byte absolute Val37;
+  Val45: byte;
+  Val46: byte;
+  Num17: word absolute Val46;
+  Val47: byte;
+  Val48: byte;
+  Num18: word absolute Val48;
+  Val49: byte;
+  Buf237: array[1..2] of byte;
+  Val50: byte;
+  Num19: word absolute Val50;
 begin
-  SetApFossil2(Arg2, Val11);
-  with PVariant4(Arg2)^ do
-  begin
-    integer(Arg4) := Idx5;
-    if ((ItemIndex and 16384)=16384) then
-    begin
-      Idx8 := Idx3;
-      if (FlagIsSet(ItemIndex, 32768) and ((Idx4 - 1)=Idx8)) then
-        Idx8 := Idx4;
-      integer(Arg6) := Idx8;
-    end
-    else
-    begin
-      if (Idx4=0) then
-        word(Arg6) := 65535
-      else
-      begin
-        Idx9 := ((longint(Num7) * 100) div Num8);
-        if (Num9>90) then
-          word(Arg6) := 65535
-        else
-          integer(Arg6) := 0;
+  ApFossilClearBuffer(pointer(Arg), Val38);
+  with PFields15(pointer(Arg))^ do begin
+    word(Arg2) := Num15;
+    if (Num6 and 16384)=16384 then begin
+      Num18 := Num13;
+      if (FlagIsSet(Num6, 32768)<>0) and ((Num14 - 1)=Num18) then begin
+        Num18 := Num14;
+      end;
+      word(Arg3) := Num18;
+    end else begin
+      if Num14=0 then begin
+        word(Arg3) := 65535;
+      end else begin
+        Num19 := (longint(Num13) * 100) div Num14;
+        if Num19>90 then begin
+          word(Arg3) := 65535;
+        end else begin
+          word(Arg3) := 0;
+        end;
       end;
     end;
-    integer(Arg8) := (Idx6 - Idx5);
-    Idx7 := (Idx4 - Idx3);
-    if (FlagIsSet(ItemIndex, 32768) and (Idx7=1)) then
-      Idx7 := 0;
+    word(Arg4) := Num16 - Num15;
+    Num17 := Num14 - Num13;
+    if (FlagIsSet(Num6, 32768)<>0) and (Num17=1) then begin
+      Num17 := 0;
+    end;
   end;
-  integer(Arg10) := Idx7;
+  word(Arg5) := Num17;
 end;
 { Buffer flush. }
-procedure fBufferFlush(var Arg8; Arg9: byte; Arg10: byte);
+procedure fBufferFlush(var Arg; Arg2: byte; Arg3: byte);
 begin
-  with TVariantFieldRec6(Arg8) do
-  begin
-    if (Arg9<>0) then
-    begin
-      FossFlag4Value := 10;
-      FossBufIndex := ItemField5;
-      ApFossilCallDos(FossFlag3Value);
+  with TFields16(Arg) do begin
+    if Arg2<>0 then begin
+      FossFlag4 := 10;
+      FossNum3 := Temp;
+      ApFossilCallDos2(FossFlag3);
     end;
-    if (Arg10<>0) then
-    begin
-      FossFlag4Value := 9;
-      FossBufIndex := ItemField5;
-      ApFossilCallDos(FossFlag3Value);
+    if Arg3<>0 then begin
+      FossFlag4 := 9;
+      FossNum3 := Temp;
+      ApFossilCallDos2(FossFlag3);
     end;
   end;
 end;
 { Install the service routine. }
 procedure SetApFossil10;
 begin
-  IrqPLongPtr := @fInitPort;
-  DigiNum2Ptr := @AllocateApFossil;
-  IrqPLong2Ptr := @fDonePort;
-  UtilLong10Ptr := @fSetLine;
-  DigiLongPtr := @DispatchApFossil;
-  UtilLong11Ptr := @SetApFossil4;
-  UtilLong12Ptr := @SetApFossil5;
-  RegFLongPtr := @fGetChar;
-  UILongPtr := @fPutChar;
-  UILong2Ptr := @fCharReady;
-  DigiLong2Ptr := @fTransReady;
-  KeysLong2Ptr := @RunApFossil;
-  MainLongPtr := @RunApFossil2;
-  MainLong2Ptr := @RunApFossil3;
-  MainLong3Ptr := @RunApFossil4;
-  MainLong4Ptr := @RunApFossil5;
-  DigiLong3Ptr := @SetApFossil6;
-  ParityOptionsValue := 3;
-  DigiLong4Ptr := @GetApFossil2;
-  DigiLong5Ptr := @GetApFossil3;
-  ComLong2Ptr := @SetApFossil7;
-  DigiLong6Ptr := @GetApFossil4;
-  ComLong3Ptr := @SetApFossil8;
-  DigiLong7Ptr := @GetApFossil5;
-  DigiLong8Ptr := @RunApFossil6;
-  DigiLong9Ptr := @SetApFossil9;
-  DigiLong10Ptr := @fBufferFlush;
-  DigiLong11Ptr := @SetApFossil3;
+  IrqPAddr := @fInitPort;
+  DigiBufPtr := @AllocateApFossil;
+  IrqPAddr2 := @fDonePort;
+  EngAddr10 := @fSetLine;
+  FaxCAddr := @DispatchApFossil;
+  FaxCAddr2 := @SetApFossil12;
+  EngAddr11 := @SetApFossil5;
+  InfoAddr := @fGetChar;
+  UIAddr2 := @fPutChar;
+  UIAddr3 := @fCharReady;
+  DigiAddr := @fTransReady;
+  KeysAddr := @RunApFossil;
+  MainAddr := @RunApFossil7;
+  MainAddr2 := @RunApFossil8;
+  MainAddr3 := @RunApFossil9;
+  MainAddr4 := @RunApFossil10;
+  FaxCAddr3 := @SetApFossil6;
+  DigiAddr2 := @GetApFossil2;
+  DigiAddr3 := @GetApFossil3;
+  DigiAddr4 := @RunApFossil11;
+  DigiAddr5 := @GetApFossil4;
+  DigiAddr6 := @SetApFossil8;
+  DigiAddr7 := @GetApFossil5;
+  DigiAddr8 := @RunApFossil6;
+  DigiAddr9 := @SetApFossil9;
+  DigiAddr10 := @fBufferFlush;
+  UartAddr6 := @SetApFossil11;
 end;
 begin
-  DigiLong12Ptr := @fPutChar;
+  DigiAddr11 := @fPutChar;
 end.

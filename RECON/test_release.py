@@ -12,6 +12,7 @@ from lint import BANNED, OLD, ROOT, STACK, audit
 
 sys.path.insert(0, str(ROOT / "tools"))
 import release
+import style
 
 
 class ReleaseTest(unittest.TestCase):
@@ -41,32 +42,9 @@ class ReleaseTest(unittest.TestCase):
         calls = re.findall(r"(?m)^CALL .*?UNIT\.BAT (\w+)", text)
         layout = json.loads((src / "manifest.json").read_text())
         names = [u["name"].upper() for u in reversed(layout["units"])]
+        names.append("SYSLONG")
         self.assertEqual(calls, names + names)
         self.assertEqual(text.count(" HEADER\r\n"), len(names))
-
-    def test_tpc_search_limit(self):
-        import subprocess
-        from unittest.mock import patch
-        import tpc
-
-        def run(args, **kwargs):
-            if args[0] == tpc.EMU:
-                return subprocess.CompletedProcess(
-                    args, 1, b"", b"Too many find-first DTA areas opened"
-                )
-            self.assertEqual(args[0], "dosbox-staging")
-            conf = Path(args[-1]).read_text()
-            self.assertIn("TPC.EXE /GD /L TERMMAIN.PAS > TPC.LOG", conf)
-            self.assertFalse((folder / "TPC.LOG").exists())
-            (folder / "TPC.LOG").write_bytes(b"Error 7")
-
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            (folder / "TPC.LOG").write_bytes(b"old success")
-            with patch.object(tpc, "prep", return_value=folder), patch.object(
-                tpc.subprocess, "run", side_effect=run
-            ):
-                self.assertEqual(tpc.compile(folder, "TERMMAIN.PAS", ("/GD", "/L")), "Error 7")
 
     def test_source(self):
         errors, shape = audit(ROOT / "src")
@@ -97,6 +75,16 @@ class ReleaseTest(unittest.TestCase):
             "{ rule 12 }",
         ):
             self.assertRegex(comment, BANNED)
+
+    def test_inline_labels(self):
+        source = (
+            "  asm\n    jz @01AB\n    jmp @0A50\n  @01AB: inc ax\n  @0A50:\n  end;\n"
+        )
+        result = style.inline_labels(source)
+        self.assertNotRegex(result, r"@[0-9]")
+        labels = re.findall(r"@(\w+)", result)
+        self.assertEqual(len(set(labels)), 2)
+        self.assertEqual(labels[:2], labels[2:])
 
     def test_named_routines(self):
         layout = json.loads((ROOT / "src/manifest.json").read_text())

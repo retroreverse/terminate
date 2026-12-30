@@ -1,60 +1,44 @@
 { Communications timers. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApTimer;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 function Tics2Secs(Ticks: longint): longint;
 function Secs2Tics(Seconds: longint): longint;
 procedure NewTimer(var Timer; Ticks: longint);
 procedure NewTimerSecs(var Timer; Seconds: longint);
-function TimerExpired(Timer: TByteArray8): boolean;
+function TimerExpired(Timer: TByteArray8): byte;
 function ElapsedTime(Timer: TByteArray8): longint;
-procedure ApTimerStartTimer(Arg: longint);
-procedure Delay(Arg: integer);
+function RemainingTimeInSecs(Timer: TByteArray8): longint;
+procedure Delay(Arg: word);
+procedure CalibrateDelay;
 implementation
-uses FileUtil;
+uses Dos, Overlay, TermCnst, TermVars;
 type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Filler: array[1..2] of byte; Idx: integer);
-    2: (Filler2: array[1..4] of byte; Total2: longint) end;
-  TVariantFieldRec=record case word of 0: (ItemCount: longint);
-    1: (Filler3: array[1..4] of byte; ItemCount2: longint) end;
-  PInteger=^integer;
-  YL=^longint;
-  PDataView=^TDataView;
+  TFields=record case byte of 0: (Total8: longint); 1: (Buf190: array[0..3] of byte; Total9: longint) end;
+  PFields=^TFields;
 var
-  TimeNumIndex: integer absolute TimeNum;
-  TimeNum2Index: integer absolute TimeNum2;
-  TimeLongPtr: pointer absolute TimeLong;
-  TimeLong2Ptr: pointer absolute TimeLong2;
-  TimeNum2Word: word absolute TimeNum2;
-{$F+}
-procedure CalibrateDelay; forward;
+  TimeTotalPtr: pointer absolute TimeTotal;
+  TimeTotal2Ptr: pointer absolute TimeTotal2;
 { Convert BIOS clock ticks to seconds. }
 function Tics2Secs(Ticks: longint): longint;
 begin
-  Tics2Secs := (((Ticks + 9) * 92) div 1675);
+  Tics2Secs := ((Ticks + 9) * 92) div 1675;
 end;
 { Convert seconds to BIOS clock ticks. }
 function Secs2Tics(Seconds: longint): longint;
 begin
-  Secs2Tics := ((Seconds * 1675) div 92);
+  Secs2Tics := (Seconds * 1675) div 92;
 end;
 { Start a timer in BIOS clock ticks. }
 procedure NewTimer(var Timer; Ticks: longint);
-var Idx2: integer absolute Ticks;
-  Temp: TDataView absolute Ticks;
 begin
-  if (Ticks>1573040) then
-  begin
-    Idx2 := 176;
-    Temp.Idx := 24;
+  if Ticks>1573040 then begin
+    Ticks := 1573040;
   end;
-  with TVariantFieldRec(Timer) do
-  begin
-    ItemCount := YL(TimeLongPtr)^;
-    ItemCount2 := (ItemCount + Ticks);
+  with TFields(Timer) do begin
+    Total8 := PLongAt0(TimeTotal)^;
+    Total9 := Total8 + Ticks;
   end;
 end;
 { Convert seconds to clock ticks before starting the timer. }
@@ -63,104 +47,108 @@ begin
   NewTimer(Timer, Secs2Tics(Seconds));
 end;
 { Test the deadline against the system clock. }
-function TimerExpired(Timer: TByteArray8): boolean;
-var Total3: longint;
-  Temp: TDataView absolute Timer;
+function TimerExpired(Timer: TByteArray8): byte;
+var
+  Val: byte;
+  Val2: array[1..2] of byte;
+  Val3: byte;
+  Total10: longint absolute Val3;
 begin
-  Total3 := YL(TimeLongPtr)^;
-  TimerExpired := true;
-  if (Total3>Temp.Total2) then exit;
-  if ((Total3<Temp.Total) and ((Total3 + 1573040)>Temp.Total2)) then exit;
-  TimerExpired := false;
+  Total10 := PLongAt0(TimeTotal)^;
+  TimerExpired := 1;
+  if Total10>(TLongView2(Timer).v) then begin
+  end else begin
+    if (Total10<(TLongView(Timer).v)) and ((Total10 + 1573040)>(TLongView2(Timer).v)) then begin
+    end else begin
+      TimerExpired := 0;
+    end;
+  end;
 end;
 { Return the time since the timer started. }
 function ElapsedTime(Timer: TByteArray8): longint;
-var Total4: longint;
-  Temp: TDataView absolute Timer;
+var
+  Buf191: array[1..4] of byte;
+  Total11: longint absolute Buf191;
 begin
-  Total4 := YL(TimeLongPtr)^;
-  if (Total4>=Temp.Total) then
-    ElapsedTime := (Total4 - Temp.Total)
-  else
-    ElapsedTime := ((1573040 - Temp.Total) + Total4);
-end;
-{ Start the timeout. }
-procedure ApTimerStartTimer(Arg: longint);
-var Temp2: TByteArray8;
-  Val: byte absolute Temp2;
-  Idx2: integer absolute Arg;
-  Temp: TDataView absolute Arg;
-begin
-  if (Arg<=0) then
-    exit
-  else
-  begin
-    if (Arg>1573040) then
-    begin
-      Idx2 := 176;
-      Temp.Idx := 24;
-    end;
+  Total11 := PLongAt0(TimeTotal)^;
+  if Total11>=(TLongView(Timer).v) then begin
+    ElapsedTime := Total11 - (TLongView(Timer).v);
+  end else begin
+    ElapsedTime := (1573040 - (TLongView(Timer).v)) + Total11;
   end;
-  NewTimer(Val, Arg);
-  repeat
-  until TimerExpired(Temp2);
+end;
+{ Remaining time in secs. }
+function RemainingTimeInSecs(Timer: TByteArray8): longint;
+begin
+  RemainingTimeInSecs := Tics2Secs(ElapsedTime(Timer));
 end;
 { Delay . }
-procedure Delay(Arg: integer);
-var Addr: pointer;
-  Idx3: integer;
-  Idx4: integer;
-  Temp3: boolean;
-  Val2: byte absolute Temp3;
-  Num7: word;
-  Idx5: integer;
-  Num8: word absolute Arg;
+procedure Delay(Arg: word);
+var
+  Buf192: array[1..4] of byte;
+  Total12: longint absolute Buf192;
+  Addr: pointer absolute Buf192;
+  Buf193: array[1..2] of byte;
+  Num6: word absolute Buf193;
+  Buf194: array[1..2] of byte;
+  Num7: word absolute Buf194;
+  Val4: byte;
+  Val5: byte absolute Val4;
+  Val: byte;
+  Val6: byte;
+  Num8: word absolute Val6;
+  Val2: byte;
+  Val3: byte;
+  Num9: word absolute Val3;
 begin
-  Addr := ptr(TimeNumIndex, 0);
-  for Num7 := 1 to Num8 do
-  begin
-    Idx3 := PInteger(Addr)^;
-    Idx4 := 0;
+  Addr := ptr(TimeNum, 0);
+  for Num8 := 1 to Arg do begin
+    Num6 := PWordAt02(Total12)^;
+    Num7 := 0;
     repeat
-      Idx5 := 0;
+      Num9 := 0;
       repeat
-        inc(Idx5);
-      until ((Idx5=25) or (PInteger(Addr)^<>Idx3));
-      inc(Idx4);
-      Temp3 := ((Idx4=TimeNum2Index) or (PInteger(Addr)^<>Idx3));
-    until (Val2<>0);
+        inc(Num9);
+      until (Num9=25) or ((PWordAt02(Total12)^)<>Num6);
+      inc(Num7);
+      Val5 := byte((Num7=TimeNum2) or ((PWordAt02(Total12)^)<>Num6));
+    until Val5<>0;
   end;
 end;
 { Calibrate delay. }
 procedure CalibrateDelay;
-var Idx6: integer;
-  Idx7: integer;
-  Num9: word absolute Idx7;
-  Temp4: boolean;
-  Val3: byte absolute Temp4;
-  Idx8: integer;
+var
+  Buf195: array[1..2] of byte;
+  Num10: word absolute Buf195;
+  Buf192: array[1..2] of byte;
+  Num11: word absolute Buf192;
+  Val7: byte;
+  Val8: byte absolute Val7;
+  Val: byte;
+  Val9: byte;
+  Num12: word absolute Val9;
 begin
   asm
     sti
-end;
-  TimeNum2Word := 65535;
-  Idx6 := PInteger(TimeLong2Ptr)^;
+  end;
+  TimeNum2 := 65535;
+  Num10 := PWordAt02(TimeTotal2)^;
   repeat
-  until (PInteger(TimeLong2Ptr)^<>Idx6);
-  Idx6 := PInteger(TimeLong2Ptr)^;
-  Idx7 := 0;
+  until (PWordAt02(TimeTotal2)^)<>Num10;
+  Num10 := PWordAt02(TimeTotal2)^;
+  Num11 := 0;
   repeat
-    Idx8 := 0;
+    Num12 := 0;
     repeat
-      inc(Idx8);
-    until ((Idx8=25) or (PInteger(TimeLong2Ptr)^<>Idx6));
-    inc(Idx7);
-    Temp4 := ((Idx7=TimeNum2Index) or (PInteger(TimeLong2Ptr)^<>Idx6));
-  until (Val3<>0);
-  TimeNum2Word := (Num9 div 55);
+      inc(Num12);
+    until (Num12=25) or ((PWordAt02(TimeTotal2)^)<>Num10);
+    inc(Num11);
+    Val8 := byte((Num11=TimeNum2) or ((PWordAt02(TimeTotal2)^)<>Num10));
+  until Val8<>0;
+  TimeNum2 := Num11 div 55;
 end;
 begin
-  TimeLongPtr := ptr(TimeNumIndex, 108);
-  TimeLong2Ptr := ptr(TimeNumIndex, 108);
+  TimeTotalPtr := ptr(TimeNum, 108);
+  TimeTotal2Ptr := ptr(TimeNum, 108);
   CalibrateDelay;
 end.

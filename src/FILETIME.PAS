@@ -1,112 +1,125 @@
 { DOS and Unix time conversion. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit FileTime;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 function EncodeFileTime(Stamp: longint): string;
 function DecodeFileTime(Stamp: string): longint;
+procedure JulianDay(Year: integer; Month: integer; Day: integer; var DateNo);
+procedure JulianDate(DateNo: longint; var Year; var Month; var Day);
 implementation
-uses FaxRecv, HexTools;
-type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  TVariantFieldRec=record case word of 0: (Temp: TByteArray12);
-    1: (Idx: integer);
-    2: (Buf2: array[1..12] of byte);
-    3: (Filler: array[1..2] of byte; Idx2: integer);
-    4: (Filler2: array[1..4] of byte; Idx3: integer);
-    5: (Filler3: array[1..6] of byte; Num7: word);
-    6: (Filler4: array[1..8] of byte; Num8: word);
-    7: (Filler5: array[1..10] of byte; Num9: word) end;
-  TVariantFieldRec2=record case word of 0: (Total: longint);
-    1: (Idx4: integer);
-    2: (Buf3: array[1..4] of byte);
-    3: (Filler6: array[1..2] of byte; Idx5: integer) end;
-  TVariantFieldRec3=record case word of 0: (Val: byte);
-    1: (Temp2: TByteArray12);
-    2: (Buf4: array[1..12] of byte);
-    3: (Filler7: array[1..2] of byte; Val2: byte);
-    4: (Filler8: array[1..4] of byte; Val3: byte);
-    5: (Filler9: array[1..6] of byte; Idx6: integer);
-    6: (Filler10: array[1..8] of byte; Idx7: integer);
-    7: (Filler11: array[1..10] of byte; Idx8: integer) end;
-  PDataView=^TDataView;
-{$F+}
-procedure JulianDay(Year: integer; Month: integer; Day: integer; var DateNo); forward;
-procedure JulianDate(DateNo: longint; var Year; var Month; var Day); forward;
+uses Dos, Overlay, TermCnst, TermVars, HexTools;
 { Convert a calendar date to its Julian day number. }
 procedure JulianDay(Year: integer; Month: integer; Day: integer; var DateNo);
-var Total2: longint;
-  Total3: longint;
+var
+  Buf190: array[1..4] of byte;
+  Total8: longint absolute Buf190;
+  Buf191: array[1..4] of byte;
+  Total9: longint absolute Buf191;
 begin
-  if (Month<=2) then
-  begin
-    Year := (Year - 1);
-    Month := (Month + 12);
+  if Month<=2 then begin
+    Year := Year - 1;
+    Month := Month + 12;
   end;
-  Month := (Month - 3);
-  Total2 := (Year div 100);
-  Total3 := (Year mod 100);
-  Total2 := ((Total2 * 146097) shr 2);
-  Total3 := ((Total3 * 1461) shr 2);
-  longint(DateNo) := (((longint(((((Month * 153) + 2) div 5) + Day)) + 1721119) + Total3) + Total2);
+  Month := Month - 3;
+  Total8 := Year div 100;
+  Total9 := Year mod 100;
+  Total8 := (Total8 * 146097) shr 2;
+  Total9 := (Total9 * 1461) shr 2;
+  longint(DateNo) := ((((((153 * Month) + 2) div 5) + Day) + 1721119) + Total9) + Total8;
 end;
 { Separate the day number into year, month and day. }
 procedure JulianDate(DateNo: longint; var Year; var Month; var Day);
-var Total2: longint;
-  Total3: longint;
-  Idx9: integer;
-  Idx10: integer;
-  Idx11: integer;
+var
+  Buf190: array[1..4] of byte;
+  Total8: longint absolute Buf190;
+  Buf191: array[1..4] of byte;
+  Total9: longint absolute Buf191;
+  Buf192: array[1..2] of byte;
+  Idx: integer absolute Buf192;
+  Buf193: array[1..2] of byte;
+  Idx2: integer absolute Buf193;
+  Buf194: array[1..2] of byte;
+  Idx3: integer absolute Buf194;
 begin
-  Total2 := (((DateNo - 1721119) shl 2) - 1);
-  Total3 := ((Total2 mod 146097) or 3);
-  DateNo := (Total2 div 146097);
-  Idx9 := (Total3 div 1461);
-  Total2 := (((((Total3 mod 1461) + 4) shr 2) * 5) - 3);
-  Idx10 := (Total2 div 153);
-  if (Idx10>=10) then
-  begin
-    Idx9 := (Idx9 + 1);
-    Idx10 := (Idx10 - 12);
+  Total8 := ((DateNo - 1721119) shl 2) - 1;
+  Total9 := (Total8 mod 146097) or 3;
+  DateNo := Total8 div 146097;
+  Idx := Total9 div 1461;
+  Total8 := ((((Total9 mod 1461) + 4) shr 2) * 5) - 3;
+  Idx2 := Total8 div 153;
+  if Idx2>=10 then begin
+    Idx := Idx + 1;
+    Idx2 := Idx2 - 12;
   end;
-  Idx10 := (Idx10 + 3);
-  Idx11 := (Total2 mod 153);
-  Idx11 := ((Idx11 + 5) div 5);
-  integer(Year) := (Idx9 + (DateNo * 100));
-  integer(Month) := Idx10;
-  integer(Day) := Idx11;
+  Idx2 := Idx2 + 3;
+  Idx3 := Total8 mod 153;
+  Idx3 := (Idx3 + 5) div 5;
+  word(Year) := Idx + (DateNo * 100);
+  word(Month) := Idx2;
+  word(Day) := Idx3;
 end;
 { Count whole seconds from the Unix epoch. }
 function EncodeFileTime(Stamp: longint): string;
-var Temp3: TVariantFieldRec;
-  Temp4: TVariantFieldRec2;
-  Total4: longint;
-  Val4: byte absolute Total4;
-  Total5: longint;
+var
+  Buf195: array[1..2] of byte;
+  Num6: word absolute Buf195;
+  Buf190: array[1..2] of byte;
+  Num7: word absolute Buf190;
+  Buf196: array[1..2] of byte;
+  Num8: word absolute Buf196;
+  Buf191: array[1..2] of byte;
+  Num9: word absolute Buf191;
+  Buf192: array[1..2] of byte;
+  Num10: word absolute Buf192;
+  Buf193: array[1..2] of byte;
+  Num11: word absolute Buf193;
+  Temp: TByteArray12 absolute Buf193;
+  Buf197: array[1..4] of byte;
+  Total10: longint absolute Buf197;
+  Buf198: array[1..4] of byte;
+  Val: byte absolute Buf198;
+  Total11: longint absolute Buf198;
+  Buf199: array[1..4] of byte;
+  Total12: longint absolute Buf199;
 begin
-  unpacktime(Stamp, DateTime(Temp3.Temp));
-  JulianDay(Temp3.Idx, Temp3.Idx2, Temp3.Idx3, Val4);
-  Total5 := (Total4 - 2440588);
-  Temp4.Total := (Total5 * 86400);
-  Temp4.Total := (Temp3.Num9 + (((Temp3.Num7 * 3600) + Temp4.Total) + (Temp3.Num8 * 60)));
-  EncodeFileTime := HexLong(Temp4.Idx5, Temp4.Idx4);
+  unpacktime(Stamp, DateTime(Temp));
+  JulianDay(Num11, Num10, Num9, Val);
+  Total12 := Total11 - 2440588;
+  Total10 := Total12 * 86400;
+  Total10 := Num6 + (((3600 * Num8) + Total10) + (60 * Num7));
+  EncodeFileTime := HexLong(Total10);
 end;
 { Pack the date and time into DOS format. }
 function DecodeFileTime(Stamp: string): longint;
-var Temp5: TVariantFieldRec3;
-  Total6: longint;
-  Total7: longint;
+var
+  Buf200: array[1..2] of byte;
+  Num12: word absolute Buf200;
+  Buf201: array[1..2] of byte;
+  Num13: word absolute Buf201;
+  Buf202: array[1..2] of byte;
+  Num14: word absolute Buf202;
+  Buf203: array[1..2] of byte;
+  Val2: byte absolute Buf203;
+  Buf204: array[1..2] of byte;
+  Val3: byte absolute Buf204;
+  Buf205: array[1..2] of byte;
+  Val4: byte absolute Buf205;
+  Temp2: TByteArray12 absolute Buf205;
+  Buf206: array[1..4] of byte;
+  Total13: longint absolute Buf206;
+  Buf207: array[1..4] of byte;
+  Total14: longint absolute Buf207;
 begin
-  Total6 := HexToLong(Stamp);
-  Total7 := ((Total6 div 86400) + 2440588);
-  JulianDate(Total7, Temp5.Val, Temp5.Val2, Temp5.Val3);
-  Total6 := (Total6 mod 86400);
-  Temp5.Idx6 := (Total6 div 3600);
-  Total6 := (Total6 mod 3600);
-  Temp5.Idx7 := (Total6 div 60);
-  Temp5.Idx8 := (Total6 mod 60);
-  packtime(DateTime(Temp5.Temp2), Total6);
-  DecodeFileTime := Total6;
+  Total13 := HexToLong(Stamp);
+  Total14 := (Total13 div 86400) + 2440588;
+  JulianDate(Total14, Val4, Val3, Val2);
+  Total13 := Total13 mod 86400;
+  Num14 := Total13 div 3600;
+  Total13 := Total13 mod 3600;
+  Num13 := Total13 div 60;
+  Num12 := Total13 mod 60;
+  packtime(DateTime(Temp2), Total13);
+  DecodeFileTime := Total13;
 end;
 end.

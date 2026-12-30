@@ -1,294 +1,458 @@
 { Communications support routines. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit ApMisc;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function RunApMisc(Arg: integer): string;
-function UpdateChecksum(Arg2: byte; Arg: integer): integer;
-function UpdateCrc(Arg2: byte; Arg: integer): integer;
-function UpdateCrcKermit(Arg2: byte; Arg: integer): integer;
-function GetApMisc(Arg3: integer; Arg2: integer; Arg: integer): boolean;
+uses TTypes;
+function RunApMisc(Arg: word): string;
+function UpdateChecksum(Arg: byte; Arg2: word): word;
+function UpdateCrc(Arg: byte; Arg2: word): word;
+function UpdateCrcKermit(Arg: byte; Arg2: word): word;
+function CheckRange(Arg: word; Arg2: word; Arg3: word): byte;
+function PortStatus: word;
+procedure SetPortStatus(Status: word);
 implementation
-uses DateCalc;
-type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars;
 var
-  Crc16TableBuffer: array[0..32759] of integer absolute Crc16Table;
-  Crc32TableValue: byte absolute Crc32Table;
-  StarNum5Word: word absolute StarNum5;
-{$F+}
+  Crc16TableBuffer: array[0..1] of word absolute Crc16Table;
 { Call the communications data. }
-function RunApMisc(Arg: integer): string;
-var Temp: string;
-  Num7: word absolute Arg;
+function RunApMisc(Arg: word): string;
+var
+  Buf190: array[1..256] of byte;
+  Temp: string absolute Buf190;
   { Convert the number to text. }
-  function ApMiscFormatNumberFile(Idx: integer): string;
-  var Temp2: string;
-    Num8: word absolute Idx;
+  function ApMiscFormatNumberFile(Num6: word): string;
+  var
+    Buf191: array[1..256] of byte;
+    Temp2: string absolute Buf191;
   begin
-    str(Num8, Temp2);
+    str(Num6, Temp2);
     ApMiscFormatNumberFile := Temp2;
   end;
 begin
-  case (Num7 mod 10000) of
-    0:
+  case Arg mod 10000 of
+    0: begin
       Temp := 'Ok';
-    2:
+    end;
+    2: begin
       Temp := 'File not found';
-    3:
+    end;
+    3: begin
       Temp := 'Path not found';
-    4:
+    end;
+    4: begin
       Temp := 'Too many open files';
-    5:
+    end;
+    5: begin
       Temp := 'File access denied';
-    6:
+    end;
+    6: begin
       Temp := 'Invalid file handle';
-    8:
+    end;
+    8: begin
       Temp := 'Insufficient memory';
-    15:
+    end;
+    15: begin
       Temp := 'Invalid drive';
-    18:
+    end;
+    18: begin
       Temp := 'No more files';
-    100:
+    end;
+    100: begin
       Temp := 'Attempt to read beyond end of file';
-    101:
+    end;
+    101: begin
       Temp := 'Disk is full';
-    102:
+    end;
+    102: begin
       Temp := 'File not Assigned';
-    103:
+    end;
+    103: begin
       Temp := 'File not open';
-    104:
+    end;
+    104: begin
       Temp := 'File not open for input';
-    105:
+    end;
+    105: begin
       Temp := 'File not open for output';
-    106:
+    end;
+    106: begin
       Temp := 'Invalid format for packed window';
-    150:
+    end;
+    150: begin
       Temp := 'Disk is write-protected';
-    151:
+    end;
+    151: begin
       Temp := 'Unknown disk unit';
-    152:
+    end;
+    152: begin
       Temp := 'Drive is not ready';
-    153:
+    end;
+    153: begin
       Temp := 'Unknown command';
-    154:
+    end;
+    154: begin
       Temp := 'Data error';
-    155:
+    end;
+    155: begin
       Temp := 'Bad request structure length';
-    156:
+    end;
+    156: begin
       Temp := 'Seek error';
-    157:
+    end;
+    157: begin
       Temp := 'Unknown media type';
-    158:
+    end;
+    158: begin
       Temp := 'Disk sector not found';
-    159:
+    end;
+    159: begin
       Temp := 'Printer is out of paper';
-    160:
+    end;
+    160: begin
       Temp := 'Device write error';
-    161:
+    end;
+    161: begin
       Temp := 'Device read error';
-    162:
+    end;
+    162: begin
       Temp := 'General failure';
-    2900:
+    end;
+    2900: begin
       Temp := 'Cannot open port, no slots available';
-    2901:
+    end;
+    2901: begin
       Temp := 'UART receiver overrun';
-    2902:
+    end;
+    2902: begin
       Temp := 'UART receiver parity error';
-    2903:
+    end;
+    2903: begin
       Temp := 'UART receiver framing error';
-    2910:
+    end;
+    2910: begin
       Temp := 'Int14 transmit failed';
-    2911:
+    end;
+    2911: begin
       Temp := 'Int14 receive failed';
-    2920:
+    end;
+    2920: begin
       Temp := 'Block shorter than requested';
-    2921:
+    end;
+    2921: begin
       Temp := 'No room for new char in buffer';
-    2922:
+    end;
+    2922: begin
       Temp := 'No characters to get';
-    2923:
+    end;
+    2923: begin
       Temp := 'Timed out waiting for data';
-    2924:
+    end;
+    2924: begin
       Temp := 'String shorter than requested';
-    2925:
+    end;
+    2925: begin
       Temp := 'String longer than 255';
-    2926:
+    end;
+    2926: begin
       Temp := 'User aborted while waiting';
-    2930:
+    end;
+    2930: begin
       Temp := 'No room in table to add new entry';
-    2931:
+    end;
+    2931: begin
       Temp := 'Modem - no command registered';
-    2940:
+    end;
+    2940: begin
       Temp := 'Failed to open or write to the event file';
-    2941:
+    end;
+    2941: begin
       Temp := 'Failed to open or write to the trace file';
-    8900:
+    end;
+    8900: begin
       Temp := 'Out-of-range port number';
-    8901:
+    end;
+    8901: begin
       Temp := 'General out-of-range error';
-    8902:
+    end;
+    8902: begin
       Temp := 'Port not open';
-    8903:
+    end;
+    8903: begin
       Temp := 'Bad baud rate for this device';
-    8904:
+    end;
+    8904: begin
       Temp := 'General programming error';
-    8905:
+    end;
+    8905: begin
       Temp := 'No device layer installed';
-    8906:
+    end;
+    8906: begin
       Temp := 'No UART at this address';
-    8907:
+    end;
+    8907: begin
       Temp := 'Bad parity option for this device';
-    8909:
+    end;
+    9921: begin
       Temp := 'No end of list marker found in file list';
-    8910:
+    end;
+    8910: begin
       Temp := 'Operation only allowed on buffered ports';
-    8911:
+    end;
+    8911: begin
       Temp := 'Function not supported by device-layer';
-    9900:
+    end;
+    9900: begin
       Temp := 'Xmodem init failed';
-    9901:
+    end;
+    9901: begin
       Temp := 'Xmodem init was canceled on request';
-    9902:
+    end;
+    9902: begin
       Temp := 'Cancel requested';
-    9950:
+    end;
+    9950: begin
       Temp := 'Modem returned error (or other misc errors)';
-    9903:
+    end;
+    9903: begin
       Temp := 'Duplicate block received';
-    9904:
+    end;
+    9904: begin
       Temp := 'Wrong block number received';
-    9905:
+    end;
+    9905: begin
       Temp := 'Directory not found in protocol transmit';
-    9906:
+    end;
+    9906: begin
       Temp := 'No matching files in protocol transmit';
-    9907:
+    end;
+    9907: begin
       Temp := 'Long packet received during protocol';
-    9908:
+    end;
+    9908: begin
       Temp := 'End of transmitted file';
-    9909:
+    end;
+    9909: begin
       Temp := 'Protocol handshake in progress';
-    9910:
+    end;
+    9910: begin
       Temp := 'Incoming file was renamed';
-    9911:
-      Temp := 'Incomming file already exists';
-    9912:
+    end;
+    9911: begin
+      Temp := 'Incoming file already exists';
+    end;
+    9912: begin
       Temp := 'Header has bad file size';
-    9913:
+    end;
+    9913: begin
       Temp := 'Header has bad date/time';
-    9914:
+    end;
+    9914: begin
       Temp := 'Unexpected char during protocol';
-    9915:
+    end;
+    9915: begin
       Temp := 'Incorrect CRC or checksum received';
-    9916:
+    end;
+    9916: begin
       Temp := 'No search mask specified for transmit';
-    9917:
-      Temp := 'No filename specified for receive';
-    9918:
+    end;
+    9917: begin
+      Temp := 'No filename specified';
+    end;
+    9918: begin
       Temp := 'ASCII receive - Press <ESC> to end';
-    9919:
+    end;
+    9919: begin
       Temp := 'Received file rejected';
-    9920:
+    end;
+    9920: begin
       Temp := 'Too many errors received during protocol';
-    9925:
+    end;
+    9925: begin
       Temp := 'Zmodem - got CrcE DataSubpacket';
-    9926:
+    end;
+    9926: begin
       Temp := 'Zmodem - got CrcW DataSubpacket';
-    9927:
+    end;
+    9927: begin
       Temp := 'Zmodem - got CrcQ DataSubpacket';
-    9928:
+    end;
+    9928: begin
       Temp := 'Zmodem - got CrcG DataSubpacket';
-    9929:
+    end;
+    9929: begin
       Temp := 'Zmodem - got garbage from remote';
-    9930:
+    end;
+    9930: begin
       Temp := 'Zmodem - skip file';
-    9931:
+    end;
+    9931: begin
       Temp := 'Zmodem - bad file position';
-    9932:
+    end;
+    9932: begin
       Temp := 'Zmodem - specified file does not exist';
-    9933:
+    end;
+    9933: begin
       Temp := 'Zmodem - not allowed to overwrite file';
-    9934:
+    end;
+    9934: begin
       Temp := 'Zmodem - never got proper handshake';
-    9935:
+    end;
+    9935: begin
       Temp := 'Zmodem - no files to receive';
-    9940:
+    end;
+    9985: begin
+      Temp := 'Resyncing with host';
+    end;
+    9986: begin
+      Temp := 'Host busy, waiting';
+    end;
+    9987: begin
+      Temp := 'Unexpected break in connection';
+    end;
+    9988: begin
+      Temp := 'Host cancelled transfer';
+    end;
+    9989: begin
+      Temp := 'Attempting resume';
+    end;
+    9990: begin
+      Temp := 'Host verifying resume request';
+    end;
+    9991: begin
+      Temp := 'Resuming partial transfer';
+    end;
+    9992: begin
+      Temp := 'Host refused resume request';
+    end;
+    9993: begin
+      Temp := 'Unknown packet type received';
+    end;
+    9940: begin
       Temp := 'Unexpected data in modem result';
-    9941:
+    end;
+    9941: begin
       Temp := 'Modem response - CONNECT';
-    9942:
+    end;
+    9942: begin
       Temp := 'Modem response - RING';
-    9943:
+    end;
+    9943: begin
       Temp := 'Modem response - NO CARRIER';
-    9944:
+    end;
+    9944: begin
       Temp := 'Modem response - NO DIALTONE';
-    9945:
+    end;
+    9945: begin
       Temp := 'Modem response - BUSY';
-    9947:
+    end;
+    9947: begin
       Temp := 'Modem response - NO ANSWER';
-    9948:
+    end;
+    9948: begin
       Temp := 'Modem response - RINGING';
-    9949:
+    end;
+    9949: begin
       Temp := 'Modem response - VOICE';
-    9960:
+    end;
+    9800: begin
+      Temp := 'Call is VOICE';
+    end;
+    9801: begin
+      Temp := 'Call is DATA';
+    end;
+    9802: begin
+      Temp := 'Called modem is busy';
+    end;
+    9803: begin
+      Temp := 'Could not find font file';
+    end;
+    9804: begin
+      Temp := 'CASMGR TSR not installed';
+    end;
+    9805: begin
+      Temp := 'Unexpected response in init';
+    end;
+    9806: begin
+      Temp := 'Failed to train with remote modem';
+    end;
+    9807: begin
+      Temp := 'Error during session';
+    end;
+    9960: begin
       Temp := 'Unknown compression method';
-    9961:
+    end;
+    9961: begin
       Temp := 'Cannot extract, file is encrypted';
-    9962:
+    end;
+    9962: begin
       Temp := 'Bad CRC, file is probably corrupted';
-    9963:
+    end;
+    9963: begin
       Temp := 'Unable to create output file';
-    9964:
+    end;
+    9964: begin
       Temp := 'Bad archive file format';
-    9965:
+    end;
+    9965: begin
       Temp := 'Not an LZH file';
-    9966:
+    end;
+    9966: begin
       Temp := 'Not a ZIP file';
-  else
-    Temp := 'Unknown error code '+ApMiscFormatNumberFile(Arg);
+    end;
+    else begin
+      Temp := 'Unknown error code '+ApMiscFormatNumberFile(Arg);
+    end;
   end;
   RunApMisc := Temp;
 end;
 { Update checksum. }
-function UpdateChecksum(Arg2: byte; Arg: integer): integer;
+function UpdateChecksum(Arg: byte; Arg2: word): word;
 begin
-  UpdateChecksum := (Arg2 + Arg);
+  UpdateChecksum := Arg + Arg2;
 end;
 { Update crc. }
-function UpdateCrc(Arg2: byte; Arg: integer): integer;
-var Num7: word absolute Arg;
+function UpdateCrc(Arg: byte; Arg2: word): word;
 begin
-  UpdateCrc := ((Crc16TableBuffer[((Num7 shr 8) and 255)] xor (Arg shl 8)) xor Arg2);
+  UpdateCrc := ((Crc16TableBuffer[(Arg2 shr 8) and 255]) xor (Arg2 shl 8)) xor Arg;
 end;
 { Update crc kermit. }
-function UpdateCrcKermit(Arg2: byte; Arg: integer): integer;
-var Idx2: integer;
-  Idx3: integer;
-  Val: byte absolute Idx3;
-  Num7: word absolute Arg;
+function UpdateCrcKermit(Arg: byte; Arg2: word): word;
+var
+  Buf192: array[1..2] of byte;
+  Num7: word absolute Buf192;
+  Buf193: array[1..2] of byte;
+  Val: byte absolute Buf193;
+  Num8: word absolute Buf193;
 begin
-  for Idx2 := 0 to 7 do
-  begin
-    Idx3 := (Arg2 xor Arg);
-    Num7 := (Num7 div 2);
-    if odd(Val) then
-      Num7 := (word(Arg) xor 33800);
-    Arg2 := (word(Arg2) div 2);
+  for Num7 := 0 to 7 do begin
+    Num8 := Arg xor Arg2;
+    Arg2 := Arg2 shr 1;
+    if odd(Val) then begin
+      Arg2 := Arg2 xor 33800;
+    end;
+    Arg := Arg shr 1;
   end;
-  UpdateCrcKermit := Arg;
+  UpdateCrcKermit := Arg2;
 end;
-{ Return the communications data. }
-function GetApMisc(Arg3: integer; Arg2: integer; Arg: integer): boolean;
-var ParamView: word absolute Arg3;
-  Num9: word absolute Arg2;
-  Num7: word absolute Arg;
+{ Check range. }
+function CheckRange(Arg: word; Arg2: word; Arg3: word): byte;
 begin
-  if ((ParamView<Num9) or (ParamView>Num7)) then
-    GetApMisc := false
-  else
-    GetApMisc := true;
+  if (Arg<Arg2) or (Arg>Arg3) then begin
+    CheckRange := 0;
+  end else begin
+    CheckRange := 1;
+  end;
+end;
+{ Return the result of the last port operation. }
+function PortStatus: word;
+begin
+  PortStatus := PortResult;
+end;
+{ Record the result of the last port operation. }
+procedure SetPortStatus(Status: word);
+begin
+  PortResult := Status;
 end;
 begin
-  StarNum5Word := ofs(Crc32TableValue);
+  RegINum := ofs(Crc32Table);
 end.
