@@ -1,0 +1,13 @@
+{ Zones interface. }
+{$F+,O+}
+unit Zones;
+interface
+uses TTypes;
+function FormatZones(Arg: Word): String;
+function ZonesReadTime(Arg: Word): String;
+procedure ZonesClearTime2;
+implementation
+function FormatZones(Arg: Word): String; begin end;
+function ZonesReadTime(Arg: Word): String; begin end;
+procedure ZonesClearTime2; begin end;
+end.

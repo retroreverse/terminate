@@ -1,0 +1,19 @@
+{ ObjeTyp5 interface. }
+{$F+,O+}
+unit ObjeTyp5;
+interface
+uses TTypes;
+type TObjeTyp5Object=object F: array[1..4] of Byte;
+  constructor InitObjeTyp5;
+  destructor DoneObjeTyp5;
+end; PObjeTyp5Object=^TObjeTyp5Object;
+procedure UpdateObjeTyp5(Arg: String; var Arg2);
+function GetObjeTyp5(var Arg2): String;
+function ObjeTyp5GetObjeTyp5(var Arg2): String;
+implementation
+constructor TObjeTyp5Object.InitObjeTyp5; begin end;
+destructor TObjeTyp5Object.DoneObjeTyp5; begin end;
+procedure UpdateObjeTyp5(Arg: String; var Arg2); begin end;
+function GetObjeTyp5(var Arg2): String; begin end;
+function ObjeTyp5GetObjeTyp5(var Arg2): String; begin end;
+end.

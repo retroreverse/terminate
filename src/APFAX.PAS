@@ -1,1380 +1,1366 @@
 { Fax encoder / scan-line tables. }
-{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{$G+,A+}
 unit ApFax;
 interface
-uses TTypes;
-procedure ApFaxSetStatus2(var Arg);
-procedure FreeApFax2(var Arg);
-procedure RunApFax9(Arg: pointer; Arg2: string; Arg3: byte; var Arg4; var Arg5; Arg6: byte);
-procedure ApFaxCopyData4(Arg: pointer; var Arg2; var Arg3);
-procedure SetApFax(Arg: pointer; Arg2: pointer);
-function ApFaxReadBlock(Arg: pointer; Arg2: byte; Arg3: byte): byte;
-function RunApFax6(Arg: pointer; Arg2: TStr79; Arg3: byte): byte;
-procedure SetApFax7(Arg: pointer; Arg2: word);
-procedure SetApFax8(Arg: pointer; Arg2: byte);
-procedure SetApFax3(Arg: pointer; Arg2: TStr79);
-procedure SetApFax4(Arg: pointer; Arg2: TStr20);
-procedure SetApFax5(Arg: pointer; Arg2: word; Arg3: word);
-procedure SetApFax2(Arg: pointer; var Arg2; var Arg3);
-procedure ApFaxSetStatus3(var Arg);
-procedure FreeApFax3(var Arg);
-procedure ApFaxRemoveFile(Arg: pointer; Arg2: TStr79);
-procedure ApFaxSetStatus6(var Arg);
-procedure FreeApFax5(var Arg);
-procedure ApFaxRemoveFile2(Arg: pointer; Arg2: TStr79);
-procedure ApFaxSetStatus7(var Arg);
-procedure ApFaxReadBlock11(Arg: pointer; Arg2: TStr79);
-procedure ApFaxSetStatus8(var Arg);
-procedure FreeApFax7(var Arg);
-procedure RunApFax11(Arg: pointer; Arg2: TStr79);
-procedure ApFaxSetStatus12(var Arg);
-procedure FreeApFax9(var Arg);
-procedure SetApFax12(Arg: pointer; Arg2: word);
-procedure ApFaxReadBlock13(Arg: longint; Arg2: TStr79; var Arg3);
-procedure SetApFax13(Arg: pointer; Arg2: pointer);
-procedure RunApFax12(Arg: pointer; Arg2: TStr79; Arg3: word);
-procedure ApFaxSetStatus15(var Arg);
-procedure FreeApFax11(var Arg);
-procedure ApFaxAssignFile3(Arg: pointer; Arg2: TStr79; Arg3: TStr79);
-procedure RunApFax13(var Arg);
-procedure RunApFax14(var Arg);
-procedure ApFaxWriteBlock8(Arg: pointer; Arg2: TStr79; Arg3: TStr79);
-function GetApFax3: string;
-function GetApFax4: string;
-procedure ApFaxCopyData(var Arg; Arg2: word; Arg3: byte);
-function ApFaxDeleteText(Arg: string): string;
-function GetApFax(Arg: string): string;
-procedure ApFaxFindText(var Arg: openstring);
-function RunApFax3(Arg: string; Arg2: TStr4): string;
-function ApFaxReadDate: longint;
-procedure SetApFax9(Arg: pointer; Arg2: word; Arg3: word);
-procedure RunApFax7(Arg: longint; Arg2: word; Arg3: byte);
-function GetApFax14(var Arg; Arg2: word; Arg3: word; Arg4: word; Arg5: TByteArray16): byte;
-procedure RunApFax(var Arg; Arg2: word);
-procedure ProcessApFax(var Arg; var Arg2);
-procedure RunApFax2;
-function GetApFax2(var Arg): byte;
-procedure ApFaxClearBuffer(Arg: pointer);
-procedure ApFaxSetStatus(var Arg);
-procedure FreeApFax(var Arg);
-function GetApFax5(Arg: pointer; Arg2: byte; Arg3: byte): byte;
-procedure RunApFax4(Arg: pointer; Arg2: byte);
-procedure RunApFax5(Arg: pointer; Arg2: byte);
-function ApFaxReadBlock2(Arg: pointer): longint;
-function ApFaxReadBlock3(Arg: pointer): byte;
-function ApFaxReadBlock4(Arg: pointer): byte;
-function ApFaxReadBlock5(Arg: pointer): byte;
-procedure ApFaxCopyData2(Arg: pointer);
-function ApFaxWriteBlock(Arg: pointer; Arg2: TStr79): word;
-function ApFaxWriteBlock2(Arg: pointer): word;
-function ApFaxReadBlock7(Arg: pointer; Arg2: word): word;
-function ApFaxWriteBlock3(Arg: pointer; Arg2: word; var Arg3): word;
-procedure ApFaxClearBuffer4(Arg: pointer; var Arg2);
-procedure RunApFax8(var Arg; var Arg2);
-function ApFaxWriteBlock4(Arg: pointer; var Arg2; Arg3: word; Arg4: byte): byte;
-function GetApFax7(Arg: pointer; var Arg2; Arg3: word): byte;
-function ApFaxCopyData5(Arg: pointer; Arg2: word): byte;
-function ApFaxAssignFile(Arg: pointer): word;
-procedure ApFaxSetStatus4(var Arg);
-procedure FreeApFax4(var Arg);
-function GetApFax8(Arg: pointer): byte;
-procedure ApFaxReadBlock8(Arg: pointer; var Arg2);
-procedure ApFaxSetStatus5(Arg: pointer);
-function ApFaxReadBlock9(Arg: pointer): word;
-procedure FreeApFax6(var Arg);
-function ApFaxReadBlock10(Arg: pointer): word;
-function ApFaxAssignFile2(Arg: pointer): word;
-function ApFaxSeekFile(Arg: pointer; Arg2: longint): byte;
-function ApFaxReadBlock12(Arg: pointer): byte;
-function GetApFax9(Arg: pointer): word;
-function GetApFax10(Arg: pointer): longint;
-function GetApFax11(Arg: pointer): byte;
-function RunApFax10(Arg: pointer): longint;
-function ApFaxCheckStatus(Arg: pointer): byte;
-procedure ApFaxClearBuffer5(Arg: pointer; var Arg2);
-procedure ApFaxSetStatus10(Arg: pointer);
-procedure SetApFax10(Arg: pointer; Arg2: pointer; Arg3: word);
-procedure SetApFax11(Arg: pointer; Arg2: pointer; Arg3: word; Arg4: word);
-function GetApFax12(Arg: pointer; var Arg2; var Arg3): word;
-procedure DispatchApFax(Arg: pointer; Arg2: longint; var Arg3; var Arg4);
-procedure ApFaxSetStatus11(Arg: longint; var Arg2);
-procedure ApFaxCheckStatus2(Arg: pointer);
-procedure FreeApFax8(Arg: pointer);
-procedure SetApFax14(Arg: pointer; Arg2: byte; Arg3: integer);
-function GetApFax13(Arg: pointer; Arg2: word): byte;
-function ApFaxSetStatus13(Arg: longint): byte;
-procedure ApFaxReadBlock15(Arg: longint; Arg2: TStr79);
-procedure ApFaxSetStatus14(var Arg);
-procedure FreeApFax10(var Arg);
-procedure ApFaxWriteBlock5(Arg: pointer);
-procedure ApFaxWriteBlock6(Arg: pointer);
-procedure ApFaxWriteBlock7(Arg: pointer; Arg2: byte);
-implementation
-uses Dos, Overlay, TermCnst, TermVars, MenuFmt, ApMisc, HeapUtil, StrCase;
+uses TTypes, TermVars, Dos, TermCnst, DosUti32, AsynPro9, DosUti28, AsynPr11, StriHelp;
 type
-  TBlock0=array[0..1] of record v: word; f: array[1..2] of byte end; PField=^TBlock0;
-  TBlock02=array[0..1] of TByteArray4; PField2=^TBlock02;
-  TBlock03=array[1..2] of record v: longint; f: array[1..4] of byte end; PField3=^TBlock03;
-  TBlock186=record case byte of 0: (p: array[0..389] of byte; v: file) end; PField4=^TBlock186;
-  TDataFields=record case byte of 0: (p: array[0..43] of byte; v: word) end; PField5=^TDataFields;
-  TBlock2=record case byte of 0: (p: array[0..1] of byte; v: array[0..1] of record v: word; f: array[1..2] of byte end)
-  end;
-  PField6=^TBlock2;
-  TBlock4=record case byte of 0: (p: array[0..3] of byte; v: array[1..2] of record v: longint; f: array[1..4] of byte end)
-end; PField7=^TBlock4;
-  TBlock74=record case byte of 0: (p: array[0..115] of byte; v: byte) end; PField8=^TBlock74;
-  THandler=function(Arg7: longint; Arg: longint; Arg2: word; Arg3: pointer): byte;
-  TFields=record case byte of 0: (Temp: TByteArray4); 1: (Buf194: array[0..1] of byte; Num6: word); 99: (Buf195:
-  array[1..4] of byte)
-end;
-  TFields2=record case byte of 0: (Temp2: TByteArray4); 1: (Buf196: array[0..1] of byte; Num7: word); 99: (Buf197:
-  array[1..4] of byte)
-end;
-  TFields3=record case byte of 0: (Buf198: array[0..29] of byte; Addr: pointer); 1: (Buf194: array[0..7] of byte;
-Num8: word); 2: (Buf199: array[0..9] of byte; Num9: word) end; PFields=^TFields3;
-  TFields4=record case byte of 0: (Buf198: array[0..29] of byte; Total8: longint); 1: (Buf194: array[0..33] of byte;
-Total9: longint); 2: (Buf199: array[0..37] of byte; Total10: longint); 3: (Buf200: array[0..29] of byte; Val2: byte); 4: (
-  Buf201: array[0..33] of byte; Val3: byte); 5: (Buf202: array[0..37] of byte; Val4: byte); 6: (Buf203: array[0..800] of
-  byte;
-Val5: byte); 7: (Buf204: array[0..880] of byte; Val6: byte); 8: (Buf205: array[0..960] of byte; Val7: byte); 9: (
-  Buf206: array[0..779] of byte; Temp3: TStr20); 10: (Buf207: array[0..1040] of byte; Total11: longint); 11: (
-  Buf208: array[0..305] of byte; Val8: byte); 12: (Buf209: array[0..339] of byte; Total12: longint); 13: (
-  Buf210: array[0..369] of byte; Val9: byte); 14: (Buf211: array[0..25] of byte; Total13: longint); 15: (Buf212:
-  array[0..21]
-of byte; Num10: word); 16: (Buf213: array[0..23] of byte; Num11: word); 17: (Buf214: array[0..0] of byte; Val10: byte);
-  18: (
-  Buf215: array[0..1] of byte; Val11: byte); 19: (Buf216: array[0..5] of byte; Num12: word); 20: (Buf217: array[0..11] of
-  byte;
-Num13: word); 21: (Buf218: array[0..2] of byte; Val12: byte); 22: (Buf219: array[0..17] of byte; Num14: word); 23: (
-  Buf220: array[0..19] of byte; Num15: word) end; PFields2=^TFields4;
-  TFields5=record case byte of 0: (Buf198: array[0..37] of byte; Val4: byte); 1: (Buf194: array[0..33] of byte;
-Val3: byte); 2: (Buf199: array[0..29] of byte; Val2: byte) end; PFields3=^TFields5;
-  TFields6=record case byte of 0: (Val13: byte); 1: (Total14: longint) end; PFields4=^TFields6;
-  TFields7=record case byte of 0: (Buf198: array[0..1040] of byte; Total11: longint); 1: (Buf194: array[0..1040] of byte;
-Temp4: TCallBack10) end; PFields5=^TFields7;
-  TFields8=record case byte of 0: (Buf198: array[0..1040] of byte; Total11: longint) end; PFields6=^TFields8;
-  TFields9=record case byte of 0: (Addr2: pointer) end; PFields7=^TFields9;
-  TFields10=record case byte of 0: (Buf221: array[0..25] of byte; Total15: longint); 1: (Buf196: array[0..21] of byte;
-Num16: word) end; PFields8=^TFields10;
-  TFields11=record case byte of 0: (Addr2: pointer) end; PFields9=^TFields11;
-  TFields12=record case byte of 0: (Buf221: array[0..800] of byte; Temp5: TStr79) end; PFields10=^TFields12;
-  TFields13=record case byte of 0: (Addr2: pointer) end; PFields11=^TFields13;
-  TFields14=record case byte of 0: (Buf221: array[0..779] of byte; Temp6: TStr20) end; PFields12=^TFields14;
-  TFields15=record case byte of 0: (Buf198: array[0..17] of byte; Num14: word); 1: (Buf194: array[0..19] of byte;
-Num15: word) end; PFields13=^TFields15;
-  TFields16=record case byte of 0: (Addr2: pointer) end; PFields14=^TFields16;
-  TFields17=record case byte of 0: (Buf221: array[0..37] of byte; Addr3: pointer); 1: (Buf196: array[0..385] of byte;
-Total16: longint); 2: (Buf222: array[0..385] of byte; Val14: byte); 3: (Buf223: array[0..37] of byte; Total17: longint);
-  4: (
-  Buf224: array[0..0] of byte; Val15: byte) end; PFields15=^TFields17;
-  TFields18=record case byte of 0: (Val16: byte); 1: (Buf225: array[0..2] of byte; Val17: byte); 2: (Buf226: array[0..1]
-  of
-byte; Val18: byte) end; PFields16=^TFields18;
-  TFields19=record case byte of 0: (Addr2: pointer) end; PFields17=^TFields19;
-  TFields20=record case byte of 0: (Buf221: array[0..13] of byte; Num17: word); 1: (Buf196: array[0..45] of byte;
-Total18: longint) end; PFields18=^TFields20;
-  TFields21=record case byte of 0: (Val19: byte) end; PFields19=^TFields21;
-  TFields22=record case byte of 0: (Addr4: pointer) end; PFields20=^TFields22;
-  TFields23=record case byte of 0: (Buf227: array[0..645] of byte; Val20: byte); 1: (Buf228: array[0..655] of byte;
-Num18: word); 2: (Buf229: array[0..673] of byte; Buf230: array[0..1] of word); 3: (Buf231: array[0..3] of byte;
-Val21: byte); 4: (Buf232: array[0..3] of byte; Temp7: shortint); 5: (Buf233: array[0..713] of byte; Buf234: array[0..1] of
-word); 6: (Buf235: array[0..37] of byte; Total19: longint) end; PFields21=^TFields23;
-  TFields24=record case byte of 0: (Val22: byte) end; PFields22=^TFields24;
-  TFields25=record case byte of 0: (Addr2: pointer) end; PFields23=^TFields25;
-  TFields26=record case byte of 0: (Buf221: array[0..45] of byte; Total18: longint) end; PFields24=^TFields26;
-  TFields27=record case byte of 0: (Addr5: pointer) end; PFields25=^TFields27;
-  TFields28=record case byte of 0: (Buf236: array[0..659] of byte; Val23: byte); 1: (Buf237: array[0..41] of byte;
-Total20: longint) end; PFields26=^TFields28;
-  TFields29=record case byte of 0: (Buf227: array[0..7] of byte; Idx: integer); 1: (Buf228: array[0..5] of byte;
-Idx2: integer) end; PFields27=^TFields29;
-  TFields30=record case byte of 0: (Addr6: pointer) end; PFields28=^TFields30;
-  TFields31=record case byte of 0: (Buf238: array[0..659] of byte; Val24: byte); 1: (Buf239: array[0..645] of byte;
-Val25: byte); 2: (Buf240: array[0..45] of byte; Addr7: pointer) end; PFields29=^TFields31;
-  TFields32=record case byte of 0: (Buf241: array[0..7] of byte; Num19: word); 1: (Buf242: array[0..9] of byte; Num20:
-  word);
-2: (Buf243: array[0..7] of byte; Idx3: integer); 3: (Buf244: array[0..11] of byte; Idx4: integer); 4: (Buf245:
-  array[0..5] of
-byte; Idx5: integer); 5: (Buf246: array[0..9] of byte; Idx6: integer) end; PFields30=^TFields32;
-  TFields33=record case byte of 0: (Buf247: array[0..5] of byte; Num21: word); 1: (Buf248: array[0..7] of byte; Num22:
-  word);
-2: (Buf249: array[0..9] of byte; Idx7: integer) end; PFields31=^TFields33;
-  TFields34=record case byte of 0: (Addr2: pointer) end; PFields32=^TFields34;
-  TFields35=record case byte of 0: (Buf221: array[0..389] of byte; Temp8: file) end; PFields33=^TFields35;
-  TFields36=record case byte of 0: (Addr2: pointer) end; PFields34=^TFields36;
-  TFields37=record case byte of 0: (Buf221: array[0..389] of byte; Temp8: file); 1: (Buf196: array[0..645] of byte;
-Val26: byte) end; PFields35=^TFields37;
-  TFields38=record case byte of 0: (Addr2: pointer) end; PFields36=^TFields38;
-  TFields39=record case byte of 0: (Buf221: array[0..389] of byte; Temp8: file); 1: (Buf196: array[0..659] of byte;
-Val27: byte); 2: (Buf222: array[0..15] of byte; Num23: word) end; PFields37=^TFields39;
-  TFields40=record case byte of 0: (Addr2: pointer) end; PFields38=^TFields40;
-  TFields41=record case byte of 0: (Buf221: array[0..389] of byte; Temp8: file); 1: (Buf196: array[0..41] of byte;
-Val28: byte); 2: (Buf222: array[0..45] of byte; Val29: byte) end; PFields39=^TFields41;
-  TFields42=record case byte of 0: (Addr5: pointer) end; PFields40=^TFields42;
-  TFields43=record case byte of 0: (Buf236: array[0..3] of byte; Val30: byte); 1: (Buf237: array[0..389] of byte;
-Temp9: file); 2: (Buf250: array[0..41] of byte; Total20: longint); 3: (Buf251: array[0..45] of byte; Total21: longint);
-  4: (
-  Buf252: array[0..41] of byte; Val31: byte); 5: (Buf253: array[0..45] of byte; Val32: byte); 6: (Buf254: array[0..645]
-  of byte;
-Val33: byte); 7: (Buf255: array[0..37] of byte; Addr8: pointer); 8: (Buf256: array[0..13] of byte; Num24: word); 9: (
-  Buf257: array[0..673] of byte; Buf258: array[0..1] of word); 10: (Buf259: array[0..713] of byte; Buf260: array[0..1]
-of word); 11: (Val34: byte); 12: (Buf261: array[0..659] of byte; Val23: byte); 13: (Buf262: array[0..647] of byte;
-Val35: byte); 14: (Buf263: array[0..15] of byte; Num25: word); 15: (Buf264: array[0..41] of byte; Addr9: pointer); 16: (
-  Buf265: array[0..0] of byte; Val36: byte); 17: (Buf266: array[0..385] of byte; Total22: longint); 18: (Buf267:
-  array[0..388] of
-byte; Val37: byte); 19: (Buf268: array[0..385] of byte; Val38: byte) end; PFields41=^TFields43;
-  TFields44=record case byte of 0: (Buf227: array[0..5] of byte; Num26: word); 1: (Buf228: array[0..7] of byte; Num27:
-  word);
-2: (Buf229: array[0..9] of byte; Num28: word); 3: (Buf231: array[0..1] of byte; Val39: byte); 4: (Buf232: array[0..11] of
-  byte;
-Val40: byte); 5: (Buf233: array[0..7] of byte; Idx: integer); 6: (Buf235: array[0..9] of byte; Idx8: integer) end;
-  PFields42=^TFields44;
-  TFields45=record case byte of 0: (Buf269: array[0..7] of byte; Num29: word); 1: (Buf270: array[0..7] of byte;
-Idx9: integer); 2: (Buf271: array[0..9] of byte; Idx10: integer) end; PFields43=^TFields45;
-  TFields46=record case byte of 0: (Buf238: array[0..9] of byte; Num30: word); 1: (Buf239: array[0..11] of byte; Num31:
-  word);
-2: (Buf240: array[0..5] of byte; Num32: word); 3: (Buf272: array[0..7] of byte; Num33: word); 4: (Buf273: array[0..2] of
-  byte;
-Val41: byte) end; PFields44=^TFields46;
-  TFields47=record case byte of 0: (Buf198: array[0..23] of byte; Num11: word) end; PFields45=^TFields47;
-  TFields48=record case byte of 0: (Buf198: array[0..2] of byte; Val12: byte) end; PFields46=^TFields48;
-  TFields49=record case byte of 0: (Addr2: pointer) end; PFields47=^TFields49;
-  TFields50=record case byte of 0: (Buf221: array[0..305] of byte; Val42: byte); 1: (Buf196: array[0..339] of byte;
-Total23: longint); 2: (Buf222: array[0..369] of byte; Val43: byte) end; PFields48=^TFields50;
-  TFields51=record case byte of 0: (Addr2: pointer) end; PFields49=^TFields51;
-  TFields52=record case byte of 0: (Buf221: array[0..800] of byte; Val44: byte); 1: (Buf196: array[0..880] of byte;
-Temp10: TStr79); 2: (Buf222: array[0..800] of byte; Temp11: string); 3: (Buf223: array[0..517] of byte; Temp12: file); 4:
-  (
-  Buf224: array[0..880] of byte; Temp13: string); 5: (Buf274: array[0..305] of byte; Val42: byte) end;
-  PFields50=^TFields52;
-  TFields53=record case byte of 0: (Addr2: pointer) end; PFields51=^TFields53;
-  TFields54=record case byte of 0: (Buf221: array[0..305] of byte; Val42: byte); 1: (Buf196: array[0..779] of byte;
-Temp14: string); 2: (Buf222: array[0..517] of byte; Temp12: file) end; PFields52=^TFields54;
-  TFields55=record case byte of 0: (Buf275: array[0..9] of byte; Temp15: TStr20); 1: (Buf225: array[0..5] of byte;
-Total24: longint) end; PFields53=^TFields55;
-  TFields56=record case byte of 0: (Addr2: pointer) end; PFields54=^TFields56;
-  TFields57=record case byte of 0: (Buf221: array[0..337] of byte; Num34: word); 1: (Buf196: array[0..339] of byte;
-Total23: longint); 2: (Buf222: array[0..517] of byte; Temp12: file) end; PFields55=^TFields57;
-  TFields58=record case byte of 0: (Addr2: pointer) end; PFields56=^TFields58;
-  TFields59=record case byte of 0: (Buf221: array[0..517] of byte; Temp12: file) end; PFields57=^TFields59;
-  TFields60=record case byte of 0: (Val45: byte) end; PFields58=^TFields60;
-  TFields61=record case byte of 0: (Addr2: pointer); 1: (Total14: longint) end; PFields59=^TFields61;
-  TFields62=record case byte of 0: (Buf221: array[0..29] of byte; Addr10: pointer); 1: (Buf196: array[0..7] of byte;
-Num35: word); 2: (Buf222: array[0..9] of byte; Num36: word); 3: (Buf223: array[0..1] of byte; Val46: byte); 4: (Buf224:
-  array[0..11]
-of byte; Num37: word); 5: (Buf274: array[0..17] of byte; Num38: word) end; PFields60=^TFields62;
-  TFields63=record case byte of 0: (Buf275: array[0..7] of byte; Num39: word) end; PFields61=^TFields63;
-  TFields64=record case byte of 0: (Addr2: pointer) end; PFields62=^TFields64;
-  TFields65=record case byte of 0: (Buf221: array[0..0] of byte; Val15: byte); 1: (Buf196: array[0..385] of byte;
-Val14: byte); 2: (Buf222: array[0..49] of byte; Val47: byte); 3: (Buf223: array[0..7] of byte; Val48: byte); 4: (
-  Buf224: array[0..7] of byte; Num35: word); 5: (Buf274: array[0..29] of byte; Addr10: pointer); 6: (Buf276: array[0..17]
-  of byte;
-Num38: word); 7: (Buf277: array[0..11] of byte; Num37: word); 8: (Buf278: array[0..37] of byte; Total17: longint) end;
-  PFields63=^TFields65;
-  TFields66=record case byte of 0: (Buf275: array[0..2] of byte; Val17: byte); 1: (Buf225: array[0..1] of byte; Val18:
-  byte);
-2: (Val16: byte); 3: (Buf279: array[0..0] of byte; Val49: byte) end; PFields64=^TFields66;
-  TFields67=record case byte of 0: (Addr2: pointer) end; PFields65=^TFields67;
-  TFields68=record case byte of 0: (Buf221: array[0..29] of byte; Addr10: pointer); 1: (Buf196: array[0..7] of byte;
-Num35: word) end; PFields66=^TFields68;
-  TFields69=record case byte of 0: (Addr2: pointer) end; PFields67=^TFields69;
-  TFields70=record case byte of 0: (Buf221: array[0..517] of byte; Temp12: file); 1: (Buf196: array[0..369] of byte;
-Total25: longint) end; PFields68=^TFields70;
-  TFields71=record case byte of 0: (Val45: byte) end; PFields69=^TFields71;
-  TFields72=record case byte of 0: (Addr2: pointer) end; PFields70=^TFields72;
-  TFields73=record case byte of 0: (Buf221: array[0..7] of byte; Num35: word); 1: (Buf196: array[0..29] of byte;
-Total26: longint); 2: (Buf222: array[0..11] of byte; Num37: word); 3: (Buf223: array[0..9] of byte; Num36: word); 4: (
-  Buf224: array[0..29] of byte; Addr10: pointer) end; PFields71=^TFields73;
-  TFields74=record case byte of 0: (Buf198: array[0..3] of byte; Total27: longint); 1: (Val13: byte); 2: (Total14:
-  longint); 3: (
-  Buf200: array[0..3] of byte; Val50: byte) end; PFields72=^TFields74;
-  TFields75=record case byte of 0: (Val13: byte); 1: (Buf194: array[0..3] of byte; Val50: byte) end;
-  PFields73=^TFields75;
-  TFields76=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..7] of byte; Temp16: text); 2: (Buf199:
-  array[0..3] of
-byte; Addr11: pointer) end; PFields74=^TFields76;
-  TFields77=record case byte of 0: (Buf221: array[0..960] of byte; Temp17: string) end; PFields75=^TFields77;
-  TFields78=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..7] of byte; Temp16: text) end;
-  PFields76=^TFields78;
-  TFields79=record case byte of 0: (Buf221: array[0..21] of byte; Num16: word); 1: (Buf196: array[0..960] of byte;
-Temp18: TStr79); 2: (Buf222: array[0..0] of byte; Val15: byte); 3: (Buf223: array[0..2] of byte; Val51: byte); 4: (
-  Buf224: array[0..25] of byte; Total15: longint); 5: (Buf274: array[0..369] of byte; Val43: byte); 6: (Buf276:
-  array[0..19] of
-byte; Num40: word); 7: (Buf277: array[0..388] of byte; Val52: byte); 8: (Buf278: array[0..33] of byte; Addr12: pointer);
-  9: (
-  Buf280: array[0..23] of byte; Idx11: integer); 10: (Buf281: array[0..23] of byte; Num41: word); 11: (Buf282:
-  array[0..337] of
-byte; Num34: word); 12: (Buf283: array[0..517] of byte; Temp12: file) end; PFields77=^TFields79;
-  TFields80=record case byte of 0: (Buf275: array[0..3] of byte; Num42: word) end; PFields78=^TFields80;
-  TFields81=record case byte of 0: (Buf198: array[0..5] of byte; Total28: longint); 1: (Buf194: array[0..5] of byte;
-Val53: byte); 2: (Buf199: array[0..9] of byte; Val54: byte) end; PFields79=^TFields81;
-  TFields82=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields80=^TFields82;
-  TFields83=record case byte of 0: (Buf221: array[0..11] of byte; Num37: word) end; PFields81=^TFields83;
-  TFields84=record case byte of 0: (Buf275: array[0..9] of byte; Val55: byte) end; PFields82=^TFields84;
-  TFields85=record case byte of 0: (Val34: byte); 1: (Buf237: array[0..1] of byte; Val56: byte); 2: (Buf250: array[0..2]
-  of
-byte; Val57: byte); 3: (Buf251: array[0..7] of byte; Num43: word); 4: (Buf252: array[0..3] of byte; Num44: word) end;
-  PFields83=^TFields85;
-  TFields86=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields84=^TFields86;
-  TFields87=record case byte of 0: (Val58: byte) end; PFields85=^TFields87;
-  TFields88=record case byte of 0: (Buf275: array[0..137] of byte; Total29: longint); 1: (Buf225: array[0..75] of byte;
-Num45: word); 2: (Buf226: array[0..1] of byte; Num46: word); 3: (Num47: word); 4: (Buf284: array[0..141] of byte; Temp19:
-  file);
-5: (Buf285: array[0..5] of byte; Addr13: pointer); 6: (Buf286: array[0..137] of byte; Num48: word); 7: (Buf287:
-  array[0..5] of byte;
- Total24: longint); 8: (Buf288: array[0..10] of byte; Val59: byte); 9: (Buf289: array[0..3] of byte; Num42: word) end;
-  PFields86=^TFields88;
-  TFields89=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields87=^TFields89;
-  TFields90=record case byte of 0: (Buf221: array[0..5] of byte; Num49: word); 1: (Buf196: array[0..1] of byte; Val46:
-  byte);
-2: (Buf222: array[0..2] of byte; Val51: byte); 3: (Buf223: array[0..11] of byte; Num37: word); 4: (Buf224: array[0..17]
-  of byte;
-Num38: word); 5: (Buf274: array[0..369] of byte; Val43: byte); 6: (Buf276: array[0..19] of byte; Num40: word); 7: (
-  Buf277: array[0..33] of byte; Addr12: pointer); 8: (Buf278: array[0..33] of byte; Total30: longint); 9: (Buf280:
-  array[0..29] of
-byte; Addr10: pointer); 10: (Buf281: array[0..7] of byte; Num35: word); 11: (Buf282: array[0..25] of byte; Total15:
-  longint)
-end; PFields88=^TFields90;
-  TFields91=record case byte of 0: (Buf275: array[0..9] of byte; Val55: byte); 1: (Total31: longint); 2: (Buf226:
-  array[0..137]
-of byte; Total29: longint); 3: (Num47: word) end; PFields89=^TFields91;
-  TFields92=record case byte of 0: (Buf236: array[0..7] of byte; Num43: word); 1: (Buf237: array[0..3] of byte; Num44:
-  word)
-end; PFields90=^TFields92;
-  TFields93=record case byte of 0: (Buf227: array[0..3] of byte; Num50: word) end; PFields91=^TFields93;
-  TFields94=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields92=^TFields94;
-  TFields95=record case byte of 0: (Buf221: array[0..960] of byte; Temp17: string) end; PFields93=^TFields95;
-  TFields96=record case byte of 0: (Buf275: array[0..141] of byte; Temp19: file); 1: (Buf225: array[0..9] of byte;
-Val55: byte); 2: (Buf226: array[0..137] of byte; Total29: longint); 3: (Buf279: array[0..3] of byte; Num42: word); 4: (
-  Buf284: array[0..17] of byte; Num51: word); 5: (Buf285: array[0..13] of byte; Num52: word) end; PFields94=^TFields96;
-  TFields97=record case byte of 0: (Val60: byte) end; PFields95=^TFields97;
-  TFields98=record case byte of 0: (Buf198: array[0..3] of byte; Total27: longint); 1: (Total14: longint); 2: (Buf199:
-  array[0..3]
-of byte; Val50: byte); 3: (Val13: byte) end; PFields96=^TFields98;
-  TFields99=record case byte of 0: (Buf198: array[0..3] of byte; Val50: byte); 1: (Val13: byte) end;
-  PFields97=^TFields99;
-  TFields100=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields98=^TFields100;
-  TFields101=record case byte of 0: (Buf221: array[0..21] of byte; Num16: word); 1: (Buf196: array[0..960] of byte;
-Temp18: TStr79); 2: (Buf222: array[0..960] of byte; Temp17: string); 3: (Buf223: array[0..33] of byte; Addr12: pointer);
-  4: (
-  Buf224: array[0..337] of byte; Num34: word); 5: (Buf274: array[0..369] of byte; Val43: byte); 6: (Buf276: array[0..517]
-  of
-byte; Temp12: file); 7: (Buf277: array[0..1] of byte; Val46: byte) end; PFields99=^TFields101;
-  TFields102=record case byte of 0: (Buf275: array[0..141] of byte; Temp19: file) end; PFields100=^TFields102;
-  TFields103=record case byte of 0: (Buf198: array[0..3] of byte; Total27: longint); 1: (Total14: longint); 2: (Buf199:
-  array[0..3]
-of byte; Val50: byte); 3: (Val13: byte) end; PFields101=^TFields103;
-  TFields104=record case byte of 0: (Buf198: array[0..3] of byte; Val50: byte); 1: (Val13: byte) end;
-  PFields102=^TFields104;
-  TFields105=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer); 2: (Buf199:
-  array[0..7]
-of byte; Val61: byte); 3: (Buf200: array[0..8203] of byte; Num53: word); 4: (Buf201: array[0..7] of byte;
-  Buf290: array[0..1] of longint); 5: (Buf202: array[0..11] of byte; Val62: byte); 6: (Buf203: array[0..4107] of byte;
-Val63: byte); 7: (Buf204: array[0..4107] of byte; Total32: longint); 8: (Buf205: array[0..4103] of byte;
-  Buf291: array[0..1] of longint); 9: (Buf206: array[0..11] of byte; Total33: longint) end; PFields103=^TFields105;
-  TFields106=record case byte of 0: (Buf221: array[0..960] of byte; Temp17: string) end; PFields104=^TFields106;
-  TFields107=record case byte of 0: (Buf275: array[0..141] of byte; Temp19: file) end; PFields105=^TFields107;
-  TFields108=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer); 2: (Buf199:
-  array[0..7]
-of byte; Total34: longint); 3: (Buf200: array[0..7] of byte; Buf290: array[0..1] of longint); 4: (Buf201: array[0..4103]
-  of
-byte; Buf291: array[0..1] of longint) end; PFields106=^TFields108;
-  TFields109=record case byte of 0: (Buf221: array[0..960] of byte; Temp18: TStr79); 1: (Buf196: array[0..960] of byte;
-Temp17: string); 2: (Buf222: array[0..21] of byte; Num16: word); 3: (Buf223: array[0..25] of byte; Total15: longint); 4: (
-  Buf224: array[0..33] of byte; Addr12: pointer); 5: (Buf274: array[0..337] of byte; Num34: word); 6: (Buf276:
-  array[0..369] of
-byte; Val43: byte); 7: (Buf277: array[0..517] of byte; Temp12: file); 8: (Buf278: array[0..1] of byte; Val46: byte) end;
-  PFields107=^TFields109;
-  TFields110=record case byte of 0: (Buf275: array[0..141] of byte; Temp19: file); 1: (Buf225: array[0..9] of byte;
-Val55: byte); 2: (Buf226: array[0..137] of byte; Total29: longint) end; PFields108=^TFields110;
-  TFields111=record case byte of 0: (Buf198: array[0..47] of byte; Total35: longint); 1: (Val13: byte); 2: (Total14:
-  longint); 3: (
-  Buf200: array[0..47] of byte; Val64: byte); 4: (Buf201: array[0..11] of byte; Num13: word); 5: (Buf202: array[0..13] of
-  byte;
-Num54: word); 6: (Buf203: array[0..15] of byte; Num55: word); 7: (Buf204: array[0..17] of byte; Num14: word); 8: (
-  Buf205: array[0..19] of byte; Num15: word); 9: (Buf206: array[0..21] of byte; Num10: word); 10: (Buf207: array[0..23]
-  of byte;
-Total36: longint); 11: (Buf208: array[0..27] of byte; Total37: longint); 12: (Buf209: array[0..31] of byte; Total38:
-  longint);
-13: (Buf210: array[0..43] of byte; Total39: longint) end; PFields109=^TFields111;
-  TFields112=record case byte of 0: (Val13: byte); 1: (Buf194: array[0..47] of byte; Val64: byte) end;
-  PFields110=^TFields112;
-  TFields113=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..5] of byte; Num12: word); 2: (Buf199:
-  array[0..7] of
-byte; Num8: word); 3: (Buf200: array[0..51] of byte; Temp20: file) end; PFields111=^TFields113;
-  TFields114=record case byte of 0: (Buf221: array[0..960] of byte; Temp17: string) end; PFields112=^TFields114;
-  TFields115=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..51] of byte; Temp20: file); 2: (Buf199:
-  array[0..5]
-of byte; Num12: word); 3: (Buf200: array[0..7] of byte; Num8: word) end; PFields113=^TFields115;
-  TFields116=record case byte of 0: (Val58: byte) end; PFields114=^TFields116;
-  TFields117=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..7] of byte; Num8: word); 2: (Buf199:
-  array[0..5] of
-byte; Num12: word); 3: (Buf200: array[0..51] of byte; Temp20: file); 4: (Buf201: array[0..47] of byte; Addr14: pointer);
-  5: (
-  Buf202: array[0..47] of byte; Total35: longint) end; PFields115=^TFields117;
-  TFields118=record case byte of 0: (Val58: byte) end; PFields116=^TFields118;
-  TFields119=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Val50: byte) end;
-  PFields117=^TFields119;
-  TFields120=record case byte of 0: (Val58: byte) end; PFields118=^TFields120;
-  TFields121=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Val50: byte) end;
-  PFields119=^TFields121;
-  TFields122=record case byte of 0: (Val58: byte) end; PFields120=^TFields122;
-  TFields123=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Val50: byte); 2: (Buf199:
-  array[0..9] of
-byte; Num9: word) end; PFields121=^TFields123;
-  TFields124=record case byte of 0: (Val58: byte) end; PFields122=^TFields124;
-  TFields125=record case byte of 0: (Val45: byte) end; PFields123=^TFields125;
-  TFields126=record case byte of 0: (Addr15: pointer); 1: (Buf196: array[0..11] of byte; Num37: word); 2: (Buf222:
-  array[0..13]
-of byte; Num17: word); 3: (Buf223: array[0..15] of byte; Num23: word); 4: (Buf224: array[0..4] of byte; Val65: byte); 5: (
-  Buf274: array[0..17] of byte; Num38: word); 6: (Buf276: array[0..23] of byte; Total40: longint); 7: (Buf277:
-  array[0..27] of byte;
-Total41: longint); 8: (Buf278: array[0..31] of byte; Total42: longint); 9: (Buf280: array[0..19] of byte; Num40: word);
-  10: (
-  Buf281: array[0..21] of byte; Num16: word); 11: (Buf282: array[0..39] of byte; Total43: longint) end;
-  PFields124=^TFields126;
-  TFields127=record case byte of 0: (Val19: byte) end; PFields125=^TFields127;
-  TFields128=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..13] of byte; Num54: word); 2: (Buf199:
-  array[0..17]
-of byte; Num14: word); 3: (Buf200: array[0..27] of byte; Total37: longint) end; PFields126=^TFields128;
-  TFields129=record case byte of 0: (Val58: byte) end; PFields127=^TFields129;
-  TFields130=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..19] of byte; Num15: word); 2: (Buf199:
-  array[0..15]
-of byte; Num55: word); 3: (Buf200: array[0..21] of byte; Num10: word); 4: (Buf201: array[0..4] of byte; Val66: byte) end;
-  PFields128=^TFields130;
-  TFields131=record case byte of 0: (Val58: byte) end; PFields129=^TFields131;
-  TFields132=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..31] of byte; Total38: longint); 2: (
-  Buf199: array[0..35] of byte; Val67: byte); 3: (Buf200: array[0..39] of byte; Total44: longint); 4: (Buf201:
-  array[0..35] of byte;
-Total45: longint); 5: (Buf202: array[0..27] of byte; Total37: longint) end; PFields130=^TFields132;
-  TFields133=record case byte of 0: (Val58: byte) end; PFields131=^TFields133;
-  TFields134=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..17] of byte; Num14: word); 2: (Buf199:
-  array[0..13]
-of byte; Num54: word) end; PFields132=^TFields134;
-  TFields135=record case byte of 0: (Buf221: array[0..33] of byte; Addr12: pointer); 1: (Buf196: array[0..33] of byte;
-Total30: longint); 2: (Buf222: array[0..29] of byte; Addr10: pointer); 3: (Buf223: array[0..7] of byte; Num35: word); 4: (
-  Buf224: array[0..25] of byte; Total15: longint) end; PFields133=^TFields135;
-  TFields136=record case byte of 0: (Addr5: pointer); 1: (Buf225: array[0..31] of byte; Total46: longint); 2: (
-  Buf226: array[0..13] of byte; Num52: word); 3: (Buf279: array[0..43] of byte; Total47: longint); 4: (Buf284:
-  array[0..27] of byte;
-Total48: longint); 5: (Buf285: array[0..35] of byte; Total49: longint); 6: (Buf286: array[0..17] of byte; Num51: word);
-  7: (
-  Buf287: array[0..15] of byte; Num56: word); 8: (Buf288: array[0..35] of byte; Val68: byte); 9: (Buf289: array[0..51] of
-  byte;
-Temp21: file) end; PFields134=^TFields136;
-  TFields137=record case byte of 0: (Buf236: array[0..21] of byte; Num57: word); 1: (Buf237: array[0..960] of byte;
-Temp22: TStr79); 2: (Buf250: array[0..960] of byte; Temp23: string); 3: (Buf251: array[0..369] of byte; Val69: byte); 4: (
-  Buf252: array[0..2] of byte; Val57: byte); 5: (Buf253: array[0..19] of byte; Num58: word); 6: (Buf254: array[0..5] of
-  byte;
-Num59: word); 7: (Buf255: array[0..1] of byte; Val56: byte); 8: (Buf256: array[0..11] of byte; Num60: word); 9: (
-  Buf257: array[0..17] of byte; Num61: word); 10: (Buf259: array[0..33] of byte; Addr16: pointer); 11: (Buf292:
-  array[0..337] of
-byte; Num62: word); 12: (Buf261: array[0..517] of byte; Temp24: file) end; PFields135=^TFields137;
-  TFields138=record case byte of 0: (Buf227: array[0..3] of byte; Num50: word) end; PFields136=^TFields138;
-  TFields139=record case byte of 0: (Buf198: array[0..15] of byte; Num55: word); 1: (Buf194: array[0..15] of byte;
-Idx12: integer); 2: (Buf199: array[0..13] of byte; Num54: word) end; PFields137=^TFields139;
-  TFields140=record case byte of 0: (Buf221: array[0..1] of byte; Num7: word); 1: (Num63: word) end;
-  PFields138=^TFields140;
-  TFields141=record case byte of 0: (Num64: word); 1: (Buf194: array[0..1] of byte; Num6: word); 99: (Buf195: array[1..4]
-  of
-byte) end;
-  TFields142=record case byte of 0: (Num64: word); 1: (Buf194: array[0..1] of byte; Num6: word) end;
-  PFields139=^TFields142;
-  TFields143=record case byte of 0: (Num63: word); 1: (Buf196: array[0..1] of byte; Num7: word) end;
-  PFields140=^TFields143;
-  TFields144=record case byte of 0: (Num47: word); 1: (Buf225: array[0..1] of byte; Num46: word) end;
-  PFields141=^TFields144;
-  TFields145=record case byte of 0: (Buf198: array[0..1] of byte; Num6: word); 1: (Num64: word); 2: (Buf199: array[0..17]
-  of
-byte; Num14: word); 3: (Buf200: array[0..13] of byte; Num54: word); 4: (Buf201: array[0..15] of byte; Num55: word) end;
-  PFields142=^TFields145;
-  TFields146=record case byte of 0: (Buf198: array[0..13] of byte; Num54: word); 1: (Buf194: array[0..15] of byte;
-Num55: word); 2: (Num64: word); 3: (Buf200: array[0..1] of byte; Num6: word) end; PFields143=^TFields146;
-  TFields147=record case byte of 0: (Buf198: array[0..19] of byte; Val70: byte); 1: (Buf194: array[0..19] of byte;
-Total50: longint); 2: (Buf199: array[0..23] of byte; Val71: byte); 3: (Buf200: array[0..23] of byte; Total36: longint)
-  end;
-  PFields144=^TFields147;
-  TFields148=record case byte of 0: (Buf198: array[0..19] of byte; Val70: byte); 1: (Buf194: array[0..23] of byte;
-Val71: byte) end; PFields145=^TFields148;
-  TFields149=record case byte of 0: (Buf198: array[0..27] of byte; Total37: longint); 1: (Buf194: array[0..31] of byte;
-Total38: longint); 2: (Buf199: array[0..19] of byte; Total50: longint); 3: (Buf200: array[0..23] of byte; Total36:
-  longint); 4: (
-  Buf201: array[0..27] of byte; Val72: byte); 5: (Buf202: array[0..31] of byte; Val73: byte); 6: (Buf203: array[0..117]
-  of byte;
-Total51: longint); 7: (Buf204: array[0..9] of byte; Num9: word) end; PFields146=^TFields149;
-  TFields150=record case byte of 0: (Buf198: array[0..31] of byte; Val73: byte); 1: (Buf194: array[0..27] of byte;
-Val72: byte) end; PFields147=^TFields150;
-  TFields151=record case byte of 0: (Buf198: array[0..9] of byte; Num9: word) end; PFields148=^TFields151;
-  TFields152=record case byte of 0: (Val45: byte) end; PFields149=^TFields152;
-  TFields153=record case byte of 0: (Buf198: array[0..117] of byte; Total51: longint) end; PFields150=^TFields153;
-  TFields154=record case byte of 0: (Buf198: array[0..115] of byte; Val74: byte); 1: (Buf194: array[0..116] of byte;
-Val75: byte) end; PFields151=^TFields154;
-  TFields155=record case byte of 0: (Buf198: array[0..117] of byte; Total51: longint); 1: (Buf194: array[0..117] of byte;
-Temp25: THandler); 2: (Buf199: array[0..27] of byte; Total37: longint); 3: (Buf200: array[0..3] of byte; Num65: word); 4:
-  (
-  Buf201: array[0..99] of byte; Val76: byte) end; PFields152=^TFields155;
-  TFields156=record case byte of 0: (Buf198: array[0..31] of byte; Addr17: pointer) end; PFields153=^TFields156;
-  TFields157=record case byte of 0: (Buf221: array[0..11] of byte; Num37: word); 1: (Buf196: array[0..7] of byte; Num35:
-  word);
-2: (Buf222: array[0..35] of byte; Val77: byte); 3: (Buf223: array[0..67] of byte; Num66: word); 4: (Buf224: array[0..69]
-  of byte;
-Total52: longint); 5: (Buf274: array[0..99] of byte; Val78: byte); 6: (Buf276: array[0..103] of byte; Num67: word); 7: (
-  Buf277: array[0..99] of byte; Total53: longint); 8: (Buf278: array[0..27] of byte; Addr18: pointer); 9: (Buf280:
-  array[0..19] of
-byte; Total54: longint); 10: (Buf281: array[0..3] of byte; Num68: word); 11: (Buf282: array[0..5] of byte; Num49: word);
-  12: (
-  Buf283: array[0..115] of byte; Val79: byte); 13: (Buf293: array[0..9] of byte; Num36: word); 14: (Buf294: array[0..31]
-  of byte;
- Addr19: pointer); 15: (Buf295: array[0..31] of byte; Total42: longint); 16: (Buf296: array[0..23] of byte; Total40:
-  longint)
-end; PFields154=^TFields157;
-  TFields158=record case byte of 0: (Buf198: array[0..35] of byte; Val67: byte); 1: (Buf194: array[0..67] of byte;
-Num69: word) end; PFields155=^TFields158;
-  TFields159=record case byte of 0: (Total14: longint); 1: (Buf194: array[0..3] of byte; Total27: longint); 2: (Val13:
-  byte); 3: (
-  Buf200: array[0..3] of byte; Val50: byte) end; PFields156=^TFields159;
-  TFields160=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields157=^TFields160;
-  TFields161=record case byte of 0: (Buf221: array[0..3] of byte; Temp26: file) end; PFields158=^TFields161;
-  TFields162=record case byte of 0: (Buf275: array[0..9] of byte; Num70: word) end; PFields159=^TFields162;
-  TFields163=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields160=^TFields163;
-  TFields164=record case byte of 0: (Buf221: array[0..3] of byte; Temp26: file); 1: (Buf196: array[0..131] of byte;
-Total55: longint); 2: (Num63: word); 3: (Val80: byte) end; PFields161=^TFields164;
-  TFields165=record case byte of 0: (Val19: byte) end; PFields162=^TFields165;
-  TFields166=record case byte of 0: (Addr2: pointer); 1: (Buf194: array[0..3] of byte; Addr11: pointer) end;
-  PFields163=^TFields166;
-  TFields167=record case byte of 0: (Buf221: array[0..1] of byte; Num7: word); 1: (Buf196: array[0..3] of byte; Temp26:
-  file);
-2: (Buf222: array[0..215] of byte; Val81: byte) end; PFields164=^TFields167;
-  TFields168=record case byte of 0: (Val19: byte) end; PFields165=^TFields168;
-  TFields169=record case byte of 0: (Buf198: array[0..3] of byte; Addr11: pointer); 1: (Addr2: pointer); 2: (Buf199:
-  array[0..7]
-of byte; Total34: longint); 3: (Buf200: array[0..7] of byte; Temp27: THandler); 4: (Buf201: array[0..3] of byte; Total27:
-  longint)
-end; PFields166=^TFields169;
-  TFields170=record case byte of 0: (Buf221: array[0..3] of byte; Num68: word); 1: (Buf196: array[0..27] of byte;
-Total41: longint); 2: (Buf222: array[0..99] of byte; Val78: byte) end; PFields167=^TFields170;
-  TFields171=record case byte of 0: (Num47: word); 1: (Buf225: array[0..1] of byte; Num46: word); 2: (Buf226:
-  array[0..215] of
-byte; Buf297: array[0..1] of byte) end; PFields168=^TFields171;
-  TFields172=record case byte of 0: (Buf198: array[0..3] of byte; Addr11: pointer); 1: (Addr2: pointer); 2: (Buf199:
-  array[0..7]
-of byte; Total34: longint); 3: (Buf200: array[0..3] of byte; Total27: longint) end; PFields169=^TFields172;
-  TFields173=record case byte of 0: (Buf221: array[0..117] of byte; Total56: longint); 1: (Buf196: array[0..117] of byte;
-Addr20: pointer) end; PFields170=^TFields173;
-  TFields174=record case byte of 0: (Buf275: array[0..135] of byte; Temp28: TStr79); 1: (Buf225: array[0..3] of byte;
-Temp29: file); 2: (Buf226: array[0..135] of byte; Temp30: string); 3: (Buf279: array[0..131] of byte; Total57: longint);
-  4: (
-Num47: word); 5: (Buf285: array[0..1] of byte; Num46: word) end; PFields171=^TFields174;
-  TFields175=record case byte of 0: (Buf198: array[0..3] of byte; Addr11: pointer); 1: (Addr2: pointer); 2: (Buf199:
-  array[0..7]
-of byte; Total34: longint); 3: (Buf200: array[0..3] of byte; Total27: longint) end; PFields172=^TFields175;
-  TFields176=record case byte of 0: (Buf221: array[0..117] of byte; Total56: longint); 1: (Buf196: array[0..117] of byte;
-Addr20: pointer); 2: (Buf222: array[0..35] of byte; Val77: byte); 3: (Buf223: array[0..67] of byte; Num66: word) end;
-  PFields173=^TFields176;
-  TFields177=record case byte of 0: (Buf275: array[0..135] of byte; Temp28: TStr79); 1: (Buf225: array[0..3] of byte;
-Temp29: file); 2: (Buf226: array[0..135] of byte; Temp30: string); 3: (Buf279: array[0..131] of byte; Total57: longint);
-  4: (
-Num47: word); 5: (Buf285: array[0..1] of byte; Num46: word) end; PFields174=^TFields177;
+  TView = record case Byte of 0: (Value: Byte);
+    1: (Filler: array[1..2] of Byte; Num: Word) end;
+  Temp = array[0..16249] of TView;
+  Temp2 = array[0..64999] of Byte;
+  Temp3 = record x: array[1..1] of Byte; v: Byte end;
+  Temp4 = record x: array[1..2] of Byte; v: Word end;
+  Temp5 = record x: array[1..4] of Byte; v: Word end;
+  Temp6 = record x: array[1..6] of Byte; v: Word end;
+  Temp7 = record x: array[1..8] of Byte; v: Word end;
+  Temp8 = record x: array[1..10] of Byte; v: Word end;
+  QA = record x: array[1..2] of Byte; v: Byte end;
+  PByte = ^Byte;
+  TView2 = record case Byte of 0: (Filler2: array[1..6] of Byte; QB: Integer);
+    1: (Filler: array[1..8] of Byte; QC: Integer) end;
+  TView3 = record case Byte of 0: (Filler2: array[1..6] of Byte; QD: Word);
+    1: (Filler: array[1..8] of Byte; QE: Word);
+    2: (Filler3: array[1..10] of Byte; QF: Integer) end;
+  TView4 = record case Byte of 0: (Filler2: array[1..6] of Byte; QB: Integer);
+    1: (Filler: array[1..8] of Byte; QC: Integer);
+    2: (Filler3: array[1..8] of Byte; QG: Word);
+    3: (Filler4: array[1..10] of Byte; QH: Integer);
+    4: (Filler5: array[1..10] of Byte; QI: Word);
+    5: (Filler6: array[1..12] of Byte; QJ: Integer) end;
+  TView5 = record case Byte of 0: (Filler2: array[1..6] of Byte; QK: Longint);
+    1: (Filler: array[1..10] of Byte; QL: TStr20) end;
+  QM = array[0..16247] of Longint;
+  QN = array[0..15223] of Longint;
+  TView6 = record case Byte of 0: (Filler2: array[1..8] of Byte; QO: Word);
+    1: (Filler: array[1..10] of Byte; QP: Word);
+    2: (Filler3: array[1..30] of Byte; QQ: Pointer);
+    3: (Filler4: array[1..1] of Byte; QR: Byte);
+    4: (Filler5: array[1..2] of Byte; QS: Byte);
+    5: (Filler6: array[1..3] of Byte; QT: Byte);
+    6: (Filler7: array[1..6] of Byte; QU: Word);
+    7: (Filler8: array[1..12] of Byte; QV: Word);
+    8: (Filler9: array[1..18] of Byte; QW: Word);
+    9: (Filler10: array[1..20] of Byte; QX: Word);
+    10: (Filler11: array[1..22] of Byte; QY: Word);
+    11: (Filler12: array[1..24] of Byte; QZ: Word);
+    12: (Filler13: array[1..26] of Byte; Addr: Pointer);
+    13: (Filler14: array[1..30] of Byte; Value2: Byte);
+    14: (Filler15: array[1..34] of Byte; Value3: Byte);
+    15: (Filler16: array[1..34] of Byte; Addr2: Pointer);
+    16: (Filler17: array[1..38] of Byte; Value4: Byte);
+    17: (Filler18: array[1..38] of Byte; Addr3: Pointer);
+    18: (Filler19: array[1..306] of Byte; Value5: Byte);
+    19: (Filler20: array[1..340] of Byte; Total: Longint);
+    20: (Filler21: array[1..370] of Byte; Value6: Byte);
+    21: (Filler22: array[1..780] of Byte; Temp9: TStr20);
+    22: (Filler23: array[1..801] of Byte; Value7: Byte);
+    23: (Filler24: array[1..881] of Byte; Value8: Byte);
+    24: (Filler25: array[1..961] of Byte; Value9: Byte);
+    25: (Filler26: array[1..1041] of Byte; Addr4: Pointer);
+    26: (Value: Byte);
+    27: (Total2: Longint);
+    28: (Filler27: array[1..1041] of Byte; Total3: Longint);
+    29: (Filler28: array[1..1041] of Byte; Temp10: TCallBack36);
+    30: (Filler29: array[1..26] of Byte; Total4: Longint);
+    31: (Filler30: array[1..801] of Byte; Temp11: TStr79);
+    32: (Addr5: Pointer);
+    33: (Filler31: array[1..14] of Byte; Num2: Word);
+    34: (Filler32: array[1..46] of Byte; Addr6: Pointer);
+    35: (Filler33: array[1..42] of Byte; Addr7: Pointer);
+    36: (Filler34: array[1..660] of Byte; Value10: Byte);
+    37: (Filler35: array[1..660] of Byte; Temp12: TView2);
+    38: (Filler36: array[1..646] of Byte; Value11: Byte);
+    39: (Filler37: array[1..646] of Byte; Temp13: TView3);
+    40: (Filler38: array[1..660] of Byte; Temp14: TView4);
+    41: (Filler39: array[1..16] of Byte; Num3: Word);
+    42: (Filler40: array[1..390] of Byte; Temp15: TFile);
+    43: (Filler41: array[1..42] of Byte; Value12: Byte);
+    44: (Filler42: array[1..46] of Byte; Value13: Byte);
+    45: (Filler43: array[1..518] of Byte; Temp16: TFile);
+    46: (Filler44: array[1..801] of Byte; TextBuf: String);
+    47: (Filler45: array[1..881] of Byte; TextBuf2: String);
+    48: (Filler46: array[1..881] of Byte; Temp17: TStr79);
+    49: (Filler47: array[1..306] of Byte; Temp18: TView5);
+    50: (Filler48: array[1..780] of Byte; TextBuf3: String);
+    51: (Filler49: array[1..338] of Byte; Num4: Word);
+    52: (Filler50: array[1..370] of Byte; Total5: Longint);
+    53: (Filler51: array[1..4] of Byte; Value14: Byte);
+    54: (Filler52: array[1..4] of Byte; Addr8: Pointer);
+    55: (Filler53: array[1..8] of Byte; Temp19: Text);
+    56: (Filler54: array[1..6] of Byte; Value15: Byte);
+    57: (Filler55: array[1..6] of Byte; Addr9: Pointer);
+    58: (Filler56: array[1..10] of Byte; Value16: Byte);
+    59: (Filler57: array[1..8] of Byte; Value17: Byte);
+    60: (Filler58: array[1..8] of Byte; Temp20: QM);
+    61: (Filler59: array[1..12] of Byte; Value18: Byte);
+    62: (Filler60: array[1..12] of Byte; Total6: Longint);
+    63: (Filler61: array[1..4104] of Byte; Temp21: QN);
+    64: (Filler62: array[1..4108] of Byte; Value19: Byte);
+    65: (Filler63: array[1..4108] of Byte; Total7: Longint);
+    66: (Filler64: array[1..8204] of Byte; Num5: Word);
+    67: (Filler65: array[1..8] of Byte; Total8: Longint);
+    68: (Filler66: array[1..24] of Byte; Addr10: Pointer);
+    69: (Filler67: array[1..28] of Byte; Addr11: Pointer);
+    70: (Filler68: array[1..32] of Byte; Addr12: Pointer);
+    71: (Filler69: array[1..44] of Byte; Addr13: Pointer);
+    72: (Filler70: array[1..48] of Byte; Value20: Byte);
+    73: (Filler71: array[1..48] of Byte; Addr14: Pointer);
+    74: (Filler72: array[1..52] of Byte; Temp22: TFile);
+    75: (Filler73: array[1..5] of Byte; Value21: Byte);
+    76: (Filler74: array[1..24] of Byte; Total9: Longint);
+    77: (Filler75: array[1..28] of Byte; Total10: Longint);
+    78: (Filler76: array[1..32] of Byte; Total11: Longint);
+    79: (Filler77: array[1..40] of Byte; Total12: Longint);
+    80: (Filler78: array[1..36] of Byte; Value22: Byte);
+    81: (Filler79: array[1..36] of Byte; Addr15: Pointer);
+    82: (Filler80: array[1..14] of Byte; Idx: Integer);
+    83: (Filler81: array[1..44] of Byte; Total13: Longint);
+    84: (Filler82: array[1..16] of Byte; Idx2: Integer);
+    85: (Num6: Word);
+    86: (Filler83: array[1..2] of Byte; Num: Word);
+    87: (Filler84: array[1..20] of Byte; Value23: Byte);
+    88: (Filler85: array[1..20] of Byte; Total14: Longint);
+    89: (Filler86: array[1..20] of Byte; Addr16: Pointer);
+    90: (Filler87: array[1..24] of Byte; Value24: Byte);
+    91: (Filler88: array[1..28] of Byte; Value25: Byte);
+    92: (Filler89: array[1..32] of Byte; Value26: Byte);
+    93: (Filler90: array[1..118] of Byte; Addr17: Pointer);
+    94: (Filler91: array[1..126] of Byte; Value27: Byte);
+    95: (Filler92: array[1..118] of Byte; Total15: Longint);
+    96: (Filler93: array[1..116] of Byte; Value28: Byte);
+    97: (Filler94: array[1..117] of Byte; Temp23: Boolean);
+    98: (Filler95: array[1..117] of Byte; Value29: Byte);
+    99: (Filler96: array[1..4] of Byte; Num7: Word);
+    100: (Filler97: array[1..100] of Byte; Value30: Byte);
+    101: (Filler98: array[1..118] of Byte; Temp24: TCallBack37);
+    102: (Filler99: array[1..68] of Byte; Num8: Word);
+    103: (Filler100: array[1..70] of Byte; Total16: Longint);
+    104: (Filler101: array[1..100] of Byte; Total17: Longint);
+    105: (Filler102: array[1..104] of Byte; Num9: Word);
+    106: (Filler103: array[1..4] of Byte; Total18: Longint);
+    107: (Filler104: array[1..8] of Byte; Temp25: TCallBack38) end;
+  PFields = ^TView6;
+  PPointer = ^Pointer;
+  Temp26 = ^Temp2;
+  TView7 = record case Byte of 0: (Value31: Byte);
+    1: (Filler: array[1..2] of Byte; Value32: Byte);
+    2: (Filler3: array[1..3] of Byte; Value33: Byte) end;
+  TView8 = record case Byte of 0: (Filler2: Byte) end;
+  Temp27 = array[0..32162] of Word;
+  Temp28 = array[0..32142] of Word;
+  TView9 = record case Byte of 0: (Filler2: array[1..2] of Byte; Value32: Byte);
+    1: (Filler: array[1..6] of Byte; QD: Word);
+    2: (Filler3: array[1..8] of Byte; Idx3: Integer);
+    3: (Filler4: array[1..8] of Byte; QE: Word);
+    4: (Filler5: array[1..10] of Byte; QF: Integer);
+    5: (Filler6: array[1..10] of Byte; Num10: Word);
+    6: (Filler7: array[1..12] of Byte; Value34: Byte) end;
+  TView10 = record case Byte of 0: (Filler2: array[1..8] of Byte; Idx4: Integer);
+    1: (Filler: array[1..8] of Byte; Num11: Word);
+    2: (Filler3: array[1..10] of Byte; Idx5: Integer) end;
+  TView11 = record case Byte of 0: (Filler2: array[1..3] of Byte; Value35: Byte);
+    1: (Filler: array[1..6] of Byte; Num12: Word);
+    2: (Filler3: array[1..8] of Byte; Num11: Word);
+    3: (Filler4: array[1..10] of Byte; Num13: Word);
+    4: (Filler5: array[1..12] of Byte; Num14: Word) end;
+  TView12 = record case Byte of 0: (Value31: Byte);
+    1: (Filler: array[1..1] of Byte; Value36: Byte);
+    2: (Filler3: array[1..2] of Byte; Value32: Byte);
+    3: (Filler4: array[1..3] of Byte; Value33: Byte) end;
+  TView13 = record case Byte of 0: (Filler2: array[1..4] of Byte; Num15: Word) end;
+  TView14 = record case Byte of 0: (Filler2: array[1..4] of Byte; Num16: Word) end;
+  TView15 = record case Byte of 0: (Filler2: array[1..1] of Byte; Value37: Byte);
+    1: (Filler: array[1..38] of Byte; Addr18: Pointer);
+    2: (Filler3: array[1..386] of Byte; Value38: Byte);
+    3: (Filler4: array[1..386] of Byte; Total19: Longint);
+    4: (Filler5: array[1..386] of Byte; Temp29: TView7);
+    5: (Filler6: array[1..1045] of Byte; Value39: Byte);
+    6: (Filler7: array[1..4] of Byte; Value40: Byte);
+    7: (Filler8: array[1..4] of Byte; Temp30: Shortint);
+    8: (Filler9: array[1..646] of Byte; Value41: Byte);
+    9: (Filler10: array[1..646] of Byte; Temp31: TView8);
+    10: (Filler11: array[1..656] of Byte; Num17: Word);
+    11: (Filler12: array[1..674] of Byte; Temp32: Temp27);
+    12: (Filler13: array[1..714] of Byte; Temp33: Temp28);
+    13: (Filler14: array[1..46] of Byte; Addr19: Pointer);
+    14: (Filler15: array[1..390] of Byte; Temp34: TFile);
+    15: (Value42: Byte);
+    16: (Filler17: array[1..14] of Byte; Num18: Word);
+    17: (Filler18: array[1..16] of Byte; Num19: Word);
+    18: (Filler19: array[1..42] of Byte; Value43: Byte);
+    19: (Filler20: array[1..42] of Byte; Addr20: Pointer);
+    20: (Filler21: array[1..46] of Byte; Value44: Byte);
+    21: (Filler22: array[1..389] of Byte; Value45: Byte);
+    22: (Filler23: array[1..646] of Byte; Temp35: TView9);
+    23: (Filler24: array[1..646] of Byte; Temp36: TView10);
+    24: (Filler25: array[1..648] of Byte; Value46: Byte);
+    25: (Filler26: array[1..660] of Byte; Value47: Byte);
+    26: (Filler105: array[1..660] of Byte; Temp37: TView11);
+    27: (Filler106: array[1..2] of Byte; Value48: Byte);
+    28: (Filler27: array[1..8] of Byte; QG: Word);
+    29: (Filler28: array[1..10] of Byte; QI: Word);
+    30: (Filler29: array[1..12] of Byte; Num20: Word);
+    31: (Filler30: array[1..18] of Byte; Num21: Word);
+    32: (Filler107: array[1..30] of Byte; Addr21: Pointer);
+    33: (Filler31: array[1..8] of Byte; Value49: Byte);
+    34: (Filler32: array[1..50] of Byte; Value50: Byte);
+    35: (Filler33: array[1..386] of Byte; Temp38: TView12);
+    36: (Filler34: array[1..961] of Byte; TextBuf4: String);
+    37: (Filler35: array[1..3] of Byte; Value51: Byte);
+    38: (Filler36: array[1..20] of Byte; Num22: Word);
+    39: (Filler37: array[1..22] of Byte; Num23: Word);
+    40: (Filler38: array[1..24] of Byte; Idx6: Integer);
+    41: (Filler39: array[1..26] of Byte; Total20: Longint);
+    42: (Filler40: array[1..34] of Byte; Addr22: Pointer);
+    43: (Filler41: array[1..338] of Byte; Num24: Word);
+    44: (Filler42: array[1..370] of Byte; Value52: Byte);
+    45: (Filler43: array[1..370] of Byte; Temp39: TView13);
+    46: (Filler44: array[1..518] of Byte; Temp40: TFile);
+    47: (Filler45: array[1..961] of Byte; Temp41: TStr79);
+    48: (Filler46: array[1..2] of Byte; Temp42: Boolean);
+    49: (Filler47: array[1..6] of Byte; Num25: Word);
+    50: (Filler48: array[1..370] of Byte; Temp43: TView14);
+    51: (Filler49: array[1..4] of Byte; Temp44: TFile);
+    52: (Num26: Word);
+    53: (Filler51: array[1..132] of Byte; Total21: Longint);
+    54: (Filler52: array[1..2] of Byte; Num27: Word);
+    55: (Filler53: array[1..216] of Byte; Value53: Byte);
+    56: (Filler54: array[1..4] of Byte; Num28: Word);
+    57: (Filler55: array[1..28] of Byte; Total22: Longint);
+    58: (Filler56: array[1..28] of Byte; Addr23: Pointer);
+    59: (Filler57: array[1..100] of Byte; Value54: Byte);
+    60: (Filler58: array[1..118] of Byte; Total23: Longint);
+    61: (Filler59: array[1..118] of Byte; Addr24: Pointer);
+    62: (Filler60: array[1..36] of Byte; Value55: Byte);
+    63: (Filler61: array[1..68] of Byte; Num29: Word) end;
+  PFields2 = ^TView15;
+  Temp45 = array[1..65000] of Byte;
+  Temp46 = ^Temp45;
+  PFields3 = ^TView8;
+  Temp47 = record x: array[1..390] of Byte; v: TFile end;
+  Temp48 = ^Temp47;
+  PLongint = ^Longint;
+  Temp49 = record x: array[1..6] of Byte; v: Byte end;
+  Temp50 = ^Temp49;
+  TView16 = record case Byte of 0: (Value56: Byte);
+    1: (Filler: array[1..2] of Byte; Value57: Byte);
+    2: (Filler3: array[1..3] of Byte; Value35: Byte);
+    3: (Filler4: array[1..4] of Byte; Num16: Word);
+    4: (Filler5: array[1..8] of Byte; Num11: Word) end;
+  TView17 = record case Byte of 0: (Filler2: array[1..4] of Byte; Num16: Word);
+    1: (Filler: array[1..8] of Byte; Num11: Word) end;
+  Temp51 = array[0..64783] of Byte;
+  TView18 = record case Byte of 0: (Filler2: array[1..10] of Byte; Value58: Byte);
+    1: (Filler: array[1..10] of Byte; Temp52: TView16);
+    2: (Num30: Word);
+    3: (Filler4: array[1..2] of Byte; Num31: Word);
+    4: (Filler5: array[1..4] of Byte; Num15: Word);
+    5: (Filler6: array[1..6] of Byte; Addr25: Pointer);
+    6: (Filler7: array[1..11] of Byte; Value59: Byte);
+    7: (Filler8: array[1..76] of Byte; Num32: Word);
+    8: (Filler9: array[1..138] of Byte; Total24: Longint);
+    9: (Filler10: array[1..138] of Byte; Num33: Word);
+    10: (Filler11: array[1..142] of Byte; Temp53: TFile);
+    11: (Total25: Longint);
+    12: (Filler13: array[1..10] of Byte; Temp54: TView17);
+    13: (Filler14: array[1..10] of Byte; Temp55: TView8);
+    14: (Filler15: array[1..14] of Byte; Num34: Word);
+    15: (Filler16: array[1..18] of Byte; Num35: Word);
+    16: (Filler17: array[1..10] of Byte; Num10: Word);
+    17: (Filler18: array[1..216] of Byte; Temp56: Temp51);
+    18: (Filler19: array[1..4] of Byte; Temp57: TFile);
+    19: (Filler20: array[1..132] of Byte; Addr26: Pointer);
+    20: (Filler21: array[1..136] of Byte; TextBuf5: String);
+    21: (Filler22: array[1..136] of Byte; Temp58: TStr79);
+    22: (Filler23: array[1..132] of Byte; Total26: Longint) end;
+  PFields4 = ^TView18;
+  Temp59 = record v: Longint; x: array[1..4] of Byte end;
+  Temp60 = array[1..8124] of Temp59;
+  Temp61 = record x: array[1..4] of Byte; v: Temp60 end;
+  Temp62 = ^Temp61;
+  Temp63 = array[1..8125] of Temp59;
+  Temp64 = ^Temp63;
+  TView19 = record case Byte of 0: (Num26: Word);
+    1: (Filler: array[1..2] of Byte; Num27: Word) end;
+  Temp65 = array[0..16249] of TView19;
+  Temp66 = ^Temp65;
+  Temp67 = record x: array[1..44] of Byte; v: Word end;
+  Temp68 = ^Temp67;
+  Temp69 = record x: array[1..116] of Byte; v: Byte end;
+  Temp70 = ^Temp69;
+  Temp71 = record v: Word; x: array[1..2] of Byte end;
+  Temp72 = array[0..16248] of Temp71;
+  Temp73 = record x: array[1..2] of Byte; v: Temp72 end;
+  Temp74 = ^Temp73;
+  Temp75 = array[0..16249] of Temp71;
+  Temp76 = ^Temp75;
+  Temp77 = record x: array[1..122] of Byte; v: Longint end;
+  Temp78 = ^Temp77;
+  Temp79 = record x: array[1..4] of Byte; v: Byte end;
+  Temp80 = ^Temp79;
+  Temp81 = array[0..32499] of Word;
+  Temp82 = array[0..16249] of Longint;
 var
+  FaxWhiteTermValue: Byte absolute FaxWhiteTerm;
+  FaxWhiteMakeupValue: Byte absolute FaxWhiteMakeup;
+  FaxBlackTermValue: Byte absolute FaxBlackTerm;
+  FaxBlackMakeupValue: Byte absolute FaxBlackMakeup;
+  FaxArea11Value: Byte absolute FaxArea11;
+  FaxArea13Value: Byte absolute FaxArea13;
   FaxSignatureView: TCharArray6 absolute FaxSignature;
-  FaxFlagWord: word absolute FaxFlag;
-  FaxBufBuffer: array[0..1] of byte absolute FaxBuf;
-  FaxNum7Value: byte absolute FaxNum7;
-  FaxFlag2Word: word absolute FaxFlag2;
-  FaxBuf2Buffer: array[0..1] of byte absolute FaxBuf2;
-  FaxBuf3Buffer: array[0..1] of byte absolute FaxBuf3;
-  FaxBuf4Buffer: array[0..1] of word absolute FaxBuf4;
-  FaxBuf5Buffer: array[0..1] of word absolute FaxBuf5;
-{ Flag is set. }
-function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
-{ Call the fax scan line. }
-procedure RunApFax(var Arg; Arg2: word);
+  FaxSignatureValue: Byte absolute FaxSignature;
+  FaxArea23Value: Byte absolute FaxArea23;
+  FaxArea24Value: Byte absolute FaxArea24;
+  FaxArea25Value: Byte absolute FaxArea25;
+  FaxArea6Word: Word absolute FaxArea6;
+  Temp83: Temp2 absolute FaxBitMask;
+  Temp84: Temp2 absolute FaxFlags;
+  Temp85: Temp2 absolute FaxLeftMask;
+  Temp86: Temp81 absolute FaxPageWidth;
+  Temp87: Temp81 absolute FaxPageHeight;
+procedure RunApFax(var Arg; Arg2: Word);
+procedure ProcessApFax(var Arg3; var Arg2);
+procedure RunApFax2;
+function ApFaxGetApFax23(Arg3: String; Arg2: TStr4): String;
+function ApFaxGetApFax24(Arg2: String): String;
+function GetApFax(Arg2: String): String;
+function ApFaxReadDate: Longint;
+procedure ApFaxCopyData(var Arg3; Arg: Word; Arg2: Byte);
+procedure ApFaxFindText(var Arg2: OpenString);
+function ApFaxGetApFax25(var Arg2): Byte;
+function ApFaxGetApFax26: String;
+function ApFaxGetApFax27: String;
+procedure ApFaxClearApFax11(Arg2: Pointer);
+procedure ApFaxClearApFax12(var Arg2);
+procedure ApFaxUpdateApFax51(var Arg2);
+procedure ApFaxUpdateApFax52(var Arg2);
+procedure ApFaxUpdateApFax53(var Arg2);
+function GetApFax5(Arg3: Pointer; Arg: Byte; Arg2: Byte): Byte;
+procedure ApFaxUpdateApFax54(Arg3: Pointer; Arg2: Pointer);
+procedure ApFaxUpdateApFax55(Arg4: Pointer; var Arg3; var Arg2);
+procedure ApFaxUpdateApFax56(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxUpdateApFax57(Arg3: Pointer; Arg2: TStr20);
+procedure ApFaxUpdateApFax58(Arg3: Pointer; Arg: Word; Arg2: Word);
+function ApFaxReadBlock(Arg3: Pointer; Arg: Byte; Arg2: Byte): Byte;
+procedure RunApFax4(Arg: Pointer; Arg2: Byte);
+procedure RunApFax5(Arg: Pointer; Arg2: Byte);
+function ApFaxReadBlock2(Arg2: Pointer): Longint;
+function ApFaxReadBlock3(Arg2: Pointer): Byte;
+function ApFaxReadBlock4(Arg2: Pointer): Byte;
+function ApFaxReadBlock5(Arg2: Pointer): Byte;
+function RunApFax6(Arg5: Pointer; Arg: TStr79; Arg2: Byte): Byte;
+procedure ApFaxUpdateApFax59(Arg: Pointer; Arg2: Word);
+procedure ApFaxUpdateApFax60(Arg: Pointer; Arg2: Byte);
+procedure ApFaxClearApFax13(Arg2: Pointer);
+function ApFaxWriteBlock(Arg3: Pointer; Arg2: TStr79): Word;
+function ApFaxWriteBlock2(Arg2: Pointer): Word;
+function ApFaxReadBlock7(Arg: Pointer; Arg2: Word): Word;
+function ApFaxWriteBlock3(Arg5: Pointer; Arg3: Word; var Arg2): Word;
+procedure SetApFax9(Arg3: Pointer; Arg: Word; Arg2: Word);
+procedure RunApFax7(Arg3: Pointer; Arg: Word; Arg2: Byte);
+procedure ApFaxClearBuffer4(Arg3: Pointer; var Arg2);
+procedure RunApFax8(var Arg3; Arg2: Pointer);
+procedure RunApFax9(Arg6: Pointer; Arg7: String; Arg8: Byte; var Arg5; var Arg; Arg2: Byte);
+procedure ApFaxCopyData4(Arg4: Pointer; var Arg3; var Arg2);
+function ApFaxWriteBlock4(Arg4: Pointer; var Arg3; Arg: Word; Arg2: Byte): Byte;
+function ApFaxGetApFax28(Arg5: Pointer; var Arg; Arg2: Word): Byte;
+function ApFaxCopyData5(Arg: Pointer; Arg2: Word): Byte;
+procedure ApFaxUpdateApFax61(var Arg2);
+procedure ApFaxUpdateApFax62(var Arg2);
+function ApFaxSetReset7(Arg2: Pointer): Word;
+procedure ApFaxCloseClose9(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxClearApFax14(var Arg2);
+procedure ApFaxUpdateApFax63(var Arg2);
+function GetApFax8(Arg2: Pointer): Byte;
+procedure ApFaxReadBlock8(Arg3: Pointer; var Arg2);
+procedure ApFaxClearApFax15(Arg2: Pointer);
+function ApFaxSetReset8(Arg2: Pointer): Word;
+procedure ApFaxUpdateApFax64(var Arg2);
+procedure ApFaxUpdateApFax65(var Arg2);
+procedure ApFaxCloseClose10(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxUpdateApFax66(var Arg2);
+procedure ApFaxUpdateApFax67(var Arg2);
+function ApFaxReadBlock10(Arg2: Pointer): Word;
+procedure ApFaxCloseClose11(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxUpdateApFax68(var Arg2);
+procedure ApFaxUpdateApFax69(var Arg2);
+function ApFaxSetReset9(Arg2: Pointer): Word;
+function ApFaxSeekFile(Arg3: Pointer; Arg2: Longint): Byte;
+function ApFaxReadApFax6(Arg2: Pointer): Byte;
+function ApFaxGetApFax29(Arg2: Pointer): Word;
+function ApFaxGetApFax30(Arg2: Pointer): Longint;
+function GetApFax11(Arg2: Pointer): Byte;
+function RunApFax10(Arg2: Pointer): Longint;
+function ApFaxCheckStatus(Arg2: Pointer): Byte;
+procedure ApFaxClearBuffer5(Arg3: Pointer; var Arg2);
+procedure ApFaxUpdateApFax70(Arg2: Pointer);
+procedure ApFaxUpdateApFax71(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxUpdateApFax72(Arg5: Pointer; Arg: Pointer; Arg2: Word);
+procedure ApFaxUpdateApFax73(Arg4: Pointer; Arg3: Pointer; Arg: Word; Arg2: Word);
+function GetApFax12(Arg4: Pointer; var Arg3; var Arg2): Word;
+procedure DispatchApFax(Arg7: Pointer; Arg4: Longint; var Arg3; var Arg2);
+procedure ApFaxClearApFax16(Arg3: Pointer; var Arg2);
+procedure ApFaxCheckStatus2(Arg2: Pointer);
+procedure ApFaxUpdateApFax74(Arg2: Pointer);
+procedure ApFaxUpdateApFax75(var Arg2);
+procedure ApFaxUpdateApFax76(var Arg2);
+procedure ApFaxUpdateApFax77(Arg: Pointer; Arg2: Word);
+procedure ApFaxSetReset10(Arg4: Pointer; Arg3: TStr79; var Arg2);
+procedure ApFaxUpdateApFax78(Arg3: Pointer; Arg2: Pointer);
+procedure SetApFax14(Arg3: Pointer; Arg: Byte; Arg2: Word);
+function GetApFax13(Arg: Pointer; Arg2: Word): Byte;
+function ApFaxGetApFax32(Arg2: Pointer): Byte;
+procedure RunApFax12(Arg5: Pointer; Arg: TStr79; Arg2: Word);
+procedure ApFaxReadBlock15(Arg3: Pointer; Arg2: TStr79);
+procedure ApFaxUpdateApFax79(var Arg2);
+procedure ApFaxUpdateApFax80(var Arg2);
+procedure ApFaxUpdateApFax81(var Arg2);
+procedure FreeApFax11(var Arg2);
+procedure ApFaxClearApFax17(Arg2: Pointer);
+procedure ApFaxWriteBlock6(Arg2: Pointer);
+procedure ApFaxWriteBlock7(Arg: Pointer; Arg2: Byte);
+function GetApFax14(var Arg8; Arg4: Word; Arg5: Word; Arg3: Word; Arg2: TByteArray16): Byte;
+procedure ApFaxAssignFile3(Arg4: Pointer; Arg3: TStr79; Arg2: TStr79);
+procedure ApFaxUpdateApFax82(var Arg2);
+procedure ApFaxUpdateApFax83(var Arg2);
+procedure ApFaxWriteBlock8(Arg4: Pointer; Arg3: TStr79; Arg2: TStr79);
+procedure ApFaxUpdateApFax84;
+implementation
+
+{$F+}
+procedure RunApFax(var Arg; Arg2: Word);
 begin
   asm
-    les di,Arg
+    les di,dword ptr Arg
     mov dx,word ptr es:[di]
     xor ax,ax
     mov cx,$10
-  @ShiftRightA: shr dx,1
+  @@Temp88:
+    shr dx,1
     rcl ax,1
-    loop @ShiftRightA
+    loop @@Temp88
     mov cx,$10
-    sub cx,Arg2
+    sub cx,word ptr Arg2
     shr ax,cl
     mov word ptr es:[di],ax
   end;
 end;
-{ Process the fax scan line. }
-procedure ProcessApFax(var Arg; var Arg2);
+
+{$F+}
+procedure ProcessApFax(var Arg3; var Arg2);
 var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
+  Temp89: Integer;
+  Num36: Word absolute Temp89;
 begin
-  for Num71 := 0 to 63 do begin
-    with TFields(TBlock02(Arg)[Num71]) do begin
-      RunApFax(Temp, Num6);
+  for Temp89 := 0 to 63 do
+  begin
+    with Temp(Arg3)[Num36] do
+    begin
+      RunApFax(Value, Num);
     end;
   end;
-  for Num71 := 0 to 26 do begin
-    with TFields2(TBlock02(Arg2)[Num71]) do begin
-      RunApFax(Temp2, Num7);
+  for Temp89 := 0 to 26 do
+  begin
+    with Temp(Arg2)[Num36] do
+    begin
+      RunApFax(Value, Num);
     end;
   end;
 end;
-{ Call the fax scan line. }
+
+{$F+}
 procedure RunApFax2;
 begin
-  ProcessApFax(FaxWhiteTerm, FaxWhiteMakeup);
-  ProcessApFax(FaxBlackTerm, FaxBlackMakeup);
-  RunApFax(FaxNum7Value, FaxNum8);
-  RunApFax(FaxFlag2, FaxNum9);
+  ProcessApFax(FaxWhiteTermValue, FaxWhiteMakeupValue);
+  ProcessApFax(FaxBlackTermValue, FaxBlackMakeupValue);
+  RunApFax(FaxArea11Value, FaxArea12);
+  RunApFax(FaxArea13Value, FaxArea14);
 end;
-{ Call the fax scan line. }
-function RunApFax3(Arg: string; Arg2: TStr4): string;
+
+{$F+}
+function ApFaxGetApFax23(Arg3: String; Arg2: TStr4): String;
 var
-  Buf299: array[1..2] of byte;
-  Val82: byte absolute Buf299;
-  Num72: word absolute Buf299;
-  { Locate the text in the string. }
-  function ApFaxCopyText(Num73: string; var Num74): byte;
+  Temp90: Word;
+  Value60: Byte absolute Temp90;
+  Value61: Byte absolute Arg3;
+  {$F+}
+  function ApFaxCopyText(InnerArg: String; var InnerArg2): Byte;
   var
-    Buf300: array[1..2] of byte;
-    Num75: word absolute Buf300;
+    Num37: Word;
+    Value62: Byte absolute InnerArg;
+    Temp91: Temp2 absolute InnerArg;
   begin
-    word(Num74) := 0;
-    for Num75 := TOctetView5(Num73).v downto 1 do begin
-      if ((TOctetView4(Num73).v[Num75])=46) and (word(Num74)=0) then begin
-        word(Num74) := Num75;
+    Word(InnerArg2) := 0;
+    for Num37 := Value62 downto 1 do
+    begin
+      if (Temp91[Num37] = 46) and (Word(InnerArg2) = 0) then
+      begin
+        Word(InnerArg2) := Num37;
       end;
     end;
-    ApFaxCopyText := byte((word(Num74)>0) and ((pos('\', copy(Num73, word(Num74) + 1, 64)))=0));
+    { Locate the text in the string. }
+    ApFaxCopyText := Ord((Word(InnerArg2) > 0) and (Pos('\', Copy(InnerArg, Word(InnerArg2) + 1, 64)) = 0));
   end;
+
 begin
-  if (TOctetView5(Arg).v)=0 then begin
-    RunApFax3 := '';
-  end else begin
-    if ApFaxCopyText(Arg, Val82)<>0 then begin
-      RunApFax3 := copy(Arg, 1, Num72)+Arg2;
-    end else begin
-      RunApFax3 := Arg+'.'+Arg2;
-    end;
+  if Value61 = 0 then
+  begin
+    ApFaxGetApFax23 := '';
+  end
+  else if ApFaxCopyText(Arg3, Value60) <> 0 then
+  begin
+    ApFaxGetApFax23 := Copy(Arg3, 1, Temp90)+Arg2;                    { Extract the required part of the string. }
+  end
+  else
+  begin
+    ApFaxGetApFax23 := Arg3+'.'+Arg2;
   end;
 end;
-{ Remove characters from the string. }
-function ApFaxDeleteText(Arg: string): string;
+
+{$F+}
+function ApFaxGetApFax24(Arg2: String): String;
 var
-  Buf301: array[1..2] of byte;
-  Num76: word absolute Buf301;
+  Num38: Word;
+  Value63: Byte absolute Arg2;
+  Temp92: Temp2 absolute Arg2;
 begin
-  while ((TOctetView5(Arg).v)>0) and ((TOctetView4(Arg).v[TOctetView5(Arg).v])<=32) do begin
-    dec(TOctetView5(Arg).v);
+  while (Value63 > 0) and (Temp92[Value63] <= 32) do
+  begin
+    Dec(Value63);
   end;
-  Num76 := 1;
-  while ((TOctetView5(Arg).v)>=Num76) and ((TOctetView4(Arg).v[Num76])<=32) do begin
-    inc(Num76);
+  Num38 := 1;
+  while (Value63 >= Num38) and (Temp92[Num38] <= 32) do
+  begin
+    Inc(Num38);
   end;
-  dec(Num76);
-  if Num76>0 then begin
-    delete(Arg, 1, Num76);
+  Dec(Num38);
+  if Num38 > 0 then
+  begin
+    Delete(Arg2, 1, Num38);                                           { Remove characters from the string. }
   end;
-  ApFaxDeleteText := Arg;
+  ApFaxGetApFax24 := Arg2;
 end;
-{ Return the fax scan line. }
-function GetApFax(Arg: string): string;
-begin
-  Arg := ApFaxDeleteText(Arg);
-  if (TOctetView6(Arg).v)=34 then begin
-    TOctetView6(Arg).v := 32;
-  end;
-  while ((TOctetView5(Arg).v)>0) and (not ((CountryUpper(TOctetView4(Arg).v[TOctetView5(Arg).v])) in [48..57, 65..90]))
-  do begin
-    dec(TOctetView5(Arg).v);
-  end;
-  GetApFax := ApFaxDeleteText(Arg);
-end;
-{ Read the system date. }
-function ApFaxReadDate: longint;
+
+{$F+}
+function GetApFax(Arg2: String): String;
 var
-  Buf302: array[1..4] of byte;
-  Total58: longint absolute Buf302;
-  Buf303: array[1..2] of byte;
-  Num77: word absolute Buf303;
-  Buf304: array[1..2] of byte;
-  Num78: word absolute Buf304;
-  Buf305: array[1..2] of byte;
-  Num79: word absolute Buf305;
-  Buf306: array[1..2] of byte;
-  Num80: word absolute Buf306;
-  Buf307: array[1..2] of byte;
-  Num81: word absolute Buf307;
-  Buf308: array[1..2] of byte;
-  Num82: word absolute Buf308;
-  Temp31: TByteArray12 absolute Buf308;
-  Buf309: array[1..2] of byte;
-  Num83: word absolute Buf309;
+  Temp93: Temp3 absolute Arg2;
+  Value63: Byte absolute Arg2;
+  Temp92: Temp2 absolute Arg2;
 begin
-  getdate(Num82, Num81, Num80, Num83);
-  gettime(Num79, Num78, Num77, Num83);
-  packtime(DateTime(Temp31), Total58);
-  ApFaxReadDate := Total58;
-end;
-{ Copy the data to the destination. }
-procedure ApFaxCopyData(var Arg; Arg2: word; Arg3: byte);
-begin
-  if byte(Arg)>254 then begin
-    move(TOctetAt2(Arg).v, TOctetAt1(Arg).v, byte(Arg) - 1);
-  end else begin
-    inc(byte(Arg));
+  Arg2 := ApFaxGetApFax24(Arg2);
+  if Temp93.v = 34 then
+  begin
+    Temp93.v := 32;
   end;
-  TOctetAt0(Arg)[byte(Arg)] := Arg3;
+  while (Value63 > 0) and not (StriHelpGetStriHelp10(Temp92[Value63]) in [48..57, 65..90]) do
+  begin
+    Dec(Value63);
+  end;
+  GetApFax := ApFaxGetApFax24(Arg2);
 end;
-{ Locate the text in the string. }
-procedure ApFaxFindText(var Arg: openstring);
+
+{$F+}
+function ApFaxReadDate: Longint;
 var
-  Buf298: array[1..2] of byte;
-  Idx13: integer absolute Buf298;
+  Num39: Longint;
+  Dispatch4: TByteArray12;
+  Num40: Word;
+  Num41: Word absolute Dispatch4;
+  Temp94: Temp4 absolute Dispatch4;
+  Temp95: Temp5 absolute Dispatch4;
+  Temp96: Temp6 absolute Dispatch4;
+  Temp97: Temp7 absolute Dispatch4;
+  Temp98: Temp8 absolute Dispatch4;
 begin
-  Arg := ApFaxDeleteText(Arg);
-  Idx13 := pos(':', Arg);
-  if Idx13=0 then begin
-    Idx13 := pos('=', Arg);
+  GetDate(Num41, Temp94.v, Temp95.v, Num40);                          { Read the system date. }
+  GetTime(Temp96.v, Temp97.v, Temp98.v, Num40);
+  PackTime(DateTime(Dispatch4), Num39);
+  ApFaxReadDate := Num39;
+end;
+
+{$F+}
+procedure ApFaxCopyData(var Arg3; Arg: Word; Arg2: Byte);
+begin
+  if Byte(Arg3) > 254 then
+  begin
+    Move(QA(Arg3).v, Temp3(Arg3).v, Byte(Arg3) - 1);                  { Copy the data to the destination. }
+  end
+  else
+  begin
+    Inc(Byte(Arg3));
   end;
-  if Idx13>0 then begin
-    delete(Arg, 1, Idx13);
+  Temp2(Arg3)[Byte(Arg3)] := Arg2;
+end;
+
+{$F+}
+procedure ApFaxFindText(var Arg2: OpenString);
+var
+  Temp89: Word;
+  Idx7: Integer absolute Temp89;
+begin
+  Arg2 := ApFaxGetApFax24(Arg2);
+  Temp89 := Pos(':', Arg2);                                           { Locate the text in the string. }
+  if Temp89 = 0 then
+  begin
+    Temp89 := Pos('=', Arg2);
   end;
-  Arg := ApFaxDeleteText(Arg);
+  if Idx7 > 0 then
+  begin
+    Delete(Arg2, 1, Temp89);
+  end;
+  Arg2 := ApFaxGetApFax24(Arg2);
 end;
-{ Return the fax scan line. }
-function GetApFax2(var Arg): byte;
+
+{$F+}
+function ApFaxGetApFax25(var Arg2): Byte;
+var
+  Temp89: TByteArray1;
 begin
-  GetApFax2 := byte(TCharArray6(Arg)=FaxSignatureView);
+  ApFaxGetApFax25 := Ord(TCharArray6(Arg2)=FaxSignatureView);
 end;
-{ Return the fax scan line. }
-function GetApFax3: string;
+
+{$F+}
+function ApFaxGetApFax26: String;
 begin
-  GetApFax3 := MenuFmtReadDate;
+  ApFaxGetApFax26 := ReadDateDosUti28;
 end;
-{ Return the fax scan line. }
-function GetApFax4: string;
+
+{$F+}
+function ApFaxGetApFax27: String;
 begin
-  GetApFax4 := MenuFmtReadTime2;
+  ApFaxGetApFax27 := DosUti28ReadTimeDosUti282;
 end;
-{ Initialise the work area. }
-procedure ApFaxClearBuffer(Arg: pointer);
+
+{$F+}
+procedure ApFaxClearApFax11(Arg2: Pointer);
 begin
-  with PFields(Arg)^ do begin
-    fillchar(Addr^, 2048, 0);
-    Num8 := 0;
-    Num9 := 0;
+  with PFields(Arg2)^ do
+  begin
+    FillChar(PByte(QQ)^, 2048, 0);                                    { Initialise the work area. }
+    QO := 0;
+    QP := 0;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus(var Arg);
+
+{$F+}
+procedure ApFaxClearApFax12(var Arg2);
 begin
-  if TryGetMem(Arg, 1045)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields2(pointer(Arg))^ do begin
-      Total8 := 0;
-      Total9 := 0;
-      Total10 := 0;
-      if (TryGetMem(Val2, 2048)=0) or (TryGetMem(Val3, 2048)=0) or (TryGetMem(Val4, FaxNum6)=0) then begin
-        FreeApFax(Arg);
-      end else begin
-        ApFaxClearBuffer(pointer(Arg));
-        Val5 := 0;
-        Val6 := 0;
-        Val7 := 0;
-        Temp3 := StrCaseClearBuffer(' ', 32, 20);
-        Total11 := 0;
-        fillchar(Val8, 64, 0);
-        move(FaxSignature, Val8, 6);
-        Total12 := 64;
-        fillchar(Val9, 16, 0);
-        Total13 := 0;
-        Num10 := 0;
-        Num11 := 0;
-        Val10 := 0;
-        Val11 := 0;
-        Num12 := FaxNum5;
-        Num13 := 1728;
-        Val12 := 0;
-        Num14 := FaxNum2;
-        Num15 := FaxNum3;
-        SetPortStatus(0);
+  if GetAsynPr11(Byte(Arg2), 1046) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      QQ := nil;
+      Addr2 := nil;
+      Addr3 := nil;
+      if (GetAsynPr11(Value2, 2048) = 0) or (GetAsynPr11(Value3, 2048) = 0) or (GetAsynPr11(Value4, FaxArea8) = 0)
+then
+      begin
+        ApFaxUpdateApFax51(Byte(Arg2));
+      end
+      else
+      begin
+        ApFaxClearApFax11(Pointer(Arg2));
+        Value7 := 0;
+        Value8 := 0;
+        Value9 := 0;
+        Temp9 := ClearStriHelp(' ', 32, 20);
+        Addr4 := nil;
+        FillChar(Value5, 64, 0);                                      { Initialise the work area. }
+        Move(FaxSignatureValue, Value5, 6);
+        Total := 64;
+        FillChar(Value6, 16, 0);
+        Addr := nil;
+        QY := 0;
+        QZ := 0;
+        QR := 0;
+        QS := 0;
+        QU := FaxArea5;
+        QV := 1728;
+        QT := 0;
+        QW := FaxArea2;
+        QX := FaxArea3;
+        UpdateAsynPro9(0);
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax51(var Arg2);
 begin
-  with PFields3(pointer(Arg))^ do begin
-    ReleaseMem(Val4, FaxNum6);
-    ReleaseMem(Val3, 2048);
-    ReleaseMem(Val2, 2048);
+  if Longint(Arg2)=0 then
+  begin
+    Exit;
   end;
-  ReleaseMem(Arg, 1045);
+  with PFields(Pointer(Arg2))^ do
+  begin
+    UpdateAsynPr11(Value4, FaxArea8);
+    UpdateAsynPr11(Value3, 2048);
+    UpdateAsynPr11(Value2, 2048);
+  end;
+  UpdateAsynPr11(Byte(Arg2), 1046);
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus2(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax52(var Arg2);
 begin
-  if TryGetMem(Arg, 4)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields4(pointer(Arg))^ do begin
-      ApFaxSetStatus(Val13);
-      if Total14=0 then begin
-        SetPortStatus(8);
-        ReleaseMem(Arg, 4);
-      end else begin
-        SetPortStatus(0);
+  if GetAsynPr11(Byte(Arg2), 4) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      ApFaxClearApFax12(Value);
+      if Total2=0 then
+      begin
+        UpdateAsynPro9(8);
+        UpdateAsynPr11(Byte(Arg2), 4);
+      end
+      else
+      begin
+        UpdateAsynPro9(0);
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax2(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax53(var Arg2);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  FreeApFax(pointer(Arg)^);
-  ReleaseMem(Arg, 4);
+  ApFaxUpdateApFax51(PByte(Pointer(Arg2))^);
+  UpdateAsynPr11(Byte(Arg2), 4);
 end;
-{ Return the fax scan line. }
-function GetApFax5(Arg: pointer; Arg2: byte; Arg3: byte): byte;
+
+{$F+}
+function GetApFax5(Arg3: Pointer; Arg: Byte; Arg2: Byte): Byte;
 var
-  Arg8: array[1..4] of byte;
+  Temp99: TByteArray5;
 begin
-  with PFields5(PPointerAt0(longint(Arg))^)^ do begin
-    if Total11<>0 then begin
-      GetApFax5 := Temp4(longint(Arg), Arg2, Arg3);
-    end else begin
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    if Total3<>0 then
+    begin
+      GetApFax5 := Temp10(Longint(Arg3), Arg, Arg2);
+    end
+    else
+    begin
       GetApFax5 := 0;
     end;
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax(Arg: pointer; Arg2: pointer);
+
+{$F+}
+procedure ApFaxUpdateApFax54(Arg3: Pointer; Arg2: Pointer);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  with PFields6(PPointerAt0(longint(Arg))^)^ do begin
-    Total11 := longint(Arg2);
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    Total3 := Longint(Arg2);
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax2(Arg: pointer; var Arg2; var Arg3);
-begin
-  with PFields7(Arg)^ do begin
-    with PFields8(Addr2)^ do begin
-      longint(Arg2) := Total15;
-      word(Arg3) := Num16;
-    end;
-  end;
-end;
-{ Set the fax scan line. }
-procedure SetApFax3(Arg: pointer; Arg2: TStr79);
-begin
-  with PFields9(Arg)^ do begin
-    with PFields10(Addr2)^ do begin
-      Temp5 := Arg2;
-    end;
-  end;
-end;
-{ Set the fax scan line. }
-procedure SetApFax4(Arg: pointer; Arg2: TStr20);
-begin
-  with PFields11(Arg)^ do begin
-    with PFields12(Addr2)^ do begin
-      Temp6 := StrCaseClearBuffer(Arg2, 32, 20);
-    end;
-  end;
-end;
-{ Set the fax scan line. }
-procedure SetApFax5(Arg: pointer; Arg2: word; Arg3: word);
+
+{$F+}
+procedure ApFaxUpdateApFax55(Arg4: Pointer; var Arg3; var Arg2);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  with PFields13(PPointerAt0(longint(Arg))^)^ do begin
-    Num14 := Arg2;
-    Num15 := Arg3;
+  with PFields(PPointer(Arg4)^)^ do
+  begin
+    Longint(Arg3) := Total4;
+    Word(Arg2) := QY;
   end;
 end;
-{ Read the next block. }
-function ApFaxReadBlock(Arg: pointer; Arg2: byte; Arg3: byte): byte;
+
+{$F+}
+procedure ApFaxUpdateApFax56(Arg3: Pointer; Arg2: TStr79);
 var
-  Buf310: array[1..129] of byte;
-  Temp32: file absolute Buf310;
-  Buf311: array[1..2] of byte;
-  Num84: word absolute Buf311;
-  Buf312: array[1..2] of byte;
-  Num85: word absolute Buf312;
-  Buf313: array[1..2] of byte;
-  Idx14: integer absolute Buf313;
-  Buf314: array[1..2] of byte;
-  Idx15: integer absolute Buf314;
-  Buf315: array[1..2] of byte;
-  Num86: word absolute Buf315;
-  Buf316: array[1..2] of byte;
-  Num87: word absolute Buf316;
-  Buf317: array[1..2] of byte;
-  Val83: byte absolute Buf317;
-  Num88: word absolute Buf317;
+  Dispatch20: TByteArray4;
 begin
-  with PFields14(Arg)^ do begin
-    with PFields15(Addr2)^ do begin
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    Temp11 := Arg2;
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax57(Arg3: Pointer; Arg2: TStr20);
+var
+  Addr27: TByteArray4;
+begin
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    Temp9 := ClearStriHelp(Arg2, 32, 20);
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax58(Arg3: Pointer; Arg: Word; Arg2: Word);
+var
+  Num42: TByteArray4;
+begin
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    QW := Arg;
+    QX := Arg2;
+  end;
+end;
+
+{$F+}
+function ApFaxReadBlock(Arg3: Pointer; Arg: Byte; Arg2: Byte): Byte;
+var
+  Temp100: TByteArray129;
+  Dispatch32: Word;
+  Num43: Word;
+  Dispatch33: Integer;
+  Idx8: Integer;
+  Dispatch34: Word;
+  Num44: Word;
+  Dispatch35: Word;
+  Temp101: TFile absolute Temp100;
+  Value64: Byte absolute Dispatch35;
+begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
       ApFaxReadBlock := 0;
-      assign(Temp32, FaxCArea);
-      reset(Temp32, 1);
-      SetPortStatus(ioresult);
-      if PortStatus=0 then begin
-        fillchar(Addr3^, FaxNum6, 0);
-        case Arg2 of
-          16: begin
-            Total16 := FaxTotal;
-          end;
-          48: begin
-            Total16 := FaxTotal2;
-            seek(Temp32, 4096);
-          end;
+      Value39 := FileMode;
+      FileMode := 64;
+      Assign(Temp101, FileArea10);                                    { Associate the file with its DOS name. }
+      Reset(Temp101, 1);
+      FileMode := Value39;
+      UpdateAsynPro9(IOResult);
+      if AsynPro9GetAsynPro95 = 0 then
+      begin
+        FillChar(PByte(Addr18)^, FaxArea8, 0);
+        case Arg of
+          16:
+            begin
+              Total19 := FaxArea9;
+            end;
+          48:
+            begin
+              Total19 := FaxArea10;
+              Seek(Temp101, 4096);                                    { Position the file before the next transfer. }
+            end;
         end;
-        SetPortStatus(ioresult);
-        if PortStatus=0 then begin
-          Num84 := Val14 * 256;
-          blockread(Temp32, Addr3^, Num84, Num85);                      { Read the next block. }
-          SetPortStatus(ioresult);
-          if Num85<>Num84 then begin
-            SetPortStatus(161);
+        UpdateAsynPro9(IOResult);
+        if AsynPro9GetAsynPro95 = 0 then
+        begin
+          Dispatch32 := Value38 shl 8;
+          BlockRead(Temp101, PByte(Addr18)^, Dispatch32, Num43);
+          UpdateAsynPro9(IOResult);
+          if Num43 <> Dispatch32 then
+          begin
+            UpdateAsynPro9(161);
           end;
-          if PortStatus=0 then begin
-            if (Arg3<>0) and (PortStatus=0) then begin
-              with PFields16(@Val14)^ do begin
-                Num88 := Val16 shl 1;
-                for Idx15 := 255 downto 0 do begin
-                  Num87 := 0;
-                  Num86 := 0;
-                  for Idx14 := 1 to Val17 do begin
-                    move(POctetAt02(Total17)^[word((Val16 * Idx15) + Num86)], POctetAt02(Total17)^[word(Num87 + (Idx15 *
-Num88))], Val18);
-                    move(POctetAt02(Total17)^[word((Val16 * Idx15) + Num86)], POctetAt02(Total17)^[word(Val18 + (Num87 + (
-Idx15 * Num88)))], Val18);
-                    inc(Num86, Val18);
-                    inc(Num87, Val18 shl 1);
+          if AsynPro9GetAsynPro95 = 0 then
+          begin
+            if (Arg2 <> 0) and (AsynPro9GetAsynPro95 = 0) then
+            begin
+              with Temp29 do
+              begin
+                Dispatch35 := Value31 shl 1;
+                for Idx8 := 255 downto 0 do
+                begin
+                  Num44 := 0;
+                  Dispatch34 := 0;
+                  for Dispatch33 := 1 to Value33 do
+                  begin
+                    { Copy the data to the destination. }
+                    Move(Temp26(Addr18)^[Word(Longint(Value31 * Idx8) + Dispatch34)], Temp26(
+Addr18)^[Word(Num44 + Longint(Idx8) * Dispatch35)], Value32);
+                    Move(Temp26(Addr18)^[Word(Longint(Value31 * Idx8) + Dispatch34)], Temp26(
+Addr18)^[Word(Value32 + (Num44 + Longint(Idx8) * Dispatch35))], Value32);
+                    Inc(Dispatch34, Value32);
+                    Inc(Num44, Value32 shl 1);
                   end;
                 end;
-                Val16 := Val83;
-                Val17 := Val17 shl 1;
+                Value31 := Value64;
+                Value33 := Value33 shl 1;
               end;
             end;
-            Val15 := 1;
+            Value37 := 1;
             ApFaxReadBlock := 1;
           end;
         end;
-        close(Temp32);
-        if ioresult=0 then begin
+        Close(Temp101);                                               { Release the file handle. }
+        if IOResult = 0 then
+        begin
         end;
       end;
     end;
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax4(Arg: pointer; Arg2: byte);
+
+{$F+}
+procedure RunApFax4(Arg: Pointer; Arg2: Byte);
 var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Total59: longint absolute Buf319;
-  Num90: word absolute Buf319;
-  Buf320: array[1..512] of byte;
-  Buf321: array[1..2] of byte absolute Buf320;
-  Val84: byte absolute Buf320;
-  Buf322: array[1..2] of byte;
-  Num91: word absolute Buf322;
-  Buf323: array[1..2] of byte;
-  Num92: word absolute Buf323;
-  { Return the fax scan line. }
-  function GetApFax6(Num73: word; Num74: word): byte;
+  Temp89: Word;
+  Num42: Word;
+  Temp99: Integer;
+  Temp102: TByteArray512;
+  Temp103: TByteArray1;
+  Temp104: TByteArray1;
+  Num45: Word;
+  Value65: Byte absolute Temp102;
+  Num46: Word absolute Temp99;
+  Total27: Longint absolute Temp99;
+  Num47: Word absolute Temp104;
+  Temp105: Temp2 absolute Temp103;
+  {$F+}
+  function GetApFax6(InnerArg3: Word; InnerArg2: Word): Byte;
   var
-    Buf324: array[1..3] of byte;
-    Num93: word absolute Buf324;
-    Buf325: array[1..2] of byte;
-    Num94: word absolute Buf325;
+    Num48: TByteArray3;
+    Temp106: Word;
+    Temp107: TByteArray4;
+    Num49: Word absolute Num48;
   begin
-    with PFields17(Arg)^ do begin
-      with PFields18(Addr2)^ do begin
-        Num93 := (((Num73 - 1) * Num17) + ((Num74 - 1) div 8)) + 1;
-        Num94 := Num74 mod 8;
-        if Num94=0 then begin
-          Num94 := 8;
+    with PFields(PPointer(Arg)^)^ do
+    begin
+      Num49 := (InnerArg3 - 1) * Num2 + (InnerArg2 - 1) shr 3 + 1;
+      Temp106 := InnerArg2 mod 8;
+      if Temp106 = 0 then
+      begin
+        Temp106 := 8;
+      end;
+      GetApFax6 := Ord(Temp46(Addr6)^[Num49] and Temp83[Temp106] =
+Temp83[Temp106]);
+    end;
+  end;
+
+  {$F+}
+  procedure ApFaxClearBuffer2(InnerArg2: Longint);
+  var
+    Num50: Word;
+    Num48: Word;
+    Temp108: Temp4 absolute InnerArg2;
+    Num51: Word absolute InnerArg2;
+  begin
+    with PFields(Arg)^ do
+    begin
+      with PFields3(Addr5)^ do
+      begin
+        Num50 := (Temp108.v - 1) * 3 + (Num51 - 1) shr 3 + 1;
+        Num48 := Num51 mod 8;
+        if Num48 = 0 then
+        begin
+          Num48 := 8;
         end;
-        GetApFax6 := byte(((POctetAt0(Total18)^[Num93]) and FaxBufBuffer[Num94])=FaxBufBuffer[Num94]);
+        Temp105[Num50] := Temp105[Num50] or Temp83[Num48];
       end;
     end;
   end;
-  { Initialise the work area. }
-  procedure ApFaxClearBuffer2(Num73: longint);
-  var
-    Buf326: array[1..2] of byte;
-    Num95: word absolute Buf326;
-    Buf324: array[1..2] of byte;
-    Num93: word absolute Buf324;
-    Arg8: array[1..4] of byte;
-  begin
-    with PFields19(PPointerAt0(longint(Arg))^)^ do begin
-      Num95 := ((((TWordView2(Num73).v) - 1) * 3) + (((TWordView(Num73).v) - 1) div 8)) + 1;
-      Num93 := (TWordView(Num73).v) mod 8;
-      if Num93=0 then begin
-        Num93 := 8;
-      end;
-      Buf321[Num95] := Buf321[Num95] or FaxBufBuffer[Num93];
-    end;
-  end;
+
 begin
-  with PFields20(Arg)^ do begin
-    with PFields21(Addr4)^ do begin
-      fillchar(Val84, 512, 0);
-      with PFields22(@Val20)^ do begin
-        for Num89 := 1 to Num18 do begin
-          for Num90 := 1 to 20 do begin
-            if GetApFax6(Num89, Buf230[Num90])<>0 then begin
-              ApFaxClearBuffer2(Total59);
+  with PFields(Arg)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      FillChar(Value65, 512, 0);                                      { Initialise the work area. }
+      with Temp31 do
+      begin
+        for Num42 := 1 to Num17 do
+        begin
+          for Temp99 := 1 to 20 do
+          begin
+            if GetApFax6(Num42, Temp32[Num46]) <> 0 then
+            begin
+              ApFaxClearBuffer2(Total27);
             end;
           end;
         end;
-        if Val21<>0 then begin
-          Num92 := 96;
-        end else begin
-          Num92 := 48;
+        if Value40 <> 0 then
+        begin
+          Num45 := 96;
+        end
+        else
+        begin
+          Num45 := 48;
         end;
-        Num89 := 0;
-        for Num91 := 1 to FaxBuf2Buffer[Temp7] do begin
-          Num71 := Buf234[Num91];
-          POctetAt02(Total19)^[(Arg2 * Num92) + Num89] := Buf321[Num71 + 1];
-          POctetAt02(Total19)^[((Arg2 * Num92) + Num89) + 1] := Buf321[Num71 + 2];
-          POctetAt02(Total19)^[((Arg2 * Num92) + Num89) + 2] := Buf321[Num71 + 3];
-          inc(Num89, 3);
+        Num42 := 0;
+        for Num47 := 1 to Temp84[Temp30] do
+        begin
+          Temp89 := Temp33[Num47];
+          Temp26(Addr18)^[Arg2 * Num45 + Num42] := Temp105[Temp89 + 1];
+          Temp26(Addr18)^[Arg2 * Num45 + Num42 + 1] := Temp105[Temp89 + 2];
+          Temp26(Addr18)^[Arg2 * Num45 + Num42 + 2] := Temp105[Temp89 + 3];
+          Inc(Num42, 3);
         end;
       end;
     end;
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax5(Arg: pointer; Arg2: byte);
+
+{$F+}
+procedure RunApFax5(Arg: Pointer; Arg2: Byte);
 var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Num96: word absolute Buf302;
-  Buf303: array[1..2] of byte;
-  Num77: word absolute Buf303;
-  Buf304: array[1..2] of byte;
-  Num78: word absolute Buf304;
-  Buf305: array[1..2] of byte;
-  Total60: longint absolute Buf305;
-  Num79: word absolute Buf305;
-  { Set the fax scan line. }
-  procedure SetApFax6(Num73: word);
+  Temp89: Word;
+  Num42: Word;
+  Temp99: Word;
+  Num39: Word;
+  Num52: Word;
+  Total28: Word;
+  Num53: Word;
+  Num54: TByteArray4;
+  vEl: Longint absolute Num53;
+  {$F+}
+  procedure SetApFax6(InnerArg2: Word);
   begin
-    with PFields23(Arg)^ do begin
-      with PFields24(Addr2)^ do begin
-        Num71 := (Num73 div 8) + 1;
-        Num89 := (Num73 mod 8) + 1;
-        if Num71<=1024 then begin
-          POctetAt0(Total18)^[Num71] := (POctetAt0(Total18)^[Num71]) or FaxBufBuffer[Num89];
+    with PFields(Arg)^ do
+    begin
+      with PFields2(Addr5)^ do
+      begin
+        Temp89 := InnerArg2 shr 3 + 1;
+        Num42 := InnerArg2 mod 8 + 1;
+        if Temp89 <= 1024 then
+        begin
+          Temp46(Addr19)^[Temp89] := Temp46(Addr19)^[Temp89] or Temp83[Num42];
         end;
       end;
     end;
   end;
-  { Initialise the work area. }
-  function ApFaxClearBuffer3(Num73: longint): byte;
+
+  {$F+}
+  function ApFaxClearBuffer3(InnerArg2: Longint): Byte;
+  var
+    Temp106: TByteArray5;
+    Temp108: Temp4 absolute InnerArg2;
+    Num51: Word absolute InnerArg2;
   begin
-    with PFields25(Arg)^ do begin
-      with PFields26(Addr5)^ do begin
-        with PFields27(@Val23)^ do begin
-          TWordView2(Num73).v := (TWordView2(Num73).v) - Idx;
-          TWordView(Num73).v := ((TWordView(Num73).v) - Idx2) - 1;
-        end;
-        Num71 := ((((TWordView2(Num73).v) - 1) * Num90) + ((TWordView(Num73).v) div 8)) + 1;
-        Num89 := ((TWordView(Num73).v) mod 8) + 1;
-        if Num71<=1024 then begin
-          ApFaxClearBuffer3 := byte(((POctetAt0(Total20)^[Num71]) and FaxBufBuffer[Num89])=FaxBufBuffer[Num89]);
-        end else begin
-          ApFaxClearBuffer3 := 0;
-        end;
+    with PFields(PPointer(Arg)^)^ do
+    begin
+      with Temp12 do
+      begin
+        Temp108.v := Word(Longint(Temp108.v) - QC);
+        Num51 := Word(Longint(Num51) - QB - 1);
+      end;
+      Temp89 := (Temp108.v - 1) * Temp99 + Num51 shr 3 + 1;
+      Num42 := Num51 mod 8 + 1;
+      if Temp89 <= 1024 then
+      begin
+        ApFaxClearBuffer3 := Ord(Temp46(Addr7)^[Temp89] and Temp83[Num42] =
+Temp83[Num42]);
+      end
+      else
+      begin
+        ApFaxClearBuffer3 := 0;
       end;
     end;
   end;
+
 begin
-  with PFields28(Arg)^ do begin
-    with PFields29(Addr6)^ do begin
-      with PFields30(@Val24)^ do begin
-        with PFields31(@Val25)^ do begin
-          Num19 := Num21 - Num19;
-          Num90 := (Num20 + 7) shr 3;
-          Num96 := (Num22 + 7) and 248;
-          fillchar(Addr7^, 2048, 0);
-          for Num77 := 1 to word(Num96 * Idx7) do begin
-            Num78 := (Num77 div Num96) + 1;
-            Num79 := (Num77 mod Num96) + 1;
-            if (Num78>Idx3) and (Num78<=(Idx4 + Idx3)) and (Num79>Idx5) and (Num79<=(Idx6 + Idx5)) and (
-ApFaxClearBuffer3(Total60)<>0) then begin
-              SetApFax6(Num77);
-            end;
+  with PFields(PPointer(Arg)^)^ do
+  begin
+    with Temp14 do
+    begin
+      with Temp13 do
+      begin
+        QG := QD - QG;
+        Temp99 := (QI + 7) shr 3;
+        Num39 := (QE + 7) and 248;
+        FillChar(PByte(Addr6)^, 2048, 0);                             { Initialise the work area. }
+        for Num52 := 1 to Word(Longint(Num39) * QF) do
+        begin
+          Total28 := Num52 div Num39 + 1;
+          Num53 := Num52 mod Num39 + 1;
+          if (Longint(Total28)>QC) and (Longint(Total28)<=QJ + QC) and (Longint(
+Num53)>QB) and (Longint(Num53)<=QH + QB) and (ApFaxClearBuffer3(vEl) <> 0) then
+          begin
+            SetApFax6(Num52);
           end;
         end;
       end;
     end;
   end;
 end;
-{ Read the next block. }
-function ApFaxReadBlock2(Arg: pointer): longint;
+
+{$F+}
+function ApFaxReadBlock2(Arg2: Pointer): Longint;
 var
-  Buf302: array[1..4] of byte;
-  Total58: longint absolute Buf302;
-  Buf303: array[1..2] of byte;
-  Val85: byte absolute Buf303;
-  Idx16: integer absolute Buf303;
-  Num77: word absolute Buf303;
-  Buf307: array[1..8] of byte;
-  Buf327: array[0..1] of byte absolute Buf307;
-  Val86: byte absolute Buf307;
-  Temp33: string absolute Buf307;
-  Val87: byte;
-  Val88: byte absolute Val87;
+  Num39: Longint;
+  Num52: Word;
+  Num54: TStr7;
+  Value66: Byte;
+  Dispatch4: TByteArray1;
+  Temp109: Temp2 absolute Num54;
+  Value67: Byte absolute Num54;
+  vAb: Byte absolute Num52;
+  vAi: Integer absolute Num52;
 begin
-  with PFields32(Arg)^ do begin
-    with PFields33(Addr2)^ do begin
-      Num77 := 1;
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      Num52 := 1;
       repeat
-        blockread(Temp8, Val88, 1);
-        Buf327[Num77] := Val88;
-        inc(Num77);
-      until (Val88<48) or (Val88>57);
-      Num77 := Num77 - 2;
-      Val86 := Val85;
-      val(Temp33, Total58, Idx16);
-      ApFaxReadBlock2 := Total58;
+        BlockRead(Temp34, Value66, 1);                                { Read the next block. }
+        Temp109[Num52] := Value66;
+        Inc(Num52);
+      until (Value66 < 48) or (Value66 > 57);
     end;
   end;
+  Num52 := Num52 - 2;
+  Value67 := vAb;
+  Val(Num54, Num39, vAi);
+  ApFaxReadBlock2 := Num39;
 end;
-{ Read the next block. }
-function ApFaxReadBlock3(Arg: pointer): byte;
+
+{$F+}
+function ApFaxReadBlock3(Arg2: Pointer): Byte;
 var
-  Buf318: array[1..3] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf328: array[1..2] of byte;
-  Val89: byte;
-  Val90: byte absolute Val89;
-  Buf303: byte;
-  Val85: byte absolute Buf303;
-  Temp34: string absolute Buf303;
+  Num42: TByteArray3;
+  Temp99: Word;
+  Num39: TByteArray2;
+  Value68: Byte;
+  Num52: Byte;
+  vAstr: String absolute Num52;
+  Num55: Word absolute Num42;
 begin
-  with PFields34(Arg)^ do begin
-    with PFields35(Addr2)^ do begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
       ApFaxReadBlock3 := 0;
-      blockread(Temp8, Val90, 3, Num90);
-      Val85 := 3;
-      if Temp34<>#27')s' then begin
-        exit;
+      BlockRead(Temp34, Value68, 3, Temp99);                          { Read the next block. }
+      Num52 := 3;
+      if vAstr<>#27')s' then
+      begin
+        Exit;
       end;
-      Num89 := ApFaxReadBlock2(Arg);
-      blockread(Temp8, Val26, 14, Num90);
-      if (Num90<>14) or (ioresult<>0) then begin
-      end else begin
-        seek(Temp8, (Num89 - 14) + filepos(Temp8));
-        if ioresult<>0 then begin
-          exit;
-        end;
-        ApFaxReadBlock3 := 1;
+      Num55 := Word(ApFaxReadBlock2(Arg2));
+      BlockRead(Temp34, Value41, 14, Temp99);
+      if (Temp99 <> 14) or (IOResult <> 0) then
+      begin
+        Exit;
       end;
+      Seek(Temp34, Num55 - 14 + FilePos(Temp34));                     { Position the file before the next transfer. }
     end;
   end;
+  if IOResult <> 0 then
+  begin
+    Exit;
+  end;
+  ApFaxReadBlock3 := 1;
 end;
-{ Read the next block. }
-function ApFaxReadBlock4(Arg: pointer): byte;
+
+{$F+}
+function ApFaxReadBlock4(Arg2: Pointer): Byte;
 var
-  Buf328: byte;
-  Buf329: array[1..2] of byte;
-  Val91: byte;
-  Val92: byte absolute Val91;
-  Buf319: byte;
-  Val93: byte absolute Buf319;
-  Temp35: string absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Num96: word absolute Buf302;
-  Arg8: array[1..8] of byte;
+  Num42: TByteArray3;
+  Value69: Byte;
+  Temp99: Byte;
+  Num39: Word;
+  Dispatch3: TByteArray8;
+  TextBuf6: String absolute Temp99;
 begin
-  blockread(PField4(PLongAt0(longint(Arg))^)^.v, Val92, 3, Num96);
-  Val93 := 3;
-  if Temp35=#27'*c' then begin
-    ApFaxReadBlock4 := word(ApFaxReadBlock2(Arg));
-  end else begin
+  BlockRead(Temp48(PPointer(Arg2)^)^.v, Value69, 3, Num39);           { Read the next block. }
+  Temp99 := 3;
+  if TextBuf6=#27'*c' then
+  begin
+    ApFaxReadBlock4 := Byte(ApFaxReadBlock2(Arg2));
+  end
+  else
+  begin
     ApFaxReadBlock4 := 0;
   end;
 end;
-{ Read the next block. }
-function ApFaxReadBlock5(Arg: pointer): byte;
+
+{$F+}
+function ApFaxReadBlock5(Arg2: Pointer): Byte;
 var
-  Buf318: array[1..3] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf328: array[1..2] of byte;
-  Val89: byte;
-  Val90: byte absolute Val89;
-  Buf303: byte;
-  Val85: byte absolute Buf303;
-  Temp34: string absolute Buf303;
+  Num42: TByteArray3;
+  Temp99: Word;
+  Num39: TByteArray2;
+  Value68: Byte;
+  Num52: Byte;
+  Num53: TByteArray4;
+  vAstr: String absolute Num52;
+  Num55: Word absolute Num42;
 begin
-  with PFields36(Arg)^ do begin
-    with PFields37(Addr2)^ do begin
-      blockread(Temp8, Val90, 3, Num90);
-      Val85 := 3;
-      if Temp34=#27'(s' then begin
-        Num89 := ApFaxReadBlock2(Arg);
-        blockread(Temp8, Val27, 16, Num90);
-        Num23 := Num89 - 16;
-        ApFaxReadBlock5 := byte((Num90=16) and (ioresult=0));
-      end else begin
-        ApFaxReadBlock5 := 0;
-      end;
+  with PFields(PPointer(Arg2)^)^ do
+  begin
+    BlockRead(Temp15, Value68, 3, Temp99);                            { Read the next block. }
+    Num52 := 3;
+    if vAstr=#27'(s' then
+    begin
+      Num55 := Word(ApFaxReadBlock2(Arg2));
+      BlockRead(Temp15, Value10, 16, Temp99);
+      Num3 := Num55 - 16;
+      ApFaxReadBlock5 := Ord((Temp99 = 16) and (IOResult = 0));
+    end
+    else
+    begin
+      ApFaxReadBlock5 := 0;
     end;
   end;
 end;
-{ Call the fax scan line. }
-function RunApFax6(Arg: pointer; Arg2: TStr79; Arg3: byte): byte;
+
+{$F+}
+function RunApFax6(Arg5: Pointer; Arg: TStr79; Arg2: Byte): Byte;
 var
-  Buf330: array[1..2] of byte;
-  Num97: word absolute Buf330;
-  Buf331: array[1..2] of byte;
-  Num98: word absolute Buf331;
-  Buf332: array[1..2] of byte;
-  Num99: word absolute Buf332;
-  Buf333: array[1..6] of byte;
-  Temp36: real absolute Buf333;
-  { Read the next block. }
-  procedure ApFaxReadBlock6;
+  Dispatch20: Word;
+  Num56: Word;
+  Dispatch21: Word;
+  Temp110: Real;
+  Idx9: Integer absolute Dispatch21;
+  Temp111: Shortint absolute Arg2;
+  {$F+}
+  procedure ApFaxCloseClose8;
+  var
+    Num48: TByteArray4;
   begin
-    with PFields38(Arg)^ do begin
-      with PFields39(Addr2)^ do begin
-        close(Temp8);
-        if ioresult<>0 then begin
-        end;
-        ReleaseMem(Val28, 1024);
-        ReleaseMem(Val29, 2048);
+    with PFields(PPointer(Arg5)^)^ do
+    begin
+      Close(Temp15);                                                  { Release the file handle. }
+      if IOResult <> 0 then
+      begin
       end;
+      UpdateAsynPr11(Value12, 1024);
+      UpdateAsynPr11(Value13, 2048);
     end;
   end;
+
 begin
-  with PFields40(Arg)^ do begin
-    with PFields41(Addr5)^ do begin
+  with PFields(Arg5)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
       RunApFax6 := 0;
-      Val30 := Arg3;
-      assign(Temp9, Arg2);
-      reset(Temp9, 1);
-      Num97 := ioresult;
-      if Num97<>0 then begin
-        SetPortStatus(Num97);
-      end else begin
-        Total20 := 0;
-        Total21 := 0;
-        if (TryGetMem(Val31, 1024)=0) or (TryGetMem(Val32, 2048)=0) then begin
-          ApFaxReadBlock6;
-          SetPortStatus(8);
-        end else begin
-          SetPortStatus(9971);
-          if ApFaxReadBlock3(Arg)=0 then begin
-            ApFaxReadBlock6;
-          end else begin
-            with PFields42(@Val33)^ do begin
-              Num26 := swap(Num26);
-              Num27 := swap(Num27);
-              Num28 := swap(Num28);
-              if (Val39<>0) or (Val40<>0) or ((((Idx + 7) shr 3) * Idx8)>2048) then begin
-                ApFaxReadBlock6;
-              end else begin
-                fillchar(Addr8^, FaxNum6, 0);
-                with PFields43(@Val33)^ do begin
-                  Num24 := (Num29 + 7) shr 3;
-                  Temp36 := Idx9/20.0;
-                  for Num99 := 1 to 20 do begin
-                    Buf258[Num99] := round(Num99*Temp36);
+      Value40 := Arg2;
+      Value39 := FileMode;
+      FileMode := 64;
+      Assign(Temp34, Arg);                                            { Associate the file with its DOS name. }
+      Reset(Temp34, 1);
+      FileMode := Value39;
+      Dispatch20 := IOResult;
+      if Dispatch20 <> 0 then
+      begin
+        UpdateAsynPro9(Dispatch20);
+      end
+      else
+      begin
+        Addr20 := nil;
+        Addr19 := nil;
+        if (GetAsynPr11(Value43, 1024) = 0) or (GetAsynPr11(Value44, 2048) = 0) then
+        begin
+          ApFaxCloseClose8;
+          UpdateAsynPro9(8);
+        end
+        else
+        begin
+          UpdateAsynPro9(9971);
+          if ApFaxReadBlock3(Arg5) = 0 then
+          begin
+            ApFaxCloseClose8;
+          end
+          else
+          begin
+            with Temp35 do
+            begin
+              QD := Swap(QD);
+              QE := Swap(QE);
+              Num10 := Swap(Num10);
+              if (Value32 <> 0) or (Value34 <> 0) or ((Idx3 + 7) shr 3 * QF > 2048) then
+              begin
+                ApFaxCloseClose8;
+              end
+              else
+              begin
+                FillChar(PByte(Addr18)^, FaxArea8, 0);                { Initialise the work area. }
+                with Temp36 do
+                begin
+                  Num18 := (Num11 + 7) shr 3;
+                  Temp110 := (Idx4)/20.0;
+                  for Idx9 := 1 to 20 do
+                  begin
+                    Temp32[Dispatch21] := Word(Round((Dispatch21) * Temp110));
                   end;
-                  if Arg3<>0 then begin
-                    Temp36 := Idx10/32.0;
-                  end else begin
-                    Temp36 := Idx10/16.0;
+                  if Arg2 <> 0 then
+                  begin
+                    Temp110 := (Idx5)/32.0;
+                  end
+                  else
+                  begin
+                    Temp110 := (Idx5)/16.0;
                   end;
-                  for Num99 := 1 to FaxBuf2Buffer[shortint(Arg3)] do begin
-                    Buf260[Num99] := (round((Num99 - 1)*Temp36)) * 3;
+                  for Dispatch21 := 1 to Temp84[Temp111] do
+                  begin
+                    Temp33[Dispatch21] := Word(Round((Dispatch21 - 1) * Temp110) * 3);
                   end;
                 end;
-                  repeat
-                    Val34 := ApFaxReadBlock4(Arg);
-                    if Val34<>0 then begin
-                      if ApFaxReadBlock5(Arg)=0 then begin
-                        ApFaxReadBlock6;
-                        exit;
+                repeat
+                  Value42 := ApFaxReadBlock4(Arg5);
+                  if Value42 <> 0 then
+                  begin
+                    if ApFaxReadBlock5(Arg5) = 0 then
+                    begin
+                      ApFaxCloseClose8;
+                      Exit;
+                    end;
+                    with Temp37 do
+                    begin
+                      if Value46 = 0 then
+                      begin
+                        Num13 := Swap(Num13);
+                        Num14 := Swap(Num14);
+                        Num12 := Swap(Num12);
+                        Num11 := Swap(Num11);
                       end;
-                      with PFields44(@Val23)^ do begin
-                        if Val35=0 then begin
-                          Num30 := swap(Num30);
-                          Num31 := swap(Num31);
-                          Num32 := swap(Num32);
-                          Num33 := swap(Num33);
-                        end;
-                        if Val41>1 then begin
-                          ApFaxReadBlock6;
-                          exit;
-                        end;
-                        if Num25>1024 then begin
-                          Num25 := 1024;
-                        end;
-                        blockread(Temp9, Addr9^, Num25, Num98);         { Read the next block. }
-                        Num97 := ioresult;
-                        if Num98<>Num25 then begin
-                          Num97 := 100;
-                        end;
-                        if Num97<>0 then begin
-                          ApFaxReadBlock6;
-                          SetPortStatus(Num97);
-                          exit;
-                        end;
-                        SetPortStatus(9972);
-                        if GetApFax5(Arg, 0, 0)<>0 then begin
-                          ApFaxReadBlock6;
-                          SetPortStatus(2926);
-                          exit;
-                        end;
-                        RunApFax5(Arg, Val34);
-                        RunApFax4(Arg, Val34);
+                      if Value35 > 1 then
+                      begin
+                        ApFaxCloseClose8;
+                        Exit;
                       end;
                     end;
-                  until (byte(eof(Temp9)))<>0;
-                  ApFaxReadBlock6;
-                  SetPortStatus(0);
-                  RunApFax6 := 1;
-                  Val36 := 1;
-                  Total22 := FaxTotal2;
-                  if Arg3<>0 then begin
-                    Val37 := 32;
-                    Val38 := 96;
+                    if Num19 > 1024 then
+                    begin
+                      Num19 := 1024;
+                    end;
+                    { Read the next block. }
+                    BlockRead(Temp34, PByte(Addr20)^, Num19, Num56);
+                    Dispatch20 := IOResult;
+                    if Num56 <> Num19 then
+                    begin
+                      Dispatch20 := 100;
+                    end;
+                    if Dispatch20 <> 0 then
+                    begin
+                      ApFaxCloseClose8;
+                      UpdateAsynPro9(Dispatch20);
+                      Exit;
+                    end;
+                    UpdateAsynPro9(9972);
+                    if GetApFax5(Arg5, 0, 0) <> 0 then
+                    begin
+                      ApFaxCloseClose8;
+                      UpdateAsynPro9(2926);
+                      Exit;
+                    end;
+                    RunApFax5(Arg5, Value42);
+                    RunApFax4(Arg5, Value42);
                   end;
+                until Byte(Eof(Temp34)) <> 0;                         { Check for the end of the file. }
+                ApFaxCloseClose8;
+                UpdateAsynPro9(0);
+                RunApFax6 := 1;
+                Value37 := 1;
+                Total19 := FaxArea10;
+                if Arg2 <> 0 then
+                begin
+                  Value45 := 32;
+                  Value38 := 96;
+                end;
               end;
             end;
           end;
@@ -1383,433 +1369,491 @@ begin
     end;
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax7(Arg: pointer; Arg2: word);
+
+{$F+}
+procedure ApFaxUpdateApFax59(Arg: Pointer; Arg2: Word);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  with PFields45(PPointerAt0(longint(Arg))^)^ do begin
-    Num11 := Arg2;
+  with PFields(PPointer(Arg)^)^ do
+  begin
+    QZ := Arg2;
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax8(Arg: pointer; Arg2: byte);
+
+{$F+}
+procedure ApFaxUpdateApFax60(Arg: Pointer; Arg2: Byte);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  with PFields46(PPointerAt0(longint(Arg))^)^ do begin
-    Val12 := Arg2;
+  with PFields(PPointer(Arg)^)^ do
+  begin
+    QT := Arg2;
   end;
 end;
-{ Copy the data to the destination. }
-procedure ApFaxCopyData2(Arg: pointer);
+
+{$F+}
+procedure ApFaxClearApFax13(Arg2: Pointer);
+var
+  Num42: TByteArray4;
 begin
-  with PFields47(Arg)^ do begin
-    with PFields48(Addr2)^ do begin
-      fillchar(Val42, 64, 0);
-      move(FaxSignature, Val42, 6);
-      Total23 := 64;
-      fillchar(Val43, 16, 0);
+  with PFields(PPointer(Arg2)^)^ do
+  begin
+    FillChar(Value5, 64, 0);                                          { Initialise the work area. }
+    Move(FaxSignatureValue, Value5, 6);
+    Total := 64;
+    FillChar(Value6, 16, 0);
+  end;
+end;
+
+{$F+}
+function ApFaxWriteBlock(Arg3: Pointer; Arg2: TStr79): Word;
+var
+  Dispatch20: Word;
+  Num56: Word;
+  Num57: TByteArray4;
+begin
+  with PFields(PPointer(Arg3)^)^ do
+  begin
+    if Value7 = 0 then
+    begin
+      Arg2 := StriHelpGetStriHelp12(Arg2);
+      Temp17 := StriHelpGetStriHelp8(StriHelpGetStriHelp7(Arg2))+ApFaxGetApFax23(StriHelpGetStriHelp5(Arg2), FileArea53);
+    end
+    else
+    begin
+      Arg2 := StriHelpGetStriHelp5(Arg2);
+      Temp17 := StriHelpGetStriHelp8(TextBuf)+ApFaxGetApFax23(StriHelpGetStriHelp12(Arg2), FileArea53);
+    end;
+    Assign(Temp16, TextBuf2);                                         { Associate the file with its DOS name. }
+    Rewrite(Temp16, 1);
+    Dispatch20 := IOResult;
+    if Dispatch20 = 0 then
+    begin
+      BlockWrite(Temp16, Value5, 64, Num56);
+      Dispatch20 := IOResult;
+      if (Dispatch20 = 0) and (Num56 <> 64) then
+      begin
+        Dispatch20 := 160;
+      end;
     end;
   end;
+  ApFaxWriteBlock := Dispatch20;
 end;
-{ Write the buffered data. }
-function ApFaxWriteBlock(Arg: pointer; Arg2: TStr79): word;
+
+{$F+}
+function ApFaxWriteBlock2(Arg2: Pointer): Word;
 var
-  Buf330: array[1..2] of byte;
-  Num97: word absolute Buf330;
-  Buf331: array[1..2] of byte;
-  Num98: word absolute Buf331;
+  Num42: Word;
+  Num39: Longint;
+  Num52: Word;
+  Num53: TByteArray4;
 begin
-  with PFields49(Arg)^ do begin
-    with PFields50(Addr2)^ do begin
-      if Val44=0 then begin
-        Arg2 := UpperText(Arg2);
-        Temp10 := GetStrCase(StrCaseCopyText5(Arg2))+RunApFax3(StrCaseCopyText3(Arg2), FaxRArea);
-      end else begin
-        Arg2 := StrCaseCopyText3(Arg2);
-        Temp10 := GetStrCase(Temp11)+RunApFax3(UpperText(Arg2), FaxRArea);
-      end;
-      assign(Temp12, Temp13);
-      rewrite(Temp12, 1);
-      Num97 := ioresult;
-      if Num97=0 then begin
-        blockwrite(Temp12, Val42, 64, Num98);
-        Num97 := ioresult;
-        if (Num97=0) and (Num98<>64) then begin
-          Num97 := 160;
+  with PFields(PPointer(Arg2)^)^ do
+  begin
+    with Temp18 do
+    begin
+      QL := TextBuf3;
+      QK := ApFaxReadDate;
+    end;
+    Num39 := FilePos(Temp16);                                         { Read the current record number. }
+    Num42 := IOResult;
+    if Num42 <> 0 then
+    begin
+    end
+    else
+    begin
+      Seek(Temp16, 0);
+      Num42 := IOResult;
+      if Num42 <> 0 then
+      begin
+      end
+      else
+      begin
+        BlockWrite(Temp16, Value5, 64, Num52);                        { Write the buffered data. }
+        Num42 := IOResult;
+        if (Num42 = 0) and (Num52 <> 64) then
+        begin
+          Num42 := 160;
+        end;
+        if Num42 <> 0 then
+        begin
+        end
+        else
+        begin
+          Seek(Temp16, Num39);                                        { Position the file before the next transfer. }
+          Num42 := IOResult;
         end;
       end;
-      ApFaxWriteBlock := Num97;
     end;
   end;
+  ApFaxWriteBlock2 := Num42;
 end;
-{ Write the buffered data. }
-function ApFaxWriteBlock2(Arg: pointer): word;
+
+{$F+}
+function ApFaxReadBlock7(Arg: Pointer; Arg2: Word): Word;
 var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf302: array[1..4] of byte;
-  Total58: longint absolute Buf302;
-  Buf303: array[1..2] of byte;
-  Num77: word absolute Buf303; label Branch;
+  Num42: Word;
+  Temp99: Integer;
+  Num52: Longint;
+  Addr27: TByteArray16;
+  Temp112: TByteArray4;
+  Value70: Byte absolute Addr27;
+  Total29: Longint absolute Addr27;
+  Idx10: Integer absolute Arg2;
 begin
-  with PFields51(Arg)^ do begin
-    with PFields52(Addr2)^ do begin
-      with PFields53(@Val42)^ do begin
-        Temp15 := Temp14;
-        Total24 := ApFaxReadDate;
-        Total58 := filepos(Temp12);
-        Num89 := ioresult;
-        if Num89=0 then begin
-          seek(Temp12, 0);
-          Num89 := ioresult;
-          if Num89<>0 then begin
-            goto Branch;
+  with PFields(PPointer(Arg)^)^ do
+  begin
+    if (Arg2 < 1) or (Arg2 > Num4) then
+    begin
+      ApFaxReadBlock7 := 65535;
+    end
+    else
+    begin
+      Num52 := Total;
+      Seek(Temp16, Num52);                                            { Position the file before the next transfer. }
+      Num42 := IOResult;
+      if (Num42 <> 0) or (Arg2 = 1) then
+      begin
+      end
+      else
+      begin
+        for Temp99 := 1 to Idx10 - 1 do
+        begin
+          BlockRead(Temp16, Value70, 16);
+          Num42 := IOResult;                                          { Check the file operation. }
+          if Num42 <> 0 then
+          begin
+            Break;
           end;
-          blockwrite(Temp12, Val42, 64, Num77);
-          Num89 := ioresult;
-          if (Num89=0) and (Num77<>64) then begin
-            Num89 := 160;
-          end;
-          if Num89<>0 then begin
-            goto Branch;
-          end;
-          seek(Temp12, Total58);
-          Num89 := ioresult;
-        end;
-        Branch: ;
-        ApFaxWriteBlock2 := Num89;
-      end;
-    end;
-  end;
-end;
-{ Read the next block. }
-function ApFaxReadBlock7(Arg: pointer; Arg2: word): word;
-var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Idx17: integer absolute Buf319;
-  Buf303: array[1..4] of byte;
-  Total61: longint absolute Buf303;
-  Buf334: array[1..16] of byte;
-  Val94: byte absolute Buf334;
-  Total62: longint absolute Buf334;
-begin
-  with PFields54(Arg)^ do begin
-    with PFields55(Addr2)^ do begin
-      if (Arg2<1) or (Arg2>Num34) then begin
-        ApFaxReadBlock7 := 65535;
-      end else begin
-        Total61 := Total23;
-        seek(Temp12, Total61);
-        Num89 := ioresult;
-        if (Num89<>0) or (Arg2=1) then begin
-        end else begin
-          for Idx17 := 1 to integer(Arg2) - 1 do begin
-            blockread(Temp12, Val94, 16);
-            Num89 := ioresult;
-            if Num89<>0 then begin
-              break;
-            end;
-            inc(Total61, Total62 + 16);
-            seek(Temp12, Total61);
-            Num89 := ioresult;
-            if Num89<>0 then begin
-              break;
-            end;
+          Inc(Num52, Total29 + 16);
+          Seek(Temp16, Num52);
+          Num42 := IOResult;
+          if Num42 <> 0 then
+          begin
+            Break;
           end;
         end;
-        ApFaxReadBlock7 := Num89;
       end;
+      ApFaxReadBlock7 := Num42;
     end;
   end;
 end;
-{ Write the buffered data. }
-function ApFaxWriteBlock3(Arg: pointer; Arg2: word; var Arg3): word;
+
+{$F+}
+function ApFaxWriteBlock3(Arg5: Pointer; Arg3: Word; var Arg2): Word;
 var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf303: array[1..4] of byte;
-  Total61: longint absolute Buf303; label Branch2;
+  Num42: Word;
+  Temp99: Word;
+  Num52: Longint;
+  Num53: TByteArray4;
 begin
-  with PFields56(Arg)^ do begin
-    with PFields57(Addr2)^ do begin
-      Total61 := filepos(Temp12);
-      Num89 := ioresult;
-      if Num89<>0 then begin
-        goto Branch2;
+  with PFields(PPointer(Arg5)^)^ do
+  begin
+    Num52 := FilePos(Temp16);                                         { Read the current record number. }
+    Num42 := IOResult;
+    if Num42 <> 0 then
+    begin
+    end
+    else
+    begin
+      Num42 := ApFaxReadBlock7(Arg5, Arg3);
+      if Num42 <> 0 then
+      begin
+      end
+      else
+      begin
+        BlockWrite(Temp16, Byte(Arg2), 16, Temp99);                   { Write the buffered data. }
+        Num42 := IOResult;
+        if (Num42 = 0) and (Temp99 <> 16) then
+        begin
+          Num42 := 160;
+        end;
+        if Num42 <> 0 then
+        begin
+        end
+        else
+        begin
+          Seek(Temp16, Num52);                                        { Position the file before the next transfer. }
+          Num42 := IOResult;
+        end;
       end;
-      Num89 := ApFaxReadBlock7(Arg, Arg2);
-      if Num89<>0 then begin
-        goto Branch2;
-      end;
-      blockwrite(Temp12, Arg3, 16, Num90);
-      Num89 := ioresult;
-      if (Num89=0) and (Num90<>16) then begin
-        Num89 := 160;
-      end;
-      if Num89<>0 then begin
-        goto Branch2;
-      end;
-      seek(Temp12, Total61);
-      Num89 := ioresult;
-      Branch2: ;
-      ApFaxWriteBlock3 := Num89;
     end;
   end;
+  ApFaxWriteBlock3 := Num42;
 end;
-{ Set the fax scan line. }
-procedure SetApFax9(Arg: pointer; Arg2: word; Arg3: word);
+
+{$F+}
+procedure SetApFax9(Arg3: Pointer; Arg: Word; Arg2: Word);
 var
-  Buf318: array[1..4] of byte;
-  Total63: longint absolute Buf318;
-  Arg8: array[1..4] of byte;
+  Num42: Longint;
+  Value71: Byte absolute Num42;
 begin
-  with PFields58(PPointerAt0(longint(Arg))^)^ do begin
-    Total63 := PLongAt0(longint(Arg))^;
-    asm
-      les di,Total63
-      mov ax,Arg2
-      xor dx,dx
-      mov cx,word ptr es:[di+$A]
-      mov si,cx
-      jcxz @StepB
-    @ShiftLeftA: shl ax,1
-      rcl dx,1
-      loop @ShiftLeftA
-    @StepB: mov bx,word ptr es:[di+8]
-      add si,Arg3
-      mov cx,si
-      shr cx,1
-      shr cx,1
-      shr cx,1
-      add word ptr es:[di+8],cx
-      and si,7
-      mov word ptr es:[di+$A],si
-      les di,dword ptr es:[di+$1E]
-      add di,bx
-      or word ptr es:[di],ax
-      or byte ptr es:[di+2],dl
-    end;
-  end;
-end;
-{ Call the fax scan line. }
-procedure RunApFax7(Arg: longint; Arg2: word; Arg3: byte);
-begin
-  asm
-    mov al,Arg3
-    mov bx,Arg2
-    cmp bx,$40
-    jb @TestBitsB
-    or al,al
-    je @ShiftRightA
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    dec bx
-    mov si,$38C
-    call @ShiftLeftE
-    mov bx,Arg2
-    and bx,$3F
-    mov si,$28C
-    jmp @InvokeD
-  @ShiftRightA: shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    shr bx,1
-    dec bx
-    mov si,$4F8
-    call @ShiftLeftE
-    mov bx,Arg2
-    and bx,$3F
-    mov si,$3F8
-    jmp @InvokeD
-  @TestBitsB: or al,al
-    je @StepC
-    mov si,$28C
-    jmp @InvokeD
-  @StepC: mov si,$3F8
-  @InvokeD: call @ShiftLeftE
-    jmp @DoneF
-  @ShiftLeftE: shl bx,1
-    shl bx,1
-    les di,Arg
-    push es
-    push di
-    push word ptr [bx+si]
-    push word ptr [bx+si+2]
-    call SetApFax9
-    retn
-  @DoneF:
-  end;
-end;
-{ Install the service routine. }
-procedure ApFaxClearBuffer4(Arg: pointer; var Arg2);
-var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Total58: longint absolute Buf302;
-  Addr21: pointer absolute Buf302;
-  Num96: word absolute Buf302;
-  Val89: byte;
-  Val90: byte absolute Val89;
-  Buf303: byte;
-  Val85: byte absolute Buf303;
-  Num77: word absolute Buf303;
-  Val95: byte;
-  Val96: byte absolute Val95;
-  Buf304: byte;
-  Val97: byte absolute Buf304;
-  Buf305: array[1..2] of byte;
-  Num79: word absolute Buf305;
-  Buf306: array[1..2] of byte;
-  Num80: word absolute Buf306;
-  Buf307: array[1..2] of byte;
-  Num81: word absolute Buf307;
-begin
-  with PFields59(Arg)^ do begin
-    with PFields60(Addr2)^ do begin
-      fillchar(Addr10^, Num35 + 1, 0);
-      Num35 := 0;
-      Num36 := 0;
-      SetApFax9(Arg, FaxFlag2Word, FaxNum9);
-      Val97 := Val46;
-      Addr21 := @Arg2;
-      Num89 := Num37;
+  with PFields(Arg3)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      Num42 := PLongint(Arg3)^;
       asm
-        les di,Total58
+        les di,dword ptr Value71
+        mov ax,word ptr Arg
+        xor dx,dx
+        mov cx,word ptr es:[di+$A]
+        mov si,cx
+        jcxz @@Temp113
+      @@Temp114:
+        shl ax,1
+        rcl dx,1
+        loop @@Temp114
+      @@Temp113:
+        mov bx,word ptr es:[di+8]
+        add si,word ptr Arg2
+        mov cx,si
+        shr cx,1
+        shr cx,1
+        shr cx,1
+        add word ptr es:[di+8],cx
+        and si,7
+        mov word ptr es:[di+$A],si
+        les di,dword ptr es:[di+$1E]
+        add di,bx
+        or word ptr es:[di],ax
+        or byte ptr es:[di+2],dl
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+procedure RunApFax7(Arg3: Pointer; Arg: Word; Arg2: Byte); assembler;
+asm
+  mov al,byte ptr Arg2
+  mov bx,word ptr Arg
+  cmp bx,$40
+  jb @@Temp115
+  or al,al
+  je @@Temp116
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  dec bx
+  mov si,$57A
+  call @@Temp117
+  mov bx,word ptr Arg
+  and bx,$3F
+  mov si,$47A
+  jmp @@Temp118
+@@Temp116:
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  shr bx,1
+  dec bx
+  mov si,$6E6
+  call @@Temp117
+  mov bx,word ptr Arg
+  and bx,$3F
+  mov si,$5E6
+  jmp @@Temp118
+@@Temp115:
+  or al,al
+  je @@Temp119
+  mov si,$47A
+  jmp @@Temp118
+@@Temp119:
+  mov si,$5E6
+@@Temp118:
+  call @@Temp117
+  jmp @@Temp120
+@@Temp117:
+  shl bx,1
+  shl bx,1
+  les di,dword ptr Arg3
+  push es
+  push di
+  push word ptr [bx+si]
+  push word ptr [bx+si+2]
+  call SetApFax9
+  retn
+@@Temp120:
+end;
+
+{$F+}
+procedure ApFaxClearBuffer4(Arg3: Pointer; var Arg2);
+var
+  Temp89: Word;
+  Num42: Word;
+  Num39: Pointer;
+  Value68: Byte;
+  Num52: Byte;
+  Value72: Byte;
+  Total28: Byte;
+  Num53: Word;
+  Dispatch3: Word;
+  Num54: Word;
+  Value73: Byte absolute Num39;
+  Value71: Byte absolute Num42;
+  vBbool: Boolean absolute Value72;
+  Value67: Byte absolute Num54;
+  Value74: Byte absolute Dispatch3;
+  vEb: Byte absolute Num53;
+  Value75: Byte absolute Temp89;
+  Total30: Longint absolute Num39;
+begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      FillChar(PByte(Addr21)^, QG + 1, 0);                            { Initialise the work area. }
+      QG := 0;
+      QI := 0;
+      SetApFax9(Arg3, FaxArea13, FaxArea14);
+      Total28 := Value48;
+      Num39 := @Byte(Arg2);
+      Num42 := Num20;
+      asm
+        les di,dword ptr Value73
         xor al,al
-        mov cx,Num89
+        mov cx,word ptr Value71
         shr cx,1
         shr cx,1
         shr cx,1
         cld
         repe scasb
-        mov Val85,1
-        je @DoneA
-        mov Val85,0
-      @DoneA:
       end;
-      if Val85<>0 then begin
-        RunApFax7(longint(Arg), Num89, 1);
-      end else begin
-        Num80 := 1728;
-        Num81 := Num38;
-        if Num81<>0 then begin
-          RunApFax7(longint(Arg), Num38, 1);
-          RunApFax7(longint(Arg), 0, 0);
-          dec(Num80, Num81);
+      Num52 := 1;
+      asm
+        je @@Temp121
+        mov byte ptr Num52,0
+      @@Temp121:
+      end;
+      if Num52 <> 0 then
+      begin
+        RunApFax7(Arg3, Num42, 1);
+      end
+      else
+      begin
+        Dispatch3 := 1728;
+        Num54 := Num21;
+        if Num54 <> 0 then
+        begin
+          RunApFax7(Arg3, Num21, 1);
+          RunApFax7(Arg3, 0, 0);
+          Dec(Dispatch3, Num54);
         end;
-        Num79 := 0;
-        Val90 := POctetAt03(Total58)^;
-        Val96 := byte((Val90 and 128)=0);
-        if Val96<>0 then begin
-          Val85 := 1;
-        end else begin
-          RunApFax7(longint(Arg), 0, 1);
-          Val85 := 0;
+        Num53 := 0;
+        Value68 := PByte(Num39)^;
+        vBbool := Value68 and 128 = 0;
+        if Value72 <> 0 then
+        begin
+          Num52 := 1;
+        end
+        else
+        begin
+          RunApFax7(Arg3, 0, 1);
+          Num52 := 0;
         end;
-        Num71 := 1;
+        Temp89 := 1;
         asm
-          mov dl,Val90
+          mov dl,byte ptr Value68
           mov dh,$40
-          mov bh,Val96
-          mov cx,Num89
-          sub cx,Num81
-        @StepA: mov bl,1
+          mov bh,byte ptr Value72
+          mov cx,word ptr Value71
+          sub cx,word ptr Value67
+        @@Temp122:
+          mov bl,1
           test dl,dh
-          je @StepB
+          je @@Temp123
           dec bl
-        @StepB: mov al,dh
+        @@Temp123:
+          mov al,dh
           shr al,1
-          jne @StepC
-          inc Num96
-          les di,Total58
+          jne @@Temp124
+          inc word ptr Value73
+          les di,dword ptr Value73
           mov dl,byte ptr es:[di]
           mov al,$80
-        @StepC: mov dh,al
+        @@Temp124:
+          mov dh,al
           cmp bh,bl
-          jne @SaveD
+          jne @@Temp125
           cmp cx,1
-          jne @AdvanceF
-          test Val97,1
-          je @SaveD
-          mov ax,Num80
-          sub ax,Num79
-          mov Num71,ax
-          shr Num71,1
-        @SaveD: push bx
+          jne @@Temp126
+          test byte ptr Total28,1
+          je @@Temp125
+          mov ax,word ptr Value74
+          sub ax,word ptr vEb
+          mov word ptr Value75,ax
+          shr word ptr Value75,1
+        @@Temp125:
+          push bx
           push cx
           push dx
-          test Val97,1
-          je @StepE
-          shl Num71,1
-        @StepE: mov ax,Num79
-          add ax,Num71
-          mov Num79,ax
-          les di,Arg
+          test byte ptr Total28,1
+          je @@Temp127
+          shl word ptr Value75,1
+        @@Temp127:
+          mov ax,word ptr vEb
+          add ax,word ptr Value75
+          mov word ptr vEb,ax
+          les di,dword ptr Arg3
           push es
           push di
-          push Num71
-          push Num77
+          push word ptr Value75
+          push word ptr Num52
           call RunApFax7
           pop dx
           pop cx
           pop bx
-          xor Val85,1
-          mov Num71,0
+          xor byte ptr Num52,1
+          mov word ptr Value75,0
           mov bh,bl
-        @AdvanceF: inc Num71
-          loop @StepA
+        @@Temp126:
+          inc word ptr Value75
+          loop @@Temp122
         end;
       end;
     end;
-    Total58 := Total14;
+    Total30 := Total2;
   end;
   asm
-    les di,Total58
+    les di,dword ptr Value73
     mov ax,word ptr es:[di+8]
     add ax,2
     mov word ptr es:[di+8],ax
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax8(var Arg; var Arg2);
+
+{$F+}
+procedure RunApFax8(var Arg3; Arg2: Pointer);
 begin
   asm
-    les di,Arg2
-    add di,FaxNum10
-    mov cx,FaxNum11
-    mov dx,FaxNum12
+    les di,dword ptr Arg2
+    add di,word ptr FaxArea23Value
+    mov cx,word ptr FaxArea24Value
+    mov dx,word ptr FaxArea25Value
     cld
     push ds
-    lds si,Arg
-  @NextCharA: lodsb
+    lds si,dword ptr Arg3
+  @@Temp128:
+    lodsb
     xor ah,ah
     ror ax,cl
     or word ptr es:[di],ax
     mov ax,dx
     cmp ax,8
-    jb @StepB
+    jb @@Temp129
     inc di
     sub dx,8
-    jne @NextCharA
-    jmp @RestoreC
-  @StepB: sub dx,ax
+    jne @@Temp128
+    jmp @@Temp130
+  @@Temp129:
+    sub dx,ax
     add cx,ax
     mov ax,cx
     shr ax,1
@@ -1818,351 +1862,450 @@ begin
     add di,ax
     and cx,7
     or dx,dx
-    jne @NextCharA
-  @RestoreC: pop ds
+    jne @@Temp128
+  @@Temp130:
+    pop ds
     mov si,word ptr Arg2
     sub di,si
-    mov FaxNum10,di
-    mov FaxNum11,cx
+    mov word ptr FaxArea23Value,di
+    mov word ptr FaxArea24Value,cx
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax9(Arg: pointer; Arg2: string; Arg3: byte; var Arg4; var Arg5; Arg6: byte);
+
+{$F+}
+procedure RunApFax9(Arg6: Pointer; Arg7: String; Arg8: Byte; var Arg5; var Arg; Arg2: Byte);
 var
-  Buf301: array[1..2] of byte;
-  Val98: byte absolute Buf301;
-  Idx18: integer absolute Buf301;
-  Buf335: array[1..2] of byte;
-  Idx19: integer absolute Buf335;
-  Buf299: array[1..4] of byte;
-  Num72: word absolute Buf299;
-  Buf336: array[1..2] of byte;
-  Idx20: integer absolute Buf336;
-  Buf337: array[1..2] of byte;
-  Num100: word absolute Buf337;
-  Buf338: array[1..2] of byte;
-  Num101: word absolute Buf338;
-  Buf339: array[1..2] of byte;
-  Num102: word absolute Buf339;
-  { Copy the data to the destination. }
+  Num38: Word;
+  Idx11: Integer;
+  Temp90: TByteArray4;
+  Num58: Word;
+  Num59: Word;
+  Num60: Word;
+  Num61: Word;
+  Idx12: Integer absolute Num58;
+  Idx13: Integer absolute Num38;
+  Value76: Byte absolute Num38;
+  Num62: Word absolute Temp90;
+  Num63: Word absolute Idx11;
+  Value77: Byte absolute Arg7;
+  Temp131: Temp2 absolute Arg7;
+  {$F+}
   procedure ApFaxCopyData3;
   var
-    Buf340: array[1..256] of byte;
-    Buf341: array[0..1] of byte absolute Buf340;
-    Val99: byte absolute Buf340;
-    Temp37: string absolute Buf340;
-    Buf342: array[1..2] of byte;
-    Num103: word absolute Buf342;
+    TextBuf7: String;
+    Num64: Word;
+    Value78: Byte absolute TextBuf7;
+    Temp132: Temp2 absolute TextBuf7;
   begin
-    fillchar(Val99, 256, 32);
-    Val99 := 1;
-    for Num103 := 1 to TOctetView5(Arg2).v do begin
-      if (TOctetView4(Arg2).v[Num103])=9 then begin
+    FillChar(Value78, 256, 32);                                       { Initialise the work area. }
+    Value78 := 1;
+    for Num64 := 1 to Value77 do
+    begin
+      if Temp131[Num64] = 9 then
+      begin
         repeat
-          inc(Val99);
-        until (Val99 mod FaxNum4)=1;
-      end else begin
-        Buf341[Val99] := TOctetView4(Arg2).v[Num103];
-        inc(Val99);
+          Inc(Value78);
+        until Value78 mod FaxArea4 = 1;
+      end
+      else
+      begin
+        Temp132[Value78] := Temp131[Num64];
+        Inc(Value78);
       end;
     end;
-    dec(Val99);
-    Arg2 := Temp37;
+    Dec(Value78);
+    Arg7 := TextBuf7;
   end;
+
 begin
-  with PFields62(Arg)^ do begin
-    with PFields63(Addr2)^ do begin
-      word(Arg5) := 0;
-      if Val15=0 then begin
-        exit;
+  with PFields(Arg6)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      Word(Arg) := 0;
+      if Value37 = 0 then
+      begin
+        Exit;
       end;
-      with PFields64(@Val14)^ do begin
-        Num101 := Val17;
-        Num100 := Val18;
-        Num102 := Val16;
-        FaxNum12 := Val49;
+      with Temp38 do
+      begin
+        Num60 := Value33;
+        Num59 := Value32;
+        Num61 := Value31;
+        FaxArea25 := Value36;
       end;
-      TOctetView5(Arg2).v := TOctetView5(Arg2).v;
-      if (TOctetView5(Arg2).v)=0 then begin
-        fillchar(Val47, 256, 0);
-        ApFaxClearBuffer4(Arg, Val47);
-        if Arg6<>0 then begin
-          TOctetAt0(Arg4)[word(Arg5)] := Val48;
-          TOctetAt0(Arg4)[word(Arg5) + 1] := Num35 shr 8;
-          inc(word(Arg5), 2);
+      Value77 := Value77;
+      if Value77 = 0 then
+      begin
+        FillChar(Value50, 256, 0);                                    { Initialise the work area. }
+        ApFaxClearBuffer4(Arg6, Value50);
+        if Arg2 <> 0 then
+        begin
+          Temp2(Arg5)[Word(Arg)] := Value49;
+          Temp2(Arg5)[Word(Arg) + 1] := QG shr 8;
+          Inc(Word(Arg), 2);
         end;
-        move(Addr10^, TOctetAt0(Arg4)[word(Arg5)], Num35);
-        inc(word(Arg5), Num35);
-      end else begin
+        Move(PByte(Addr21)^, Temp2(Arg5)[Word(Arg)], QG);
+        Inc(Word(Arg), QG);
+      end
+      else
+      begin
         ApFaxCopyData3;
-        Idx20 := Num38 div FaxNum12;
-        Idx18 := (Num37 div FaxNum12) - Idx20;
-        if (TOctetView5(Arg2).v)>Idx18 then begin
-          TOctetView5(Arg2).v := Val98;
+        Num58 := Num21 div FaxArea25;
+        Num38 := Word(Longint(Num20 div FaxArea25) - Idx12);
+        if Value77 > Idx13 then
+        begin
+          Value77 := Value76;
         end;
-        Num72 := (word(Arg3) - 1) * Num100;
-        fillchar(Val47, 256, 0);
-        FaxNum10 := 0;
-        FaxNum11 := 0;
-        for Idx19 := 1 to TOctetView5(Arg2).v do begin
-          RunApFax8(POctetAt02(Total17)^[((TOctetView4(Arg2).v[Idx19]) * Num102) + Num72], Val47);
+        Num62 := (Arg8 - 1) * Num59;
+        FillChar(Value50, 256, 0);                                    { Initialise the work area. }
+        FaxArea23 := 0;
+        FaxArea24 := 0;
+        for Idx11 := 1 to Value77 do
+        begin
+          RunApFax8(Temp26(Addr18)^[Temp131[Num63] * Num61 + Num62], @Value50);
         end;
-        ApFaxClearBuffer4(Arg, Val47);
-        if Arg6<>0 then begin
-          TOctetAt0(Arg4)[word(Arg5)] := Val48;
-          TOctetAt0(Arg4)[word(Arg5) + 1] := Num35 shr 8;
-          inc(word(Arg5), 2);
+        ApFaxClearBuffer4(Arg6, Value50);
+        if Arg2 <> 0 then
+        begin
+          Temp2(Arg5)[Word(Arg)] := Value49;
+          Temp2(Arg5)[Word(Arg) + 1] := QG shr 8;
+          Inc(Word(Arg), 2);
         end;
-        if (word(Arg5) + Num35)<=2048 then begin
-          move(Addr10^, TOctetAt0(Arg4)[word(Arg5)], Num35);
-          inc(word(Arg5), Num35);
-        end;
-      end;
-    end;
-  end;
-end;
-{ Copy the data to the destination. }
-procedure ApFaxCopyData4(Arg: pointer; var Arg2; var Arg3);
-var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-begin
-  with PFields65(Arg)^ do begin
-    with PFields66(Addr2)^ do begin
-      ApFaxClearBuffer(Addr2);
-      for Num71 := 1 to 6 do begin
-        SetApFax9(Arg, FaxNum7, FaxNum8);
-      end;
-      move(Addr10^, Arg2, Num35);
-      word(Arg3) := Num35;
-    end;
-  end;
-end;
-{ Write the buffered data. }
-function ApFaxWriteBlock4(Arg: pointer; var Arg2; Arg3: word; Arg4: byte): byte;
-var
-  Buf318: array[1..3] of byte;
-  Num89: word absolute Buf318;
-begin
-  with PFields67(Arg)^ do begin
-    with PFields68(Addr2)^ do begin
-      blockwrite(Temp12, Arg2, Arg3, Num89);
-      ApFaxWriteBlock4 := byte((ioresult=0) and (Num89=Arg3));
-      if Arg4<>0 then begin
-        inc(Total25, Arg3);
-      end;
-    end;
-  end;
-end;
-{ Return the fax scan line. }
-function GetApFax7(Arg: pointer; var Arg2; Arg3: word): byte;
-var
-  Arg8: array[1..4] of byte;
-begin
-  with PFields69(PPointerAt0(longint(Arg))^)^ do begin
-    GetApFax7 := byte((ApFaxWriteBlock4(Arg, Arg3, 2, 1)<>0) and (ApFaxWriteBlock4(Arg, Arg2, Arg3, 1)<>0));
-  end;
-end;
-{ Copy the data to the destination. }
-function ApFaxCopyData5(Arg: pointer; Arg2: word): byte;
-var
-  Buf318: array[1..3] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Val93: byte absolute Buf319;
-  Num90: word absolute Buf319;
-begin
-  with PFields70(Arg)^ do begin
-    with PFields71(Addr2)^ do begin
-      ApFaxClearBuffer(Addr2);
-      Num90 := 4;
-      for Num89 := 1 to Arg2 do begin
-        move(Val93, POctetAt02(Total26)^[Num35], 2);
-        inc(Num35, 2);
-        SetApFax9(Arg, FaxNum7, FaxNum8);
-        RunApFax7(longint(Arg), Num37, 1);
-        inc(Num35);
-        Num36 := 0;
-      end;
-      ApFaxCopyData5 := ApFaxWriteBlock4(Arg, Addr10^, Arg2 * 6, 1);
-    end;
-  end;
-end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus3(var Arg);
-begin
-  if TryGetMem(Arg, 264)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields72(pointer(Arg))^ do begin
-      Total27 := 0;
-      ApFaxSetStatus(Val13);
-      if Total14=0 then begin
-        SetPortStatus(8);
-        FreeApFax3(Arg);
-      end else begin
-        if TryGetMem(Val50, 8192)=0 then begin
-          SetPortStatus(8);
-          FreeApFax3(Arg);
-        end else begin
-          SetPortStatus(0);
+        if Word(Arg) + QG <= 2048 then
+        begin
+          Move(PByte(Addr21)^, Temp2(Arg5)[Word(Arg)], QG);           { Copy the data to the destination. }
+          Inc(Word(Arg), QG);
         end;
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax3(var Arg);
-begin
-  with PFields73(pointer(Arg))^ do begin
-    FreeApFax(Val13);
-    ReleaseMem(Val50, 8192);
-  end;
-  ReleaseMem(Arg, 264);
-end;
-{ Check the file operation. }
-function ApFaxAssignFile(Arg: pointer): word;
-begin
-  with PFields74(Arg)^ do begin
-    with PFields75(Addr2)^ do begin
-      assign(Temp16, Temp17);
-    end;
-    settextbuf(Temp16, Addr11^, 8192);
-    reset(Temp16);
-  end;
-  ApFaxAssignFile := ioresult;
-end;
-{ Check the result of the port operation. }
-procedure ApFaxRemoveFile(Arg: pointer; Arg2: TStr79);
+
+{$F+}
+procedure ApFaxCopyData4(Arg4: Pointer; var Arg3; var Arg2);
 var
-  Buf343: array[1..2] of byte;
-  Idx21: integer absolute Buf343;
-  Buf330: array[1..2] of byte;
-  Val100: byte absolute Buf330;
-  Idx22: integer absolute Buf330;
-  Val101: byte;
-  Val102: byte absolute Val101;
-  Buf332: array[1..3] of byte;
-  Val103: byte absolute Buf332;
-  Num99: word absolute Buf332;
-  Buf328: array[1..254] of byte;
-  Val104: byte;
-  Val105: byte absolute Val104;
-  Val106: byte;
-  Val107: byte absolute Val106;
-  Temp38: string absolute Val106; label Branch3;
+  Temp89: Integer;
 begin
-  with PFields76(Arg)^ do begin
-    with PFields77(Addr2)^ do begin
-      ApFaxCopyData2(Arg);
-      Num16 := 0;
-      Temp18 := UpperText(Arg2);
-      if (Val15=0) and (ApFaxReadBlock(Arg, 48, Val51)=0) then begin
-        SetPortStatus(9803);
-      end else begin
-        SetPortStatus(0);
-        if GetApFax5(Arg, 1, 0)<>0 then begin
-          SetPortStatus(2926);
-        end else begin
-          SetPortStatus(ApFaxAssignFile(Arg));
-          if PortStatus<>0 then begin
-            if GetApFax5(Arg, 0, 1)<>0 then begin
+  with PFields(Arg4)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      ApFaxClearApFax11(Addr5);
+      for Temp89 := 1 to 6 do
+      begin
+        SetApFax9(Arg4, FaxArea11, FaxArea12);
+      end;
+      Move(PByte(Addr21)^, Byte(Arg3), QG);                           { Copy the data to the destination. }
+      Word(Arg2) := QG;
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxWriteBlock4(Arg4: Pointer; var Arg3; Arg: Word; Arg2: Byte): Byte;
+var
+  Num42: TByteArray3;
+  Num39: TByteArray4;
+  Num55: Word absolute Num42;
+begin
+  with PFields(PPointer(Arg4)^)^ do
+  begin
+    BlockWrite(Temp16, Byte(Arg3), Arg, Num55);                       { Write the buffered data. }
+    ApFaxWriteBlock4 := Ord((IOResult = 0) and (Num55 = Arg));
+    if Arg2 <> 0 then
+    begin
+      Inc(Total5, Arg);
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxGetApFax28(Arg5: Pointer; var Arg; Arg2: Word): Byte;
+var
+  Temp89: TByteArray1;
+  Value63: Byte absolute Arg2;
+begin
+  with PFields(Arg5)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      ApFaxGetApFax28 := Ord((ApFaxWriteBlock4(Arg5, Value63, 2, 1) <> 0) and (ApFaxWriteBlock4(Arg5, Byte(Arg), Arg2, 1)
+  <> 0));
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxCopyData5(Arg: Pointer; Arg2: Word): Byte;
+var
+  Num42: TByteArray3;
+  Temp99: Word;
+  Num55: Word absolute Num42;
+  Value79: Byte absolute Temp99;
+begin
+  with PFields(Arg)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      ApFaxClearApFax11(Addr5);
+      Temp99 := 4;
+      for Num55 := 1 to Arg2 do
+      begin
+        Move(Value79, Temp26(Addr21)^[QG], 2);                        { Copy the data to the destination. }
+        Inc(QG, 2);
+        SetApFax9(Arg, FaxArea11, FaxArea12);
+        RunApFax7(Arg, Num20, 1);
+        Inc(QG);
+        QI := 0;
+      end;
+      ApFaxCopyData5 := ApFaxWriteBlock4(Arg, PByte(Addr21)^, Arg2 shl 1 * 3, 1);
+    end;
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax61(var Arg2);
+begin
+  if GetAsynPr11(Byte(Arg2), 264) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr8 := nil;
+      ApFaxClearApFax12(Value);
+      if Total2=0 then
+      begin
+        UpdateAsynPro9(8);
+        ApFaxUpdateApFax62(Byte(Arg2));
+      end
+      else if GetAsynPr11(Value14, 8192) = 0 then
+      begin
+        UpdateAsynPro9(8);
+        ApFaxUpdateApFax62(Byte(Arg2));
+      end
+      else
+      begin
+        UpdateAsynPro9(0);
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax62(var Arg2);
+begin
+  with PFields(Pointer(Arg2))^ do
+  begin
+    ApFaxUpdateApFax51(Value);
+    UpdateAsynPr11(Value14, 8192);
+  end;
+  UpdateAsynPr11(Byte(Arg2), 264);
+end;
+
+{$F+}
+function ApFaxSetReset7(Arg2: Pointer): Word;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      Assign(Temp19, TextBuf4);                                       { Associate the file with its DOS name. }
+    end;
+    SetTextBuf(Temp19, PByte(Addr8)^, 8192);
+    Reset(Temp19);
+  end;
+  ApFaxSetReset7 := IOResult;
+end;
+
+{$F+}
+procedure ApFaxCloseClose9(Arg3: Pointer; Arg2: TStr79);
+label Branch;
+var
+  Num65: Integer;
+  Dispatch20: Integer;
+  Value80: Byte;
+  Num56: Byte;
+  Dispatch21: Word;
+  TextBuf8: String;
+  Num66: Word absolute Num65;
+  Value81: Byte absolute TextBuf8;
+  Temp133: Temp3 absolute TextBuf8;
+  Value82: Byte absolute Dispatch20;
+  Value83: Byte absolute Dispatch21;
+begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      ApFaxClearApFax13(Arg3);
+      Num23 := 0;
+      Temp41 := StriHelpGetStriHelp12(Arg2);
+      Temp41 := StriHelpGetStriHelp2(TextBuf4, 'TXT');
+      if (Value37 = 0) and (ApFaxReadBlock(Arg3, 48, Value51) = 0) then
+      begin
+        UpdateAsynPro9(9803);
+      end
+      else
+      begin
+        UpdateAsynPro9(0);
+        if GetApFax5(Arg3, 1, 0) <> 0 then
+        begin
+          UpdateAsynPro9(2926);
+        end
+        else
+        begin
+          UpdateAsynPro9(ApFaxSetReset7(Arg3));
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
-          end else begin
-            SetPortStatus(ApFaxWriteBlock(Arg, Arg2));
-            if PortStatus=0 then begin
-              while true do begin
-                inc(Num16);
-                Total15 := 1;
-                fillchar(Val43, 16, 0);
-                with PFields78(@Val43)^ do begin
-                  Num42 := 4;
-                  if Val51<>0 then begin
-                    Num42 := Num42 or 1;
+          end
+          else
+          begin
+            UpdateAsynPro9(ApFaxWriteBlock(Arg3, Arg2));
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              Num56 := 0;
+              while True do
+              begin
+                Inc(Num23);
+                Total20 := 1;
+                FillChar(Value52, 16, 0);                             { Initialise the work area. }
+                with Temp39 do
+                begin
+                  Num15 := 4;
+                  if Value51 <> 0 then
+                  begin
+                    Num15 := Num15 or 1;
                   end;
                 end;
-                if ApFaxWriteBlock4(Arg, Val43, 16, 0)=0 then begin
-                  SetPortStatus(160);
-                  break;
+                if ApFaxWriteBlock4(Arg3, Value52, 16, 0) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  Break;
                 end;
-                Val102 := 0;
-                Idx21 := 0;
-                if (Num40<>0) and (ApFaxCopyData5(Arg, Num40)=0) then begin
-                  SetPortStatus(160);
-                  break;
+                Value80 := 0;
+                Num66 := 0;
+                if (Num22 <> 0) and (ApFaxCopyData5(Arg3, Num22) = 0) then
+                begin
+                  UpdateAsynPro9(160);
+                  Break;
                 end;
-                while ((byte(eof(Temp16)))=0) and (Val102=0) do begin
-                  readln(Temp16, Temp38);
-                  if ioresult<>0 then begin
-                    SetPortStatus(161);
-                    goto Branch3;
+                { Check for the end of the file. }
+                while (Byte(Eof(Temp19)) = 0) and (Value80 = 0) do
+                begin
+                  if Num56 = 0 then
+                  begin
+                    ReadLn(Temp19, TextBuf8);
                   end;
-                  if (Val107<>0) and (Val105=12) then begin
-                    Val102 := 1;
-                  end else begin
-                    for Idx22 := 1 to Val52 do begin
-                      RunApFax9(Arg, Temp38, Val100, Addr12^, Val103, 1);
-                      if ApFaxWriteBlock4(Arg, Addr12^, Num99, 1)=0 then begin
-                        SetPortStatus(160);
-                        goto Branch3;
+                  Num56 := 0;
+                  if IOResult <> 0 then
+                  begin
+                    UpdateAsynPro9(161);
+                    goto Branch;
+                  end;
+                  if (Value81 <> 0) and (Temp133.v = 12) then
+                  begin
+                    Value80 := 1;
+                    Delete(TextBuf8, 1, 1);                           { Remove characters from the string. }
+                    Num56 := 1;
+                  end
+                  else
+                  begin
+                    for Dispatch20 := 1 to Value45 do
+                    begin
+                      RunApFax9(Arg3, TextBuf8, Value82, PByte(Addr22)^, Value83, 1);
+                      if ApFaxWriteBlock4(Arg3, PByte(Addr22)^, Dispatch21, 1) = 0 then
+                      begin
+                        UpdateAsynPro9(160);
+                        goto Branch;
                       end;
                     end;
-                    inc(Total15, 1);
-                    inc(Idx21);
-                    if (Idx11>0) and (Idx21>=Idx11) then begin
-                      Val102 := 1;
+                    Inc(Total20);
+                    Inc(Num66);
+                    if (Idx6 > 0) and (Num65 >= Idx6) then
+                    begin
+                      Value80 := 1;
                     end;
-                    if GetApFax5(Arg, 0, 0)<>0 then begin
-                      SetPortStatus(2926);
-                      goto Branch3;
+                    if GetApFax5(Arg3, 0, 0) <> 0 then
+                    begin
+                      UpdateAsynPro9(2926);
+                      goto Branch;
                     end;
                   end;
                 end;
-                if ((byte(eof(Temp16)))<>0) and (Idx11>0) and (Idx21<Idx11) and ((ApFaxCopyData5(Arg, (Num41 - word(
-Idx21)) + 1))=0) then begin
-                  SetPortStatus(160);
-                  break;
-                end;
-                ApFaxCopyData4(Arg, Addr12^, Val103);
-                if GetApFax7(Arg, Addr12^, Num99)=0 then begin
-                  SetPortStatus(160);
-                  break;
-                end;
-                if GetApFax5(Arg, 0, 0)<>0 then begin
-                  SetPortStatus(2926);
-                  break;
-                end;
-                inc(Num34);
-                if ApFaxWriteBlock3(Arg, Num34, Val43)<>0 then begin
-                  SetPortStatus(160);
-                  break;
-                end;
-                if (byte(eof(Temp16)))<>0 then begin
-                  if ApFaxWriteBlock2(Arg)<>0 then begin
-                    SetPortStatus(160);
-                    break;
+                { Check for the end of the file. }
+                if (Byte(Eof(Temp19)) <> 0) and (Idx6 > 0) and (Num65 < Idx6) then
+                begin
+                  for Dispatch20 := Num65 to Idx6 - 1 do
+                  begin
+                    if ApFaxCopyData5(Arg3, Value45) = 0 then
+                    begin
+                      UpdateAsynPro9(160);
+                      goto Branch;
+                    end;
                   end;
-                  close(Temp12);
-                  if ioresult=0 then begin
+                end;
+                ApFaxCopyData4(Arg3, PByte(Addr22)^, Value83);
+                if ApFaxGetApFax28(Arg3, PByte(Addr22)^, Dispatch21) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  Break;
+                end;
+                if GetApFax5(Arg3, 0, 0) <> 0 then
+                begin
+                  UpdateAsynPro9(2926);
+                  Break;
+                end;
+                Inc(Num24);
+                if ApFaxWriteBlock3(Arg3, Num24, Value52) <> 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  Break;
+                end;
+                if Byte(Eof(Temp19)) <> 0 then                        { Check for the end of the file. }
+                begin
+                  if ApFaxWriteBlock2(Arg3) <> 0 then
+                  begin
+                    UpdateAsynPro9(160);
+                    Break;
                   end;
-                  close(Temp16);
-                  if ioresult=0 then begin
+                  Close(Temp40);
+                  if IOResult = 0 then
+                  begin
                   end;
-                  SetPortStatus(0);
-                  if GetApFax5(Arg, 0, 1)<>0 then begin
+                  Close(Temp19);                                      { Release the file handle. }
+                  if IOResult = 0 then
+                  begin
                   end;
-                  exit;
+                  UpdateAsynPro9(0);
+                  if GetApFax5(Arg3, 0, 1) <> 0 then
+                  begin
+                  end;
+                  Exit;
                 end;
               end;
             end;
-            Branch3: ;
-            erase(Temp12);
-            if ioresult=0 then begin
+            Branch:
+            Close(Temp40);                                            { Release the file handle. }
+            if IOResult = 0 then
+            begin
             end;
-            close(Temp16);
-            if ioresult=0 then begin
+            Erase(Temp40);
+            if IOResult = 0 then
+            begin
             end;
-            if GetApFax5(Arg, 0, 1)<>0 then begin
+            Close(Temp19);
+            if IOResult = 0 then
+            begin
+            end;
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
           end;
         end;
@@ -2170,189 +2313,243 @@ Idx21)) + 1))=0) then begin
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus4(var Arg);
+
+{$F+}
+procedure ApFaxClearApFax14(var Arg2);
 begin
-  longint(Arg) := 0;
-  if TryGetMem(Arg, 270)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields79(pointer(Arg))^ do begin
-      Total28 := 0;
-      if TryGetMem(Val53, 8192)=0 then begin
-        FreeApFax4(Arg);
-      end else begin
-        fillchar(Val54, 128, 0);
-        SetPortStatus(0);
+  Pointer(Arg2) := nil;
+  if GetAsynPr11(Byte(Arg2), 270) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr9 := nil;
+      if GetAsynPr11(Value15, 8192) = 0 then
+      begin
+        ApFaxUpdateApFax63(Byte(Arg2));
+      end
+      else
+      begin
+        FillChar(Value16, 128, 0);                                    { Initialise the work area. }
+        UpdateAsynPro9(0);
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax4(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax63(var Arg2);
 var
-  Arg8: array[1..4] of byte;
+  Num42: TByteArray4;
 begin
-  ReleaseMem(POctetAt6(longint(Arg))^.v, 8192);
-  ReleaseMem(Arg, 270);
+  UpdateAsynPr11(Temp50(Pointer(Arg2))^.v, 8192);
+  UpdateAsynPr11(Byte(Arg2), 270);
 end;
-{ Return the fax scan line. }
-function GetApFax8(Arg: pointer): byte;
+
+{$F+}
+function GetApFax8(Arg2: Pointer): Byte;
+var
+  Temp89: TByteArray1;
 begin
-  with PFields80(Arg)^ do begin
-    with PFields81(Addr2)^ do begin
-      with PFields82(Addr11)^ do begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
         GetApFax8 := 0;
-        with PFields83(@Val55)^ do begin
-          if (Val34<>10) or (Val56<>1) then begin
-          end else begin
-            if Val57<>1 then begin
-              exit;
-            end;
-            if (Num43 - Num44)>Num37 then begin
-              exit;
-            end;
-            GetApFax8 := 1;
+        with Temp52 do
+        begin
+          if (Value56 <> 10) or (Value57 <> 1) then
+          begin
+            Exit;
+          end;
+          if Value35 <> 1 then
+          begin
+            Exit;
+          end;
+          if Num11 - Num16 > Num20 then
+          begin
+            Exit;
           end;
         end;
       end;
     end;
   end;
+  GetApFax8 := 1;
 end;
-{ Read the next block. }
-procedure ApFaxReadBlock8(Arg: pointer; var Arg2);
+
+{$F+}
+procedure ApFaxReadBlock8(Arg3: Pointer; var Arg2);
 var
-  Buf298: array[1..2] of byte;
-  Idx13: integer absolute Buf298;
-  Val108: byte;
-  Val109: byte absolute Val108;
-  Buf318: byte;
-  Val110: byte absolute Buf318;
-  Val91: byte;
-  Val92: byte absolute Val91;
-  Buf319: byte;
-  Val93: byte absolute Buf319;
+  Temp89: Word;
+  Value84: Byte;
+  Num42: Byte;
+  Value69: Byte;
+  Temp99: Byte;
+  Idx7: Integer absolute Temp89;
+  Temp134: Boolean absolute Temp99;
 begin
-  with PFields84(Arg)^ do begin
-    with PFields85(Addr2)^ do begin
-      with PFields86(Addr11)^ do begin
-        SetPortStatus(0);
-        Val92 := 0;
-        Idx13 := 0;
-        while (Total29>0) and (Idx13<Num45) do begin
-          if Num46>=Num47 then begin
-            blockread(Temp19, Addr13^, 8192, Num47);
-            SetPortStatus(ioresult);
-            if PortStatus<>0 then begin
-              exit;
+  with PFields(Arg3)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        UpdateAsynPro9(0);
+        Value69 := 0;
+        Temp89 := 0;
+        while (Total24>0) and (Longint(Idx7)<Num32) do
+        begin
+          if Num31 >= Num30 then
+          begin
+            BlockRead(Temp53, PByte(Addr25)^, 8192, Num30);           { Read the next block. }
+            UpdateAsynPro9(IOResult);
+            if AsynPro9GetAsynPro95 <> 0 then
+            begin
+              Break;
             end;
-            if Num47>Total29 then begin
-              Num47 := Num48;
+            if Num30>Total24 then
+            begin
+              Num30 := Num33;
             end;
-            Num46 := 0;
+            Num31 := 0;
           end;
-          Val109 := POctetAt02(Total24)^[Num46];
-          inc(Num46);
-          if Val92<>0 then begin
-            Val109 := not Val109;
-            if (Val110 + Idx13)<2048 then begin
-              if Val59<=3 then begin
-                Val93 := byte((Val110 + Idx13)<=Num42);
-              end else begin
-                Val93 := 1;
+          Value84 := Temp26(Addr25)^[Num31];
+          Inc(Num31);
+          if Value69 <> 0 then
+          begin
+            Value84 := not Value84;
+            if Num42 + Idx7 < 2048 then
+            begin
+              if Value59 <= 3 then
+              begin
+                Temp134 := Longint(Num42 + Idx7)<=Num15;
+              end
+              else
+              begin
+                Temp99 := 1;
               end;
-              if Val93<>0 then begin
-                fillchar(TOctetAt0(Arg2)[Idx13], Val110, Val109);
+              if Temp99 <> 0 then
+              begin
+                FillChar(Temp2(Arg2)[Temp89], Num42, Value84);        { Initialise the work area. }
               end;
             end;
-            inc(Idx13, Val110);
-            Val92 := 0;
-          end else begin
-            if (Val109 and 192)=192 then begin
-              Val110 := Val109 and 63;
-              Val92 := 1;
-            end else begin
-              if Idx13<2048 then begin
-                TOctetAt0(Arg2)[Idx13] := not Val109;
-              end;
-              inc(Idx13);
+            Inc(Temp89, Num42);
+            Value69 := 0;
+          end
+          else if Value84 and 192 = 192 then
+          begin
+            Num42 := Value84 and 63;
+            Value69 := 1;
+          end
+          else
+          begin
+            if Idx7 < 2048 then
+            begin
+              Temp2(Arg2)[Temp89] := not Value84;
             end;
+            Inc(Temp89);
           end;
-          dec(Total29, 1);
+          Dec(Total24);
         end;
       end;
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus5(Arg: pointer);
+
+{$F+}
+procedure ApFaxClearApFax15(Arg2: Pointer);
 var
-  Buf298: array[1..2] of byte;
-  Idx13: integer absolute Buf298;
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Num96: word absolute Buf302;
+  Temp89: Word;
+  Num42: Word;
+  Temp99: Word;
+  Num39: Word;
+  Idx7: Integer absolute Temp89;
 begin
-  with PFields87(Arg)^ do begin
-    with PFields88(Addr2)^ do begin
-      with PFields89(Addr11)^ do begin
-        if GetApFax8(Arg)=0 then begin
-          SetPortStatus(9973);
-        end else begin
-          with PFields90(@Val55)^ do begin
-            Num89 := (Num43 - Num44) + 1;
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        if GetApFax8(Arg2) = 0 then
+        begin
+          UpdateAsynPro9(9973);
+        end
+        else
+        begin
+          with Temp54 do
+          begin
+            Num42 := Num11 - Num16 + 1;
           end;
-          if FlagIsSet(Num49, 1)<>0 then begin
-            Val46 := byte((Val51=0) and ((Num89 shl 1)<=(Num37 - Num38)));
+          if FlagIsSet(Num25, 1) <> 0 then                            { Test the selected bits. }
+          begin
+            Temp42 := (Value51 = 0) and (Num42 shl 1 <= Num20 - Num21);
           end;
-          Num90 := 0;
-          if (FlagIsSet(Num49, 2)<>0) and ((Num37 - Num89)>=16) then begin
-            if Val46<>0 then begin
-              Num90 := (Num37 - (Num89 shl 1)) div 32;
-            end else begin
-              Num90 := (Num37 - Num89) div 16;
+          Temp99 := 0;
+          if (FlagIsSet(Num25, 2) <> 0) and (Num20 - Num42 >= 16) then
+          begin
+            if Value48 <> 0 then
+            begin
+              Temp99 := (Num20 - Num42 shl 1) shr 5;
+            end
+            else
+            begin
+              Temp99 := (Num20 - Num42) shr 4;
             end;
           end;
-          fillchar(Val43, 16, 0);
-          with PFields91(@Val43)^ do begin
-            Num50 := 4;
-            if Val51<>0 then begin
-              Num50 := Num50 or 1;
+          FillChar(Value52, 16, 0);                                   { Initialise the work area. }
+          with Temp43 do
+          begin
+            Num16 := 4;
+            if Value51 <> 0 then
+            begin
+              Num16 := Num16 or 1;
             end;
           end;
-          if ApFaxWriteBlock4(Arg, Val43, 16, 0)=0 then begin
-            SetPortStatus(160);
-          end else begin
-            if (Num40<>0) and (ApFaxCopyData5(Arg, Num40)=0) then begin
-              SetPortStatus(160);
-            end else begin
-              Idx13 := 0;
-              Total31 := -65535;
-              while (Total29>0) and (PortStatus=0) and (Num47<>0) do begin
-                fillchar(Addr12^, 2048, 0);
-                ApFaxReadBlock8(Arg, Addr12^);
-                if Num47<>0 then begin
-                  Num96 := Num89 div 8;
-                  if (Num90<>0) and ((Num90 + Num96)<2048) then begin
-                    move(Addr12^, POctetAt02(Total30)^[Num90], Num89 div 8);
-                    fillchar(Addr12^, Num90, 0);
-                  end;
-                  ApFaxClearBuffer4(Arg, Addr12^);
-                  if GetApFax7(Arg, Addr10^, Num35)=0 then begin
-                    SetPortStatus(160);
-                    exit;
-                  end;
-                  inc(Idx13);
-                  if Idx13>=FaxNum then begin
-                    inc(Total15, 1);
-                    Idx13 := 0;
-                    if GetApFax5(Arg, 0, 0)<>0 then begin
-                      SetPortStatus(2926);
-                      exit;
-                    end;
+          if ApFaxWriteBlock4(Arg2, Value52, 16, 0) = 0 then
+          begin
+            UpdateAsynPro9(160);
+          end
+          else if (Num22 <> 0) and (ApFaxCopyData5(Arg2, Num22) = 0) then
+          begin
+            UpdateAsynPro9(160);
+          end
+          else
+          begin
+            Temp89 := 0;
+            Total25 := -65535;
+            while (Total24>0) and (AsynPro9GetAsynPro95 = 0) and (Num30 <> 0) do
+            begin
+              FillChar(PByte(Addr22)^, 2048, 0);                      { Initialise the work area. }
+              ApFaxReadBlock8(Arg2, PByte(Addr22)^);
+              if Num30 <> 0 then
+              begin
+                Num39 := Num42 shr 3;
+                if (Temp99 <> 0) and (Temp99 + Num39 < 2048) then
+                begin
+                  Move(PByte(Addr22)^, Temp26(Addr22)^[Temp99], Num42 shr 3);
+                  FillChar(PByte(Addr22)^, Temp99, 0);
+                end;
+                ApFaxClearBuffer4(Arg2, PByte(Addr22)^);
+                if ApFaxGetApFax28(Arg2, PByte(Addr21)^, QG) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  Break;
+                end;
+                Inc(Temp89);
+                if Longint(Idx7)>=FaxArea then
+                begin
+                  Inc(Total20);
+                  Temp89 := 0;
+                  if GetApFax5(Arg2, 0, 0) <> 0 then
+                  begin
+                    UpdateAsynPro9(2926);
+                    Break;
                   end;
                 end;
               end;
@@ -2363,319 +2560,414 @@ begin
     end;
   end;
 end;
-{ Read the next block. }
-function ApFaxReadBlock9(Arg: pointer): word;
+
+{$F+}
+function ApFaxSetReset8(Arg2: Pointer): Word;
 var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
+  Num42: Word;
 begin
-  with PFields92(Arg)^ do begin
-    with PFields93(Addr2)^ do begin
-      with PFields94(Addr11)^ do begin
-        assign(Temp19, Temp17);
-        reset(Temp19, 1);
-        Num89 := ioresult;
-        if Num89=0 then begin
-          blockread(Temp19, Val55, 128);
-          Num89 := ioresult;
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        Value39 := FileMode;
+        FileMode := 64;
+        Assign(Temp53, TextBuf4);                                     { Associate the file with its DOS name. }
+        Reset(Temp53, 1);
+        FileMode := Value39;
+        Num42 := IOResult;
+        if Num42 = 0 then
+        begin
+          BlockRead(Temp53, Value58, 128);
+          Num42 := IOResult;
         end;
-        if Num89=0 then begin
-          Total29 := filesize(Temp19) - 128;
+        if Num42 = 0 then
+        begin
+          Total24 := FileSize(Temp53) - 128;                          { Get the file length in records. }
         end;
-        with PFields95(@Val55)^ do begin
-          Num42 := ((Num51 - Num52) + 1) div 8;
+        with Temp55 do
+        begin
+          Num15 := (Num35 - Num34 + 1) shr 3;
         end;
       end;
     end;
   end;
-  ApFaxReadBlock9 := Num89;
+  ApFaxSetReset8 := Num42;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus6(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax64(var Arg2);
 begin
-  if TryGetMem(Arg, 8)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields96(pointer(Arg))^ do begin
-      Total27 := 0;
-      Total14 := 0;
-      ApFaxSetStatus4(Val50);
-      if PortStatus<>0 then begin
-        FreeApFax5(Arg);
-      end else begin
-        ApFaxSetStatus(Val13);
-        if Total14=0 then begin
-          FreeApFax5(Arg);
-          SetPortStatus(8);
-        end else begin
-          SetPortStatus(0);
+  if GetAsynPr11(Byte(Arg2), 8) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr8 := nil;
+      Addr5 := nil;
+      ApFaxClearApFax14(Value14);
+      if AsynPro9GetAsynPro95 <> 0 then
+      begin
+        ApFaxUpdateApFax65(Byte(Arg2));
+      end
+      else
+      begin
+        ApFaxClearApFax12(Value);
+        if Total2=0 then
+        begin
+          ApFaxUpdateApFax65(Byte(Arg2));
+          UpdateAsynPro9(8);
+        end
+        else
+        begin
+          UpdateAsynPro9(0);
         end;
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax5(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax65(var Arg2);
 begin
-  with PFields97(pointer(Arg))^ do begin
-    FreeApFax4(Val50);
-    FreeApFax(Val13);
+  with PFields(Pointer(Arg2))^ do
+  begin
+    ApFaxUpdateApFax63(Value14);
+    ApFaxUpdateApFax51(Value);
   end;
-  ReleaseMem(Arg, 8);
+  UpdateAsynPr11(Byte(Arg2), 8);
 end;
-{ Check the result of the port operation. }
-procedure ApFaxRemoveFile2(Arg: pointer; Arg2: TStr79);
+
+{$F+}
+procedure ApFaxCloseClose10(Arg3: Pointer; Arg2: TStr79);
 var
-  Buf343: array[1..2] of byte;
-  Val111: byte absolute Buf343;
-  Num104: word absolute Buf343;
+  Num65: Word;
+  Value85: Byte absolute Num65;
 begin
-  with PFields98(Arg)^ do begin
-    with PFields99(Addr2)^ do begin
-      with PFields100(Addr11)^ do begin
-        ApFaxCopyData2(Arg);
-        Num16 := 1;
-        Temp18 := UpperText(Arg2);
-        Temp18 := GetStrCase2(Temp17, 'PCX');
-        SetPortStatus(0);
-        if GetApFax5(Arg, 1, 0)<>0 then begin
-          SetPortStatus(2926);
-        end else begin
-          SetPortStatus(ApFaxReadBlock9(Arg));
-          if PortStatus<>0 then begin
-            if GetApFax5(Arg, 0, 1)<>0 then begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        ApFaxClearApFax13(Arg3);
+        Num23 := 1;
+        Temp41 := StriHelpGetStriHelp12(Arg2);
+        Temp41 := StriHelpGetStriHelp2(TextBuf4, 'PCX');
+        UpdateAsynPro9(0);
+        if GetApFax5(Arg3, 1, 0) <> 0 then
+        begin
+          UpdateAsynPro9(2926);
+        end
+        else
+        begin
+          UpdateAsynPro9(ApFaxSetReset8(Arg3));
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
-          end else begin
-            SetPortStatus(ApFaxWriteBlock(Arg, Arg2));
-            if PortStatus=0 then begin
-              ApFaxSetStatus5(Arg);
-              if PortStatus=0 then begin
-                ApFaxCopyData4(Arg, Addr12^, Val111);
-                if GetApFax7(Arg, Addr12^, Num104)=0 then begin
-                  SetPortStatus(160);
-                end else begin
-                  inc(Num34);
-                  if ApFaxWriteBlock3(Arg, Num34, Val43)<>0 then begin
-                    SetPortStatus(160);
-                  end else begin
-                    if ApFaxWriteBlock2(Arg)<>0 then begin
-                      SetPortStatus(160);
-                    end else begin
-                      if GetApFax5(Arg, 0, 0)<>0 then begin
-                        SetPortStatus(2926);
-                      end else begin
-                        SetPortStatus(0);
-                        close(Temp19);
-                        if ioresult=0 then begin
-                        end;
-                        close(Temp12);
-                        if ioresult=0 then begin
-                        end;
-                        Val46 := 0;
-                        exit;
-                      end;
+          end
+          else
+          begin
+            UpdateAsynPro9(ApFaxWriteBlock(Arg3, Arg2));
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              ApFaxClearApFax15(Arg3);
+              if AsynPro9GetAsynPro95 = 0 then
+              begin
+                ApFaxCopyData4(Arg3, PByte(Addr22)^, Value85);
+                if ApFaxGetApFax28(Arg3, PByte(Addr22)^, Num65) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                end
+                else
+                begin
+                  Inc(Num24);
+                  if ApFaxWriteBlock3(Arg3, Num24, Value52) <> 0 then
+                  begin
+                    UpdateAsynPro9(160);
+                  end
+                  else if ApFaxWriteBlock2(Arg3) <> 0 then
+                  begin
+                    UpdateAsynPro9(160);
+                  end
+                  else if GetApFax5(Arg3, 0, 0) <> 0 then
+                  begin
+                    UpdateAsynPro9(2926);
+                  end
+                  else
+                  begin
+                    UpdateAsynPro9(0);
+                    Close(Temp53);                                    { Release the file handle. }
+                    if IOResult = 0 then
+                    begin
                     end;
+                    Close(Temp40);
+                    if IOResult = 0 then
+                    begin
+                    end;
+                    Value48 := 0;
+                    Exit;
                   end;
                 end;
               end;
             end;
-            close(Temp12);
-            erase(Temp12);
-            if ioresult=0 then begin
+            Close(Temp40);                                            { Release the file handle. }
+            Erase(Temp40);
+            if IOResult = 0 then
+            begin
             end;
-            close(Temp19);
-            if ioresult=0 then begin
+            Close(Temp53);
+            if IOResult = 0 then
+            begin
             end;
-            if GetApFax5(Arg, 0, 1)<>0 then begin
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
-            Val46 := 0;
+            Value48 := 0;
           end;
         end;
       end;
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus7(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax66(var Arg2);
 begin
-  if TryGetMem(Arg, 8206)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields101(pointer(Arg))^ do begin
-      Total27 := 0;
-      Total14 := 0;
-      ApFaxSetStatus4(Val50);
-      if PortStatus<>0 then begin
-        FreeApFax6(Arg);
-      end else begin
-        ApFaxSetStatus(Val13);
-        if Total14=0 then begin
-          FreeApFax5(Arg);
-          SetPortStatus(8);
-        end else begin
-          SetPortStatus(0);
+  if GetAsynPr11(Byte(Arg2), 8206) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr8 := nil;
+      Addr5 := nil;
+      ApFaxClearApFax14(Value14);
+      if AsynPro9GetAsynPro95 <> 0 then
+      begin
+        ApFaxUpdateApFax67(Byte(Arg2));
+      end
+      else
+      begin
+        ApFaxClearApFax12(Value);
+        if Total2=0 then
+        begin
+          ApFaxUpdateApFax65(Byte(Arg2));
+          UpdateAsynPro9(8);
+        end
+        else
+        begin
+          UpdateAsynPro9(0);
         end;
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax6(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax67(var Arg2);
 begin
-  with PFields102(pointer(Arg))^ do begin
-    FreeApFax4(Val50);
-    FreeApFax(Val13);
+  with PFields(Pointer(Arg2))^ do
+  begin
+    ApFaxUpdateApFax63(Value14);
+    ApFaxUpdateApFax51(Value);
   end;
-  ReleaseMem(Arg, 8206);
+  UpdateAsynPr11(Byte(Arg2), 8206);
 end;
-{ Read the next block. }
-function ApFaxReadBlock10(Arg: pointer): word;
+
+{$F+}
+function ApFaxReadBlock10(Arg2: Pointer): Word;
 var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Num96: word absolute Buf302;
-  Buf303: array[1..2] of byte;
-  Num77: word absolute Buf303;
-  Buf304: array[1..2] of byte;
-  Num78: word absolute Buf304;
-  Buf306: array[1..4] of byte;
-  Total64: longint absolute Buf306;
-  Buf308: array[1..4] of byte;
-  Total65: longint absolute Buf308;
+  Num42: Word;
+  Temp99: Word;
+  Num39: Word;
+  Num52: Word;
+  Total28: Word;
+  Dispatch3: Longint;
+  Dispatch4: Longint;
 begin
-  with PFields103(Arg)^ do begin
-    with PFields104(Addr2)^ do begin
-      with PFields105(Addr11)^ do begin
-        assign(Temp19, Temp17);
-        reset(Temp19, 1);
-        Num89 := ioresult;
-        if Num89=0 then begin
-          blockread(Temp19, Val61, 4100, Num90);
-          Total65 := filesize(Temp19);
-          Num89 := ioresult;
-          if Num89=0 then begin
-            Num53 := 1;
-            while Buf290[Num53]<>0 do begin
-              inc(Num53);
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        Value39 := FileMode;
+        FileMode := 64;
+        Assign(Temp53, TextBuf4);                                     { Associate the file with its DOS name. }
+        Reset(Temp53, 1);
+        FileMode := Value39;
+        Num42 := IOResult;
+        if Num42 = 0 then
+        begin
+          BlockRead(Temp53, Value17, 4100, Temp99);
+          Dispatch4 := FileSize(Temp53);
+          Num42 := IOResult;
+          if Num42 = 0 then
+          begin
+            Num5 := 1;
+            while Temp20[Num5]<>0 do
+            begin
+              Inc(Num5);
             end;
-            dec(Num53);
-            move(Val62, Val63, Num53 * 4);
-            if Num53>1 then begin
+            Dec(Num5);
+            Move(Value18, Value19, Num5 shl 2);                       { Copy the data to the destination. }
+            if Num5 > 1 then
+            begin
               repeat
-                Total64 := Total32;
-                for Num77 := 2 to Num53 do begin
-                  Num78 := Num77 - 1;
-                  if Buf291[Num78]>Buf291[Num77] then begin
-                    Total64 := Buf291[Num78];
-                    Buf291[Num78] := Buf291[Num77];
-                    Buf291[Num77] := Total64;
+                Dispatch3 := Total7;
+                for Num52 := 2 to Num5 do
+                begin
+                  Total28 := Num52 - 1;
+                  if Temp21[Total28]>Temp21[Num52] then
+                  begin
+                    Dispatch3 := Temp21[Total28];
+                    Temp21[Total28] := Temp21[Num52];
+                    Temp21[Num52] := Dispatch3;
                   end;
                 end;
-              until Total64=Total32;
-              for Num96 := 1 to Num53 - 1 do begin
-                Buf291[Num96] := (Buf291[Num96 + 1]) - Buf291[Num96];
+              until Dispatch3=Total7;
+              for Num39 := 1 to Num5 - 1 do
+              begin
+                Temp21[Num39] := Temp21[Num39 + 1] - Temp21[Num39];
               end;
-              Buf291[Num53] := Total65 - Buf291[Num53];
-            end else begin
-              Total32 := (filesize(Temp19) - Total33) + 1;
+              Temp21[Num5] := Dispatch4 - Temp21[Num5];
+            end
+            else
+            begin
+              Total7 := FileSize(Temp53) - Total6 + 1;                { Get the file length in records. }
             end;
           end;
         end;
       end;
     end;
   end;
-  ApFaxReadBlock10 := Num89;
+  ApFaxReadBlock10 := Num42;
 end;
-{ Read the next block. }
-procedure ApFaxReadBlock11(Arg: pointer; Arg2: TStr79);
+
+{$F+}
+procedure ApFaxCloseClose11(Arg3: Pointer; Arg2: TStr79);
+label Branch2;
 var
-  Buf343: array[1..2] of byte;
-  Val111: byte absolute Buf343;
-  Num104: word absolute Buf343; label Branch4;
+  Num65: Word;
+  Value85: Byte absolute Num65;
 begin
-  with PFields106(Arg)^ do begin
-    with PFields107(Addr2)^ do begin
-      with PFields108(Addr11)^ do begin
-        ApFaxCopyData2(Arg);
-        Temp18 := UpperText(Arg2);
-        Temp18 := GetStrCase2(Temp17, 'DCX');
-        SetPortStatus(0);
-        if GetApFax5(Arg, 1, 0)<>0 then begin
-          SetPortStatus(2926);
-        end else begin
-          SetPortStatus(ApFaxReadBlock10(Arg));
-          if PortStatus<>0 then begin
-            if GetApFax5(Arg, 0, 1)<>0 then begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        ApFaxClearApFax13(Arg3);
+        Temp41 := StriHelpGetStriHelp12(Arg2);
+        Temp41 := StriHelpGetStriHelp2(TextBuf4, 'DCX');
+        UpdateAsynPro9(0);
+        if GetApFax5(Arg3, 1, 0) <> 0 then
+        begin
+          UpdateAsynPro9(2926);
+        end
+        else
+        begin
+          UpdateAsynPro9(ApFaxReadBlock10(Arg3));
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
-          end else begin
-            if Total34<>987654321 then begin
-              SetPortStatus(9973);
-            end else begin
-              SetPortStatus(ApFaxWriteBlock(Arg, Arg2));
-              if PortStatus=0 then begin
-                Num16 := 1;
-                while Buf290[Num16]<>0 do begin
-                  Total15 := 1;
-                  if GetApFax5(Arg, 0, 0)<>0 then begin
-                    SetPortStatus(2926);
-                    goto Branch4;
-                  end;
-                  seek(Temp19, Buf290[Num16]);
-                  blockread(Temp19, Val55, 128);                        { Read the next block. }
-                  SetPortStatus(ioresult);
-                  if PortStatus<>0 then begin
-                    goto Branch4;
-                  end;
-                  Total29 := Buf291[Num16] - 128;
-                  ApFaxSetStatus5(Arg);
-                  if PortStatus<>0 then begin
-                    goto Branch4;
-                  end;
-                  ApFaxCopyData4(Arg, Addr12^, Val111);
-                  if GetApFax7(Arg, Addr12^, Num104)=0 then begin
-                    SetPortStatus(160);
-                    goto Branch4;
-                  end;
-                  inc(Num34);
-                  if ApFaxWriteBlock3(Arg, Num34, Val43)<>0 then begin
-                    SetPortStatus(160);
-                    goto Branch4;
-                  end;
-                  inc(Num16);
+          end
+          else if Total8<>987654321 then
+          begin
+            UpdateAsynPro9(9973);
+          end
+          else
+          begin
+            UpdateAsynPro9(ApFaxWriteBlock(Arg3, Arg2));
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              Num23 := 1;
+              while Temp20[Num23]<>0 do
+              begin
+                Total20 := 1;
+                if GetApFax5(Arg3, 0, 0) <> 0 then
+                begin
+                  UpdateAsynPro9(2926);
+                  goto Branch2;
                 end;
-                dec(Num16);
-                SetPortStatus(ApFaxWriteBlock2(Arg));
-                if PortStatus<>0 then begin
-                  goto Branch4;
+                Seek(Temp53, Temp20[Num23]);                          { Position the file before the next transfer. }
+                BlockRead(Temp53, Value58, 128);
+                UpdateAsynPro9(IOResult);
+                if AsynPro9GetAsynPro95 <> 0 then
+                begin
+                  goto Branch2;
                 end;
-                close(Temp19);
-                if ioresult=0 then begin
+                Total24 := Temp21[Num23] - 128;
+                ApFaxClearApFax15(Arg3);
+                if AsynPro9GetAsynPro95 <> 0 then
+                begin
+                  goto Branch2;
                 end;
-                close(Temp12);
-                if ioresult=0 then begin
+                ApFaxCopyData4(Arg3, PByte(Addr22)^, Value85);
+                if ApFaxGetApFax28(Arg3, PByte(Addr22)^, Num65) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  goto Branch2;
                 end;
-                SetPortStatus(0);
-                Val46 := 0;
-                if GetApFax5(Arg, 0, 1)<>0 then begin
+                Inc(Num24);
+                if ApFaxWriteBlock3(Arg3, Num24, Value52) <> 0 then
+                begin
+                  UpdateAsynPro9(160);
+                  goto Branch2;
                 end;
-                exit;
+                Inc(Num23);
               end;
-              Branch4: ;
-              close(Temp19);
-              if ioresult=0 then begin
+              Dec(Num23);
+              UpdateAsynPro9(ApFaxWriteBlock2(Arg3));
+              if AsynPro9GetAsynPro95 <> 0 then
+              begin
+              end
+              else
+              begin
+                Close(Temp53);                                        { Release the file handle. }
+                if IOResult = 0 then
+                begin
+                end;
+                Close(Temp40);
+                if IOResult = 0 then
+                begin
+                end;
+                UpdateAsynPro9(0);
+                Value48 := 0;
+                if GetApFax5(Arg3, 0, 1) <> 0 then
+                begin
+                end;
+                Exit;
               end;
-              close(Temp12);
-              if ioresult=0 then begin
-              end;
-              erase(Temp12);
-              if ioresult=0 then begin
-              end;
-              Val46 := 0;
-              if GetApFax5(Arg, 0, 1)<>0 then begin
-              end;
+            end;
+            Branch2:
+            Close(Temp53);                                            { Release the file handle. }
+            if IOResult = 0 then
+            begin
+            end;
+            Close(Temp40);
+            if IOResult = 0 then
+            begin
+            end;
+            Erase(Temp40);
+            if IOResult = 0 then
+            begin
+            end;
+            Value48 := 0;
+            if GetApFax5(Arg3, 0, 1) <> 0 then
+            begin
             end;
           end;
         end;
@@ -2683,797 +2975,1022 @@ begin
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus8(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax68(var Arg2);
 begin
-  if TryGetMem(Arg, 180)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields109(pointer(Arg))^ do begin
-      Total35 := 0;
-      ApFaxSetStatus(Val13);
-      if Total14=0 then begin
-        FreeApFax7(Arg);
-        SetPortStatus(8);
-      end else begin
-        if TryGetMem(Val64, 8192)=0 then begin
-          SetPortStatus(8);
-          FreeApFax7(Arg);
-        end else begin
-          Num13 := 0;
-          Num54 := 0;
-          Num55 := 0;
-          Num14 := 0;
-          Num15 := 1;
-          Num10 := 0;
-          Total36 := 0;
-          Total37 := 0;
-          Total38 := 0;
-          Total39 := 0;
-          SetPortStatus(0);
-        end;
+  if GetAsynPr11(Byte(Arg2), 180) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr14 := nil;
+      ApFaxClearApFax12(Value);
+      if Total2=0 then
+      begin
+        ApFaxUpdateApFax69(Byte(Arg2));
+        UpdateAsynPro9(8);
+      end
+      else if GetAsynPr11(Value20, 8192) = 0 then
+      begin
+        UpdateAsynPro9(8);
+        ApFaxUpdateApFax69(Byte(Arg2));
+      end
+      else
+      begin
+        QV := 0;
+        Num2 := 0;
+        Num3 := 0;
+        QW := 0;
+        QX := 1;
+        QY := 0;
+        Addr10 := nil;
+        Addr11 := nil;
+        Addr12 := nil;
+        Addr13 := nil;
+        UpdateAsynPro9(0);
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax7(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax69(var Arg2);
 begin
-  with PFields110(pointer(Arg))^ do begin
-    FreeApFax(Val13);
-    ReleaseMem(Val64, 8192);
+  with PFields(Pointer(Arg2))^ do
+  begin
+    ApFaxUpdateApFax51(Value);
+    UpdateAsynPr11(Value20, 8192);
   end;
-  ReleaseMem(Arg, 180);
+  UpdateAsynPr11(Byte(Arg2), 180);
 end;
-{ Check the file operation. }
-function ApFaxAssignFile2(Arg: pointer): word;
+
+{$F+}
+function ApFaxSetReset9(Arg2: Pointer): Word;
 var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
+  Num42: Word;
 begin
-  with PFields111(Arg)^ do begin
-    with PFields112(Addr2)^ do begin
-      Num12 := 0;
-      Num8 := 65535;
-      assign(Temp20, Temp17);
-    end;
-    reset(Temp20, 1);
-  end;
-  Num89 := ioresult;
-  ApFaxAssignFile2 := Num89;
-end;
-{ Check the result of the port operation. }
-function ApFaxSeekFile(Arg: pointer; Arg2: longint): byte;
-begin
-  with PFields113(Arg)^ do begin
-    with PFields114(Addr2)^ do begin
-      seek(Temp20, Arg2);
-      SetPortStatus(ioresult);
-      ApFaxSeekFile := byte(PortStatus=0);
-      Num12 := 0;
-      Num8 := 999;
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      QU := 0;
+      QO := 65535;
+      Value39 := FileMode;
+      FileMode := 64;
+      Assign(Temp22, TextBuf4);                                       { Associate the file with its DOS name. }
+      Reset(Temp22, 1);
+      FileMode := Value39;
     end;
   end;
+  Num42 := IOResult;
+  ApFaxSetReset9 := Num42;
 end;
-{ Read the next block. }
-function ApFaxReadBlock12(Arg: pointer): byte;
-begin
-  with PFields115(Arg)^ do begin
-    with PFields116(Addr2)^ do begin
-      SetPortStatus(0);
-      if Num8>=Num12 then begin
-        blockread(Temp20, Addr14^, 8192, Num12);
-        SetPortStatus(ioresult);
-        Num8 := 0;
-      end;
-      ApFaxReadBlock12 := POctetAt02(Total35)^[Num8];
-      inc(Num8);
-    end;
-  end;
-end;
-{ Return the fax scan line. }
-function GetApFax9(Arg: pointer): word;
-begin
-  with PFields117(Arg)^ do begin
-    with PFields118(Addr2)^ do begin
-      if Val50<>0 then begin
-        GetApFax9 := (ApFaxReadBlock12(Arg) shl 8) + ApFaxReadBlock12(Arg);
-      end else begin
-        GetApFax9 := ApFaxReadBlock12(Arg) + (ApFaxReadBlock12(Arg) shl 8);
-      end;
-    end;
-  end;
-end;
-{ Return the fax scan line. }
-function GetApFax10(Arg: pointer): longint;
-begin
-  with PFields119(Arg)^ do begin
-    with PFields120(Addr2)^ do begin
-      if Val50<>0 then begin
-        GetApFax10 := ((((longint(ApFaxReadBlock12(Arg))) shl 24) + ((longint(ApFaxReadBlock12(Arg))) shl 16)) + ((
-  longint(ApFaxReadBlock12(
-Arg))) shl 8)) + ApFaxReadBlock12(Arg);
-      end else begin
-        GetApFax10 := ((ApFaxReadBlock12(Arg) + ((longint(ApFaxReadBlock12(Arg))) shl 8)) + ((longint(ApFaxReadBlock12(
-  Arg))) shl 16)) + ((
-longint(ApFaxReadBlock12(Arg))) shl 24);
-      end;
-    end;
-  end;
-end;
-{ Return the fax scan line. }
-function GetApFax11(Arg: pointer): byte;
+
+{$F+}
+function ApFaxSeekFile(Arg3: Pointer; Arg2: Longint): Byte;
 var
-  Buf298: byte;
-  Val112: byte absolute Buf298;
-  Val108: byte;
-  Val109: byte absolute Val108;
-  Buf302: array[1..5] of byte;
-  Total58: longint absolute Buf302;
+  Temp89: TByteArray1;
 begin
-  with PFields121(Arg)^ do begin
-    with PFields122(Addr2)^ do begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      Seek(Temp22, Arg2);                                             { Position the file before the next transfer. }
+      UpdateAsynPro9(IOResult);
+      ApFaxSeekFile := Ord(AsynPro9GetAsynPro95 = 0);
+      QU := 0;
+      QO := 999;
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxReadApFax6(Arg2: Pointer): Byte;
+var
+  Temp89: TByteArray1;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      UpdateAsynPro9(0);
+      if QO >= QU then
+      begin
+        BlockRead(Temp22, PByte(Addr14)^, 8192, QU);                  { Read the next block. }
+        UpdateAsynPro9(IOResult);
+        QO := 0;
+      end;
+      ApFaxReadApFax6 := Temp26(Addr14)^[QO];
+      Inc(QO);
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxGetApFax29(Arg2: Pointer): Word;
+var
+  Value84: Byte;
+  Num42: Byte;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      Value84 := ApFaxReadApFax6(Arg2);
+      Num42 := ApFaxReadApFax6(Arg2);
+      if Value14 <> 0 then
+      begin
+        ApFaxGetApFax29 := Value84 + Num42 shl 8;
+      end
+      else
+      begin
+        ApFaxGetApFax29 := Num42 + Value84 shl 8;
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+function ApFaxGetApFax30(Arg2: Pointer): Longint;
+var
+  Value69: Byte;
+  Temp99: Byte;
+  Value86: Byte;
+  Num39: Byte;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      Value69 := ApFaxReadApFax6(Arg2);
+      Temp99 := ApFaxReadApFax6(Arg2);
+      Value86 := ApFaxReadApFax6(Arg2);
+      Num39 := ApFaxReadApFax6(Arg2);
+      if Value14 <> 0 then
+      begin
+        ApFaxGetApFax30 := Value69 + (Longint(Num39) shl 24 + Longint(Value86) shl 16 + Longint(Temp99) shl 8);
+      end
+      else
+      begin
+        ApFaxGetApFax30 := Num39 + (Longint(Value69) shl 24 + Longint(Temp99) shl 16 + Longint(Value86) shl 8);
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+function GetApFax11(Arg2: Pointer): Byte;
+var
+  Temp89: Byte;
+  Value84: Byte;
+  Num39: TByteArray5;
+  Total30: Longint absolute Num39;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
       GetApFax11 := 0;
-      Val112 := ApFaxReadBlock12(Arg);
-      Val109 := ApFaxReadBlock12(Arg);
-      if (Val112=73) and (Val109=73) then begin
-        Val50 := 1;
-      end else begin
-        if (Val112=77) and (Val109=77) then begin
-          Val50 := 0;
-        end else begin
-          exit;
-        end;
+      Temp89 := ApFaxReadApFax6(Arg2);
+      Value84 := ApFaxReadApFax6(Arg2);
+      if (Temp89 = 73) and (Value84 = 73) then
+      begin
+        Value14 := 1;
+      end
+      else if (Temp89 = 77) and (Value84 = 77) then
+      begin
+        Value14 := 0;
+      end
+      else
+      begin
+        Exit;
       end;
-      Num9 := GetApFax9(Arg);
-      if Num9<>42 then begin
-        exit;
+      QP := ApFaxGetApFax29(Arg2);
+      if QP <> 42 then
+      begin
+        Exit;
       end;
     end;
   end;
-  Total58 := GetApFax10(Arg);
-  if (Total58>0) and (ApFaxSeekFile(Arg, Total58)<>0) then begin
+  Total30 := ApFaxGetApFax30(Arg2);
+  if (Total30>0) and (ApFaxSeekFile(Arg2, Total30) <> 0) then
+  begin
     GetApFax11 := 1;
   end;
 end;
-{ Call the fax scan line. }
-function RunApFax10(Arg: pointer): longint;
+
+{$F+}
+function RunApFax10(Arg2: Pointer): Longint;
 var
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
-  Buf302: array[1..2] of byte;
-  Num96: word absolute Buf302;
-  Buf304: array[1..4] of byte;
-  Total66: longint absolute Buf304;
-  Buf306: array[1..4] of byte;
-  Total64: longint absolute Buf306;
-  Num80: word absolute Buf306;
-  { Check the result of the port operation. }
-  function ApFaxSetStatus9(Num73: word): word;
-  var
-    Arg8: array[1..4] of byte;
+  Temp99: Word;
+  Num39: Word;
+  Total28: Longint;
+  Dispatch3: Longint;
+  Num67: Word absolute Dispatch3;
+  {$F+}
+  function ApFaxGetApFax31(InnerArg2: Word): Word;
   begin
-    with PFields123(PPointerAt0(longint(Arg))^)^ do begin
-      if (Num73 and 7)<>0 then begin
-        ApFaxSetStatus9 := (Num73 shr 3) + 1;
-      end else begin
-        ApFaxSetStatus9 := Num73 shr 3;
+    with PFields(Arg2)^ do
+    begin
+      with PFields3(Addr5)^ do
+      begin
+        if InnerArg2 and 7 <> 0 then
+        begin
+          ApFaxGetApFax31 := InnerArg2 shr 3 + 1;
+        end
+        else
+        begin
+          ApFaxGetApFax31 := InnerArg2 shr 3;
+        end;
       end;
     end;
   end;
+
 begin
-  with PFields124(Arg)^ do begin
-    with PFields125(Addr15)^ do begin
-      if PortStatus=0 then begin
-        Num90 := GetApFax9(Arg);
-        Num96 := GetApFax9(Arg);
-        case Num96 of
-          3: begin
-            Total66 := GetApFax9(Arg);
-            if GetApFax9(Arg)=0 then begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      if AsynPro9GetAsynPro95 = 0 then
+      begin
+        Temp99 := ApFaxGetApFax29(Arg2);
+        Num39 := ApFaxGetApFax29(Arg2);
+        case Num39 of
+          3:
+            begin
+              Total28 := ApFaxGetApFax29(Arg2);
+              if ApFaxGetApFax29(Arg2) = 0 then
+              begin
+              end;
+              Dispatch3 := ApFaxGetApFax29(Arg2);
+              if ApFaxGetApFax29(Arg2) = 0 then
+              begin
+              end;
             end;
-            Total64 := GetApFax9(Arg);
-            if GetApFax9(Arg)=0 then begin
+          4:
+            begin
+              Total28 := ApFaxGetApFax30(Arg2);
+              Dispatch3 := ApFaxGetApFax30(Arg2);
             end;
-          end;
-          4: begin
-            Total66 := GetApFax10(Arg);
-            Total64 := GetApFax10(Arg);
-          end;
-          else begin
-            Total66 := GetApFax10(Arg);
-            Total64 := GetApFax10(Arg);
-          end;
+        else
+          Total28 := ApFaxGetApFax30(Arg2);
+          Dispatch3 := ApFaxGetApFax30(Arg2);
         end;
-        case Num90 of
-          255: begin
-            Num37 := Num80;
-          end;
-          256: begin
-            Num17 := Num80;
-            Num23 := ApFaxSetStatus9(Num17) - 1;
-            Val65 := FaxBuf3Buffer[Num17 mod 8];
-          end;
-          257: begin
-            Num38 := Num80;
-          end;
-          278: begin
-            if Num96=4 then begin
-              Total40 := Total64;
-            end else begin
-              Total40 := Total64 and 65535;
+        case Temp99 of
+          255:
+            begin
+              QV := Num67;
             end;
-          end;
-          273: begin
-            if Num96=4 then begin
-              Total41 := Total64;
-              Total42 := Total66;
-            end else begin
-              Total41 := Total64 and 65535;
-              Total42 := Total66 and 65535;
+          256:
+            begin
+              Num2 := Num67;
+              Num3 := ApFaxGetApFax31(Num2) - 1;
+              Value21 := Temp85[Num2 mod 8];
             end;
-          end;
-          259: begin
-            Num40 := Num80;
-            if (Num40<>1) and (Num40<>32773) then begin
-              SetPortStatus(9973);
+          257:
+            begin
+              QW := Num67;
             end;
-          end;
-          262: begin
-            Num16 := Num80;
-          end;
-          258: begin
-            if Total64<>1 then begin
-              SetPortStatus(9973);
+          278:
+            begin
+              if Num39 = 4 then
+              begin
+                Total9 := Dispatch3;
+              end
+              else
+              begin
+                Total9 := Dispatch3 and 65535;
+              end;
             end;
-          end;
-          279: begin
-            Total43 := Total64;
-          end;
-          else begin
-          end;
+          273:
+            begin
+              if Num39 = 4 then
+              begin
+                Total10 := Dispatch3;
+                Total11 := Total28;
+              end
+              else
+              begin
+                Total10 := Dispatch3 and 65535;
+                Total11 := Total28 and 65535;
+              end;
+            end;
+          259:
+            begin
+              QX := Num67;
+              if (QX <> 1) and (QX <> 32773) then
+              begin
+                UpdateAsynPro9(9973);
+              end;
+            end;
+          262:
+            begin
+              QY := Num67;
+            end;
+          258:
+            begin
+              if Dispatch3<>1 then
+              begin
+                UpdateAsynPro9(9973);
+              end;
+            end;
+          279:
+            begin
+              Total12 := Dispatch3;
+            end;
+        else
         end;
-        RunApFax10 := Total66;
+        RunApFax10 := Total28;
       end;
     end;
   end;
 end;
-{ Check the result of the port operation. }
-function ApFaxCheckStatus(Arg: pointer): byte;
+
+{$F+}
+function ApFaxCheckStatus(Arg2: Pointer): Byte;
 var
-  Buf318: array[1..3] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Num90: word absolute Buf319;
+  Num42: TByteArray3;
+  Temp99: Word;
+  Num55: Word absolute Num42;
 begin
-  with PFields126(Arg)^ do begin
-    with PFields127(Addr2)^ do begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
       ApFaxCheckStatus := 0;
-      Num89 := GetApFax9(Arg);
-      for Num90 := 1 to Num89 do begin
-        if RunApFax10(Arg)=0 then begin
+      Num55 := ApFaxGetApFax29(Arg2);
+      for Temp99 := 1 to Num55 do
+      begin
+        if RunApFax10(Arg2)=0 then
+        begin
         end;
-        if PortStatus<>0 then begin
-          exit;
+        if AsynPro9GetAsynPro95 <> 0 then
+        begin
+          Exit;
         end;
       end;
-      if (Num54=0) or (Num14=0) or (Total37=0) then begin
-      end else begin
-        ApFaxCheckStatus := 1;
+      if (Num2 = 0) or (QW = 0) or (Total10=0) then
+      begin
+        Exit;
       end;
     end;
   end;
+  ApFaxCheckStatus := 1;
 end;
-{ Initialise the work area. }
-procedure ApFaxClearBuffer5(Arg: pointer; var Arg2);
+
+{$F+}
+procedure ApFaxClearBuffer5(Arg3: Pointer; var Arg2);
 var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-  Val108: byte;
-  Val109: byte absolute Val108;
-  Buf318: byte;
-  Val110: byte absolute Buf318;
+  Temp89: Word;
+  Value84: Byte;
+  Num42: Byte;
 begin
-  with PFields128(Arg)^ do begin
-    with PFields129(Addr2)^ do begin
-      if Num15=1 then begin
-        for Num71 := 0 to Num55 do begin
-          TOctetAt0(Arg2)[Num71] := ApFaxReadBlock12(Arg);
-        end;
-      end else begin
-        if Num15=32773 then begin
-          Num71 := 0;
-          while Num71<Num55 do begin
-            Val109 := ApFaxReadBlock12(Arg);
-            if Val109>128 then begin
-              Val109 := (not Val109) + 2;
-              Val110 := ApFaxReadBlock12(Arg);
-              if (Val109 + Num71)<2048 then begin
-                fillchar(TOctetAt0(Arg2)[Num71], Val109, Val110);
-              end;
-              inc(Num71, Val109);
-            end else begin
-              Val109 := Val109 + 1;
-              while Val109>0 do begin
-                if Num71<2048 then begin
-                  TOctetAt0(Arg2)[Num71] := ApFaxReadBlock12(Arg);
-                end;
-                inc(Num71);
-                dec(Val109);
-              end;
-            end;
-          end;
-        end;
-      end;
-      if Num10>0 then begin
-        for Num71 := 0 to Num55 do begin
-          TOctetAt0(Arg2)[Num71] := not (TOctetAt0(Arg2)[Num71]);
-          if Num71=Num55 then begin
-            TOctetAt0(Arg2)[Num71] := (TOctetAt0(Arg2)[Num71]) and Val66;
-          end;
-        end;
-      end;
-    end;
-  end;
-end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus10(Arg: pointer);
-var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-begin
-  with PFields130(Arg)^ do begin
-    with PFields131(Addr2)^ do begin
-      Num71 := Total38 * 8;
-      if TryGetMem(Val67, Num71)=0 then begin
-        SetPortStatus(8);
-      end else begin
-        if ApFaxSeekFile(Arg, Total44)<>0 then begin
-          Num89 := 1;
-          while (Num89<=Total38) and (PortStatus=0) do begin
-            PField7(Total45)^.v[Num89].v := GetApFax10(Arg);
-            inc(Num89);
-          end;
-          if PortStatus<>0 then begin
-            exit;
-          end;
-          if ApFaxSeekFile(Arg, Total37)=0 then begin
-            exit;
-          end;
-          Num89 := 1;
-          while (Num89<=Total38) and (PortStatus=0) do begin
-            PField3(Total45)^[Num89].v := GetApFax10(Arg);
-            inc(Num89);
-          end;
-        end;
-      end;
-    end;
-  end;
-end;
-{ Call the fax scan line. }
-procedure RunApFax11(Arg: pointer; Arg2: TStr79);
-var
-  Buf343: array[1..2] of byte;
-  Idx21: integer absolute Buf343;
-  Buf331: array[1..4] of byte;
-  Val113: byte absolute Buf331;
-  Num98: word absolute Buf331;
-  Buf344: array[1..4] of byte;
-  Idx23: integer absolute Buf344;
-  Total67: longint absolute Buf344;
-  Buf345: array[1..6] of byte;
-  Num105: word absolute Buf345;
-  Buf346: array[1..2] of byte;
-  Num106: word absolute Buf346;
-  Buf347: array[1..2] of byte;
-  Num107: word absolute Buf347; label Branch5;
-  { Check the result of the port operation. }
-  procedure ApFaxRemoveFile3;
-  var
-    Buf326: array[1..2] of byte;
-    Num95: word absolute Buf326;
+  with PFields(Arg3)^ do
   begin
-    with PFields132(Arg)^ do begin
-      with PFields133(Addr2)^ do begin
-        Idx21 := 0;
-        for Num95 := 0 to Num14 - 1 do begin
-          fillchar(Addr12^, 2048, 0);
-          ApFaxClearBuffer5(Arg, Addr12^);
-          Num106 := Num54 div 8;
-          if (Num105<>0) and ((Num105 + Num106)<2048) then begin
-            move(Addr12^, POctetAt02(Total30)^[Num105], Num54 div 8);
-            fillchar(Addr12^, Num105, 0);
+    with PFields3(Addr5)^ do
+    begin
+      if QX = 1 then
+      begin
+        for Temp89 := 0 to Num3 do
+        begin
+          Temp2(Arg2)[Temp89] := ApFaxReadApFax6(Arg3);
+        end;
+      end
+      else if QX = 32773 then
+      begin
+        Temp89 := 0;
+        while Temp89 < Num3 do
+        begin
+          Value84 := ApFaxReadApFax6(Arg3);
+          if Value84 > 128 then
+          begin
+            Value84 := not Value84 + 2;
+            Num42 := ApFaxReadApFax6(Arg3);
+            if Value84 + Temp89 < 2048 then
+            begin
+              FillChar(Temp2(Arg2)[Temp89], Value84, Num42);          { Initialise the work area. }
+            end;
+            Inc(Temp89, Value84);
+          end
+          else
+          begin
+            Value84 := Value84 + 1;
+            while Value84 > 0 do
+            begin
+              if Temp89 < 2048 then
+              begin
+                Temp2(Arg2)[Temp89] := ApFaxReadApFax6(Arg3);
+              end;
+              Inc(Temp89);
+              Dec(Value84);
+            end;
           end;
-          ApFaxClearBuffer4(Arg, Addr12^);
-          if GetApFax7(Arg, Addr10^, Num35)=0 then begin
-            SetPortStatus(160);
-            exit;
+        end;
+      end;
+      if QY > 0 then
+      begin
+        for Temp89 := 0 to Num3 do
+        begin
+          Temp2(Arg2)[Temp89] := not Temp2(Arg2)[Temp89];
+          if Temp89 = Num3 then
+          begin
+            Temp2(Arg2)[Temp89] := Temp2(Arg2)[Temp89] and Value21;
           end;
-          inc(Idx21);
-          if Idx21>=FaxNum then begin
-            inc(Total15, 1);
-            Idx21 := 0;
-            if GetApFax5(Arg, 0, 0)<>0 then begin
-              SetPortStatus(2926);
-              exit;
+        end;
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax70(Arg2: Pointer);
+var
+  Temp89: Word;
+  Num42: Word;
+begin
+  with PFields(Arg2)^ do
+  begin
+    with PFields3(Addr5)^ do
+    begin
+      Temp89 := Word(Total11 * 8);
+      if GetAsynPr11(Value22, Temp89) = 0 then
+      begin
+        UpdateAsynPro9(8);
+      end
+      else if ApFaxSeekFile(Arg2, Total12) <> 0 then
+      begin
+        Num42 := 1;
+        while (Num42<=Total11) and (AsynPro9GetAsynPro95 = 0) do
+        begin
+          Temp62(Addr15)^.v[Num42].v := ApFaxGetApFax30(Arg2);
+          Inc(Num42);
+        end;
+        if AsynPro9GetAsynPro95 <> 0 then
+        begin
+          Exit;
+        end;
+        if ApFaxSeekFile(Arg2, Total10) = 0 then
+        begin
+          Exit;
+        end;
+        Num42 := 1;
+        while (Num42<=Total11) and (AsynPro9GetAsynPro95 = 0) do
+        begin
+          Temp64(Addr15)^[Num42].v := ApFaxGetApFax30(Arg2);
+          Inc(Num42);
+        end;
+      end;
+    end;
+  end;
+end;
+
+{$F+}
+procedure ApFaxUpdateApFax71(Arg3: Pointer; Arg2: TStr79);
+label Branch3;
+var
+  Num65: Word;
+  Num56: TByteArray4;
+  Num57: Longint;
+  Dispatch23: TByteArray6;
+  Num68: Word;
+  Dispatch24: Word;
+  Num69: Word absolute Dispatch23;
+  Num70: Word absolute Num57;
+  Value87: Byte absolute Num56;
+  Num71: Word absolute Num56;
+  Idx14: Integer absolute Num65;
+  {$F+}
+  procedure ClearClose;
+  var
+    Num50: Word;
+  begin
+    with PFields(Arg3)^ do
+    begin
+      with PFields2(Addr5)^ do
+      begin
+        Num65 := 0;
+        for Num50 := 0 to QW - 1 do
+        begin
+          FillChar(PByte(Addr22)^, 2048, 0);                          { Initialise the work area. }
+          ApFaxClearBuffer5(Arg3, PByte(Addr22)^);
+          Num68 := Idx shr 3 + Ord(Num2 mod 8 <> 0);
+          if (Num69 <> 0) and (Num69 + Num68 < 2048) then
+          begin
+            Move(PByte(Addr22)^, Temp26(Addr22)^[Num69], Num68);
+            FillChar(PByte(Addr22)^, Num69, 0);
+          end;
+          ApFaxClearBuffer4(Arg3, PByte(Addr22)^);
+          if ApFaxGetApFax28(Arg3, PByte(Addr21)^, QG) = 0 then
+          begin
+            UpdateAsynPro9(160);
+            Break;
+          end;
+          Inc(Num65);
+          if Longint(Idx14)>=FaxArea then
+          begin
+            Inc(Total20);
+            Num65 := 0;
+            if GetApFax5(Arg3, 0, 0) <> 0 then
+            begin
+              UpdateAsynPro9(2926);
+              Break;
             end;
           end;
         end;
       end;
     end;
   end;
+
 begin
-  with PFields134(Arg)^ do begin
-    with PFields135(Addr5)^ do begin
-      ApFaxCopyData2(Arg);
-      Num57 := 1;
-      Temp22 := UpperText(Arg2);
-      Temp22 := GetStrCase2(Temp23, 'TIF');
-      SetPortStatus(0);
-      if GetApFax5(Arg, 1, 0)<>0 then begin
-        SetPortStatus(2926);
-      end else begin
-        SetPortStatus(ApFaxAssignFile2(Arg));
-        if PortStatus<>0 then begin
-          if GetApFax5(Arg, 0, 1)<>0 then begin
+  with PFields(Arg3)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      ApFaxClearApFax13(Arg3);
+      Num23 := 1;
+      Temp41 := StriHelpGetStriHelp12(Arg2);
+      Temp41 := StriHelpGetStriHelp2(TextBuf4, 'TIF');
+      UpdateAsynPro9(0);
+      if GetApFax5(Arg3, 1, 0) <> 0 then
+      begin
+        UpdateAsynPro9(2926);
+      end
+      else
+      begin
+        UpdateAsynPro9(ApFaxSetReset9(Arg3));
+        if AsynPro9GetAsynPro95 <> 0 then
+        begin
+          if GetApFax5(Arg3, 0, 1) <> 0 then
+          begin
           end;
-        end else begin
-          if (GetApFax11(Arg)=0) or (ApFaxCheckStatus(Arg)=0) then begin
-            SetPortStatus(9973);
-          end else begin
-            if Total46>1 then begin
-              ApFaxSetStatus10(Arg);
-              if PortStatus<>0 then begin
-                goto Branch5;
+        end
+        else
+        begin
+          if (GetApFax11(Arg3) = 0) or (ApFaxCheckStatus(Arg3) = 0) then
+          begin
+            UpdateAsynPro9(9973);
+          end
+          else
+          begin
+            if Total11>1 then
+            begin
+              ApFaxUpdateApFax70(Arg3);
+              if AsynPro9GetAsynPro95 <> 0 then
+              begin
+                goto Branch3;
               end;
             end;
-            SetPortStatus(ApFaxWriteBlock(Arg, Arg2));
-            if PortStatus=0 then begin
-              fillchar(Val69, 16, 0);
-              with PFields136(@Val69)^ do begin
-                Num50 := 4;
-                if Val57<>0 then begin
-                  Num50 := Num50 or 1;
+            UpdateAsynPro9(ApFaxWriteBlock(Arg3, Arg2));
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              FillChar(Value52, 16, 0);                               { Initialise the work area. }
+              with Temp39 do
+              begin
+                Num15 := 4;
+                if Value51 <> 0 then
+                begin
+                  Num15 := Num15 or 1;
                 end;
               end;
-              if ApFaxWriteBlock4(Arg, Val69, 16, 0)=0 then begin
-                SetPortStatus(160);
-              end else begin
-                if (Num58<>0) and (ApFaxCopyData5(Arg, Num58)=0) then begin
-                  SetPortStatus(160);
-                end else begin
-                  if FlagIsSet(Num59, 1)<>0 then begin
-                    Val56 := byte((Val57=0) and ((Num52 shl 1)<=(Num60 - Num61)));
+              if ApFaxWriteBlock4(Arg3, Value52, 16, 0) = 0 then
+              begin
+                UpdateAsynPro9(160);
+              end
+              else if (Num22 <> 0) and (ApFaxCopyData5(Arg3, Num22) = 0) then
+              begin
+                UpdateAsynPro9(160);
+              end
+              else
+              begin
+                if FlagIsSet(Num25, 1) <> 0 then                      { Test the selected bits. }
+                begin
+                  Temp42 := (Value51 = 0) and (Num2 shl 1 <= Num20 - Num21);
+                end;
+                Num69 := 0;
+                if (FlagIsSet(Num25, 2) <> 0) and (Num20 - Num2 >= 16) then
+                begin
+                  if Value48 <> 0 then
+                  begin
+                    Num69 := (Num20 - Num2 shl 1) shr 5;
+                  end
+                  else
+                  begin
+                    Num69 := (Num20 - Num2) shr 4;
                   end;
-                  Num105 := 0;
-                  if (FlagIsSet(Num59, 2)<>0) and ((Num60 - Num52)>=16) then begin
-                    if Val56<>0 then begin
-                      Num105 := (Num60 - (Num52 shl 1)) div 32;
-                    end else begin
-                      Num105 := (Num60 - Num52) div 16;
+                end;
+                Num65 := 0;
+                if Total11=1 then
+                begin
+                  if ApFaxSeekFile(Arg3, Total13 + Total10) = 0 then
+                  begin
+                    goto Branch3;
+                  end;
+                  ClearClose;
+                  if AsynPro9GetAsynPro95 <> 0 then
+                  begin
+                    goto Branch3;
+                  end;
+                end
+                else
+                begin
+                  for Num57 := 1 to Total11 do
+                  begin
+                    if ApFaxSeekFile(Arg3, Temp64(Addr15)^[Num70].v) = 0 then
+                    begin
+                      goto Branch3;
+                    end;
+                    QW := Word(Temp62(Addr15)^.v[Num70].v div Num3);
+                    if Temp62(Addr15)^.v[Num70].v mod Num3<>0 then
+                    begin
+                      Inc(QW);
+                    end;
+                    ClearClose;
+                    if AsynPro9GetAsynPro95 <> 0 then
+                    begin
+                      goto Branch3;
                     end;
                   end;
-                  Idx21 := 0;
-                  if Total46=1 then begin
-                    if ApFaxSeekFile(Arg, Total47 + Total48)=0 then begin
-                      goto Branch5;
-                    end;
-                    ApFaxRemoveFile3;
-                    if PortStatus<>0 then begin
-                      goto Branch5;
-                    end;
-                  end else begin
-                    for Total67 := 1 to Total46 do begin
-                      if (ApFaxSeekFile(Arg, PField3(Total49)^[Idx23].v))=0 then begin
-                        goto Branch5;
-                      end;
-                      Num51 := (PField7(Total49)^.v[Idx23].v) div Num56;
-                      if ((PField7(Total49)^.v[Idx23].v) mod Num56)<>0 then begin
-                        inc(Num51);
-                      end;
-                      ApFaxRemoveFile3;
-                      if PortStatus<>0 then begin
-                        goto Branch5;
-                      end;
-                    end;
-                    Num107 := Total46 * 8;
-                    ReleaseMem(Val68, Num107);
-                  end;
-                  ApFaxCopyData4(Arg, Addr16^, Val113);
-                  if GetApFax7(Arg, Addr16^, Num98)=0 then begin
-                    SetPortStatus(160);
-                  end else begin
-                    inc(Num62);
-                    if ApFaxWriteBlock3(Arg, Num62, Val69)<>0 then begin
-                      SetPortStatus(160);
-                    end else begin
-                      if ApFaxWriteBlock2(Arg)<>0 then begin
-                        SetPortStatus(160);
-                      end else begin
-                        if GetApFax5(Arg, 0, 0)<>0 then begin
-                          SetPortStatus(2926);
-                        end else begin
-                          SetPortStatus(0);
-                        end;
-                      end;
-                    end;
+                  Dispatch24 := Word(Total11 * 8);
+                  UpdateAsynPr11(Value22, Dispatch24);
+                end;
+                ApFaxCopyData4(Arg3, PByte(Addr22)^, Value87);
+                if ApFaxGetApFax28(Arg3, PByte(Addr22)^, Num71) = 0 then
+                begin
+                  UpdateAsynPro9(160);
+                end
+                else
+                begin
+                  Inc(Num24);
+                  if ApFaxWriteBlock3(Arg3, Num24, Value52) <> 0 then
+                  begin
+                    UpdateAsynPro9(160);
+                  end
+                  else if ApFaxWriteBlock2(Arg3) <> 0 then
+                  begin
+                    UpdateAsynPro9(160);
+                  end
+                  else if GetApFax5(Arg3, 0, 0) <> 0 then
+                  begin
+                    UpdateAsynPro9(2926);
+                  end
+                  else
+                  begin
+                    UpdateAsynPro9(0);
                   end;
                 end;
               end;
             end;
           end;
-          Branch5: ;
-          if PortStatus<>0 then begin
-            erase(Temp24);
-          end else begin
-            close(Temp24);
+          Branch3:
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            Erase(Temp40);                                            { Remove the file from disk. }
+          end
+          else
+          begin
+            Close(Temp40);
           end;
-          if ioresult=0 then begin
+          if IOResult = 0 then
+          begin
           end;
-          close(Temp21);
-          if ioresult=0 then begin
+          Close(Temp22);
+          if IOResult = 0 then                                        { Check the file operation. }
+          begin
           end;
-          if GetApFax5(Arg, 0, 1)<>0 then begin
+          if GetApFax5(Arg3, 0, 1) <> 0 then
+          begin
           end;
         end;
       end;
     end;
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax10(Arg: pointer; Arg2: pointer; Arg3: word);
+
+{$F+}
+procedure ApFaxUpdateApFax72(Arg5: Pointer; Arg: Pointer; Arg2: Word);
 begin
-  with PFields137(Arg)^ do begin
-    inc(Num55);
-    if Idx12>306 then begin
-      exit;
+  with PFields(Arg5)^ do
+  begin
+    Inc(Num3);
+    if Idx2 > 306 then
+    begin
+      Exit;
     end;
-    with PFields138(@PField2(longint(Arg2))^[Num54])^ do begin
-      if Arg3=1 then begin
-        Num7 := Num55;
-      end else begin
-        Num63 := Num55;
+    with Temp66(Arg)^[Num2] do
+    begin
+      if Arg2 = 1 then
+      begin
+        Num27 := Num3;
+      end
+      else
+      begin
+        Num26 := Num3;
       end;
     end;
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax11(Arg: pointer; Arg2: pointer; Arg3: word; Arg4: word);
+
+{$F+}
+procedure ApFaxUpdateApFax73(Arg4: Pointer; Arg3: Pointer; Arg: Word; Arg2: Word);
+begin
+  with PFields(Arg4)^ do
+  begin
+    with Temp66(Arg3)^[Num3] do
+    begin
+      Num26 := Arg;
+      Num27 := Arg2;
+    end;
+  end;
+end;
+
+{$F+}
+function GetApFax12(Arg4: Pointer; var Arg3; var Arg2): Word;
 var
-  Arg8: array[1..4] of byte;
+  Num42: Word;
+  Temp99: Word;
+  Value79: Byte absolute Temp99;
+  Idx15: Integer absolute Num42;
 begin
-  with TFields141(PField2(longint(Arg2))^[PWordAt16(longint(Arg))^.v]) do begin
-    Num64 := Arg3;
-    Num6 := Arg4;
-  end;
-end;
-{ Return the fax scan line. }
-function GetApFax12(Arg: pointer; var Arg2; var Arg3): word;
-var
-  Buf318: array[1..2] of byte;
-  Num89: word absolute Buf318;
-  Buf319: array[1..2] of byte;
-  Val93: byte absolute Buf319;
-  Num90: word absolute Buf319;
-begin
-  with PFields139(Arg)^ do begin
-    Num90 := Num64;
-    RunApFax(Val93, Num6);
-    for Num89 := 0 to 63 do begin
-      with PFields140(@TBlock02(Arg2)[Num89])^ do begin
-        if (Num90=Num63) and (Num6=Num7) then begin
-          GetApFax12 := Num89;
-          exit;
+  with PFields(Arg4)^ do
+  begin
+    Temp99 := Num6;
+    RunApFax(Value79, Num);
+    for Idx15 := 0 to 63 do
+    begin
+      with Temp65(Arg3)[Num42] do
+      begin
+        if (Temp99 = Num26) and (Num = Num27) then
+        begin
+          GetApFax12 := Num42;
+          Exit;
         end;
       end;
     end;
-    for Num89 := 0 to 26 do begin
-      with PFields141(@TBlock02(Arg3)[Num89])^ do begin
-        if (Num90=Num47) and (Num6=Num46) then begin
-          GetApFax12 := (Num89 + 1) * 64;
-          exit;
+    for Idx15 := 0 to 26 do
+    begin
+      with Temp65(Arg2)[Num42] do
+      begin
+        if (Temp99 = Num26) and (Num = Num27) then
+        begin
+          GetApFax12 := (Num42 + 1) shl 6;
+          Exit;
         end;
       end;
     end;
-    if (Num90=FaxNum7) and (Num6=FaxNum8) then begin
+    if (Temp99 = FaxArea11) and (Num = FaxArea12) then
+    begin
       GetApFax12 := 65534;
-    end else begin
+    end
+    else
+    begin
       GetApFax12 := 65535;
     end;
   end;
 end;
-{ Dispatch the fax scan line. }
-procedure DispatchApFax(Arg: pointer; Arg2: longint; var Arg3; var Arg4);
+
+{$F+}
+procedure DispatchApFax(Arg7: Pointer; Arg4: Longint; var Arg3; var Arg2);
 var
-  Buf298: array[1..2] of byte;
-  Num71: word absolute Buf298;
+  Temp89: Word;
 begin
-  with PFields142(Arg)^ do begin
-    if Num6<13 then begin
-      SetApFax10(Arg, pointer(Arg2), 0);
-      inc(Num6);
-      Num64 := Num64 shl 1;
-      Num14 := GetApFax12(Arg, Arg3, Arg4);
-      case Num14 of
-        65534: begin
-          SetApFax11(Arg, pointer(Arg2), 65534, 0);
-        end;
-        65535: begin
-          Num71 := Num54;
-          Num54 := Num55;
-          DispatchApFax(Arg, Arg2, Arg3, Arg4);
-          Num54 := Num71;
-        end;
-        else begin
-          SetApFax11(Arg, pointer(Arg2), 65535, Num14);
-        end;
+  with PFields(Arg7)^ do
+  begin
+    if Num < 13 then
+    begin
+      ApFaxUpdateApFax72(Arg7, Pointer(Arg4), 0);
+      Inc(Num);
+      Num6 := Num6 shl 1;
+      QW := GetApFax12(Arg7, Byte(Arg3), Byte(Arg2));
+      case QW of
+        65534:
+          begin
+            ApFaxUpdateApFax73(Arg7, Pointer(Arg4), 65534, 0);
+          end;
+        65535:
+          begin
+            Temp89 := Num2;
+            Num2 := Num3;
+            DispatchApFax(Arg7, Arg4, Byte(Arg3), Byte(Arg2));
+            Num2 := Temp89;
+          end;
+      else
+        ApFaxUpdateApFax73(Arg7, Pointer(Arg4), 65535, QW);
       end;
-      SetApFax10(Arg, pointer(Arg2), 1);
-      Num64 := Num64 or 1;
-      Num14 := GetApFax12(Arg, Arg3, Arg4);
-      case Num14 of
-        65534: begin
-          SetApFax11(Arg, pointer(Arg2), 65534, 0);
-        end;
-        65535: begin
-          Num71 := Num54;
-          Num54 := Num55;
-          DispatchApFax(Arg, Arg2, Arg3, Arg4);
-          Num54 := Num71;
-        end;
-        else begin
-          SetApFax11(Arg, pointer(Arg2), 65535, Num14);
-        end;
+      ApFaxUpdateApFax72(Arg7, Pointer(Arg4), 1);
+      Num6 := Num6 or 1;
+      QW := GetApFax12(Arg7, Byte(Arg3), Byte(Arg2));
+      case QW of
+        65534:
+          begin
+            ApFaxUpdateApFax73(Arg7, Pointer(Arg4), 65534, 0);
+          end;
+        65535:
+          begin
+            Temp89 := Num2;
+            Num2 := Num3;
+            DispatchApFax(Arg7, Arg4, Byte(Arg3), Byte(Arg2));
+            Num2 := Temp89;
+          end;
+      else
+        ApFaxUpdateApFax73(Arg7, Pointer(Arg4), 65535, QW);
       end;
-      Num64 := Num64 shr 1;
-      dec(Num6);
+      Num6 := Num6 shr 1;
+      Dec(Num);
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus11(Arg: longint; var Arg2);
+
+{$F+}
+procedure ApFaxClearApFax16(Arg3: Pointer; var Arg2);
 begin
-  with PFields143(pointer(Arg))^ do begin
-    if TryGetMem(Arg2, 1228)<>0 then begin
-      fillchar(pointer(Arg2)^, 1228, 0);
-      Num54 := 0;
-      Num55 := 0;
-      Num64 := 0;
+  with PFields(Arg3)^ do
+  begin
+    if GetAsynPr11(Byte(Arg2), 1228) <> 0 then
+    begin
+      FillChar(PByte(Pointer(Arg2))^, 1228, 0);                       { Initialise the work area. }
+      Num2 := 0;
+      Num3 := 0;
       Num6 := 0;
-      SetPortStatus(0);
-    end else begin
-      SetPortStatus(8);
+      Num := 0;
+      UpdateAsynPro9(0);
+    end
+    else
+    begin
+      UpdateAsynPro9(8);
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxCheckStatus2(Arg: pointer);
+
+{$F+}
+procedure ApFaxCheckStatus2(Arg2: Pointer);
 begin
-  with PFields144(Arg)^ do begin
-    ApFaxSetStatus11(longint(Arg), Val70);
-    if PortStatus<>0 then begin
-      exit;
+  with PFields(Arg2)^ do
+  begin
+    ApFaxClearApFax16(Arg2, Value23);
+    if AsynPro9GetAsynPro95 <> 0 then
+    begin
+      Exit;
     end;
-    DispatchApFax(Arg, Total50, FaxWhiteTerm, FaxWhiteMakeup);
-    PField5(Total50)^.v := 11;
-    ApFaxSetStatus11(longint(Arg), Val71);
-    if PortStatus<>0 then begin
-      exit;
+    DispatchApFax(Arg2, Total14, FaxWhiteTermValue, FaxWhiteMakeupValue);
+    Temp68(Addr16)^.v := 11;
+    ApFaxClearApFax16(Arg2, Value24);
+    if AsynPro9GetAsynPro95 <> 0 then
+    begin
+      Exit;
     end;
-    DispatchApFax(Arg, Total36, FaxBlackTerm, FaxBlackMakeup);
-    PField5(Total36)^.v := 11;
+    DispatchApFax(Arg2, Total9, FaxBlackTermValue, FaxBlackMakeupValue);
+    Temp68(Addr10)^.v := 11;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax8(Arg: pointer);
+
+{$F+}
+procedure ApFaxUpdateApFax74(Arg2: Pointer);
 begin
-  with PFields145(Arg)^ do begin
-    ReleaseMem(Val70, 1228);
-    ReleaseMem(Val71, 1228);
+  with PFields(Arg2)^ do
+  begin
+    UpdateAsynPr11(Value23, 1228);
+    UpdateAsynPr11(Value24, 1228);
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus12(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax75(var Arg2);
 begin
-  if TryGetMem(Arg, 126)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields146(pointer(Arg))^ do begin
-      Total37 := 0;
-      Total38 := 0;
-      Total50 := 0;
-      Total36 := 0;
-      if (TryGetMem(Val72, 512)=0) or (TryGetMem(Val73, 2048)=0) then begin
-        FreeApFax9(Arg);
-      end else begin
-        ApFaxCheckStatus2(pointer(Arg));
-        if PortStatus<>0 then begin
-          FreeApFax9(Arg);
-        end else begin
-          Total51 := 0;
-          SetPortStatus(0);
-          Num9 := FaxFlagWord;
+  if GetAsynPr11(Byte(Arg2), 127) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr11 := nil;
+      Addr12 := nil;
+      Addr16 := nil;
+      Addr10 := nil;
+      if (GetAsynPr11(Value25, 512) = 0) or (GetAsynPr11(Value26, 2048) = 0) then
+      begin
+        ApFaxUpdateApFax76(Byte(Arg2));
+      end
+      else
+      begin
+        ApFaxCheckStatus2(Pointer(Arg2));
+        if AsynPro9GetAsynPro95 <> 0 then
+        begin
+          ApFaxUpdateApFax76(Byte(Arg2));
+        end
+        else
+        begin
+          Addr17 := nil;
+          UpdateAsynPro9(0);
+          QP := FaxArea6Word;
         end;
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax9(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax76(var Arg2);
 begin
-  with PFields147(pointer(Arg))^ do begin
-    FreeApFax8(pointer(Arg));
-    ReleaseMem(Val73, 2048);
-    ReleaseMem(Val72, 512);
+  with PFields(Pointer(Arg2))^ do
+  begin
+    ApFaxUpdateApFax74(Pointer(Arg2));
+    UpdateAsynPr11(Value26, 2048);
+    UpdateAsynPr11(Value25, 512);
   end;
-  ReleaseMem(Arg, 126);
+  UpdateAsynPr11(Byte(Arg2), 127);
 end;
-{ Set the fax scan line. }
-procedure SetApFax12(Arg: pointer; Arg2: word);
+
+{$F+}
+procedure ApFaxUpdateApFax77(Arg: Pointer; Arg2: Word);
 begin
-  with PFields148(Arg)^ do begin
-    Num9 := (Arg2 and 65535) or Num9;
+  with PFields(Arg)^ do
+  begin
+    QP := Arg2 and 65535 or QP;
   end;
 end;
-{ Read the next block. }
-procedure ApFaxReadBlock13(Arg: longint; Arg2: TStr79; var Arg3);
+
+{$F+}
+procedure ApFaxSetReset10(Arg4: Pointer; Arg3: TStr79; var Arg2);
 var
-  Buf348: array[1..128] of byte;
-  Temp39: file absolute Buf348; label Branch6;
+  Temp135: TFile;
 begin
-  with PFields149(pointer(Arg))^ do begin
-    SetPortStatus(0);
-    assign(Temp39, Arg2);
-    reset(Temp39, 1);
-    SetPortStatus(ioresult);
-    if PortStatus<>0 then begin
-      exit;
-    end;
-    blockread(Temp39, Arg3, 64);
-    SetPortStatus(ioresult);
-    if PortStatus<>0 then begin
-      goto Branch6;
-    end;
-    if GetApFax2(Arg3)=0 then begin
-      SetPortStatus(9970);
-    end;
-    Branch6: ;
-    close(Temp39);
-    if ioresult<>0 then begin
-    end;
+  with PFields(Arg4)^ do
+  begin
+    UpdateAsynPro9(0);
+    Value27 := FileMode;
+    FileMode := 64;
+    Assign(Temp135, Arg3);                                            { Associate the file with its DOS name. }
+    Reset(Temp135, 1);
+    FileMode := Value27;
+  end;
+  UpdateAsynPro9(IOResult);
+  if AsynPro9GetAsynPro95 <> 0 then
+  begin
+    Exit;
+  end;
+  BlockRead(Temp135, Byte(Arg2), 64);
+  UpdateAsynPro9(IOResult);
+  if AsynPro9GetAsynPro95 <> 0 then
+  begin
+  end
+  else if ApFaxGetApFax25(Byte(Arg2)) = 0 then
+  begin
+    UpdateAsynPro9(9970);
+  end;
+  Close(Temp135);                                                     { Release the file handle. }
+  if IOResult <> 0 then
+  begin
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax13(Arg: pointer; Arg2: pointer);
+
+{$F+}
+procedure ApFaxUpdateApFax78(Arg3: Pointer; Arg2: Pointer);
 begin
-  with PFields150(Arg)^ do begin
-    Total51 := longint(Arg2);
+  with PFields(Arg3)^ do
+  begin
+    Total15 := Longint(Arg2);
   end;
 end;
-{ Set the fax scan line. }
-procedure SetApFax14(Arg: pointer; Arg2: byte; Arg3: integer);
+
+{$F+}
+procedure SetApFax14(Arg3: Pointer; Arg: Byte; Arg2: Word);
+var
+  Value63: Byte absolute Arg2;
+  Idx10: Integer absolute Arg2;
 begin
-  with PFields151(Arg)^ do begin
-    if Val74<>0 then begin
-      if odd(TFieldRec(Arg3).v) then begin
-        Arg3 := Arg3 shr 1;
-        if Val75<>0 then begin
-          inc(Arg3);
+  with PFields(Arg3)^ do
+  begin
+    if Value28 <> 0 then
+    begin
+      if Odd(Value63) then
+      begin
+        Arg2 := Arg2 shr 1;
+        if Value29 <> 0 then
+        begin
+          Inc(Arg2);
         end;
-        Val75 := byte(Val75=0);
-      end else begin
-        Arg3 := Arg3 shr 1;
+        Temp23 := Value29 = 0;
+      end
+      else
+      begin
+        Arg2 := Arg2 shr 1;
       end;
     end;
   end;
-  if Arg3>0 then begin
-    if Arg2<>0 then begin
+  if Idx10 > 0 then
+  begin
+    if Arg <> 0 then
+    begin
       asm
-        les di,Arg
+        les di,dword ptr Arg3
         mov bx,word ptr es:[di+6]
-        add bx,Arg3
+        add bx,word ptr Arg2
         mov ax,bx
         shr ax,1
         shr ax,1
@@ -3482,37 +3999,42 @@ begin
         and bx,7
         mov word ptr es:[di+6],bx
       end;
-    end else begin
+    end
+    else
+    begin
       asm
-        mov cx,Arg3
-        les di,Arg
+        mov cx,word ptr Arg2
+        les di,dword ptr Arg3
         mov bx,word ptr es:[di+6]
         mov ax,word ptr es:[di+4]
         les di,dword ptr es:[di+$1C]
         add di,ax
         cmp bx,0
-        je @CompareC
+        je @@Temp136
         mov dx,cx
         mov al,$80
         mov cl,bl
         shr al,cl
         mov cx,dx
-      @TestBitsA: or byte ptr es:[di],al
+      @@Temp137:
+        or byte ptr es:[di],al
         inc bx
         shr al,1
         dec cx
         cmp bx,8
-        jae @StepB
-        jcxz @StepB
-        jmp @TestBitsA
-      @StepB: mov ax,bx
+        jae @@Temp138
+        jcxz @@Temp138
+        jmp @@Temp137
+      @@Temp138:
+        mov ax,bx
         shr ax,1
         shr ax,1
         shr ax,1
         add di,ax
         and bx,7
-      @CompareC: cmp cx,8
-        jb @StepD
+      @@Temp136:
+        cmp cx,8
+        jb @@Temp139
         mov dx,cx
         shr cx,1
         shr cx,1
@@ -3522,18 +4044,21 @@ begin
         rep stosb
         and dx,7
         mov cx,dx
-      @StepD: jcxz @StepF
+      @@Temp139:
+        jcxz @@Temp140
         mov dx,cx
         mov al,$80
         mov cl,bl
         shr al,cl
         mov cx,dx
-      @TestBitsE: or byte ptr es:[di],al
+      @@Temp141:
+        or byte ptr es:[di],al
         inc bx
         shr al,1
-        loop @TestBitsE
-      @StepF: mov ax,di
-        les di,Arg
+        loop @@Temp141
+      @@Temp140:
+        mov ax,di
+        les di,dword ptr Arg3
         sub ax,word ptr es:[di+$1C]
         mov word ptr es:[di+4],ax
         mov word ptr es:[di+6],bx
@@ -3541,480 +4066,597 @@ begin
     end;
   end;
 end;
-{ Return the fax scan line. }
-function GetApFax13(Arg: pointer; Arg2: word): byte;
+
+{$F+}
+function GetApFax13(Arg: Pointer; Arg2: Word): Byte;
 var
-  Arg8: array[1..4] of byte;
+  Temp99: TByteArray5;
 begin
-  if (PField8(longint(Arg))^.v)<>0 then begin
-    GetApFax13 := byte((Arg2=108) or (Arg2=128));
-  end else begin
-    GetApFax13 := byte((Arg2=216) or (Arg2=256));
+  if Temp70(Arg)^.v <> 0 then
+  begin
+    GetApFax13 := Ord((Arg2 = 108) or (Arg2 = 128));
+  end
+  else
+  begin
+    GetApFax13 := Ord((Arg2 = 216) or (Arg2 = 256));
   end;
 end;
-{ Check the result of the port operation. }
-function ApFaxSetStatus13(Arg: longint): byte;
+
+{$F+}
+function ApFaxGetApFax32(Arg2: Pointer): Byte;
+var
+  Temp89: TByteArray1;
 begin
-  with PFields152(pointer(Arg))^ do begin
-    SetPortStatus(0);
-    if Total51<>0 then begin
-      ApFaxSetStatus13 := Temp25(Arg, Total37, Num65, @Val76);
-    end else begin
-      runerror(211);
+  with PFields(Arg2)^ do
+  begin
+    UpdateAsynPro9(0);
+    if Total15<>0 then
+    begin
+      ApFaxGetApFax32 := Temp24(Longint(Arg2), Total10, Num7, Value30);
+    end
+    else
+    begin
+      RunError(211);
     end;
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax12(Arg: pointer; Arg2: TStr79; Arg3: word);
+
+{$F+}
+procedure RunApFax12(Arg5: Pointer; Arg: TStr79; Arg2: Word);
+label Branch4, Branch5;
 var
-  Val114: byte;
-  Val115: byte absolute Val114;
-  Buf343: byte;
-  Val111: byte absolute Buf343;
-  Buf330: array[1..2] of byte;
-  Num97: word absolute Buf330;
-  Buf331: array[1..2] of byte;
-  Num98: word absolute Buf331;
-  Buf332: array[1..2] of byte;
-  Num99: word absolute Buf332;
-  Buf344: array[1..2] of byte;
-  Num108: word absolute Buf344;
-  Buf349: array[1..2] of byte;
-  Idx24: integer absolute Buf349;
-  Buf345: array[1..4] of byte;
-  Total68: longint absolute Buf345;
-  Val116: byte;
-  Val117: byte absolute Val116;
-  Buf350: array[1..129] of byte;
-  Temp40: file absolute Buf350;
-  Val118: byte;
-  Val119: byte absolute Val118;
-  Buf351: array[1..3] of byte;
-  Num109: word absolute Buf351;
-  Buf352: array[1..4] of byte;
-  Total69: longint absolute Buf352;
-  Buf353: array[1..4] of byte;
-  Total70: longint absolute Buf353;
-  Val120: byte;
-  Val121: byte absolute Val120;
-  Buf354: array[1..3] of byte;
-  Num110: word absolute Buf354; label Branch7, Branch8;
-  { Read the next block. }
-  function ApFaxReadBlock14: word;
+  Value88: Byte;
+  Num65: Byte;
+  Dispatch20: Word;
+  Num56: Word;
+  Dispatch21: Word;
+  Num57: Word;
+  Dispatch22: Word;
+  Dispatch23: Longint;
+  Value89: Byte;
+  Temp142: TByteArray129;
+  Value90: Byte;
+  Temp143: TByteArray3;
+  Total31: Longint;
+  Total32: Longint;
+  Value91: Byte;
+  Temp144: TByteArray3;
+  Temp145: TFile absolute Temp142;
+  Num72: Word absolute Temp143;
+  vEEp: Pointer absolute Total32;
+  Num73: Word absolute Temp144;
+  Addr28: Pointer absolute Dispatch23;
+  Idx16: Integer absolute Dispatch22;
+  Temp146: Boolean absolute Value89;
+  {$F+}
+  function ApFaxReadBlock14: Word;
   var
-    Buf324: array[1..2] of byte;
-    Val122: byte absolute Buf324;
-    Num93: word absolute Buf324;
+    Num48: Word;
+    Value92: Byte absolute Num48;
   begin
-    with PFields153(Arg)^ do begin
-      blockread(Temp40, Val122, 2, Num98);
-      if Num98<>2 then begin
+    with PFields(Arg5)^ do
+    begin
+      BlockRead(Temp145, Value92, 2, Num56);                          { Read the next block. }
+      if Num56 <> 2 then
+      begin
         ApFaxReadBlock14 := 100;
-      end else begin
-        if Num93>2048 then begin
-          Num93 := 2048;
+      end
+      else
+      begin
+        if Num48 > 2048 then
+        begin
+          Num48 := 2048;
         end;
-        blockread(Temp40, Addr17^, Num93, Num98);
-        if Num98=Num93 then begin
+        BlockRead(Temp145, PByte(Addr12)^, Num48, Num56);             { Read the next block. }
+        if Num56 = Num48 then
+        begin
           ApFaxReadBlock14 := 0;
-        end else begin
+        end
+        else
+        begin
           ApFaxReadBlock14 := 100;
         end;
       end;
     end;
   end;
+
 begin
-  with PFields154(Arg)^ do begin
-    Num37 := 0;
-    Val119 := 1;
-    assign(Temp40, Arg2);
-    reset(Temp40, 1);
-    SetPortStatus(ioresult);
-    if PortStatus=0 then begin
-      Num35 := Arg3;
-      blockread(Temp40, Val77, 64);                                     { Read the next block. }
-      SetPortStatus(ioresult);
-      if PortStatus=0 then begin
-        if GetApFax2(Val77)=0 then begin
-          SetPortStatus(9970);
-        end else begin
-          if Arg3>Num66 then begin
-            SetPortStatus(9970);
-          end else begin
-            seek(Temp40, Total52);
-            SetPortStatus(ioresult);
-            if PortStatus=0 then begin
-              blockread(Temp40, Val78, 16);
-              Val121 := FlagIsSet(Num67, 4);
-              SetPortStatus(ioresult);
-              if PortStatus=0 then begin
-                Total69 := filepos(Temp40);
-                if Arg3>1 then begin
-                  for Num109 := 1 to Arg3 - 1 do begin
-                    inc(Total69, Total53);
-                    seek(Temp40, Total69);
-                    SetPortStatus(ioresult);
-                    if PortStatus<>0 then begin
-                      goto Branch8;
+  with PFields(Arg5)^ do
+  begin
+    QV := 0;
+    Value90 := 1;
+    Value27 := FileMode;
+    FileMode := 64;
+    Assign(Temp145, Arg);                                             { Associate the file with its DOS name. }
+    Reset(Temp145, 1);
+    FileMode := Value27;
+    UpdateAsynPro9(IOResult);
+    if AsynPro9GetAsynPro95 = 0 then
+    begin
+      QO := Arg2;
+      BlockRead(Temp145, Value22, 64);
+      UpdateAsynPro9(IOResult);
+      if AsynPro9GetAsynPro95 = 0 then
+      begin
+        if ApFaxGetApFax25(Value22) = 0 then
+        begin
+          UpdateAsynPro9(9970);
+        end
+        else if Arg2 > Num8 then
+        begin
+          UpdateAsynPro9(9970);
+        end
+        else
+        begin
+          Seek(Temp145, Total16);                                     { Position the file before the next transfer. }
+          UpdateAsynPro9(IOResult);
+          if AsynPro9GetAsynPro95 = 0 then
+          begin
+            BlockRead(Temp145, Value30, 16);
+            Value91 := FlagIsSet(Num9, 4);
+            UpdateAsynPro9(IOResult);
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              Total31 := FilePos(Temp145);
+              if Arg2 > 1 then
+              begin
+                for Num72 := 1 to Arg2 - 1 do
+                begin
+                  Inc(Total31, Total17);
+                  Seek(Temp145, Total31);                             { Position the file before the next transfer. }
+                  UpdateAsynPro9(IOResult);
+                  if AsynPro9GetAsynPro95 <> 0 then
+                  begin
+                    goto Branch5;
+                  end;
+                  BlockRead(Temp145, Value30, 16);
+                  Value91 := FlagIsSet(Num9, 4);
+                  UpdateAsynPro9(IOResult);
+                  if AsynPro9GetAsynPro95 <> 0 then
+                  begin
+                    goto Branch5;
+                  end;
+                  Total31 := FilePos(Temp145);                        { Read the current record number. }
+                end;
+              end;
+              FillChar(PByte(Addr11)^, 512, 0);
+              Value89 := 1;
+              Dispatch23 := Total14;
+              Num57 := 0;
+              Num7 := 0;
+              QU := 0;
+              Dispatch21 := 0;
+              Dispatch20 := 0;
+              Num56 := 0;
+              vEEp := nil;
+              Value28 := FlagIsSet(QP, 1);                            { Test the selected bits. }
+              while Dispatch21 < 3 do
+              begin
+                if Dispatch20 >= Num56 then
+                begin
+                  if Value91 <> 0 then
+                  begin
+                    Num73 := ApFaxReadBlock14;
+                    if Num73 <> 0 then
+                    begin
+                      UpdateAsynPro9(Num73);
+                      Break;
                     end;
-                    blockread(Temp40, Val78, 16);
-                    Val121 := FlagIsSet(Num67, 4);
-                    SetPortStatus(ioresult);
-                    if PortStatus<>0 then begin
-                      goto Branch8;
+                  end
+                  else
+                  begin
+                    Branch4:
+                    if (Total32>=Total17) and (Total32>0) then
+                    begin
+                      Break;
                     end;
-                    Total69 := filepos(Temp40);
+                    { Read the next block. }
+                    BlockRead(Temp145, PByte(Addr12)^, 2048, Num56);
+                    UpdateAsynPro9(IOResult);
+                    if AsynPro9GetAsynPro95 <> 0 then
+                    begin
+                      Break;
+                    end;
+                    if Num56 = 0 then
+                    begin
+                      UpdateAsynPro9(9970);
+                      Break;
+                    end;
+                  end;
+                  Inc(Total32, Num56);
+                  Dispatch20 := 0;
+                end;
+                if Value90 <> 0 then
+                begin
+                  while (Dispatch20 < Num56) and (Temp26(Addr12)^[Dispatch20] <> 0) do
+                  begin
+                    Inc(Dispatch20);
+                  end;
+                  if Dispatch20 >= Num56 then
+                  begin
+                    goto Branch4;
+                  end
+                  else
+                  begin
+                    Value90 := 0;
                   end;
                 end;
-                fillchar(Addr18^, 512, 0);
-                Val117 := 1;
-                Total68 := Total54;
-                Num108 := 0;
-                Num68 := 0;
-                Num49 := 0;
-                Num99 := 0;
-                Num97 := 0;
-                Num98 := 0;
-                Total70 := 0;
-                Val79 := FlagIsSet(Num36, 1);
-                while Num99<3 do begin
-                  if Num97>=Num98 then begin
-                    if Val121<>0 then begin
-                      Num110 := ApFaxReadBlock14;
-                      if Num110<>0 then begin
-                        SetPortStatus(Num110);
-                        break;
-                      end;
-                    end else begin
-                      Branch7: ;
-                      if (Total70>=Total53) and (Total70>0) then begin
-                        break;
-                      end;
-                      blockread(Temp40, Addr19^, 2048, Num98);          { Read the next block. }
-                      SetPortStatus(ioresult);
-                      if PortStatus<>0 then begin
-                        break;
-                      end;
-                      if Num98=0 then begin
-                        SetPortStatus(9970);
-                        break;
-                      end;
-                    end;
-                    inc(Total70, Num98);
-                    Num97 := 0;
+                Value88 := Temp26(Addr12)^[Dispatch20];
+                Inc(Dispatch20);
+                Num65 := 1;
+                while Num65 <> 0 do
+                begin
+                  if Value88 and Num65 <> 0 then
+                  begin
+                    Num57 := Temp74(Addr28)^.v[Num57].v;
+                  end
+                  else
+                  begin
+                    Num57 := Temp76(Addr28)^[Num57].v;
                   end;
-                  if Val119<>0 then begin
-                    while (Num97<Num98) and ((POctetAt02(Total42)^[Num97])<>0) do begin
-                      inc(Num97);
-                    end;
-                    if Num97>=Num98 then begin
-                      goto Branch7;
-                    end else begin
-                      Val119 := 0;
-                    end;
-                  end;
-                  Val115 := POctetAt02(Total42)^[Num97];
-                  inc(Num97);
-                  Val111 := 1;
-                  while Val111<>0 do begin
-                    if (Val115 and Val111)<>0 then begin
-                      Num108 := PField6(Total68)^.v[Num108].v;
-                    end else begin
-                      Num108 := PField(Total68)^[Num108].v;
-                    end;
-                    case PField(Total68)^[Num108].v of
-                      65535: begin
-                        Idx24 := PField6(Total68)^.v[Num108].v;
-                        if (Num68 + (Idx24 shr 3))<512 then begin
-                          SetApFax14(Arg, Val117, Idx24);
-                          if Idx24<64 then begin
-                            Val117 := byte(Val117=0);
-                            if Val117<>0 then begin
-                              Total68 := Total54;
-                            end else begin
-                              Total68 := Total40;
+                  case Temp76(Addr28)^[Num57].v of
+                    65535:
+                      begin
+                        Dispatch22 := Temp74(Addr28)^.v[Num57].v;
+                        if Longint(Num7) + Idx16 shr 3<512 then
+                        begin
+                          SetApFax14(Arg5, Value89, Dispatch22);
+                          if Idx16 < 64 then
+                          begin
+                            Temp146 := Value89 = 0;
+                            if Value89 <> 0 then
+                            begin
+                              Dispatch23 := Total14;
+                            end
+                            else
+                            begin
+                              Dispatch23 := Total9;
                             end;
                           end;
                         end;
-                        Num108 := 0;
-                        Num99 := 0;
+                        Num57 := 0;
+                        Dispatch21 := 0;
                       end;
-                      65534: begin
-                        if (Num68>0) or (Num49>0) then begin
-                          if (GetApFax13(Arg, Num68)<>0) and ((ApFaxSetStatus13(longint(Arg)))<>0) then begin
-                            SetPortStatus(2926);
-                            goto Branch8;
+                    65534:
+                      begin
+                        if (Num7 > 0) or (QU > 0) then
+                        begin
+                          if (GetApFax13(Arg5, Num7) <> 0) and (ApFaxGetApFax32(Arg5) <> 0) then
+                          begin
+                            UpdateAsynPro9(2926);
+                            goto Branch5;
                           end;
-                          fillchar(Addr18^, Num68, 0);
-                          Num68 := 0;
-                          Num49 := 0;
-                          Val117 := 1;
-                          Total68 := Total54;
+                          FillChar(PByte(Addr11)^, Num7, 0);          { Initialise the work area. }
+                          Num7 := 0;
+                          QU := 0;
+                          Value89 := 1;
+                          Dispatch23 := Total14;
                         end;
-                        Num108 := 0;
-                        inc(Num99);
+                        Num57 := 0;
+                        Inc(Dispatch21);
                       end;
-                      0: begin
-                        Num108 := 0;
-                        inc(Num37);
+                    0:
+                      begin
+                        Num57 := 0;
+                        Inc(QV);
                       end;
-                    end;
-                    Val111 := Val111 shl 1;
                   end;
+                  Num65 := Num65 shl 1;
                 end;
               end;
             end;
           end;
         end;
       end;
-      Branch8: ;
-      close(Temp40);
-      if ioresult=0 then begin
+      Branch5:
+      Close(Temp145);                                                 { Release the file handle. }
+      if IOResult = 0 then
+      begin
       end;
     end;
   end;
 end;
-{ Read the next block. }
-procedure ApFaxReadBlock15(Arg: longint; Arg2: TStr79);
+
+{$F+}
+procedure ApFaxReadBlock15(Arg3: Pointer; Arg2: TStr79);
 var
-  Buf343: array[1..2] of byte;
-  Num104: word absolute Buf343;
-  Buf355: array[1..128] of byte;
-  Temp41: file absolute Buf355;
-  Buf356: array[1..2] of byte;
-  Num111: word absolute Buf356;
+  Num65: Word;
+  Temp147: TFile;
+  Num74: Word;
 begin
-  with PFields155(pointer(Arg))^ do begin
-    assign(Temp41, Arg2);
-    reset(Temp41, 1);
-    SetPortStatus(ioresult);
-    if PortStatus=0 then begin
-      blockread(Temp41, Val67, 64);
-      SetPortStatus(ioresult);
-      if PortStatus<>0 then begin
-        close(Temp41);
-        if ioresult<>0 then begin
+  with PFields(Arg3)^ do
+  begin
+    Value27 := FileMode;
+    FileMode := 64;
+    Assign(Temp147, Arg2);                                            { Associate the file with its DOS name. }
+    Reset(Temp147, 1);
+    FileMode := Value27;
+    UpdateAsynPro9(IOResult);
+    if AsynPro9GetAsynPro95 = 0 then
+    begin
+      BlockRead(Temp147, Value22, 64);
+      UpdateAsynPro9(IOResult);
+      if AsynPro9GetAsynPro95 <> 0 then
+      begin
+        Close(Temp147);                                               { Release the file handle. }
+        if IOResult <> 0 then
+        begin
         end;
-      end else begin
-        Num111 := Num69;
-        close(Temp41);
-        if ioresult<>0 then begin
+      end
+      else
+      begin
+        Num74 := Num8;
+        Close(Temp147);
+        if IOResult <> 0 then
+        begin
         end;
-        for Num104 := 1 to Num111 do begin
-          RunApFax12(pointer(Arg), Arg2, Num104);
-          if PortStatus<>0 then begin
-            exit;
+        for Num65 := 1 to Num74 do
+        begin
+          RunApFax12(Arg3, Arg2, Num65);
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            Break;
           end;
         end;
       end;
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus14(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax79(var Arg2);
 begin
-  if TryGetMem(Arg, 728)=0 then begin
-    SetPortStatus(8);
-    exit;
+  if GetAsynPr11(Byte(Arg2), 728) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax10(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax80(var Arg2);
 begin
-  ReleaseMem(Arg, 4);
+  UpdateAsynPr11(Byte(Arg2), 728);
 end;
-{ Check the result of the port operation. }
-procedure ApFaxSetStatus15(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax81(var Arg2);
 begin
-  if TryGetMem(Arg, 12)=0 then begin
-    SetPortStatus(8);
-  end else begin
-    with PFields156(pointer(Arg))^ do begin
-      Total14 := 0;
-      Total27 := 0;
-      ApFaxSetStatus14(Val13);
-      if PortStatus<>0 then begin
-        FreeApFax11(Arg);
-      end else begin
-        ApFaxSetStatus12(Val50);
-        if PortStatus<>0 then begin
-          FreeApFax11(Arg);
-          SetPortStatus(8);
-        end else begin
-          PLongAt122(Total27)^.v := longint(Arg);
+  if GetAsynPr11(Byte(Arg2), 12) = 0 then
+  begin
+    UpdateAsynPro9(8);
+  end
+  else
+  begin
+    with PFields(Pointer(Arg2))^ do
+    begin
+      Addr5 := nil;
+      Addr8 := nil;
+      ApFaxUpdateApFax79(Value);
+      if AsynPro9GetAsynPro95 <> 0 then
+      begin
+        FreeApFax11(Byte(Arg2));
+      end
+      else
+      begin
+        ApFaxUpdateApFax75(Value14);
+        if AsynPro9GetAsynPro95 <> 0 then
+        begin
+          FreeApFax11(Byte(Arg2));
+          UpdateAsynPro9(8);
+        end
+        else
+        begin
+          Temp78(Addr8)^.v := Longint(Arg2);
         end;
       end;
     end;
   end;
 end;
-{ Free ap fax. }
-procedure FreeApFax11(var Arg);
+
+{$F+}
+procedure FreeApFax11(var Arg2);
 begin
-  FreeApFax10(pointer(Arg)^);
-  FreeApFax9(POctetAt4(longint(Arg))^.v);
-  ReleaseMem(Arg, 12);
+  ApFaxUpdateApFax80(PByte(Pointer(Arg2))^);
+  ApFaxUpdateApFax76(Temp80(Pointer(Arg2))^.v);
+  UpdateAsynPr11(Byte(Arg2), 12);
 end;
-{ Write the buffered data. }
-procedure ApFaxWriteBlock5(Arg: pointer);
+
+{$F+}
+procedure ApFaxClearApFax17(Arg2: Pointer);
 var
-  Buf357: array[1..60] of byte;
-  Num112: word absolute Buf357;
-  Buf358: array[1..2] of byte;
-  Num113: word absolute Buf358;
-  Val123: byte;
-  Val124: byte absolute Val123;
-  Buf359: array[1..55] of byte;
-  Num114: word absolute Buf359;
-  Buf360: array[1..2] of byte;
-  Num115: word absolute Buf360;
-  Buf328: array[1..4] of byte;
-  Val125: byte;
-  Val126: byte absolute Val125;
-  Val127: byte;
-  Val128: byte absolute Val127;
-  Val129: byte;
-  Val130: byte absolute Val129;
-  Val131: byte;
-  Val132: byte absolute Val131;
-  Val133: byte;
-  Val134: byte absolute Val133;
-  Temp42: shortint absolute Val133;
+  Dispatch14: TByteArray60;
+  Num75: Word;
+  Value93: Byte;
+  Temp148: TByteArray55;
+  Dispatch29: Word;
+  Dispatch30: TByteArray4;
+  Value94: Byte;
+  Value95: Byte;
+  Value96: Byte;
+  Dispatch31: Byte;
+  Temp149: Shortint;
+  Temp100: TByteArray1;
+  Value97: Byte absolute Temp149;
+  Num76: Word absolute Temp148;
+  Num77: Word absolute Dispatch14;
 begin
-  with PFields157(Arg)^ do begin
-    with PFields158(Addr2)^ do begin
-      with PFields159(Addr11)^ do begin
-        Val134 := FlagIsSet(Num70, 1);
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields4(Addr8)^ do
+      begin
+        Value97 := FlagIsSet(Num10, 1);                               { Test the selected bits. }
       end;
-      fillchar(Val132, 128, 0);
-      Val132 := 10;
-      Val130 := 2;
-      Val128 := 1;
-      Val126 := 1;
-      Num115 := FaxBuf4Buffer[Temp42];
-      Num114 := 0;
-      Val124 := 1;
-      Num113 := FaxBuf5Buffer[Temp42];
-      Num112 := 0;
-      blockwrite(Temp26, Val132, 128);                                  { Write the buffered data. }
+      FillChar(Dispatch31, 128, 0);
+      Dispatch31 := 10;
+      Value96 := 2;
+      Value95 := 1;
+      Value94 := 1;
+      Dispatch29 := Temp86[Temp149];
+      Num76 := 0;
+      Value93 := 1;
+      Num75 := Temp87[Temp149];
+      Num77 := 0;
+      BlockWrite(Temp44, Dispatch31, 128);                            { Write the buffered data. }
     end;
   end;
-  SetPortStatus(ioresult);
+  UpdateAsynPro9(IOResult);
 end;
-{ Write the buffered data. }
-procedure ApFaxWriteBlock6(Arg: pointer);
+
+{$F+}
+procedure ApFaxWriteBlock6(Arg2: Pointer);
 begin
-  with PFields160(Arg)^ do begin
-    with PFields161(Addr2)^ do begin
-      with PFields162(Addr11)^ do begin
-        seek(Temp26, Total55 + 10);
-        dec(Num63, 2);
-        if ioresult=0 then begin
-          blockwrite(Temp26, Val80, 2);
+  with PFields(Arg2)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields3(Addr8)^ do
+      begin
+        Seek(Temp44, Total21 + 10);                                   { Position the file before the next transfer. }
+        Dec(Num26, 2);
+        if IOResult = 0 then
+        begin
+          BlockWrite(Temp44, Value42, 2);
         end;
       end;
     end;
   end;
-  if ioresult=0 then begin
+  if IOResult = 0 then
+  begin
   end;
 end;
-{ Write the buffered data. }
-procedure ApFaxWriteBlock7(Arg: pointer; Arg2: byte);
+
+{$F+}
+procedure ApFaxWriteBlock7(Arg: Pointer; Arg2: Byte);
 begin
-  with PFields163(Arg)^ do begin
-    with PFields164(Addr2)^ do begin
-      with PFields165(Addr11)^ do begin
-        if (Arg2<>0) or (Num7>500) then begin
-          blockwrite(Temp26, Val81, Num7);
-          SetPortStatus(ioresult);
-          Num7 := 0;
+  with PFields(Arg)^ do
+  begin
+    with PFields2(Addr5)^ do
+    begin
+      with PFields3(Addr8)^ do
+      begin
+        if (Arg2 <> 0) or (Num27 > 500) then
+        begin
+          BlockWrite(Temp44, Value53, Num27);                         { Write the buffered data. }
+          UpdateAsynPro9(IOResult);
+          Num27 := 0;
         end;
       end;
     end;
   end;
 end;
-{ Return the fax scan line. }
-function GetApFax14(var Arg; Arg2: word; Arg3: word; Arg4: word; Arg5: TByteArray16): byte;
+
+{$F+}
+function GetApFax14(var Arg8; Arg4: Word; Arg5: Word; Arg3: Word; Arg2: TByteArray16): Byte;
 var
-  Buf308: array[1..2] of byte;
-  Val135: byte absolute Buf308;
-  Idx25: integer absolute Buf308;
-  Buf309: array[1..2] of byte;
-  Idx26: integer absolute Buf309;
-  Buf334: array[1..4] of byte;
-  Total62: longint absolute Buf334;
-  Addr22: pointer absolute Buf334;
+  Dispatch4: Word;
+  Num40: Word;
+  Addr27: Pointer;
+  Total29: Longint absolute Addr27;
+  Idx17: Integer absolute Num40;
+  Idx18: Integer absolute Dispatch4;
+  Value98: Byte absolute Dispatch4;
 begin
-  Total62 := TLongAt122(Arg).v;
-  with PFields166(Addr22)^ do begin
-    with PFields167(Addr11)^ do begin
-      with PFields168(Addr2)^ do begin
-        inc(Num47);
-        Idx26 := 0;
-        while Idx26<Num68 do begin
-          Idx25 := 0;
-          while ((POctetAt02(Total41)^[Idx26 + Idx25])=(POctetAt02(Total41)^[(Idx26 + Idx25) + 1])) and ((Idx26 +
-Idx25)<Num68) and (Idx25<63) do begin
-            inc(Idx25);
+  Total29 := Temp77(Arg8).v;
+  with PFields(Addr27)^ do
+  begin
+    with PFields2(Addr8)^ do
+    begin
+      with PFields4(Addr5)^ do
+      begin
+        Inc(Num30);
+        Num40 := 0;
+        while Longint(Idx17)<Num28 do
+        begin
+          Dispatch4 := 0;
+          while (Temp26(Addr23)^[Num40 + Dispatch4] = Temp26(Addr23)^[Num40 + Dispatch4 + 1]) and
+(Longint(Idx17 + Idx18)<Num28) and (Idx18 < 63) do
+          begin
+            Inc(Dispatch4);
           end;
-          if Idx25>0 then begin
-            Buf297[Num46] := Val135 or 192;
-            Buf297[Num46 + 1] := not (POctetAt02(Total41)^[Idx26]);
-            inc(Num46, 2);
-            ApFaxWriteBlock7(Addr22, 0);
-            inc(Idx26, Idx25);
-          end else begin
-            if ((not (POctetAt02(Total41)^[Idx26])) and 192)=192 then begin
-              Buf297[Num46] := 193;
-              inc(Num46);
+          if Idx18 > 0 then
+          begin
+            Temp56[Num31] := Value98 or 192;
+            Temp56[Num31 + 1] := not Temp26(Addr23)^[Num40];
+            Inc(Num31, 2);
+            ApFaxWriteBlock7(Addr27, 0);
+            Inc(Num40, Dispatch4);
+          end
+          else
+          begin
+            if not Temp26(Addr23)^[Num40] and 192 = 192 then
+            begin
+              Temp56[Num31] := 193;
+              Inc(Num31);
             end;
-            Buf297[Num46] := not (POctetAt02(Total41)^[Idx26]);
-            inc(Num46);
-            ApFaxWriteBlock7(Addr22, 0);
-            inc(Idx26);
+            Temp56[Num31] := not Temp26(Addr23)^[Num40];
+            Inc(Num31);
+            ApFaxWriteBlock7(Addr27, 0);
+            Inc(Num40);
           end;
         end;
       end;
-      if Total34<>0 then begin
-        GetApFax14 := Temp27(Total27, Total41, Num68 + 1, @Val78);
-      end else begin
+      if Total8<>0 then
+      begin
+        GetApFax14 := Temp25(Total18, Total22, Num28 + 1, Value54);
+      end
+      else
+      begin
         GetApFax14 := 0;
       end;
     end;
   end;
 end;
-{ Check the result of the port operation. }
-procedure ApFaxAssignFile3(Arg: pointer; Arg2: TStr79; Arg3: TStr79);
+
+{$F+}
+procedure ApFaxAssignFile3(Arg4: Pointer; Arg3: TStr79; Arg2: TStr79);
 begin
-  with PFields169(Arg)^ do begin
-    with PFields170(Addr11)^ do begin
-      with PFields171(Addr2)^ do begin
-        SetPortStatus(0);
-        Total34 := Total56;
-        Addr20 := @GetApFax14;
-        Temp28 := Arg3;
-        assign(Temp29, Temp30);
-        rewrite(Temp29, 1);
-        SetPortStatus(ioresult);
-        if PortStatus=0 then begin
-          Total57 := 0;
-          ApFaxWriteBlock5(Arg);
-          if PortStatus<>0 then begin
-            close(Temp29);
-            if ioresult<>0 then begin
+  with PFields(Arg4)^ do
+  begin
+    with PFields2(Addr8)^ do
+    begin
+      with PFields4(Addr5)^ do
+      begin
+        UpdateAsynPro9(0);
+        Total8 := Total23;
+        Addr24 := @GetApFax14;
+        Temp58 := Arg2;
+        Assign(Temp57, TextBuf5);                                     { Associate the file with its DOS name. }
+        Rewrite(Temp57, 1);
+        UpdateAsynPro9(IOResult);
+        if AsynPro9GetAsynPro95 = 0 then
+        begin
+          Addr26 := nil;
+          ApFaxClearApFax17(Arg4);
+          if AsynPro9GetAsynPro95 <> 0 then
+          begin
+            Close(Temp57);
+            if IOResult <> 0 then                                     { Check the file operation. }
+            begin
             end;
-          end else begin
-            Num47 := 0;
-            Num46 := 0;
-            ApFaxReadBlock15(Total27, Arg2);
-            if PortStatus<>0 then begin
-              close(Temp29);
-              if ioresult<>0 then begin
+          end
+          else
+          begin
+            Num30 := 0;
+            Num31 := 0;
+            ApFaxReadBlock15(Addr8, Arg3);
+            if AsynPro9GetAsynPro95 <> 0 then
+            begin
+              Close(Temp57);                                          { Release the file handle. }
+              if IOResult <> 0 then
+              begin
               end;
-            end else begin
-              ApFaxWriteBlock7(Arg, 1);
-              ApFaxWriteBlock6(Arg);
-              close(Temp29);
-              SetPortStatus(ioresult);
+            end
+            else
+            begin
+              ApFaxWriteBlock7(Arg4, 1);
+              ApFaxWriteBlock6(Arg4);
+              Close(Temp57);
+              UpdateAsynPro9(IOResult);
             end;
           end;
         end;
@@ -4022,83 +4664,105 @@ begin
     end;
   end;
 end;
-{ Call the fax scan line. }
-procedure RunApFax13(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax82(var Arg2);
 begin
-  ApFaxSetStatus15(Arg);
+  ApFaxUpdateApFax81(Byte(Arg2));
 end;
-{ Call the fax scan line. }
-procedure RunApFax14(var Arg);
+
+{$F+}
+procedure ApFaxUpdateApFax83(var Arg2);
 begin
-  FreeApFax11(Arg);
+  FreeApFax11(Byte(Arg2));
 end;
-{ Write the buffered data. }
-procedure ApFaxWriteBlock8(Arg: pointer; Arg2: TStr79; Arg3: TStr79);
+
+{$F+}
+procedure ApFaxWriteBlock8(Arg4: Pointer; Arg3: TStr79; Arg2: TStr79);
+label Branch6;
 var
-  Buf361: array[1..4100] of byte;
-  Buf362: array[0..1] of longint absolute Buf361;
-  Val136: byte absolute Buf361;
-  Total71: longint absolute Buf361;
-  Buf363: array[1..2] of byte;
-  Num116: word absolute Buf363; label Branch9;
+  Temp150: TByteArray4100;
+  Num78: Word;
+  Value99: Byte absolute Temp150;
+  Total33: Longint absolute Temp150;
+  Temp151: Temp82 absolute Temp150;
 begin
-  with PFields172(Arg)^ do begin
-    with PFields173(Addr11)^ do begin
-      with PFields174(Addr2)^ do begin
-        SetPortStatus(0);
-        Total34 := Total56;
-        Addr20 := @GetApFax14;
-        Temp28 := Arg3;
-        assign(Temp29, Temp30);
-        rewrite(Temp29, 1);
-        SetPortStatus(ioresult);
-        if PortStatus=0 then begin
-          fillchar(Val136, 4100, 0);
-          Total71 := 987654321;
-          blockwrite(Temp29, Val136, 4100);
-          SetPortStatus(ioresult);
-          if PortStatus=0 then begin
-            ApFaxReadBlock13(Total27, Arg2, Val77);
-            if PortStatus=0 then begin
-              for Num116 := 1 to Num66 do begin
-                Total57 := filesize(Temp29);
-                Buf362[Num116] := Total57;
-                seek(Temp29, Total57);
-                ApFaxWriteBlock5(Arg);
-                if PortStatus<>0 then begin
-                  goto Branch9;
+  with PFields(Arg4)^ do
+  begin
+    with PFields2(Addr8)^ do
+    begin
+      with PFields4(Addr5)^ do
+      begin
+        UpdateAsynPro9(0);
+        Total8 := Total23;
+        Addr24 := @GetApFax14;
+        Temp58 := Arg2;
+        Assign(Temp57, TextBuf5);                                     { Associate the file with its DOS name. }
+        Rewrite(Temp57, 1);
+        UpdateAsynPro9(IOResult);
+        if AsynPro9GetAsynPro95 = 0 then
+        begin
+          FillChar(Value99, 4100, 0);
+          Total33 := 987654321;
+          BlockWrite(Temp57, Value99, 4100);
+          UpdateAsynPro9(IOResult);
+          if AsynPro9GetAsynPro95 = 0 then
+          begin
+            ApFaxSetReset10(Addr8, Arg3, Value55);
+            if AsynPro9GetAsynPro95 = 0 then
+            begin
+              for Num78 := 1 to Num29 do
+              begin
+                Total26 := FileSize(Temp57);                          { Get the file length in records. }
+                Temp151[Num78] := Total26;
+                Seek(Temp57, Total26);
+                ApFaxClearApFax17(Arg4);
+                if AsynPro9GetAsynPro95 <> 0 then
+                begin
+                  goto Branch6;
                 end;
-                Num47 := 0;
-                Num46 := 0;
-                RunApFax12(Addr11, Arg2, Num116);
-                if PortStatus<>0 then begin
-                  goto Branch9;
+                Num30 := 0;
+                Num31 := 0;
+                RunApFax12(Addr8, Arg3, Num78);
+                if AsynPro9GetAsynPro95 <> 0 then
+                begin
+                  goto Branch6;
                 end;
-                ApFaxWriteBlock7(Arg, 1);
-                ApFaxWriteBlock6(Arg);
+                ApFaxWriteBlock7(Arg4, 1);
+                ApFaxWriteBlock6(Arg4);
               end;
-              seek(Temp29, 0);
-              blockwrite(Temp29, Val136, 4100);                         { Write the buffered data. }
-              SetPortStatus(ioresult);
-              if PortStatus<>0 then begin
-                goto Branch9;
+              Seek(Temp57, 0);                                        { Position the file before the next transfer. }
+              BlockWrite(Temp57, Value99, 4100);
+              UpdateAsynPro9(IOResult);
+              if AsynPro9GetAsynPro95 <> 0 then
+              begin
+              end
+              else
+              begin
+                Close(Temp57);
+                Exit;
               end;
-              close(Temp29);
-              exit;
             end;
           end;
-          Branch9: ;
-          close(Temp29);
-          if ioresult=0 then begin
+          Branch6:
+          Close(Temp57);                                              { Release the file handle. }
+          if IOResult = 0 then
+          begin
           end;
-          erase(Temp29);
-          if ioresult=0 then begin
+          Erase(Temp57);
+          if IOResult = 0 then
+          begin
           end;
         end;
       end;
     end;
   end;
 end;
+
+{$F+}
+procedure ApFaxUpdateApFax84;
 begin
   RunApFax2;
+end;
+
 end.

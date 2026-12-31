@@ -1,0 +1,9 @@
+{ Link the ImportPB routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ImportPB;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @ImportPBReadBlockPassword;
+p := @ImportPBUpdateFind;
+end;
+begin Q end.

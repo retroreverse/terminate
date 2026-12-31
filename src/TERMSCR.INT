@@ -1,0 +1,35 @@
+{ TermScr interface. }
+{$F+,O+}
+unit TermScr;
+interface
+uses TTypes;
+procedure WriteTermScr(Arg: String; Arg2: Byte);
+procedure TermScrWriteClose(var Arg2);
+procedure UpdateTermScr;
+procedure TermScrUpdateTermScr(Arg: Byte; Arg2: Byte);
+procedure TermScrUpdateTermScr4;
+function TermScrFindDirectory(Arg2: TStr128): Byte;
+function TermScrGetTermScr(var Arg3; Arg4: Byte; Arg: Byte; Arg2: Byte): Byte;
+procedure TermScrUpdateKeyboard;
+procedure TermScrUpdateTermScr6;
+procedure SetHistory;
+procedure TermScrUpdateAbort(Arg2: Byte);
+procedure TermScrUpdateTermScr7(Arg: Word; Arg2: Byte);
+procedure TermScrUpdateTermScr8;
+procedure TermScrUpdateTermScr9;
+implementation
+procedure WriteTermScr(Arg: String; Arg2: Byte); begin end;
+procedure TermScrWriteClose(var Arg2); begin end;
+procedure UpdateTermScr; begin end;
+procedure TermScrUpdateTermScr(Arg: Byte; Arg2: Byte); begin end;
+procedure TermScrUpdateTermScr4; begin end;
+function TermScrFindDirectory(Arg2: TStr128): Byte; begin end;
+function TermScrGetTermScr(var Arg3; Arg4: Byte; Arg: Byte; Arg2: Byte): Byte; begin end;
+procedure TermScrUpdateKeyboard; begin end;
+procedure TermScrUpdateTermScr6; begin end;
+procedure SetHistory; begin end;
+procedure TermScrUpdateAbort(Arg2: Byte); begin end;
+procedure TermScrUpdateTermScr7(Arg: Word; Arg2: Byte); begin end;
+procedure TermScrUpdateTermScr8; begin end;
+procedure TermScrUpdateTermScr9; begin end;
+end.

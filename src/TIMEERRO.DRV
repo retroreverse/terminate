@@ -1,0 +1,11 @@
+{ Link the TimeErro routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, TimeErro;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @WriteTimeErro;
+p := @GetTimeErro;
+p := @UpdateTimeErro;
+p := @TimeErroGetTimeErro;
+end;
+begin Q end.

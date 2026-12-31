@@ -1,0 +1,43 @@
+{ DosUti28 interface. }
+{$F+,O+}
+unit DosUti28;
+interface
+uses TTypes;
+procedure ReadTimeDosUti28(Arg: Byte);
+procedure DosUti28ReadTimeDosUti28(Arg: Byte);
+function GetDosUti28(Arg: Byte): String;
+function DosUti28GetDosUti28(Arg: Byte): Longint;
+function DosUti28GetDosUti282(Arg: Byte): Longint;
+function DosUti28ReadTimeDosUti282: String;
+function DosUti28ReadTimeDosUti283: String;
+function DosUti28GetDosUti283(Arg2: Word; Arg3: Word; Arg: Word): String;
+function ReadDateDosUti28: String;
+function DosUti28ReadTimeDosUti284: Word;
+procedure UpdateDosUti28(Arg: Longint);
+procedure DosUti28UpdateDosUti28(Arg: Longint);
+function DosUti28ReadDateDosUti28: Byte;
+function DosUti28GetDosUti284(Arg: Longint): String;
+function DosUti28ReadDateDosUti282: Longint;
+function DosUti28GetDosUti285(Arg: Word): String;
+procedure DosUti28UpdateDosUti282;
+procedure DosUti28UpdateDosUti283;
+implementation
+procedure ReadTimeDosUti28(Arg: Byte); begin end;
+procedure DosUti28ReadTimeDosUti28(Arg: Byte); begin end;
+function GetDosUti28(Arg: Byte): String; begin end;
+function DosUti28GetDosUti28(Arg: Byte): Longint; begin end;
+function DosUti28GetDosUti282(Arg: Byte): Longint; begin end;
+function DosUti28ReadTimeDosUti282: String; begin end;
+function DosUti28ReadTimeDosUti283: String; begin end;
+function DosUti28GetDosUti283(Arg2: Word; Arg3: Word; Arg: Word): String; begin end;
+function ReadDateDosUti28: String; begin end;
+function DosUti28ReadTimeDosUti284: Word; begin end;
+procedure UpdateDosUti28(Arg: Longint); begin end;
+procedure DosUti28UpdateDosUti28(Arg: Longint); begin end;
+function DosUti28ReadDateDosUti28: Byte; begin end;
+function DosUti28GetDosUti284(Arg: Longint): String; begin end;
+function DosUti28ReadDateDosUti282: Longint; begin end;
+function DosUti28GetDosUti285(Arg: Word): String; begin end;
+procedure DosUti28UpdateDosUti282; begin end;
+procedure DosUti28UpdateDosUti283; begin end;
+end.

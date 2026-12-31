@@ -1,0 +1,9 @@
+{ DosUti18 interface. }
+{$F+,O+}
+unit DosUti18;
+interface
+uses TTypes;
+procedure UpdateDosUti18;
+implementation
+procedure UpdateDosUti18; begin end;
+end.

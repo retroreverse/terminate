@@ -1,0 +1,25 @@
+{ Link the StriHelp routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, StriHelp;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetStriHelp;
+p := @ClearStriHelp;
+p := @StriHelpGetStriHelp2;
+p := @StriHelpGetStriHelp3;
+p := @StriHelpGetStriHelp4;
+p := @StriHelpGetStriHelp5;
+p := @StriHelpGetStriHelp6;
+p := @StriHelpGetStriHelp7;
+p := @StriHelpGetStriHelp8;
+p := @UpdateStriHelp;
+p := @StriHelpUpdateStriHelp;
+p := @StriHelpUpdateStriHelp2;
+p := @StriHelpUpdateStriHelp4;
+p := @StriHelpGetStriHelp10;
+p := @StriHelpGetStriHelp11;
+p := @StriHelpGetStriHelp12;
+p := @StriHelpUpdateStriHelp5;
+LinkStriHelp;
+end;
+begin Q end.

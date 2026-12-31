@@ -1,0 +1,83 @@
+{ ApFossil interface. }
+{$F+,O+}
+unit ApFossil;
+interface
+uses TTypes;
+procedure ApFossilUpdateApFossil26(var Arg);
+procedure SetApFossil(Arg: Pointer);
+procedure SetApFossil2(Arg2: Pointer; var Arg);
+procedure AllocateApFossil(var Arg3; Arg2: Byte; Arg: Longint);
+procedure fInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg3: Byte; Arg2: Word; Arg10:
+  Word; Arg: Word);
+procedure ApFossilUpdateApFossil27(var Arg);
+procedure ApFossilUpdateApFossil28(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word);
+function GetApFossil(Arg2: Longint; var Arg): Byte;
+procedure fSetLine(Arg8: Pointer; Arg3: Longint; Arg2: Byte; Arg10: Byte; Arg: Byte);
+procedure DispatchApFossil(Arg4: Pointer; var Arg6; var Arg8; var Arg3; var Arg10; Arg: Byte);
+procedure SetApFossil12(var Arg2; Arg10: Byte; Arg: Byte);
+procedure ApFossilUpdateApFossil29(Arg8: Word; Arg9: Word; var Arg2; var Arg);
+function fCharReady(Arg: Pointer): Byte;
+procedure ApFossilUpdateApFossil31(Arg: Pointer);
+procedure fGetChar(Arg2: Pointer; var Arg);
+procedure ApFossilUpdateApFossil32(Arg2: Pointer; var Arg);
+procedure ApFossilUpdateApFossil33(Arg2: Pointer; var Arg);
+procedure fPutChar(Arg10: Pointer; Arg: Byte);
+function ApFossilGetApFossil5(Arg: Pointer): Byte;
+function fTransReady(var Arg): Byte;
+procedure ApFossilUpdateApFossil34(Arg10: Word; Arg: Word);
+procedure ApFossilUpdateApFossil35(Arg2: Word; Arg10: Word; Arg: Word);
+procedure ApFossilUpdateApFossil36(Arg2: Word; Arg10: Word; Arg: Word);
+procedure ApFossilUpdateApFossil37(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word);
+procedure ApFossilUpdateApFossil38(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word);
+procedure SetApFossil6(Arg10: Pointer; Arg: Word);
+function ApFossilGetApFossil6(Arg: Pointer): Byte;
+function ApFossilGetApFossil7(Arg: Pointer): Byte;
+procedure RunApFossil11(Arg9: Pointer; Arg3: Byte; Arg2: Word; Arg10: Word; Arg: Word);
+function ApFossilGetApFossil8(var Arg): Byte;
+procedure SetApFossil8(var Arg9; Arg3: Byte; Arg2: Word; Arg10: Word; Arg: Word);
+function ApFossilGetApFossil9(var Arg): Byte;
+procedure ApFossilUpdateApFossil40(Arg9: Word; Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word);
+procedure SetApFossil9(Arg5: Pointer; var Arg7; var Arg9; var Arg2; var Arg);
+procedure fBufferFlush(var Arg2; Arg10: Byte; Arg: Byte);
+procedure SetApFossil10;
+procedure ApFossilUpdateApFossil41;
+implementation
+procedure ApFossilUpdateApFossil26(var Arg); begin end;
+procedure SetApFossil(Arg: Pointer); begin end;
+procedure SetApFossil2(Arg2: Pointer; var Arg); begin end;
+procedure AllocateApFossil(var Arg3; Arg2: Byte; Arg: Longint); begin end;
+procedure fInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg3: Byte; Arg2: Word; Arg10:
+  Word; Arg: Word); begin end;
+procedure ApFossilUpdateApFossil27(var Arg); begin end;
+procedure ApFossilUpdateApFossil28(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+function GetApFossil(Arg2: Longint; var Arg): Byte; begin end;
+procedure fSetLine(Arg8: Pointer; Arg3: Longint; Arg2: Byte; Arg10: Byte; Arg: Byte); begin end;
+procedure DispatchApFossil(Arg4: Pointer; var Arg6; var Arg8; var Arg3; var Arg10; Arg: Byte); begin end;
+procedure SetApFossil12(var Arg2; Arg10: Byte; Arg: Byte); begin end;
+procedure ApFossilUpdateApFossil29(Arg8: Word; Arg9: Word; var Arg2; var Arg); begin end;
+function fCharReady(Arg: Pointer): Byte; begin end;
+procedure ApFossilUpdateApFossil31(Arg: Pointer); begin end;
+procedure fGetChar(Arg2: Pointer; var Arg); begin end;
+procedure ApFossilUpdateApFossil32(Arg2: Pointer; var Arg); begin end;
+procedure ApFossilUpdateApFossil33(Arg2: Pointer; var Arg); begin end;
+procedure fPutChar(Arg10: Pointer; Arg: Byte); begin end;
+function ApFossilGetApFossil5(Arg: Pointer): Byte; begin end;
+function fTransReady(var Arg): Byte; begin end;
+procedure ApFossilUpdateApFossil34(Arg10: Word; Arg: Word); begin end;
+procedure ApFossilUpdateApFossil35(Arg2: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApFossilUpdateApFossil36(Arg2: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApFossilUpdateApFossil37(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApFossilUpdateApFossil38(Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+procedure SetApFossil6(Arg10: Pointer; Arg: Word); begin end;
+function ApFossilGetApFossil6(Arg: Pointer): Byte; begin end;
+function ApFossilGetApFossil7(Arg: Pointer): Byte; begin end;
+procedure RunApFossil11(Arg9: Pointer; Arg3: Byte; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+function ApFossilGetApFossil8(var Arg): Byte; begin end;
+procedure SetApFossil8(var Arg9; Arg3: Byte; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+function ApFossilGetApFossil9(var Arg): Byte; begin end;
+procedure ApFossilUpdateApFossil40(Arg9: Word; Arg3: Word; Arg2: Word; Arg10: Word; Arg: Word); begin end;
+procedure SetApFossil9(Arg5: Pointer; var Arg7; var Arg9; var Arg2; var Arg); begin end;
+procedure fBufferFlush(var Arg2; Arg10: Byte; Arg: Byte); begin end;
+procedure SetApFossil10; begin end;
+procedure ApFossilUpdateApFossil41; begin end;
+end.

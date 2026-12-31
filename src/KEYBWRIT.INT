@@ -1,0 +1,9 @@
+{ KeybWrit interface. }
+{$F+,O+}
+unit KeybWrit;
+interface
+uses TTypes;
+procedure UpdateKeybWrit(Arg: TStr80; Arg2: Byte; Arg3: Byte);
+implementation
+procedure UpdateKeybWrit(Arg: TStr80; Arg2: Byte; Arg3: Byte); begin end;
+end.

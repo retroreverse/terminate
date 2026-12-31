@@ -1,0 +1,8 @@
+{ Link the DosUti27 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, DosUti27;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetDosUti27;
+end;
+begin Q end.

@@ -1,272 +1,468 @@
 @echo off
-rem Terminate 1.51 - Turbo Pascal 7.00 and Turbo Assembler 3.0
+rem Terminate 3.00 - Turbo Pascal 7.01 and Turbo Assembler 3.0
 if exist DOSOUT\NUL goto exists
 if exist DOSOUT\*.* goto exists
 md DOSOUT
 if errorlevel 1 goto end
 cd DOSOUT
 rem Assemble the resident routines.
-tasm /mu ..\SRC\CPUTYPE.ASM,CPUTYPE.OBJ
+tasm /ml /m3 ..\SRC\ASYNPROF.ASM,ASYNPROF.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\CRTA.ASM,CRTA.OBJ
+tasm /ml /m3 ..\SRC\CHARTRAN.ASM,CHARTRAN.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\ERRTRAP.ASM,ERRTRAP.OBJ
+tasm /ml /m3 ..\SRC\CPUPROBE.ASM,CPUPROBE.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\EXECSWAP.ASM,EXECSWAP.OBJ
+tasm /ml /m3 ..\SRC\ERRTRAP.ASM,ERRTRAP.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\MOUSEA.ASM,MOUSEA.OBJ
+tasm /ml /m3 ..\SRC\EXECSWAP.ASM,EXECSWAP.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\STRCASE.ASM,STRCASE.OBJ
+tasm /ml /m3 ..\SRC\FILETEXT.ASM,FILETEXT.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\SYSLONG.ASM,SYSLONG.OBJ
+tasm /ml /m3 ..\SRC\MOUSASSE.ASM,MOUSASSE.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\UARTISR.ASM,UARTISR.OBJ
+tasm /ml /m3 ..\SRC\OPCRT.ASM,OPCRT.OBJ
 if errorlevel 1 goto failed
-tasm /mu ..\SRC\VIDEOA.ASM,VIDEOA.OBJ
+tasm /ml /m3 ..\SRC\PARTASSE.ASM,PARTASSE.OBJ
 if errorlevel 1 goto failed
-tpc ..\DOS\PASSONE.PAS /E.
+tasm /ml /m3 ..\SRC\STRIHELP.ASM,STRIHELP.OBJ
 if errorlevel 1 goto failed
-copy ..\SRC\TTYPES.PAS > nul
+tasm /ml /m3 ..\SRC\SYSLONG.ASM,SYSLONG.OBJ
 if errorlevel 1 goto failed
-tpc /GS TTYPES.PAS
+tpc ..\DOS\STAGE.PAS /E.
 if errorlevel 1 goto failed
-copy ..\SRC\TERMCNST.PAS > nul
+rem Build the interface library, then put it aside for each driver.
+stage ..\SRC\ANCEOF.INT ANCEOF.PAS
 if errorlevel 1 goto failed
-tpc /GS TERMCNST.PAS
+stage ..\SRC\APFAX.INT APFAX.PAS
 if errorlevel 1 goto failed
-copy ..\SRC\TERMVARS.PAS > nul
+stage ..\SRC\APFOSSIL.INT APFOSSIL.PAS
 if errorlevel 1 goto failed
-tpc /GS TERMVARS.PAS
+stage ..\SRC\APINT14.INT APINT14.PAS
 if errorlevel 1 goto failed
-rem First pass supplies the interfaces for circular uses clauses.
-call ..\DOS\UNIT.BAT BOOTINIT HEADER
-call ..\DOS\UNIT.BAT OPCRT HEADER
-call ..\DOS\UNIT.BAT XMSDRV HEADER
-call ..\DOS\UNIT.BAT OVERLAYM HEADER
-call ..\DOS\UNIT.BAT CALENDAR HEADER
-call ..\DOS\UNIT.BAT UTILINIT HEADER
-call ..\DOS\UNIT.BAT STRCASE HEADER
-call ..\DOS\UNIT.BAT HEAPUTIL HEADER
-call ..\DOS\UNIT.BAT DATECALC HEADER
-call ..\DOS\UNIT.BAT APMISC HEADER
-call ..\DOS\UNIT.BAT APPORT HEADER
-call ..\DOS\UNIT.BAT PROGPATH HEADER
-call ..\DOS\UNIT.BAT COUNTRY HEADER
-call ..\DOS\UNIT.BAT RELEASEU HEADER
-call ..\DOS\UNIT.BAT HEXTOOLS HEADER
-call ..\DOS\UNIT.BAT STRUTIL HEADER
-call ..\DOS\UNIT.BAT MENUFMT HEADER
-call ..\DOS\UNIT.BAT MOUSEDRV HEADER
-call ..\DOS\UNIT.BAT WINDOWS HEADER
-call ..\DOS\UNIT.BAT TASKENV HEADER
-call ..\DOS\UNIT.BAT KEYINPUT HEADER
-call ..\DOS\UNIT.BAT WINPICK HEADER
-call ..\DOS\UNIT.BAT APTIMER HEADER
-call ..\DOS\UNIT.BAT APCOM HEADER
-call ..\DOS\UNIT.BAT APABSPCL HEADER
-call ..\DOS\UNIT.BAT APXMODEM HEADER
-call ..\DOS\UNIT.BAT APYMODEM HEADER
-call ..\DOS\UNIT.BAT APZMODEM HEADER
-call ..\DOS\UNIT.BAT APKERMIT HEADER
-call ..\DOS\UNIT.BAT APASCII HEADER
-call ..\DOS\UNIT.BAT PROTOMSG HEADER
-call ..\DOS\UNIT.BAT APUART HEADER
-call ..\DOS\UNIT.BAT FILEUTIL HEADER
-call ..\DOS\UNIT.BAT XFERWIN HEADER
-call ..\DOS\UNIT.BAT NUMFMT HEADER
-call ..\DOS\UNIT.BAT FILEATTR HEADER
-call ..\DOS\UNIT.BAT FILEMGR HEADER
-call ..\DOS\UNIT.BAT FILETAGS HEADER
-call ..\DOS\UNIT.BAT FILEVIEW HEADER
-call ..\DOS\UNIT.BAT FILEMANA HEADER
-call ..\DOS\UNIT.BAT EXTPROTO HEADER
-call ..\DOS\UNIT.BAT HYPERDSK HEADER
-call ..\DOS\UNIT.BAT CPUPROBE HEADER
-call ..\DOS\UNIT.BAT SOUNDTMR HEADER
-call ..\DOS\UNIT.BAT SOUNDQ HEADER
-call ..\DOS\UNIT.BAT TERMEMUL HEADER
-call ..\DOS\UNIT.BAT APINT14 HEADER
-call ..\DOS\UNIT.BAT APFOSSIL HEADER
-call ..\DOS\UNIT.BAT APDIGI14 HEADER
-call ..\DOS\UNIT.BAT TERMENG HEADER
-call ..\DOS\UNIT.BAT PHONESRT HEADER
-call ..\DOS\UNIT.BAT MOREHELP HEADER
-call ..\DOS\UNIT.BAT HELPLIST HEADER
-call ..\DOS\UNIT.BAT CALLSTAT HEADER
-call ..\DOS\UNIT.BAT PHONEBK HEADER
-call ..\DOS\UNIT.BAT SMARTPAD HEADER
-call ..\DOS\UNIT.BAT DIALER HEADER
-call ..\DOS\UNIT.BAT NODELIST HEADER
-call ..\DOS\UNIT.BAT FILETIME HEADER
-call ..\DOS\UNIT.BAT IEMSI HEADER
-call ..\DOS\UNIT.BAT EMSILINK HEADER
-call ..\DOS\UNIT.BAT TERMLOGO HEADER
-call ..\DOS\UNIT.BAT APFAX HEADER
-call ..\DOS\UNIT.BAT FAXDATA HEADER
-call ..\DOS\UNIT.BAT FAXCLASS HEADER
-call ..\DOS\UNIT.BAT FAXQUEUE HEADER
-call ..\DOS\UNIT.BAT FAXDIAL HEADER
-call ..\DOS\UNIT.BAT FILELOCK HEADER
-call ..\DOS\UNIT.BAT FAXCONV HEADER
-call ..\DOS\UNIT.BAT FAXCOVER HEADER
-call ..\DOS\UNIT.BAT FAXINIT HEADER
-call ..\DOS\UNIT.BAT FAXSETUP HEADER
-call ..\DOS\UNIT.BAT PICKCALL HEADER
-call ..\DOS\UNIT.BAT VIDEOHW HEADER
-call ..\DOS\UNIT.BAT FAXPRINT HEADER
-call ..\DOS\UNIT.BAT FAXRECV HEADER
-call ..\DOS\UNIT.BAT FAXPICK HEADER
-call ..\DOS\UNIT.BAT EMSIREQ HEADER
-call ..\DOS\UNIT.BAT ERRTRAP HEADER
-call ..\DOS\UNIT.BAT VERSION HEADER
-call ..\DOS\UNIT.BAT CDPLAYER HEADER
-call ..\DOS\UNIT.BAT SCRIPTUI HEADER
-call ..\DOS\UNIT.BAT TERMKEYS HEADER
-call ..\DOS\UNIT.BAT MODELIST HEADER
-call ..\DOS\UNIT.BAT TRANSED HEADER
-call ..\DOS\UNIT.BAT ANSIATTR HEADER
-call ..\DOS\UNIT.BAT HOSTMODE HEADER
-call ..\DOS\UNIT.BAT FIDOMAIL HEADER
-call ..\DOS\UNIT.BAT TERMUTIL HEADER
-call ..\DOS\UNIT.BAT PHONEIMP HEADER
-call ..\DOS\UNIT.BAT PHONEIO HEADER
-call ..\DOS\UNIT.BAT STARTUP HEADER
-call ..\DOS\UNIT.BAT REGINFO HEADER
-call ..\DOS\UNIT.BAT COSTEDIT HEADER
-call ..\DOS\UNIT.BAT ENTRYED HEADER
-call ..\DOS\UNIT.BAT USERCFG HEADER
-call ..\DOS\UNIT.BAT HOSTCFG HEADER
-call ..\DOS\UNIT.BAT IRQPROBE HEADER
-call ..\DOS\UNIT.BAT PORTCFG HEADER
-call ..\DOS\UNIT.BAT MODEMCFG HEADER
-call ..\DOS\UNIT.BAT PROTOCFG HEADER
-call ..\DOS\UNIT.BAT SETUPGEN HEADER
-call ..\DOS\UNIT.BAT IMPORTPB HEADER
-call ..\DOS\UNIT.BAT EMSPROBE HEADER
-call ..\DOS\UNIT.BAT INFOTEXT HEADER
-call ..\DOS\UNIT.BAT ZONES HEADER
-call ..\DOS\UNIT.BAT TERMUI HEADER
-call ..\DOS\UNIT.BAT DIALOGS HEADER
-call ..\DOS\UNIT.BAT TERMHELP HEADER
-call ..\DOS\UNIT.BAT CONFIG HEADER
-call ..\DOS\UNIT.BAT EXECSWAP HEADER
-call ..\DOS\UNIT.BAT TERMMAIN HEADER
-call ..\DOS\UNIT.BAT SYSLONG HEADER
-if exist FAILED goto failed
-rem Second pass compiles the full units.
-call ..\DOS\UNIT.BAT BOOTINIT
-call ..\DOS\UNIT.BAT OPCRT
-call ..\DOS\UNIT.BAT XMSDRV
-call ..\DOS\UNIT.BAT OVERLAYM
-call ..\DOS\UNIT.BAT CALENDAR
-call ..\DOS\UNIT.BAT UTILINIT
-call ..\DOS\UNIT.BAT STRCASE
-call ..\DOS\UNIT.BAT HEAPUTIL
-call ..\DOS\UNIT.BAT DATECALC
-call ..\DOS\UNIT.BAT APMISC
-call ..\DOS\UNIT.BAT APPORT
-call ..\DOS\UNIT.BAT PROGPATH
-call ..\DOS\UNIT.BAT COUNTRY
-call ..\DOS\UNIT.BAT RELEASEU
-call ..\DOS\UNIT.BAT HEXTOOLS
-call ..\DOS\UNIT.BAT STRUTIL
-call ..\DOS\UNIT.BAT MENUFMT
-call ..\DOS\UNIT.BAT MOUSEDRV
-call ..\DOS\UNIT.BAT WINDOWS
-call ..\DOS\UNIT.BAT TASKENV
-call ..\DOS\UNIT.BAT KEYINPUT
-call ..\DOS\UNIT.BAT WINPICK
-call ..\DOS\UNIT.BAT APTIMER
-call ..\DOS\UNIT.BAT APCOM
-call ..\DOS\UNIT.BAT APABSPCL
-call ..\DOS\UNIT.BAT APXMODEM
-call ..\DOS\UNIT.BAT APYMODEM
-call ..\DOS\UNIT.BAT APZMODEM
-call ..\DOS\UNIT.BAT APKERMIT
-call ..\DOS\UNIT.BAT APASCII
-call ..\DOS\UNIT.BAT PROTOMSG
-call ..\DOS\UNIT.BAT APUART
-call ..\DOS\UNIT.BAT FILEUTIL
-call ..\DOS\UNIT.BAT XFERWIN
-call ..\DOS\UNIT.BAT NUMFMT
-call ..\DOS\UNIT.BAT FILEATTR
-call ..\DOS\UNIT.BAT FILEMGR
-call ..\DOS\UNIT.BAT FILETAGS
-call ..\DOS\UNIT.BAT FILEVIEW
-call ..\DOS\UNIT.BAT FILEMANA
-call ..\DOS\UNIT.BAT EXTPROTO
-call ..\DOS\UNIT.BAT HYPERDSK
-call ..\DOS\UNIT.BAT CPUPROBE
-call ..\DOS\UNIT.BAT SOUNDTMR
-call ..\DOS\UNIT.BAT SOUNDQ
-call ..\DOS\UNIT.BAT TERMEMUL
-call ..\DOS\UNIT.BAT APINT14
-call ..\DOS\UNIT.BAT APFOSSIL
-call ..\DOS\UNIT.BAT APDIGI14
-call ..\DOS\UNIT.BAT TERMENG
-call ..\DOS\UNIT.BAT PHONESRT
-call ..\DOS\UNIT.BAT MOREHELP
-call ..\DOS\UNIT.BAT HELPLIST
-call ..\DOS\UNIT.BAT CALLSTAT
-call ..\DOS\UNIT.BAT PHONEBK
-call ..\DOS\UNIT.BAT SMARTPAD
-call ..\DOS\UNIT.BAT DIALER
-call ..\DOS\UNIT.BAT NODELIST
-call ..\DOS\UNIT.BAT FILETIME
-call ..\DOS\UNIT.BAT IEMSI
-call ..\DOS\UNIT.BAT EMSILINK
-call ..\DOS\UNIT.BAT TERMLOGO
-call ..\DOS\UNIT.BAT APFAX
-call ..\DOS\UNIT.BAT FAXDATA
-call ..\DOS\UNIT.BAT FAXCLASS
-call ..\DOS\UNIT.BAT FAXQUEUE
-call ..\DOS\UNIT.BAT FAXDIAL
-call ..\DOS\UNIT.BAT FILELOCK
-call ..\DOS\UNIT.BAT FAXCONV
-call ..\DOS\UNIT.BAT FAXCOVER
-call ..\DOS\UNIT.BAT FAXINIT
-call ..\DOS\UNIT.BAT FAXSETUP
-call ..\DOS\UNIT.BAT PICKCALL
-call ..\DOS\UNIT.BAT VIDEOHW
-call ..\DOS\UNIT.BAT FAXPRINT
-call ..\DOS\UNIT.BAT FAXRECV
-call ..\DOS\UNIT.BAT FAXPICK
-call ..\DOS\UNIT.BAT EMSIREQ
+stage ..\SRC\ARCHHAN2.INT ARCHHAN2.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ARCHHAND.INT ARCHHAND.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPR10.INT ASYNPR10.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPR11.INT ASYNPR11.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO2.INT ASYNPRO2.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO3.INT ASYNPRO3.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO4.INT ASYNPRO4.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO5.INT ASYNPRO5.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO6.INT ASYNPRO6.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO7.INT ASYNPRO7.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO8.INT ASYNPRO8.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPRO9.INT ASYNPRO9.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ASYNPROF.INT ASYNPROF.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\BORLDOS.INT BORLDOS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\BORLOVER.INT BORLOVER.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CHARTRAN.INT CHARTRAN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOS.INT CLOS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSFILE.INT CLOSFILE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSLIST.INT CLOSLIST.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRE10.INT CLOSRE10.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES2.INT CLOSRES2.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES3.INT CLOSRES3.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES4.INT CLOSRES4.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES5.INT CLOSRES5.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES6.INT CLOSRES6.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES7.INT CLOSRES7.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES8.INT CLOSRES8.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSRES9.INT CLOSRES9.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CLOSUSER.INT CLOSUSER.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\COLOSELE.INT COLOSELE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\COMMOBJ.INT COMMOBJ.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CONNSTAR.INT CONNSTAR.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CONNSTRI.INT CONNSTRI.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\COSTEDIT.INT COSTEDIT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\COUNCODE.INT COUNCODE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\CPUPROBE.INT CPUPROBE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DIALOGS.INT DIALOGS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DISKERRO.INT DISKERRO.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI17.INT DOSUTI17.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI18.INT DOSUTI18.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI19.INT DOSUTI19.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI20.INT DOSUTI20.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI21.INT DOSUTI21.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI22.INT DOSUTI22.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI23.INT DOSUTI23.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI24.INT DOSUTI24.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI25.INT DOSUTI25.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI26.INT DOSUTI26.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI27.INT DOSUTI27.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI28.INT DOSUTI28.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI29.INT DOSUTI29.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI30.INT DOSUTI30.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI31.INT DOSUTI31.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOWNASCI.INT DOWNASCI.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOWNUPLO.INT DOWNUPLO.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\EMSPROBE.INT EMSPROBE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ENTRUSER.INT ENTRUSER.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ERROADDR.INT ERROADDR.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ERROSTAT.INT ERROSTAT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ERRTRAP.INT ERRTRAP.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\EXECSWAP.INT EXECSWAP.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FAXCLASS.INT FAXCLASS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FAXDATA.INT FAXDATA.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FIDOMAIL.INT FIDOMAIL.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FILECLOS.INT FILECLOS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FILESEND.INT FILESEND.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FILETEXT.INT FILETEXT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FILETRAN.INT FILETRAN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\FILEWRIT.INT FILEWRIT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\HEAPERRO.INT HEAPERRO.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\HOSTCFG.INT HOSTCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\HYPERDSK.INT HYPERDSK.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\IMPORTPB.INT IMPORTPB.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\INFOTEXT.INT INFOTEXT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\INITOPEN.INT INITOPEN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\KEYBWRIT.INT KEYBWRIT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\KEYTABLE.INT KEYTABLE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\LINETIME.INT LINETIME.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\LOGCFG.INT LOGCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\LZHRESE.INT LZHRESE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\LZHRESE2.INT LZHRESE2.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\MODEMCFG.INT MODEMCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\MODEMED.INT MODEMED.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\MOUSASSE.INT MOUSASSE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\NUMBREMO.INT NUMBREMO.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP2.INT OBJETYP2.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP3.INT OBJETYP3.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP4.INT OBJETYP4.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP5.INT OBJETYP5.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP6.INT OBJETYP6.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYP7.INT OBJETYP7.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OBJETYPE.INT OBJETYPE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\OPCRT.INT OPCRT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PARTASSE.INT PARTASSE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PATHPRIN.INT PATHPRIN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PBFILES.INT PBFILES.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PBSERV.INT PBSERV.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PHONENTR.INT PHONENTR.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PHONEUI.INT PHONEUI.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\PROTOCFG.INT PROTOCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\READRESE.INT READRESE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\RECEANSW.INT RECEANSW.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\RUN.INT RUN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SELEDIRE.INT SELEDIRE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SENDCARR.INT SENDCARR.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SESSTIME.INT SESSTIME.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SETUPGEN.INT SETUPGEN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SETUPINT.INT SETUPINT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SIZEFILE.INT SIZEFILE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SORTMENU.INT SORTMENU.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\SOUNDQ.INT SOUNDQ.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\STARTIME.INT STARTIME.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\STARTUP.INT STARTUP.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\STRIHELP.INT STRIHELP.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\STRIMESS.INT STRIMESS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMCFG.INT TERMCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMEMUL.INT TERMEMUL.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMINAT.INT TERMINAT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMKEYS.INT TERMKEYS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMMAIN.INT TERMMAIN.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMSCR.INT TERMSCR.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TIMEERRO.INT TIMEERRO.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TIMESLIC.INT TIMESLIC.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TWOOBJE.INT TWOOBJE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\UARTPORT.INT UARTPORT.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\USERCFG.INT USERCFG.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\WRITRESE.INT WRITRESE.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\WRITTIME.INT WRITTIME.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\XMSCALL.INT XMSCALL.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\ZONES.INT ZONES.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TTYPES.PAS TTYPES.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMCNST.PAS TERMCNST.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\TERMVARS.PAS TERMVARS.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI32.PAS DOSUTI32.PAS
+if errorlevel 1 goto failed
+stage ..\SRC\DOSUTI33.PAS DOSUTI33.PAS
+if errorlevel 1 goto failed
+tpc /GP /$A+ /$G+ /$S- /$R- /$I- /$V- /$X+ /$F+ /$O+ /$B- /$N- /$E- /M DOSUTI33.PAS
+if errorlevel 1 goto failed
+md INTF
+if errorlevel 1 goto failed
+copy *.TPU INTF > nul
+if errorlevel 1 goto failed
+del *.PAS
+rem Link the DOS library and long integer drivers.
+copy ..\SRC\DOSUTI35.PAS > nul
+if errorlevel 1 goto failed
+tpc /GP /$G+ /$X+ DOSUTI35.PAS
+if errorlevel 1 goto failed
+copy ..\SRC\DOSUTI36.PAS > nul
+if errorlevel 1 goto failed
+tpc /GD /$G+ DOSUTI36.PAS
+if errorlevel 1 goto failed
+copy ..\SRC\DOSUTI37.PAS > nul
+if errorlevel 1 goto failed
+tpc /GP /$A+ /$G+ /$S- /$R- /$I- /$V- /$X+ /$F+ /$O+ /$B- /$N- /$E- /M DOSUTI37.PAS
+if errorlevel 1 goto failed
+md UNITS
+if errorlevel 1 goto failed
+rem Compile each unit with its own driver and data layout.
+call ..\DOS\UNIT.BAT TERMMAIN
+call ..\DOS\UNIT.BAT EXECSWAP
+call ..\DOS\UNIT.BAT EMSPROBE
+call ..\DOS\UNIT.BAT DOWNASCI
 call ..\DOS\UNIT.BAT ERRTRAP
-call ..\DOS\UNIT.BAT VERSION
-call ..\DOS\UNIT.BAT CDPLAYER
-call ..\DOS\UNIT.BAT SCRIPTUI
-call ..\DOS\UNIT.BAT TERMKEYS
-call ..\DOS\UNIT.BAT MODELIST
-call ..\DOS\UNIT.BAT TRANSED
-call ..\DOS\UNIT.BAT ANSIATTR
-call ..\DOS\UNIT.BAT HOSTMODE
-call ..\DOS\UNIT.BAT FIDOMAIL
-call ..\DOS\UNIT.BAT TERMUTIL
-call ..\DOS\UNIT.BAT PHONEIMP
-call ..\DOS\UNIT.BAT PHONEIO
-call ..\DOS\UNIT.BAT STARTUP
-call ..\DOS\UNIT.BAT REGINFO
-call ..\DOS\UNIT.BAT COSTEDIT
-call ..\DOS\UNIT.BAT ENTRYED
+call ..\DOS\UNIT.BAT PARTASSE
+call ..\DOS\UNIT.BAT FAXDATA
+call ..\DOS\UNIT.BAT WRITRESE
+call ..\DOS\UNIT.BAT ASYNPROF
+call ..\DOS\UNIT.BAT SOUNDQ
+call ..\DOS\UNIT.BAT DOSUTI25
+call ..\DOS\UNIT.BAT CHARTRAN
+call ..\DOS\UNIT.BAT DOSUTI27
+call ..\DOS\UNIT.BAT TIMESLIC
+call ..\DOS\UNIT.BAT MOUSASSE
+call ..\DOS\UNIT.BAT STRIMESS
+call ..\DOS\UNIT.BAT ASYNPR11
+call ..\DOS\UNIT.BAT STRIHELP
+call ..\DOS\UNIT.BAT HEAPERRO
+call ..\DOS\UNIT.BAT DISKERRO
+call ..\DOS\UNIT.BAT XMSCALL
+call ..\DOS\UNIT.BAT OPCRT
+call ..\DOS\UNIT.BAT RUN
+call ..\DOS\UNIT.BAT MODEMED
+call ..\DOS\UNIT.BAT SETUPINT
+call ..\DOS\UNIT.BAT DIALOGS
+call ..\DOS\UNIT.BAT TERMSCR
+call ..\DOS\UNIT.BAT ZONES
+call ..\DOS\UNIT.BAT PBSERV
+call ..\DOS\UNIT.BAT IMPORTPB
+call ..\DOS\UNIT.BAT SETUPGEN
+call ..\DOS\UNIT.BAT PROTOCFG
+call ..\DOS\UNIT.BAT MODEMCFG
+call ..\DOS\UNIT.BAT TERMCFG
 call ..\DOS\UNIT.BAT USERCFG
 call ..\DOS\UNIT.BAT HOSTCFG
-call ..\DOS\UNIT.BAT IRQPROBE
-call ..\DOS\UNIT.BAT PORTCFG
-call ..\DOS\UNIT.BAT MODEMCFG
-call ..\DOS\UNIT.BAT PROTOCFG
-call ..\DOS\UNIT.BAT SETUPGEN
-call ..\DOS\UNIT.BAT IMPORTPB
-call ..\DOS\UNIT.BAT EMSPROBE
+call ..\DOS\UNIT.BAT COSTEDIT
+call ..\DOS\UNIT.BAT KEYTABLE
+call ..\DOS\UNIT.BAT STARTUP
+call ..\DOS\UNIT.BAT PHONEUI /DShortHead
+call ..\DOS\UNIT.BAT PBFILES
+call ..\DOS\UNIT.BAT LOGCFG
+call ..\DOS\UNIT.BAT TERMKEYS /DShortHead
 call ..\DOS\UNIT.BAT INFOTEXT
-call ..\DOS\UNIT.BAT ZONES
-call ..\DOS\UNIT.BAT TERMUI
-call ..\DOS\UNIT.BAT DIALOGS
-call ..\DOS\UNIT.BAT TERMHELP
-call ..\DOS\UNIT.BAT CONFIG
-call ..\DOS\UNIT.BAT EXECSWAP
-call ..\DOS\UNIT.BAT TERMMAIN
-call ..\DOS\UNIT.BAT SYSLONG
+call ..\DOS\UNIT.BAT FIDOMAIL
+call ..\DOS\UNIT.BAT SENDCARR
+call ..\DOS\UNIT.BAT KEYBWRIT
+call ..\DOS\UNIT.BAT SELEDIRE
+call ..\DOS\UNIT.BAT CLOSRES2 /DMidHead
+call ..\DOS\UNIT.BAT OBJETYPE /DTailHead
+call ..\DOS\UNIT.BAT DOSUTI17
+call ..\DOS\UNIT.BAT OBJETYP2 /DMidHead
+call ..\DOS\UNIT.BAT ARCHHAND /DShortHead
+call ..\DOS\UNIT.BAT LZHRESE /DShortHead
+call ..\DOS\UNIT.BAT LZHRESE2 /DShortHead
+call ..\DOS\UNIT.BAT STARTIME
+call ..\DOS\UNIT.BAT ERROADDR
+call ..\DOS\UNIT.BAT OBJETYP3 /DTailHead
+call ..\DOS\UNIT.BAT OBJETYP4 /DShortHead
+call ..\DOS\UNIT.BAT ARCHHAN2 /DShortHead
+call ..\DOS\UNIT.BAT OBJETYP5 /DShortHead
+call ..\DOS\UNIT.BAT DOSUTI18
+call ..\DOS\UNIT.BAT CLOSRES3
+call ..\DOS\UNIT.BAT FILECLOS /DShortHead
+call ..\DOS\UNIT.BAT TWOOBJE /DSmallHead
+call ..\DOS\UNIT.BAT CLOSRES4
+call ..\DOS\UNIT.BAT DOSUTI19
+call ..\DOS\UNIT.BAT RECEANSW
+call ..\DOS\UNIT.BAT FILESEND
+call ..\DOS\UNIT.BAT CLOS
+call ..\DOS\UNIT.BAT PHONENTR
+call ..\DOS\UNIT.BAT PATHPRIN
+call ..\DOS\UNIT.BAT INITOPEN
+call ..\DOS\UNIT.BAT CLOSRES5
+call ..\DOS\UNIT.BAT FILEWRIT
+call ..\DOS\UNIT.BAT CLOSFILE
+call ..\DOS\UNIT.BAT ERROSTAT
+call ..\DOS\UNIT.BAT CLOSRES6
+call ..\DOS\UNIT.BAT FAXCLASS
+call ..\DOS\UNIT.BAT APFAX
+call ..\DOS\UNIT.BAT DOSUTI20
+call ..\DOS\UNIT.BAT TIMEERRO
+call ..\DOS\UNIT.BAT SESSTIME
+call ..\DOS\UNIT.BAT DOSUTI21
+call ..\DOS\UNIT.BAT CLOSRES7
+call ..\DOS\UNIT.BAT CONNSTAR
+call ..\DOS\UNIT.BAT CLOSRES8
+call ..\DOS\UNIT.BAT ENTRUSER
+call ..\DOS\UNIT.BAT WRITTIME
+call ..\DOS\UNIT.BAT LINETIME
+call ..\DOS\UNIT.BAT NUMBREMO
+call ..\DOS\UNIT.BAT SORTMENU
+call ..\DOS\UNIT.BAT COMMOBJ /DMidHead
+call ..\DOS\UNIT.BAT UARTPORT
+call ..\DOS\UNIT.BAT APFOSSIL
+call ..\DOS\UNIT.BAT APINT14
+call ..\DOS\UNIT.BAT TERMEMUL
+call ..\DOS\UNIT.BAT CPUPROBE
+call ..\DOS\UNIT.BAT HYPERDSK
+call ..\DOS\UNIT.BAT DOWNUPLO
+call ..\DOS\UNIT.BAT SIZEFILE
+call ..\DOS\UNIT.BAT READRESE
+call ..\DOS\UNIT.BAT CLOSLIST
+call ..\DOS\UNIT.BAT CLOSRES9
+call ..\DOS\UNIT.BAT DOSUTI22
+call ..\DOS\UNIT.BAT FILETRAN
+call ..\DOS\UNIT.BAT CLOSRE10
+call ..\DOS\UNIT.BAT CLOSUSER
+call ..\DOS\UNIT.BAT DOSUTI23
+call ..\DOS\UNIT.BAT ASYNPRO2
+call ..\DOS\UNIT.BAT ASYNPRO3
+call ..\DOS\UNIT.BAT ASYNPRO4
+call ..\DOS\UNIT.BAT ASYNPRO5
+call ..\DOS\UNIT.BAT ASYNPRO6
+call ..\DOS\UNIT.BAT CONNSTRI
+call ..\DOS\UNIT.BAT DOSUTI24
+call ..\DOS\UNIT.BAT ASYNPRO7
+call ..\DOS\UNIT.BAT OBJETYP6 /DShortHead
+call ..\DOS\UNIT.BAT ANCEOF /DSmallHead
+call ..\DOS\UNIT.BAT OBJETYP7 /DShortHead
+call ..\DOS\UNIT.BAT DOSUTI26
+call ..\DOS\UNIT.BAT COLOSELE
+call ..\DOS\UNIT.BAT DOSUTI28
+call ..\DOS\UNIT.BAT DOSUTI29
+call ..\DOS\UNIT.BAT DOSUTI30
+call ..\DOS\UNIT.BAT COUNCODE
+call ..\DOS\UNIT.BAT ASYNPRO8
+call ..\DOS\UNIT.BAT ASYNPRO9
+call ..\DOS\UNIT.BAT ASYNPR10
+call ..\DOS\UNIT.BAT FILETEXT
+call ..\DOS\UNIT.BAT DOSUTI31
 if exist FAILED goto failed
 echo Units compiled. Run python3 build.py on the host for the
 echo byte-exact TPU and overlay link and installer comparison.

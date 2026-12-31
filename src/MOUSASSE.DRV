@@ -1,0 +1,29 @@
+{ Link the MousAsse routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, MousAsse;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetMousAsse;
+p := @MousAsseGetMousAsse;
+p := @UpdateMousAsse;
+p := @MousAsseUpdateMousAsse;
+p := @MousAsseUpdateMousAsse2;
+p := @MousAsseUpdateMousAsse3;
+p := @MousAsseUpdateMousAsse4;
+p := @MousAsseUpdateMousAsse5;
+p := @MousAsseGetMousAsse2;
+p := @MousAsseUpdateMousAsse6;
+p := @MousAsseUpdateMousAsse7;
+p := @MousAsseUpdateMousAsse8;
+p := @MousAsseUpdateMousAsse9;
+p := @MousAsseUpdateMousAsse10;
+p := @MousAsseUpdateMousAsse15;
+p := @MousAsseUpdateMousAsse16;
+p := @MousAsseUpdateMousAsse17;
+p := @MousAsseGetMousAsse3;
+p := @MousAsseGetMousAsse4;
+p := @MousAsseUpdateMousAsse18;
+p := @MousAsseGetMousAsse5;
+LinkMousAsse;
+end;
+begin Q end.

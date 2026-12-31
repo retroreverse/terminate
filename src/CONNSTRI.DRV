@@ -1,0 +1,11 @@
+{ Link the ConnStri routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, ConnStri;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @GetConnStri;
+p := @ConnStriUpdateConnect;
+p := @UpdateConnStri;
+p := @GetError;
+end;
+begin Q end.

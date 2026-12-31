@@ -1,0 +1,20 @@
+{ Link the DosUti23 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, DosUti23;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateDosUti23;
+p := @DosUti23UpdateDosUti23;
+p := @DosUti23UpdateDosUti232;
+p := @DosUti23UpdateDosUti233;
+p := @GetDosUti23;
+p := @DosUti23GetDosUti23;
+p := @DosUti23UpdateDosUti234;
+p := @DosUti23UpdateDosUti235;
+p := @DosUti23GetDosUti232;
+p := @DosUti23UpdateDosUti236;
+p := @DosUti23UpdateDosUti237;
+p := @DosUti23GetDosUti233;
+p := @DosUti23UpdateDosUti238;
+end;
+begin Q end.

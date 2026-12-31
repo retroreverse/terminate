@@ -1,0 +1,9 @@
+{ ReadRese interface. }
+{$F+,O+}
+unit ReadRese;
+interface
+uses TTypes;
+function ReadReseGetReadRese2(Arg: String; Arg2: Byte; Arg3: Byte; Arg4: Longint): Byte;
+implementation
+function ReadReseGetReadRese2(Arg: String; Arg2: Byte; Arg3: Byte; Arg4: Longint): Byte; begin end;
+end.

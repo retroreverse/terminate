@@ -1,0 +1,19 @@
+{ ArchHan2 interface. }
+{$F+,O+}
+unit ArchHan2;
+interface
+uses TTypes;
+type TArchHan2Object=object F: array[1..8] of Byte;
+  constructor InitArchHan2;
+  destructor DoneArchHan2;
+end; PArchHan2Object=^TArchHan2Object;
+procedure UpdateArchHan2(Arg: String; var Arg2);
+function GetArchHan2(var Arg2): String;
+function ArchHan2GetArchHan2(var Arg2): String;
+implementation
+constructor TArchHan2Object.InitArchHan2; begin end;
+destructor TArchHan2Object.DoneArchHan2; begin end;
+procedure UpdateArchHan2(Arg: String; var Arg2); begin end;
+function GetArchHan2(var Arg2): String; begin end;
+function ArchHan2GetArchHan2(var Arg2): String; begin end;
+end.

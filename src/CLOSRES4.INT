@@ -1,0 +1,11 @@
+{ ClosRes4 interface. }
+{$F+,O+}
+unit ClosRes4;
+interface
+uses TTypes;
+procedure UpdateClosRes4;
+procedure FindClosRes4;
+implementation
+procedure UpdateClosRes4; begin end;
+procedure FindClosRes4; begin end;
+end.

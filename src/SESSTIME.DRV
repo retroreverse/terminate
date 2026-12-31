@@ -1,0 +1,17 @@
+{ Link the SessTime routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, SessTime;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @SessTimeWriteWrite;
+p := @UpdateSessTime;
+p := @GetSessTime;
+p := @SessTimeGetSessTime;
+p := @ClearSessTime;
+p := @SessTimeClearSessTime;
+p := @SessTimeUpdateSession;
+p := @SessTimeGetSessTime2;
+p := @SessTimeClearSessTime2;
+p := @SessTimeWriteError;
+end;
+begin Q end.

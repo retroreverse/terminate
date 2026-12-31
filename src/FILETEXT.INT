@@ -1,0 +1,55 @@
+{ FileText interface. }
+{$F+,O+}
+unit FileText;
+interface
+uses TTypes;
+procedure ClearFileText(var Arg);
+function GetFileText(Arg: Byte): Word;
+function FileTextGetFileText(Arg2: Word; Arg: Word): Byte;
+procedure UpdateFileText(Arg3: Word; var Arg);
+procedure FileTextUpdateFileText(var Arg);
+procedure FileTextUpdateFileText2(Arg4: Word; Arg3: Word; var Arg);
+procedure FileTextUpdateFileText3(var Arg);
+procedure FileTextClearFileText(var Arg2; Arg: Word);
+procedure FileTextUpdateFileText4(var Arg);
+procedure FileTextUpdateFileText5(Arg: TByteArray8);
+procedure FileTextClearFileText2(Arg3: TByteArray8; Arg: TByteArray8);
+procedure FileTextUpdateFileText6(Arg3: Pointer; var Arg);
+function FileTextGetFileText2(Arg: Pointer): Word;
+function FileTextGetFileText3(Arg3: Pointer; var Arg): Word;
+function FileTextClearFileText3(Arg5: TByteArray8; Arg3: String; Arg: String): Byte;
+function FileTextGetFileText4(Arg3: TByteArray8; Arg: String): Byte;
+function FileTextGetFileText5(var Arg3; Arg: Longint): Byte;
+function FileTextGetFileText6(var Arg): Longint;
+function FileTextGetFileText7(var Arg): Longint;
+function FileTextGetFileText8(Arg: String): Byte;
+function ChangeFileText(Arg: String): Byte;
+function SetFileText(Arg5: String; Arg3: String; var Arg): Byte;
+function FileTextGetFileText9(Arg: Byte): Byte;
+procedure FileTextUpdateFileText7;
+implementation
+procedure ClearFileText(var Arg); begin end;
+function GetFileText(Arg: Byte): Word; begin end;
+function FileTextGetFileText(Arg2: Word; Arg: Word): Byte; begin end;
+procedure UpdateFileText(Arg3: Word; var Arg); begin end;
+procedure FileTextUpdateFileText(var Arg); begin end;
+procedure FileTextUpdateFileText2(Arg4: Word; Arg3: Word; var Arg); begin end;
+procedure FileTextUpdateFileText3(var Arg); begin end;
+procedure FileTextClearFileText(var Arg2; Arg: Word); begin end;
+procedure FileTextUpdateFileText4(var Arg); begin end;
+procedure FileTextUpdateFileText5(Arg: TByteArray8); begin end;
+procedure FileTextClearFileText2(Arg3: TByteArray8; Arg: TByteArray8); begin end;
+procedure FileTextUpdateFileText6(Arg3: Pointer; var Arg); begin end;
+function FileTextGetFileText2(Arg: Pointer): Word; begin end;
+function FileTextGetFileText3(Arg3: Pointer; var Arg): Word; begin end;
+function FileTextClearFileText3(Arg5: TByteArray8; Arg3: String; Arg: String): Byte; begin end;
+function FileTextGetFileText4(Arg3: TByteArray8; Arg: String): Byte; begin end;
+function FileTextGetFileText5(var Arg3; Arg: Longint): Byte; begin end;
+function FileTextGetFileText6(var Arg): Longint; begin end;
+function FileTextGetFileText7(var Arg): Longint; begin end;
+function FileTextGetFileText8(Arg: String): Byte; begin end;
+function ChangeFileText(Arg: String): Byte; begin end;
+function SetFileText(Arg5: String; Arg3: String; var Arg): Byte; begin end;
+function FileTextGetFileText9(Arg: Byte): Byte; begin end;
+procedure FileTextUpdateFileText7; begin end;
+end.

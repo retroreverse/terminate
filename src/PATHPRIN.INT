@@ -1,0 +1,13 @@
+{ PathPrin interface. }
+{$F+,O+}
+unit PathPrin;
+interface
+uses TTypes;
+procedure PathPrinWriteError;
+function PathPrinGetPrint(Arg: Byte): String;
+procedure PathPrinUpdatePathPrin2;
+implementation
+procedure PathPrinWriteError; begin end;
+function PathPrinGetPrint(Arg: Byte): String; begin end;
+procedure PathPrinUpdatePathPrin2; begin end;
+end.

@@ -1,0 +1,12 @@
+{ Link the LzhRese2 routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, LzhRese2;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @ScrArea;
+p := @LzhRese2GetCarrier;
+p := @UpdateLzhRese2;
+p := @GetLzhRese2;
+p := @LzhRese2GetLzhRese2;
+p := @TLzhRese2Object.InitLzhRese2; p := TypeOf(TLzhRese2Object); p := @TLzhRese2Object.DoneLzhRese2;
+end;
+begin Q end.

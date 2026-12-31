@@ -1,0 +1,9 @@
+{ PhonEntr interface. }
+{$F+,O+}
+unit PhonEntr;
+interface
+uses TTypes;
+function GetPhonEntr(Arg: TStr8; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: Byte): Byte;
+implementation
+function GetPhonEntr(Arg: TStr8; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: Byte): Byte; begin end;
+end.

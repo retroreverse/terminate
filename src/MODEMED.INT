@@ -1,0 +1,53 @@
+{ ModemEd interface. }
+{$F+,O+}
+unit ModemEd;
+interface
+uses TTypes;
+procedure ModemEdUpdateModemEd3(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; Arg4: Byte; var Arg5);
+procedure ModemEdUpdateModemEd8(var Arg5);
+procedure ModemEdUpdateModemEd9(var Arg5);
+procedure ModemEdUpdateModemEd10(Arg4: Byte; var Arg5);
+procedure ModemEdUpdateSetup(Arg4: Word; var Arg5);
+procedure ModemEdUpdateModemEd11(Arg4: Word; var Arg5);
+procedure ModemEdUpdateSelect2(Arg3: Word; var Arg6; Arg5: Byte);
+procedure ModemEdUpdateModemEd12(Arg4: Word; var Arg5);
+procedure ModemEdUpdateModemEd13(Arg4: Word; var Arg5);
+procedure ModemEdUpdateModemEd14(Arg3: Word; var Arg6; Arg5: Byte);
+procedure ModemEdUpdateBaud;
+procedure ModemEdUpdateTerminal(var Arg5);
+procedure ModemEdUpdateModemEd15(var Arg5);
+procedure ModemEdUpdateDial(var Arg5);
+procedure ModemEdUpdateDial2(var Arg5);
+function GetModemEd: Word;
+function ModemEdGetModemEd(var Arg3; Arg6: TStr40; Arg5: Byte): Word;
+procedure ModemEdUpdateMemory;
+procedure ModemEdUpdateSelect3(var Arg5);
+function ModemEdGetModemEd2(Arg5: Byte): String;
+procedure ModemEdUpdateDownload(var Arg5);
+function ModemEdGetSend(var Arg6; Arg5: Byte): Word;
+procedure FindSetup;
+implementation
+procedure ModemEdUpdateModemEd3(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; Arg4: Byte; var Arg5); begin end;
+procedure ModemEdUpdateModemEd8(var Arg5); begin end;
+procedure ModemEdUpdateModemEd9(var Arg5); begin end;
+procedure ModemEdUpdateModemEd10(Arg4: Byte; var Arg5); begin end;
+procedure ModemEdUpdateSetup(Arg4: Word; var Arg5); begin end;
+procedure ModemEdUpdateModemEd11(Arg4: Word; var Arg5); begin end;
+procedure ModemEdUpdateSelect2(Arg3: Word; var Arg6; Arg5: Byte); begin end;
+procedure ModemEdUpdateModemEd12(Arg4: Word; var Arg5); begin end;
+procedure ModemEdUpdateModemEd13(Arg4: Word; var Arg5); begin end;
+procedure ModemEdUpdateModemEd14(Arg3: Word; var Arg6; Arg5: Byte); begin end;
+procedure ModemEdUpdateBaud; begin end;
+procedure ModemEdUpdateTerminal(var Arg5); begin end;
+procedure ModemEdUpdateModemEd15(var Arg5); begin end;
+procedure ModemEdUpdateDial(var Arg5); begin end;
+procedure ModemEdUpdateDial2(var Arg5); begin end;
+function GetModemEd: Word; begin end;
+function ModemEdGetModemEd(var Arg3; Arg6: TStr40; Arg5: Byte): Word; begin end;
+procedure ModemEdUpdateMemory; begin end;
+procedure ModemEdUpdateSelect3(var Arg5); begin end;
+function ModemEdGetModemEd2(Arg5: Byte): String; begin end;
+procedure ModemEdUpdateDownload(var Arg5); begin end;
+function ModemEdGetSend(var Arg6; Arg5: Byte): Word; begin end;
+procedure FindSetup; begin end;
+end.

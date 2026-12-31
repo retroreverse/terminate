@@ -1,0 +1,71 @@
+{ ApInt14 interface. }
+{$F+,O+}
+unit ApInt14;
+interface
+uses TTypes;
+procedure ApInt14UpdateApInt1423(Arg: Pointer);
+procedure AllocateApInt14(var Arg2; Arg3: Byte; Arg: Longint);
+procedure iInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3: Word; Arg10:
+  Word; Arg: Word);
+procedure ApInt14UpdateApInt1424(var Arg);
+procedure ApInt14UpdateApInt1425(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure iSetLine(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte);
+procedure iGetLine(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte);
+procedure ApInt14UpdateApInt1426(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1427(Arg8: Word; Arg9: Word; var Arg3; var Arg);
+procedure ApInt14UpdateApInt1428(Arg3: Pointer; var Arg);
+procedure ApInt14UpdateApInt1429(Arg2: Pointer; var Arg10; Arg: Word);
+procedure ApInt14UpdateApInt1430(Arg10: Pointer; Arg: Byte);
+function iCharReady(Arg: Pointer): Byte;
+function iTransReady(var Arg): Byte;
+procedure ApInt14UpdateApInt1431(Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1432(Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1433(Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1434(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1435(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure SetApInt142(Arg10: Pointer; Arg: Word);
+function ApInt14GetApInt144(Arg: Pointer): Byte;
+function ApInt14GetApInt145(Arg: Pointer): Byte;
+procedure ApInt14UpdateApInt1436(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+function ApInt14GetApInt146(Arg10: Word; Arg: Word): Byte;
+procedure ApInt14UpdateApInt1437(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+function ApInt14GetApInt147(Arg10: Word; Arg: Word): Byte;
+procedure ApInt14UpdateApInt1438(Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure ApInt14UpdateApInt1439(Arg4: Word; Arg5: Word; var Arg7; var Arg9; var Arg3; var Arg);
+procedure ApInt14UpdateApInt1440(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word);
+procedure SetApInt143;
+procedure ApInt14UpdateApInt1441;
+implementation
+procedure ApInt14UpdateApInt1423(Arg: Pointer); begin end;
+procedure AllocateApInt14(var Arg2; Arg3: Byte; Arg: Longint); begin end;
+procedure iInitPort(var Arg4; Arg5: Byte; Arg6: Word; Arg7: Word; Arg8: Byte; Arg9: Byte; Arg2: Byte; Arg3: Word; Arg10:
+  Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1424(var Arg); begin end;
+procedure ApInt14UpdateApInt1425(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure iSetLine(Arg8: Pointer; Arg2: Longint; Arg3: Byte; Arg10: Byte; Arg: Byte); begin end;
+procedure iGetLine(Arg4: Pointer; var Arg6; var Arg8; var Arg2; var Arg10; Arg: Byte); begin end;
+procedure ApInt14UpdateApInt1426(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1427(Arg8: Word; Arg9: Word; var Arg3; var Arg); begin end;
+procedure ApInt14UpdateApInt1428(Arg3: Pointer; var Arg); begin end;
+procedure ApInt14UpdateApInt1429(Arg2: Pointer; var Arg10; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1430(Arg10: Pointer; Arg: Byte); begin end;
+function iCharReady(Arg: Pointer): Byte; begin end;
+function iTransReady(var Arg): Byte; begin end;
+procedure ApInt14UpdateApInt1431(Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1432(Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1433(Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1434(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1435(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure SetApInt142(Arg10: Pointer; Arg: Word); begin end;
+function ApInt14GetApInt144(Arg: Pointer): Byte; begin end;
+function ApInt14GetApInt145(Arg: Pointer): Byte; begin end;
+procedure ApInt14UpdateApInt1436(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+function ApInt14GetApInt146(Arg10: Word; Arg: Word): Byte; begin end;
+procedure ApInt14UpdateApInt1437(Arg8: Word; Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+function ApInt14GetApInt147(Arg10: Word; Arg: Word): Byte; begin end;
+procedure ApInt14UpdateApInt1438(Arg9: Word; Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure ApInt14UpdateApInt1439(Arg4: Word; Arg5: Word; var Arg7; var Arg9; var Arg3; var Arg); begin end;
+procedure ApInt14UpdateApInt1440(Arg2: Word; Arg3: Word; Arg10: Word; Arg: Word); begin end;
+procedure SetApInt143; begin end;
+procedure ApInt14UpdateApInt1441; begin end;
+end.

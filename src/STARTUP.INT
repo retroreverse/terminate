@@ -1,0 +1,19 @@
+{ Startup interface. }
+{$F+,O+}
+unit Startup;
+interface
+uses TTypes;
+procedure StartupUpdateStartup5;
+procedure StartupUpdateStartup6(Arg: Word);
+procedure WriteReset;
+function StartupGetStartup2(Arg2: Byte; Arg: Byte): String;
+function StartupGetStartup3: Byte;
+procedure StartupCloseClose(Arg: Byte);
+implementation
+procedure StartupUpdateStartup5; begin end;
+procedure StartupUpdateStartup6(Arg: Word); begin end;
+procedure WriteReset; begin end;
+function StartupGetStartup2(Arg2: Byte; Arg: Byte): String; begin end;
+function StartupGetStartup3: Byte; begin end;
+procedure StartupCloseClose(Arg: Byte); begin end;
+end.

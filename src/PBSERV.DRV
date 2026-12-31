@@ -1,0 +1,18 @@
+{ Link the PbServ routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, PbServ;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdatePbServ;
+p := @ClearSelect;
+p := @PbServUpdatePbServ;
+p := @PbServUpdatePbServ2;
+p := @PbServUpdatePbServ3;
+p := @PbServUpdateModem;
+p := @ClearPbServ;
+p := @PbServCloseClose;
+p := @PbServCloseClose2;
+p := @PbServGetPbServ;
+p := @PbServWriteName;
+end;
+begin Q end.

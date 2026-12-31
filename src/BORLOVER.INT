@@ -1,0 +1,35 @@
+{ BorlOver interface. }
+{$F+,O+}
+unit BorlOver;
+interface
+uses TTypes;
+procedure UpdateBorlOver(const Arg: String);
+procedure BorlOverUpdateBorlOver;
+procedure BorlOverUpdateBorlOver2;
+procedure BorlOverUpdateBorlOver3;
+procedure BorlOverUpdateBorlOver4;
+procedure BorlOverUpdateBorlOver5(Arg: Longint);
+function GetBorlOver: Longint;
+procedure BorlOverUpdateBorlOver6;
+procedure BorlOverUpdateBorlOver7;
+procedure BorlOverUpdateBorlOver8;
+procedure BorlOverUpdateBorlOver9;
+procedure BorlOverUpdateBorlOver10;
+procedure BorlOverUpdateBorlOver11;
+procedure BorlOverUpdateBorlOver12;
+implementation
+procedure UpdateBorlOver(const Arg: String); begin end;
+procedure BorlOverUpdateBorlOver; begin end;
+procedure BorlOverUpdateBorlOver2; begin end;
+procedure BorlOverUpdateBorlOver3; begin end;
+procedure BorlOverUpdateBorlOver4; begin end;
+procedure BorlOverUpdateBorlOver5(Arg: Longint); begin end;
+function GetBorlOver: Longint; begin end;
+procedure BorlOverUpdateBorlOver6; begin end;
+procedure BorlOverUpdateBorlOver7; begin end;
+procedure BorlOverUpdateBorlOver8; begin end;
+procedure BorlOverUpdateBorlOver9; begin end;
+procedure BorlOverUpdateBorlOver10; begin end;
+procedure BorlOverUpdateBorlOver11; begin end;
+procedure BorlOverUpdateBorlOver12; begin end;
+end.

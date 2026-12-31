@@ -1,0 +1,11 @@
+{ Link the StarTime routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, StarTime;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @UpdateStarTime;
+p := @StarTimeUpdateStarTime;
+p := @GetStarTime;
+p := @StarTimeCloseStart;
+end;
+begin Q end.

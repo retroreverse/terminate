@@ -1,0 +1,28 @@
+{ ErroStat interface. }
+{$F+,O+}
+unit ErroStat;
+interface
+uses TTypes;
+procedure UpdateErroStat(Arg: String);
+function GetErroStat(Arg: Byte): String;
+procedure ErroStatUpdateErroStat;
+procedure UpdateReceive(Arg: Byte);
+procedure ErroStatUpdateError(Arg2: Word; Arg3: Word; var Arg);
+function ErroStatGetErroStat: Byte;
+procedure UpdateModem(Arg3: Pointer; Arg4: Byte; Arg: Byte);
+procedure ErroStatUpdateErroStat2(var Arg5; Arg2: String; Arg4: TStr79; Arg: Byte);
+function ErroStatGetErroStat2(Arg6: TStr79; Arg7: TStr30; Arg8: TStr24; Arg9: TStr30; Arg5: TStr30; Arg2: TStr40; Arg4:
+  TStr12; Arg: Byte): Byte;
+implementation
+procedure UpdateErroStat(Arg: String); begin end;
+function GetErroStat(Arg: Byte): String; begin end;
+procedure ErroStatUpdateErroStat; begin end;
+procedure UpdateReceive(Arg: Byte); begin end;
+procedure ErroStatUpdateError(Arg2: Word; Arg3: Word; var Arg); begin end;
+function ErroStatGetErroStat: Byte; begin end;
+procedure UpdateModem(Arg3: Pointer; Arg4: Byte; Arg: Byte); begin end;
+procedure ErroStatUpdateErroStat2(var Arg5; Arg2: String; Arg4: TStr79; Arg: Byte); begin end;
+function ErroStatGetErroStat2(Arg6: TStr79; Arg7: TStr30; Arg8: TStr24; Arg9: TStr30; Arg5: TStr30; Arg2: TStr40; Arg4:
+  TStr12; Arg: Byte): Byte; begin
+end;
+end.

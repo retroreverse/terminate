@@ -11,7 +11,10 @@ from humanize import ASM_TOKEN, BANNED, TOKEN
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = re.compile(r"""(?ix)\b(?:
-    [UABILMQWVT][0-9A-F]{4} | P[0-9A-F]{4}_[0-9A-F]{4} |
+    (?:OVL|RES)\d+(?:_\w+)? | (?:O[0-9]{3}|R[0-9A-F]{4})(?:_\w+)? |
+    G[0-9A-F]{4}\w* | P?T(?:A\d+L\d+N\d+|[REW]\d+)_?\w* |
+    (?:ZZ|SYSTEM|PO|O|[abvwg]b?)_\w+ |
+    (?!IFDEF\b)[UABILMQWVT][0-9A-F]{4} | P[0-9A-F]{4}_[0-9A-F]{4} |
     [GVLMNW]_[0-9A-F]{3,}\w* | [RQWYV]\w*_[0-9A-F]+\w* |
     (?-i:[a-z]{1,3}[LM][0-9][0-9A-F]*) | A\d+ | P[0-9][0-9A-F]? |
     [a-z_]+\d*_[a-f0-9]+(?:_\w+)?
@@ -27,27 +30,29 @@ def audit(src):
     from hashlib import sha256
 
     layout = json.loads((src / "manifest.json").read_text())
-    names = [unit["name"] for unit in layout["units"]]
-    order = layout["link_order"]
-    if len(set(names)) != len(names) or set(names) - set(order):
+    units = layout["units"]
+    names = list(units)
+    order = layout["link"]["order"]
+    if len(set(order)) != len(order) or set(names) - set(order):
         problems.append("Missing or duplicate unit in manifest")
     if OLD.search(json.dumps(layout)):
         problems.append("Old symbol in manifest")
+    extensions = (".PAS", ".ASM", ".CFG", ".DRV", ".INT", ".EXT")
     for path in sorted(src.iterdir()):
         ext = path.suffix
-        if ext not in (".PAS", ".ASM", ".CFG"):
+        if ext not in extensions:
             continue
         data = path.read_bytes()
         text = data.decode("cp437")
-        asm = ext != ".PAS"
+        asm = ext in (".ASM", ".CFG")
         if not DOS.fullmatch(path.stem):
             problems.append(f"{path.name}: DOS name")
         if ext == ".PAS":
             declared = re.search(r"(?im)^(?:unit|program)\s+(\w+);", text)
-            if not declared or declared[1].upper() != path.stem:
+            if not declared or declared[1].upper()[:8] != path.stem:
                 problems.append(f"{path.name}: unit name")
         if not asm:
-            for label in re.findall(r"(?im)^\s*(@[0-9]\w{3,}):", text):
+            for label in re.findall(r"(?im)^\s*(@+[0-9]\w{3,}):", text):
                 counts["old"] += 1
                 problems.append(f"{path.name}: inline label {label}")
         comments = 0
@@ -65,32 +70,39 @@ def audit(src):
                 problems.append(f"{path.name}: placeholder {token[:60]}")
         n = len(text.splitlines())
         counts[ext] += 1
-        if ext in (".PAS", ".ASM"):
+        if ext != ".CFG":
             counts["lines"] += n
             counts["comments"] += comments
             if not text.startswith("; " if asm else "{ "):
                 problems.append(f"{path.name}: missing heading")
         procs = set(
-            re.findall(r"(?im)^\s*(?:\{\$F[-+]\})?(?:procedure|function)\s+(\w+)", text)
-        )
-        if not asm:
-            unit = next(
-                (u for u in layout["units"] if u["name"].upper() == path.stem), None
+            re.findall(
+                r"(?i)\b(?:procedure|function|constructor|destructor)\s+(?:\w+\.)?(\w+)",
+                text,
             )
-            if unit and "routines" in unit and not set(unit["routines"]) <= procs:
-                problems.append(f"{path.name}: unknown routine in manifest")
+        )
+        if ext == ".PAS":
+            for name in names:
+                if name.upper()[:8] != path.stem:
+                    continue
+                unit = units[name]
+                unknown = set(unit["routines"]) - procs - set(unit.get("tset", []))
+                if unknown:
+                    problems.append(
+                        f"{name}: missing declarations {sorted(unknown)[:4]}"
+                    )
         views = len(re.findall(r"(?i)\babsolute\b", text))
         shape.append(
             f"{path.name}\t{n}\t{comments}\t{len(procs)}\t{views}\t{sha256(data).hexdigest()}"
         )
     for name in names:
-        if not (src / (name.upper() + ".PAS")).is_file():
+        if not (src / (name.upper()[:8] + ".PAS")).is_file():
             problems.append(f"Missing source for {name}")
     density = 100 * counts["comments"] / counts["lines"]
     if not 2 <= density <= 5:
         problems.append("Comment density outside 2..5 per 100 lines")
     print(
-        f"{counts['.PAS']} Pascal, {counts['.ASM']} assembly, {counts['lines']} lines, "
+        f"{counts['.PAS']} Pascal, {counts['.ASM']} assembly plus compiler interfaces and drivers, {counts['lines']} lines, "
         f"{counts['comments']} comments ({density:.2f}/100), "
         f"{counts['old']} placeholders, {counts['banned']} banned comments"
     )

@@ -1,0 +1,21 @@
+{ ObjeTyp4 interface. }
+{$F+,O+}
+unit ObjeTyp4;
+interface
+uses TTypes;
+type TObjeTyp4Object=object F: array[1..10] of Byte;
+  constructor InitObjeTyp4(Arg: Word);
+  destructor DoneObjeTyp4;
+end; PObjeTyp4Object=^TObjeTyp4Object;
+function FindNextObjeTyp4(Arg2: Word; var Arg3): String;
+function GetObjeTyp4(Arg2: Word; var Arg3): String;
+procedure UpdateObjeTyp4(Arg4: Word; Arg2: String; var Arg3);
+procedure ObjeTyp4UpdateObjeTyp4(Arg2: Word; var Arg3);
+implementation
+constructor TObjeTyp4Object.InitObjeTyp4(Arg: Word); begin end;
+destructor TObjeTyp4Object.DoneObjeTyp4; begin end;
+function FindNextObjeTyp4(Arg2: Word; var Arg3): String; begin end;
+function GetObjeTyp4(Arg2: Word; var Arg3): String; begin end;
+procedure UpdateObjeTyp4(Arg4: Word; Arg2: String; var Arg3); begin end;
+procedure ObjeTyp4UpdateObjeTyp4(Arg2: Word; var Arg3); begin end;
+end.

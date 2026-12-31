@@ -1,0 +1,11 @@
+{ HostCfg interface. }
+{$F+,O+}
+unit HostCfg;
+interface
+uses TTypes;
+procedure HostCfgUpdateHostCfg(var Arg; var Arg2);
+procedure HostCfgUpdateHostCfg2;
+implementation
+procedure HostCfgUpdateHostCfg(var Arg; var Arg2); begin end;
+procedure HostCfgUpdateHostCfg2; begin end;
+end.

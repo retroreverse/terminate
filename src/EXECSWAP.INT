@@ -1,0 +1,43 @@
+{ ExecSwap interface. }
+{$F+,O+}
+unit ExecSwap;
+interface
+uses TTypes;
+procedure SetExecSwap(Arg: Word);
+procedure SetExecSwap2;
+function GetExecSwap(var Arg): Byte;
+function RunExecSwap(Arg2: Byte; var Arg): Byte;
+function GetExecSwap2(Arg: Byte): Byte;
+function GetExecSwap3(Arg: Longint): Byte;
+function ExecSwapFindText(Arg3: Longint; Arg4: TStr79): Byte;
+function ExecSwapCopyText(Arg5: String; Arg6: Byte; Arg3: Pointer; Arg4: TStr79): Word;
+function RunExecSwap2(Arg2: String; Arg4: Byte): Word;
+procedure ExecSwapUpdateExecSwap9;
+procedure SetExecSwap4;
+procedure SwapAndExec(var Arg3; var Arg4);
+procedure SetSwapMessages(Arg4: Word);
+function EmsInstalled: Byte;
+function LinearAddress(Arg2: Longint; Arg: Pointer): Longint;
+function EmsPageFrame: Word;
+function AllocEmsPages(Arg4: Word): Word;
+procedure ExecSwapUpdateExecSwap10(Arg4: Word);
+implementation
+procedure SetExecSwap(Arg: Word); begin end;
+procedure SetExecSwap2; begin end;
+function GetExecSwap(var Arg): Byte; begin end;
+function RunExecSwap(Arg2: Byte; var Arg): Byte; begin end;
+function GetExecSwap2(Arg: Byte): Byte; begin end;
+function GetExecSwap3(Arg: Longint): Byte; begin end;
+function ExecSwapFindText(Arg3: Longint; Arg4: TStr79): Byte; begin end;
+function ExecSwapCopyText(Arg5: String; Arg6: Byte; Arg3: Pointer; Arg4: TStr79): Word; begin end;
+function RunExecSwap2(Arg2: String; Arg4: Byte): Word; begin end;
+procedure ExecSwapUpdateExecSwap9; begin end;
+procedure SetExecSwap4; begin end;
+procedure SwapAndExec(var Arg3; var Arg4); begin end;
+procedure SetSwapMessages(Arg4: Word); begin end;
+function EmsInstalled: Byte; begin end;
+function LinearAddress(Arg2: Longint; Arg: Pointer): Longint; begin end;
+function EmsPageFrame: Word; begin end;
+function AllocEmsPages(Arg4: Word): Word; begin end;
+procedure ExecSwapUpdateExecSwap10(Arg4: Word); begin end;
+end.

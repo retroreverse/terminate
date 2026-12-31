@@ -1,0 +1,45 @@
+{ FileTran interface. }
+{$F+,O+}
+unit FileTran;
+interface
+uses TTypes;
+procedure FileTranUpdateEscape(Arg: Byte);
+procedure FileTranFindDownload(Arg: Pointer);
+procedure UpdateFileTran(Arg: Pointer);
+procedure FileTranUpdateFileTran(Arg2: Word; Arg: Word);
+procedure ClearFileTran(Arg3: Byte; Arg4: Byte; Arg5: Byte; Arg6: Real);
+procedure FileTranUpdateFile(Arg5: Byte; Arg2: Byte; Arg: Word);
+function GetFileTran(Arg6: Byte): TStr4;
+procedure FileTranUpdateFileTran2;
+procedure FileTranUpdateFileTran3;
+procedure FileTranUpdateFileTran4;
+function FileTranGetFileTran: Byte;
+procedure FileTranUpdateFileTran5(Arg5: Pointer; Arg2: Byte; Arg: Byte);
+procedure FindFileTran(Arg: Longint);
+function FileTranWriteRemove: Byte;
+procedure FileTranSetDownload(Arg5: Word; Arg2: Word; Arg: Byte);
+function FileTranGetArchive(Arg: TStr79): Byte;
+function FileTranSetReset(Arg: Pointer): Byte;
+procedure FileTranUpdateFileTran6(Arg4: Word; Arg5: Word; var Arg);
+procedure FileTranUpdateFileTran8(Arg7: Longint; Arg3: Byte; Arg4: Byte; Arg5: Byte; Arg: TStr79);
+implementation
+procedure FileTranUpdateEscape(Arg: Byte); begin end;
+procedure FileTranFindDownload(Arg: Pointer); begin end;
+procedure UpdateFileTran(Arg: Pointer); begin end;
+procedure FileTranUpdateFileTran(Arg2: Word; Arg: Word); begin end;
+procedure ClearFileTran(Arg3: Byte; Arg4: Byte; Arg5: Byte; Arg6: Real); begin end;
+procedure FileTranUpdateFile(Arg5: Byte; Arg2: Byte; Arg: Word); begin end;
+function GetFileTran(Arg6: Byte): TStr4; begin end;
+procedure FileTranUpdateFileTran2; begin end;
+procedure FileTranUpdateFileTran3; begin end;
+procedure FileTranUpdateFileTran4; begin end;
+function FileTranGetFileTran: Byte; begin end;
+procedure FileTranUpdateFileTran5(Arg5: Pointer; Arg2: Byte; Arg: Byte); begin end;
+procedure FindFileTran(Arg: Longint); begin end;
+function FileTranWriteRemove: Byte; begin end;
+procedure FileTranSetDownload(Arg5: Word; Arg2: Word; Arg: Byte); begin end;
+function FileTranGetArchive(Arg: TStr79): Byte; begin end;
+function FileTranSetReset(Arg: Pointer): Byte; begin end;
+procedure FileTranUpdateFileTran6(Arg4: Word; Arg5: Word; var Arg); begin end;
+procedure FileTranUpdateFileTran8(Arg7: Longint; Arg3: Byte; Arg4: Byte; Arg5: Byte; Arg: TStr79); begin end;
+end.

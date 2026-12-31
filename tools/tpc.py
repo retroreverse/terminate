@@ -5,9 +5,14 @@ import shutil
 import subprocess
 from pathlib import Path
 
-ROOT = os.environ.get("DEDOS_WORKSPACE") or str(Path(__file__).resolve().parents[4])
+ROOT = os.environ.get("DEDOS_WORKSPACE", str(Path(__file__).resolve().parents[4]))
 EMU = os.environ.get("EMU2", ROOT + "/tools/emu2/emu2")
-HOMES = {"tp700": ROOT + "/toolchains/tp700"}
+HOMES = {
+    "tp701": os.environ.get(
+        "TP701",
+        str(Path.home() / "uhome/DOS/Borland Turbo Pascal 7.01 (3.5-720k)/BP/BIN"),
+    )
+}
 
 
 def run(wd, prog, args, timeout=300):
@@ -39,7 +44,7 @@ def setup(wd, tc):
             shutil.copyfile(s, t)
 
 
-def compile_(wd, src, opts=("/B", "/GD"), tc="tp700"):
+def compile_(wd, src, opts=("/B", "/GD"), tc="tp701"):
     setup(wd, tc)
     out = run(wd, "TPC.EXE", list(opts) + [src])
     return ("bytes code" in out and "Error " not in out), out

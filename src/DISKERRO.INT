@@ -1,0 +1,17 @@
+{ DiskErro interface. }
+{$F+,O+}
+unit DiskErro;
+interface
+uses TTypes;
+procedure UpdateDiskErro;
+function GetDiskErro: Longint;
+function DiskErroGetDiskErro(Arg: Word): Word;
+procedure DiskErroUpdateDiskErro;
+procedure WriteDisk;
+implementation
+procedure UpdateDiskErro; begin end;
+function GetDiskErro: Longint; begin end;
+function DiskErroGetDiskErro(Arg: Word): Word; begin end;
+procedure DiskErroUpdateDiskErro; begin end;
+procedure WriteDisk; begin end;
+end.

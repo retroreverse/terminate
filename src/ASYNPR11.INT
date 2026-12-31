@@ -1,0 +1,13 @@
+{ AsynPr11 interface. }
+{$F+,O+}
+unit AsynPr11;
+interface
+uses TTypes;
+function GetAsynPr11(var Arg; Arg2: Word): Byte;
+procedure UpdateAsynPr11(var Arg; Arg2: Word);
+procedure AsynPr11UpdateAsynPr11;
+implementation
+function GetAsynPr11(var Arg; Arg2: Word): Byte; begin end;
+procedure UpdateAsynPr11(var Arg; Arg2: Word); begin end;
+procedure AsynPr11UpdateAsynPr11; begin end;
+end.

@@ -1,0 +1,9 @@
+{ LineTime interface. }
+{$F+,O+}
+unit LineTime;
+interface
+uses TTypes;
+procedure LineTimeOpenLine(Arg: Byte);
+implementation
+procedure LineTimeOpenLine(Arg: Byte); begin end;
+end.

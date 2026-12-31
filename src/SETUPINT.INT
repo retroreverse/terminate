@@ -1,0 +1,9 @@
+{ SetupIntl interface. }
+{$F+,O+}
+unit SetupIntl;
+interface
+uses TTypes;
+procedure SetupIntlUpdateSetupIntl9;
+implementation
+procedure SetupIntlUpdateSetupIntl9; begin end;
+end.

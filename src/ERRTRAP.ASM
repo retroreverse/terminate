@@ -1,184 +1,183 @@
 ; Report DOS and run-time errors.
-code    segment byte public
-        assume  cs:code,ds:data
-        public  RunErrTrap2
-        public  RunErrTrap3
-        public  SetErrTrap
-code    ends
-data    segment word public
-        extrn   FaxDBuf:word
-        extrn   DefNum:word
-        extrn   FaxDBuf2:word
-        extrn   DefNum2:word
-        extrn   ErrTTotal:dword
-        extrn   ErrTTotal2:dword
-        extrn   ErrTFlag5:byte
-        extrn   ErrTFlag6:byte
-        extrn   ErrTNum2:word
-        extrn   ErrorAddr:word
-        extrn   ExitCode:word
-        extrn   OvrLoadList:word
-        extrn   PrefixSeg:word
-data    ends
-code    segment byte public
-Branch:
-        add byte ptr [bx][si],al
-        add byte ptr [bx][si],al
-Branch2:
-        add byte ptr [bx][si],al
-        add byte ptr [bx][si],al
-        push ax
-        push ds
-        mov ax,seg DATA
-        mov ds,ax
-        mov byte ptr ErrTFlag6,1
-        pop ds
-        pop ax
-        jmp dword ptr cs:Branch
-Branch3:
-        push ax
-        push ds
-        mov ax,seg DATA
-        mov ds,ax
-        mov byte ptr ErrTFlag6,1
-        pop ds
-        pop ax
-        jmp dword ptr cs:Branch2
+.286
+DATA    SEGMENT WORD PUBLIC
+        EXTRN ErrorAddr:BYTE
+        EXTRN ExitCode:BYTE
+        EXTRN ErrTArea3:BYTE
+        EXTRN ErrTArea6:BYTE
+        EXTRN ErrTArea10:BYTE
+        EXTRN ErrTArea11:BYTE
+        EXTRN ErrTArea12:BYTE
+        EXTRN OvrLoadList:BYTE
+        EXTRN PrefixSeg:BYTE
+DATA    ENDS
+CODE    SEGMENT BYTE PUBLIC
+        ASSUME CS:CODE,DS:DATA
+        PUBLIC RunErrTrap2
+        PUBLIC RunErrorUpdateRunError6
+        PUBLIC SetErrTrap
 
-; Run Err Trap.
-RunErrTrap2:
+Branch LABEL BYTE
+        DB 0
+        DB 0
+Branch2 LABEL BYTE
+        DB 0
+        DB 0
+Branch3 LABEL BYTE
+        DB 0
+        DB 0
+Branch4 LABEL BYTE
+        DB 0
+        DB 0
+Branch5:
+        push ax
+        push ds
+        mov ax,DATA
+        mov ds,ax
+        mov byte ptr ErrTArea11,1
+        pop ds
+        pop ax
+        jmp dword ptr cs:[Branch]
+Branch6:
+        push ax
+        push ds
+        mov ax,DATA
+        mov ds,ax
+        mov byte ptr ErrTArea11,1
+        pop ds
+        pop ax
+        jmp dword ptr cs:[Branch3]
+RunErrTrap2 LABEL NEAR
         mov ax,cs
-        add ax,word ptr ErrTNum2
+        add ax,word ptr ErrTArea12
         push ds
         mov ds,ax
         mov ah,35h
         mov al,2
         int 21h                         ; DOS services
-        mov word ptr FaxDBuf,bx
-        mov word ptr DefNum,es
+        mov word ptr ds:[Branch],bx
+        mov word ptr ds:[Branch2],es
         mov ah,35h
         mov al,75h
         int 21h                         ; DOS services
-        mov word ptr FaxDBuf2,bx
-        mov word ptr DefNum2,es
+        mov word ptr ds:[Branch3],bx
+        mov word ptr ds:[Branch4],es
         push cs
         pop ds
-        mov dx,168h
+        mov dx,OFFSET Branch5
         mov ax,2502h
         int 21h                         ; DOS services
-        mov dx,17Bh
+        mov dx,OFFSET Branch6
         mov ax,2575h
         int 21h                         ; DOS services
         pop ds
         retn
-
-; Run Err Trap.
-RunErrTrap3:
+RunErrorUpdateRunError6 LABEL FAR
         sti
         mov ax,0C8h
         pop cx
         pop bx
         pop dx
-
-; Set Err Trap.
-SetErrTrap:
-        mov dx,seg DATA
+SetErrTrap LABEL FAR
+        mov dx,DATA
         mov ds,dx
         mov dx,bx
         or dx,cx
-        jne Branch4
-        jmp near ptr Branch5
-Branch4:
-        cmp byte ptr ErrTFlag6,1
-        je Branch6
-        cmp ax,0C8h
-        je Branch7
-        cmp ax,0CAh
-        je Branch6
-        cmp ax,0CBh
-        je Branch6
-        cmp ax,0D0h
-        jae Branch6
-        cmp ax,0CCh
-        ja Branch7
-        jmp short Branch8
+        jne Branch7
+        jmp near ptr Branch8
 Branch7:
+        cmp byte ptr ErrTArea11,1
+        je Branch9
+        cmp ax,0C8h
+        je Branch10
+        cmp ax,0CAh
+        je Branch9
+        cmp ax,0CBh
+        je Branch9
+        cmp ax,0D7h
+        je Branch11
+        cmp ax,0D0h
+        jae Branch9
+        cmp ax,0CCh
+        ja Branch10
+        jmp short Branch11
+Branch10:
         mov es,bx
         mov di,cx
         mov dx,word ptr es:[di]
         mov si,2
         cmp dl,0F7h
+        je Branch12
+        cmp dl,9Bh
         je Branch9
-        cmp dl,09Bh
-        je Branch6
         cmp dl,0D8h
-        jb Branch8
+        jb Branch11
         cmp dl,0DFh
-        ja Branch8
-Branch6:
-        jmp short Branch5
+        ja Branch11
 Branch9:
+        jmp short Branch8
+Branch12:
         mov dl,dh
         push cx
         mov cl,6
         shr dl,cl
         pop cx
         cmp dl,3
-        je Branch10
+        je Branch13
         or dl,dl
-        je Branch11
+        je Branch14
         xor dh,dh
         add si,dx
-        jmp short Branch10
-Branch11:
+        jmp short Branch13
+Branch14:
         and dh,7
         cmp dh,6
-        jne Branch10
+        jne Branch13
         add si,2
-Branch10:
+Branch13:
         add cx,si
-Branch8:
+Branch11:
         mov word ptr ExitCode,ax
         push bx
         push cx
-        cmp byte ptr ErrTFlag5,0
-        jne Branch12
+        cmp byte ptr ErrTArea10,0
+        jne Branch15
         mov ax,word ptr OvrLoadList
-Branch13:
+Branch16:
         or ax,ax
-        je Branch14
+        je Branch17
         mov es,ax
         cmp bx,word ptr es:[10h]
-        je Branch15
+        je Branch18
         mov ax,word ptr es:[14h]
-        jmp short Branch13
-Branch15:
+        jmp short Branch16
+Branch18:
         mov bx,es
-Branch14:
+Branch17:
         sub bx,word ptr PrefixSeg
         sub bx,10h
-        jmp short Branch16
-        nop
-Branch12:
+        jmp short Branch19
+Branch15:
         mov es,bx
         mov bx,word ptr es:[0]
-Branch16:
-        mov word ptr ErrorAddr+2,bx
+Branch19:
+        mov word ptr ds:[22C6h],bx
         mov word ptr ErrorAddr,cx
-        les di,dword ptr ErrTTotal
+        les di,dword ptr ErrTArea3
         mov ax,es
         or ax,di
-        je Branch17
-        call dword ptr ErrTTotal
+        je Branch20
+        call dword ptr ErrTArea3
         or al,al
-        jne Branch17
+        jne Branch20
         pop cx
         pop bx
         mov ax,word ptr ExitCode
-        jmp short Branch5
-Branch17:
+        jmp short Branch8
+Branch20:
         retf
-Branch5:
-        jmp dword ptr ErrTTotal2
-code    ends
-        end
+Branch8:
+        jmp dword ptr ErrTArea6
+
+CODE    ENDS
+        END

@@ -1,0 +1,9 @@
+{ InitOpen interface. }
+{$F+,O+}
+unit InitOpen;
+interface
+uses TTypes;
+procedure UpdateInitOpen(var Arg: OpenString);
+implementation
+procedure UpdateInitOpen(var Arg: OpenString); begin end;
+end.

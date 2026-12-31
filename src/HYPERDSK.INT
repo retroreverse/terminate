@@ -1,0 +1,19 @@
+{ HyperDsk interface. }
+{$F+,O+}
+unit HyperDsk;
+interface
+uses TTypes;
+procedure RunHyperDsk;
+function RunHyperDsk2: Byte;
+procedure HyperDskUpdateHyperDsk7;
+procedure HyperDskUpdateHyperDsk8;
+procedure HyperDskUpdateHyperDsk9(Arg: Byte);
+procedure HyperDskUpdateHyperDsk10;
+implementation
+procedure RunHyperDsk; begin end;
+function RunHyperDsk2: Byte; begin end;
+procedure HyperDskUpdateHyperDsk7; begin end;
+procedure HyperDskUpdateHyperDsk8; begin end;
+procedure HyperDskUpdateHyperDsk9(Arg: Byte); begin end;
+procedure HyperDskUpdateHyperDsk10; begin end;
+end.

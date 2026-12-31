@@ -1,214 +1,357 @@
 { Text display, keyboard and screen windows. }
-{$O-,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
+{$G+,A+,O-}
 unit OpCrt;
 interface
-uses TTypes;
-function CheckMono: byte;
-procedure SetMonoCursor(Arg: byte);
-function ExtendedKeyboard: byte;
-procedure InitCrt;
-function KeyReady: byte;
-function ReadKeyWord: word;
-function ReadKeyChar: byte;
-procedure AssignConsole(var Arg);
-procedure InitVideo;
-procedure MoveCursor(Col: byte; Row: byte);
-function CursorCol: byte;
-function CursorRow: byte;
-procedure SetTextMode(Arg: word);
-procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte);
-procedure ClearWindow;
-procedure WaitMillis(Millis: word);
-procedure StartTone(Frequency: word);
-procedure StopTone;
-implementation
-uses Dos, Overlay, TermCnst, TermVars;
+uses TTypes, TermVars, Dos, TermCnst;
+type
+  PByte = ^Byte;
+  TFields = record x: array[1..18] of Byte; v: Word end;
+  PWord = ^Word;
 var
-  ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  Slot5: pointer absolute ExitProc;
-  OpCrTotal2Ptr: pointer absolute OpCrTotal2;
-  OpCrFlag9View: TCharArray6 absolute OpCrFlag9;
-  OpCrFlag10View: TCharArray6 absolute OpCrFlag10;
-  Slot175: byte absolute Input;
-  Slot176: text absolute Input;
-Slot177: record case byte of 0: (p: array[1..22] of byte); 1: (q: array[1..22] of byte; v: word) end absolute Input;
-  Slot178: byte absolute Output;
-  Slot179: text absolute Output;
-{$L CRTA}
-{$F-}
-function GetAdapterType: byte; forward;
-procedure SaveCrtState; forward;
-procedure FlushScreen; forward;
-procedure DoneCrt; forward;
-procedure ResetConsole; forward;
+  VideoPageFlagsWord: Word absolute VideoPageFlags;
+  OpCrArea41Value: Byte absolute OpCrArea41;
+  OpCrArea42Value: Byte absolute OpCrArea42;
+  OpCrArea4Value: Byte absolute OpCrArea4;
+  ExitAddress: Longint absolute ExitProc;                         { Previous termination routine }
+  OpCrArea32Flag: Boolean absolute OpCrArea32;
+  OpCrArea40Flag: Boolean absolute OpCrArea40;
+  Inputb: Byte absolute Input;
+  OpCrtView: TFields absolute Input;
+  OpCrtValue: Byte absolute Output;
+function CheckMono: Byte;
+procedure SetMonoCursor(Arg: Byte);
+function ExtendedKeyboard: Byte;
+procedure OpCrtUpdateOpCrt13;
+procedure ExitOpCrt;
+procedure OpCrtOpenReset3;
+function KeyReady: Byte;
+function OpCrtGetOpCrt8: Word;
+function OpCrtGetOpCrt9: Byte;
+procedure AssignConsole(var Arg);
+procedure OpCrtUpdateOpCrt28;
+procedure OpCrtUpdateOpCrt29;
+procedure MoveCursor(Col: Byte; Row: Byte);
+function CursorCol: Byte;
+function OpCrtGetOpCrt10: Byte;
+procedure OpCrtUpdateOpCrt31(Arg: Word);
+procedure SetTextMode(Arg: Word);
+procedure SetWindow(Left: Byte; Top: Byte; Right: Byte; Bottom: Byte);
+procedure ClearWindow;
+procedure WaitMillis(Millis: Word);
+procedure StartTone(Frequency: Word);
+procedure StopTone;
+procedure LinkOpCrt;
+implementation
+{$L OpCrt.OBJ}
+{$F-} function GetAdapterType: Byte; forward;
+{$F-} procedure OpCrtUpdateOpCrt12; forward;
+{$F-} procedure FlushScreen; forward;
+{$F-} procedure SetOpCrt; forward;
+{$F-} procedure OpCrtUpdateOpCrt14; forward;
+{$F-} procedure OpCrtUpdateOpCrt15; forward;
+{$F-} procedure OpCrtUpdateOpCrt16; forward;
+{$F-} procedure OpCrtUpdateOpCrt17; forward;
+{$F-} procedure OpCrtUpdateOpCrt18; forward;
+{$F-} procedure OpCrtUpdateOpCrt19; forward;
+{$F-} procedure OpCrtUpdateOpCrt20; forward;
+{$F-} procedure OpCrtUpdateOpCrt21; forward;
+{$F-} procedure OpCrtUpdateOpCrt22; forward;
+{$F-} procedure OpCrtUpdateOpCrt23; forward;
+{$F-} procedure OpCrtUpdateOpCrt24; forward;
+{$F-} procedure OpCrtUpdateOpCrt25; forward;
+{$F-} procedure OpCrtUpdateOpCrt26; forward;
+{$F-} procedure OpCrtUpdateOpCrt27; forward;
+{$F-} procedure OpCrtUpdateOpCrt30; forward;
+
 {$F+}
-{ Check mono. }
-function CheckMono: byte;
+function CheckMono: Byte;
+var
+  Temp: TByteArray1;
 begin
   asm
     xor bx,bx
     int $11
     and ax,$30
     cmp ax,$30
-    jne @StepC
+    jne @@Temp2
     mov dx,$3BA
     in al,dx
     and al,$80
     mov ah,al
     mov cx,$8000
-  @ReadPortA: in al,dx
+  @@Temp3:
+    in al,dx
     and al,$80
     cmp al,ah
-    jne @AdvanceB
-    loop @ReadPortA
-    jmp near ptr @StepC
-  @AdvanceB: inc bx
-  @StepC: mov @Result,bl
+    jne @@Temp4
+    loop @@Temp3
+    jmp near ptr @@Temp2
+  @@Temp4:
+    inc bx
+  @@Temp2:
+    mov byte ptr @Result,bl
   end;
 end;
+
 {$F-}
-{ Get adapter type. }
-function GetAdapterType: byte;
+function GetAdapterType: Byte;
+var
+  Temp: TByteArray1;
 begin
-  if (OpCrFlag5<>0) or (CheckMono=0) then begin
+  if (OpCrArea23 <> 0) or (CheckMono = 0) then
+  begin
     GetAdapterType := 0;
-  end else begin
-    if OpCrFlag5=0 then begin
-      asm
-        mov dx,$3BA
-        in al,dx
-        mov ah,al
-        and ah,$70
-        mov al,3
-        cmp ah,$50
-        je @StepA
-        dec al
-        cmp ah,$10
-        je @StepA
-        dec al
-      @StepA: mov @Result,al
-      end;
-    end else begin
-      GetAdapterType := 1;
+  end
+  else if OpCrArea23 = 0 then
+  begin
+    asm
+      mov dx,$3BA
+      in al,dx
+      mov ah,al
+      and ah,$70
+      mov al,3
+      cmp ah,$50
+      je @@Temp5
+      dec al
+      cmp ah,$10
+      je @@Temp5
+      dec al
+    @@Temp5:
+      mov byte ptr @Result,al
     end;
+  end
+  else
+  begin
+    GetAdapterType := 1;
   end;
 end;
+
 {$F+}
-{ Set mono cursor. }
-procedure SetMonoCursor(Arg: byte);
-begin
-  asm
-    mov ah,Arg
-    xor ah,1
-    mov cl,5
-    shl ah,cl
-    mov al,OpCrFlag2
-    and al,$1F
-    or ah,al
-    mov OpCrFlag2,ah
-    mov al,$17
-    mov dx,$3B4
-    out dx,ax
-  end;
+procedure SetMonoCursor(Arg: Byte); assembler;
+asm
+  mov ah,byte ptr Arg
+  xor ah,1
+  mov cl,5
+  shl ah,cl
+  mov al,byte ptr OpCrArea8
+  and al,$1F
+  or ah,al
+  mov byte ptr OpCrArea8,ah
+  mov al,$17
+  mov dx,$3B4
+  out dx,ax
 end;
+
 {$F-}
-{ Copy the data to the destination. }
-procedure SaveCrtState;
+procedure OpCrtUpdateOpCrt12;
 begin
-  OpCrTotal2Ptr := ptr(TimeNum, 96);
-  move(ptr(OpCrNum, 65514)^, OpCrFlag9, 6);
-  move(ptr(OpCrNum, 45056)^, OpCrFlag10, 6);
+  OpCrArea39 := Ptr(BiosSeg, 96);
+  Move(PByte(Ptr(VideoPageFlagsWord, 65514))^, OpCrArea41Value, 6);       { Copy the data to the destination. }
+  Move(PByte(Ptr(VideoPageFlagsWord, 45056))^, OpCrArea42Value, 6);
 end;
-{$F+}
+
 {$F-}
-{ Write a line of text. }
 procedure FlushScreen;
 begin
-  if (OpCrFlag<>0) and (cseg<>Slot177.v) and (Slot177.v<>OpCrNum2) then begin
-    writeln(output, 'Screen unit error!');
-    halt(1);
+  if (OpCrArea4Value <> 0) and (CSeg <> OpCrtView.v) and (OpCrtView.v <> OpCrArea37) then
+  begin
+    WriteLn('CRT/OPCRT conflict');
+    Halt(1);
   end;
 end;
+
 {$F+}
-{ Extended keyboard. }
-function ExtendedKeyboard: byte;
-begin
-  ExtendedKeyboard := byte(((POctetAt03(ptr(TimeNum, 150))^) and 16)<>0);
-end;
-{$F-}
-{ Done crt. }
-procedure DoneCrt;
+function ExtendedKeyboard: Byte;
 var
-  Buf194: array[1..4] of byte;
-  Addr: pointer absolute Buf194;
+  Temp: TByteArray1;
 begin
-  mark(Addr);
-  asm
-    call @RestoreA
-  @RestoreA: pop bx
-    mov ax,word ptr cs:[bx-5]
-    mov OpCrNum2,ax
-  end;
-  if Slot177.v<>OpCrNum2 then begin
+  ExtendedKeyboard := Ord(PByte(Ptr(BiosSeg, 150))^ and 16 <> 0);
+end;
+
+{$F-}
+procedure SetOpCrt;
+var
+  Temp6: Text;
+  Temp7: TFields absolute Temp6;
+begin
+  Assign(Temp6, '');                                                  { Associate the file with its DOS name. }
+  OpCrArea37 := Temp7.v;
+  if OpCrtView.v <> OpCrArea37 then
+  begin
     FlushScreen;
   end;
 end;
+
 {$F+}
-{ Init crt. }
-procedure InitCrt;
+procedure OpCrtUpdateOpCrt13;
 begin
-  ExitAddress := OpCrTotal;
-  setcbreak(boolean(OpCrFlag7));
+  ExitAddress := OpCrArea38;
+  SetCBreak(Boolean(OpCrArea32));                                     { Set DOS break checking. }
 end;
-function KeyReady: byte; external;
-function ReadKeyWord: word; external;
-function ReadKeyChar: byte; external;
-procedure AssignConsole(var Arg); external;
-procedure InitVideo; external;
-{$F-}
-procedure ResetConsole; external;
+
 {$F+}
-procedure MoveCursor(Col: byte; Row: byte); external;
-function CursorCol: byte; external;
-function CursorRow: byte; external;
-procedure SetTextMode(Arg: word); external;
-procedure SetWindow(Left: byte; Top: byte; Right: byte; Bottom: byte); external;
-procedure ClearWindow; external;
-procedure WaitMillis(Millis: word); external;
-procedure StartTone(Frequency: word); external;
-procedure StopTone; external;
+procedure ExitOpCrt;
 begin
-  SaveCrtState;
-  DoneCrt;
-  MainFlag10 := 1;
-  OpCrFlag3 := 0;
-  getcbreak(boolean(OpCrFlag7));
-  setcbreak(boolean(0));
-  OpCrTotal := ExitAddress;
-  Slot5 := @InitCrt;
-  OpCrFlag8 := byte(OpCrFlag9View='COMPAQ');
-  if OpCrFlag10View='Zenith' then begin
-    OpCrFlag8 := 1;
+  Halt(255);
+end;
+
+{$F+}
+procedure OpCrtOpenReset3;
+begin
+  OpCrtUpdateOpCrt12;
+  SetOpCrt;
+  DirectVideo := 1;
+  CheckSnow := 0;
+  GetCBreak(OpCrArea32Flag);                                          { Read the DOS break setting. }
+  SetCBreak(Boolean(0));
+  OpCrArea38 := ExitAddress;
+  ExitProc := @OpCrtUpdateOpCrt13;
+  OpCrArea40Flag := OpCrArea41='COMPAQ';
+  if OpCrArea42='Zenith' then
+  begin
+    OpCrArea40 := 1;
   end;
+  OpCrtUpdateOpCrt30;
   asm
-    call ResetConsole
+    in al,$61
+    and al,$FC
+    out $61,al
   end;
-  port[97] := port[97] and 252;
-  if OpCrFlag6=3 then begin
+  if OpCrArea25 = 3 then
+  begin
     SetMonoCursor(1);
   end;
-  AssignConsole(Slot175);
-  reset(Slot176);
-  AssignConsole(Slot178);
-  rewrite(Slot179);
-  case PWordAt02(OpCrTotal2)^ of
-    1543: begin
-      if OpCrFlag4=7 then begin
-        PWordAt02(OpCrTotal2)^ := 2828;
+  AssignConsole(Inputb);
+  Reset(Input);                                                       { Open an existing file. }
+  AssignConsole(OpCrtValue);
+  Rewrite(Output);
+  case PWord(OpCrArea39)^ of
+    1543:
+      begin
+        if OpCrArea18 = 7 then
+        begin
+          PWord(OpCrArea39)^ := 2828;
+        end;
       end;
-    end;
-    103: begin
-      PWordAt02(OpCrTotal2)^ := 1543;
-    end;
+    103:
+      begin
+        PWord(OpCrArea39)^ := 1543;
+      end;
   end;
+end;
+
+{$F-}
+procedure OpCrtUpdateOpCrt14; external;
+
+{$F+}
+function KeyReady: Byte; external;
+
+{$F+}
+function OpCrtGetOpCrt8: Word; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt15; external;
+
+{$F+}
+function OpCrtGetOpCrt9: Byte; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt16; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt17; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt18; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt19; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt20; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt21; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt22; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt23; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt24; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt25; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt26; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt27; external;
+
+{$F+}
+procedure AssignConsole(var Arg); external;
+
+{$F+}
+procedure OpCrtUpdateOpCrt28; external;
+
+{$F+}
+procedure OpCrtUpdateOpCrt29; external;
+
+{$F-}
+procedure OpCrtUpdateOpCrt30; external;
+
+{$F+}
+procedure MoveCursor(Col: Byte; Row: Byte); external;
+
+{$F+}
+function CursorCol: Byte; external;
+
+{$F+}
+function OpCrtGetOpCrt10: Byte; external;
+
+{$F+}
+procedure OpCrtUpdateOpCrt31(Arg: Word); external;
+
+{$F+}
+procedure SetTextMode(Arg: Word); external;
+
+{$F+}
+procedure SetWindow(Left: Byte; Top: Byte; Right: Byte; Bottom: Byte); external;
+
+{$F+}
+procedure ClearWindow; external;
+
+{$F+}
+procedure WaitMillis(Millis: Word); external;
+
+{$F+}
+procedure StartTone(Frequency: Word); external;
+
+{$F+}
+procedure StopTone; external;
+
+procedure LinkOpCrt; begin
+ErrorAddr := @GetAdapterType;                                         { Keep the procedure addresses together. }
+ErrorAddr := @OpCrtUpdateOpCrt12;
+ErrorAddr := @FlushScreen;
+ErrorAddr := @SetOpCrt;
+ErrorAddr := @OpCrtUpdateOpCrt14;
+ErrorAddr := @OpCrtUpdateOpCrt15;
+ErrorAddr := @OpCrtUpdateOpCrt16;
+ErrorAddr := @OpCrtUpdateOpCrt17;
+ErrorAddr := @OpCrtUpdateOpCrt18;
+ErrorAddr := @OpCrtUpdateOpCrt19;
+ErrorAddr := @OpCrtUpdateOpCrt20;                                     { Keep the procedure addresses together. }
+ErrorAddr := @OpCrtUpdateOpCrt21;
+ErrorAddr := @OpCrtUpdateOpCrt22;
+ErrorAddr := @OpCrtUpdateOpCrt23;
+ErrorAddr := @OpCrtUpdateOpCrt24;
+ErrorAddr := @OpCrtUpdateOpCrt25;
+ErrorAddr := @OpCrtUpdateOpCrt26;
+ErrorAddr := @OpCrtUpdateOpCrt27;
+ErrorAddr := @OpCrtUpdateOpCrt30;
+end;
 end.

@@ -1,0 +1,21 @@
+{ Link the TermScr routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, TermScr;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @WriteTermScr;
+p := @TermScrWriteClose;
+p := @UpdateTermScr;
+p := @TermScrUpdateTermScr;
+p := @TermScrUpdateTermScr4;
+p := @TermScrFindDirectory;
+p := @TermScrGetTermScr;
+p := @TermScrUpdateKeyboard;
+p := @TermScrUpdateTermScr6;
+p := @SetHistory;
+p := @TermScrUpdateAbort;
+p := @TermScrUpdateTermScr7;
+p := @TermScrUpdateTermScr8;
+p := @TermScrUpdateTermScr9;
+end;
+begin Q end.

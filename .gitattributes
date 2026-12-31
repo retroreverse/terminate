@@ -5,5 +5,8 @@ src/*.CFG -text diff whitespace=cr-at-eol
 *.py text eol=lf
 *.tsv text eol=lf whitespace=-blank-at-eol
 *.TSV text eol=lf whitespace=-blank-at-eol
+src/*.INT -text diff whitespace=cr-at-eol
+src/*.DRV -text diff whitespace=cr-at-eol
+src/*.EXT -text diff whitespace=cr-at-eol
 *.BAT -text diff whitespace=cr-at-eol
 DOS/*.PAS -text diff whitespace=cr-at-eol

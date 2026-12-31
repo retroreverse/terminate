@@ -1,0 +1,10 @@
+{ Link the SendCarr routines. }
+program M;
+uses TTypes, TermVars, Dos, TermCnst, SendCarr;
+procedure Q; var p: pointer;
+begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
+p := @SendCarrUpdateCarrier;
+p := @SendCarrUpdateCountry;
+p := @SendCarrUpdateSend;
+end;
+begin Q end.

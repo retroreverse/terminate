@@ -1,0 +1,21 @@
+{ DosUti29 interface. }
+{$F+,O+}
+unit DosUti29;
+interface
+uses TTypes;
+function GetDosUti29(Arg: Byte): Byte;
+function DosUti29GetDosUti29(Arg: Longint): String;
+function DosUti29GetDosUti292(Arg: Word): String;
+function DosUti29GetDosUti293(Arg: Byte): String;
+function UppercaseDosUti29(Arg: String): Longint;
+function DosUti29GetDosUti294(Arg2: Longint; Arg: Byte): String;
+function DosUti29GetDosUti295(Arg: String): Longint;
+implementation
+function GetDosUti29(Arg: Byte): Byte; begin end;
+function DosUti29GetDosUti29(Arg: Longint): String; begin end;
+function DosUti29GetDosUti292(Arg: Word): String; begin end;
+function DosUti29GetDosUti293(Arg: Byte): String; begin end;
+function UppercaseDosUti29(Arg: String): Longint; begin end;
+function DosUti29GetDosUti294(Arg2: Longint; Arg: Byte): String; begin end;
+function DosUti29GetDosUti295(Arg: String): Longint; begin end;
+end.
