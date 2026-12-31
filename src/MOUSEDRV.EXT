@@ -5,26 +5,27 @@ interface
 type
   TByteArray2 = array[0..1] of byte;
   TWordArray2 = array[0..1] of word;
-var MousArea6: shortint;
-var MousArea14: byte;
-var MousArea5: shortint;
-var DialArea5: byte;
-var MouseBitCountView: TByteArray2;
-var MouseKeysView: TWordArray2;
-var FileArea27: char;
-var SessArea3: char;
-var FileArea28: char;
-var MouseKeys: char;
-var MousArea8: boolean;
-var OpCrArea21: byte;
-var OpCrArea22: byte;
-var MousArea: longint;
-var MousArea3: byte;
-var MousArea4: byte;
-var ExitAddress: longint;
-var MousArea13: longint;
+var MousArea6: shortint;  { imported shortint in MOUSEDRV }
+var MousArea14: byte;  { imported byte in MOUSEDRV }
+var MousArea5: shortint;  { imported shortint in MOUSEDRV }
+var DialArea5: byte;  { imported byte in MOUSEDRV }
+var MouseBitCountView: TByteArray2;  { imported TByteArray2 in MOUSEDRV }
+var MouseKeysView: TWordArray2;  { imported TWordArray2 in MOUSEDRV }
+var FileArea27: char;  { imported char in MOUSEDRV }
+var SessArea3: char;  { imported char in MOUSEDRV }
+var FileArea28: char;  { imported char in MOUSEDRV }
+var MouseKeys: char;  { imported char in MOUSEDRV }
+var MousArea8: boolean;  { imported boolean in MOUSEDRV }
+var OpCrArea21: byte;  { imported byte in MOUSEDRV }
+var OpCrArea22: byte;  { imported byte in MOUSEDRV }
+var MousArea: longint;  { imported longint in MOUSEDRV }
+var MousArea3: byte;  { imported byte in MOUSEDRV }
+var MousArea4: byte;  { imported byte in MOUSEDRV }
+var ExitAddress: longint;  { imported longint in MOUSEDRV }
+var MousArea13: longint;  { imported longint in MOUSEDRV }
 function UpdateOpCrt: boolean;
 implementation
+{ Link stub for UpdateOpCrt; the defining unit supplies the code. }
 function UpdateOpCrt: boolean;
 begin end;
 end.

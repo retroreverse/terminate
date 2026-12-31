@@ -47,16 +47,17 @@ procedure ApPortUpdateApPort71;
 procedure ApPortUpdateApPort72;
 implementation
 
+{ Update Addr2, Temp3.f and call Intr. }
 function IsPS2: boolean;
 var
-  Addr: pointer;
-  Temp: TByteArray1;
+  Addr: pointer;  { argument to PView }
+  Temp: TByteArray1;  { temp }
   Value: byte;
   Num: word;
-  Temp2: TByteArray12;
+  Temp2: TByteArray12;  { temp2 }
   Num2: word;
   Num3: word;
-  Addr2: pointer;
+  Addr2: pointer;  { argument to PByte }
   Temp3: TFields absolute Addr;
   Num4: word absolute Addr;
 
@@ -86,9 +87,10 @@ begin
 end;
 
 
+{ Return +Temp4. }
 function ComNameString(Arg3: shortint): string;
 var
-  Temp4: TStr3;
+  Temp4: TStr3;  { argument to str }
 
 begin
   str(Arg3+1, Temp4);                                                 { Convert the number to text. }
@@ -96,6 +98,7 @@ begin
 end;
 
 
+{ Update Arg5, ArgView. }
 function ApPortUpperChar(var Arg4; Arg5: char; Arg6: string; Arg3: byte): boolean;
 var
   ArgView: TCharArray256 absolute Arg6;
@@ -122,12 +125,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApPortUpdateApPort48(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort49(Arg7: word; Arg8: word; Arg9: word; Arg10: word; Arg11: word; Arg12: word; Arg4: word;
   Arg5: word;
     Arg2: word; Arg6: word; Arg3: word);
@@ -137,6 +142,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort50(Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -144,6 +150,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort51(Arg6: word; Arg3: word);
 
 begin
@@ -151,6 +158,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort52(Arg11: word; Arg12: word; Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -158,6 +166,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort53(Arg7: word; Arg8: word; Arg9: word; Arg10: word; Arg11: word; Arg12: word; Arg4: word;
   Arg5: word;
     Arg2: word; Arg6: word; Arg3: word);
@@ -167,6 +176,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort54(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -174,6 +184,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort55(Arg12: word; Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -181,6 +192,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort56(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -188,6 +200,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort57(Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -195,6 +208,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort58(Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -202,6 +216,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort59(Arg6: word; Arg3: word);
 
 begin
@@ -209,6 +224,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort(Arg6: word; Arg3: word): byte;
 
 begin
@@ -217,6 +233,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort2(Arg6: word; Arg3: word): byte;
 
 begin
@@ -225,6 +242,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort60(Arg6: word; Arg3: word);
 
 begin
@@ -232,6 +250,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort61(Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -239,6 +258,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort62(Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -246,6 +266,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort63(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -253,6 +274,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort64(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -260,6 +282,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort3(Arg6: word; Arg3: word): byte;
 
 begin
@@ -268,6 +291,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort4(Arg6: word; Arg3: word): byte;
 
 begin
@@ -276,6 +300,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort65(Arg12: word; Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -283,6 +308,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort5(Arg6: word; Arg3: word): byte;
 
 begin
@@ -291,6 +317,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort66(Arg12: word; Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -298,6 +325,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function GetApPort6(Arg6: word; Arg3: word): byte;
 
 begin
@@ -306,6 +334,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort67(Arg4: word; Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -313,6 +342,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort68(Arg8: word; Arg9: word; Arg10: word; Arg11: word; Arg12: word; Arg4: word; Arg5: word;
   Arg2: word;
     Arg6: word; Arg3: word);
@@ -322,6 +352,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort69(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -329,6 +360,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApPortUpdateApPort70(Arg5: word; Arg2: word; Arg6: word; Arg3: word);
 
 begin
@@ -336,6 +368,7 @@ begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure SetApPort23;
 
 begin
@@ -370,6 +403,7 @@ begin
 end;
 
 
+{ Set the result to 0. }
 function ApPortGetApPort7: byte;
 
 begin
@@ -377,6 +411,7 @@ begin
 end;
 
 
+{ Update ExitAddress and call PFields3. }
 procedure ApPortUpdateApPort71;
 var
   Value2: byte;
@@ -391,6 +426,7 @@ begin
 end;
 
 
+{ Update PortArea5, TimeArea3View, PortArea4 and call SetApPort23. }
 procedure ApPortUpdateApPort72;
 
 begin

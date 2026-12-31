@@ -11,6 +11,7 @@ function ScriInteGetScriInte4(Arg: string): string;
 function ScriInteGetScriInte5(Arg2: string; Arg: byte): byte;
 implementation
 
+{ Return copy(Arg, 1, Value-1). }
 function GetScriInte(Arg: string): string;
 var
   Value: byte;
@@ -34,13 +35,14 @@ begin
 end;
 
 
+{ Update Arg2, Temp. }
 function ScriInteGetScriInte(Arg2: string; Arg: byte): string;
 var
   Value: byte;
   Value2: byte;
   Value3: byte;
   Num: TByteArray1;
-  Temp: string;
+  Temp: string;  { argument to TrimLeft }
   ArgView3: byte absolute Arg2;
   Value4: byte absolute Temp;
   ArgView4: TCharArray256 absolute Arg2;
@@ -77,6 +79,7 @@ begin
 end;
 
 
+{ Update Idx. }
 function ScriInteGetScriInte2(Arg3: string; Arg2: word; Arg: byte): boolean;
 var
   Num: integer;
@@ -118,6 +121,7 @@ begin
 end;
 
 
+{ Update Idx. }
 function ScriInteGetScriInte3(Arg2: string; Arg: byte): byte;
 var
   Num: integer;
@@ -155,6 +159,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function ScriInteGetScriInte4(Arg: string): string;
 var
   Num: TByteArray4;
@@ -177,6 +182,7 @@ begin
 end;
 
 
+{ Set the result to Arg or 0. }
 function ScriInteGetScriInte5(Arg2: string; Arg: byte): byte;
 var
   Num: word;

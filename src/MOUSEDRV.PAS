@@ -21,19 +21,26 @@ function GetMouseDrv3: boolean;
 procedure MouseDrvUpdateMouseDrv18;
 procedure MouseDrvUpdateMouseDrv19;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ShowPointer;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure HidePointer;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure SetMouseWindow(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure SetMouseHandler(Arg2: byte; Arg4: longint);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure MouseDrvUpdateMouseDrv20;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ResetMouse;
 begin end;
 
+{ Set the result to false or MousArea5<>0. }
 function GetMouseDrv: boolean;
 
 begin
@@ -45,10 +52,11 @@ begin
 end;
 
 
+{ Update Temp, Temp2, FileArea27. }
 function GetMouseDrv2: word;
 var
-  Temp: shortint;
-  Temp2: shortint;
+  Temp: shortint;  { temp }
+  Temp2: shortint;  { temp2 }
   Value: byte;
   Value2: byte;
 
@@ -94,6 +102,7 @@ begin
 end;
 
 
+{ Call ShowPointer. }
 procedure MouseDrvUpdateMouseDrv16;
 
 begin
@@ -103,6 +112,7 @@ begin
 end;
 
 
+{ Call HidePointer. }
 procedure MouseDrvUpdateMouseDrv17;
 
 begin
@@ -112,6 +122,7 @@ begin
 end;
 
 
+{ Call MouseDrvUpdateMouseDrv16 and MouseDrvUpdateMouseDrv17. }
 procedure RunMouseDrv3(Arg4: byte);
 
 begin
@@ -123,6 +134,7 @@ begin
 end;
 
 
+{ Call SetMouseWindow. }
 procedure RunMouseDrv4;
 
 begin
@@ -130,6 +142,7 @@ begin
 end;
 
 
+{ Update MousArea14 and call SetMouseHandler. }
 procedure SetMouseDrv;
 
 begin
@@ -140,6 +153,7 @@ begin
 end;
 
 
+{ Update MousArea14, MousArea, MousArea3 and call SetMouseHandler. }
 procedure SetMouseDrv2;
 
 begin
@@ -154,6 +168,7 @@ begin
 end;
 
 
+{ Return UpdateOpCrt or GetMouseDrv. }
 function GetMouseDrv3: boolean;
 
 begin
@@ -161,6 +176,7 @@ begin
 end;
 
 
+{ Update ExitAddress and call ResetMouse. }
 procedure MouseDrvUpdateMouseDrv18;
 
 begin
@@ -169,6 +185,7 @@ begin
 end;
 
 
+{ Update MousArea13, ExitAddress and call ResetMouse. }
 procedure MouseDrvUpdateMouseDrv19;
 
 begin

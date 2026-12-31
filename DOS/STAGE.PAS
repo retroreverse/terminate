@@ -1,10 +1,10 @@
 { Use DOS unit names in the compiler's working directory. }
 program Stage;
 var
-  Source, Dest: text;
-  Line, Name: string;
-  I, Start: integer;
-  Quoted: boolean;
+  Source, Dest: text;  { input file, DOS compiler input }
+  Line, Name: string;  { current source line, identifier to check for shortening }
+  I, Start: integer;  { scan position, start of the identifier }
+  Quoted: boolean;  { inside a string literal }
 begin
   Assign(Source, ParamStr(1));
   Reset(Source);

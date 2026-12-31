@@ -3,7 +3,7 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..3] of byte; f: pointer end;
+  TFields = record Filler: array[0..3] of byte; f: pointer end;  { view starts at +0x04, TFields member f }
   PFields = ^TFields;
   PPointer = ^pointer;
   PByte = ^byte;

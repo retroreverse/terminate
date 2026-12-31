@@ -6,53 +6,54 @@ uses Imports;
 function ScriCompGetScriComp(Arg: string): longint;
 implementation
 
+{ Write "Compiling" and other text. }
 function ScriCompGetScriComp(Arg: string): longint;
 var
-  Temp: TByteArray128;
-  Temp2: TStr79;
-  Temp3: TByteArray128;
+  Temp: TByteArray128;  { temp }
+  Temp2: TStr79;  { temp2 }
+  Temp3: TByteArray128;  { temp3 }
   Num: word;
-  Temp4: TByteArray258;
+  Temp4: TByteArray258;  { temp4 }
   Value: byte;
   Value2: byte;
-  Total: longint;
-  Total2: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   Num2: word;
-  Temp5: TStr3;
-  Temp6: TByteArray36;
-  Temp7: TByteArray44;
-  Addr: pointer;
-  Addr2: pointer;
-  Addr3: pointer;
-  Addr4: pointer;
-  Addr5: pointer;
-  Addr6: pointer;
-  Temp8: TByteArray1;
-  Temp9: TStr30;
-  Total3: longint;
-  Addr7: pointer;
-  Temp10: string;
-  Temp11: TByteArray256;
+  Temp5: TStr3;  { temp5 }
+  Temp6: TByteArray36;  { temp6 }
+  Temp7: TByteArray44;  { temp7 }
+  Addr: pointer;  { addr }
+  Addr2: pointer;  { addr2 }
+  Addr3: pointer;  { addr3 }
+  Addr4: pointer;  { addr4 }
+  Addr5: pointer;  { addr5 }
+  Addr6: pointer;  { addr6 }
+  Temp8: TByteArray1;  { temp8 }
+  Temp9: TStr30;  { temp9 }
+  Total3: longint;  { total3 }
+  Addr7: pointer;  { addr7 }
+  Temp10: string;  { temp10 }
+  Temp11: TByteArray256;  { temp11 }
   Num3: word;
   Num4: word;
   Num5: word;
-  Temp12: TStr255;
-  Temp13: string;
-  Temp14: TByteArray1;
-  Temp15: TStr30;
+  Temp12: TStr255;  { temp12 }
+  Temp13: string;  { temp13 }
+  Temp14: TByteArray1;  { temp14 }
+  Temp15: TStr30;  { temp15 }
   Num6: word;
-  Temp16: TByteArray2;
-  Total4: longint;
-  Temp17: TByteArray4;
-  Total5: longint;
-  Total6: longint;
+  Temp16: TByteArray2;  { temp16 }
+  Total4: longint;  { total4 }
+  Temp17: TByteArray4;  { temp17 }
+  Total5: longint;  { total5 }
+  Total6: longint;  { total6 }
   Value3: byte;
-  Temp18: TByteArray1;
+  Temp18: TByteArray1;  { temp18 }
   Num7: word;
-  Temp19: TByteArray22;
-  Total7: longint;
-  Total8: longint;
-  Temp20: TByteArray22;
+  Temp19: TByteArray22;  { temp19 }
+  Total7: longint;  { total7 }
+  Total8: longint;  { total8 }
+  Temp20: TByteArray22;  { temp20 }
   Temp21: text absolute Temp11;
   Value4: byte absolute Temp9;
   Temp22: TFields2 absolute Temp;
@@ -70,6 +71,7 @@ var
   Temp30: TFields absolute Temp12;
   Value9: byte absolute Temp12;
 
+  { Compute the result using LongStr. }
   function ScriCompReadError(Arg12: integer): string;
 
   begin
@@ -105,6 +107,7 @@ var
   end;
 
 
+  { Set the result to 10 or 50. }
   function ScriCompCloseClose(Arg12: string): word;
   var
     ArgView: TFields absolute Arg12;
@@ -284,6 +287,7 @@ var
   end;
 
 
+  { Set the result to 1 or 0. }
   function GetScriComp(Arg12: word): word;
 
   begin
@@ -461,15 +465,16 @@ var
   end;
 
 
+  { Write "Include". }
   function ScriCompSetReset(var Arg13: openstring): byte;
   var
     Value10: byte;
-    Temp31: TByteArray1;
+    Temp31: TByteArray1;  { temp31 }
     Value11: byte;
     Value12: byte;
-    Temp32: TByteArray1;
+    Temp32: TByteArray1;  { temp32 }
     Num8: word;
-    Temp33: string;
+    Temp33: string;  { GetScriStac result }
     Value13: byte;
     Value14: byte absolute Temp33;
     Temp34: TFields absolute Temp33;
@@ -689,15 +694,16 @@ var
   end;
 
 
+  { Write "Compiling" and other text. }
   function ScriCompWriteClose(Arg12: string): boolean;
   var
-    Temp35: TStr79;
-    Temp36: TByteArray128;
-    Temp37: TByteArray18;
-    Total9: longint;
-    Total10: longint;
-    Temp38: TByteArray22;
-    Temp39: TFields2 absolute Temp36;
+    Temp35: TStr79;  { ApmiApmoGetApmiApmo4 result }
+    Temp36: TByteArray128;  { temp36 }
+    Temp37: TByteArray18;  { temp37 }
+    Total9: longint;  { total9 }
+    Total10: longint;  { total10 }
+    Temp38: TByteArray22;  { argument to FindFirst }
+    Temp39: TFields2 absolute Temp36;  { file used by ScriCompWriteClose }
 
   begin
     ScriCompWriteClose := true;

@@ -6,11 +6,13 @@ uses Imports;
 function FormCounGetFormCoun(Arg: byte): string;
 implementation
 
+{ Update Temp. }
 function FormCounGetFormCoun(Arg: byte): string;
 var
-  Temp: string;
+  Temp: string;  { temp }
   Value: byte;
 
+  { Update Arg2, Temp, FormCounGetFormCoun. }
   function GetFormCoun(Arg2: byte): byte;
 
   begin

@@ -58,7 +58,7 @@ end;
 { Test the deadline against the system clock. }
 function TimerExpired(Timer: TByteArray8): boolean;
 var
-  Total: longint;
+  Total: longint;  { PLongint result }
   ArgView: TFields absolute Timer;
   ArgView2: longint absolute Timer;
 
@@ -78,7 +78,7 @@ end;
 { Return the time since the timer started. }
 function ElapsedTime(Timer: TByteArray8): longint;
 var
-  Total2: longint;
+  Total2: longint;  { PLongint result }
   ArgView: longint absolute Timer;
 
 begin
@@ -91,6 +91,7 @@ begin
 end;
 
 
+{ Return Tics2Secs(ElapsedTime(ArgView)). }
 function RemainingTimeInSecs(Timer: TByteArray8): longint;
 var
   ArgView: TByteArray8 absolute Timer;
@@ -100,6 +101,7 @@ begin
 end;
 
 
+{ Return ElapsedTime(ArgView)*55. }
 function GetApTimer(Arg: TByteArray8): longint;
 var
   ArgView: TByteArray8 absolute Arg;
@@ -109,6 +111,7 @@ begin
 end;
 
 
+{ Run the assembly loop with CX as the counter. }
 procedure ApTimerUpdateApTimer; assembler;
 
   asm
@@ -127,6 +130,7 @@ procedure ApTimerUpdateApTimer; assembler;
   end;
 
 
+{ Transfer control to ApTimerUpdateApTimer in assembly. }
 procedure ApTimerUpdateApTimer2(Arg: word); assembler;
 
   asm
@@ -144,6 +148,7 @@ procedure ApTimerUpdateApTimer2(Arg: word); assembler;
   end;
 
 
+{ Transfer control to ApTimerUpdateApTimer in assembly. }
 procedure ApTimerUpdateApTimer3; assembler;
 
   asm
@@ -166,6 +171,7 @@ procedure ApTimerUpdateApTimer3; assembler;
   end;
 
 
+{ Update TimeArea2, TimeArea3 and call ApTimerUpdateApTimer3. }
 procedure ApTimerUpdateApTimer4;
 
 begin

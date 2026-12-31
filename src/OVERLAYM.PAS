@@ -10,6 +10,7 @@ procedure OverlayMUpdateOverlayM;
 procedure OverlayMCopyTextError;
 implementation
 
+{ Update ExitAddress, OverArea15. }
 procedure SetOverlayM;
 
 begin
@@ -22,11 +23,12 @@ begin
 end;
 
 
+{ Update Total, Temp, Addr. }
 function GetOverlayM: longint;
 var
-  Temp: word;
-  Total: longint;
-  Addr: pointer;
+  Temp: word;  { PFields2 result }
+  Total: longint;  { total }
+  Addr: pointer;  { argument to PFields }
 
 begin
   Total := 0;
@@ -40,12 +42,13 @@ begin
 end;
 
 
+{ Update Addr2, Temp, Total and call PFields3. }
 function GetOverlayM2(Arg2: word): word;
 var
-  Temp: longint;
-  Total: longint;
+  Temp: longint;  { PFields4 result }
+  Total: longint;  { total }
   Num: word;
-  Addr2: pointer;
+  Addr2: pointer;  { argument to PFields3 }
 
 begin
   Addr2 := ptr(Arg2, 0);
@@ -74,10 +77,11 @@ begin
 end;
 
 
+{ Update OverArea, Total2, OverArea10. }
 procedure OverlayMUpdateOverlayM;
 var
-  Total2: longint;
-  Temp: TByteArray2;
+  Total2: longint;  { total2 }
+  Temp: TByteArray2;  { argument to GetXmsDrv2 }
   Num2: word;
   Num3: word absolute Total2;
 
@@ -96,6 +100,7 @@ begin
 end;
 
 
+{ Write "Terminate might already be loaded, load again (y/N)" and other text. }
 procedure OverlayMCopyTextError;
 
 begin

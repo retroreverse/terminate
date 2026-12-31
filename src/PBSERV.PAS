@@ -13,6 +13,7 @@ function PbServGetPbServ: boolean;
 procedure PbServWriteName2(Arg3: byte);
 implementation
 
+{ Update PbSeArea384, PbSeArea385. }
 procedure PbServUpdatePbServ4;
 
 begin
@@ -29,6 +30,7 @@ begin
 end;
 
 
+{ Update FidoArea18, UserArea12, PbSeArea93. }
 procedure PbServUpdatePbServ2;
 var
   Value: TByteArray1;
@@ -63,6 +65,7 @@ begin
 end;
 
 
+{ Update SetuArea40, SetuArea41, ExtPArea38. }
 procedure PbServUpdatePbServ5;
 
 begin
@@ -128,6 +131,7 @@ begin
 end;
 
 
+{ Update ImpoArea4, CallArea4, FieldValue. }
 procedure PbServUpdateModem2;
 
 begin
@@ -192,6 +196,7 @@ begin
 end;
 
 
+{ Fill the buffer at PbSeArea224. }
 procedure PbServClearPbServ;
 
 begin
@@ -303,6 +308,7 @@ begin
 end;
 
 
+{ Associate a path with PbSeArea416. }
 procedure PbServCloseClose3(Arg7: TStr12; Arg8: TStr40; Arg9: TStr40; Arg10: TStr40; Arg4: TStr40; Arg3: TStr40);
 
 begin
@@ -350,17 +356,18 @@ begin
 end;
 
 
+{ Write "Hardware configuration". }
 function PbServGetPbServ: boolean;
 var
   Value: TByteArray1;
-  Temp: TByteArray62;
-  Temp2: TByteArray62;
-  Temp3: TByteArray62;
-  Total: longint;
-  Temp4: TStr3;
+  Temp: TByteArray62;  { temp }
+  Temp2: TByteArray62;  { temp2 }
+  Temp3: TByteArray62;  { temp3 }
+  Total: longint;  { total }
+  Temp4: TStr3;  { temp4 }
   Value2: byte;
   Value3: byte;
-  Letter: char;
+  Letter: char;  { letter }
   Temp5: TStr60 absolute Temp;
   Temp6: TStr60 absolute Temp2;
   Temp7: TStr60 absolute Temp3;
@@ -370,10 +377,11 @@ var
   Temp11: TFields9 absolute Temp4;
   Value4: byte absolute Temp4;
 
+  { Update UserArea76, LastKey, Temp13 and call StartClock. }
   function PbServWriteWrite2: boolean;
   var
-    Temp12: TByteArray1;
-    Temp13: string;
+    Temp12: TByteArray1;  { temp12 }
+    Temp13: string;  { argument to pos }
     Value5: byte;
     Value6: byte absolute Temp13;
 
@@ -404,6 +412,7 @@ var
   end;
 
 
+  { Dispatch on Arg15. }
   function GetPbServ(Arg15: byte): longint;
 
   begin
@@ -442,6 +451,7 @@ var
   end;
 
 
+  { Write "Hardware configuration". }
   function PbServGetModem(Arg15: char): byte;
 
   begin
@@ -581,6 +591,7 @@ begin
 end;
 
 
+{ Write "Select video display adaptor / blind support" and other text. }
 procedure PbServWriteName2(Arg3: byte);
 var
   Temp14: shortint;

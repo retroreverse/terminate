@@ -5,6 +5,7 @@ interface
 uses Imports;
 implementation
 
+{ Run the assembly loop with CX as the counter. }
 procedure ProcessCpuProbe(Arg: word); near; assembler;
 
   asm

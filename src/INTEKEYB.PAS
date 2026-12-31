@@ -8,11 +8,14 @@ function GetInteKeyb: byte;
 procedure UpdateInteKeyb;
 procedure InteKeybUpdateInteKeyb;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 function InteKeybGetInteKeyb: byte;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function GetInteKeyb: byte;
 begin end;
 
+{ Update InteArea, InteArea2. }
 procedure UpdateInteKeyb;
 
 begin
@@ -25,6 +28,7 @@ begin
 end;
 
 
+{ Update InteArea12, InteArea8, InteArea3 and call UpdateInteKeyb. }
 procedure InteKeybUpdateInteKeyb;
 
 begin

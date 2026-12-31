@@ -3,19 +3,19 @@
 unit Imports;
 interface
 type
-  TFields = record a: byte; z: array[0..219] of byte end;
+  TFields = record a: byte; z: array[0..219] of byte end;  { TFields member a, TFields member z }
   TStr50 = string[50];
-  TFields2 = record a: TStr50; z: array[0..169] of byte end;
+  TFields2 = record a: TStr50; z: array[0..169] of byte end;  { TFields2 member a, TFields2 member z }
   TCharArray2 = array[0..1] of char;
   PCharArray2 = ^TCharArray2;
-  TFields3 = record Filler: array[0..77] of byte; f: byte end;
+  TFields3 = record Filler: array[0..77] of byte; f: byte end;  { view starts at +0x4E, TFields3 member f }
   PFields3 = ^TFields3;
   TStr24 = string[24];
-  TFields4 = record Filler: array[0..77] of byte; f: TStr24 end;
+  TFields4 = record Filler: array[0..77] of byte; f: TStr24 end;  { view starts at +0x4E, TFields4 member f }
   PFields4 = ^TFields4;
-  TFields5 = record Filler: array[0..1] of byte; f: string end;
+  TFields5 = record Filler: array[0..1] of byte; f: string end;  { view starts at +0x02, TFields5 member f }
   PFields5 = ^TFields5;
-  TFields6 = record a: TStr24; z: array[0..195] of byte end;
+  TFields6 = record a: TStr24; z: array[0..195] of byte end;  { TFields6 member a, TFields6 member z }
   TStr80 = string[80];
   TCharSet = set of 0..255;
   TStr30 = string[30];
@@ -24,36 +24,36 @@ type
   TStr40 = string[40];
   TItems3 = array[0..1] of pointer;
   TItems4 = array[0..1] of TFields6;
-var EngArea8: pointer;
-var DialArea22: boolean;
-var HostArea27: byte;
-var ModeArea23: byte;
-var PbFiArea2: string;
-var UserArea28: char;
-var ModeArea37: char;
-var LastKey: word;
-var DialArea23: boolean;
-var HostLine: string;
-var SessArea7: boolean;
-var KeysArea37: TStr30;
-var CnstArea32View: TItems;
-var CnstArea32View2: TItems2;
-var PbSeArea353: TStr40;
-var PbSeArea354: TStr40;
-var PbSeArea57: word;
-var HostArea12: char;
-var EngArea47: longint;
-var SetuArea20: word;
-var ScrArea11: pointer;
-var FileArea20: integer;
-var FidoArea16: byte;
-var FidoArea32View: TItems3;
-var IemsArea13: char;
-var CnstArea72View: TItems;
-var UserArea6: byte;
-var UserArea12: word;
-var SetuArea: TCharSet;
-var CnstArea72View2: TItems4;
+var EngArea8: pointer;  { imported pointer in LOGINMAC }
+var DialArea22: boolean;  { imported boolean in LOGINMAC }
+var HostArea27: byte;  { imported byte in LOGINMAC }
+var ModeArea23: byte;  { imported byte in LOGINMAC }
+var PbFiArea2: string;  { imported string in LOGINMAC }
+var UserArea28: char;  { imported char in LOGINMAC }
+var ModeArea37: char;  { imported char in LOGINMAC }
+var LastKey: word;  { imported word in LOGINMAC }
+var DialArea23: boolean;  { imported boolean in LOGINMAC }
+var HostLine: string;  { imported string in LOGINMAC }
+var SessArea7: boolean;  { imported boolean in LOGINMAC }
+var KeysArea37: TStr30;  { imported TStr30 in LOGINMAC }
+var CnstArea32View: TItems;  { imported TItems in LOGINMAC }
+var CnstArea32View2: TItems2;  { imported TItems2 in LOGINMAC }
+var PbSeArea353: TStr40;  { imported TStr40 in LOGINMAC }
+var PbSeArea354: TStr40;  { imported TStr40 in LOGINMAC }
+var PbSeArea57: word;  { imported word in LOGINMAC }
+var HostArea12: char;  { imported char in LOGINMAC }
+var EngArea47: longint;  { imported longint in LOGINMAC }
+var SetuArea20: word;  { imported word in LOGINMAC }
+var ScrArea11: pointer;  { imported pointer in LOGINMAC }
+var FileArea20: integer;  { imported integer in LOGINMAC }
+var FidoArea16: byte;  { imported byte in LOGINMAC }
+var FidoArea32View: TItems3;  { imported TItems3 in LOGINMAC }
+var IemsArea13: char;  { imported char in LOGINMAC }
+var CnstArea72View: TItems;  { imported TItems in LOGINMAC }
+var UserArea6: byte;  { imported byte in LOGINMAC }
+var UserArea12: word;  { imported word in LOGINMAC }
+var SetuArea: TCharSet;  { imported TCharSet in LOGINMAC }
+var CnstArea72View2: TItems4;  { imported TItems4 in LOGINMAC }
 function GetApCom3(Arg: longint): boolean;
 function ShowDialogs2(Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: byte; Arg: byte): char;
 function LongStr(Number: longint): string;
@@ -77,48 +77,70 @@ function TermKeysGetTermKeys30(var Arg7; Arg8: TStr80; Arg5: byte; Arg: TCharSet
 function DialogsAllocBufferPassword(var Arg5; Arg6: word; Arg: byte): boolean;
 procedure TermKeysUpdateTermKeys19(Arg6: string; Arg: byte);
 implementation
+{ Link stub for GetApCom3; the defining unit supplies the code. }
 function GetApCom3(Arg: longint): boolean;
 begin end;
+{ Link stub for ShowDialogs2; the defining unit supplies the code. }
 function ShowDialogs2(Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: byte; Arg: byte): char;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for ReportDialogsCarrier; the defining unit supplies the code. }
 procedure ReportDialogsCarrier(Arg: pointer);
 begin end;
+{ Link stub for ReportDialogsCarrier2; the defining unit supplies the code. }
 procedure ReportDialogsCarrier2(Arg: byte);
 begin end;
+{ Link stub for ConfirmTermEng; the defining unit supplies the code. }
 procedure ConfirmTermEng;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys22; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys22;
 begin end;
+{ Link stub for TermScrUpdateAbort; the defining unit supplies the code. }
 procedure TermScrUpdateAbort(Arg: byte);
 begin end;
+{ Link stub for PutString; the defining unit supplies the code. }
 procedure PutString(Arg5: pointer; Arg: string);
 begin end;
+{ Link stub for TermKeysGetTermKeys5; the defining unit supplies the code. }
 function TermKeysGetTermKeys5(Arg: byte): string;
 begin end;
+{ Link stub for GetStrUtil13; the defining unit supplies the code. }
 function GetStrUtil13(Arg5: string; Arg: pointer): string;
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for TermEngGetTermEng9; the defining unit supplies the code. }
 function TermEngGetTermEng9(var Arg): boolean;
 begin end;
+{ Link stub for TermEngClearBuffer; the defining unit supplies the code. }
 procedure TermEngClearBuffer;
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg6: string; Arg: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys20; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys20(Arg5: string; Arg6: word; Arg: byte);
 begin end;
+{ Link stub for ShowDialogs; the defining unit supplies the code. }
 function ShowDialogs(Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: byte; Arg: byte): byte;
 begin end;
+{ Link stub for ConfirmChoice; the defining unit supplies the code. }
 function ConfirmChoice(Arg5: TStr80; Arg6: byte; Arg: byte): boolean;
 begin end;
+{ Link stub for SetDialogsPassword; the defining unit supplies the code. }
 procedure SetDialogsPassword(var Arg);
 begin end;
+{ Link stub for TermKeysGetTermKeys30; the defining unit supplies the code. }
 function TermKeysGetTermKeys30(var Arg7; Arg8: TStr80; Arg5: byte; Arg: TCharSet): word;
 begin end;
+{ Link stub for DialogsAllocBufferPassword; the defining unit supplies the code. }
 function DialogsAllocBufferPassword(var Arg5; Arg6: word; Arg: byte): boolean;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg6: string; Arg: byte);
 begin end;
 end.

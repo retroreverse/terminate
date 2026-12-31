@@ -9,6 +9,7 @@ function GetSmalHel2(Arg2: longint): string;
 function SmalHel2GetSmalHel2(Arg2: string): longint;
 implementation
 
+{ Update Arg3, Arg4. }
 procedure UpdateSmalHel2(Arg3: integer; Arg4: integer; Arg: integer; var Arg2);
 var
   Num: longint;
@@ -28,6 +29,7 @@ begin
 end;
 
 
+{ Update Arg5, Idx. }
 procedure SmalHel2UpdateSmalHel2(Arg5: longint; var Arg3; var Arg; var Arg2);
 var
   Num: longint;
@@ -56,6 +58,7 @@ begin
 end;
 
 
+{ Return VideHelpGetVideHelp(Total). }
 function GetSmalHel2(Arg2: longint): string;
 var
   Num5: word;
@@ -64,9 +67,9 @@ var
   Num2: word;
   Num3: word;
   Num4: word;
-  Total: longint;
-  Total2: longint;
-  Total3: longint;
+  Total: longint;  { argument to VideHelpGetVideHelp }
+  Total2: longint;  { argument to UpdateSmalHel2 }
+  Total3: longint;  { total3 }
 
 begin
   UnpackTime(Arg2, Num4);                                             { Separate the DOS date and time. }
@@ -78,16 +81,17 @@ begin
 end;
 
 
+{ Update Total4, Total5 and call SmalHel2UpdateSmalHel2. }
 function SmalHel2GetSmalHel2(Arg2: string): longint;
 var
   Num7: word;
   Num8: word;
   Num9: word;
-  Temp: TByteArray2;
-  Temp2: TByteArray2;
-  Temp3: TByteArray2;
-  Total4: longint;
-  Total5: longint;
+  Temp: TByteArray2;  { argument to SmalHel2UpdateSmalHel2 }
+  Temp2: TByteArray2;  { argument to SmalHel2UpdateSmalHel2 }
+  Temp3: TByteArray2;  { argument to SmalHel2UpdateSmalHel2 }
+  Total4: longint;  { UppercaseVideHelp result }
+  Total5: longint;  { argument to SmalHel2UpdateSmalHel2 }
 
 begin
   Total4 := UppercaseVideHelp(Arg2);

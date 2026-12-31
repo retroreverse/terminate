@@ -15,6 +15,7 @@ function RunFaxDial2(Arg13: TStr79; Arg14: TStr30; Arg7: TStr24; Arg9: TStr30; A
   Arg4: byte): byte;
 implementation
 
+{ Call WriteColourAt and UpdateOpCrt5. }
 procedure DrawFaxDial(Arg4: string);
 
 begin
@@ -24,6 +25,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4. }
 function GetFaxDial(Arg4: byte): string;
 
 begin
@@ -46,6 +48,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure DrawFaxDial2;
 
 begin
@@ -61,9 +64,10 @@ begin
 end;
 
 
+{ Call OpenWindow and RunWindows4. }
 procedure ShowFaxDialPage(Arg4: byte);
 var
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Value: TStr20;
 
 begin
@@ -149,6 +153,7 @@ begin
 end;
 
 
+{ Call DrawFaxDial. }
 procedure RunFaxDialError(Arg2: word; Arg3: word; Arg4: pointer);
 
 begin
@@ -156,6 +161,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19 and compute the return value. }
 function FaxDialGetFaxDial3: byte;
 
 begin
@@ -174,18 +180,19 @@ begin
 end;
 
 
+{ Dispatch on Num3 and call StartClock, DrawFaxDial. }
 procedure DrawFaxDialPage(Arg3: pointer; Arg5: byte; Arg4: byte);
 var
-  Total: longint;
+  Total: longint;  { trunc result }
   Num: word;
   Num2: word;
-  Total2: longint;
-  Temp2: TByteArray4;
-  Total3: longint;
+  Total2: longint;  { argument to SetFaxQueue2 }
+  Temp2: TByteArray4;  { argument to SetFaxQueue2 }
+  Total3: longint;  { argument to SetFaxClass6 }
   Value2: byte;
   Value: byte;
   Num3: word;
-  Total4: longint;
+  Total4: longint;  { total4 }
   Value3: byte absolute Total4;
 
 begin
@@ -303,9 +310,10 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call RunTermEng3. }
 procedure FaxDialCheckStatus(Arg11: pointer; Arg2: string; Arg5: TStr79; Arg4: byte);
 var
-  Temp3: TByteArray4;
+  Temp3: TByteArray4;  { temp3 }
 
 begin
   with PView(Arg11)^ do begin
@@ -324,17 +332,18 @@ begin
 end;
 
 
+{ Update DgroArea74, FaxDArea2, FaxDArea and call RunTermEng7. }
 function RunFaxDial2(Arg13: TStr79; Arg14: TStr30; Arg7: TStr24; Arg9: TStr30; Arg11: TStr30; Arg2: TStr40; Arg5: TStr12;
   Arg4: byte): byte;
 var
   Num4: word;
   Value4: byte;
-  Temp4: TByteArray1;
-  Temp5: TStr79;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr79;  { temp5 }
   Value5: byte;
-  Temp6: TByteArray257;
+  Temp6: TByteArray257;  { temp6 }
   Value6: byte;
-  Temp7: TByteArray1;
+  Temp7: TByteArray1;  { temp7 }
   Num5: word;
   Num6: word;
   Value7: byte;
@@ -345,8 +354,10 @@ var
   Temp8: text absolute Temp6;
   Value11: byte absolute Num4;
 
+  { Associate a path with Temp8. }
   procedure FaxDialUpdateFaxDial4;
 
+    { Associate a path with Temp8. }
     procedure FaxDialWriteAbort;
 
     begin
@@ -438,6 +449,7 @@ var
   end;
 
 
+  { Call FaxQueueSetStatus and TermKeysUpdateTermKeys19. }
   procedure ReportFaxDialStatus;
 
   begin
@@ -459,11 +471,12 @@ var
   end;
 
 
+  { Dispatch on PortStatus and call FaxClassSetStatus7, TermKeysUpdateTermKeys19. }
   procedure DrawFaxDialModem;
   var
-    Total5: longint;
+    Total5: longint;  { argument to DispatchFaxClass }
     Value12: byte;
-    Temp9: TStr80;
+    Temp9: TStr80;  { argument to pos }
     Value13: byte absolute Temp9;
 
   begin

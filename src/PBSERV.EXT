@@ -4,76 +4,92 @@ unit Imports;
 interface
 type
   TByteArray1 = array[0..0] of byte;
-  TFields = record a: byte; z: array[0..54] of byte end;
+  TFields = record a: byte; z: array[0..54] of byte end;  { TFields member a, TFields member z }
   TStr8 = string[8];
+  { field value, view starts at +0x01, field value2 }
   TView = record case byte of 0: (FieldValue: byte); 1: (Filler: array[0..0] of byte; FieldValue2: byte); 2: (Filler2:
   array[0..22] of byte;
+    { field count, view starts at +0x1B, field value3, view starts at +0x1C }
     FieldCount: longint); 3: (Filler3: array[0..26] of byte; FieldValue3: byte); 4: (Filler4: array[0..27] of byte;
-  FieldValue4: byte); 5: (
+  FieldValue4: byte); 5: (  { field value4 }
+    { view starts at +0x1E, field value5, view starts at +0x1D, field value6 }
     Filler5: array[0..29] of byte; FieldValue5: byte); 6: (Filler6: array[0..28] of byte; FieldValue6: byte); 7: (
-  Filler7: array[0..30] of
+  Filler7: array[0..30] of  { view starts at +0x1F }
+    { field count2, view starts at +0x24, field value7, view starts at +0x26 }
     byte; FieldCount2: longint); 8: (Filler8: array[0..35] of byte; FieldValue7: byte); 9: (Filler9: array[0..37] of byte;
-  FieldValue8: byte);
+  FieldValue8: byte);  { field value8 }
+    { view starts at +0x29, field value9, view starts at +0x2A, field value10 }
     10: (Filler10: array[0..40] of byte; FieldValue9: byte); 11: (Filler11: array[0..41] of byte; FieldValue10: byte);
   12: (Filler12:
+    { field value11, view starts at +0x2E, field data }
     array[0..42] of byte; FieldValue11: byte); 13: (Filler13: array[0..45] of byte; FieldData: TStr8); 14: (Filler14:
   array[0..54] of
+    { field value12, view starts at +0x2C, field value13 }
     byte; FieldValue12: byte); 15: (Filler15: array[0..43] of byte; FieldValue13: byte) end;
   PView = ^TView;
   TStr20 = string[20];
-  TFields2 = record a: TStr20; z: array[0..34] of byte end;
-  TFields3 = record a: char; z: array[0..54] of byte end;
-  TFields4 = record a: longint; z: array[0..51] of byte end;
-  TFields5 = record a: boolean; z: array[0..37] of byte end;
+  TFields2 = record a: TStr20; z: array[0..34] of byte end;  { TFields2 member a, TFields2 member z }
+  TFields3 = record a: char; z: array[0..54] of byte end;  { TFields3 member a, TFields3 member z }
+  TFields4 = record a: longint; z: array[0..51] of byte end;  { TFields4 member a, TFields4 member z }
+  TFields5 = record a: boolean; z: array[0..37] of byte end;  { TFields5 member a, TFields5 member z }
+  { view starts at +0x01, field ch, view starts at +0x0D }
   TView2 = record case byte of 0: (Filler16: array[0..0] of byte; FieldCh: char); 1: (Filler: array[0..12] of byte;
-  FieldData2: TStr8); 2: (
+  FieldData2: TStr8); 2: (  { field data2 }
+    { view starts at +0x17, field value14, view starts at +0x19, field value15 }
     Filler2: array[0..22] of byte; FieldValue14: byte); 3: (Filler3: array[0..24] of byte; FieldValue15: byte); 4: (
-  Filler4: array[0..25] of
+  Filler4: array[0..25] of  { view starts at +0x1A }
+    { field value16, view starts at +0x16, field value17, view starts at +0x1E }
     byte; FieldValue16: byte); 5: (Filler5: array[0..21] of byte; FieldValue17: byte); 6: (Filler6: array[0..29] of byte;
-  FieldValue18: byte);
+  FieldValue18: byte);  { field value18 }
+    { view starts at +0x1F, field value19, view starts at +0x18, field value20 }
     7: (Filler7: array[0..30] of byte; FieldValue19: byte); 8: (Filler8: array[0..23] of byte; FieldValue20: byte) end;
   PView2 = ^TView2;
-  TFields6 = record a: byte; z: array[0..0] of byte end;
-  TFields7 = record a: TStr8; z: array[0..29] of byte end;
-  TFields8 = record a: byte; z: array[0..37] of byte end;
+  TFields6 = record a: byte; z: array[0..0] of byte end;  { TFields6 member a, TFields6 member z }
+  TFields7 = record a: TStr8; z: array[0..29] of byte end;  { TFields7 member a, TFields7 member z }
+  TFields8 = record a: byte; z: array[0..37] of byte end;  { TFields8 member a, TFields8 member z }
   TStr12 = string[12];
   TStr40 = string[40];
   TCallBack = function(Arg: pointer): byte;
   TCallBack2 = procedure(Arg: pointer; var Arg2);
-  TFields9 = record Filler17: array[0..0] of byte; f: byte end;
-  TFields10 = record a: char; z: array[0..2] of byte end;
-  TFields11 = record a: byte; z: array[0..2] of byte end;
-  TFields12 = record a: word; z: array[0..1] of byte end;
+  TFields9 = record Filler17: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields9 member f }
+  TFields10 = record a: char; z: array[0..2] of byte end;  { TFields10 member a, TFields10 member z }
+  TFields11 = record a: byte; z: array[0..2] of byte end;  { TFields11 member a, TFields11 member z }
+  TFields12 = record a: word; z: array[0..1] of byte end;  { TFields12 member a, TFields12 member z }
   TByteArray62 = array[0..61] of byte;
   TStr3 = string[3];
   TStr60 = string[60];
   TStr61 = string[61];
   TByteArray6 = array[0..5] of byte;
-  TFields13 = record a: TStr12; z: array[0..50] of byte end;
+  TFields13 = record a: TStr12; z: array[0..50] of byte end;  { TFields13 member a, TFields13 member z }
   TStr35 = string[35];
-  TFields14 = record a: TStr35; z: array[0..15] of byte end;
+  TFields14 = record a: TStr35; z: array[0..15] of byte end;  { TFields14 member a, TFields14 member z }
   TStr46 = string[46];
-  TFields15 = record a: TStr46; z: array[0..12] of byte end;
-  TFields16 = record a: boolean; z: array[0..0] of byte end;
-  TFields17 = record a: boolean; z: array[0..261] of byte end;
-  TFields18 = record a: byte; z: array[0..261] of byte end;
-  TFields19 = record a: TStr8; z: array[0..44] of byte end;
-  TFields20 = record a: byte; z: array[0..219] of byte end;
+  TFields15 = record a: TStr46; z: array[0..12] of byte end;  { TFields15 member a, TFields15 member z }
+  TFields16 = record a: boolean; z: array[0..0] of byte end;  { TFields16 member a, TFields16 member z }
+  TFields17 = record a: boolean; z: array[0..261] of byte end;  { TFields17 member a, TFields17 member z }
+  TFields18 = record a: byte; z: array[0..261] of byte end;  { TFields18 member a, TFields18 member z }
+  TFields19 = record a: TStr8; z: array[0..44] of byte end;  { TFields19 member a, TFields19 member z }
+  TFields20 = record a: byte; z: array[0..219] of byte end;  { TFields20 member a, TFields20 member z }
+  { view starts at +0x98, field word, view starts at +0xD3 }
   TView3 = record case byte of 0: (Filler16: array[0..151] of byte; FieldWord: word); 1: (Filler: array[0..210] of byte;
   FieldValue21:
+    { view starts at +0xD4, field value22, view starts at +0xD6 }
     byte); 2: (Filler2: array[0..211] of byte; FieldValue22: byte); 3: (Filler3: array[0..213] of byte; FieldValue23:
   byte); 4: (Filler4:
+    { field value24, view starts at +0xD8, field value25 }
     array[0..214] of byte; FieldValue24: byte); 5: (Filler5: array[0..215] of byte; FieldValue25: byte); 6: (Filler6:
   array[0..216] of byte;
+    { field value26, view starts at +0xDB, field value27, view starts at +0xDC }
     FieldValue26: byte); 7: (Filler7: array[0..218] of byte; FieldValue27: byte); 8: (Filler8: array[0..219] of byte;
-  FieldValue28: byte) end;
+  FieldValue28: byte) end;  { field value28 }
   PView3 = ^TView3;
+  { view starts at +0x2C, field value29, view starts at +0x37 }
   TView4 = record case byte of 0: (Filler16: array[0..43] of byte; FieldValue29: byte); 1: (Filler: array[0..54] of byte;
-  FieldValue30: byte)
+  FieldValue30: byte)  { field value30 }
     end;
   PView4 = ^TView4;
-  TFields21 = record a: char; z: array[0..7] of byte end;
-  TFields22 = record a: byte; z: array[0..26] of byte end;
+  TFields21 = record a: char; z: array[0..7] of byte end;  { TFields21 member a, TFields21 member z }
+  TFields22 = record a: byte; z: array[0..26] of byte end;  { TFields22 member a, TFields22 member z }
   TByteArray8 = array[0..7] of byte;
   TStr80 = string[80];
   TCharSet = set of 0..255;
@@ -125,819 +141,819 @@ type
   TStr76 = string[76];
   TStr79 = string[79];
   TItems25 = array[0..1] of string[79];
-var PbSeArea57: word;
-var PbSeArea384: TStr12;
-var PbSeArea57Value: byte;
-var PbSeArea385: TStr12;
-var FidoArea18: boolean;
-var UserArea12: word;
-var UserArea12Ch: char;
-var PbSeArea93: TStr15;
-var PbSeArea94: TStr35;
-var PbSeArea95: TStr15;
-var PbFiArea2: string;
-var LastKey: word;
-var SetuArea: TCharSet;
-var PbSeArea96: TStr35;
-var PbSeArea386: TStr25;
-var SetuArea40: byte;
-var SetuArea41: byte;
-var ExtPArea38: byte;
-var EngArea52: boolean;
-var SetuArea42: byte;
-var SetuArea43: byte;
-var SetuArea44: byte;
-var SetuArea45: byte;
-var SetuArea46: byte;
-var StarArea44: byte;
-var SetuArea47: byte;
-var SetuArea48: byte;
-var SetuArea49: byte;
-var SetuArea50: byte;
-var SetuArea51: byte;
-var DialArea39: byte;
-var SetuArea52: byte;
-var SetuArea53: byte;
-var DialArea40: byte;
-var SetuArea54: byte;
-var SetuArea55: byte;
-var SetuArea56: byte;
-var SetuArea57: byte;
-var StarArea45: byte;
-var SetuArea58: byte;
-var SetuArea59: byte;
-var SetuArea60: byte;
-var SetuArea61: byte;
-var SetuArea62: byte;
-var SetuArea63: byte;
-var SetuArea64: boolean;
-var SetuArea65: boolean;
-var SetuArea66: byte;
-var SetuArea67: byte;
-var EngArea53: byte;
-var SetuArea68: byte;
-var SetuArea69: byte;
-var PbSeArea82: byte;
-var SetuArea70: byte;
-var SetuArea71: byte;
-var SetuArea72: byte;
-var SetuArea73: byte;
-var SetuArea74: boolean;
-var SetuArea75: boolean;
-var SetuArea76: boolean;
-var SetuArea77: byte;
-var SetuArea78: byte;
-var SetuArea79: boolean;
-var ScrArea5: integer;
-var SetuArea80: byte;
-var FidoArea33: byte;
-var SetuArea81: byte;
-var SetuArea82: byte;
-var SetuArea83: byte;
-var FileArea30: byte;
-var PbSeArea83: boolean;
-var SetuArea84: byte;
-var SetuArea85: byte;
-var IemsArea12: byte;
-var SetuArea86: byte;
-var ImpoArea4: char;
-var CallArea4: word;
-var CnstArea39View: TItems;
-var CnstAreaView: TItems2;
-var CnstArea5View: TItems3;
-var CallArea4Ch: char;
-var PbSeArea24: byte;
-var PbSeArea25: byte;
-var PbSeArea26: TStr20;
-var PbSeArea27: longint;
-var PbSeArea28: longint;
-var PbSeArea29: byte;
-var PbSeArea30: byte;
-var PbSeArea31: byte;
-var PbSeArea32: TStr20;
-var PbSeArea33: longint;
-var PbSeArea35: longint;
-var PbSeArea36: byte;
-var PbSeArea34: byte;
-var PbSeArea37: byte;
-var PbSeArea38: byte;
-var PbSeArea39: TStr20;
-var PbSeArea40: longint;
-var PbSeArea41: longint;
-var PbSeArea42: byte;
-var PbSeArea43: byte;
-var PbSeArea44: char;
-var PbSeArea45: TStr20;
-var PbSeArea47: longint;
-var PbSeArea46: longint;
-var PbSeArea49: TStr20;
-var PbSeArea48: char;
-var PbSeArea50: longint;
-var PbSeArea52: TStr20;
-var PbSeArea51: char;
-var PbSeArea53: longint;
-var ImpoArea4View: TItems4;
-var PbSeArea54: byte;
-var PbSeArea55: byte;
-var ProtArea44: byte;
-var PbSeArea224: byte;
-var ModeArea51: char;
-var CnstArea9View: TItems5;
-var HostArea62View: TItems6;
-var PbSeArea225: byte;
-var PbSeArea226: byte;
-var PbSeArea227: byte;
-var PbSeArea228: byte;
-var CnstArea40View: TItems7;
-var CnstArea41View: TItems8;
-var PbSeArea229: byte;
-var PbSeArea230: byte;
-var PbSeArea231: TStr8;
-var PbSeArea233: byte;
-var PbSeArea236: byte;
-var PbSeArea234: byte;
-var PbSeArea235: byte;
-var PbSeArea232: byte;
-var PbSeArea237: byte;
-var PbSeArea238: byte;
-var PbSeArea239: TStr10;
-var PbSeArea240: TStr8;
-var PbSeArea241: byte;
-var PbSeArea242: byte;
-var PbSeArea243: byte;
-var PbSeArea244: byte;
-var PbSeArea245: byte;
-var PbSeArea246: byte;
-var PbSeArea247: byte;
-var PbSeArea248: TStr10;
-var PbSeArea249: TStr8;
-var PbSeArea250: byte;
-var PbSeArea251: byte;
-var PbSeArea254: byte;
-var PbSeArea252: byte;
-var PbSeArea253: byte;
-var PbSeArea255: byte;
-var PbSeArea256: byte;
-var PbSeArea257: byte;
-var PbSeArea258: TStr10;
-var PbSeArea259: TStr8;
-var PbSeArea260: byte;
-var PbSeArea261: byte;
-var PbSeArea262: byte;
-var PbSeArea263: byte;
-var PbSeArea265: byte;
-var PbSeArea264: byte;
-var PbSeArea266: byte;
-var PbSeArea267: byte;
-var PbSeArea268: TStr10;
-var PbSeArea269: TStr8;
-var PbSeArea270: byte;
-var PbSeArea271: byte;
-var PbSeArea275: byte;
-var PbSeArea272: byte;
-var PbSeArea273: byte;
-var PbSeArea276: byte;
-var PbSeArea274: byte;
-var PbSeArea277: byte;
-var PbSeArea278: TStr8;
-var PbSeArea279: byte;
-var PbSeArea280: byte;
-var PbSeArea282: byte;
-var PbSeArea281: byte;
-var PbSeArea283: byte;
-var PbSeArea284: byte;
-var PbSeArea285: byte;
-var PbSeArea287: TStr8;
-var PbSeArea286: TStr10;
-var PbSeArea289: byte;
-var PbSeArea288: byte;
-var PbSeArea290: byte;
-var PbSeArea291: byte;
-var PbSeArea292: byte;
-var PbSeArea293: byte;
-var PbSeArea295: TStr8;
-var PbSeArea294: TStr10;
-var PbSeArea297: byte;
-var PbSeArea299: byte;
-var PbSeArea296: byte;
-var PbSeArea298: byte;
-var PbSeArea300: byte;
-var PbSeArea301: byte;
-var CfgArea5: TStr30;
-var CfgArea2: byte;
-var CfgArea3: byte;
-var CfgArea4: TStr30;
-var PbSeArea416: TFields23;
-var PhonArea16: TStr46;
-var PbSeArea409: TStr20;
-var PbSeArea416View: TFields24;
-var NodeArea8: integer;
-var SetuArea10: byte;
-var CnstArea34View: TItems9;
-var PbSeArea410: TStr40;
-var ImpoArea9: byte;
-var ImpoArea9View: TStr50;
-var PbSeArea353: TStr40;
-var PbSeArea411: TStr40;
-var PbSeArea412: TStr40;
-var PbSeArea413: TStr40;
-var PbSeArea414: TStr40;
-var PbSeArea415: TStr40;
-var UserArea76: char;
-var UserArea28: char;
-var StdOutput: text;
-var EngArea8: pointer;
-var CompArea5: TCallBack;
-var CompArea4: TCallBack2;
-var InfoArea4: char;
-var ModeArea6: longint;
-var PortResult: word;
-var SetuArea17: char;
-var FaxRArea7: pointer;
-var FaxRArea22: TStr16;
-var PbFiArea2Ch: char;
-var PbSeArea6: byte;
-var PbFiArea2View: TCharArray2;
-var UserArea43View: TItems10;
-var ImpoArea4View2: TItems11;
-var UserArea26: char;
-var UserArea27: char;
-var UserArea10: char;
-var DialArea4: char;
-var ModeArea3: char;
-var UserArea41View: TItems12;
-var WinPArea18: boolean;
-var ScreenRows: char;
-var ModeArea37: char;
-var ScreenCols: char;
-var KeysArea29: longint;
-var PbSeArea13: TStr3;
-var FidoArea15: TStr5;
-var StarArea40: TStr5;
-var CallArea2: word;
-var CallArea3: word;
-var PhonArea: word;
-var PhonArea2: byte;
-var UserArea75: word;
-var PbFiArea19: word;
-var PbFiArea20: word;
-var KeysArea31: word;
-var UserArea75View: TByteArray6;
-var KeysArea23: word;
-var PbSeArea14: word;
-var PbSeArea7: word;
-var UserArea33: byte;
-var UserArea34: boolean;
-var WindArea: byte;
-var EngArea51: word;
-var TaskArea: shortint;
-var UserArea35: byte;
-var UserArea36: TStr25;
-var DialArea25: word;
-var PbSeArea19: word;
-var DialArea29: word;
-var PbSeArea15: TStr20;
-var PbSeArea16: TStr20;
-var PbSeArea17: TStr20;
-var PbSeArea18: TStr20;
-var ProtArea21: char;
-var UserArea41: byte;
-var DialArea37: byte;
-var FileArea40: boolean;
-var FileArea19: char;
-var ExtPArea26: byte;
-var WinPArea8: byte;
-var PbSeArea56: byte;
-var StarArea8: char;
-var CnstArea42View: TWordArray2;
-var CnstArea43View: TCharArray2;
-var CnstArea44View: TByteArray2;
-var StarArea25: boolean;
-var CentreCol: byte;
-var PbSeArea20: word;
-var PbSeArea: word;
-var PbSeArea23: word;
-var PbSeArea2: word;
-var PbSeArea21: byte;
-var PbSeArea3: byte;
-var PbSeArea22: byte;
-var PbSeArea4: byte;
-var SetuArea19: byte;
-var UserArea44: longint;
-var SwapMode: byte;
-var SetuArea21: boolean;
-var PbSeArea12: boolean;
-var SetuArea22: byte;
-var SetuArea23: TStr20;
-var SetuArea24: longint;
-var FileArea29: char;
-var SetuArea25: char;
-var SetuArea26: byte;
-var SetuArea27: word;
-var ScrArea19: TStr1;
-var CpuPArea13: byte;
-var PbSeArea9: char;
-var PbSeArea58: TStr1;
-var CpuPArea12: byte;
-var PbSeArea8: char;
-var DialArea38: TStr1;
-var CpuPArea14: byte;
-var PbSeArea10: char;
-var ProtArea20: TStr1;
-var CpuPArea15: byte;
-var PbSeArea11: char;
-var CallArea16: char;
-var ScrArea20: longint;
-var PbSeArea59: longint;
-var SetuArea35: byte;
-var SetuArea36: byte;
-var SetuArea37: byte;
-var SetuArea38: byte;
-var PbSeArea60: TStr4;
-var PbSeArea61: TStr60;
-var PbSeArea62: TStr4;
-var PbSeArea63: TStr60;
-var PbSeArea64: TStr4;
-var PbSeArea65: TStr60;
-var PbSeArea66: TStr4;
-var PbSeArea67: TStr60;
-var PbSeArea68: TStr4;
-var PbSeArea69: TStr60;
-var PbSeArea70: TStr4;
-var PbSeArea71: TStr60;
-var PbSeArea72: TStr4;
-var PbSeArea73: TStr60;
-var PbSeArea74: TStr4;
-var PbSeArea75: TStr60;
-var PbSeArea76: TStr4;
-var PbSeArea77: TStr60;
-var PbSeArea78: TStr4;
-var PbSeArea79: TStr60;
-var PbSeArea80: TStr60;
-var PbSeArea81: TStr60;
-var PbSeArea84: TStr12;
-var CnstArea24View: TItems13;
-var ImpoArea5: TStr50;
-var PbSeArea85: TStr50;
-var PbSeArea86: TStr50;
-var PbSeArea87: TStr50;
-var PbSeArea88: TStr50;
-var PbSeArea89: TStr12;
-var PbSeArea90: TStr50;
-var PbSeArea91: TStr50;
-var CnstArea12View: TItems14;
-var PbSeArea92: TStr15;
-var PbSeArea97: TStr15;
-var PbSeArea98: TStr15;
-var PbSeArea99: TStr15;
-var PbSeArea100: TStr15;
-var PbSeArea101: TStr15;
-var PbSeArea103: TStr35;
-var PbSeArea102: TStr15;
-var PbSeArea105: TStr35;
-var PbSeArea104: TStr15;
-var PbSeArea106: TStr35;
-var PbSeArea106View: TItems14;
-var PbSeArea107: TStr15;
-var PbSeArea108: TStr15;
-var PbSeArea109: TStr35;
-var PbSeArea110: byte;
-var DialArea41: TStr30;
-var PbSeArea111: TStr20;
-var PbSeArea112: TStr20;
-var PbSeArea113: TStr20;
-var PbSeArea114: TStr20;
-var PbSeArea115: TStr20;
-var PbSeArea116: TStr20;
-var ModeArea42: byte;
-var ModeArea43: TStr30;
-var ModeArea44: TStr20;
-var ModeArea45: TStr20;
-var DialArea42: TStr30;
-var DialArea43: longint;
-var DialArea44: word;
-var ModeArea46: TStr20;
-var ModeArea47: TStr15;
-var ModeArea48: TStr15;
-var ModeArea49: char;
-var PbSeArea408: byte;
-var DosStatus: integer;
-var CnstArea23View: TItems15;
-var PbSeArea117: TStr46;
-var PbSeArea118: TStr46;
-var PbSeArea120: TStr46;
-var PbSeArea122: TStr46;
-var CnstArea45View: TItems16;
-var PbSeArea119: TStr12;
-var PbSeArea121: TStr12;
-var PbSeArea123: TStr12;
-var PbSeArea124: TStr12;
-var PbSeArea125: TStr12;
-var PbSeArea126: TStr12;
-var PbSeArea127: TStr12;
-var PbSeArea128: TStr12;
-var PbSeArea129: TStr12;
-var PbSeArea130: TStr12;
-var SetuArea88: TStr46;
-var ScriArea6: TStr46;
-var SetuArea90: TStr46;
-var SetuArea91: TStr46;
-var SetuArea107: TStr8;
-var DialArea45: TStr46;
-var SetuArea93: TStr46;
-var SetuArea94: TStr46;
-var PbFiArea18: text;
-var FileArea51: string;
-var SetuArea95: TStr46;
-var SetuArea103: TStr12;
-var ProtArea24: byte;
-var ProtArea23: char;
-var ProtArea25: byte;
-var ProtArea32: byte;
-var ProtArea33: byte;
-var ProtArea35: byte;
-var ProtArea38: TStr10;
-var ProtArea39: byte;
-var ProtArea40: byte;
-var ProtArea41: byte;
-var ProtArea41View: TItems17;
-var PbSeArea132: byte;
-var PbSeArea133: byte;
-var PbSeArea134: byte;
-var PbSeArea135: byte;
-var PbSeArea136: byte;
-var PbSeArea137: byte;
-var PbSeArea138: byte;
-var PbSeArea139: byte;
-var PbSeArea140: byte;
-var PbSeArea141: byte;
-var CnstArea15View: TItems18;
-var CnstArea36View: TItems19;
-var CnstArea46View: TItems19;
-var CnstArea47View: TItems19;
-var PbSeArea142: TStr20;
-var PbSeArea143: TStr40;
-var PbSeArea144: TStr50;
-var PbSeArea147: TStr60;
-var PbSeArea146: TStr60;
-var PbSeArea145: byte;
-var PbSeArea148: TStr20;
-var PbSeArea149: TStr20;
-var PbSeArea150: TStr40;
-var PbSeArea151: TStr50;
-var PbSeArea154: TStr60;
-var PbSeArea153: TStr60;
-var PbSeArea152: byte;
-var PbSeArea155: TStr20;
-var PbSeArea156: TStr20;
-var PbSeArea157: TStr40;
-var PbSeArea158: TStr50;
-var PbSeArea161: TStr60;
-var PbSeArea160: TStr60;
-var PbSeArea159: byte;
-var PbSeArea162: TStr20;
-var PbSeArea163: TStr20;
-var PbSeArea164: TStr40;
-var PbSeArea165: TStr50;
-var PbSeArea168: TStr60;
-var PbSeArea167: TStr60;
-var PbSeArea166: byte;
-var PbSeArea169: TStr20;
-var PbSeArea170: TStr20;
-var PbSeArea171: TStr40;
-var PbSeArea172: TStr50;
-var PbSeArea175: TStr60;
-var PbSeArea174: TStr60;
-var PbSeArea173: byte;
-var PbSeArea176: TStr20;
-var PbSeArea177: TStr40;
-var PbSeArea178: TStr50;
-var PbSeArea181: TStr60;
-var PbSeArea180: TStr60;
-var PbSeArea179: byte;
-var PbSeArea182: TStr20;
-var PbSeArea183: TStr20;
-var PbSeArea184: TStr40;
-var PbSeArea185: TStr50;
-var PbSeArea188: TStr60;
-var PbSeArea187: TStr60;
-var PbSeArea186: byte;
-var PbSeArea189: TStr20;
-var PbSeArea190: TStr20;
-var PbSeArea191: TStr40;
-var PbSeArea192: TStr50;
-var PbSeArea195: TStr60;
-var PbSeArea194: TStr60;
-var PbSeArea193: byte;
-var PbSeArea196: TStr20;
-var PbSeArea197: TStr40;
-var PbSeArea198: TStr50;
-var PbSeArea201: TStr60;
-var PbSeArea200: TStr60;
-var PbSeArea199: byte;
-var PbSeArea202: TStr20;
-var PbSeArea203: TStr20;
-var PbSeArea204: TStr40;
-var PbSeArea205: TStr50;
-var PbSeArea208: TStr60;
-var PbSeArea207: TStr60;
-var PbSeArea206: byte;
-var PbSeArea209: TStr20;
-var PbSeArea210: TStr40;
-var PbSeArea211: TStr50;
-var PbSeArea214: TStr60;
-var PbSeArea213: TStr60;
-var PbSeArea212: byte;
-var PbSeArea215: TStr20;
-var PbSeArea216: TStr40;
-var PbSeArea217: TStr50;
-var PbSeArea219: byte;
-var PbSeArea218: byte;
-var PbSeArea222: TStr60;
-var PbSeArea221: TStr60;
-var PbSeArea220: byte;
-var PbSeArea223: TStr20;
-var ProtArea42: byte;
-var ProtArea43: byte;
-var HostArea30: TStr57;
-var HostArea33: TStr24;
-var HostArea28: byte;
-var HostArea29: TStr46;
-var HostArea32: TStr46;
-var HostArea31: TStr46;
-var HostArea34: byte;
-var HostArea35: byte;
-var HostArea36: byte;
-var HostArea41: TStr50;
-var HostArea103: byte;
-var HostArea42: byte;
-var HostArea43: char;
-var HostArea44: word;
-var HostArea99: TStr8;
-var CnstArea48View: TItems20;
-var PbSeArea302: TStr8;
-var PbSeArea303: TStr44;
-var PbSeArea304: TStr8;
-var PbSeArea305: TStr44;
-var PbSeArea306: TStr8;
-var PbSeArea307: TStr44;
-var HostArea61: byte;
-var HostArea63: byte;
-var HostArea83: char;
-var HostArea84: word;
-var HostArea85: byte;
-var HostArea86: byte;
-var HostArea87: byte;
-var HostArea88: TStr57;
-var HostArea96: TStr20;
-var HostArea97: byte;
-var HostArea98: TStr20;
-var HostArea95: TStr16;
-var UserArea45: byte;
-var UserArea46: byte;
-var PbSeArea308: TStr40;
-var PbSeArea309: TStr40;
-var PbSeArea310: TStr40;
-var PbSeArea311: TStr40;
-var PbSeArea312: TStr40;
-var PbSeArea313: TStr40;
-var PbSeArea314: TStr40;
-var PbSeArea315: TStr40;
-var PbSeArea316: TStr40;
-var PbSeArea317: TStr40;
-var PbSeArea318: TStr40;
-var PbSeArea321: TStr40;
-var PbSeArea319: TStr40;
-var PbSeArea320: TStr40;
-var PbSeArea322: TStr40;
-var PbSeArea323: TStr40;
-var PbSeArea338: TStr40;
-var PbSeArea324: TStr40;
-var PbSeArea339: TStr40;
-var PbSeArea325: TStr40;
-var PbSeArea340: TStr40;
-var PbSeArea326: TStr40;
-var PbSeArea341: TStr40;
-var PbSeArea327: TStr40;
-var PbSeArea342: TStr40;
-var PbSeArea328: TStr40;
-var PbSeArea343: TStr40;
-var PbSeArea329: TStr40;
-var PbSeArea344: TStr40;
-var PbSeArea330: TStr40;
-var PbSeArea345: TStr40;
-var PbSeArea331: TStr40;
-var PbSeArea346: TStr40;
-var PbSeArea332: TStr40;
-var PbSeArea347: TStr40;
-var PbSeArea333: TStr40;
-var PbSeArea348: TStr40;
-var PbSeArea334: TStr40;
-var PbSeArea349: TStr40;
-var PbSeArea335: TStr40;
-var PbSeArea350: TStr40;
-var PbSeArea336: TStr40;
-var PbSeArea351: TStr40;
-var PbSeArea337: TStr40;
-var PbSeArea352: TStr40;
-var IemsArea13: char;
-var SessArea18: boolean;
-var UserArea47: byte;
-var HostArea51: TStr30;
-var PbSeArea354: byte;
-var PbSeArea358: longint;
-var PbSeArea359: word;
-var PbSeArea360: TStr50;
-var PbSeArea361: TStr24;
-var PbSeArea363: TStr50;
-var PbSeArea364: TStr24;
-var PbSeArea366: TStr50;
-var PbSeArea367: TStr24;
-var CnstArea32View: TItems21;
-var PbSeArea362: byte;
-var PbSeArea365: byte;
-var PbSeArea373: byte;
-var PbSeArea374: TStr12;
-var UserArea49: TStr12;
-var UserArea50: TStr12;
-var FaxCArea22: byte;
-var FidoArea35: byte;
-var UserArea51: byte;
-var UserArea52: byte;
-var CallArea17: TStr5;
-var CpuPArea11: TStr4;
-var PbSeArea375: byte;
-var CpuPArea19: byte;
-var UserArea54: TStr5;
-var UserArea55: longint;
-var UserArea58: byte;
-var PbSeArea376: longint;
-var PbSeArea377: word;
-var UserArea56: longint;
-var XferArea8: TStr60;
-var SetuArea109: TStr29;
-var SetuArea110: TStr29;
-var ScrArea22: TStr60;
-var CnstArea49View: TItems22;
-var PbSeArea378: TStr16;
-var PbSeArea379: TStr25;
-var FidoArea37: byte;
-var HostArea58: byte;
-var EmsiArea2: byte;
-var HostArea59: byte;
-var HostArea50: TStr45;
-var NodeArea13: TStr45;
-var PbSeArea380: TStr45;
-var ImpoArea11: TStr45;
-var PbSeArea381: byte;
-var PbSeArea382: TStr45;
-var NodeArea12: word;
-var PbSeArea383: TStr45;
-var HostArea52: TStr12;
-var PbSeArea387: TStr6;
-var PbSeArea388: TStr6;
-var PbSeArea389: TStr6;
-var PbSeArea390: TStr6;
-var PbSeArea391: TStr6;
-var PbSeArea392: TStr6;
-var PbSeArea393: TStr6;
-var PbSeArea394: TStr6;
-var PbSeArea395: TStr6;
-var PbSeArea396: TStr6;
-var PbSeArea397: TStr6;
-var PbSeArea398: TStr6;
-var PbSeArea399: TStr6;
-var PbSeArea400: TStr6;
-var CnstArea50View: TItems23;
-var CnstArea51View: TItems24;
-var CnstArea52View: TItems24;
-var HostArea53: boolean;
-var FidoArea38: byte;
-var HostArea54: TStr46;
-var HostArea55: TStr46;
-var HostArea56: TStr46;
-var FidoArea39: TStr40;
-var FileArea36: TStr40;
-var PbFiArea4: TStr46;
-var PbFiArea5: byte;
-var PbFiArea6: byte;
-var PbFiArea7: byte;
-var PbFiArea8: byte;
-var PbFiArea9: byte;
-var PbFiArea10: byte;
-var PbFiArea11: byte;
-var PbFiArea12: byte;
-var PbFiArea13: byte;
-var PbFiArea14: byte;
-var FaxVArea2: byte;
-var FaxVArea4: byte;
-var FaxVArea5: longint;
-var FaxVArea8: byte;
-var FaxVArea16: byte;
-var FaxRArea24: byte;
-var FaxVArea15: word;
-var FaxDArea8: word;
-var FaxRArea23: byte;
-var FaxVArea9: word;
-var FaxVArea12: byte;
-var FaxVArea13: word;
-var FaxVArea11: byte;
-var StarArea12: byte;
-var FaxVArea10: TStr76;
-var FaxRArea31: TStr40;
-var FaxCArea28: TStr46;
-var FaxRArea26: TStr46;
-var FaxVArea18: TStr46;
-var FaxVArea20: TStr30;
-var PbSeArea5: word;
-var PbSeArea401: TStr12;
-var PbSeArea402: byte;
-var FaxVArea19: TStr12;
-var FaxRArea27: TStr12;
-var FaxRArea28: TStr8;
-var FaxCArea24: TStr12;
-var FaxCArea25: TStr12;
-var FaxCArea26: TStr12;
-var FaxCArea27: word;
-var FaxRArea29: byte;
-var FaxRArea30: TStr46;
-var FaxRArea32: byte;
-var FaxRArea33: boolean;
-var FaxRArea34: boolean;
-var FaxRArea35: byte;
-var PbSeArea403: byte;
-var PbSeArea404: TStr8;
-var PbSeArea405: TStr40;
-var PbSeArea407: byte;
-var ScrArea28: byte;
-var FileArea37: char;
-var FileArea38: char;
-var FileArea39: boolean;
-var ShellDirectory: TStr60;
-var FileArea43: TStr60;
-var FileArea45: longint;
-var FileArea47: boolean;
-var ZoneArea: integer;
-var ZoneArea3: integer;
-var UserArea48: word;
-var FileArea33: TStr46;
-var HostArea71: byte;
-var HostArea72: TStr12;
-var DgroArea262: byte;
-var ZmodArea9: boolean;
-var StarArea29: byte;
-var OpCrArea12: byte;
-var EngArea4: boolean;
-var UserArea31: boolean;
-var DgroArea252: byte;
-var SetuArea89: TStr46;
-var SetuArea102: TStr20;
-var PbSeArea131: TStr46;
-var StarArea49: TStr128;
-var SetuArea89Value: byte;
-var SetuArea102Value: byte;
-var PbFiArea: word;
-var CnstArea53View: TItems23;
-var PbFiAreaValue: byte;
-var PortArea: byte;
-var EngArea24: char;
-var FileArea46: word;
-var PbSeArea406: TStr35;
-var PbSeArea368: byte;
-var PbSeArea368View: TStr50;
-var PbSeArea417: TStr79;
-var NodeArea17: byte;
-var NodeArea17View: TStr79;
-var PbSeArea370: TStr24;
-var PbSeArea418: TStr79;
-var FidoArea44: byte;
-var PbSeArea355: longint;
-var PbSeArea356: longint;
-var PbSeArea371: TStr50;
-var FidoArea44View: TStr79;
-var PbSeArea372: TStr24;
-var NodeArea12View: TByteArray8;
-var PbSeArea419: TStr79;
-var CnstArea54View: TItems25;
-var FidoArea42: text;
-var FidoArea46: TByteArray8;
-var FidoArea49: word;
-var PbSeArea369: byte;
-var FidoArea48: word;
-var FidoArea47: word;
-var FidoArea46Word: word;
-var MenuArea: boolean;
-var PbFiArea18View: TFields23;
-var FidoArea42View: TFields23;
-var UserArea6: byte;
-var PbSeArea357: TStr24;
-var PbSeArea357Value: byte;
-var KeysArea37: TStr30;
-var StarArea46: TFields23;
+var PbSeArea57: word;  { imported word in PBSERV }
+var PbSeArea384: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea57Value: byte;  { imported byte in PBSERV }
+var PbSeArea385: TStr12;  { imported TStr12 in PBSERV }
+var FidoArea18: boolean;  { imported boolean in PBSERV }
+var UserArea12: word;  { imported word in PBSERV }
+var UserArea12Ch: char;  { imported char in PBSERV }
+var PbSeArea93: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea94: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea95: TStr15;  { imported TStr15 in PBSERV }
+var PbFiArea2: string;  { imported string in PBSERV }
+var LastKey: word;  { imported word in PBSERV }
+var SetuArea: TCharSet;  { imported TCharSet in PBSERV }
+var PbSeArea96: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea386: TStr25;  { imported TStr25 in PBSERV }
+var SetuArea40: byte;  { imported byte in PBSERV }
+var SetuArea41: byte;  { imported byte in PBSERV }
+var ExtPArea38: byte;  { imported byte in PBSERV }
+var EngArea52: boolean;  { imported boolean in PBSERV }
+var SetuArea42: byte;  { imported byte in PBSERV }
+var SetuArea43: byte;  { imported byte in PBSERV }
+var SetuArea44: byte;  { imported byte in PBSERV }
+var SetuArea45: byte;  { imported byte in PBSERV }
+var SetuArea46: byte;  { imported byte in PBSERV }
+var StarArea44: byte;  { imported byte in PBSERV }
+var SetuArea47: byte;  { imported byte in PBSERV }
+var SetuArea48: byte;  { imported byte in PBSERV }
+var SetuArea49: byte;  { imported byte in PBSERV }
+var SetuArea50: byte;  { imported byte in PBSERV }
+var SetuArea51: byte;  { imported byte in PBSERV }
+var DialArea39: byte;  { imported byte in PBSERV }
+var SetuArea52: byte;  { imported byte in PBSERV }
+var SetuArea53: byte;  { imported byte in PBSERV }
+var DialArea40: byte;  { imported byte in PBSERV }
+var SetuArea54: byte;  { imported byte in PBSERV }
+var SetuArea55: byte;  { imported byte in PBSERV }
+var SetuArea56: byte;  { imported byte in PBSERV }
+var SetuArea57: byte;  { imported byte in PBSERV }
+var StarArea45: byte;  { imported byte in PBSERV }
+var SetuArea58: byte;  { imported byte in PBSERV }
+var SetuArea59: byte;  { imported byte in PBSERV }
+var SetuArea60: byte;  { imported byte in PBSERV }
+var SetuArea61: byte;  { imported byte in PBSERV }
+var SetuArea62: byte;  { imported byte in PBSERV }
+var SetuArea63: byte;  { imported byte in PBSERV }
+var SetuArea64: boolean;  { imported boolean in PBSERV }
+var SetuArea65: boolean;  { imported boolean in PBSERV }
+var SetuArea66: byte;  { imported byte in PBSERV }
+var SetuArea67: byte;  { imported byte in PBSERV }
+var EngArea53: byte;  { imported byte in PBSERV }
+var SetuArea68: byte;  { imported byte in PBSERV }
+var SetuArea69: byte;  { imported byte in PBSERV }
+var PbSeArea82: byte;  { imported byte in PBSERV }
+var SetuArea70: byte;  { imported byte in PBSERV }
+var SetuArea71: byte;  { imported byte in PBSERV }
+var SetuArea72: byte;  { imported byte in PBSERV }
+var SetuArea73: byte;  { imported byte in PBSERV }
+var SetuArea74: boolean;  { imported boolean in PBSERV }
+var SetuArea75: boolean;  { imported boolean in PBSERV }
+var SetuArea76: boolean;  { imported boolean in PBSERV }
+var SetuArea77: byte;  { imported byte in PBSERV }
+var SetuArea78: byte;  { imported byte in PBSERV }
+var SetuArea79: boolean;  { imported boolean in PBSERV }
+var ScrArea5: integer;  { imported integer in PBSERV }
+var SetuArea80: byte;  { imported byte in PBSERV }
+var FidoArea33: byte;  { imported byte in PBSERV }
+var SetuArea81: byte;  { imported byte in PBSERV }
+var SetuArea82: byte;  { imported byte in PBSERV }
+var SetuArea83: byte;  { imported byte in PBSERV }
+var FileArea30: byte;  { imported byte in PBSERV }
+var PbSeArea83: boolean;  { imported boolean in PBSERV }
+var SetuArea84: byte;  { imported byte in PBSERV }
+var SetuArea85: byte;  { imported byte in PBSERV }
+var IemsArea12: byte;  { imported byte in PBSERV }
+var SetuArea86: byte;  { imported byte in PBSERV }
+var ImpoArea4: char;  { imported char in PBSERV }
+var CallArea4: word;  { imported word in PBSERV }
+var CnstArea39View: TItems;  { imported TItems in PBSERV }
+var CnstAreaView: TItems2;  { imported TItems2 in PBSERV }
+var CnstArea5View: TItems3;  { imported TItems3 in PBSERV }
+var CallArea4Ch: char;  { imported char in PBSERV }
+var PbSeArea24: byte;  { imported byte in PBSERV }
+var PbSeArea25: byte;  { imported byte in PBSERV }
+var PbSeArea26: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea27: longint;  { imported longint in PBSERV }
+var PbSeArea28: longint;  { imported longint in PBSERV }
+var PbSeArea29: byte;  { imported byte in PBSERV }
+var PbSeArea30: byte;  { imported byte in PBSERV }
+var PbSeArea31: byte;  { imported byte in PBSERV }
+var PbSeArea32: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea33: longint;  { imported longint in PBSERV }
+var PbSeArea35: longint;  { imported longint in PBSERV }
+var PbSeArea36: byte;  { imported byte in PBSERV }
+var PbSeArea34: byte;  { imported byte in PBSERV }
+var PbSeArea37: byte;  { imported byte in PBSERV }
+var PbSeArea38: byte;  { imported byte in PBSERV }
+var PbSeArea39: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea40: longint;  { imported longint in PBSERV }
+var PbSeArea41: longint;  { imported longint in PBSERV }
+var PbSeArea42: byte;  { imported byte in PBSERV }
+var PbSeArea43: byte;  { imported byte in PBSERV }
+var PbSeArea44: char;  { imported char in PBSERV }
+var PbSeArea45: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea47: longint;  { imported longint in PBSERV }
+var PbSeArea46: longint;  { imported longint in PBSERV }
+var PbSeArea49: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea48: char;  { imported char in PBSERV }
+var PbSeArea50: longint;  { imported longint in PBSERV }
+var PbSeArea52: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea51: char;  { imported char in PBSERV }
+var PbSeArea53: longint;  { imported longint in PBSERV }
+var ImpoArea4View: TItems4;  { imported TItems4 in PBSERV }
+var PbSeArea54: byte;  { imported byte in PBSERV }
+var PbSeArea55: byte;  { imported byte in PBSERV }
+var ProtArea44: byte;  { imported byte in PBSERV }
+var PbSeArea224: byte;  { imported byte in PBSERV }
+var ModeArea51: char;  { imported char in PBSERV }
+var CnstArea9View: TItems5;  { imported TItems5 in PBSERV }
+var HostArea62View: TItems6;  { imported TItems6 in PBSERV }
+var PbSeArea225: byte;  { imported byte in PBSERV }
+var PbSeArea226: byte;  { imported byte in PBSERV }
+var PbSeArea227: byte;  { imported byte in PBSERV }
+var PbSeArea228: byte;  { imported byte in PBSERV }
+var CnstArea40View: TItems7;  { imported TItems7 in PBSERV }
+var CnstArea41View: TItems8;  { imported TItems8 in PBSERV }
+var PbSeArea229: byte;  { imported byte in PBSERV }
+var PbSeArea230: byte;  { imported byte in PBSERV }
+var PbSeArea231: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea233: byte;  { imported byte in PBSERV }
+var PbSeArea236: byte;  { imported byte in PBSERV }
+var PbSeArea234: byte;  { imported byte in PBSERV }
+var PbSeArea235: byte;  { imported byte in PBSERV }
+var PbSeArea232: byte;  { imported byte in PBSERV }
+var PbSeArea237: byte;  { imported byte in PBSERV }
+var PbSeArea238: byte;  { imported byte in PBSERV }
+var PbSeArea239: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea240: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea241: byte;  { imported byte in PBSERV }
+var PbSeArea242: byte;  { imported byte in PBSERV }
+var PbSeArea243: byte;  { imported byte in PBSERV }
+var PbSeArea244: byte;  { imported byte in PBSERV }
+var PbSeArea245: byte;  { imported byte in PBSERV }
+var PbSeArea246: byte;  { imported byte in PBSERV }
+var PbSeArea247: byte;  { imported byte in PBSERV }
+var PbSeArea248: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea249: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea250: byte;  { imported byte in PBSERV }
+var PbSeArea251: byte;  { imported byte in PBSERV }
+var PbSeArea254: byte;  { imported byte in PBSERV }
+var PbSeArea252: byte;  { imported byte in PBSERV }
+var PbSeArea253: byte;  { imported byte in PBSERV }
+var PbSeArea255: byte;  { imported byte in PBSERV }
+var PbSeArea256: byte;  { imported byte in PBSERV }
+var PbSeArea257: byte;  { imported byte in PBSERV }
+var PbSeArea258: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea259: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea260: byte;  { imported byte in PBSERV }
+var PbSeArea261: byte;  { imported byte in PBSERV }
+var PbSeArea262: byte;  { imported byte in PBSERV }
+var PbSeArea263: byte;  { imported byte in PBSERV }
+var PbSeArea265: byte;  { imported byte in PBSERV }
+var PbSeArea264: byte;  { imported byte in PBSERV }
+var PbSeArea266: byte;  { imported byte in PBSERV }
+var PbSeArea267: byte;  { imported byte in PBSERV }
+var PbSeArea268: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea269: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea270: byte;  { imported byte in PBSERV }
+var PbSeArea271: byte;  { imported byte in PBSERV }
+var PbSeArea275: byte;  { imported byte in PBSERV }
+var PbSeArea272: byte;  { imported byte in PBSERV }
+var PbSeArea273: byte;  { imported byte in PBSERV }
+var PbSeArea276: byte;  { imported byte in PBSERV }
+var PbSeArea274: byte;  { imported byte in PBSERV }
+var PbSeArea277: byte;  { imported byte in PBSERV }
+var PbSeArea278: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea279: byte;  { imported byte in PBSERV }
+var PbSeArea280: byte;  { imported byte in PBSERV }
+var PbSeArea282: byte;  { imported byte in PBSERV }
+var PbSeArea281: byte;  { imported byte in PBSERV }
+var PbSeArea283: byte;  { imported byte in PBSERV }
+var PbSeArea284: byte;  { imported byte in PBSERV }
+var PbSeArea285: byte;  { imported byte in PBSERV }
+var PbSeArea287: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea286: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea289: byte;  { imported byte in PBSERV }
+var PbSeArea288: byte;  { imported byte in PBSERV }
+var PbSeArea290: byte;  { imported byte in PBSERV }
+var PbSeArea291: byte;  { imported byte in PBSERV }
+var PbSeArea292: byte;  { imported byte in PBSERV }
+var PbSeArea293: byte;  { imported byte in PBSERV }
+var PbSeArea295: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea294: TStr10;  { imported TStr10 in PBSERV }
+var PbSeArea297: byte;  { imported byte in PBSERV }
+var PbSeArea299: byte;  { imported byte in PBSERV }
+var PbSeArea296: byte;  { imported byte in PBSERV }
+var PbSeArea298: byte;  { imported byte in PBSERV }
+var PbSeArea300: byte;  { imported byte in PBSERV }
+var PbSeArea301: byte;  { imported byte in PBSERV }
+var CfgArea5: TStr30;  { imported TStr30 in PBSERV }
+var CfgArea2: byte;  { imported byte in PBSERV }
+var CfgArea3: byte;  { imported byte in PBSERV }
+var CfgArea4: TStr30;  { imported TStr30 in PBSERV }
+var PbSeArea416: TFields23;  { imported TFields23 in PBSERV }
+var PhonArea16: TStr46;  { imported TStr46 in PBSERV }
+var PbSeArea409: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea416View: TFields24;  { imported TFields24 in PBSERV }
+var NodeArea8: integer;  { imported integer in PBSERV }
+var SetuArea10: byte;  { imported byte in PBSERV }
+var CnstArea34View: TItems9;  { imported TItems9 in PBSERV }
+var PbSeArea410: TStr40;  { imported TStr40 in PBSERV }
+var ImpoArea9: byte;  { imported byte in PBSERV }
+var ImpoArea9View: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea353: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea411: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea412: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea413: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea414: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea415: TStr40;  { imported TStr40 in PBSERV }
+var UserArea76: char;  { imported char in PBSERV }
+var UserArea28: char;  { imported char in PBSERV }
+var StdOutput: text;  { imported text in PBSERV }
+var EngArea8: pointer;  { imported pointer in PBSERV }
+var CompArea5: TCallBack;  { imported callback for PBSERV }
+var CompArea4: TCallBack2;  { imported callback for PBSERV }
+var InfoArea4: char;  { imported char in PBSERV }
+var ModeArea6: longint;  { imported longint in PBSERV }
+var PortResult: word;  { imported word in PBSERV }
+var SetuArea17: char;  { imported char in PBSERV }
+var FaxRArea7: pointer;  { imported pointer in PBSERV }
+var FaxRArea22: TStr16;  { imported TStr16 in PBSERV }
+var PbFiArea2Ch: char;  { imported char in PBSERV }
+var PbSeArea6: byte;  { imported byte in PBSERV }
+var PbFiArea2View: TCharArray2;  { imported TCharArray2 in PBSERV }
+var UserArea43View: TItems10;  { imported TItems10 in PBSERV }
+var ImpoArea4View2: TItems11;  { imported TItems11 in PBSERV }
+var UserArea26: char;  { imported char in PBSERV }
+var UserArea27: char;  { imported char in PBSERV }
+var UserArea10: char;  { imported char in PBSERV }
+var DialArea4: char;  { imported char in PBSERV }
+var ModeArea3: char;  { imported char in PBSERV }
+var UserArea41View: TItems12;  { imported TItems12 in PBSERV }
+var WinPArea18: boolean;  { imported boolean in PBSERV }
+var ScreenRows: char;  { imported char in PBSERV }
+var ModeArea37: char;  { imported char in PBSERV }
+var ScreenCols: char;  { imported char in PBSERV }
+var KeysArea29: longint;  { imported longint in PBSERV }
+var PbSeArea13: TStr3;  { imported TStr3 in PBSERV }
+var FidoArea15: TStr5;  { imported TStr5 in PBSERV }
+var StarArea40: TStr5;  { imported TStr5 in PBSERV }
+var CallArea2: word;  { imported word in PBSERV }
+var CallArea3: word;  { imported word in PBSERV }
+var PhonArea: word;  { imported word in PBSERV }
+var PhonArea2: byte;  { imported byte in PBSERV }
+var UserArea75: word;  { imported word in PBSERV }
+var PbFiArea19: word;  { imported word in PBSERV }
+var PbFiArea20: word;  { imported word in PBSERV }
+var KeysArea31: word;  { imported word in PBSERV }
+var UserArea75View: TByteArray6;  { imported TByteArray6 in PBSERV }
+var KeysArea23: word;  { imported word in PBSERV }
+var PbSeArea14: word;  { imported word in PBSERV }
+var PbSeArea7: word;  { imported word in PBSERV }
+var UserArea33: byte;  { imported byte in PBSERV }
+var UserArea34: boolean;  { imported boolean in PBSERV }
+var WindArea: byte;  { imported byte in PBSERV }
+var EngArea51: word;  { imported word in PBSERV }
+var TaskArea: shortint;  { imported shortint in PBSERV }
+var UserArea35: byte;  { imported byte in PBSERV }
+var UserArea36: TStr25;  { imported TStr25 in PBSERV }
+var DialArea25: word;  { imported word in PBSERV }
+var PbSeArea19: word;  { imported word in PBSERV }
+var DialArea29: word;  { imported word in PBSERV }
+var PbSeArea15: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea16: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea17: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea18: TStr20;  { imported TStr20 in PBSERV }
+var ProtArea21: char;  { imported char in PBSERV }
+var UserArea41: byte;  { imported byte in PBSERV }
+var DialArea37: byte;  { imported byte in PBSERV }
+var FileArea40: boolean;  { imported boolean in PBSERV }
+var FileArea19: char;  { imported char in PBSERV }
+var ExtPArea26: byte;  { imported byte in PBSERV }
+var WinPArea8: byte;  { imported byte in PBSERV }
+var PbSeArea56: byte;  { imported byte in PBSERV }
+var StarArea8: char;  { imported char in PBSERV }
+var CnstArea42View: TWordArray2;  { imported TWordArray2 in PBSERV }
+var CnstArea43View: TCharArray2;  { imported TCharArray2 in PBSERV }
+var CnstArea44View: TByteArray2;  { imported TByteArray2 in PBSERV }
+var StarArea25: boolean;  { imported boolean in PBSERV }
+var CentreCol: byte;  { imported byte in PBSERV }
+var PbSeArea20: word;  { imported word in PBSERV }
+var PbSeArea: word;  { imported word in PBSERV }
+var PbSeArea23: word;  { imported word in PBSERV }
+var PbSeArea2: word;  { imported word in PBSERV }
+var PbSeArea21: byte;  { imported byte in PBSERV }
+var PbSeArea3: byte;  { imported byte in PBSERV }
+var PbSeArea22: byte;  { imported byte in PBSERV }
+var PbSeArea4: byte;  { imported byte in PBSERV }
+var SetuArea19: byte;  { imported byte in PBSERV }
+var UserArea44: longint;  { imported longint in PBSERV }
+var SwapMode: byte;  { imported byte in PBSERV }
+var SetuArea21: boolean;  { imported boolean in PBSERV }
+var PbSeArea12: boolean;  { imported boolean in PBSERV }
+var SetuArea22: byte;  { imported byte in PBSERV }
+var SetuArea23: TStr20;  { imported TStr20 in PBSERV }
+var SetuArea24: longint;  { imported longint in PBSERV }
+var FileArea29: char;  { imported char in PBSERV }
+var SetuArea25: char;  { imported char in PBSERV }
+var SetuArea26: byte;  { imported byte in PBSERV }
+var SetuArea27: word;  { imported word in PBSERV }
+var ScrArea19: TStr1;  { imported TStr1 in PBSERV }
+var CpuPArea13: byte;  { imported byte in PBSERV }
+var PbSeArea9: char;  { imported char in PBSERV }
+var PbSeArea58: TStr1;  { imported TStr1 in PBSERV }
+var CpuPArea12: byte;  { imported byte in PBSERV }
+var PbSeArea8: char;  { imported char in PBSERV }
+var DialArea38: TStr1;  { imported TStr1 in PBSERV }
+var CpuPArea14: byte;  { imported byte in PBSERV }
+var PbSeArea10: char;  { imported char in PBSERV }
+var ProtArea20: TStr1;  { imported TStr1 in PBSERV }
+var CpuPArea15: byte;  { imported byte in PBSERV }
+var PbSeArea11: char;  { imported char in PBSERV }
+var CallArea16: char;  { imported char in PBSERV }
+var ScrArea20: longint;  { imported longint in PBSERV }
+var PbSeArea59: longint;  { imported longint in PBSERV }
+var SetuArea35: byte;  { imported byte in PBSERV }
+var SetuArea36: byte;  { imported byte in PBSERV }
+var SetuArea37: byte;  { imported byte in PBSERV }
+var SetuArea38: byte;  { imported byte in PBSERV }
+var PbSeArea60: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea61: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea62: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea63: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea64: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea65: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea66: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea67: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea68: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea69: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea70: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea71: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea72: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea73: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea74: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea75: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea76: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea77: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea78: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea79: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea80: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea81: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea84: TStr12;  { imported TStr12 in PBSERV }
+var CnstArea24View: TItems13;  { imported TItems13 in PBSERV }
+var ImpoArea5: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea85: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea86: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea87: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea88: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea89: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea90: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea91: TStr50;  { imported TStr50 in PBSERV }
+var CnstArea12View: TItems14;  { imported TItems14 in PBSERV }
+var PbSeArea92: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea97: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea98: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea99: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea100: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea101: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea103: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea102: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea105: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea104: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea106: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea106View: TItems14;  { imported TItems14 in PBSERV }
+var PbSeArea107: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea108: TStr15;  { imported TStr15 in PBSERV }
+var PbSeArea109: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea110: byte;  { imported byte in PBSERV }
+var DialArea41: TStr30;  { imported TStr30 in PBSERV }
+var PbSeArea111: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea112: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea113: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea114: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea115: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea116: TStr20;  { imported TStr20 in PBSERV }
+var ModeArea42: byte;  { imported byte in PBSERV }
+var ModeArea43: TStr30;  { imported TStr30 in PBSERV }
+var ModeArea44: TStr20;  { imported TStr20 in PBSERV }
+var ModeArea45: TStr20;  { imported TStr20 in PBSERV }
+var DialArea42: TStr30;  { imported TStr30 in PBSERV }
+var DialArea43: longint;  { imported longint in PBSERV }
+var DialArea44: word;  { imported word in PBSERV }
+var ModeArea46: TStr20;  { imported TStr20 in PBSERV }
+var ModeArea47: TStr15;  { imported TStr15 in PBSERV }
+var ModeArea48: TStr15;  { imported TStr15 in PBSERV }
+var ModeArea49: char;  { imported char in PBSERV }
+var PbSeArea408: byte;  { imported byte in PBSERV }
+var DosStatus: integer;  { imported integer in PBSERV }
+var CnstArea23View: TItems15;  { imported TItems15 in PBSERV }
+var PbSeArea117: TStr46;  { imported TStr46 in PBSERV }
+var PbSeArea118: TStr46;  { imported TStr46 in PBSERV }
+var PbSeArea120: TStr46;  { imported TStr46 in PBSERV }
+var PbSeArea122: TStr46;  { imported TStr46 in PBSERV }
+var CnstArea45View: TItems16;  { imported TItems16 in PBSERV }
+var PbSeArea119: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea121: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea123: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea124: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea125: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea126: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea127: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea128: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea129: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea130: TStr12;  { imported TStr12 in PBSERV }
+var SetuArea88: TStr46;  { imported TStr46 in PBSERV }
+var ScriArea6: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea90: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea91: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea107: TStr8;  { imported TStr8 in PBSERV }
+var DialArea45: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea93: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea94: TStr46;  { imported TStr46 in PBSERV }
+var PbFiArea18: text;  { imported text in PBSERV }
+var FileArea51: string;  { imported string in PBSERV }
+var SetuArea95: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea103: TStr12;  { imported TStr12 in PBSERV }
+var ProtArea24: byte;  { imported byte in PBSERV }
+var ProtArea23: char;  { imported char in PBSERV }
+var ProtArea25: byte;  { imported byte in PBSERV }
+var ProtArea32: byte;  { imported byte in PBSERV }
+var ProtArea33: byte;  { imported byte in PBSERV }
+var ProtArea35: byte;  { imported byte in PBSERV }
+var ProtArea38: TStr10;  { imported TStr10 in PBSERV }
+var ProtArea39: byte;  { imported byte in PBSERV }
+var ProtArea40: byte;  { imported byte in PBSERV }
+var ProtArea41: byte;  { imported byte in PBSERV }
+var ProtArea41View: TItems17;  { imported TItems17 in PBSERV }
+var PbSeArea132: byte;  { imported byte in PBSERV }
+var PbSeArea133: byte;  { imported byte in PBSERV }
+var PbSeArea134: byte;  { imported byte in PBSERV }
+var PbSeArea135: byte;  { imported byte in PBSERV }
+var PbSeArea136: byte;  { imported byte in PBSERV }
+var PbSeArea137: byte;  { imported byte in PBSERV }
+var PbSeArea138: byte;  { imported byte in PBSERV }
+var PbSeArea139: byte;  { imported byte in PBSERV }
+var PbSeArea140: byte;  { imported byte in PBSERV }
+var PbSeArea141: byte;  { imported byte in PBSERV }
+var CnstArea15View: TItems18;  { imported TItems18 in PBSERV }
+var CnstArea36View: TItems19;  { imported TItems19 in PBSERV }
+var CnstArea46View: TItems19;  { imported TItems19 in PBSERV }
+var CnstArea47View: TItems19;  { imported TItems19 in PBSERV }
+var PbSeArea142: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea143: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea144: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea147: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea146: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea145: byte;  { imported byte in PBSERV }
+var PbSeArea148: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea149: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea150: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea151: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea154: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea153: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea152: byte;  { imported byte in PBSERV }
+var PbSeArea155: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea156: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea157: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea158: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea161: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea160: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea159: byte;  { imported byte in PBSERV }
+var PbSeArea162: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea163: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea164: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea165: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea168: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea167: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea166: byte;  { imported byte in PBSERV }
+var PbSeArea169: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea170: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea171: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea172: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea175: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea174: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea173: byte;  { imported byte in PBSERV }
+var PbSeArea176: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea177: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea178: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea181: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea180: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea179: byte;  { imported byte in PBSERV }
+var PbSeArea182: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea183: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea184: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea185: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea188: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea187: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea186: byte;  { imported byte in PBSERV }
+var PbSeArea189: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea190: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea191: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea192: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea195: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea194: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea193: byte;  { imported byte in PBSERV }
+var PbSeArea196: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea197: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea198: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea201: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea200: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea199: byte;  { imported byte in PBSERV }
+var PbSeArea202: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea203: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea204: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea205: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea208: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea207: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea206: byte;  { imported byte in PBSERV }
+var PbSeArea209: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea210: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea211: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea214: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea213: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea212: byte;  { imported byte in PBSERV }
+var PbSeArea215: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea216: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea217: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea219: byte;  { imported byte in PBSERV }
+var PbSeArea218: byte;  { imported byte in PBSERV }
+var PbSeArea222: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea221: TStr60;  { imported TStr60 in PBSERV }
+var PbSeArea220: byte;  { imported byte in PBSERV }
+var PbSeArea223: TStr20;  { imported TStr20 in PBSERV }
+var ProtArea42: byte;  { imported byte in PBSERV }
+var ProtArea43: byte;  { imported byte in PBSERV }
+var HostArea30: TStr57;  { imported TStr57 in PBSERV }
+var HostArea33: TStr24;  { imported TStr24 in PBSERV }
+var HostArea28: byte;  { imported byte in PBSERV }
+var HostArea29: TStr46;  { imported TStr46 in PBSERV }
+var HostArea32: TStr46;  { imported TStr46 in PBSERV }
+var HostArea31: TStr46;  { imported TStr46 in PBSERV }
+var HostArea34: byte;  { imported byte in PBSERV }
+var HostArea35: byte;  { imported byte in PBSERV }
+var HostArea36: byte;  { imported byte in PBSERV }
+var HostArea41: TStr50;  { imported TStr50 in PBSERV }
+var HostArea103: byte;  { imported byte in PBSERV }
+var HostArea42: byte;  { imported byte in PBSERV }
+var HostArea43: char;  { imported char in PBSERV }
+var HostArea44: word;  { imported word in PBSERV }
+var HostArea99: TStr8;  { imported TStr8 in PBSERV }
+var CnstArea48View: TItems20;  { imported TItems20 in PBSERV }
+var PbSeArea302: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea303: TStr44;  { imported TStr44 in PBSERV }
+var PbSeArea304: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea305: TStr44;  { imported TStr44 in PBSERV }
+var PbSeArea306: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea307: TStr44;  { imported TStr44 in PBSERV }
+var HostArea61: byte;  { imported byte in PBSERV }
+var HostArea63: byte;  { imported byte in PBSERV }
+var HostArea83: char;  { imported char in PBSERV }
+var HostArea84: word;  { imported word in PBSERV }
+var HostArea85: byte;  { imported byte in PBSERV }
+var HostArea86: byte;  { imported byte in PBSERV }
+var HostArea87: byte;  { imported byte in PBSERV }
+var HostArea88: TStr57;  { imported TStr57 in PBSERV }
+var HostArea96: TStr20;  { imported TStr20 in PBSERV }
+var HostArea97: byte;  { imported byte in PBSERV }
+var HostArea98: TStr20;  { imported TStr20 in PBSERV }
+var HostArea95: TStr16;  { imported TStr16 in PBSERV }
+var UserArea45: byte;  { imported byte in PBSERV }
+var UserArea46: byte;  { imported byte in PBSERV }
+var PbSeArea308: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea309: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea310: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea311: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea312: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea313: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea314: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea315: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea316: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea317: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea318: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea321: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea319: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea320: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea322: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea323: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea338: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea324: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea339: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea325: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea340: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea326: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea341: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea327: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea342: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea328: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea343: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea329: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea344: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea330: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea345: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea331: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea346: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea332: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea347: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea333: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea348: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea334: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea349: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea335: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea350: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea336: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea351: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea337: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea352: TStr40;  { imported TStr40 in PBSERV }
+var IemsArea13: char;  { imported char in PBSERV }
+var SessArea18: boolean;  { imported boolean in PBSERV }
+var UserArea47: byte;  { imported byte in PBSERV }
+var HostArea51: TStr30;  { imported TStr30 in PBSERV }
+var PbSeArea354: byte;  { imported byte in PBSERV }
+var PbSeArea358: longint;  { imported longint in PBSERV }
+var PbSeArea359: word;  { imported word in PBSERV }
+var PbSeArea360: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea361: TStr24;  { imported TStr24 in PBSERV }
+var PbSeArea363: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea364: TStr24;  { imported TStr24 in PBSERV }
+var PbSeArea366: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea367: TStr24;  { imported TStr24 in PBSERV }
+var CnstArea32View: TItems21;  { imported TItems21 in PBSERV }
+var PbSeArea362: byte;  { imported byte in PBSERV }
+var PbSeArea365: byte;  { imported byte in PBSERV }
+var PbSeArea373: byte;  { imported byte in PBSERV }
+var PbSeArea374: TStr12;  { imported TStr12 in PBSERV }
+var UserArea49: TStr12;  { imported TStr12 in PBSERV }
+var UserArea50: TStr12;  { imported TStr12 in PBSERV }
+var FaxCArea22: byte;  { imported byte in PBSERV }
+var FidoArea35: byte;  { imported byte in PBSERV }
+var UserArea51: byte;  { imported byte in PBSERV }
+var UserArea52: byte;  { imported byte in PBSERV }
+var CallArea17: TStr5;  { imported TStr5 in PBSERV }
+var CpuPArea11: TStr4;  { imported TStr4 in PBSERV }
+var PbSeArea375: byte;  { imported byte in PBSERV }
+var CpuPArea19: byte;  { imported byte in PBSERV }
+var UserArea54: TStr5;  { imported TStr5 in PBSERV }
+var UserArea55: longint;  { imported longint in PBSERV }
+var UserArea58: byte;  { imported byte in PBSERV }
+var PbSeArea376: longint;  { imported longint in PBSERV }
+var PbSeArea377: word;  { imported word in PBSERV }
+var UserArea56: longint;  { imported longint in PBSERV }
+var XferArea8: TStr60;  { imported TStr60 in PBSERV }
+var SetuArea109: TStr29;  { imported TStr29 in PBSERV }
+var SetuArea110: TStr29;  { imported TStr29 in PBSERV }
+var ScrArea22: TStr60;  { imported TStr60 in PBSERV }
+var CnstArea49View: TItems22;  { imported TItems22 in PBSERV }
+var PbSeArea378: TStr16;  { imported TStr16 in PBSERV }
+var PbSeArea379: TStr25;  { imported TStr25 in PBSERV }
+var FidoArea37: byte;  { imported byte in PBSERV }
+var HostArea58: byte;  { imported byte in PBSERV }
+var EmsiArea2: byte;  { imported byte in PBSERV }
+var HostArea59: byte;  { imported byte in PBSERV }
+var HostArea50: TStr45;  { imported TStr45 in PBSERV }
+var NodeArea13: TStr45;  { imported TStr45 in PBSERV }
+var PbSeArea380: TStr45;  { imported TStr45 in PBSERV }
+var ImpoArea11: TStr45;  { imported TStr45 in PBSERV }
+var PbSeArea381: byte;  { imported byte in PBSERV }
+var PbSeArea382: TStr45;  { imported TStr45 in PBSERV }
+var NodeArea12: word;  { imported word in PBSERV }
+var PbSeArea383: TStr45;  { imported TStr45 in PBSERV }
+var HostArea52: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea387: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea388: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea389: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea390: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea391: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea392: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea393: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea394: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea395: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea396: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea397: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea398: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea399: TStr6;  { imported TStr6 in PBSERV }
+var PbSeArea400: TStr6;  { imported TStr6 in PBSERV }
+var CnstArea50View: TItems23;  { imported TItems23 in PBSERV }
+var CnstArea51View: TItems24;  { imported TItems24 in PBSERV }
+var CnstArea52View: TItems24;  { imported TItems24 in PBSERV }
+var HostArea53: boolean;  { imported boolean in PBSERV }
+var FidoArea38: byte;  { imported byte in PBSERV }
+var HostArea54: TStr46;  { imported TStr46 in PBSERV }
+var HostArea55: TStr46;  { imported TStr46 in PBSERV }
+var HostArea56: TStr46;  { imported TStr46 in PBSERV }
+var FidoArea39: TStr40;  { imported TStr40 in PBSERV }
+var FileArea36: TStr40;  { imported TStr40 in PBSERV }
+var PbFiArea4: TStr46;  { imported TStr46 in PBSERV }
+var PbFiArea5: byte;  { imported byte in PBSERV }
+var PbFiArea6: byte;  { imported byte in PBSERV }
+var PbFiArea7: byte;  { imported byte in PBSERV }
+var PbFiArea8: byte;  { imported byte in PBSERV }
+var PbFiArea9: byte;  { imported byte in PBSERV }
+var PbFiArea10: byte;  { imported byte in PBSERV }
+var PbFiArea11: byte;  { imported byte in PBSERV }
+var PbFiArea12: byte;  { imported byte in PBSERV }
+var PbFiArea13: byte;  { imported byte in PBSERV }
+var PbFiArea14: byte;  { imported byte in PBSERV }
+var FaxVArea2: byte;  { imported byte in PBSERV }
+var FaxVArea4: byte;  { imported byte in PBSERV }
+var FaxVArea5: longint;  { imported longint in PBSERV }
+var FaxVArea8: byte;  { imported byte in PBSERV }
+var FaxVArea16: byte;  { imported byte in PBSERV }
+var FaxRArea24: byte;  { imported byte in PBSERV }
+var FaxVArea15: word;  { imported word in PBSERV }
+var FaxDArea8: word;  { imported word in PBSERV }
+var FaxRArea23: byte;  { imported byte in PBSERV }
+var FaxVArea9: word;  { imported word in PBSERV }
+var FaxVArea12: byte;  { imported byte in PBSERV }
+var FaxVArea13: word;  { imported word in PBSERV }
+var FaxVArea11: byte;  { imported byte in PBSERV }
+var StarArea12: byte;  { imported byte in PBSERV }
+var FaxVArea10: TStr76;  { imported TStr76 in PBSERV }
+var FaxRArea31: TStr40;  { imported TStr40 in PBSERV }
+var FaxCArea28: TStr46;  { imported TStr46 in PBSERV }
+var FaxRArea26: TStr46;  { imported TStr46 in PBSERV }
+var FaxVArea18: TStr46;  { imported TStr46 in PBSERV }
+var FaxVArea20: TStr30;  { imported TStr30 in PBSERV }
+var PbSeArea5: word;  { imported word in PBSERV }
+var PbSeArea401: TStr12;  { imported TStr12 in PBSERV }
+var PbSeArea402: byte;  { imported byte in PBSERV }
+var FaxVArea19: TStr12;  { imported TStr12 in PBSERV }
+var FaxRArea27: TStr12;  { imported TStr12 in PBSERV }
+var FaxRArea28: TStr8;  { imported TStr8 in PBSERV }
+var FaxCArea24: TStr12;  { imported TStr12 in PBSERV }
+var FaxCArea25: TStr12;  { imported TStr12 in PBSERV }
+var FaxCArea26: TStr12;  { imported TStr12 in PBSERV }
+var FaxCArea27: word;  { imported word in PBSERV }
+var FaxRArea29: byte;  { imported byte in PBSERV }
+var FaxRArea30: TStr46;  { imported TStr46 in PBSERV }
+var FaxRArea32: byte;  { imported byte in PBSERV }
+var FaxRArea33: boolean;  { imported boolean in PBSERV }
+var FaxRArea34: boolean;  { imported boolean in PBSERV }
+var FaxRArea35: byte;  { imported byte in PBSERV }
+var PbSeArea403: byte;  { imported byte in PBSERV }
+var PbSeArea404: TStr8;  { imported TStr8 in PBSERV }
+var PbSeArea405: TStr40;  { imported TStr40 in PBSERV }
+var PbSeArea407: byte;  { imported byte in PBSERV }
+var ScrArea28: byte;  { imported byte in PBSERV }
+var FileArea37: char;  { imported char in PBSERV }
+var FileArea38: char;  { imported char in PBSERV }
+var FileArea39: boolean;  { imported boolean in PBSERV }
+var ShellDirectory: TStr60;  { imported TStr60 in PBSERV }
+var FileArea43: TStr60;  { imported TStr60 in PBSERV }
+var FileArea45: longint;  { imported longint in PBSERV }
+var FileArea47: boolean;  { imported boolean in PBSERV }
+var ZoneArea: integer;  { imported integer in PBSERV }
+var ZoneArea3: integer;  { imported integer in PBSERV }
+var UserArea48: word;  { imported word in PBSERV }
+var FileArea33: TStr46;  { imported TStr46 in PBSERV }
+var HostArea71: byte;  { imported byte in PBSERV }
+var HostArea72: TStr12;  { imported TStr12 in PBSERV }
+var DgroArea262: byte;  { imported byte in PBSERV }
+var ZmodArea9: boolean;  { imported boolean in PBSERV }
+var StarArea29: byte;  { imported byte in PBSERV }
+var OpCrArea12: byte;  { imported byte in PBSERV }
+var EngArea4: boolean;  { imported boolean in PBSERV }
+var UserArea31: boolean;  { imported boolean in PBSERV }
+var DgroArea252: byte;  { imported byte in PBSERV }
+var SetuArea89: TStr46;  { imported TStr46 in PBSERV }
+var SetuArea102: TStr20;  { imported TStr20 in PBSERV }
+var PbSeArea131: TStr46;  { imported TStr46 in PBSERV }
+var StarArea49: TStr128;  { imported TStr128 in PBSERV }
+var SetuArea89Value: byte;  { imported byte in PBSERV }
+var SetuArea102Value: byte;  { imported byte in PBSERV }
+var PbFiArea: word;  { imported word in PBSERV }
+var CnstArea53View: TItems23;  { imported TItems23 in PBSERV }
+var PbFiAreaValue: byte;  { imported byte in PBSERV }
+var PortArea: byte;  { imported byte in PBSERV }
+var EngArea24: char;  { imported char in PBSERV }
+var FileArea46: word;  { imported word in PBSERV }
+var PbSeArea406: TStr35;  { imported TStr35 in PBSERV }
+var PbSeArea368: byte;  { imported byte in PBSERV }
+var PbSeArea368View: TStr50;  { imported TStr50 in PBSERV }
+var PbSeArea417: TStr79;  { imported TStr79 in PBSERV }
+var NodeArea17: byte;  { imported byte in PBSERV }
+var NodeArea17View: TStr79;  { imported TStr79 in PBSERV }
+var PbSeArea370: TStr24;  { imported TStr24 in PBSERV }
+var PbSeArea418: TStr79;  { imported TStr79 in PBSERV }
+var FidoArea44: byte;  { imported byte in PBSERV }
+var PbSeArea355: longint;  { imported longint in PBSERV }
+var PbSeArea356: longint;  { imported longint in PBSERV }
+var PbSeArea371: TStr50;  { imported TStr50 in PBSERV }
+var FidoArea44View: TStr79;  { imported TStr79 in PBSERV }
+var PbSeArea372: TStr24;  { imported TStr24 in PBSERV }
+var NodeArea12View: TByteArray8;  { imported TByteArray8 in PBSERV }
+var PbSeArea419: TStr79;  { imported TStr79 in PBSERV }
+var CnstArea54View: TItems25;  { imported TItems25 in PBSERV }
+var FidoArea42: text;  { imported text in PBSERV }
+var FidoArea46: TByteArray8;  { imported TByteArray8 in PBSERV }
+var FidoArea49: word;  { imported word in PBSERV }
+var PbSeArea369: byte;  { imported byte in PBSERV }
+var FidoArea48: word;  { imported word in PBSERV }
+var FidoArea47: word;  { imported word in PBSERV }
+var FidoArea46Word: word;  { imported word in PBSERV }
+var MenuArea: boolean;  { imported boolean in PBSERV }
+var PbFiArea18View: TFields23;  { imported TFields23 in PBSERV }
+var FidoArea42View: TFields23;  { imported TFields23 in PBSERV }
+var UserArea6: byte;  { imported byte in PBSERV }
+var PbSeArea357: TStr24;  { imported TStr24 in PBSERV }
+var PbSeArea357Value: byte;  { imported byte in PBSERV }
+var KeysArea37: TStr30;  { imported TStr30 in PBSERV }
+var StarArea46: TFields23;  { imported TFields23 in PBSERV }
 function LongStr(Number: longint): string;
 function ConfirmChoice(Arg4: TStr80; Arg5: byte; Arg3: byte): boolean;
 function DialogsGetDialogs24(Arg6: TStr80; Arg7: TStr80; Arg8: TStr80; Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; Arg5:
-  byte; Arg3: byte): char;
+  byte; Arg3: byte): char;  { imported byte in PBSERV }
 function TermKeysGetTermKeys30(var Arg11; Arg12: TStr80; Arg4: byte; Arg3: TCharSet): word;
 procedure SetDialogs;
 function TrimRight(S: string): string;
@@ -970,7 +986,7 @@ function ShowDialogs2(Arg8: TStr80; Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; A
 procedure RunIrqProbe(var Arg5; Arg3: word);
 procedure WinPickUpdateWinPick17;
 procedure OpenWindow(Arg7: byte; Arg14: byte; Arg8: char; Arg13: char; Arg9: char; Arg11: char; Arg10: byte; Arg12: byte;
-    Arg4: char; Arg3: string);
+    Arg4: char; Arg3: string);  { imported char in PBSERV, imported string in PBSERV }
 function RepeatChar(Code: byte; Width: byte): string;
 procedure ProcessWindows(Arg10: byte; Arg12: byte; Arg4: byte; Arg5: byte; Arg3: byte);
 function VideHelpGetVideHelp2(Arg3: word): string;
@@ -1031,191 +1047,282 @@ function DialogsAllocBufferPassword(var Arg4; Arg5: word; Arg3: byte): boolean;
 function GetStrUtil13(Arg4: string; Arg3: pointer): string;
 procedure TermKeysSetWrite(Arg3: byte);
 implementation
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for ConfirmChoice; the defining unit supplies the code. }
 function ConfirmChoice(Arg4: TStr80; Arg5: byte; Arg3: byte): boolean;
 begin end;
+{ Link stub for DialogsGetDialogs24; the defining unit supplies the code. }
 function DialogsGetDialogs24(Arg6: TStr80; Arg7: TStr80; Arg8: TStr80; Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; Arg5:
   byte; Arg3: byte): char;
 begin end;
+{ Link stub for TermKeysGetTermKeys30; the defining unit supplies the code. }
 function TermKeysGetTermKeys30(var Arg11; Arg12: TStr80; Arg4: byte; Arg3: TCharSet): word;
 begin end;
+{ Link stub for SetDialogs; the defining unit supplies the code. }
 procedure SetDialogs;
 begin end;
+{ Link stub for TrimRight; the defining unit supplies the code. }
 function TrimRight(S: string): string;
 begin end;
+{ Link stub for GetKeyTables; the defining unit supplies the code. }
 function GetKeyTables(Arg5: byte; Arg3: byte): string;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg5: byte; Arg3: byte);
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for TermEngUpdateTermEng30; the defining unit supplies the code. }
 procedure TermEngUpdateTermEng30(Arg3: char);
 begin end;
+{ Link stub for ReportTermEngAddress; the defining unit supplies the code. }
 procedure ReportTermEngAddress(Arg3: byte);
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg5: string; Arg3: byte);
 begin end;
+{ Link stub for FaxClassSetStatus7; the defining unit supplies the code. }
 procedure FaxClassSetStatus7(var Arg10; Arg4: TStr20; Arg3: longint);
 begin end;
+{ Link stub for FaxClassCopyText2; the defining unit supplies the code. }
 function FaxClassCopyText2(Arg6: pointer; var Arg7; var Arg8: openstring; var Arg11: openstring; var Arg4: openstring;
   Arg3:
     byte): boolean;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for FaxClassGetFaxClass22; the defining unit supplies the code. }
 function FaxClassGetFaxClass22(Arg13: pointer; var Arg11; var Arg12; var Arg5; Arg3: byte): boolean;
 begin end;
+{ Link stub for FreeFaxClass2; the defining unit supplies the code. }
 procedure FreeFaxClass2(var Arg3);
 begin end;
+{ Link stub for ReportDialogsCarrier2; the defining unit supplies the code. }
 procedure ReportDialogsCarrier2(Arg3: byte);
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for ChangeBaud; the defining unit supplies the code. }
 procedure ChangeBaud(Arg4: pointer; Arg3: longint);
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg3: longint);
 begin end;
+{ Link stub for ModemCfgAllocBufferKey; the defining unit supplies the code. }
 procedure ModemCfgAllocBufferKey;
 begin end;
+{ Link stub for RunTermEng7; the defining unit supplies the code. }
 procedure RunTermEng7;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg5: string; Arg3: byte);
 begin end;
+{ Link stub for ShowDialogs2; the defining unit supplies the code. }
 function ShowDialogs2(Arg8: TStr80; Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; Arg5: byte; Arg3: byte): char;
 begin end;
+{ Link stub for RunIrqProbe; the defining unit supplies the code. }
 procedure RunIrqProbe(var Arg5; Arg3: word);
 begin end;
+{ Link stub for WinPickUpdateWinPick17; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick17;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg7: byte; Arg14: byte; Arg8: char; Arg13: char; Arg9: char; Arg11: char; Arg10: byte; Arg12: byte;
     Arg4: char; Arg3: string);
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg10: byte; Arg12: byte; Arg4: byte; Arg5: byte; Arg3: byte);
 begin end;
+{ Link stub for VideHelpGetVideHelp2; the defining unit supplies the code. }
 function VideHelpGetVideHelp2(Arg3: word): string;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for WinPickUpdateWinPick18; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick18;
 begin end;
+{ Link stub for StartupReadKeyError; the defining unit supplies the code. }
 procedure StartupReadKeyError;
 begin end;
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg9; var Arg10; var Arg4; var Arg3);
 begin end;
+{ Link stub for DateToDays; the defining unit supplies the code. }
 function DateToDays(Arg3: TByteArray6): word;
 begin end;
+{ Link stub for ProtoMsgUpdateProtoMsg28; the defining unit supplies the code. }
 procedure ProtoMsgUpdateProtoMsg28(Arg3: byte);
 begin end;
+{ Link stub for WindowsUpdateWindows47; the defining unit supplies the code. }
 procedure WindowsUpdateWindows47(Arg3: word);
 begin end;
+{ Link stub for ShowDialogs5; the defining unit supplies the code. }
 function ShowDialogs5(Arg7: TStr80; Arg8: TStr80; Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; Arg5: byte; Arg3: byte):
   char;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv17; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv17;
 begin end;
+{ Link stub for UpdateOpCrt10; the defining unit supplies the code. }
 procedure UpdateOpCrt10;
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys20; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys20(Arg4: string; Arg5: word; Arg3: byte);
 begin end;
+{ Link stub for WinPickUpdateWinPick20; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick20;
 begin end;
+{ Link stub for GetCountry4; the defining unit supplies the code. }
 function GetCountry4(Arg3: word): byte;
 begin end;
+{ Link stub for GetCountry9; the defining unit supplies the code. }
 function GetCountry9(Arg3: word): string;
 begin end;
+{ Link stub for PositionWindows2; the defining unit supplies the code. }
 procedure PositionWindows2;
 begin end;
+{ Link stub for RunDialogs2; the defining unit supplies the code. }
 procedure RunDialogs2;
 begin end;
+{ Link stub for RunWindows3; the defining unit supplies the code. }
 procedure RunWindows3;
 begin end;
+{ Link stub for ProtoMsgUpdateProtoMsg27; the defining unit supplies the code. }
 procedure ProtoMsgUpdateProtoMsg27(Arg3: byte);
 begin end;
+{ Link stub for ShowDialogs; the defining unit supplies the code. }
 function ShowDialogs(Arg9: TStr80; Arg10: TStr80; Arg4: TStr80; Arg5: byte; Arg3: byte): byte;
 begin end;
+{ Link stub for GetXmsDrv; the defining unit supplies the code. }
 function GetXmsDrv: boolean;
 begin end;
+{ Link stub for DetectEms; the defining unit supplies the code. }
 function DetectEms: boolean;
 begin end;
+{ Link stub for GetCountry6; the defining unit supplies the code. }
 function GetCountry6(Arg3: word): string;
 begin end;
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg12: string; Arg4: word; var Arg3);
 begin end;
+{ Link stub for FindNext; the defining unit supplies the code. }
 procedure FindNext(var Arg3);
 begin end;
+{ Link stub for GetDialogs; the defining unit supplies the code. }
 function GetDialogs: TStr30;
 begin end;
+{ Link stub for GetCountry5; the defining unit supplies the code. }
 function GetCountry5(Arg3: word): string;
 begin end;
+{ Link stub for GetCountry7; the defining unit supplies the code. }
 function GetCountry7(Arg3: word): byte;
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for TFaxUpdateTFax; the defining unit supplies the code. }
 procedure TFaxUpdateTFax(Arg5: byte; Arg3: byte);
 begin end;
+{ Link stub for TermCfgClearSelect; the defining unit supplies the code. }
 procedure TermCfgClearSelect;
 begin end;
+{ Link stub for ImportPBReadBlockPassword; the defining unit supplies the code. }
 procedure ImportPBReadBlockPassword;
 begin end;
+{ Link stub for TermCfgUpdateTermCfg6; the defining unit supplies the code. }
 procedure TermCfgUpdateTermCfg6;
 begin end;
+{ Link stub for FSearch; the defining unit supplies the code. }
 function FSearch(const Arg4: string; const Arg3: string): string;
 begin end;
+{ Link stub for GetEnv; the defining unit supplies the code. }
 function GetEnv(const Arg3: string): string;
 begin end;
+{ Link stub for FaxTablGetFaxTabl2; the defining unit supplies the code. }
 function FaxTablGetFaxTabl2(Arg3: TStr128): TStr128;
 begin end;
+{ Link stub for IsdnUtilGetIsdnUtil4; the defining unit supplies the code. }
 function IsdnUtilGetIsdnUtil4: boolean;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for ModemEdUpdateSetup; the defining unit supplies the code. }
 procedure ModemEdUpdateSetup(Arg4: byte; var Arg3);
 begin end;
+{ Link stub for TermKeysUpdateKey2; the defining unit supplies the code. }
 procedure TermKeysUpdateKey2(Arg12: string; Arg5: TStr40; Arg3: byte);
 begin end;
+{ Link stub for ModemEdUpdateSelect4; the defining unit supplies the code. }
 procedure ModemEdUpdateSelect4(Arg12: byte; var Arg5; Arg3: byte);
 begin end;
+{ Link stub for TermKeysUpdateSelect2; the defining unit supplies the code. }
 procedure TermKeysUpdateSelect2(var Arg3);
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for StrUtilGetStrUtil52; the defining unit supplies the code. }
 function StrUtilGetStrUtil52(Arg5: string; Arg3: byte): string;
 begin end;
+{ Link stub for TermKeysGetTermKeys9; the defining unit supplies the code. }
 function TermKeysGetTermKeys9(Arg3: TByteArray8): string;
 begin end;
+{ Link stub for ClearTermKeys; the defining unit supplies the code. }
 procedure ClearTermKeys(Arg4: TStr20; var Arg3);
 begin end;
+{ Link stub for DialogsUpdateDigits; the defining unit supplies the code. }
 procedure DialogsUpdateDigits(var Arg4; Arg3: TStr40);
 begin end;
+{ Link stub for ShowImportPB2; the defining unit supplies the code. }
 procedure ShowImportPB2;
 begin end;
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg3: string): string;
 begin end;
+{ Link stub for WordAt; the defining unit supplies the code. }
 function WordAt(S: string; Which: byte): TStr80;
 begin end;
+{ Link stub for ReplaceChars; the defining unit supplies the code. }
 function ReplaceChars(Arg12: string; Arg5: TCharSet; Arg3: byte): string;
 begin end;
+{ Link stub for DialogsAllocBufferPassword; the defining unit supplies the code. }
 function DialogsAllocBufferPassword(var Arg4; Arg5: word; Arg3: byte): boolean;
 begin end;
+{ Link stub for GetStrUtil13; the defining unit supplies the code. }
 function GetStrUtil13(Arg4: string; Arg3: pointer): string;
 begin end;
+{ Link stub for TermKeysSetWrite; the defining unit supplies the code. }
 procedure TermKeysSetWrite(Arg3: byte);
 begin end;
 end.

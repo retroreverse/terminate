@@ -24,6 +24,7 @@ procedure ExtProtoUpdateExtProto4; near; forward;
 procedure ExtProtoUpdateExtProto5; near; forward;
 function ExtProtoGetExtProto: byte; near; forward;
 
+{ Call WinPickUpdateWinPick17 and TermKeysUpdateTermKeys18. }
 procedure UpdateEscape(Arg4: byte);
 
 begin
@@ -49,6 +50,7 @@ begin
 end;
 
 
+{ Update ExtPArea6, ExtPArea2, LastKey and call FindFirst. }
 procedure ExtProtoUpdateDownload(Arg4: pointer);
 var
   Value: boolean;
@@ -85,6 +87,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure ExtProtoUpdateExtProto(Arg4: pointer);
 
 begin
@@ -99,10 +102,11 @@ begin
 end;
 
 
+{ Update WinPArea18, UserArea76, ExtPArea20 and call TaskEnvUpdateTaskEnv5. }
 procedure ExtProtoUpdateExtProto2(Arg4: longint);
 var
   Value: boolean;
-  Temp: TByteArray9;
+  Temp: TByteArray9;  { temp }
 
 begin
   { Test for timeout. }
@@ -160,11 +164,12 @@ begin
 end;
 
 
+{ Fill the buffer at Temp4.f. }
 procedure ClearExtProto(Arg9: byte; Arg5: byte; Arg6: byte; Arg15: real);
 var
-  Temp2: real;
+  Temp2: real;  { copied from 100.0 }
   Value2: byte;
-  Temp3: TStr50;
+  Temp3: TStr50;  { argument to WriteAt }
   Temp4: TFields6 absolute Temp3;
   Value3: byte absolute Temp3;
 
@@ -183,6 +188,7 @@ begin
 end;
 
 
+{ Dispatch on PortResult and call WriteAt. }
 procedure ExtProtoUpdateFile(Arg6: byte; Arg7: byte; Arg4: byte);
 var
   Value: TByteArray1;
@@ -233,6 +239,7 @@ begin
 end;
 
 
+{ Test Arg15=0 before continuing. }
 function GetExtProto(Arg15: byte): TStr4;
 
 begin
@@ -244,6 +251,7 @@ begin
 end;
 
 
+{ Update ExtPArea13, ExtPArea20, ExtPArea21 and call WriteAt. }
 procedure ExtProtoUpdateExtProto3;
 
 begin
@@ -258,6 +266,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure ExtProtoUpdateExtProto4;
 
 begin
@@ -268,6 +277,7 @@ begin
 end;
 
 
+{ Call WriteColourAt and WriteAt. }
 procedure ExtProtoUpdateExtProto5;
 var
   Value: byte;
@@ -295,15 +305,16 @@ begin
 end;
 
 
+{ Call Intr and compute the return value. }
 function ExtProtoGetExtProto: byte;
 var
-  Temp2: TByteArray5;
+  Temp2: TByteArray5;  { temp2 }
   Value2: byte;
   Value4: byte;
-  Temp5: TByteArray6;
+  Temp5: TByteArray6;  { argument to ofs }
   Num2: TByteArray2;
-  Temp6: word;
-  Total: TByteArray8;
+  Temp6: word;  { temp6 }
+  Total: TByteArray8;  { total }
   Num3: word;
   Num4: word;
   Num5: word;
@@ -324,23 +335,25 @@ begin
 end;
 
 
+{ Write "Bitte upgraden" and other text. }
 procedure ExtProtoUpdateExtProto6(Arg6: pointer; Arg7: byte; Arg4: byte);
 var
-  Total2: longint;
-  Temp: real;
+  Total2: longint;  { total2 }
+  Temp: real;  { temp }
   Num2: real;
-  Temp6: word;
+  Temp6: word;  { temp6 }
   Num7: longint;
-  Total: longint;
+  Total: longint;  { total }
   Num3: word;
   Value5: byte;
-  Temp7: TStr20;
+  Temp7: TStr20;  { temp7 }
   Num: word;
-  Flag: boolean;
-  Temp8: TByteArray1;
+  Flag: boolean;  { boolean for ExtProtoUpdateExtProto6 }
+  Temp8: TByteArray1;  { temp8 }
   Num8: word;
-  Temp9: TByteArray20;
+  Temp9: TByteArray20;  { temp9 }
 
+  { Write "Bitte upgraden" and other text. }
   procedure ExtProtoWriteFile;
 
   begin
@@ -707,10 +720,11 @@ begin
 end;
 
 
+{ Dispatch on ExtPArea4 and call SetDestinationDirectory, SetApAbsPcl5. }
 procedure ExtProtoUpdateExtProto7(Arg4: longint);
 var
-  Temp10: TByteArray44;
-  Temp11: TStr79;
+  Temp10: TByteArray44;  { argument to FindFirst }
+  Temp11: TStr79;  { ApmiApmoGetApmiApmo6 result }
   Value6: byte;
 
 begin
@@ -759,12 +773,13 @@ begin
 end;
 
 
+{ Write "WARNING, DOS-shell not recommended while transfering files" and other text. }
 function WriteRemove: byte;
 var
-  Temp12: byte;
-  Temp5: TByteArray12;
+  Temp12: byte;  { temp12 }
+  Temp5: TByteArray12;  { temp5 }
   Num2: word;
-  Temp6: TByteArray2;
+  Temp6: TByteArray2;  { temp6 }
   Num9: word;
   Num7: word;
 
@@ -874,19 +889,20 @@ begin
 end;
 
 
+{ Associate a path with Temp18. }
 procedure ExtProtoSetDownload2(Arg7: longint; Arg4: byte);
 var
-  Temp13: TByteArray128;
-  Temp14: TStr79;
+  Temp13: TByteArray128;  { temp13 }
+  Temp14: TStr79;  { GetPathname result }
   Value7: byte;
-  Temp15: TStr128;
-  Temp16: TByteArray1;
-  Temp17: TStr50;
+  Temp15: TStr128;  { argument to RunTermEng3 }
+  Temp16: TByteArray1;  { temp16 }
+  Temp17: TStr50;  { argument to FaxTablGetFaxTabl2 }
   Value8: byte;
   Value9: byte;
   Value10: byte absolute Temp15;
   Value11: byte absolute Temp17;
-  Temp18: TFields15 absolute Temp13;
+  Temp18: TFields15 absolute Temp13;  { file used by ExtProtoSetDownload2 }
   Value12: byte absolute Temp14;
 
 begin
@@ -1049,6 +1065,7 @@ begin
 end;
 
 
+{ Update Arg4. }
 function GetArchive(Arg4: TStr79): byte;
 var
   Value13: byte;
@@ -1106,14 +1123,15 @@ begin
 end;
 
 
+{ Associate a path with Temp21. }
 function ExtProtoSetReset(Arg4: pointer): byte;
 var
-  Temp12: TByteArray1;
-  Temp19: TStr79;
-  Temp20: TByteArray128;
-  Total3: longint;
+  Temp12: TByteArray1;  { temp12 }
+  Temp19: TStr79;  { GetPathname result }
+  Temp20: TByteArray128;  { argument to GetFTime }
+  Total3: longint;  { ApAbsPclUnpackDate result }
   Value15: byte absolute Temp19;
-  Temp21: TFields15 absolute Temp20;
+  Temp21: TFields15 absolute Temp20;  { file used by ExtProtoSetReset }
 
 begin
   ExtProtoSetReset := 0;
@@ -1159,6 +1177,7 @@ begin
 end;
 
 
+{ Call ProtocolInProgress. }
 procedure ExtProtoUpdateExtProto8(Arg6: longint; Arg4: pointer);
 
 begin
@@ -1170,8 +1189,10 @@ begin
 end;
 
 
+{ Update ExtPArea5, ExtPArea27, FaxArea12 and call NewTimer. }
 procedure ExtProtoUpdateExtProto10(Arg8: longint; Arg9: byte; Arg5: byte; Arg6: byte; Arg4: TStr79);
 
+  { Dispatch on ExtPArea37 and call ApAbsPclUpdateApAbsPcl20, SetLogFileProc. }
   procedure ExtProtoUpdateExtProto9(var Arg16); near;
 
   begin
@@ -1226,9 +1247,10 @@ procedure ExtProtoUpdateExtProto10(Arg8: longint; Arg9: byte; Arg5: byte; Arg6: 
   end;
 
 
+  { Dispatch on Arg5 and call InitZmodem, ExtProtoUpdateExtProto9. }
   procedure ExtProtoUpdateProtocol; near;
   var
-    Temp22: TByteArray10;
+    Temp22: TByteArray10;  { temp22 }
     Value16: byte;
     Temp23: TFields18 absolute Temp22;
     Temp24: TFields6 absolute Temp22;

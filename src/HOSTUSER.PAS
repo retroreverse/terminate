@@ -5,39 +5,39 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..127] of byte);
-      0: (DataView: TFields);
-      1: (DataView2: TFields3);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..127] of byte);  { raw bytes of TObjectView }
+      0: (DataView: TFields);  { data view }
+      1: (DataView2: TFields3);  { data view2 }
     end;
     constructor InitHostUser2(Arg8: TStr79);
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..127] of byte);
-      0: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..127] of byte);  { raw bytes of TObjectView2 }
+      0: (DataView: TFields);  { data view }
     end;
     destructor UpdateHostUser;
   end;
   TObjectView3 = object
-    Fields: record case byte of
-      255: (x: array[0..304] of byte);
-      0: (DataPtr: pointer);
-      1: (DataView3: TFields5);
-      2: (DataView4: TFields6);
-      3: (DataView5: TFields7);
-      4: (DataView6: TFields8);
-      5: (DataView7: TItems);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..304] of byte);  { raw bytes of TObjectView3 }
+      0: (DataPtr: pointer);  { data ptr }
+      1: (DataView3: TFields5);  { data view3 }
+      2: (DataView4: TFields6);  { data view4 }
+      3: (DataView5: TFields7);  { data view5 }
+      4: (DataView6: TFields8);  { data view6 }
+      5: (DataView7: TItems);  { data view7 }
     end;
     constructor InitHostUser(Arg8: TStr79);
   end;
   TObjectView4 = object
-    Fields: record case byte of
-      255: (x: array[0..304] of byte);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..304] of byte);  { raw bytes of TObjectView4 }
     end;
     destructor HostUserUpdateHostUser;
   end;
-  TObjectView5 = object x: array[0..127] of byte;
+  TObjectView5 = object x: array[0..127] of byte;  { raw bytes of TObjectView5 }
     constructor InitHostUser2(Arg8: TStr79);
   end;
   PObjectView = ^TObjectView5;
@@ -55,9 +55,11 @@ procedure HostUserUpdateHostUser8(var Arg10);
 function HostUserGetHostUser2(var Arg9; Arg10: longint): boolean;
 function HostUserGetKeyboard(Arg10: byte): TStr50;
 implementation
+{ Initialize the TObjectView5 instance. }
 constructor TObjectView5.InitHostUser2(Arg8: TStr79);
 begin end;
 
+{ Dispatch on Arg10. }
 function ClearWrite(Arg10: char): TStr20;
 
 begin
@@ -80,20 +82,21 @@ begin
 end;
 
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitHostUser2(Arg8: TStr79);
 var
-  Temp: TByteArray86;
+  Temp: TByteArray86;  { temp }
   Value: byte;
-  Temp2: TByteArray27;
+  Temp2: TByteArray27;  { temp2 }
   Value2: byte;
   Value3: byte;
   Value4: byte;
-  Temp3: TByteArray11;
-  Temp4: TStr25;
-  Temp5: TByteArray280;
+  Temp3: TByteArray11;  { temp3 }
+  Temp4: TStr25;  { temp4 }
+  Temp5: TByteArray280;  { temp5 }
   Value5: byte;
   Value6: byte;
-  Temp6: TByteArray76;
+  Temp6: TByteArray76;  { temp6 }
   Temp7: TStr50 absolute Temp6;
   Temp8: TFields2 absolute Temp6;
   Temp9: TStr50 absolute Temp6;
@@ -127,6 +130,7 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateHostUser;
 
 begin
@@ -136,6 +140,7 @@ begin
 end;
 
 
+{ Call seek and compute the return value. }
 function SeekRead(var Arg7; Arg9: longint; var Arg10): integer;
 
 begin
@@ -150,6 +155,7 @@ begin
 end;
 
 
+{ Call seek and compute the return value. }
 function SeekWrite(var Arg7; Arg9: longint; var Arg10): word;
 
 begin
@@ -164,13 +170,14 @@ begin
 end;
 
 
+{ Update Addr, Total and call SeekRead. }
 procedure SeekHostUser(var Arg10);
 var
-  Addr: longint;
-  Total: longint;
-  Temp10: TByteArray86;
+  Addr: longint;  { argument to SeekRead }
+  Total: longint;  { argument to SeekWrite }
+  Temp10: TByteArray86;  { temp10 }
   Value7: byte;
-  Temp11: TByteArray425;
+  Temp11: TByteArray425;  { argument to SeekRead }
 
 begin
   Addr := 0;
@@ -187,6 +194,7 @@ begin
 end;
 
 
+{ Return filesize(TFields(Arg10)). }
 function GetCopy(var Arg10): longint;
 
 begin
@@ -194,6 +202,7 @@ begin
 end;
 
 
+{ Initialize the TObjectView3 instance. }
 constructor TObjectView3.InitHostUser(Arg8: TStr79);
 var
   Value8: byte;
@@ -227,6 +236,7 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView4 instance. }
 destructor TObjectView4.HostUserUpdateHostUser;
 var
   Value9: byte;
@@ -235,6 +245,7 @@ begin
 end;
 
 
+{ Call TFields6 and TFields7. }
 procedure HostUserUpdateHostUser2(Arg9: longint; var Arg10);
 var
   Value10: integer;
@@ -257,6 +268,7 @@ begin
 end;
 
 
+{ Compute the result using DialogsGetDialogs23. }
 function GetHostUser(Arg10: word): TStr20;
 
 begin
@@ -268,14 +280,15 @@ begin
 end;
 
 
+{ Update Temp14, Temp12 and call WriteColourAt. }
 procedure HostUserUpdateHostUser3(var Arg10);
 var
   Value9: byte;
   Value10: TByteArray1;
   Value11: byte;
-  Temp12: TStr50;
-  Temp13: TByteArray1;
-  Temp14: TStr132;
+  Temp12: TStr50;  { argument to StrUtilGetStrUtil50 }
+  Temp13: TByteArray1;  { temp13 }
+  Temp14: TStr132;  { argument to PadRight }
   Value12: byte absolute Temp12;
 
 begin
@@ -327,18 +340,19 @@ begin
 end;
 
 
+{ Fill the buffer at Temp18. }
 procedure ClearHostUser(Arg9: longint; var Arg10);
 var
-  Temp15: TByteArray114;
+  Temp15: TByteArray114;  { temp15 }
   Value13: byte;
   Value14: byte;
   Value15: byte;
-  Temp16: TByteArray1;
+  Temp16: TByteArray1;  { temp16 }
   Num: word;
-  Temp17: TByteArray314;
+  Temp17: TByteArray314;  { temp17 }
   Value16: byte;
-  Letter: char;
-  Temp18: TByteArray76;
+  Letter: char;  { letter }
+  Temp18: TByteArray76;  { argument to fillchar }
 
 begin
   if Arg9=(-1) then begin
@@ -355,24 +369,26 @@ begin
 end;
 
 
+{ Write "Written :" and other text. }
 function HostUserGetHostUser(Arg9: byte; var Arg10): TStr50;
 var
-  Addr: longint;
-  Total: longint;
+  Addr: longint;  { addr }
+  Total: longint;  { total }
   Value17: byte;
   Value18: byte absolute Total;
   Value19: byte absolute Addr;
 
+  { Update Total2, Total and call SeekRead. }
   procedure HostUserUpdateHostUser4;
   var
-    Temp19: TByteArray154;
-    Temp20: TByteArray26;
-    Temp21: TByteArray102;
-    Temp22: TByteArray102;
-    Temp23: TByteArray128;
-    Flag: boolean;
-    Temp24: TByteArray1;
-    Total2: longint;
+    Temp19: TByteArray154;  { temp19 }
+    Temp20: TByteArray26;  { temp20 }
+    Temp21: TByteArray102;  { temp21 }
+    Temp22: TByteArray102;  { temp22 }
+    Temp23: TByteArray128;  { argument to SeekRead }
+    Flag: boolean;  { boolean for HostUserUpdateHostUser4 }
+    Temp24: TByteArray1;  { temp24 }
+    Total2: longint;  { argument to SeekRead }
     Temp25: TStr127 absolute Temp23;
     Temp26: TFields11 absolute Temp23;
     Temp27: TFields12 absolute Temp23;
@@ -418,6 +434,7 @@ var
   end;
 
 
+  { Update SetuArea8 and call HostUserUpdateHostUser4. }
   procedure UpdateSearch;
 
   begin
@@ -429,6 +446,7 @@ var
   end;
 
 
+  { Update Total and call HostUserUpdateHostUser2. }
   procedure HostUserUpdateHostUser5;
 
   begin
@@ -439,6 +457,7 @@ var
   end;
 
 
+  { Call HostUserUpdateHostUser2 and HostUserUpdateHostUser3. }
   procedure HostUserUpdateHostUser6;
 
   begin
@@ -453,36 +472,38 @@ var
   end;
 
 
+  { Call HostUserUpdateAddress. }
   procedure HostUserUpdateHostUser7;
   var
     Value20: byte;
-    Temp35: TByteArray5;
+    Temp35: TByteArray5;  { temp35 }
     Value21: byte;
 
+    { Dispatch on Value20 and call TermKeysUpdateTermKeys18, SeekRead. }
     procedure HostUserUpdateAddress;
     var
-      Total3: longint;
-      Total4: longint;
-      Total5: longint;
+      Total3: longint;  { argument to SeekRead }
+      Total4: longint;  { GetCopy result }
+      Total5: longint;  { total5 }
       Total6: longint;
-      Total7: longint;
-      Total8: longint;
-      Temp36: TByteArray124;
+      Total7: longint;  { argument to SeekRead }
+      Total8: longint;  { argument to SeekRead }
+      Temp36: TByteArray124;  { temp36 }
       Num2: word;
       Num3: word;
-      Temp37: TByteArray26;
-      Temp38: TByteArray26;
-      Temp39: TByteArray102;
-      Temp40: TByteArray102;
-      Temp41: TByteArray128;
-      Temp42: TByteArray124;
+      Temp37: TByteArray26;  { temp37 }
+      Temp38: TByteArray26;  { temp38 }
+      Temp39: TByteArray102;  { temp39 }
+      Temp40: TByteArray102;  { temp40 }
+      Temp41: TByteArray128;  { argument to SeekRead }
+      Temp42: TByteArray124;  { temp42 }
       Num4: word;
       Num5: word;
-      Temp43: TByteArray26;
-      Temp44: TByteArray26;
-      Temp45: TByteArray102;
-      Temp46: TByteArray102;
-      Temp47: TByteArray128;
+      Temp43: TByteArray26;  { temp43 }
+      Temp44: TByteArray26;  { temp44 }
+      Temp45: TByteArray102;  { temp45 }
+      Temp46: TByteArray102;  { temp46 }
+      Temp47: TByteArray128;  { argument to SeekRead }
       Value22: byte;
       Temp48: TStr127 absolute Temp41;
       Temp49: TStr127 absolute Temp47;
@@ -592,11 +613,12 @@ var
   end;
 
 
+  { Write "Terminate user database exported" and other text. }
   procedure WriteUser;
   var
-    Temp64: TByteArray86;
+    Temp64: TByteArray86;  { temp64 }
     Value23: byte;
-    Temp65: TByteArray29;
+    Temp65: TByteArray29;  { temp65 }
     Value24: byte;
     Value25: byte;
     Num6: word;
@@ -604,12 +626,12 @@ var
     Num8: word;
     Num9: word;
     Num10: word;
-    Temp19: TStr25;
-    Temp20: TStr25;
-    Temp21: TByteArray102;
-    Temp22: TByteArray102;
-    Temp66: TByteArray52;
-    Temp23: TByteArray76;
+    Temp19: TStr25;  { argument to writeln }
+    Temp20: TStr25;  { argument to writeln }
+    Temp21: TByteArray102;  { temp21 }
+    Temp22: TByteArray102;  { temp22 }
+    Temp66: TByteArray52;  { temp66 }
+    Temp23: TByteArray76;  { temp23 }
     Temp25: TStr75 absolute Temp23;
     Temp26: TFields14 absolute Temp23;
     Temp27: TFields2 absolute Temp23;
@@ -869,11 +891,12 @@ begin
 end;
 
 
+{ Update UserArea76, Temp73, CnstArea3View and call WinPickUpdateWinPick17. }
 procedure HostUserUpdateHostUser8(var Arg10);
 var
   Value9: byte;
   Value10: byte;
-  Temp73: TStr13;
+  Temp73: TStr13;  { temp73 }
   Temp74: TCharArray14 absolute Temp73;
 
 begin
@@ -908,12 +931,14 @@ begin
 end;
 
 
+{ Write "Send dial command to device". }
 function HostUserGetHostUser2(var Arg9; Arg10: longint): boolean;
 
+  { Write "Send dial command to device". }
   procedure HostUserUpdateDial;
   var
-    Total9: longint;
-    Total10: longint;
+    Total9: longint;  { TFields17 result }
+    Total10: longint;  { argument to NumberField }
 
   begin
     UserArea76 := SetuArea17;
@@ -1200,11 +1225,12 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 function HostUserGetKeyboard(Arg10: byte): TStr50;
 var
-  Addr: pointer;
-  Temp75: TByteArray1;
-  Temp76: TStr8;
+  Addr: pointer;  { addr }
+  Temp75: TByteArray1;  { temp75 }
+  Temp76: TStr8;  { temp76 }
 
 begin
 end;

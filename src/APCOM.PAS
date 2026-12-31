@@ -41,6 +41,7 @@ procedure ApComUpdateApCom14(Arg7: word; Arg8: word; Arg6: word);
 procedure ApComUpdateApCom15;
 implementation
 
+{ Test whether the communications timer has expired. }
 function ApComCheckTimer(Arg7: longint; Arg6: TByteArray8): boolean;
 var
   ArgView: TByteArray8 absolute Arg6;
@@ -57,6 +58,7 @@ begin
 end;
 
 
+{ Set the port speed while retaining parity, data bits and stop bits. }
 procedure ChangeBaud(Arg7: pointer; Arg6: longint);
 
 begin
@@ -66,6 +68,7 @@ begin
 end;
 
 
+{ Change parity without replacing the other framing settings. }
 procedure ChangeParity(Arg8: pointer; Arg6: byte);
 
 begin
@@ -75,6 +78,7 @@ begin
 end;
 
 
+{ Set the data width and keep the current parity and stop bits. }
 procedure ChangeDataBits(Arg8: pointer; Arg6: byte);
 
 begin
@@ -84,6 +88,7 @@ begin
 end;
 
 
+{ Change the stop bit count without changing the data width or parity. }
 procedure ChangeStopBits(Arg8: pointer; Arg6: byte);
 
 begin
@@ -93,11 +98,13 @@ begin
 end;
 
 
+{ Update PortResult, FieldWord9 and call CompArea6. }
 procedure ChangeBufferSizes(Arg7: pointer; Arg8: word; Arg6: word);
 label Branch, Branch2, Branch3;
 var
   Num: word;
 
+  { Update FieldWord, FieldWord2, FieldCount. }
   procedure SetApCom(Arg11: word);
 
   begin
@@ -112,6 +119,7 @@ var
   end;
 
 
+  { Update FieldWord4, FieldWord5, FieldCount5. }
   procedure SetApCom2(Arg11: word);
 
   begin
@@ -126,6 +134,7 @@ var
   end;
 
 
+  { Update FieldCount9, FieldCount11, FieldCount12 and call CompArea6. }
   procedure AllocateApCom;
 
   begin
@@ -215,9 +224,10 @@ Branch3:
 end;
 
 
+{ Call CompArea4 and NewTimer. }
 procedure ApComStartTimer(Arg10: longint; var Arg8; Arg6: word);
 var
-  Temp: TByteArray8;
+  Temp: TByteArray8;  { argument to NewTimer }
   Temp2: TByteArray8 absolute Temp;
 
 begin
@@ -238,6 +248,7 @@ begin
 end;
 
 
+{ Update PortResult, Idx and call CompArea6. }
 procedure PutString(Arg7: pointer; Arg6: string);
 var
   Idx: integer;
@@ -260,11 +271,12 @@ begin
 end;
 
 
+{ Update PortResult, Temp3 and call CompArea6. }
 procedure ApComUpdateApCom11(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
 var
   Num: word;
-  Temp3: word;
-  Temp4: TByteArray10;
+  Temp3: word;  { temp3 }
+  Temp4: TByteArray10;  { argument to NewTimerSecs }
   Temp5: TByteArray8 absolute Temp4;
 
 begin
@@ -297,15 +309,16 @@ begin
 end;
 
 
+{ Update PortResult, Temp3, Temp6 and call CompArea6. }
 procedure ApComUpdateApCom12(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
 var
   Num: word;
-  Temp3: word;
+  Temp3: word;  { temp3 }
   Num2: word;
-  Temp: word;
-  Temp6: word;
+  Temp: word;  { PFields4 result }
+  Temp6: word;  { temp6 }
   Num3: word;
-  Temp7: TByteArray8;
+  Temp7: TByteArray8;  { argument to NewTimerSecs }
   Temp8: TByteArray8 absolute Temp7;
 
 begin
@@ -375,6 +388,7 @@ begin
 end;
 
 
+{ Call ComArea8. }
 procedure FlushInBuffer(Arg6: longint);
 
 begin
@@ -382,6 +396,7 @@ begin
 end;
 
 
+{ Call ComArea8. }
 procedure FlushOutBuffer(Arg6: longint);
 
 begin
@@ -389,12 +404,13 @@ begin
 end;
 
 
+{ Return Temp. }
 function InBuffUsed(Arg6: longint): word;
 var
-  Temp3: TByteArray2;
+  Temp3: TByteArray2;  { argument to ComArea7 }
   Num2: TByteArray2;
-  Temp: word;
-  Temp6: TByteArray2;
+  Temp: word;  { argument to ComArea7 }
+  Temp6: TByteArray2;  { argument to ComArea7 }
 
 begin
   ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
@@ -402,12 +418,13 @@ begin
 end;
 
 
+{ Return Temp6. }
 function OutBuffUsed(Arg6: longint): word;
 var
-  Temp3: TByteArray2;
+  Temp3: TByteArray2;  { argument to ComArea7 }
   Num2: TByteArray2;
-  Temp: TByteArray2;
-  Temp6: word;
+  Temp: TByteArray2;  { argument to ComArea7 }
+  Temp6: word;  { argument to ComArea7 }
 
 begin
   ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
@@ -415,12 +432,13 @@ begin
 end;
 
 
+{ Return Num2. }
 function OutBuffFree(Arg6: longint): word;
 var
-  Temp3: TByteArray2;
+  Temp3: TByteArray2;  { argument to ComArea7 }
   Num2: word;
-  Temp: TByteArray2;
-  Temp6: TByteArray2;
+  Temp: TByteArray2;  { argument to ComArea7 }
+  Temp6: TByteArray2;  { argument to ComArea7 }
 
 begin
   ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
@@ -428,9 +446,10 @@ begin
 end;
 
 
+{ Call NewTimer and CompArea6. }
 procedure ApComUpdateApCom13(Arg8: pointer; Arg6: word);
 var
-  Temp: TByteArray8;
+  Temp: TByteArray8;  { argument to NewTimer }
   Temp2: TByteArray8 absolute Temp;
 
 begin
@@ -451,6 +470,7 @@ begin
 end;
 
 
+{ Call ComArea6. }
 procedure SWFlowEnable(Arg7: longint; Arg8: word; Arg6: word);
 var
   ArgView: longint absolute Arg6;
@@ -460,6 +480,7 @@ begin
 end;
 
 
+{ Call ComArea6. }
 procedure SWFlowEnableOpt(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
 var
   ArgView3: longint absolute Arg8;
@@ -470,6 +491,7 @@ begin
 end;
 
 
+{ Call ComArea6View. }
 procedure RunApCom(Arg6: longint);
 
 begin
@@ -477,6 +499,7 @@ begin
 end;
 
 
+{ Return lo(UartArea50(Arg6)). }
 function GetApCom(Arg6: longint): byte;
 
 begin
@@ -484,6 +507,7 @@ begin
 end;
 
 
+{ Call UartArea48. }
 procedure HWFlowEnable(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
 var
   ArgView3: longint absolute Arg8;
@@ -493,6 +517,7 @@ begin
 end;
 
 
+{ Call UartArea48View. }
 procedure RunApCom2(Arg6: longint);
 
 begin
@@ -500,6 +525,7 @@ begin
 end;
 
 
+{ Return lo(UartArea49(Arg6)). }
 function GetApCom2(Arg6: longint): byte;
 
 begin
@@ -507,6 +533,7 @@ begin
 end;
 
 
+{ Call ExtPArea39. }
 procedure SetDTR(Arg8: pointer; Arg6: byte);
 
 begin
@@ -516,6 +543,7 @@ begin
 end;
 
 
+{ Call ExtPArea39. }
 procedure SetRTS(Arg8: pointer; Arg6: boolean);
 var
   ArgView: byte absolute Arg6;
@@ -527,6 +555,7 @@ begin
 end;
 
 
+{ Call IntOff and PFields8 and compute the return value. }
 function ApComGetApCom4(Arg8: pointer; Arg6: byte): byte;
 
 begin
@@ -546,6 +575,7 @@ begin
 end;
 
 
+{ Return ApComGetApCom4(pointer(Arg6), 255) and 16=16. }
 function CheckCTS(Arg6: longint): boolean;
 
 begin
@@ -553,6 +583,7 @@ begin
 end;
 
 
+{ Return ApComGetApCom4(pointer(Arg6), 255) and 32=32. }
 function CheckDSR(Arg6: longint): boolean;
 
 begin
@@ -560,6 +591,7 @@ begin
 end;
 
 
+{ Return ApComGetApCom4(pointer(Arg6), 255) and PortMask=PortMask. }
 function GetApCom3(Arg6: longint): boolean;
 
 begin
@@ -567,6 +599,7 @@ begin
 end;
 
 
+{ Return ApComGetApCom4(pointer(Arg6), 251) and 4=4. }
 function CheckDeltaRI(Arg6: longint): boolean;
 
 begin
@@ -574,6 +607,7 @@ begin
 end;
 
 
+{ Set the result to PWord(Arg6)^. }
 function GetBaseAddr(Arg6: pointer): word;
 
 begin
@@ -581,6 +615,7 @@ begin
 end;
 
 
+{ Update FieldCount14, FieldPtr3. }
 procedure SetApCom3(Arg7: pointer; Arg6: pointer);
 var
   ArgView: longint absolute Arg6;
@@ -593,6 +628,7 @@ begin
 end;
 
 
+{ Call PFields9. }
 procedure SetApCom6(Arg7: pointer; Arg6: pointer);
 var
   ArgView: longint absolute Arg6;
@@ -602,6 +638,7 @@ begin
 end;
 
 
+{ Set the result to boolean(PFields10(Arg6)^.f). }
 function ProtocolInProgress(Arg6: pointer): boolean;
 
 begin
@@ -609,12 +646,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApComUpdateApCom14(Arg7: word; Arg8: word; Arg6: word);
 
 begin
 end;
 
 
+{ Update ComArea2. }
 procedure ApComUpdateApCom15;
 
 begin

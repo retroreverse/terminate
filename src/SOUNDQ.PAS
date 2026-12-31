@@ -24,6 +24,7 @@ procedure RunSoundQ5;
 procedure SetSoundQ4;
 implementation
 
+{ Update SounArea, SounArea3, SounArea13 and call SoundQUpdateSoundQ20. }
 procedure SetSoundQ;
 
 begin
@@ -56,6 +57,7 @@ begin
 end;
 
 
+{ Update Arg3, SounArea4, FieldIndex2 and call RunSoundQ3. }
 procedure ScanSoundQ(Arg3: integer; Arg: integer);
 var
   ArgView: longint absolute Arg;
@@ -106,6 +108,7 @@ begin
 end;
 
 
+{ Update SounArea14, SounArea and call SoundQUpdateSoundQ20. }
 procedure SetSoundQ2;
 
 begin
@@ -115,6 +118,7 @@ begin
 end;
 
 
+{ Set the result to SounArea14-SounArea13 or 120-SounArea13+SounArea14. }
 function GetSoundQ: integer;
 
 begin
@@ -126,6 +130,7 @@ begin
 end;
 
 
+{ Call TaskEnvUpdateTaskEnv5. }
 procedure SoundQUpdateSoundQ19;
 
 begin
@@ -135,6 +140,7 @@ begin
 end;
 
 
+{ Update ExitAddress, SounArea2 and call SetIntVec. }
 procedure SoundQSetVector;
 
 begin
@@ -147,6 +153,7 @@ begin
 end;
 
 
+{ Fill the buffer at SounArea12. }
 procedure SoundQSetVector2(Arg: byte);
 
 begin
@@ -175,6 +182,7 @@ begin
 end;
 
 
+{ Call ScanSoundQ. }
 procedure SetSoundQ3(Arg2: byte; Arg3: byte; Arg: byte);
 var
   Value: byte;
@@ -198,6 +206,7 @@ begin
 end;
 
 
+{ Call SetSoundQ3. }
 procedure RunSoundQ(Arg2: byte; Arg3: shortint; Arg: byte);
 
 begin
@@ -205,6 +214,7 @@ begin
 end;
 
 
+{ Update port, Arg4, Arg2. }
 procedure ProcessSoundQ(Arg4: byte; Arg2: byte; var Arg);
 var
   Value: byte;
@@ -221,6 +231,7 @@ begin
 end;
 
 
+{ Return port[word(Arg)]. }
 function GetSoundQ2(var Arg): byte;
 
 begin
@@ -228,6 +239,7 @@ begin
 end;
 
 
+{ Return (Num and 224=0) and (Value2 and 224=192). }
 function GetSoundQ3(var Arg): boolean;
 var
   Num: byte;
@@ -247,6 +259,7 @@ begin
 end;
 
 
+{ Call ProcessSoundQ. }
 procedure ProcessSoundQ2(var Arg);
 var
   Value: byte;
@@ -260,6 +273,7 @@ begin
 end;
 
 
+{ Dispatch on Arg and call ProcessSoundQ. }
 procedure DispatchSoundQ(Arg: word);
 var
   Num: word;
@@ -311,6 +325,7 @@ begin
 end;
 
 
+{ Call ProcessSoundQ. }
 procedure RunSoundQ2;
 
 begin
@@ -321,6 +336,7 @@ begin
 end;
 
 
+{ Call DispatchSoundQ and UpdateOpCrt12. }
 procedure RunSoundQ3(Arg: word);
 
 begin
@@ -334,6 +350,7 @@ begin
 end;
 
 
+{ Call RunSoundQ2 and UpdateOpCrt13. }
 procedure SoundQUpdateSoundQ20;
 
 begin
@@ -345,6 +362,7 @@ begin
 end;
 
 
+{ Call RunSoundQ and SetSoundQ3. }
 procedure RunSoundQ5;
 
 begin
@@ -355,6 +373,7 @@ begin
 end;
 
 
+{ Update SounArea10, SounArea11 and call ProcessSoundQ2. }
 procedure SetSoundQ4;
 
 begin

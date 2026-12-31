@@ -15,8 +15,10 @@ implementation
 procedure SetupGenUpdateSetupGen18; near; forward;
 procedure SetupGenUpdateTerminal(var Arg12); near; forward;
 
+{ Release the storage at ScrArea11. }
 procedure RunSetupGen3;
 
+  { Dispatch on Arg13. }
   function GetDisk(Arg13: byte): string;
 
   begin
@@ -43,6 +45,7 @@ procedure RunSetupGen3;
   end;
 
 
+  { Release the storage at ScrArea11. }
   procedure SetupGenFreeBufferTime(var Arg13);
 
   begin
@@ -341,8 +344,10 @@ begin
 end;
 
 
+{ Dispatch on SetuArea113 and call OpenWindow, ProcessWindows. }
 procedure SetupGenUpdateSetupGen20;
 
+  { Dispatch on Arg13. }
   function GetSetupGenHelp(Arg13: byte): TStr20;
 
   begin
@@ -363,6 +368,7 @@ procedure SetupGenUpdateSetupGen20;
   end;
 
 
+  { Dispatch on Arg13 and call OpenWindow, ProcessWindows. }
   function ShowSetupGenStatus2(Arg13: byte): TStr35;
 
   begin
@@ -462,6 +468,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4, ModeArea29 and call OpenWindow. }
 procedure ShowSetupGenHelp;
 
 begin
@@ -509,6 +516,7 @@ begin
 end;
 
 
+{ Dispatch on SetuArea111 and call OpenWindow, WriteAt. }
 procedure SetupGenUpdateSave;
 
 begin
@@ -552,10 +560,12 @@ begin
 end;
 
 
+{ Dispatch on SetuArea116 and call OpenWindow, ProcessWindows. }
 procedure RunSetupGen4;
 var
   Value: byte;
 
+  { Call WriteAt. }
   procedure DrawSetupGen;
 
   begin
@@ -622,6 +632,7 @@ var
   end;
 
 
+  { Dispatch on SetuArea116 and call MouseDrvUpdateMouseDrv16, MouseDrvUpdateMouseDrv17. }
   procedure ShowSetupGenCapture;
 
   begin
@@ -1102,10 +1113,13 @@ begin
 end;
 
 
+{ Write "Change manual directory". }
 procedure SetupGenUpdateSetupGen22;
 
+  { Dispatch on SetuArea118 and call OpenWindow, ProcessWindows. }
   procedure SetupGenUpdateSetupGen21;
 
+    { Update UserArea76, CallArea4, CnstArea3View and call WinPickUpdateWinPick17. }
     procedure SetupGenUpdateDownload2;
 
     begin
@@ -1150,6 +1164,7 @@ procedure SetupGenUpdateSetupGen22;
     end;
 
 
+    { Dispatch on SetuArea118 and call WriteAt, OpenWindow. }
     procedure ShowSetupGenDirectory;
 
     begin
@@ -1224,6 +1239,7 @@ procedure SetupGenUpdateSetupGen22;
   end;
 
 
+  { Write "Change manual directory". }
   procedure SetupGenUpdateDirectory;
   var
     Value2: byte;
@@ -1517,10 +1533,11 @@ begin
 end;
 
 
+{ Update WinPArea18, UserArea76, FieldValue and call StartClock. }
 function SetupGenWriteWrite2(Arg8: word; Arg9: word; Arg11: word; Arg10: word): byte;
 var
   Num: char;
-  Flag: byte;
+  Flag: byte;  { byte for SetupGenWriteWrite2 }
   Value3: TByteArray1;
   Num2: word;
   Num3: word;
@@ -1566,10 +1583,11 @@ begin
 end;
 
 
+{ Update WinPArea18, Temp and call WindowsUpdateWindows43. }
 procedure SetupGenUpdateSetupGen18;
 var
   Value: TByteArray1;
-  Temp: TStr50;
+  Temp: TStr50;  { RepeatChar result }
 
 begin
   WinPArea18 := false;
@@ -1588,10 +1606,11 @@ begin
 end;
 
 
+{ Allocate storage for SetuArea12. }
 procedure SetupGenUpdateTerminal(var Arg12);
 var
   Num: word;
-  Flag: boolean;
+  Flag: boolean;  { boolean for SetupGenUpdateTerminal }
   Value3: byte;
 
 begin
@@ -1792,6 +1811,7 @@ begin
 end;
 
 
+{ Call FormatHelpListFiles and OpenWindow. }
 procedure SetupGenUpdateSetupGen23;
 var
   Value: byte;

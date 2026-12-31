@@ -11,6 +11,7 @@ procedure UserProfUpdateUserProf4(Arg10: string);
 procedure UserProfUpdateUserProf15(Arg10: integer);
 implementation
 
+{ Update UserArea76, CallArea4, FileArea19 and call OpenWindow. }
 function UserProfGetUser(var Arg10): word;
 
 begin
@@ -49,6 +50,7 @@ begin
 end;
 
 
+{ Call getmem and PWord. }
 procedure UpdateUserProf(Arg9: word; Arg10: TByteArray247);
 var
   Num: word;
@@ -77,6 +79,7 @@ begin
 end;
 
 
+{ Call PByteArray249 and freemem. }
 procedure UserProfUpdateUserProf(Arg10: word);
 var
   Num2: word;
@@ -90,10 +93,12 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue16. }
 procedure UserProfUpdateUserProf3(Arg11: word; Arg10: byte);
 var
-  Flag: byte;
+  Flag: byte;  { byte for UserProfUpdateUserProf3 }
 
+  { Dispatch on Arg12 and call ToggleOnOff, PutCellAttr. }
   procedure UserProfUpdateUserProf2(Arg12: byte);
 
   begin
@@ -118,10 +123,11 @@ var
   end;
 
 
+  { Fill the buffer at FieldValue16. }
   procedure UserProfClearPhone;
   var
-    Total: longint;
-    Temp: TByteArray4;
+    Total: longint;  { argument to LongStr }
+    Temp: TByteArray4;  { temp }
 
   begin
     Flag := byte(DialogsGetDialogs20(char(PFields7(FidoArea32View[Arg11])^.f)));
@@ -454,6 +460,7 @@ begin
 end;
 
 
+{ Update Arg10, ImpoArea3 and call PWord. }
 procedure UserProfUpdateUserProf4(Arg10: string);
 var
   Num3: word;
@@ -486,21 +493,24 @@ begin
 end;
 
 
+{ Update UserArea19, EngArea36 and call PhoneUISetSize. }
 procedure UserProfUpdateUserProf15(Arg10: integer);
 var
-  Flag: boolean;
-  Temp2: TByteArray247;
+  Flag: boolean;  { boolean for UserProfUpdateUserProf15 }
+  Temp2: TByteArray247;  { temp2 }
   Temp3: TByteArray247 absolute Temp2;
 
+  { Write "WARNING". }
   procedure UserProfUpdateUserProf14(Arg12: boolean);
   var
     Idx: integer;
-    Temp4: TByteArray1;
-    Temp5: TStr20;
-    Temp6: shortint;
+    Temp4: TByteArray1;  { temp4 }
+    Temp5: TStr20;  { temp5 }
+    Temp6: shortint;  { temp6 }
     Value2: byte absolute Temp5;
     ArgView2: byte absolute Arg12;
 
+    { Dispatch on UserArea21 and call LongStr, ZeroPad. }
     procedure UserProfUpdateUserProf5(Arg13: word; Arg14: word);
     var
       Value3: byte;
@@ -638,6 +648,7 @@ var
     end;
 
 
+    { Dispatch on UserArea21 and call WriteAt. }
     procedure UserProfUpdateName;
 
     begin
@@ -686,6 +697,7 @@ var
     end;
 
 
+    { Update UserArea76, Idx, CallArea5 and call WriteAt. }
     procedure UserProfUpdateUserProf6;
 
     begin
@@ -716,6 +728,7 @@ var
     end;
 
 
+    { Call ColourRect. }
     procedure UserProfUpdateUserProf7;
 
     begin
@@ -723,6 +736,7 @@ var
     end;
 
 
+    { Call UserProfUpdateUserProf5. }
     procedure UserProfUpdateUserProf8;
 
     begin
@@ -730,6 +744,7 @@ var
     end;
 
 
+    { Call UserProfUpdateUserProf8 and UserProfUpdateUserProf7. }
     procedure UserProfUpdateUserProf9;
 
     begin
@@ -748,6 +763,7 @@ var
     end;
 
 
+    { Call UserProfUpdateUserProf8 and UserProfUpdateUserProf7. }
     procedure UserProfUpdateUserProf10;
 
     begin
@@ -768,6 +784,7 @@ var
     end;
 
 
+    { Update UserArea19, UserArea20, Idx2 and call WindowsUpdateWindows43. }
     procedure UserProfUpdateUserProf11;
     var
       Idx2: integer;
@@ -803,6 +820,7 @@ var
     end;
 
 
+    { Update UserArea19, UserArea20 and call UserProfUpdateUserProf11. }
     procedure UserProfUpdateUserProf12;
 
     begin
@@ -818,6 +836,7 @@ var
     end;
 
 
+    { Update UserArea19, UserArea20 and call UserProfUpdateUserProf11. }
     procedure UserProfUpdateUserProf13;
 
     begin
@@ -836,6 +855,7 @@ var
     end;
 
 
+    { Update WinPArea11, LastKey, ArgView3 and call WindowsUpdateWindows41. }
     function UserProfGetDial(Arg15: byte; Arg14: string): boolean;
     var
       ArgView3: byte absolute Arg14;
@@ -865,6 +885,7 @@ var
     end;
 
 
+    { Write "WARNING". }
     procedure UserProfWriteEntry;
 
     begin

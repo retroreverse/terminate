@@ -16,6 +16,7 @@ function RunCpuProbe4: word;
 procedure CpuProbeClearCpuProbe3;
 procedure CpuProbeUpdateCpuProbe20;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 function CpuProbeClearBuffer2: byte;
 begin end;
 procedure CpuProbeClearBuffer; near; forward;
@@ -24,6 +25,7 @@ procedure ProcessCpuProbe(Arg5: word); near; forward;
 function RunCpuProbe3: word; near; forward;
 procedure CpuProbeClearCpuProbe5; near; forward;
 
+{ Dispatch on Arg. }
 function GetCpuProbe(Arg: byte): string;
 
 begin
@@ -67,14 +69,16 @@ begin
 end;
 
 
+{ Update Temp. }
 procedure RunCpuProbe7(var Arg2; var Arg);
 var
   Num: longint;
   Num2: longint;
-  Temp: longint;
+  Temp: longint;  { temp }
   Value: word;
   Value2: byte absolute Value;
 
+  { Dispatch on Arg6. }
   function GetCpuProbe2(Arg6: byte): byte; near;
 
   begin
@@ -97,6 +101,7 @@ var
   end;
 
 
+  { Write to the hardware I/O port from assembly. }
   function RunCpuProbe6: word; near; assembler;
 
     asm
@@ -142,6 +147,7 @@ var
     end;
 
 
+  { Update Temp. }
   function SetCpuProbe3: word; near; assembler;
 
     asm
@@ -206,6 +212,7 @@ begin
 end;
 
 
+{ Fill the buffer at CpuPArea3. }
 procedure CpuProbeClearBuffer;
 
 begin
@@ -220,6 +227,7 @@ begin
 end;
 
 
+{ Test ScrArea5<8 before continuing. }
 procedure RunCpuProbe;
 label Branch;
 
@@ -242,6 +250,7 @@ Branch:
 end;
 
 
+{ Test ScrArea5<8 before continuing. }
 procedure RunCpuProbe2;
 label Branch2;
 
@@ -264,6 +273,7 @@ Branch2:
 end;
 
 
+{ Update PbSeArea7, CpuPArea10, CpuPArea11 and call MsDos. }
 procedure ScanCpuProbe(Arg: word);
 var
   Num3: TByteArray18;
@@ -271,20 +281,20 @@ var
   Num4: byte;
   Value4: byte;
   Num5: TByteArray1;
-  Letter: char;
-  Temp2: TByteArray1;
-  Letter2: char;
-  Temp3: TByteArray1;
-  Letter3: char;
-  Temp4: TByteArray1;
-  Letter4: char;
-  Temp5: TStr6;
+  Letter: char;  { letter }
+  Temp2: TByteArray1;  { temp2 }
+  Letter2: char;  { letter2 }
+  Temp3: TByteArray1;  { temp3 }
+  Letter3: char;  { letter3 }
+  Temp4: TByteArray1;  { temp4 }
+  Letter4: char;  { letter4 }
+  Temp5: TStr6;  { temp5 }
   Value5: byte;
-  Temp6: TByteArray5;
+  Temp6: TByteArray5;  { temp6 }
   Num6: word;
-  Temp7: TByteArray6;
+  Temp7: TByteArray6;  { temp7 }
   Num7: word;
-  Temp8: TByteArray2;
+  Temp8: TByteArray2;  { temp8 }
   Num8: word;
   Num9: word;
   Value6: byte absolute Temp5;
@@ -322,9 +332,10 @@ begin
 end;
 
 
+{ Update Temp10, DgroArea45. }
 procedure SetCpuProbe;
 var
-  Temp10: word;
+  Temp10: word;  { temp10 }
   Num: word;
   Num10: word;
   Value7: byte;
@@ -332,7 +343,7 @@ var
   Value8: byte;
   Num11: byte;
   Value9: byte;
-  Temp: byte;
+  Temp: byte;  { temp }
   Value10: byte;
   Value: byte;
 
@@ -354,18 +365,21 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ProcessCpuProbe(Arg5: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 function RunCpuProbe3: word;
 
 begin
 end;
 
 
+{ Update ScrArea4. }
 procedure CpuProbeUpdateCpuProbe18;
 
 begin
@@ -373,14 +387,15 @@ begin
 end;
 
 
+{ Update Temp12.f, Temp11 and call Intr. }
 procedure CpuProbeCallDos(var Arg3; var Arg4; var Arg2; var Arg);
 var
   Num10: TByteArray6;
   Num2: word;
   Num11: word;
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
   Value: word;
-  Temp11: word;
+  Temp11: word;  { temp11 }
   Num4: longint;
   Num12: word absolute Num4;
   Temp12: TFields absolute Num4;
@@ -407,9 +422,10 @@ begin
 end;
 
 
+{ Call HyperDskUpdateHyperDsk14 and Intr. }
 procedure CpuProbeUpdateCpuProbe19;
 var
-  Temp11: TByteArray16;
+  Temp11: TByteArray16;  { temp11 }
   Num4: longint;
 
 begin
@@ -422,6 +438,7 @@ begin
 end;
 
 
+{ Walk the DOS data structures returned by interrupt 21h function 52h. }
 function RunCpuProbe4: word; assembler;
 
   asm
@@ -439,13 +456,14 @@ function RunCpuProbe4: word; assembler;
   end;
 
 
+{ Fill the buffer at Num5. }
 procedure CpuProbeClearCpuProbe3;
 var
   Value11: byte;
-  Temp: TByteArray11;
+  Temp: TByteArray11;  { temp }
   Value10: byte;
   Value: byte;
-  Temp11: TByteArray2;
+  Temp11: TByteArray2;  { temp11 }
   Num3: word;
   Num4: word;
   Num5: word;
@@ -505,10 +523,11 @@ begin
 end;
 
 
+{ Fill the buffer at PbSeArea7. }
 procedure CpuProbeClearCpuProbe5;
 var
   Value11: byte;
-  Temp10: TByteArray1;
+  Temp10: TByteArray1;  { temp10 }
   Num: word;
   Num10: word;
   Num2: word;
@@ -536,6 +555,7 @@ begin
 end;
 
 
+{ Call CpuProbeClearCpuProbe5. }
 procedure CpuProbeUpdateCpuProbe20;
 
 begin

@@ -6,10 +6,11 @@ type
   TByteArray256 = array[0..255] of byte;
   TByteArray1 = array[0..0] of byte;
   TCharArray256 = array[0..255] of char;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray4 = array[0..3] of byte;
 function TrimLeft(S: string): string;
 implementation
+{ Link stub for TrimLeft; the defining unit supplies the code. }
 function TrimLeft(S: string): string;
 begin end;
 end.

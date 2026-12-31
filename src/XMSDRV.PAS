@@ -11,6 +11,7 @@ function XmsDrvGetXmsDrv5(Arg3: longint; Arg4: word; Arg5: longint; Arg: word; A
 procedure UpdateXmsDrv;
 implementation
 
+{ Return XmsDArea<>nil. }
 function GetXmsDrv: boolean;
 
 begin
@@ -18,6 +19,7 @@ begin
 end;
 
 
+{ Return boolean(Value). }
 function GetXmsDrv2(var Arg; var Arg2): boolean;
 var
   Value: byte;
@@ -38,6 +40,7 @@ begin
 end;
 
 
+{ Return boolean(Value). }
 function GetXmsDrv3(Arg: word; var Arg2): boolean;
 var
   Value: byte;
@@ -57,6 +60,7 @@ begin
 end;
 
 
+{ Return boolean(Value). }
 function GetXmsDrv4(Arg2: word): boolean;
 var
   Value: byte;
@@ -74,9 +78,10 @@ begin
 end;
 
 
+{ Update Temp2.f, Temp3.f, Temp4.f. }
 function XmsDrvGetXmsDrv5(Arg3: longint; Arg4: word; Arg5: longint; Arg: word; Arg2: longint): boolean;
 var
-  Temp: TByteArray17;
+  Temp: TByteArray17;  { temp }
   Temp2: TFields absolute Temp;
   Temp3: TFields2 absolute Temp;
   Temp4: TFields3 absolute Temp;
@@ -113,6 +118,7 @@ begin
 end;
 
 
+{ Check the DOS version and query the XMS manager through interrupt 2Fh. }
 procedure UpdateXmsDrv;
 
 begin

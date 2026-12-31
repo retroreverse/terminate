@@ -117,9 +117,11 @@ procedure RunApFax14(var Arg5);
 procedure ApFaxWriteBlock8(Arg7: pointer; Arg8: TStr79; Arg5: TStr79);
 procedure ApFaxUpdateApFax95;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApFaxUpdateApFax89; near;
 begin end;
 
+{ Run the assembly loop with CX as the counter. }
 procedure RunApFax(var Arg9; Arg5: word); assembler;
 
   asm
@@ -138,9 +140,10 @@ procedure RunApFax(var Arg9; Arg5: word); assembler;
   end;
 
 
+{ Call RunApFax. }
 procedure ProcessApFax(var Arg8; var Arg5);
 type
-  code = record bits, len: word end;
+  code = record bits, len: word end;  { bits, len }
   codes = array[0..63] of code;
 var
   Num: word;
@@ -151,6 +154,7 @@ begin
 end;
 
 
+{ Call ProcessApFax and RunApFax. }
 procedure RunApFax2;
 
 begin
@@ -161,6 +165,7 @@ begin
 end;
 
 
+{ Fill the destination with words from AX. }
 procedure ApFaxUpdateApFax85(var Arg9; Arg5: word); assembler;
 
   asm
@@ -175,6 +180,7 @@ procedure ApFaxUpdateApFax85(var Arg9; Arg5: word); assembler;
   end;
 
 
+{ Return ApmiApmoGetApmiApmo(Arg5). }
 function ApFaxGetApFax33(Arg5: string): string;
 var
   ArgView: TFields absolute Arg5;
@@ -193,13 +199,14 @@ begin
 end;
 
 
+{ Call GetDate and GetTime and compute the return value. }
 function ApFaxReadDate: longint;
 var
   Num2: longint;
   Num3: TByteArray2;
-  Total: TByteArray2;
+  Total: TByteArray2;  { argument to GetTime }
   Num4: TByteArray2;
-  Total2: TByteArray2;
+  Total2: TByteArray2;  { argument to GetDate }
   Num5: TByteArray2;
   Idx: TByteArray2;
   Idx2: TByteArray2;
@@ -212,6 +219,7 @@ begin
 end;
 
 
+{ Call move and TByteArray2. }
 procedure ApFaxCopyData(var Arg8; Arg9: word; Arg5: byte);
 
 begin
@@ -224,6 +232,7 @@ begin
 end;
 
 
+{ Call delete. }
 procedure ApFaxUpdateApFax86(var Arg9: openstring);
 var
   Num: integer;
@@ -241,6 +250,7 @@ begin
 end;
 
 
+{ Return TItems(Arg5)=FaxCArea11. }
 function GetApFax2(var Arg5): boolean;
 
 begin
@@ -248,6 +258,7 @@ begin
 end;
 
 
+{ Return MenuFmtGetMenuFmt6. }
 function GetApFax3: string;
 
 begin
@@ -255,6 +266,7 @@ begin
 end;
 
 
+{ Return MenuFmtReadTime2. }
 function GetApFax4: string;
 
 begin
@@ -262,6 +274,7 @@ begin
 end;
 
 
+{ Update FieldWord, FieldWord2 and call ApFaxUpdateApFax85. }
 procedure ApFaxUpdateApFax87(Arg5: pointer);
 
 begin
@@ -273,6 +286,7 @@ begin
 end;
 
 
+{ Copy data from FaxCArea11Value to FieldValue4. }
 procedure ApFaxSetStatus(var Arg5);
 
 begin
@@ -314,6 +328,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeApFax(var Arg5);
 
 begin
@@ -329,6 +344,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and ApFaxSetStatus. }
 procedure ApFaxSetStatus2(var Arg5);
 
 begin
@@ -348,6 +364,7 @@ begin
 end;
 
 
+{ Call FreeApFax and UpdateSmalHel3. }
 procedure FreeApFax2(var Arg5);
 var
   Num6: TByteArray4;
@@ -358,9 +375,10 @@ begin
 end;
 
 
+{ Compute the result using PView5. }
 function GetApFax5(Arg8: pointer; Arg9: byte; Arg5: byte): byte;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
 
 begin
   with PView5(PPointer(Arg8)^)^ do begin
@@ -373,6 +391,7 @@ begin
 end;
 
 
+{ Update FieldCount7. }
 procedure SetApFax(Arg8: pointer; Arg5: pointer);
 var
   Num6: TByteArray4;
@@ -385,6 +404,7 @@ begin
 end;
 
 
+{ Call PView7. }
 procedure SetApFax2(Arg7: pointer; var Arg8; var Arg5);
 var
   Num6: TByteArray4;
@@ -397,6 +417,7 @@ begin
 end;
 
 
+{ Update FieldData3. }
 procedure SetApFax3(Arg8: pointer; Arg5: TStr79);
 var
   Num7: TByteArray4;
@@ -408,9 +429,10 @@ begin
 end;
 
 
+{ Update FieldData4. }
 procedure SetApFax4(Arg8: pointer; Arg5: TStr20);
 var
-  Addr: TByteArray4;
+  Addr: TByteArray4;  { addr }
 
 begin
   with PView9(PPointer(Arg8)^)^ do begin
@@ -419,6 +441,7 @@ begin
 end;
 
 
+{ Update FieldWord10, FieldWord11. }
 procedure SetApFax5(Arg8: pointer; Arg9: word; Arg5: word);
 var
   Num6: TByteArray4;
@@ -431,9 +454,10 @@ begin
 end;
 
 
+{ Read a block from Temp4. }
 function ApFaxReadBlock(Arg8: pointer; Arg9: byte; Arg5: boolean): boolean;
 var
-  Temp2: TByteArray129;
+  Temp2: TByteArray129;  { temp2 }
   Num8: word;
   Num9: word;
   Idx3: integer;
@@ -441,8 +465,8 @@ var
   Num10: word;
   Num11: word;
   Num12: word;
-  Temp3: TByteArray4;
-  Temp4: TFields3 absolute Temp2;
+  Temp3: TByteArray4;  { temp3 }
+  Temp4: TFields3 absolute Temp2;  { file used by ApFaxReadBlock }
   ArgView2: byte absolute Arg5;
   Value: byte absolute Num12;
 
@@ -507,34 +531,38 @@ begin
 end;
 
 
+{ Call ApFaxUpdateApFax85 and ApFaxClearBuffer2. }
 procedure RunApFax4(Arg9: pointer; Arg5: byte);
 type
   bytes = array[0..65000] of byte;
   pins = array[1..512] of byte;
+  { layout padding, count }
   fonthead = record Filler: array[$286..$28F] of byte; count: word; Filler23: array[$292..$2A3] of byte; pos:
   array[1..20] of
     word end;
   font = record
+    { layout padding, wide }
     Filler: longint; wide: shortint; Filler24: array[5..$25] of byte; buf: ^bytes; Filler25: array[$2A..$285] of byte;
-    head: fonthead; columns: array[1..256] of word;
+    head: fonthead; columns: array[1..256] of word;  { head, columns }
   end;
   job = record a: ^font end;
   pjob = ^job;
 var
   Num: word;
   Num6: word;
-  Temp: word;
-  Temp5: TByteArray512;
+  Temp: word;  { temp }
+  Temp5: TByteArray512;  { temp5 }
   Num13: word;
   Num14: word;
   Temp6: TFields4 absolute Num13;
 
+  { Update Temp7. }
   function GetApFax6(Arg13: word; Arg14: word): boolean;
   var
     Num15: TByteArray1;
     Num16: word;
-    Temp7: word;
-    Temp8: TByteArray4;
+    Temp7: word;  { temp7 }
+    Temp8: TByteArray4;  { temp8 }
 
   begin
     with PView13(PPointer(Arg9)^)^ do begin
@@ -548,11 +576,12 @@ var
   end;
 
 
+  { Update Temp6.f, Temp and call ApFaxUpdateApFax85. }
   procedure ApFaxClearBuffer2(Arg13: word; Arg14: word);
   var
     Num15: word;
     Num16: word;
-    Temp9: TByteArray4;
+    Temp9: TByteArray4;  { temp9 }
 
   begin
     with PView14(PPointer(Arg9)^)^ do begin
@@ -586,11 +615,12 @@ begin
 end;
 
 
+{ Update FieldIndex4, Temp, Temp10.f and call ApFaxUpdateApFax85. }
 procedure RunApFax5(Arg9: pointer; Arg5: byte);
 var
   Num: word;
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num2: word;
   Num3: word;
   Num4: longint;
@@ -598,6 +628,7 @@ var
   Temp10: TFields5 absolute Num4;
   Num17: word absolute Num4;
 
+  { Call PItems2. }
   procedure SetApFax6(Arg14: word);
   var
     Num16: TByteArray4;
@@ -613,9 +644,10 @@ var
   end;
 
 
+  { Update ArgView4.f, ArgView5, FieldIndex4 and call ApFaxUpdateApFax85. }
   function ApFaxClearBuffer3(Arg14: longint): boolean;
   var
-    Temp7: TByteArray5;
+    Temp7: TByteArray5;  { temp7 }
     ArgView4: TFields5 absolute Arg14;
     ArgView5: word absolute Arg14;
 
@@ -659,11 +691,12 @@ begin
 end;
 
 
+{ Read a block from FieldData8. }
 function ApFaxReadBlock2(Arg5: pointer): longint;
 var
   Num2: longint;
   Num3: word;
-  Temp11: TByteArray14;
+  Temp11: TByteArray14;  { temp11 }
   Temp12: TFields6 absolute Temp11;
   Temp13: TFields7 absolute Temp11;
   Temp14: TFields8 absolute Temp11;
@@ -686,11 +719,12 @@ begin
 end;
 
 
+{ Read a block from FieldData9. }
 function ApFaxReadBlock3(Arg5: pointer): boolean;
 var
   Num: TByteArray1;
   Num6: word;
-  Temp: word;
+  Temp: word;  { argument to blockread }
   Num3: TStr3;
   Num4: TByteArray4;
   Value3: TFields absolute Num3;
@@ -718,11 +752,12 @@ begin
 end;
 
 
+{ Call blockread and compute the return value. }
 function ApFaxReadBlock4(Arg5: pointer): byte;
 var
-  Temp: TStr4;
+  Temp: TStr4;  { temp }
   Num2: word;
-  Total2: TByteArray8;
+  Total2: TByteArray8;  { total2 }
   Temp17: TFields absolute Temp;
   Value4: byte absolute Temp;
 
@@ -737,11 +772,12 @@ begin
 end;
 
 
+{ Read a block from FieldData10. }
 function ApFaxReadBlock5(Arg5: pointer): boolean;
 var
   Num: TByteArray1;
   Num6: word;
-  Temp: word;
+  Temp: word;  { argument to blockread }
   Num3: TStr3;
   Num4: TByteArray4;
   Value3: TFields absolute Num3;
@@ -763,14 +799,16 @@ begin
 end;
 
 
+{ Read a block from FieldData13. }
 function RunApFax6(Arg10: pointer; Arg9: TStr79; Arg5: shortint): boolean;
 var
   Num7: word;
   Num18: word;
   Num19: word;
-  Temp18: real;
+  Temp18: real;  { temp18 }
   Num20: TByteArray4;
 
+  { Read a block from FieldData13. }
   procedure ApFaxReadBlock6;
   var
     Num16: TByteArray4;
@@ -893,6 +931,7 @@ begin
 end;
 
 
+{ Update FieldWord22. }
 procedure SetApFax7(Arg9: pointer; Arg5: word);
 var
   Num6: TByteArray4;
@@ -904,6 +943,7 @@ begin
 end;
 
 
+{ Update FieldValue35. }
 procedure SetApFax8(Arg9: pointer; Arg5: byte);
 var
   Num6: TByteArray4;
@@ -915,6 +955,7 @@ begin
 end;
 
 
+{ Copy data from FaxCArea11Value to FieldValue36. }
 procedure ApFaxUpdateApFax88(Arg5: pointer);
 var
   Num6: TByteArray4;
@@ -929,6 +970,7 @@ begin
 end;
 
 
+{ Write a block to FieldData17. }
 function ApFaxWriteBlock(Arg8: pointer; Arg5: TStr79): word;
 var
   Num7: word;
@@ -960,6 +1002,7 @@ begin
 end;
 
 
+{ Write a block to FieldData19. }
 function ApFaxWriteBlock2(Arg5: pointer): word;
 var
   Num6: word;
@@ -997,14 +1040,15 @@ begin
 end;
 
 
+{ Read a block from FieldData20. }
 function ApFaxReadBlock7(Arg9: pointer; Arg5: word): word;
 var
   Num6: word;
   Temp: integer;
   Num3: longint;
   Idx2: TByteArray12;
-  Addr: longint;
-  Temp19: TByteArray4;
+  Addr: longint;  { argument to blockread }
+  Temp19: TByteArray4;  { temp19 }
 
 begin
   with PView36(PPointer(Arg9)^)^ do begin
@@ -1036,10 +1080,11 @@ begin
 end;
 
 
+{ Write a block to FieldData21. }
 function ApFaxWriteBlock3(Arg10: pointer; Arg8: word; var Arg5): word;
 var
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num3: longint;
   Num4: TByteArray4;
 
@@ -1069,6 +1114,7 @@ begin
 end;
 
 
+{ Call PView38. }
 procedure SetApFax9(Arg8: pointer; Arg9: word; Arg5: word);
 var
   Num6: pointer;
@@ -1107,6 +1153,7 @@ begin
 end;
 
 
+{ Call ApFaxUpdateApFax89. }
 procedure RunApFax7(Arg8: longint; Arg9: word; Arg5: byte);
 
 begin
@@ -1170,16 +1217,17 @@ begin
 end;
 
 
+{ Update FieldWord24, FieldWord25, Total and call ApFaxUpdateApFax85. }
 procedure ApFaxClearBuffer4(Arg8: pointer; var Arg5);
 var
   Num: word;
   Num6: word;
   Num2: pointer;
   Num3: word;
-  Flag: boolean;
-  Total: byte;
+  Flag: boolean;  { copied from Temp16.f }
+  Total: byte;  { total }
   Num4: word;
-  Total2: word;
+  Total2: word;  { total2 }
   Num5: word;
   Value3: byte absolute Num3;
   Temp16: TFields absolute Num3;
@@ -1299,6 +1347,7 @@ begin
 end;
 
 
+{ Rotate source bytes into the destination fax bitmap at the selected bit offset. }
 procedure RunApFax8(var Arg8; var Arg5); assembler;
 
   asm
@@ -1341,24 +1390,26 @@ procedure RunApFax8(var Arg8; var Arg5); assembler;
   end;
 
 
+{ Update Idx8, FaxArea15, ArgView6 and call ApFaxUpdateApFax85. }
 procedure ApFaxUpdateApFax90(Arg7: pointer; Arg8: string; Arg9: byte; Arg5: byte);
 var
   Idx6: integer;
-  Temp35: integer;
-  Temp36: TByteArray2;
+  Temp35: integer;  { temp35 }
+  Temp36: TByteArray2;  { temp36 }
   Num21: word;
   Idx7: integer;
   Num22: word;
   Idx8: integer;
   Num23: word;
-  Temp37: TByteArray4;
+  Temp37: TByteArray4;  { temp37 }
   ArgView6: byte absolute Arg8;
   ArgView7: TByteArray256 absolute Arg8;
   Value5: byte absolute Idx6;
 
+  { Fill the buffer at Value6. }
   procedure ApFaxCopyData3;
   var
-    Temp38: string;
+    Temp38: string;  { temp38 }
     Num24: word;
     Value6: byte absolute Temp38;
     Temp39: TByteArray256 absolute Temp38;
@@ -1418,9 +1469,10 @@ begin
 end;
 
 
+{ Call ApFaxUpdateApFax90 and TFields. }
 procedure ApFaxUpdateApFax91(Arg11: pointer; Arg6: string; Arg12: byte; var Arg10; var Arg9; Arg5: byte);
 var
-  Temp35: TByteArray4;
+  Temp35: TByteArray4;  { temp35 }
 
 begin
   with PView43(PPointer(Arg11)^)^ do begin
@@ -1438,6 +1490,7 @@ begin
 end;
 
 
+{ Call ApFaxUpdateApFax87 and SetApFax9. }
 procedure ApFaxCopyData4(Arg7: pointer; var Arg8; var Arg5);
 var
   Num: word;
@@ -1456,6 +1509,7 @@ begin
 end;
 
 
+{ Return (ioresult=0) and (Num6=Arg9). }
 function ApFaxWriteBlock4(Arg7: pointer; var Arg8; Arg9: word; Arg5: byte): boolean;
 var
   Num: TByteArray1;
@@ -1473,9 +1527,10 @@ begin
 end;
 
 
+{ Compute the result using PView47. }
 function GetApFax7(Arg10: pointer; var Arg9; Arg5: word): boolean;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
 
 begin
   with PView47(PPointer(Arg10)^)^ do begin
@@ -1484,11 +1539,12 @@ begin
 end;
 
 
+{ Update Temp, FieldWord34 and call ApFaxUpdateApFax87. }
 function ApFaxCopyData5(Arg9: pointer; Arg5: word): boolean;
 var
   Num: TByteArray1;
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
 
 begin
   with PView49(Arg9)^ do begin
@@ -1513,6 +1569,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and ApFaxSetStatus. }
 procedure ApFaxSetStatus3(var Arg5);
 
 begin
@@ -1536,6 +1593,7 @@ begin
 end;
 
 
+{ Call FreeApFax and UpdateSmalHel3. }
 procedure FreeApFax3(var Arg5);
 
 begin
@@ -1547,6 +1605,7 @@ begin
 end;
 
 
+{ Associate a path with FieldFile. }
 function ApFaxAssignFile(Arg5: pointer): word;
 
 begin
@@ -1561,6 +1620,7 @@ begin
 end;
 
 
+{ Update FieldWord36, FieldData23, FieldCount18 and call ApFaxUpdateApFax88. }
 procedure ApFaxRemoveFile(Arg8: pointer; Arg5: TStr79);
 label Branch;
 var
@@ -1569,7 +1629,7 @@ var
   Value7: byte;
   Num18: byte;
   Num19: word;
-  Temp40: string;
+  Temp40: string;  { argument to readln }
   Value8: byte absolute Temp40;
   Temp41: TFields absolute Temp40;
   Value9: byte absolute Num7;
@@ -1708,6 +1768,7 @@ Branch:
 end;
 
 
+{ Call ApMiscUpdateApMisc and FreeApFax4. }
 procedure ApFaxSetStatus4(var Arg5);
 
 begin
@@ -1728,6 +1789,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeApFax4(var Arg5);
 var
   Num6: TByteArray4;
@@ -1738,6 +1800,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function GetApFax8(Arg5: pointer): boolean;
 
 begin
@@ -1763,13 +1826,14 @@ begin
 end;
 
 
+{ Read a block from FieldData25. }
 procedure ApFaxReadBlock8(Arg8: pointer; var Arg5);
 var
   Num: integer;
   Value10: byte;
   Num6: byte;
   Value11: byte;
-  Temp: boolean;
+  Temp: boolean;  { temp }
 
 begin
   with PView64(Arg8)^ do begin
@@ -1824,11 +1888,12 @@ begin
 end;
 
 
+{ Update FieldFlag, Temp, FieldWord51 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus5(Arg5: pointer);
 var
   Num: integer;
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num2: word;
 
 begin
@@ -1903,6 +1968,7 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 function ApFaxReadBlock9(Arg5: pointer): word;
 var
   Num6: word;
@@ -1911,6 +1977,7 @@ begin
 end;
 
 
+{ Update FieldCount24, FieldPtr34 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus6(var Arg5);
 
 begin
@@ -1937,6 +2004,7 @@ begin
 end;
 
 
+{ Call FreeApFax4 and FreeApFax. }
 procedure FreeApFax5(var Arg5);
 
 begin
@@ -1948,6 +2016,7 @@ begin
 end;
 
 
+{ Update FieldWord58, FieldData27, FieldValue68 and call ApFaxUpdateApFax88. }
 procedure ApFaxRemoveFile2(Arg8: pointer; Arg5: TStr79);
 var
   Num25: word;
@@ -2016,6 +2085,7 @@ begin
 end;
 
 
+{ Update FieldCount25, FieldPtr38 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus7(var Arg5);
 
 begin
@@ -2042,6 +2112,7 @@ begin
 end;
 
 
+{ Call FreeApFax4 and FreeApFax. }
 procedure FreeApFax6(var Arg5);
 
 begin
@@ -2053,15 +2124,16 @@ begin
 end;
 
 
+{ Read a block from FieldData29. }
 function ApFaxReadBlock10(Arg5: pointer): word;
 label Branch2;
 var
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num2: word;
   Num3: word;
-  Total: word;
-  Total2: longint;
+  Total: word;  { total }
+  Total2: longint;  { total2 }
   Idx: longint;
 
 begin
@@ -2115,6 +2187,7 @@ Branch2:
 end;
 
 
+{ Read a block from FieldData32. }
 procedure ApFaxReadBlock11(Arg8: pointer; Arg5: TStr79);
 label Branch3;
 var
@@ -2209,6 +2282,7 @@ Branch3:
 end;
 
 
+{ Update FieldCount31, FieldWord63, FieldWord64 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus8(var Arg5);
 
 begin
@@ -2242,6 +2316,7 @@ begin
 end;
 
 
+{ Call FreeApFax and UpdateSmalHel3. }
 procedure FreeApFax7(var Arg5);
 
 begin
@@ -2253,6 +2328,7 @@ begin
 end;
 
 
+{ Associate a path with FieldData37. }
 function ApFaxSetReset9(Arg5: pointer): word;
 var
   Num6: word;
@@ -2274,6 +2350,7 @@ begin
 end;
 
 
+{ Position the file cursor in FieldData38. }
 function ApFaxSeekFile(Arg8: pointer; Arg5: longint): boolean;
 
 begin
@@ -2289,6 +2366,7 @@ begin
 end;
 
 
+{ Read a block from FieldData39. }
 function ApFaxReadBlock12(Arg5: pointer): byte;
 
 begin
@@ -2308,6 +2386,7 @@ begin
 end;
 
 
+{ Set the result to Value10+Num6 shl 8 or Num6+Value10 shl 8. }
 function ApFaxGetApFax29(Arg5: pointer): word;
 var
   Value10: byte;
@@ -2328,10 +2407,11 @@ begin
 end;
 
 
+{ Update Temp. }
 function ApFaxGetApFax30(Arg5: pointer): longint;
 var
   Value11: byte;
-  Temp: byte;
+  Temp: byte;  { temp }
   Value12: byte;
   Num2: byte;
 
@@ -2354,6 +2434,7 @@ begin
 end;
 
 
+{ Update FieldValue79, FieldWord75. }
 function GetApFax11(Arg5: pointer): boolean;
 var
   Num: byte;
@@ -2387,17 +2468,19 @@ begin
 end;
 
 
+{ Dispatch on Num2 and call ApMiscUpdateApMisc. }
 function RunApFax10(Arg5: pointer): longint;
 var
-  Temp: word;
+  Temp: word;  { temp }
   Num2: word;
-  Total: longint;
-  Total2: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   Num26: word absolute Total2;
 
+  { Dispatch on Num2 and call ApMiscUpdateApMisc. }
   function ApFaxSetStatus9(Arg14: word): word;
   var
-    Temp7: TByteArray4;
+    Temp7: TByteArray4;  { temp7 }
 
   begin
     with PView97(PPointer(Arg5)^)^ do begin
@@ -2487,11 +2570,12 @@ begin
 end;
 
 
+{ Update Temp. }
 function ApFaxCheckStatus(Arg5: pointer): boolean;
 var
   Num: TByteArray1;
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
 
 begin
   with PView101(Arg5)^ do begin
@@ -2514,6 +2598,7 @@ begin
 end;
 
 
+{ Call TByteArray2 and fillchar. }
 procedure ApFaxClearBuffer5(Arg8: pointer; var Arg5);
 var
   Num: word;
@@ -2563,6 +2648,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and PFields12. }
 procedure ApFaxSetStatus10(Arg5: pointer);
 var
   Num: word;
@@ -2597,6 +2683,7 @@ begin
 end;
 
 
+{ Update FieldWord91, FieldData40, FieldWord90 and call ApFaxUpdateApFax88. }
 procedure RunApFax11(Arg8: pointer; Arg5: TStr79);
 label Branch4;
 var
@@ -2604,12 +2691,13 @@ var
   Num7: TByteArray2;
   Num18: word;
   Idx5: longint;
-  Temp18: TByteArray4;
-  Addr2: word;
+  Temp18: TByteArray4;  { temp18 }
+  Addr2: word;  { addr2 }
   Num20: word;
   Num27: word;
   Num28: word absolute Idx5;
 
+  { Update FieldWord91, FieldData40, FieldWord90 and call ApFaxUpdateApFax85. }
   procedure ApFaxRemoveFile3;
   var
     Num15: word;
@@ -2764,6 +2852,7 @@ Branch4:
 end;
 
 
+{ Fill the buffer at FieldValue84. }
 procedure ApFaxClearApFax18(var Arg5);
 
 begin
@@ -2787,6 +2876,7 @@ begin
 end;
 
 
+{ Call FreeApFax and UpdateSmalHel3. }
 procedure ApFaxUpdateApFax92(var Arg5);
 
 begin
@@ -2795,6 +2885,7 @@ begin
 end;
 
 
+{ Update FieldWord103, FieldData43, FieldWord102 and call ApFaxUpdateApFax88. }
 procedure ApFaxCloseClose12(Arg8: pointer; Arg5: TStr79);
 label Branch5;
 var
@@ -2925,10 +3016,12 @@ Branch5:
 end;
 
 
+{ Read a block from FieldData46. }
 function ApFaxGetApFax34(Arg5: pointer): word;
 var
   Num6: word;
 
+  { Read a block from FieldData46. }
   function ReadClose: boolean;
 
   begin
@@ -2970,6 +3063,7 @@ begin
 end;
 
 
+{ Run the assembly loop with CX as the counter. }
 procedure ApFaxUpdateApFax93(var Arg9; Arg5: word); assembler;
 
   asm
@@ -2994,6 +3088,7 @@ procedure ApFaxUpdateApFax93(var Arg9; Arg5: word); assembler;
   end;
 
 
+{ Read a block from FieldData47. }
 procedure ApFaxSeekApFax4(Arg8: pointer; var Arg5);
 
 begin
@@ -3011,6 +3106,7 @@ begin
 end;
 
 
+{ Update FieldIndex15, FieldIndex16. }
 procedure SetApFax10(Arg10: pointer; Arg9: longint; Arg5: word);
 
 begin
@@ -3030,6 +3126,7 @@ begin
 end;
 
 
+{ Update FieldWord118, FieldWord119. }
 procedure SetApFax11(Arg7: pointer; Arg8: pointer; Arg9: word; Arg5: word);
 var
   Num6: TByteArray4;
@@ -3042,10 +3139,11 @@ begin
 end;
 
 
+{ Call RunApFax and compute the return value. }
 function GetApFax12(Arg7: pointer; var Arg8; var Arg5): word;
 var
   Num6: word;
-  Temp: word;
+  Temp: word;  { temp }
 
 begin
   with PView123(Arg7)^ do begin
@@ -3076,6 +3174,7 @@ begin
 end;
 
 
+{ Dispatch on FieldWord128 and call SetApFax10, SetApFax11. }
 procedure DispatchApFax(Arg6: pointer; Arg7: longint; var Arg8; var Arg5);
 var
   Num: word;
@@ -3123,6 +3222,7 @@ begin
 end;
 
 
+{ Update FieldWord131, FieldWord132, FieldWord133 and call ApFaxUpdateApFax85. }
 procedure ApFaxSetStatus11(Arg8: pointer; var Arg5);
 
 begin
@@ -3141,6 +3241,7 @@ begin
 end;
 
 
+{ Call ApFaxSetStatus11 and DispatchApFax. }
 procedure ApFaxCheckStatus2(Arg5: pointer);
 
 begin
@@ -3161,6 +3262,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeApFax8(Arg5: pointer);
 
 begin
@@ -3171,6 +3273,7 @@ begin
 end;
 
 
+{ Update FieldCount57, FieldCount58, FieldCount59 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus12(var Arg5);
 
 begin
@@ -3199,6 +3302,7 @@ begin
 end;
 
 
+{ Call FreeApFax8 and UpdateSmalHel3. }
 procedure FreeApFax9(var Arg5);
 
 begin
@@ -3211,6 +3315,7 @@ begin
 end;
 
 
+{ Update FieldWord136. }
 procedure SetApFax12(Arg9: pointer; Arg5: word);
 
 begin
@@ -3220,10 +3325,11 @@ begin
 end;
 
 
+{ Read a block from Temp43. }
 procedure ApFaxReadBlock13(Arg7: pointer; Arg8: TStr79; var Arg5);
 var
-  Temp42: TByteArray128;
-  Temp43: TFields3 absolute Temp42;
+  Temp42: TByteArray128;  { temp42 }
+  Temp43: TFields3 absolute Temp42;  { file used by ApFaxReadBlock13 }
 
 begin
   with PView131(Arg7)^ do begin
@@ -3250,6 +3356,7 @@ begin
 end;
 
 
+{ Update FieldCount62. }
 procedure SetApFax13(Arg8: pointer; Arg5: pointer);
 var
   ArgView: longint absolute Arg5;
@@ -3261,6 +3368,7 @@ begin
 end;
 
 
+{ Fill the destination with bytes from AL. }
 procedure SetApFax14(Arg8: pointer; Arg9: byte; Arg5: integer);
 var
   ArgView: byte absolute Arg5;
@@ -3360,9 +3468,10 @@ begin
 end;
 
 
+{ Set the result to (Arg5=108) or (Arg5=128) or (Arg5=216) or (Arg5=256). }
 function GetApFax13(Arg9: pointer; Arg5: word): boolean;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
 
 begin
   if PFields18(Arg9)^.f<>0 then begin
@@ -3373,6 +3482,7 @@ begin
 end;
 
 
+{ Return lo(FieldData48(Arg5, FieldCount63, FieldWord137, FieldValue95)). }
 function ApFaxSetStatus13(Arg5: pointer): byte;
 
 begin
@@ -3387,6 +3497,7 @@ begin
 end;
 
 
+{ Read a block from Temp53. }
 procedure RunApFax12(Arg10: pointer; Arg9: TStr79; Arg5: word);
 label Branch6, Branch7;
 var
@@ -3397,19 +3508,20 @@ var
   Num19: word;
   Idx5: integer;
   Idx9: integer;
-  Addr2: pointer;
-  Flag2: boolean;
-  Temp50: TByteArray129;
+  Addr2: pointer;  { addr2 }
+  Flag2: boolean;  { boolean for RunApFax12 }
+  Temp50: TByteArray129;  { temp50 }
   Value14: byte;
-  Temp51: TByteArray1;
+  Temp51: TByteArray1;  { temp51 }
   Num29: word;
-  Total3: longint;
-  Total4: longint;
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
   Value15: byte;
-  Temp52: TByteArray1;
+  Temp52: TByteArray1;  { temp52 }
   Num30: word;
   Temp53: TFields3 absolute Temp50;
 
+  { Read a block from Temp53. }
   function ApFaxReadBlock14: word;
   var
     Num16: word;
@@ -3589,12 +3701,13 @@ Branch7:
 end;
 
 
+{ Read a block from Temp55. }
 procedure ApFaxReadBlock15(Arg8: pointer; Arg5: TStr79);
 var
   Num25: word;
-  Temp54: TByteArray128;
+  Temp54: TByteArray128;  { temp54 }
   Num31: word;
-  Temp55: TFields3 absolute Temp54;
+  Temp55: TFields3 absolute Temp54;  { file used by ApFaxReadBlock15 }
 
 begin
   with PView137(Arg8)^ do begin
@@ -3628,6 +3741,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus14(var Arg5);
 
 begin
@@ -3638,6 +3752,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure ApFaxUpdateApFax94(var Arg5);
 
 begin
@@ -3645,6 +3760,7 @@ begin
 end;
 
 
+{ Update FieldCount66, FieldPtr77 and call ApMiscUpdateApMisc. }
 procedure ApFaxSetStatus15(var Arg5);
 
 begin
@@ -3671,6 +3787,7 @@ begin
 end;
 
 
+{ Call ApFaxUpdateApFax94 and FreeApFax9. }
 procedure FreeApFax11(var Arg5);
 
 begin
@@ -3680,20 +3797,22 @@ begin
 end;
 
 
+{ Write a block to f. }
 procedure ApFaxWriteBlock5(Arg5: pointer);
 type
   pcxhead = record
+    { id, version, encoding, bits, layout padding, hres, vres, pal }
     id, version, encoding, bits: byte; Filler23, Filler3, Filler26, Filler4, hres, vres: word; pal: array[0..47] of byte;
-    res, planes: byte; line, kind: word; rest: array[70..127] of byte;
+    res, planes: byte; line, kind: word; rest: array[70..127] of byte;  { res, planes, line, kind, rest }
   end;
-  image = record Filler: array[0..9] of byte; flags: word end;
-  fax = record Filler: longint; f: file end;
+  image = record Filler: array[0..9] of byte; flags: word end;  { view starts at +0x0A, flags }
+  fax = record Filler: longint; f: file end;  { layout padding, fax member f }
   job = record a: ^fax; b: ^image end;
   pjob = ^job;
   words = array[boolean] of word;
 var
-  Temp56: pcxhead;
-  Flag3: boolean;
+  Temp56: pcxhead;  { argument to ApFaxUpdateApFax85 }
+  Flag3: boolean;  { FlagIsSet result }
 
 begin
   with pjob(Arg5)^ do with a^, b^ do begin
@@ -3710,6 +3829,7 @@ begin
 end;
 
 
+{ Write a block to FieldData49. }
 procedure ApFaxWriteBlock6(Arg5: pointer);
 
 begin
@@ -3729,6 +3849,7 @@ begin
 end;
 
 
+{ Write a block to FieldData50. }
 procedure ApFaxWriteBlock7(Arg9: pointer; Arg5: byte);
 
 begin
@@ -3746,11 +3867,12 @@ begin
 end;
 
 
+{ Update Addr, Idx2, Idx and call ApFaxWriteBlock7. }
 function GetApFax14(Arg12: pointer; Arg7: word; Arg10: word; Arg8: word; Arg5: TByteArray16): byte;
 var
   Idx: integer;
   Idx2: integer;
-  Addr: pointer;
+  Addr: pointer;  { PFields21 result }
   Value16: byte absolute Idx;
 
 begin
@@ -3795,6 +3917,7 @@ begin
 end;
 
 
+{ Associate a path with FieldData54. }
 procedure ApFaxAssignFile3(Arg7: pointer; Arg8: TStr79; Arg5: TStr79);
 
 begin
@@ -3837,6 +3960,7 @@ begin
 end;
 
 
+{ Call ApFaxSetStatus15. }
 procedure RunApFax13(var Arg5);
 
 begin
@@ -3844,6 +3968,7 @@ begin
 end;
 
 
+{ Call FreeApFax11. }
 procedure RunApFax14(var Arg5);
 
 begin
@@ -3851,11 +3976,12 @@ begin
 end;
 
 
+{ Write a block to FieldData56. }
 procedure ApFaxWriteBlock8(Arg7: pointer; Arg8: TStr79; Arg5: TStr79);
 label Branch8;
 var
-  Temp57: TByteArray4096;
-  Total5: longint;
+  Temp57: TByteArray4096;  { temp57 }
+  Total5: longint;  { argument to ApFaxUpdateApFax85 }
   Num32: word;
   Temp58: TItems9 absolute Total5;
 
@@ -3920,6 +4046,7 @@ Branch8:
 end;
 
 
+{ Call RunApFax2. }
 procedure ApFaxUpdateApFax95;
 
 begin

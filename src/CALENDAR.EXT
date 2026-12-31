@@ -3,16 +3,18 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..1] of byte; f: word end;
+  TFields = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields member f }
   TByteArray6 = array[0..5] of byte;
-  TFields2 = record Filler: array[0..3] of byte; f: word end;
+  TFields2 = record Filler: array[0..3] of byte; f: word end;  { view starts at +0x04, TFields2 member f }
+  { view starts at +0x04, field word, view starts at +0x02 }
   TView = record case byte of 0: (Filler2: array[0..3] of byte; FieldWord: word); 1: (Filler3: array[0..1] of byte;
-  FieldWord2: word); 2: (
-    FieldWord3: word) end;
+  FieldWord2: word); 2: (  { field word2 }
+    FieldWord3: word) end;  { field word3 }
   PView = ^TView;
   TByteArray2 = array[0..1] of byte;
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 implementation
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 begin end;
 end.

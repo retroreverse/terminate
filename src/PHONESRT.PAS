@@ -7,14 +7,16 @@ procedure RunPhoneSrt(Arg11: integer; Arg: integer);
 procedure ShowPhoneSrtMenu;
 implementation
 
+{ Dispatch on PhonArea17 and call PFields, PFields2. }
 procedure RunPhoneSrt(Arg11: integer; Arg: integer);
 var
   Idx: integer;
   Idx2: integer;
   Idx3: integer;
   Num: word;
-  Addr: pointer;
+  Addr: pointer;  { addr }
 
+  { Dispatch on PhonArea17 and call PFields, PFields2. }
   procedure UpperPhoneSrt;
 
   begin
@@ -192,6 +194,7 @@ begin
 end;
 
 
+{ Update UserArea76, ModeArea12, LastKey and call WinPickUpdateWinPick17. }
 procedure ShowPhoneSrtMenu;
 
 begin

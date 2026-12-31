@@ -3,9 +3,9 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..2] of byte; f: byte end;
-  TFields2 = record Filler: array[0..1] of byte; f: byte end;
-  TFields3 = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields member f }
+  TFields2 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields2 member f }
+  TFields3 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields3 member f }
   TCharArray256 = array[0..255] of char;
   TByteArray1 = array[0..0] of byte;
   TStr32 = string[32];

@@ -10,6 +10,7 @@ procedure UpdateClear;
 procedure UpdateSelect(var Arg10);
 implementation
 
+{ Dispatch on Value2 and call OpenWindow, WindowsUpdateWindows44. }
 procedure CallStatUpdateCallStat3(Arg9: byte; var Arg10);
 var
   Value: byte;
@@ -103,8 +104,10 @@ begin
 end;
 
 
+{ Dispatch on CallArea20 and call OpenWindow, WriteAt. }
 procedure CallStatUpdateCallStat4;
 
+  { Update UserArea76, CallArea6, CallArea4 and call WriteAt. }
   procedure DrawCallStat;
 
   begin
@@ -133,8 +136,10 @@ procedure CallStatUpdateCallStat4;
   end;
 
 
+  { Write "Terminate report generated" and other text. }
   procedure RunCallStat;
 
+    { Write "Terminate report generated" and other text. }
     function CallStatReadDatePhonebook(Arg12: byte; Arg13: byte): string;
 
     begin
@@ -483,11 +488,12 @@ begin
 end;
 
 
+{ Associate a path with Temp3. }
 procedure WriteCopy;
 var
-  Temp: TByteArray128;
-  Temp2: TByteArray248;
-  Temp3: TFields11 absolute Temp;
+  Temp: TByteArray128;  { temp }
+  Temp2: TByteArray248;  { temp2 }
+  Temp3: TFields11 absolute Temp;  { file used by WriteCopy }
   Temp4: TFields12 absolute Temp;
   Temp5: TByteArray248 absolute Temp2;
   Temp6: TFields13 absolute Temp;
@@ -651,6 +657,7 @@ begin
 end;
 
 
+{ Write "Last connect or minimum baud rate". }
 procedure UpdateClear;
 var
   Value: byte;
@@ -994,6 +1001,7 @@ begin
 end;
 
 
+{ Update CallArea4, UserArea76, UserArea12 and call OpenWindow. }
 procedure UpdateSelect(var Arg10);
 
 begin

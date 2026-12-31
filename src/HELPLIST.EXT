@@ -6,46 +6,49 @@ type
   TStr80 = string[80];
   TItems = array[0..1] of string[80];
   TStr1 = string[1];
-var HelpArea: TStr80;
-var HelpArea2: TStr80;
-var HelpArea3: TStr80;
-var HelpArea4: TStr80;
-var HelpArea5: TStr80;
-var HelpArea6: TStr80;
-var HelpArea7: TStr80;
-var HelpArea8: TStr80;
-var HelpArea9: TStr80;
-var HelpArea10: TStr80;
-var HelpArea11: TStr80;
-var HelpArea12: TStr80;
-var HelpArea13: TStr80;
-var HelpArea14: TStr80;
-var HelpArea15: TStr80;
-var HelpArea16: TStr80;
-var HelpArea17: TStr80;
-var HelpArea18: TStr80;
-var HelpArea19: TStr80;
-var HelpArea20: TStr80;
-var CnstArea27View: TItems;
-var FileArea29: char;
-var HelpArea21: TStr80;
-var SetuArea26: byte;
-var PbSeArea58: TStr1;
-var ScrArea19: TStr1;
-var DialArea38: TStr1;
-var ProtArea20: TStr1;
-var CallArea16: char;
-var HelpArea22: TStr80;
-var ModeArea37: char;
-var UserArea28: char;
+var HelpArea: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea2: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea3: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea4: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea5: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea6: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea7: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea8: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea9: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea10: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea11: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea12: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea13: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea14: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea15: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea16: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea17: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea18: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea19: TStr80;  { imported TStr80 in HELPLIST }
+var HelpArea20: TStr80;  { imported TStr80 in HELPLIST }
+var CnstArea27View: TItems;  { imported TItems in HELPLIST }
+var FileArea29: char;  { imported char in HELPLIST }
+var HelpArea21: TStr80;  { imported TStr80 in HELPLIST }
+var SetuArea26: byte;  { imported byte in HELPLIST }
+var PbSeArea58: TStr1;  { imported TStr1 in HELPLIST }
+var ScrArea19: TStr1;  { imported TStr1 in HELPLIST }
+var DialArea38: TStr1;  { imported TStr1 in HELPLIST }
+var ProtArea20: TStr1;  { imported TStr1 in HELPLIST }
+var CallArea16: char;  { imported char in HELPLIST }
+var HelpArea22: TStr80;  { imported TStr80 in HELPLIST }
+var ModeArea37: char;  { imported char in HELPLIST }
+var UserArea28: char;  { imported char in HELPLIST }
 function LongStr(Number: longint): string;
 function RepeatChar(Code: byte; Width: byte): string;
 procedure SetMoreHelpSystem;
 implementation
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for SetMoreHelpSystem; the defining unit supplies the code. }
 procedure SetMoreHelpSystem;
 begin end;
 end.

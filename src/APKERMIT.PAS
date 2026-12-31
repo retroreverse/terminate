@@ -62,6 +62,7 @@ function ApKermitSetStatus10(Arg5: pointer): byte;
 procedure ApKermitCheckStatus4(Arg5: pointer);
 implementation
 
+{ Return GetSmalHel3(FieldValue, FieldValue2*FieldWord). }
 function AllocateApKermit2(Arg5: pointer): boolean;
 
 begin
@@ -73,6 +74,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeApKermit2(Arg5: pointer);
 
 begin
@@ -84,6 +86,7 @@ begin
 end;
 
 
+{ Update FieldValue5, FieldCount, FieldWord3. }
 procedure SetApKermit16(Arg5: pointer);
 
 begin
@@ -107,6 +110,7 @@ begin
 end;
 
 
+{ Call ApKermitSetStatus. }
 procedure InitKermit(var Arg8; Arg5: longint);
 
 begin
@@ -114,9 +118,10 @@ begin
 end;
 
 
+{ Update FieldCount2, FieldCount3, FieldCount4 and call ApMiscUpdateApMisc. }
 procedure ApKermitSetStatus(var Arg7; Arg6: longint; Arg4: TByteArray13; Arg5: word);
 var
-  Total: longint;
+  Total: longint;  { argument to ApAbsPclSetStatus }
   ArgView: TByteArray13 absolute Arg4;
   ArgView2: TFields absolute Arg4;
   ArgView3: byte absolute Arg4;
@@ -171,6 +176,7 @@ begin
 end;
 
 
+{ Call FreeApKermit2 and FreeApAbsPcl4. }
 procedure FreeApKermit3(var Arg5);
 
 begin
@@ -186,6 +192,7 @@ begin
 end;
 
 
+{ Update FieldValue20, FieldWord7, FieldWord9 and call CompArea6. }
 procedure SetApKermit17(Arg4: pointer; Arg5: word);
 
 begin
@@ -218,6 +225,7 @@ begin
 end;
 
 
+{ Update FieldCount8, FieldWord11. }
 procedure SetApKermit5(Arg4: pointer; Arg5: byte);
 
 begin
@@ -234,11 +242,12 @@ begin
 end;
 
 
+{ Dispatch on FieldValue27 and call FaxCArea30. }
 procedure DispatchApKermit2(Arg5: pointer);
 var
   Num: word;
   Num2: byte;
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
 
 begin
   with PView20(Arg5)^ do begin
@@ -276,6 +285,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure PutToChar(Arg4: pointer; Arg5: byte);
 var
   Num3: TByteArray8;
@@ -285,6 +295,7 @@ begin
 end;
 
 
+{ Update FieldCount10, FieldWord15, FieldWord16 and call FaxCArea30. }
 procedure SetApKermit9(Arg8: pointer; Arg4: byte; Arg5: word);
 var
   Value: byte;
@@ -330,6 +341,7 @@ begin
 end;
 
 
+{ Call ApComUpdateApCom12 and CompArea6. }
 procedure ApKermitCheckStatus(Arg10: pointer; var Arg8; Arg4: word; Arg5: byte);
 var
   Num: word;
@@ -353,6 +365,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure RunApKermit(Arg5: pointer);
 
 begin
@@ -364,6 +377,7 @@ begin
 end;
 
 
+{ Call FaxCArea30 and SetApKermit9. }
 procedure ProcessApKermit(Arg4: pointer; Arg5: byte);
 var
   Num: word;
@@ -387,6 +401,7 @@ begin
 end;
 
 
+{ Update FieldWord18, FieldWord19 and call move. }
 procedure ApKermitCopyData5(Arg8: pointer; Arg5: string);
 var
   ArgView6: byte absolute Arg5;
@@ -404,6 +419,7 @@ begin
 end;
 
 
+{ Update FieldWord21, FieldWord20 and call ApKermitCopyData5. }
 procedure SetApKermit18(Arg5: pointer);
 var
   Value: byte;
@@ -432,6 +448,7 @@ begin
 end;
 
 
+{ Call SetApKermit18 and CompArea6. }
 procedure RunApKermit8(Arg5: pointer);
 var
   Num5: TByteArray6;
@@ -444,6 +461,7 @@ begin
 end;
 
 
+{ Call RunApKermit8 and compute the return value. }
 function GetApKermit14(Arg5: pointer): boolean;
 var
   Num6: TByteArray9;
@@ -458,6 +476,7 @@ begin
 end;
 
 
+{ Update FieldCount16, FieldWord22, FieldCount17. }
 procedure SetApKermit2(Arg5: pointer);
 var
   Num4: TByteArray4;
@@ -477,6 +496,7 @@ begin
 end;
 
 
+{ Apply inc to word. }
 procedure PollApKermit2(Arg9: pointer; var Arg10; var Arg8; var Arg5);
 var
   Value: byte;
@@ -543,6 +563,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue44 and call ApMiscUpdateApMisc, CompArea4. }
 procedure ApKermitSetStatus2(Arg5: pointer);
 var
   Value: byte;
@@ -639,6 +660,7 @@ begin
 end;
 
 
+{ Return Arg5. }
 function GetApKermit15(Arg4: pointer; Arg5: integer): integer;
 
 begin
@@ -652,6 +674,7 @@ begin
 end;
 
 
+{ Return Arg5. }
 function GetApKermit16(Arg4: pointer; Arg5: word): word;
 
 begin
@@ -665,6 +688,7 @@ begin
 end;
 
 
+{ Return boolean(FieldData3[GetApKermit15(Arg5, FieldValue51)].a). }
 function GetApKermit17(Arg5: pointer): boolean;
 var
   Num2: TByteArray2;
@@ -676,6 +700,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function GetApKermit18(Arg5: pointer): boolean;
 var
   Num2: integer;
@@ -693,6 +718,7 @@ begin
 end;
 
 
+{ Set the result to -1 or Num4. }
 function GetApKermit19(Arg4: pointer; Arg5: word): integer;
 var
   Num4: integer;
@@ -710,6 +736,7 @@ begin
 end;
 
 
+{ Call PView44. }
 procedure SetApKermit19(Arg4: pointer; Arg5: word);
 var
   Num: word;
@@ -724,6 +751,7 @@ begin
 end;
 
 
+{ Call PollApKermit2 and PItems. }
 procedure RunApKermit9(Arg4: pointer; Arg5: byte);
 var
   Num: word;
@@ -735,6 +763,7 @@ var
   Value2: byte;
   Value3: byte;
 
+  { Call PollApKermit2 and PItems. }
   procedure ApKermitClearBuffer2;
 
   begin
@@ -792,6 +821,7 @@ begin
 end;
 
 
+{ Set the result to Num2<32 or abs(Num2)>32. }
 function GetApKermit20(Arg8: pointer; Arg4: byte; Arg5: byte): boolean;
 var
   Num2: integer;
@@ -809,6 +839,7 @@ begin
 end;
 
 
+{ Set the result to FieldValue55 or FieldData10[FieldValue56].a. }
 function GetApKermit21(Arg5: pointer): byte;
 
 begin
@@ -822,6 +853,7 @@ begin
 end;
 
 
+{ Set the result to FieldValue60 or Num4. }
 function GetApKermit22(Arg5: pointer): byte;
 var
   Num: byte;
@@ -855,6 +887,7 @@ begin
 end;
 
 
+{ Set the result to Arg4-Arg5 or Arg4+64-Arg5. }
 function GetApKermit23(Arg8: pointer; Arg4: byte; Arg5: byte): byte;
 var
   Num: TByteArray1;
@@ -870,6 +903,7 @@ begin
 end;
 
 
+{ Update FieldValue62, FieldValue63 and call RunApKermit9. }
 procedure ApKermitCopyData6(Arg4: pointer; Arg5: byte);
 var
   Value: byte;
@@ -914,6 +948,7 @@ begin
 end;
 
 
+{ Call SetApKermit9 and DispatchApKermit2. }
 procedure RunApKermit5(Arg5: pointer);
 
 begin
@@ -925,6 +960,7 @@ begin
 end;
 
 
+{ Call SetApKermit9 and DispatchApKermit2. }
 procedure SetApKermit20(Arg4: pointer; Arg5: byte);
 var
   Value: byte;
@@ -945,6 +981,7 @@ begin
 end;
 
 
+{ Call PollApKermit2 and compute the return value. }
 function GetApKermit24(Arg4: pointer; Arg5: byte): word;
 var
   Num4: word;
@@ -969,6 +1006,7 @@ begin
 end;
 
 
+{ Update FieldCount28, FieldWord33 and call ApMiscUpdateApMisc. }
 procedure ApKermitSetStatus3(Arg5: pointer);
 var
   Num: word;
@@ -1007,6 +1045,7 @@ begin
 end;
 
 
+{ Return Arg4. }
 function GetApKermit25(Arg8: pointer; Arg4: byte; Arg5: byte): byte;
 var
   Num: TByteArray1;
@@ -1022,6 +1061,7 @@ begin
 end;
 
 
+{ Call RunApKermit9 and ApMiscUpdateApMisc. }
 procedure ApKermitSetStatus4(Arg5: pointer);
 var
   Num: word;
@@ -1052,6 +1092,7 @@ begin
 end;
 
 
+{ Call ApAbsPclWriteBlock and erase. }
 procedure ApKermitRemoveFile2(Arg5: pointer);
 
 begin
@@ -1070,6 +1111,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue78 and call CompArea4, PItems. }
 procedure ApKermitSetStatus5(Arg5: pointer);
 var
   Value: byte;
@@ -1157,11 +1199,12 @@ begin
 end;
 
 
+{ Update FieldValue83, FieldData22 and call move. }
 procedure ApKermitCopyData(Arg5: pointer);
 var
-  Temp2: TByteArray68;
-  Temp3: TStr8;
-  Temp4: TStr4;
+  Temp2: TByteArray68;  { argument to FSplit }
+  Temp3: TStr8;  { argument to FSplit }
+  Temp4: TStr4;  { argument to FSplit }
 
 begin
   with PView73(Arg5)^ do begin
@@ -1178,6 +1221,7 @@ begin
 end;
 
 
+{ Update FieldValue85, FieldValue93 and call SetApKermit9. }
 procedure SetApKermit14(Arg5: pointer);
 var
   Value: byte;
@@ -1227,6 +1271,7 @@ begin
 end;
 
 
+{ Apply write to StdOutput. }
 procedure ApKermitWriteText(Arg5: pointer);
 var
   Num: integer;
@@ -1240,6 +1285,7 @@ begin
 end;
 
 
+{ Update FieldWord47, FieldWord46 and call move. }
 procedure ApKermitCopyData7(Arg4: pointer; Arg5: word);
 var
   Num: word;
@@ -1259,9 +1305,10 @@ begin
 end;
 
 
+{ Update Temp5, FieldWord49 and call move. }
 procedure ApKermitCopyData2(Arg5: pointer);
 var
-  Temp5: TStr79;
+  Temp5: TStr79;  { ApmiApmoGetApmiApmo6 result }
   Temp6: TFields4 absolute Temp5;
   Value5: byte absolute Temp5;
 
@@ -1281,11 +1328,12 @@ begin
 end;
 
 
+{ Update FieldValue99, FieldValue100, FieldData25 and call ApMiscUpdateApMisc. }
 procedure ApKermitSetStatus6(Arg5: pointer);
 var
   Value: byte;
   Num2: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num9: word;
   Value6: byte absolute Temp;
 
@@ -1375,6 +1423,7 @@ begin
 end;
 
 
+{ Call move and PFields10. }
 procedure ApKermitCopyData4(Arg5: pointer);
 var
   Value: byte;
@@ -1421,9 +1470,10 @@ begin
 end;
 
 
+{ Update FieldValue118. }
 function ApKermitCheckStatus2(Arg5: pointer): boolean;
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView87(PPointer(Arg5)^)^ do begin
@@ -1439,6 +1489,7 @@ begin
 end;
 
 
+{ Update FieldWord65, FieldCount40, FieldWord62 and call ApMiscUpdateApMisc. }
 procedure RunApKermit6(Arg5: pointer);
 label Branch;
 var
@@ -1450,6 +1501,7 @@ var
   Num8: word;
   Value8: byte absolute Num3;
 
+  { Return FieldValue119<word(Arg12). }
   function GetApKermit26(Arg11: byte; var Arg12): boolean;
   var
     Num10: word;
@@ -1469,6 +1521,7 @@ var
   end;
 
 
+  { Update FieldWord61, FieldValue120, FieldWord65 and call RunApKermit8. }
   function ApKermitSetStatus7: boolean;
 
   begin
@@ -1578,6 +1631,7 @@ Branch:
 end;
 
 
+{ Fill the buffer at FieldValue137. }
 procedure ApKermitSetStatusFile(Arg5: pointer);
 
 begin
@@ -1626,6 +1680,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue146. }
 procedure ApKermitSetStatus8(Arg5: pointer);
 
 begin
@@ -1658,6 +1713,7 @@ begin
 end;
 
 
+{ Dispatch on PortStatus and call ApMiscUpdateApMisc, NewTimer. }
 function ApKermitSetStatusProtocol(Arg5: pointer): byte;
 
 begin
@@ -1948,10 +2004,11 @@ begin
 end;
 
 
+{ Call ApKermitSetStatus8 and FieldData38. }
 procedure ApKermitCheckStatus3(Arg5: pointer);
 var
   Value: byte;
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView101(PPointer(Arg5)^)^ do begin
@@ -1969,6 +2026,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue170. }
 procedure ApKermitSetStatus9(Arg5: pointer);
 
 begin
@@ -2000,6 +2058,7 @@ begin
 end;
 
 
+{ Dispatch on PortStatus and call ApMiscUpdateApMisc, NewTimer. }
 function ApKermitSetStatus10(Arg5: pointer): byte;
 
 begin
@@ -2442,6 +2501,7 @@ begin
 end;
 
 
+{ Call ApKermitSetStatus9 and FieldData53. }
 procedure ApKermitCheckStatus4(Arg5: pointer);
 
 begin

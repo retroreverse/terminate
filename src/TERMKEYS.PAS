@@ -73,9 +73,10 @@ procedure UpdateKeyboard;
 function TermKeysGetTermKeys36: word;
 implementation
 
+{ Write "Access password". }
 function TermKeysGetTermKeys22(Arg4: byte): boolean;
 var
-  Temp: TStr16;
+  Temp: TStr16;  { ShowDialogsPassword result }
 
 begin
   TermKeysGetTermKeys22 := true;
@@ -91,9 +92,10 @@ begin
 end;
 
 
+{ Update Letter, KeysArea7, IemsArea2 and call randomize. }
 procedure TermKeysUpdateTermKeys4;
 var
-  Letter: byte;
+  Letter: byte;  { random result }
 
 begin
   randomize;
@@ -109,6 +111,7 @@ begin
 end;
 
 
+{ Call ReadTimeTermKeys. }
 procedure TermKeysUpdateTermKeys5;
 
 begin
@@ -130,6 +133,7 @@ begin
 end;
 
 
+{ Dispatch on StarArea12. }
 function TermKeysGetTermKeys23: TStr20;
 
 begin
@@ -151,10 +155,11 @@ begin
 end;
 
 
+{ Dispatch on Letter and call randomize, ReplaceChars. }
 function TermKeysGetTermKeys5(Arg4: byte): string;
 var
-  Letter: byte;
-  Total: TStr10;
+  Letter: byte;  { random result }
+  Total: TStr10;  { TrimChars result }
 
 begin
   Total := TrimChars(FidoArea15, [32]);
@@ -214,6 +219,7 @@ begin
 end;
 
 
+{ Update CallArea5, CallArea6. }
 procedure TermKeysUpdateTermKeys6;
 
 begin
@@ -223,6 +229,7 @@ begin
 end;
 
 
+{ Call GetTime and GetDate. }
 procedure ReadTimeTermKeys;
 
 begin
@@ -236,9 +243,10 @@ begin
 end;
 
 
+{ Use interrupt 03h. }
 function TermKeysGetTermKeys6: byte;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
 
 begin
@@ -260,37 +268,38 @@ begin
 end;
 
 
+{ Update ScrArea3, Temp26.f, Total and call StartClock. }
 procedure TermKeysSetReset(var Arg9; Arg11: longint; Arg7: word; Arg2: longint; Arg3: word; Arg6: longint; Arg4: word);
 var
-  Total2: real;
-  Total: real;
-  Temp: real;
-  Temp3: real;
-  Temp4: real;
-  Total3: longint;
-  Temp5: real;
-  Temp6: real;
-  Temp7: real;
-  Temp8: real;
-  Temp9: real;
-  Temp10: real;
+  Total2: real;  { total2 }
+  Total: real;  { copied from 1485845.781665802 }
+  Temp: real;  { temp }
+  Temp3: real;  { copied from 235845.7666633129 }
+  Temp4: real;  { copied from 44545.78166627884 }
+  Total3: longint;  { UpdateCrc32 result }
+  Temp5: real;  { temp5 }
+  Temp6: real;  { temp6 }
+  Temp7: real;  { temp7 }
+  Temp8: real;  { temp8 }
+  Temp9: real;  { temp9 }
+  Temp10: real;  { temp10 }
   Value: byte;
-  Temp11: TByteArray1;
-  Temp12: real;
-  Total4: real;
-  Temp13: real;
-  Temp14: real;
-  Temp15: real;
-  Temp16: real;
-  Temp17: real;
-  Temp18: real;
-  Temp19: real;
-  Temp20: real;
-  Temp21: real;
-  Temp22: real;
-  Temp23: real;
-  Temp24: TByteArray1;
-  Temp25: TStr50;
+  Temp11: TByteArray1;  { temp11 }
+  Temp12: real;  { temp12 }
+  Total4: real;  { total4 }
+  Temp13: real;  { temp13 }
+  Temp14: real;  { temp14 }
+  Temp15: real;  { temp15 }
+  Temp16: real;  { random result }
+  Temp17: real;  { temp17 }
+  Temp18: real;  { temp18 }
+  Temp19: real;  { temp19 }
+  Temp20: real;  { temp20 }
+  Temp21: real;  { temp21 }
+  Temp22: real;  { temp22 }
+  Temp23: real;  { temp23 }
+  Temp24: TByteArray1;  { temp24 }
+  Temp25: TStr50;  { GetStrUtil14 result }
   Value2: byte;
   Num2: longint absolute Total2;
   Temp26: TFields2 absolute Total2;
@@ -470,6 +479,7 @@ begin
 end;
 
 
+{ Update UserArea76, ImpoArea, FaxArea12 and call OpenWindow. }
 procedure TermKeysSetReset2(var Arg4);
 
 begin
@@ -520,6 +530,7 @@ begin
 end;
 
 
+{ Call UpdateOpCrt10 and RunWindows3. }
 procedure TermKeysWriteTermKeys;
 
 begin
@@ -532,15 +543,16 @@ begin
 end;
 
 
+{ Associate a path with Temp34. }
 procedure TermKeysSetClose3;
 var
-  Temp2: TByteArray2;
-  Letter2: TByteArray1;
+  Temp2: TByteArray2;  { argument to GetTime }
+  Letter2: TByteArray1;  { letter2 }
   Num: byte;
-  Total2: TByteArray2;
-  Addr: TByteArray2;
-  Temp33: TByteArray128;
-  Temp34: TFields3 absolute Temp33;
+  Total2: TByteArray2;  { total2 }
+  Addr: TByteArray2;  { argument to GetTime }
+  Temp33: TByteArray128;  { argument to SetFAttr }
+  Temp34: TFields3 absolute Temp33;  { file used by TermKeysSetClose3 }
 
 begin
   GetTime(Temp2, Num, Total2, Addr);                                  { Read the system clock. }
@@ -556,10 +568,11 @@ begin
 end;
 
 
+{ Associate a path with Temp36. }
 procedure TermKeysSetClose4;
 var
-  Temp35: TByteArray128;
-  Temp36: TFields3 absolute Temp35;
+  Temp35: TByteArray128;  { argument to SetFAttr }
+  Temp36: TFields3 absolute Temp35;  { file used by TermKeysSetClose4 }
 
 begin
   DgroArea297 := 1;
@@ -572,6 +585,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function TermKeysGetTermKeys7(Arg5: string; var Arg4): boolean;
 var
   Value3: byte;
@@ -588,15 +602,16 @@ begin
 end;
 
 
+{ Update Temp37, CallArea5 and call FindFirst. }
 function TermKeysGetTermKeys24(Arg4: byte): string;
 var
-  Letter: TByteArray1;
-  Temp37: TStr128;
-  Temp22: TStr13;
-  Temp38: TByteArray4;
-  Total11: longint;
-  Temp39: TByteArray22;
-  Temp40: TByteArray4;
+  Letter: TByteArray1;  { letter }
+  Temp37: TStr128;  { TrimChars result }
+  Temp22: TStr13;  { argument to copy }
+  Temp38: TByteArray4;  { temp38 }
+  Total11: longint;  { total11 }
+  Temp39: TByteArray22;  { argument to FindFirst }
+  Temp40: TByteArray4;  { temp40 }
   Value4: byte absolute Temp22;
 
 begin
@@ -626,9 +641,10 @@ begin
 end;
 
 
+{ Update Temp7, KeysArea19, KeysArea20 and call delete. }
 function TermKeysGetTermKeys25(var Arg5: openstring; Arg4: word): byte;
 var
-  Temp7: TStr50;
+  Temp7: TStr50;  { TrimRight result }
   Value5: byte;
   Value6: byte;
   Value7: byte absolute Temp7;
@@ -698,10 +714,11 @@ begin
 end;
 
 
+{ Update Temp43. }
 function TermKeysGetTermKeys9(Arg4: TByteArray8): string;
 var
-  Temp42: TByteArray1;
-  Temp43: TStr6;
+  Temp42: TByteArray1;  { temp42 }
+  Temp43: TStr6;  { temp43 }
   ArgView4: TFields7 absolute Arg4;
   Value8: byte absolute Temp43;
   ArgView: word absolute Arg4;
@@ -718,6 +735,7 @@ begin
 end;
 
 
+{ Call delete and fillchar. }
 procedure ClearTermKeys(Arg5: TStr20; var Arg4);
 var
   Value9: byte;
@@ -761,10 +779,11 @@ begin
 end;
 
 
+{ Update PbFiArea2Ch, Letter, Letter2 and call ClearTermKeys. }
 procedure ReadTermKeys(Arg4: byte);
 var
-  Letter: byte;
-  Temp2: char;
+  Letter: byte;  { letter }
+  Temp2: char;  { temp2 }
   Letter2: char;
 
 begin
@@ -835,6 +854,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function TermKeysGetTermKeys10: boolean;
 
 begin
@@ -852,6 +872,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function TermKeysGetTermKeys11(Arg4: TByteArray8): boolean;
 var
   ArgView4: TFields8 absolute Arg4;
@@ -866,6 +887,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function TermKeysGetTermKeys26(Arg5: TByteArray8; Arg4: TByteArray8): boolean;
 var
   ArgView7: word absolute Arg5;
@@ -887,6 +909,7 @@ begin
 end;
 
 
+{ Call ClearTermKeys and compute the return value. }
 function TermKeysGetTermKeys12(Arg5: string; Arg4: TByteArray8): boolean;
 var
   Num3: word;
@@ -907,6 +930,7 @@ begin
 end;
 
 
+{ Call FindFirst and compute the return value. }
 function TermKeysFindTermKeys(Arg4: string): boolean;
 
 begin
@@ -922,6 +946,7 @@ begin
 end;
 
 
+{ Call FindFirst and compute the return value. }
 function TermKeysFindTermKeys2(Arg4: string): boolean;
 
 begin
@@ -937,6 +962,7 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 function TermKeysSetReset3(Arg4: string): boolean;
 
 begin
@@ -961,11 +987,12 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 function SetTermKeys(Arg6: string; Arg4: byte): boolean;
 var
-  Temp44: TByteArray68;
-  Temp45: TStr9;
-  Temp46: TStr5;
+  Temp44: TByteArray68;  { argument to FSplit }
+  Temp45: TStr9;  { argument to FSplit }
+  Temp46: TStr5;  { argument to FSplit }
 
 begin
   SetTermKeys := false;
@@ -996,6 +1023,7 @@ begin
 end;
 
 
+{ Call append and rewrite and compute the return value. }
 function CreateTermKeys(var Arg4): byte;
 
 begin
@@ -1010,10 +1038,11 @@ begin
 end;
 
 
+{ Update PbFiArea2Ch, Total4, KeysArea24 and call TermKeysUpdateTermKeys20. }
 procedure TermKeysUpdateTime(Arg5: byte; Arg4: pointer);
 var
-  Temp47: TStr79;
-  Total4: longint;
+  Temp47: TStr79;  { argument to RunTermEng3 }
+  Total4: longint;  { ElapsedSecs result }
   ArgView4: longint absolute Arg4;
   Value10: byte absolute Temp47;
 
@@ -1069,6 +1098,7 @@ begin
 end;
 
 
+{ Call OpenWindow and RunWindows4. }
 procedure TermKeysUpdateTermKeys18(Arg4: string);
 var
   Value11: word;
@@ -1094,6 +1124,7 @@ begin
 end;
 
 
+{ Call WinPickUpdateWinPick20 and WinPickUpdateWinPick17. }
 procedure TermKeysUpdateTermKeys19(Arg6: string; Arg4: byte);
 
 begin
@@ -1112,6 +1143,7 @@ begin
 end;
 
 
+{ Call WinPickUpdateWinPick20 and WinPickUpdateWinPick17. }
 procedure TermKeysUpdateTermKeys20(Arg5: string; Arg6: word; Arg4: byte);
 
 begin
@@ -1130,9 +1162,10 @@ begin
 end;
 
 
+{ Update Arg3, UserArea12, Temp49 and call delete. }
 procedure TermKeysUpdateKey2(Arg3: string; Arg6: TStr40; Arg4: byte);
 var
-  Temp48: TByteArray406;
+  Temp48: TByteArray406;  { temp48 }
   Value12: byte;
   Value13: byte;
   Value14: byte;
@@ -1179,9 +1212,10 @@ begin
 end;
 
 
+{ Call delete. }
 procedure TermKeysUpdateTermKeys21(var Arg12; Arg2: word; var Arg5; var Arg4);
 var
-  Letter: byte;
+  Letter: byte;  { pos result }
 
 begin
   Letter := pos('!M', UpdateApmiApmo4(string(Arg12)));                { Locate the text in the string. }
@@ -1197,11 +1231,12 @@ begin
 end;
 
 
+{ Update Temp52, Temp51 and call delete. }
 function TermKeysGetTermKeys27(Arg4: string): string;
 var
-  Temp51: byte;
+  Temp51: byte;  { pos result }
   Value11: byte;
-  Temp52: string;
+  Temp52: string;  { UpdateApmiApmo4 result }
 
 begin
   Temp52 := UpdateApmiApmo4(Arg4);
@@ -1301,6 +1336,7 @@ begin
 end;
 
 
+{ Set the result to RepeatChar(46, ArgView4) or Arg4. }
 function TermKeysGetTermKeys28(Arg4: TStr30): TStr30;
 var
   ArgView4: byte absolute Arg4;
@@ -1314,6 +1350,7 @@ begin
 end;
 
 
+{ Set the result to RepeatChar(46, ArgView4) or Arg4. }
 function TermKeysGetTermKeys29(Arg4: TStr50): TStr50;
 var
   ArgView4: byte absolute Arg4;
@@ -1327,6 +1364,7 @@ begin
 end;
 
 
+{ Update CallArea5, CallArea6, CallArea7 and call StartClock. }
 function TermKeysGetTermKeys16: word;
 
 begin
@@ -1348,6 +1386,7 @@ begin
 end;
 
 
+{ Dispatch on KeysArea27 and call SetTermEmul11, PFields15. }
 procedure TermKeysUpdateTermKeys11(Arg4: char);
 
 begin
@@ -1367,6 +1406,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys11 and WindowsUpdateWindows43. }
 procedure TermKeysUpdateTermKeys22;
 
 begin
@@ -1383,6 +1423,7 @@ begin
 end;
 
 
+{ Update StrUArea2, IemsArea2, mem. }
 procedure TermKeysUpdateTermKeys13;
 
 begin
@@ -1393,10 +1434,11 @@ begin
 end;
 
 
+{ Associate a path with ImpoArea12. }
 procedure TermKeysSetWrite(Arg4: byte);
 var
-  Temp47: TStr79;
-  Temp53: TStr79;
+  Temp47: TStr79;  { copy result }
+  Temp53: TStr79;  { copy result }
   Num9: word;
 
 begin
@@ -1464,11 +1506,12 @@ begin
 end;
 
 
+{ Write "Capture file exists". }
 function TermKeysSetClose2(var Arg5; Arg4: TStr79): boolean;
 var
-  Temp54: TByteArray128;
-  Temp55: TStr79;
-  Temp56: TFields3 absolute Temp54;
+  Temp54: TByteArray128;  { temp54 }
+  Temp55: TStr79;  { ApmiApmoGetApmiApmo4 result }
+  Temp56: TFields3 absolute Temp54;  { file used by TermKeysSetClose2 }
 
 begin
   TermKeysSetClose2 := false;
@@ -1512,13 +1555,14 @@ begin
 end;
 
 
+{ Write "Capture file opened". }
 procedure SetCapture(Arg4: byte);
 var
-  Temp47: TStr79;
-  Temp53: TStr79;
-  Temp57: TByteArray256;
+  Temp47: TStr79;  { argument to assign }
+  Temp53: TStr79;  { ApmiApmoGetApmiApmo4 result }
+  Temp57: TByteArray256;  { temp57 }
   Value15: byte;
-  Temp58: text absolute Temp57;
+  Temp58: text absolute Temp57;  { file used by SetCapture }
   Temp59: TFields3 absolute Temp57;
 
 begin
@@ -1587,6 +1631,7 @@ begin
 end;
 
 
+{ Call delete and WinPickUpdateWinPick17 and compute the return value. }
 function TermKeysGetTermKeys30(var Arg12; Arg3: TStr80; Arg5: byte; Arg4: TCharSet): word;
 var
   Value16: byte;
@@ -1616,6 +1661,7 @@ begin
 end;
 
 
+{ Update SetuArea8, UserArea12, LastKey and call WinPickUpdateWinPick17. }
 function TermKeysGetTermKeys31(var Arg3; Arg6: TStr80; Arg4: byte): boolean;
 
 begin
@@ -1648,6 +1694,7 @@ begin
 end;
 
 
+{ Associate a path with PbSeArea416. }
 procedure ClearLoad(Arg4: TStr8);
 var
   ArgView4: byte absolute Arg4;
@@ -1671,12 +1718,13 @@ begin
 end;
 
 
+{ Allocate storage for Addr. }
 procedure TermKeysUpdateTermKeys14;
 var
-  Temp2: TByteArray2;
+  Temp2: TByteArray2;  { temp2 }
   Num: word;
-  Addr: pointer;
-  Total: longint;
+  Addr: pointer;  { argument to getmem }
+  Total: longint;  { total }
   Num10: word absolute Temp2;
 
 begin
@@ -1715,12 +1763,13 @@ begin
 end;
 
 
+{ Associate a path with Temp63. }
 function TermKeysSetReset4(Arg4: TStr79): boolean;
 var
-  Temp60: TByteArray256;
-  Temp61: TByteArray1;
-  Temp62: TStr80;
-  Temp63: text absolute Temp60;
+  Temp60: TByteArray256;  { temp60 }
+  Temp61: TByteArray1;  { temp61 }
+  Temp62: TStr80;  { argument to readln }
+  Temp63: text absolute Temp60;  { file used by TermKeysSetReset4 }
 
 begin
   TermKeysSetReset4 := false;
@@ -1749,10 +1798,11 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call OpenWindow, WindowsUpdateWindows43. }
 procedure TermKeysUpdateTransfer(Arg4: byte);
 var
-  Letter: byte;
-  Temp2: TByteArray1;
+  Letter: byte;  { letter }
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
   Value17: byte;
 
@@ -1837,9 +1887,10 @@ begin
 end;
 
 
+{ Update Temp51, ArgView8 and call delete. }
 function TermKeysGetTermKeys19(Arg4: string): string;
 var
-  Temp51: byte;
+  Temp51: byte;  { temp51 }
   ArgView4: byte absolute Arg4;
   ArgView8: TByteArray256 absolute Arg4;
 
@@ -1855,11 +1906,12 @@ begin
 end;
 
 
+{ Update Temp51, Temp52 and call insert. }
 function TermKeysGetTermKeys32(Arg4: string): string;
 var
-  Temp51: byte;
+  Temp51: byte;  { temp51 }
   Value11: TByteArray1;
-  Temp52: string;
+  Temp52: string;  { temp52 }
   ArgView4: byte absolute Arg4;
   Value18: byte absolute Temp52;
   Temp64: TByteArray256 absolute Temp52;
@@ -1879,11 +1931,12 @@ begin
 end;
 
 
+{ Update Temp51, Temp52. }
 function TermKeysGetTermKeys33(Arg4: string): string;
 var
-  Temp51: byte;
+  Temp51: byte;  { temp51 }
   Value11: TByteArray1;
-  Temp52: string;
+  Temp52: string;  { temp52 }
   Value19: byte absolute Temp52;
   ArgView8: byte absolute Arg4;
   ArgView: TCharArray256 absolute Arg4;
@@ -1904,10 +1957,11 @@ begin
 end;
 
 
+{ Allocate storage for EmulArea2. }
 procedure TermKeysUpdateTermKeys23(Arg4: byte);
 var
-  Letter: byte;
-  Temp2: TByteArray1;
+  Letter: byte;  { letter }
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
   Value17: byte;
 
@@ -2053,10 +2107,11 @@ begin
 end;
 
 
+{ Update Letter, Temp2, LastKey and call WaitTicks. }
 procedure TermKeysUpdateTermKeys24(var Arg4);
 var
-  Letter: byte;
-  Temp2: byte;
+  Letter: byte;  { letter }
+  Temp2: byte;  { LeadingNumber result }
 
 begin
   Letter := pos('/BOSS', string(Arg4))+5;                             { Locate the text in the string. }
@@ -2086,9 +2141,10 @@ begin
 end;
 
 
+{ Update DgroArea296, CallArea4, StarArea20 and call StartupClearStart. }
 procedure TermKeysUpdateConvert(Arg4: string);
 var
-  Temp51: byte;
+  Temp51: byte;  { temp51 }
   Value11: byte;
   ArgView4: byte absolute Arg4;
 
@@ -2156,6 +2212,7 @@ begin
 end;
 
 
+{ Update KeysArea11, LastKey, UserArea76 and call EngArea49. }
 procedure TermKeysUpdateKey3;
 
 begin
@@ -2188,6 +2245,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4. }
 function TermKeysGetTermKeys34(Arg4: byte): TStr5;
 
 begin
@@ -2204,9 +2262,10 @@ begin
 end;
 
 
+{ Call delete and insert and compute the return value. }
 function GetLine(Arg4: word): TStr30;
 var
-  Temp65: TStr25;
+  Temp65: TStr25;  { TrimRight result }
   Value20: byte;
 
 begin
@@ -2222,6 +2281,7 @@ begin
 end;
 
 
+{ Update NodeArea8, KeysArea12, KeysArea13 and call close. }
 procedure TermKeysCloseClose;
 
 begin
@@ -2242,6 +2302,7 @@ begin
 end;
 
 
+{ Update EngArea14, KeysArea10 and call TermKeysUpdateTermKeys19. }
 procedure TermKeysUpdateError;
 
 begin
@@ -2260,10 +2321,11 @@ begin
 end;
 
 
+{ Update Letter3, UserArea76 and call WriteColourAt. }
 procedure TermKeysUpdateTermKeys16(Arg12: byte; Arg2: byte; Arg5: TStr1; Arg4: TStr80);
 var
   Value21: byte;
-  Letter3: char;
+  Letter3: char;  { letter3 }
 
 begin
   Letter3 := UserArea76;
@@ -2276,15 +2338,16 @@ begin
 end;
 
 
+{ Write "Select name style, ESC to edit". }
 procedure TermKeysUpdateSelect2(var Arg4);
 var
-  Letter: char;
-  Temp2: TByteArray1;
-  Temp66: TByteArray102;
-  Temp67: TByteArray102;
-  Temp68: TStr50 absolute Temp67;
+  Letter: char;  { letter }
+  Temp2: TByteArray1;  { temp2 }
+  Temp66: TByteArray102;  { temp66 }
+  Temp67: TByteArray102;  { temp67 }
+  Temp68: TStr50 absolute Temp67;  { StrUtilGetStrUtil42 result }
   Temp69: TFields33 absolute Temp67;
-  Temp70: TStr50 absolute Temp66;
+  Temp70: TStr50 absolute Temp66;  { UpdateApmiApmo4 result }
   Temp71: TFields33 absolute Temp66;
   Temp72: TItems3 absolute Temp67;
 
@@ -2302,6 +2365,7 @@ begin
 end;
 
 
+{ Compute the result using StartupGetStartup5. }
 function TermKeysGetTermKeys35: longint;
 
 begin
@@ -2315,10 +2379,11 @@ begin
 end;
 
 
+{ Call PutString and TermEngClearBuffer. }
 procedure TermKeysUpdateTermKeys17;
 var
-  Total12: TStr9;
-  Temp43: TByteArray6;
+  Total12: TStr9;  { total12 }
+  Temp43: TByteArray6;  { temp43 }
 
 begin
   if SetuArea10=187 then begin
@@ -2331,20 +2396,21 @@ begin
 end;
 
 
+{ Update Temp73, Temp78, Temp75 and call ChangeFaxTabl. }
 procedure TermKeysUpdateDirectory(Arg6: string; Arg4: byte);
 var
-  Temp51: TByteArray1;
-  Temp73: TStr6;
-  Temp74: TByteArray1;
-  Temp75: TStr128;
+  Temp51: TByteArray1;  { temp51 }
+  Temp73: TStr6;  { argument to GetEnv }
+  Temp74: TByteArray1;  { temp74 }
+  Temp75: TStr128;  { argument to CostCompClearCostComp3 }
   Num11: word;
   Idx: integer;
-  Temp76: TByteArray4;
+  Temp76: TByteArray4;  { temp76 }
   Num12: word;
   Num13: word;
-  Temp77: TByteArray6;
+  Temp77: TByteArray6;  { temp77 }
   Num14: word;
-  Temp78: string;
+  Temp78: string;  { GetEnv result }
   ArgView15: byte absolute Arg6;
   Value22: byte absolute Temp78;
   Value23: byte absolute Temp75;
@@ -2389,6 +2455,7 @@ begin
 end;
 
 
+{ Write "Select keyboard action". }
 procedure UpdateKeyboard;
 
 begin
@@ -2402,10 +2469,11 @@ begin
 end;
 
 
+{ Return Num2. }
 function TermKeysGetTermKeys36: word;
 var
-  Total2: longint;
-  Total12: longint;
+  Total2: longint;  { total2 }
+  Total12: longint;  { total12 }
   Num2: word absolute Total2;
 
 begin

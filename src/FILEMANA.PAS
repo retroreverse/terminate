@@ -12,6 +12,7 @@ procedure FileManaUpdateFileMana2;
 procedure FileManaUpdateFileMana3(Arg10: string);
 implementation
 
+{ Dispatch on Arg10 and call OpenWindow, WriteColourAt. }
 procedure FileManaUpdateFile(Arg10: byte);
 
 begin
@@ -65,6 +66,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4Count and call WriteAt. }
 procedure FileManaUpdateFile2(Arg10: byte);
 
 begin
@@ -119,6 +121,7 @@ begin
 end;
 
 
+{ Dispatch on FileArea37 and call ColourRect. }
 procedure UpdateFileMana;
 
 begin
@@ -143,6 +146,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure FileManaUpdateFileMana;
 
 begin
@@ -171,10 +175,11 @@ begin
 end;
 
 
+{ Update PbFiArea2, UserArea12Word, FileArea45 and call OpenWindow. }
 procedure UpdateDelay(Arg10: TByteArray26);
 var
-  Temp: TByteArray1;
-  Temp2: TByteArray3;
+  Temp: TByteArray1;  { temp }
+  Temp2: TByteArray3;  { temp2 }
   Value: byte;
   Value2: byte absolute Temp2;
   Temp3: TFields absolute Temp2;
@@ -303,20 +308,22 @@ begin
 end;
 
 
+{ Write "Terminated" and other text. }
 procedure FileManaUpdateFileMana2;
 var
-  Total: longint;
-  Total2: longint;
-  Total3: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
 
+  { Write "Terminated" and other text. }
   procedure WriteSize(Arg12: TStr79);
   var
-    Temp4: TStr13;
-    Temp5: TByteArray8;
+    Temp4: TStr13;  { argument to WriteSize }
+    Temp5: TByteArray8;  { temp5 }
     Value3: byte;
-    Temp6: TByteArray21;
-    Total4: longint;
-    Total5: longint;
+    Temp6: TByteArray21;  { argument to FindFirst }
+    Total4: longint;  { argument to StrUtilCopyText3 }
+    Total5: longint;  { argument to NumberField }
 
   begin
     inc(Total, 1);
@@ -400,23 +407,25 @@ begin
 end;
 
 
+{ Write "Terminated" and other text. }
 procedure FileManaUpdateFileMana3(Arg10: string);
 var
-  Temp7: TByteArray128;
-  Total6: longint;
-  Total7: longint;
-  Total8: longint;
-  Temp8: TStr79;
+  Temp7: TByteArray128;  { temp7 }
+  Total6: longint;  { total6 }
+  Total7: longint;  { total7 }
+  Total8: longint;  { total8 }
+  Temp8: TStr79;  { temp8 }
   Temp9: TFields2 absolute Temp7;
 
+  { Write "Terminated" and other text. }
   procedure FileManaWriteSize(Arg12: TStr79);
   var
-    Temp4: TStr13;
-    Temp5: TByteArray8;
+    Temp4: TStr13;  { argument to FileManaWriteSize }
+    Temp5: TByteArray8;  { temp5 }
     Value3: byte;
-    Temp6: TByteArray21;
-    Total4: longint;
-    Total5: longint;
+    Temp6: TByteArray21;  { argument to FindFirst }
+    Total4: longint;  { argument to StrUtilCopyText3 }
+    Total5: longint;  { argument to NumberField }
 
   begin
     FindFirst(Arg12+'*.*', 63, Temp6);                                { Start the directory search. }

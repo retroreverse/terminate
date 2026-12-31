@@ -5,18 +5,18 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..9] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
-      2: (DataView2: TFields2);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..9] of byte);  { raw bytes of TObjectView }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
+      2: (DataView2: TFields2);  { data view2 }
     end;
     constructor InitListBase;
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..9] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..9] of byte);  { raw bytes of TObjectView2 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateListBase2;
   end;
@@ -28,6 +28,7 @@ procedure ListBaseUpdateListBase(Arg: TStr30; Arg2: longint; var Arg3);
 procedure ListBaseUpdateListBase2(var Arg3);
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitListBase;
 
 begin
@@ -37,9 +38,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateListBase2;
 var
-  Addr: pointer;
+  Addr: pointer;  { PFields3 result }
 
 begin
   while Fields.DataPtr<>nil do begin
@@ -50,9 +52,10 @@ begin
 end;
 
 
+{ Return ListBaseGetListBase(Arg, byte(Arg3)). }
 function GetListBase(Arg: TStr30; Arg2: longint; var Arg3): word;
 var
-  Addr2: TByteArray2;
+  Addr2: TByteArray2;  { addr2 }
 
 begin
   if ListBaseGetListBase(Arg, byte(Arg3))=0 then begin
@@ -64,9 +67,10 @@ begin
 end;
 
 
+{ Allocate storage for Addr2. }
 procedure UpdateListBase(Arg: TStr30; Arg2: longint; var Arg3);
 var
-  Addr2: pointer;
+  Addr2: pointer;  { argument to getmem }
 
 begin
   getmem(Addr2, 39);                                                  { Allocate the work area. }
@@ -82,10 +86,11 @@ begin
 end;
 
 
+{ Update Addr, Addr3. }
 function ListBaseGetListBase(var Arg2; var Arg3): word;
 var
-  Addr: word;
-  Addr3: pointer;
+  Addr: word;  { addr }
+  Addr3: pointer;  { PFields3 result }
 
 begin
   Addr := 1;
@@ -106,9 +111,10 @@ begin
 end;
 
 
+{ Update Addr3. }
 function ListBaseGetListBase2(Arg2: word; var Arg3): longint;
 var
-  Addr3: pointer;
+  Addr3: pointer;  { PFields3 result }
   Num: word;
 
 begin
@@ -126,9 +132,10 @@ begin
 end;
 
 
+{ Call PFields6. }
 procedure ListBaseUpdateListBase(Arg: TStr30; Arg2: longint; var Arg3);
 var
-  Addr2: pointer;
+  Addr2: pointer;  { PFields3 result }
 
 begin
   Addr2 := pointer(Arg3);
@@ -141,9 +148,10 @@ begin
 end;
 
 
+{ Update Addr. }
 procedure ListBaseUpdateListBase2(var Arg3);
 var
-  Addr: pointer;
+  Addr: pointer;  { PFields3 result }
 
 begin
   writeln(StdOutput);                                                 { Finish the output line. }

@@ -4,46 +4,46 @@ unit Imports;
 interface
 type
   TStr1 = string[1];
-var UserArea76: char;
-var SetuArea17: char;
-var CdPlArea: byte;
-var TaskArea: shortint;
-var NumFArea: byte;
-var CdPlArea2: word;
-var DgroArea99: byte;
-var ScrArea19: TStr1;
-var CdPlArea2Value: byte;
-var CallArea4: word;
-var UserArea12: word;
-var PbFiArea: word;
-var PbFiAreaValue: byte;
-var CdPlArea3: boolean;
-var CallArea5: longint;
-var CallArea6: longint;
-var ModeArea37: char;
-var ModeArea: byte;
-var ModeArea35: longint;
-var SetuArea15: longint;
-var LastKey: word;
-var UserArea12Ch: char;
-var ModeArea38: char;
-var WinPArea10: byte;
-var FileArea27: char;
-var CentreCol: byte;
-var ScrArea3: byte;
-var UserArea26: char;
-var UserArea28: char;
-var ModeArea2: char;
-var DialArea4: char;
-var ModeArea3: char;
-var UserArea10: char;
-var SmarArea3: char;
-var UserArea11: char;
-var UserArea27: char;
-var FileArea19: char;
-var ModeArea12: longint;
-var SetuArea13: longint;
-var WinPArea8: byte;
+var UserArea76: char;  { imported char in CDPLAYER }
+var SetuArea17: char;  { imported char in CDPLAYER }
+var CdPlArea: byte;  { imported byte in CDPLAYER }
+var TaskArea: shortint;  { imported shortint in CDPLAYER }
+var NumFArea: byte;  { imported byte in CDPLAYER }
+var CdPlArea2: word;  { imported word in CDPLAYER }
+var DgroArea99: byte;  { imported byte in CDPLAYER }
+var ScrArea19: TStr1;  { imported TStr1 in CDPLAYER }
+var CdPlArea2Value: byte;  { imported byte in CDPLAYER }
+var CallArea4: word;  { imported word in CDPLAYER }
+var UserArea12: word;  { imported word in CDPLAYER }
+var PbFiArea: word;  { imported word in CDPLAYER }
+var PbFiAreaValue: byte;  { imported byte in CDPLAYER }
+var CdPlArea3: boolean;  { imported boolean in CDPLAYER }
+var CallArea5: longint;  { imported longint in CDPLAYER }
+var CallArea6: longint;  { imported longint in CDPLAYER }
+var ModeArea37: char;  { imported char in CDPLAYER }
+var ModeArea: byte;  { imported byte in CDPLAYER }
+var ModeArea35: longint;  { imported longint in CDPLAYER }
+var SetuArea15: longint;  { imported longint in CDPLAYER }
+var LastKey: word;  { imported word in CDPLAYER }
+var UserArea12Ch: char;  { imported char in CDPLAYER }
+var ModeArea38: char;  { imported char in CDPLAYER }
+var WinPArea10: byte;  { imported byte in CDPLAYER }
+var FileArea27: char;  { imported char in CDPLAYER }
+var CentreCol: byte;  { imported byte in CDPLAYER }
+var ScrArea3: byte;  { imported byte in CDPLAYER }
+var UserArea26: char;  { imported char in CDPLAYER }
+var UserArea28: char;  { imported char in CDPLAYER }
+var ModeArea2: char;  { imported char in CDPLAYER }
+var DialArea4: char;  { imported char in CDPLAYER }
+var ModeArea3: char;  { imported char in CDPLAYER }
+var UserArea10: char;  { imported char in CDPLAYER }
+var SmarArea3: char;  { imported char in CDPLAYER }
+var UserArea11: char;  { imported char in CDPLAYER }
+var UserArea27: char;  { imported char in CDPLAYER }
+var FileArea19: char;  { imported char in CDPLAYER }
+var ModeArea12: longint;  { imported longint in CDPLAYER }
+var SetuArea13: longint;  { imported longint in CDPLAYER }
+var WinPArea8: byte;  { imported byte in CDPLAYER }
 function GetNumFmt5: boolean;
 procedure TermKeysUpdateTermKeys19(Arg: string; Arg2: byte);
 function GetNumFmt15(Arg2: byte): boolean;
@@ -82,7 +82,7 @@ function PickItem(Arg6: byte; Arg7: byte; var Arg5; Arg4: byte; Arg3: byte; Arg:
 procedure NumFmtCallDos17;
 procedure NumFmtCallDos15;
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg6: char; Arg7: char; Arg11: char; Arg5: byte; Arg4: byte;
-    Arg3: char; Arg2: string);
+    Arg3: char; Arg2: string);  { imported char in CDPLAYER, imported string in CDPLAYER }
 procedure RunWindows4;
 procedure DrawWindows(Arg7: byte; Arg11: byte; Arg5: byte; Arg4: byte; Arg3: char; Arg: byte; Arg2: byte);
 function RepeatChar(Code: byte; Width: byte): string;
@@ -99,111 +99,164 @@ procedure NumFmtCallDos11;
 procedure NumFmtCallDos12(Arg2: boolean);
 procedure CloseWindow;
 implementation
+{ Link stub for GetNumFmt5; the defining unit supplies the code. }
 function GetNumFmt5: boolean;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg: string; Arg2: byte);
 begin end;
+{ Link stub for GetNumFmt15; the defining unit supplies the code. }
 function GetNumFmt15(Arg2: byte): boolean;
 begin end;
+{ Link stub for NumFmtCallDos14; the defining unit supplies the code. }
 procedure NumFmtCallDos14(Arg3: longint; Arg2: longint);
 begin end;
+{ Link stub for GetNumFmt13; the defining unit supplies the code. }
 function GetNumFmt13(Arg2: byte): longint;
 begin end;
+{ Link stub for NumFmtCallDos6; the defining unit supplies the code. }
 function NumFmtCallDos6: longint;
 begin end;
+{ Link stub for GetNumFmt2; the defining unit supplies the code. }
 function GetNumFmt2(Arg2: longint): longint;
 begin end;
+{ Link stub for GetNumFmt8; the defining unit supplies the code. }
 function GetNumFmt8: boolean;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys20; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys20(Arg3: string; Arg: word; Arg2: byte);
 begin end;
+{ Link stub for NumFmtGetNumFmt20; the defining unit supplies the code. }
 function NumFmtGetNumFmt20(Arg2: byte): boolean;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for YesNo; the defining unit supplies the code. }
 function YesNo(Enabled: boolean): string;
 begin end;
+{ Link stub for GetNumFmt6; the defining unit supplies the code. }
 function GetNumFmt6: boolean;
 begin end;
+{ Link stub for GetNumFmt7; the defining unit supplies the code. }
 function GetNumFmt7: boolean;
 begin end;
+{ Link stub for GetNumFmt10; the defining unit supplies the code. }
 function GetNumFmt10: boolean;
 begin end;
+{ Link stub for GetNumFmt9; the defining unit supplies the code. }
 function GetNumFmt9: boolean;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for GetNumFmt11; the defining unit supplies the code. }
 function GetNumFmt11: byte;
 begin end;
+{ Link stub for GetNumFmt4; the defining unit supplies the code. }
 function GetNumFmt4(Arg2: longint): string;
 begin end;
+{ Link stub for GetNumFmt12; the defining unit supplies the code. }
 function GetNumFmt12: byte;
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg5: byte; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 begin end;
+{ Link stub for GetNumFmt3; the defining unit supplies the code. }
 function GetNumFmt3(Arg2: longint): string;
 begin end;
+{ Link stub for GetNumFmt18; the defining unit supplies the code. }
 function GetNumFmt18(Arg2: byte): longint;
 begin end;
+{ Link stub for ElapsedTicks; the defining unit supplies the code. }
 function ElapsedTicks(Clock: byte): longint;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for NumFmtCallDos7; the defining unit supplies the code. }
 function NumFmtCallDos7: byte;
 begin end;
+{ Link stub for NumFmtCallDos13; the defining unit supplies the code. }
 procedure NumFmtCallDos13;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for GetNumFmt16; the defining unit supplies the code. }
 function GetNumFmt16: shortint;
 begin end;
+{ Link stub for GetNumFmt17; the defining unit supplies the code. }
 function GetNumFmt17: longint;
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for GetNumFmt14; the defining unit supplies the code. }
 function GetNumFmt14(Arg2: byte): boolean;
 begin end;
+{ Link stub for PickItem; the defining unit supplies the code. }
 function PickItem(Arg6: byte; Arg7: byte; var Arg5; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte): word;
 begin end;
+{ Link stub for NumFmtCallDos17; the defining unit supplies the code. }
 procedure NumFmtCallDos17;
 begin end;
+{ Link stub for NumFmtCallDos15; the defining unit supplies the code. }
 procedure NumFmtCallDos15;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg6: char; Arg7: char; Arg11: char; Arg5: byte; Arg4: byte;
     Arg3: char; Arg2: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for DrawWindows; the defining unit supplies the code. }
 procedure DrawWindows(Arg7: byte; Arg11: byte; Arg5: byte; Arg4: byte; Arg3: char; Arg: byte; Arg2: byte);
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for NumFmtGetNumFmt21; the defining unit supplies the code. }
 function NumFmtGetNumFmt21: byte;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv16; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv16;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv17; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv17;
 begin end;
+{ Link stub for WinPickGetWinPick18; the defining unit supplies the code. }
 function WinPickGetWinPick18(Arg4: word; Arg3: word; Arg: word; Arg2: word): byte;
 begin end;
+{ Link stub for NumFmtClearNumFmt12; the defining unit supplies the code. }
 procedure NumFmtClearNumFmt12;
 begin end;
+{ Link stub for NumFmtCallDos11; the defining unit supplies the code. }
 procedure NumFmtCallDos11;
 begin end;
+{ Link stub for NumFmtCallDos12; the defining unit supplies the code. }
 procedure NumFmtCallDos12(Arg2: boolean);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
 end.

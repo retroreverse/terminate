@@ -36,6 +36,7 @@ begin
 end;
 
 
+{ Dispatch on ArgView.f. }
 function MonthLength(Arg4: longint): integer;
 var
   ArgView: TFields absolute Arg4;
@@ -58,9 +59,10 @@ begin
 end;
 
 
+{ Dispatch on ArgView2.f. }
 function ValidDate(Arg4: TByteArray6): boolean;
 var
-  ArgView: word absolute Arg4;
+  ArgView: word absolute Arg4;  { FullYear result }
   ArgView2: TFields absolute Arg4;
   ArgView3: TFields2 absolute Arg4;
   ArgView4: longint absolute Arg4;
@@ -85,9 +87,10 @@ begin
 end;
 
 
+{ Update ArgView. }
 function DateToDays(Arg4: TByteArray6): word;
 var
-  ArgView: word absolute Arg4;
+  ArgView: word absolute Arg4;  { FullYear result }
   ArgView2: TByteArray6 absolute Arg4;
   ArgView3: TFields absolute Arg4;
   ArgView4: TFields2 absolute Arg4;
@@ -116,6 +119,7 @@ begin
 end;
 
 
+{ Update FieldWord, FieldWord2, FieldWord3. }
 procedure DaysToDate(Arg3: word; var Arg4);
 var
   Num: longint;
@@ -162,12 +166,13 @@ begin
 end;
 
 
+{ Return DateToDays(Temp2). }
 function DosUtil8GetDosUtil85: word;
 var
   Num: word;
   Num3: word;
   Num2: word;
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { argument to GetDate }
   Num4: word;
   Num5: word;
   Num6: word;

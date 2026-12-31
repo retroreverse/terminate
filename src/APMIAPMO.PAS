@@ -18,16 +18,19 @@ procedure UpdateApmiApmo;
 procedure ApmiApmoUpdateApmiApmo;
 procedure ApmiApmoUpdateApmiApmo2;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApmiApmoUpdateApmiApmo4(var Arg; var Arg2; Arg3: word);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApmiApmoUpdateApmiApmo3; near;
 begin end;
 function ApmiApmoGetApmiApmo2(Arg2: string; var Arg5): boolean; near; forward;
 function ApmiApmoGetApmiApmo10(Arg5: byte): byte; near; forward;
 
+{ Return Temp. }
 function GetApmiApmo(Arg3: longint): string;
 var
-  Temp: string;
+  Temp: string;  { argument to str }
 
 begin
   str(Arg3, Temp);                                                    { Convert the number to text. }
@@ -35,9 +38,10 @@ begin
 end;
 
 
+{ Call ApmiApmoUpdateApmiApmo4 and fillchar and compute the return value. }
 function ClearApmiApmo(Arg4: string; Arg2: byte; Arg3: byte): string;
 var
-  Temp2: string;
+  Temp2: string;  { temp2 }
   ArgView: byte absolute Arg4;
   Value: byte absolute Temp2;
   ArgView2: TFields absolute Arg4;
@@ -58,6 +62,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function ApmiApmoGetApmiApmo(Arg3: string): string;
 var
   Num: word;
@@ -80,6 +85,7 @@ begin
 end;
 
 
+{ Compute the result using word. }
 function ApmiApmoGetApmiApmo2(Arg2: string; var Arg5): boolean;
 var
   Num2: word;
@@ -98,6 +104,7 @@ begin
 end;
 
 
+{ Compute the result using ApmiApmoGetApmiApmo2. }
 function ApmiApmoGetApmiApmo3(Arg4: string; Arg3: TStr4): string;
 var
   Num3: TByteArray2;
@@ -114,6 +121,7 @@ begin
 end;
 
 
+{ Compute the result using ApmiApmoGetApmiApmo2. }
 function ApmiApmoGetApmiApmo4(Arg4: string; Arg3: TStr4): string;
 var
   Num3: word;
@@ -130,6 +138,7 @@ begin
 end;
 
 
+{ Compute the result using ApmiApmoGetApmiApmo2. }
 function ApmiApmoGetApmiApmo5(Arg3: string): TStr4;
 var
   Num: word;
@@ -143,6 +152,7 @@ begin
 end;
 
 
+{ Return copy(Arg3, Num+1, 64). }
 function ApmiApmoGetApmiApmo6(Arg3: string): string;
 var
   Num: word;
@@ -158,6 +168,7 @@ begin
 end;
 
 
+{ Update Arg3. }
 function ApmiApmoGetApmiApmo7(Arg3: string): string;
 var
   Value2: byte;
@@ -172,6 +183,7 @@ begin
 end;
 
 
+{ Apply dec to Num. }
 function ApmiApmoGetApmiApmo8(Arg3: string): string;
 var
   Num: word;
@@ -200,6 +212,7 @@ begin
 end;
 
 
+{ Set the result to Arg3 or Arg3+. }
 function ApmiApmoGetApmiApmo9(Arg3: string): string;
 var
   ArgView3: byte absolute Arg3;
@@ -214,6 +227,7 @@ begin
 end;
 
 
+{ Update miApArea3. }
 procedure UpdateApmiApmo;
 
 begin
@@ -221,6 +235,7 @@ begin
 end;
 
 
+{ Return lo(miApArea4). }
 function ApmiApmoGetApmiApmo10(Arg5: byte): byte;
 
 begin
@@ -231,6 +246,7 @@ begin
 end;
 
 
+{ Update miApArea4Ptr, FaxCArea30View4 and call UpdateApmiApmo. }
 procedure ApmiApmoUpdateApmiApmo;
 var
   Value3: byte;
@@ -247,6 +263,7 @@ begin
 end;
 
 
+{ Call ApmiApmoUpdateApmiApmo. }
 procedure ApmiApmoUpdateApmiApmo2;
 
 begin

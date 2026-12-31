@@ -14,13 +14,15 @@ function ApMiscGetApMisc3: char;
 procedure ApMiscUpdateApMisc2;
 implementation
 
+{ Update Temp. }
 function RunApMisc(Arg: word): string;
 var
-  Temp: string;
+  Temp: string;  { temp }
 
+  { Update Temp, RunApMisc. }
   function ApMiscFormatNumberFile(Arg4: word): string;
   var
-    Temp2: string;
+    Temp2: string;  { argument to str }
 
   begin
     str(Arg4, Temp2);                                                 { Convert the number to text. }
@@ -454,6 +456,7 @@ begin
 end;
 
 
+{ Return Arg2+Arg. }
 function UpdateChecksum(Arg2: byte; Arg: word): word;
 
 begin
@@ -461,6 +464,7 @@ begin
 end;
 
 
+{ Return CnstArea118View[Arg shr 8 and 255] xor Arg shl 8 xor Arg2. }
 function UpdateCrc(Arg2: byte; Arg: word): word;
 
 begin
@@ -468,6 +472,7 @@ begin
 end;
 
 
+{ Update Arg, Arg2. }
 function UpdateCrcKermit(Arg2: byte; Arg: word): word;
 var
   Num: word;
@@ -487,6 +492,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function CheckRange(Arg3: word; Arg2: word; Arg: word): boolean;
 
 begin
@@ -506,6 +512,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApMiscUpdateApMisc(Arg: word);
 
 begin
@@ -513,6 +520,7 @@ begin
 end;
 
 
+{ Return char(DgroArea335). }
 function ApMiscGetApMisc3: char;
 
 begin
@@ -520,6 +528,7 @@ begin
 end;
 
 
+{ Update MiscArea. }
 procedure ApMiscUpdateApMisc2;
 
 begin

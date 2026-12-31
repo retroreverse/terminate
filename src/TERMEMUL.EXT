@@ -3,54 +3,62 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
-  TFields2 = record Filler: array[0..1] of byte; f: byte end;
-  TFields3 = record Filler: array[0..2] of byte; f: byte end;
-  TFields4 = record Filler: array[0..3] of byte; f: byte end;
-  TFields5 = record Filler: array[0..4] of byte; f: byte end;
-  TFields6 = record Filler: array[0..5] of byte; f: byte end;
-  TFields7 = record Filler: array[0..6] of byte; f: byte end;
-  TFields8 = record Filler: array[0..7] of byte; f: byte end;
-  TFields9 = record Filler: array[0..8] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
+  TFields2 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields2 member f }
+  TFields3 = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields3 member f }
+  TFields4 = record Filler: array[0..3] of byte; f: byte end;  { view starts at +0x04, TFields4 member f }
+  TFields5 = record Filler: array[0..4] of byte; f: byte end;  { view starts at +0x05, TFields5 member f }
+  TFields6 = record Filler: array[0..5] of byte; f: byte end;  { view starts at +0x06, TFields6 member f }
+  TFields7 = record Filler: array[0..6] of byte; f: byte end;  { view starts at +0x07, TFields7 member f }
+  TFields8 = record Filler: array[0..7] of byte; f: byte end;  { view starts at +0x08, TFields8 member f }
+  TFields9 = record Filler: array[0..8] of byte; f: byte end;  { view starts at +0x09, TFields9 member f }
   TCallBack = procedure(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte);
-  TFields10 = record Filler: array[0..9] of byte; f: byte end;
-  TFields11 = record Filler: array[0..4] of byte; f: char end;
+  TFields10 = record Filler: array[0..9] of byte; f: byte end;  { view starts at +0x0A, TFields10 member f }
+  TFields11 = record Filler: array[0..4] of byte; f: char end;  { view starts at +0x05, TFields11 member f }
   TCallBack2 = procedure(Arg: word; Arg2: word);
-  TFields12 = record Filler: array[0..10] of byte; f: byte end;
+  TFields12 = record Filler: array[0..10] of byte; f: byte end;  { view starts at +0x0B, TFields12 member f }
   TCallBack3 = procedure(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: byte);
   TCallBack4 = procedure(Arg: byte; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: byte; Arg7: byte);
   TCallBack5 = procedure(Arg: word; Arg2: word; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte);
-  TFields13 = record Filler: array[0..11] of byte; f: byte end;
-  TFields14 = record Filler: array[0..14] of byte; f: byte end;
+  TFields13 = record Filler: array[0..11] of byte; f: byte end;  { view starts at +0x0C, TFields13 member f }
+  TFields14 = record Filler: array[0..14] of byte; f: byte end;  { view starts at +0x0F, TFields14 member f }
   TCallBack6 = procedure(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte);
   TCallBack7 = procedure(Arg: word; Arg2: word; Arg3: byte; Arg4: byte);
-  TFields15 = record a: byte; z: array[0..8] of byte end;
+  TFields15 = record a: byte; z: array[0..8] of byte end;  { TFields15 member a, TFields15 member z }
   TItems = array[0..1] of TFields15;
   PItems = ^TItems;
-  TFields16 = record Filler: array[0..11] of byte; f: boolean end;
-  TFields17 = record Filler: array[0..12] of byte; f: boolean end;
-  TFields18 = record Filler: array[0..13] of byte; f: boolean end;
-  TFields19 = record Filler: array[0..14] of byte; f: boolean end;
-  TFields20 = record Filler: array[0..15] of byte; f: byte end;
+  TFields16 = record Filler: array[0..11] of byte; f: boolean end;  { view starts at +0x0C, TFields16 member f }
+  TFields17 = record Filler: array[0..12] of byte; f: boolean end;  { view starts at +0x0D, TFields17 member f }
+  TFields18 = record Filler: array[0..13] of byte; f: boolean end;  { view starts at +0x0E, TFields18 member f }
+  TFields19 = record Filler: array[0..14] of byte; f: boolean end;  { view starts at +0x0F, TFields19 member f }
+  TFields20 = record Filler: array[0..15] of byte; f: byte end;  { view starts at +0x10, TFields20 member f }
+  { field value, view starts at +0x01, field value2 }
   TView = record case byte of 0: (FieldValue: byte); 1: (Filler2: array[0..0] of byte; FieldValue2: byte); 2: (Filler3:
   array[0..1] of byte;
+    { field value3, view starts at +0x03, field value4, view starts at +0x04 }
     FieldValue3: byte); 3: (Filler4: array[0..2] of byte; FieldValue4: byte); 4: (Filler5: array[0..3] of byte;
-  FieldValue5: byte); 5: (Filler6:
+  FieldValue5: byte); 5: (Filler6:  { field value5 }
+    { field value6, view starts at +0x07, field value7 }
     array[0..4] of byte; FieldValue6: byte); 6: (Filler7: array[0..6] of byte; FieldValue7: byte); 7: (Filler8:
   array[0..7] of byte;
+    { field value8, view starts at +0x06, field value9, view starts at +0x09 }
     FieldValue8: byte); 8: (Filler9: array[0..5] of byte; FieldValue9: byte); 9: (Filler10: array[0..8] of byte;
-  FieldValue10: byte) end;
+  FieldValue10: byte) end;  { field value10 }
   PView = ^TView;
-  TFields21 = record Filler: array[0..13] of byte; f: byte end;
-  TFields22 = record Filler: array[0..12] of byte; f: byte end;
+  TFields21 = record Filler: array[0..13] of byte; f: byte end;  { view starts at +0x0E, TFields21 member f }
+  TFields22 = record Filler: array[0..12] of byte; f: byte end;  { view starts at +0x0D, TFields22 member f }
+  { field value11, view starts at +0x01, field value12 }
   TView2 = record case byte of 0: (FieldValue11: byte); 1: (Filler2: array[0..0] of byte; FieldValue12: byte); 2: (
-  Filler3: array[0..1] of byte;
+  Filler3: array[0..1] of byte;  { view starts at +0x02 }
+    { field value13, view starts at +0x03, field value14, view starts at +0x04 }
     FieldValue13: byte); 3: (Filler4: array[0..2] of byte; FieldValue14: byte); 4: (Filler5: array[0..3] of byte;
-  FieldValue15: byte); 5: (Filler6:
+  FieldValue15: byte); 5: (Filler6:  { field value15 }
+    { field value16, view starts at +0x07, field value17 }
     array[0..4] of byte; FieldValue16: byte); 6: (Filler7: array[0..6] of byte; FieldValue17: byte); 7: (Filler8:
   array[0..7] of byte;
+    { field value18, view starts at +0x06, field value19, view starts at +0x09 }
     FieldValue18: byte); 8: (Filler9: array[0..5] of byte; FieldValue19: byte); 9: (Filler10: array[0..8] of byte;
-  FieldValue20: byte) end;
+  FieldValue20: byte) end;  { field value20 }
   PView2 = ^TView2;
   TCallBack8 = procedure(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte);
   TCallBack9 = procedure(Arg: byte);
@@ -61,18 +69,21 @@ type
   TByteArray2 = array[0..1] of byte;
   TStr5 = string[5];
   TStr2 = string[2];
-  TFields23 = record Filler: array[0..2] of byte; f: TStr2 end;
+  TFields23 = record Filler: array[0..2] of byte; f: TStr2 end;  { view starts at +0x03, TFields23 member f }
   TByteArray6 = array[0..5] of byte;
+  { field value21, view starts at +0x01, field value22 }
   TView3 = record case byte of 0: (FieldValue21: byte); 1: (Filler2: array[0..0] of byte; FieldValue22: byte); 2: (
-  Filler3: array[0..1] of byte;
-    FieldCh: char); 3: (Filler4: array[0..2] of byte; FieldCh2: char) end;
+  Filler3: array[0..1] of byte;  { view starts at +0x02 }
+    FieldCh: char); 3: (Filler4: array[0..2] of byte; FieldCh2: char) end;  { field ch, view starts at +0x03, field ch2 }
   PView3 = ^TView3;
   TCallBack13 = procedure;
+  { field value23, view starts at +0x01, field value24 }
   TView4 = record case byte of 0: (FieldValue23: byte); 1: (Filler2: array[0..0] of byte; FieldValue24: byte); 2: (
-  Filler3: array[0..1] of byte;
+  Filler3: array[0..1] of byte;  { view starts at +0x02 }
+    { field ch3, view starts at +0x03, field value25, view starts at +0x08 }
     FieldCh3: char); 3: (Filler4: array[0..2] of byte; FieldValue25: byte); 4: (Filler5: array[0..7] of byte;
-  FieldValue26: byte); 5: (Filler6:
-    array[0..6] of byte; FieldValue27: byte) end;
+  FieldValue26: byte); 5: (Filler6:  { field value26 }
+    array[0..6] of byte; FieldValue27: byte) end;  { field value27 }
   PView4 = ^TView4;
   TCallBack14 = procedure(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte);
   TCallBack15 = procedure(Arg: word);
@@ -81,114 +92,117 @@ type
   PItems2 = ^TItems2;
   TStr3 = string[3];
   TByteArray4 = array[0..3] of byte;
+  { view starts at +0x07, field value28, view starts at +0x08 }
   TView5 = record case byte of 0: (Filler11: array[0..6] of byte; FieldValue28: byte); 1: (Filler2: array[0..7] of byte;
-  FieldValue29: byte); 2: (
-    Filler3: array[0..5] of byte; FieldValue30: byte) end;
+  FieldValue29: byte); 2: (  { field value29 }
+    Filler3: array[0..5] of byte; FieldValue30: byte) end;  { view starts at +0x06, field value30 }
   PView5 = ^TView5;
+  { view starts at +0x07, field value31, view starts at +0x08 }
   TView6 = record case byte of 0: (Filler11: array[0..6] of byte; FieldValue31: byte); 1: (Filler2: array[0..7] of byte;
-  FieldValue32: byte) end;
+  FieldValue32: byte) end;  { field value32 }
   PView6 = ^TView6;
+  { view starts at +0x04, field value33, view starts at +0x05 }
   TView7 = record case byte of 0: (Filler11: array[0..3] of byte; FieldValue33: byte); 1: (Filler2: array[0..4] of byte;
-  FieldValue34: byte) end;
+  FieldValue34: byte) end;  { field value34 }
   PView7 = ^TView7;
   TCharSet = set of 0..135;
   TCharArray2 = array[0..1] of char;
   TItems3 = array[0..1] of pointer;
-var EmulArea74: TCallBack;
-var EmulArea21: char;
-var EmulArea70: TCallBack2;
-var EmulArea74View: TCallBack3;
-var EmulArea71: TCallBack4;
-var EmulArea72: TCallBack5;
-var EmulArea72View: TCallBack6;
-var EmulArea69: TCallBack7;
-var EmulArea2: pointer;
-var EmulArea: byte;
-var EmulArea3: char;
-var EmulArea41: byte;
-var EmulArea47: byte;
-var TabStops: TCharSet;
-var EmulArea42: char;
-var EmulArea37: byte;
-var EmulArea71View: TCallBack8;
-var EmulArea45: char;
-var EmulArea4: byte;
-var EmulArea5: char;
-var StarArea34: TCallBack9;
-var EmulArea18: byte;
-var EmulArea51: boolean;
-var EmulArea48: char;
-var EmulArea54: byte;
-var EmulArea67: longint;
-var EmulArea56: byte;
-var EmulArea78: TCallBack10;
-var EmulArea25: byte;
-var EmulArea14: byte;
-var EmulArea13: byte;
-var EmulArea24: byte;
-var VtGraphicsView: TByteArray2;
-var EmulArea26: byte;
-var EmulArea10: byte;
-var EmulArea63: byte;
-var EmulArea28: byte;
-var EmulArea23: boolean;
-var EmulArea38: byte;
-var EmulArea55: char;
-var EmulArea36: byte;
-var EmulArea68: TCallBack11;
-var EmulArea68View: TCallBack12;
-var AvtPrefix: byte;
-var EmulArea64: byte;
-var EmulArea65: char;
-var EmulArea66: char;
-var CnstArea112View: TCharArray2;
-var EmulArea16: byte;
-var EmulArea17: byte;
-var DialArea: boolean;
-var EmulArea62: byte;
-var EmulArea59: char;
-var EmulArea61: char;
-var EmulArea60: char;
-var StarArea2: byte;
-var EmulArea58: byte;
-var EmulArea29: char;
-var KeysArea3: byte;
-var EmulArea40: char;
-var DgroArea160: boolean;
-var EmulArea57: boolean;
-var EmulArea15: boolean;
-var EmulArea43: byte;
-var EmulArea76: TCallBack9;
-var EmulArea67Word: word;
-var EmulArea7: byte;
-var EmulArea22: char;
-var EmulArea6: char;
-var EmulArea8: byte;
-var EmulArea9: byte;
-var EmulArea11: byte;
-var AvtReply: byte;
-var EmulArea20: byte;
-var EmulArea49: boolean;
-var EmulArea52: boolean;
-var EmulArea50: byte;
-var EmulArea53: byte;
-var EmulArea46: char;
-var EmulArea39: byte;
-var EmulArea34: byte;
-var EmulArea77: TCallBack13;
-var EmulArea30: char;
-var EmulArea32: byte;
-var EmulArea31: byte;
-var EmulArea33: byte;
-var EmulArea69View: TCallBack14;
-var EmulArea44: byte;
-var EmulArea75: TCallBack15;
-var EmulArea73: TCallBack16;
-var EmulArea35: char;
-var CnstArea113View: TItems3;
-var StdOutput: text;
-var EmulArea19: char;
-var EmulArea67View: TCallBack9;
+var EmulArea74: TCallBack;  { imported callback for TERMEMUL }
+var EmulArea21: char;  { imported char in TERMEMUL }
+var EmulArea70: TCallBack2;  { imported callback for TERMEMUL }
+var EmulArea74View: TCallBack3;  { imported callback for TERMEMUL }
+var EmulArea71: TCallBack4;  { imported callback for TERMEMUL }
+var EmulArea72: TCallBack5;  { imported callback for TERMEMUL }
+var EmulArea72View: TCallBack6;  { imported callback for TERMEMUL }
+var EmulArea69: TCallBack7;  { imported callback for TERMEMUL }
+var EmulArea2: pointer;  { imported pointer in TERMEMUL }
+var EmulArea: byte;  { imported byte in TERMEMUL }
+var EmulArea3: char;  { imported char in TERMEMUL }
+var EmulArea41: byte;  { imported byte in TERMEMUL }
+var EmulArea47: byte;  { imported byte in TERMEMUL }
+var TabStops: TCharSet;  { imported TCharSet in TERMEMUL }
+var EmulArea42: char;  { imported char in TERMEMUL }
+var EmulArea37: byte;  { imported byte in TERMEMUL }
+var EmulArea71View: TCallBack8;  { imported callback for TERMEMUL }
+var EmulArea45: char;  { imported char in TERMEMUL }
+var EmulArea4: byte;  { imported byte in TERMEMUL }
+var EmulArea5: char;  { imported char in TERMEMUL }
+var StarArea34: TCallBack9;  { imported callback for TERMEMUL }
+var EmulArea18: byte;  { imported byte in TERMEMUL }
+var EmulArea51: boolean;  { imported boolean in TERMEMUL }
+var EmulArea48: char;  { imported char in TERMEMUL }
+var EmulArea54: byte;  { imported byte in TERMEMUL }
+var EmulArea67: longint;  { imported longint in TERMEMUL }
+var EmulArea56: byte;  { imported byte in TERMEMUL }
+var EmulArea78: TCallBack10;  { imported callback for TERMEMUL }
+var EmulArea25: byte;  { imported byte in TERMEMUL }
+var EmulArea14: byte;  { imported byte in TERMEMUL }
+var EmulArea13: byte;  { imported byte in TERMEMUL }
+var EmulArea24: byte;  { imported byte in TERMEMUL }
+var VtGraphicsView: TByteArray2;  { imported TByteArray2 in TERMEMUL }
+var EmulArea26: byte;  { imported byte in TERMEMUL }
+var EmulArea10: byte;  { imported byte in TERMEMUL }
+var EmulArea63: byte;  { imported byte in TERMEMUL }
+var EmulArea28: byte;  { imported byte in TERMEMUL }
+var EmulArea23: boolean;  { imported boolean in TERMEMUL }
+var EmulArea38: byte;  { imported byte in TERMEMUL }
+var EmulArea55: char;  { imported char in TERMEMUL }
+var EmulArea36: byte;  { imported byte in TERMEMUL }
+var EmulArea68: TCallBack11;  { imported callback for TERMEMUL }
+var EmulArea68View: TCallBack12;  { imported callback for TERMEMUL }
+var AvtPrefix: byte;  { imported byte in TERMEMUL }
+var EmulArea64: byte;  { imported byte in TERMEMUL }
+var EmulArea65: char;  { imported char in TERMEMUL }
+var EmulArea66: char;  { imported char in TERMEMUL }
+var CnstArea112View: TCharArray2;  { imported TCharArray2 in TERMEMUL }
+var EmulArea16: byte;  { imported byte in TERMEMUL }
+var EmulArea17: byte;  { imported byte in TERMEMUL }
+var DialArea: boolean;  { imported boolean in TERMEMUL }
+var EmulArea62: byte;  { imported byte in TERMEMUL }
+var EmulArea59: char;  { imported char in TERMEMUL }
+var EmulArea61: char;  { imported char in TERMEMUL }
+var EmulArea60: char;  { imported char in TERMEMUL }
+var StarArea2: byte;  { imported byte in TERMEMUL }
+var EmulArea58: byte;  { imported byte in TERMEMUL }
+var EmulArea29: char;  { imported char in TERMEMUL }
+var KeysArea3: byte;  { imported byte in TERMEMUL }
+var EmulArea40: char;  { imported char in TERMEMUL }
+var DgroArea160: boolean;  { imported boolean in TERMEMUL }
+var EmulArea57: boolean;  { imported boolean in TERMEMUL }
+var EmulArea15: boolean;  { imported boolean in TERMEMUL }
+var EmulArea43: byte;  { imported byte in TERMEMUL }
+var EmulArea76: TCallBack9;  { imported callback for TERMEMUL }
+var EmulArea67Word: word;  { imported word in TERMEMUL }
+var EmulArea7: byte;  { imported byte in TERMEMUL }
+var EmulArea22: char;  { imported char in TERMEMUL }
+var EmulArea6: char;  { imported char in TERMEMUL }
+var EmulArea8: byte;  { imported byte in TERMEMUL }
+var EmulArea9: byte;  { imported byte in TERMEMUL }
+var EmulArea11: byte;  { imported byte in TERMEMUL }
+var AvtReply: byte;  { imported byte in TERMEMUL }
+var EmulArea20: byte;  { imported byte in TERMEMUL }
+var EmulArea49: boolean;  { imported boolean in TERMEMUL }
+var EmulArea52: boolean;  { imported boolean in TERMEMUL }
+var EmulArea50: byte;  { imported byte in TERMEMUL }
+var EmulArea53: byte;  { imported byte in TERMEMUL }
+var EmulArea46: char;  { imported char in TERMEMUL }
+var EmulArea39: byte;  { imported byte in TERMEMUL }
+var EmulArea34: byte;  { imported byte in TERMEMUL }
+var EmulArea77: TCallBack13;  { imported callback for TERMEMUL }
+var EmulArea30: char;  { imported char in TERMEMUL }
+var EmulArea32: byte;  { imported byte in TERMEMUL }
+var EmulArea31: byte;  { imported byte in TERMEMUL }
+var EmulArea33: byte;  { imported byte in TERMEMUL }
+var EmulArea69View: TCallBack14;  { imported callback for TERMEMUL }
+var EmulArea44: byte;  { imported byte in TERMEMUL }
+var EmulArea75: TCallBack15;  { imported callback for TERMEMUL }
+var EmulArea73: TCallBack16;  { imported callback for TERMEMUL }
+var EmulArea35: char;  { imported char in TERMEMUL }
+var CnstArea113View: TItems3;  { imported TItems3 in TERMEMUL }
+var StdOutput: text;  { imported text in TERMEMUL }
+var EmulArea19: char;  { imported char in TERMEMUL }
+var EmulArea67View: TCallBack9;  { imported callback for TERMEMUL }
 procedure RunSoundQ5;
 procedure SetSoundQ3(Arg8: byte; Arg9: byte; Arg10: byte);
 procedure ScanSoundQ(Arg9: integer; Arg10: integer);
@@ -197,18 +211,25 @@ function UpdateOpCrt6: char;
 function UpdateOpCrt7: byte;
 procedure RunSoundQ(Arg8: byte; Arg9: shortint; Arg10: byte);
 implementation
+{ Link stub for RunSoundQ5; the defining unit supplies the code. }
 procedure RunSoundQ5;
 begin end;
+{ Link stub for SetSoundQ3; the defining unit supplies the code. }
 procedure SetSoundQ3(Arg8: byte; Arg9: byte; Arg10: byte);
 begin end;
+{ Link stub for ScanSoundQ; the defining unit supplies the code. }
 procedure ScanSoundQ(Arg9: integer; Arg10: integer);
 begin end;
+{ Link stub for UpdateOpCrt11; the defining unit supplies the code. }
 procedure UpdateOpCrt11(Arg10: word);
 begin end;
+{ Link stub for UpdateOpCrt6; the defining unit supplies the code. }
 function UpdateOpCrt6: char;
 begin end;
+{ Link stub for UpdateOpCrt7; the defining unit supplies the code. }
 function UpdateOpCrt7: byte;
 begin end;
+{ Link stub for RunSoundQ; the defining unit supplies the code. }
 procedure RunSoundQ(Arg8: byte; Arg9: shortint; Arg10: byte);
 begin end;
 end.

@@ -5,20 +5,22 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..304] of byte);
-      0: (DataView: TFields);
-      1: (DataView2: TItems);
-      2: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..304] of byte);  { raw bytes of TObjectView }
+      0: (DataView: TFields);  { data view }
+      1: (DataView2: TItems);  { data view2 }
+      2: (DataPtr: pointer);  { data ptr }
     end;
     destructor HostUserUpdateHostUser;
   end;
 procedure UpdateHostUser(Arg: byte; var Arg2);
 function HostUserGetKeyboard(Arg2: byte): TStr50;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure UpdateHostUser(Arg: byte; var Arg2);
 begin end;
 
+{ Run cleanup for the TObjectView instance. }
 destructor TObjectView.HostUserUpdateHostUser;
 var
   Value: byte;
@@ -32,11 +34,12 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 function HostUserGetKeyboard(Arg2: byte): TStr50;
 var
-  Addr: pointer;
-  Temp: TByteArray1;
-  Temp2: TStr8;
+  Addr: pointer;  { addr }
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr8;  { temp2 }
 
 begin
 end;

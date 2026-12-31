@@ -11,22 +11,23 @@ function GetKeyTables2: byte;
 procedure UpdateKeyTables4(Arg3: byte);
 implementation
 
+{ Read a block from ImpoArea12. }
 procedure UpdateKeyTables;
 var
-  Temp: TByteArray258;
-  Addr: pointer;
-  Total: longint;
-  Total2: longint;
+  Temp: TByteArray258;  { temp }
+  Addr: pointer;  { addr }
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   Num: word;
-  Temp2: real;
-  Temp3: real;
-  Temp4: real;
-  Temp5: real;
-  Total3: longint;
+  Temp2: real;  { temp2 }
+  Temp3: real;  { temp3 }
+  Temp4: real;  { temp4 }
+  Temp5: real;  { temp5 }
+  Total3: longint;  { total3 }
   Value: byte;
-  Temp6: TByteArray1;
-  Temp7: real;
-  Total4: longint;
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: real;  { temp7 }
+  Total4: longint;  { total4 }
   Temp8: TFields24 absolute Temp;
   Temp9: TFields42 absolute Temp;
   Total5: longint absolute Temp3;
@@ -46,9 +47,10 @@ var
   Temp18: TFields37 absolute Temp;
   Temp19: TFields39 absolute Temp;
 
+  { Read a block from ImpoArea12. }
   procedure UpdateKeyTables5;
   var
-    Flag: boolean;
+    Flag: boolean;  { PFields30 result }
 
   begin
     Flag := false;
@@ -480,6 +482,7 @@ begin
 end;
 
 
+{ Update CallArea4 and call TaskEnvUpdateTaskEnv5. }
 procedure UpdateKeyTables2(Arg3: word);
 
 begin
@@ -491,12 +494,13 @@ begin
 end;
 
 
+{ Associate a path with Temp21. }
 procedure UpdateKeyTables3;
 var
-  Temp20: TByteArray128;
-  Addr2: pointer;
-  Total8: longint;
-  Temp21: TFields24 absolute Temp20;
+  Temp20: TByteArray128;  { argument to SetFAttr }
+  Addr2: pointer;  { argument to getmem }
+  Total8: longint;  { UpdateCrc32 result }
+  Temp21: TFields24 absolute Temp20;  { file used by UpdateKeyTables3 }
   Temp22: TFields42 absolute Temp20;
 
 begin
@@ -535,10 +539,11 @@ begin
 end;
 
 
+{ Dispatch on Arg5. }
 function GetKeyTables(Arg5: byte; Arg3: byte): string;
 var
   Value2: TByteArray1;
-  Temp23: TStr50;
+  Temp23: TStr50;  { StrUtilGetStrUtil53 result }
 
 begin
   case Arg5 of
@@ -567,6 +572,7 @@ begin
 end;
 
 
+{ Set the result to 0. }
 function GetKeyTables2: byte;
 
 begin
@@ -574,6 +580,7 @@ begin
 end;
 
 
+{ Read a block from ImpoArea12. }
 procedure UpdateKeyTables4(Arg3: byte);
 var
   Value2: byte;

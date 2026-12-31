@@ -13,6 +13,7 @@ function GetCountry6(Arg: word): string;
 function GetCountry11(Arg2: word; var Arg3; var Arg): byte;
 implementation
 
+{ Dispatch on Arg. }
 function GetCountry7(Arg: word): byte;
 var
   Value: byte;
@@ -44,6 +45,7 @@ begin
 end;
 
 
+{ Dispatch on Arg. }
 function GetCountry8(Arg: word): string;
 
 begin
@@ -295,6 +297,7 @@ begin
 end;
 
 
+{ Dispatch on Arg. }
 function GetCountry9(Arg: word): string;
 
 begin
@@ -549,6 +552,7 @@ begin
 end;
 
 
+{ Dispatch on Arg. }
 function GetCountry10(Arg: word): word;
 
 begin
@@ -800,6 +804,7 @@ begin
 end;
 
 
+{ Set the result to 0 or Value. }
 function GetCountry4(Arg: word): byte;
 var
   Value: byte;
@@ -815,6 +820,7 @@ begin
 end;
 
 
+{ Return GetCountry9(GetCountry4(Arg)). }
 function GetCountry5(Arg: word): string;
 
 begin
@@ -822,6 +828,7 @@ begin
 end;
 
 
+{ Compute the result using GetCountry4. }
 function GetCountry6(Arg: word): string;
 var
   Value2: byte;
@@ -836,6 +843,7 @@ begin
 end;
 
 
+{ Dispatch on Arg2. }
 function GetCountry11(Arg2: word; var Arg3; var Arg): byte;
 
 begin

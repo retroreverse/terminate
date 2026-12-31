@@ -3,7 +3,7 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..243] of byte; f: byte end;
+  TFields = record Filler: array[0..243] of byte; f: byte end;  { view starts at +0xF4, TFields member f }
   TItems = array[0..1] of longint;
   PByte = ^byte;
   TStr50 = string[50];
@@ -11,6 +11,7 @@ type
   TStr8 = string[8];
 procedure CloseWindow;
 implementation
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
 end.

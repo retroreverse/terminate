@@ -7,6 +7,7 @@ function GetUart(Arg3: byte): string;
 procedure RunPortCfg2;
 implementation
 
+{ Dispatch on Arg3. }
 function GetUart(Arg3: byte): string;
 
 begin
@@ -33,11 +34,13 @@ begin
 end;
 
 
+{ Dispatch on PortArea2 and call OpenWindow, WriteColourAt. }
 procedure RunPortCfg2;
 var
   Value: byte;
-  Temp: shortint;
+  Temp: shortint;  { temp }
 
+  { Update UserArea76, ImpoArea4, CallArea4 and call WriteAt. }
   procedure DrawPortCfg;
 
   begin
@@ -85,6 +88,7 @@ var
   end;
 
 
+  { Copy data from HostArea11 to HostArea27. }
   procedure ShowPortCfgAddress;
   var
     Value2: byte;
@@ -170,8 +174,10 @@ var
   end;
 
 
+  { Write "Select costfile" and other text. }
   procedure PortCfgUpdatePortCfg3(Arg12: byte);
 
+    { Call WriteAt. }
     procedure DrawPortCfg2(Arg13: byte);
 
     begin
@@ -189,6 +195,7 @@ var
     end;
 
 
+    { Write "Select costfile" and other text. }
     procedure PortCfgClosePort;
 
     begin

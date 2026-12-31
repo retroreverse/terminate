@@ -7,45 +7,46 @@ procedure RunFileMgr7(Arg2: byte);
 procedure ChangeFileMgr(Arg2: byte);
 implementation
 
+{ Write "exists" and other text. }
 procedure RunFileMgr7(Arg2: byte);
 var
-  Flag: byte;
-  Temp: TByteArray15;
+  Flag: byte;  { byte for RunFileMgr7 }
+  Temp: TByteArray15;  { temp }
   Num: word;
   Num2: word;
-  Total: longint;
-  Total2: longint;
-  Temp2: TByteArray1;
-  Temp3: TStr12;
-  Temp4: TByteArray1;
-  Temp5: TStr12;
-  Addr: pointer;
-  Addr2: pointer;
-  Temp6: TByteArray24;
-  Total3: longint;
-  Total4: longint;
-  Total5: longint;
-  Total6: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr12;  { temp3 }
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr12;  { temp5 }
+  Addr: pointer;  { addr }
+  Addr2: pointer;  { addr2 }
+  Temp6: TByteArray24;  { temp6 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
+  Total5: longint;  { total5 }
+  Total6: longint;  { total6 }
   Num3: word;
   Num4: word;
-  Addr3: pointer;
+  Addr3: pointer;  { addr3 }
   Value: byte;
-  Temp7: TByteArray1;
+  Temp7: TByteArray1;  { temp7 }
   Value2: byte;
   Value3: byte;
   Num5: word;
   Num6: word;
-  Temp8: TByteArray6;
+  Temp8: TByteArray6;  { temp8 }
   Num7: word;
-  Letter: char;
-  Temp9: TStr26;
-  Letter2: char;
-  Temp10: TByteArray549;
+  Letter: char;  { letter }
+  Temp9: TStr26;  { temp9 }
+  Letter2: char;  { letter2 }
+  Temp10: TByteArray549;  { temp10 }
   Value4: byte;
-  Temp11: TStr60;
-  Temp12: TByteArray60;
+  Temp11: TStr60;  { temp11 }
+  Temp12: TByteArray60;  { temp12 }
   Value5: byte;
-  Temp13: TByteArray67;
+  Temp13: TByteArray67;  { temp13 }
   Temp14: TByteArray14 absolute Temp;
   Temp15: TByteArray23 absolute Temp6;
   Value6: byte absolute Temp3;
@@ -60,18 +61,19 @@ var
   Temp23: TFields19 absolute Temp8;
   Temp24: TByteArray26 absolute Temp9;
 
+  { Associate a path with Temp29. }
   function FileMgrWriteWrite(Arg12: string): string;
   var
-    Temp25: TByteArray256;
+    Temp25: TByteArray256;  { temp25 }
     Num8: word;
     Num9: word;
-    Temp26: TStr79;
+    Temp26: TStr79;  { copy result }
     ArgView: byte absolute Arg12;
     ArgView2: TByteArray256 absolute Arg12;
     Value8: byte absolute Temp26;
     Temp27: TFields absolute Temp26;
     Temp28: TFields2 absolute Temp26;
-    Temp29: text absolute Temp25;
+    Temp29: text absolute Temp25;  { file used by FileMgrWriteWrite }
 
   begin
     FileMgrWriteWrite := Arg12;
@@ -128,6 +130,7 @@ var
   end;
 
 
+  { Update FileArea19, FileArea37, FileArea38. }
   procedure FileMgrUpdateFileMgr24;
   var
     Value9: pointer;
@@ -185,15 +188,17 @@ var
   end;
 
 
+  { Update Temp30, XferArea2, CallArea4 and call TermKeysUpdateTermKeys19. }
   procedure RunFileMgr;
   var
-    Temp30: word;
+    Temp30: word;  { temp30 }
 
+    { Associate a path with Temp33. }
     procedure FileMgrAssignFileFiles(Arg13: TStr79);
     var
-      Temp31: TStr79;
-      Temp32: TByteArray256;
-      Temp33: text absolute Temp32;
+      Temp31: TStr79;  { ApmiApmoGetApmiApmo6 result }
+      Temp32: TByteArray256;  { temp32 }
+      Temp33: text absolute Temp32;  { file used by FileMgrAssignFileFiles }
 
     begin
       ApAbsPclSetStatus3(ExtPArea, XferArea, Arg13);
@@ -253,6 +258,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   function FileMgrReadBlock(Arg12: string): boolean;
 
   begin
@@ -273,11 +279,12 @@ var
   end;
 
 
+  { Dispatch on Arg12 and call PadFileMgr. }
   procedure RunFileMgr2(Arg14: integer; Arg15: integer; Arg12: word);
   var
     Value10: byte;
-    Temp30: byte;
-    Flag2: TStr3;
+    Temp30: byte;  { temp30 }
+    Flag2: TStr3;  { TStr3 for RunFileMgr2 }
     Num10: TStr3;
     Num11: integer;
     Num12: integer;
@@ -285,6 +292,7 @@ var
     Num14: word;
     ArgView3: longint absolute Arg15;
 
+    { Dispatch on Arg12 and call PItems5. }
     procedure PadFileMgr(Arg16: word; Arg13: word);
 
     begin
@@ -360,6 +368,7 @@ var
   end;
 
 
+  { Call RunFileMgr2. }
   procedure ScanFileMgr;
 
   begin
@@ -378,11 +387,12 @@ var
   end;
 
 
+  { Update UserArea76, UserArea12, PbFiArea2 and call UnpackTime. }
   procedure FileMgrUnpackDate(Arg15: word; Arg12: word);
   var
-    Temp30: TByteArray2;
+    Temp30: TByteArray2;  { temp30 }
     Value9: word;
-    Flag2: word;
+    Flag2: word;  { argument to NumberField }
     Num15: word;
     Num10: word;
     Num11: word;
@@ -488,6 +498,7 @@ var
   end;
 
 
+  { Call FileMgrUnpackDate and ColourRect. }
   procedure PositionFileMgr(Arg12: byte);
   var
     Value10: byte;
@@ -517,6 +528,7 @@ var
   end;
 
 
+  { Update Total, CallArea4, UserArea76 and call WriteAt. }
   procedure DrawFileMgr;
 
   begin
@@ -552,10 +564,11 @@ var
   end;
 
 
+  { Update FileArea5, FileArea7 and call FileManaUpdateFileMana. }
   procedure DrawFileMgr3;
   var
     Value10: byte;
-    Temp30: TByteArray1;
+    Temp30: TByteArray1;  { temp30 }
     Value9: word;
 
   begin
@@ -600,6 +613,7 @@ var
   end;
 
 
+  { Update UserArea76, CallArea4, Letter2 and call WriteAt. }
   procedure DrawFileMgr4;
 
   begin
@@ -632,6 +646,7 @@ var
   end;
 
 
+  { Update Total3, Total5, UserArea76 and call WriteAt. }
   procedure DrawFileMgr5;
   var
     Value9: TStr3;
@@ -666,9 +681,10 @@ var
   end;
 
 
+  { Update ShellDirectory, Temp30, CallArea4 and call delete. }
   function FileMgrFindFileFiles(Arg12: byte): boolean;
   var
-    Temp30: char;
+    Temp30: char;  { temp30 }
 
   begin
     FileMgrFindFileFiles := false;
@@ -750,6 +766,7 @@ var
   end;
 
 
+  { Update ShellDirectory and call DrawFileMgr4. }
   procedure SetFileMgr(Arg12: byte);
 
   begin
@@ -762,25 +779,27 @@ var
   end;
 
 
+  { Fill the buffer at Num12. }
   procedure RunFileMgr8;
   var
     Value10: byte;
-    Temp30: byte;
+    Temp30: byte;  { temp30 }
     Value12: byte;
     Value9: byte;
     Value13: byte;
-    Flag2: boolean;
+    Flag2: boolean;  { boolean for RunFileMgr8 }
     Num15: word;
     Num10: word;
     Num11: word;
     Num12: word;
-    Temp35: TByteArray1;
-    Temp36: TStr12;
-    Temp37: TStr79;
+    Temp35: TByteArray1;  { temp35 }
+    Temp36: TStr12;  { temp36 }
+    Temp37: TStr79;  { temp37 }
     Value14: byte absolute Temp36;
     Temp38: TByteArray13 absolute Temp36;
     Temp39: TByteArray8 absolute Num12;
 
+    { Fill the buffer at Num12. }
     procedure DrawFileMgr6;
 
     begin
@@ -867,6 +886,7 @@ var
   end;
 
 
+  { Call FileMgrUnpackDate and PositionFileMgr. }
   procedure RunFileMgr3;
 
   begin
@@ -893,6 +913,7 @@ var
   end;
 
 
+  { Call FileMgrUnpackDate and PositionFileMgr. }
   procedure RunFileMgr4;
 
   begin
@@ -921,9 +942,10 @@ var
   end;
 
 
+  { Associate a path with ImpoArea12. }
   procedure FileMgrSetFileMgr(Arg12: word);
   var
-    Temp30: TByteArray2;
+    Temp30: TByteArray2;  { temp30 }
 
   begin
     { Associate the file with its DOS name. }
@@ -947,6 +969,7 @@ var
   end;
 
 
+  { Update PbFiArea2, NodeArea8 and call PItems8. }
   procedure FileMgrAllocBuffer;
 
   begin
@@ -971,6 +994,7 @@ var
   end;
 
 
+  { Update UserArea76, CallArea4 and call WriteAt. }
   procedure DrawFileMgrName;
 
   begin
@@ -996,6 +1020,7 @@ var
   end;
 
 
+  { Call FileMgrUpdateFileMgr24 and SetFileMgr. }
   procedure SetFileMgr2;
 
   begin
@@ -1016,12 +1041,13 @@ var
   end;
 
 
+  { Update Arg12, Temp40, Temp41. }
   function PadFileMgr2(Arg12: string): byte;
   var
     Value15: byte;
     Value16: byte;
-    Temp40: TStr3;
-    Temp41: TStr3;
+    Temp40: TStr3;  { PadRight result }
+    Temp41: TStr3;  { temp41 }
     Temp42: TByteArray4 absolute Temp40;
     Temp43: TByteArray4 absolute Temp41;
 
@@ -1045,8 +1071,10 @@ var
   end;
 
 
+  { Update FileArea10, CallArea4, InfoArea4 and call RunWinPick3. }
   procedure FileMgrUpdateFileMgr25;
 
+    { Update UserArea12, FileArea5, FileArea10 and call DrawFileMgr3. }
     procedure ScanFileMgr2;
 
     begin
@@ -1096,6 +1124,7 @@ var
   end;
 
 
+  { Call FileMgrUpdateFileMgr24 and DrawFileMgr3. }
   procedure FileMgrUpdateFileMgr26;
 
   begin
@@ -1111,6 +1140,7 @@ var
   end;
 
 
+  { Call WinPickUpdateWinPick17 and OpenWindow. }
   procedure FileMgrUpdateFileMgr27;
   var
     Value10: byte;
@@ -1155,6 +1185,7 @@ var
   end;
 
 
+  { Write "exists" and other text. }
   procedure FileMgrSetClose;
 
   begin
@@ -2273,9 +2304,10 @@ begin
 end;
 
 
+{ Update EngArea33, FileArea10, NodeArea8 and call RunFileMgr7. }
 procedure ChangeFileMgr(Arg2: byte);
 var
-  Flag: boolean;
+  Flag: boolean;  { boolean for ChangeFileMgr }
 
 begin
   Flag := EngArea33;

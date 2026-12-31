@@ -9,10 +9,11 @@ procedure UpdateDeviDial(Arg: shortint);
 function DeviDialGetError(Arg: byte): string;
 implementation
 
+{ Dispatch on Arg. }
 function GetDeviDial(Arg: char): TStr10;
 var
-  Temp: TByteArray1;
-  Temp2: TStr6;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr6;  { temp2 }
 
 begin
   if Arg in [#0..#31, #255] then begin
@@ -124,6 +125,7 @@ begin
 end;
 
 
+{ Update SessArea12, HostArea9, FidoArea23 and call SetWinPick2. }
 procedure DeviDialUpdateConnect;
 
 begin
@@ -151,9 +153,10 @@ begin
 end;
 
 
+{ Call Intr. }
 procedure UpdateDeviDial(Arg: shortint);
 var
-  Temp3: TByteArray12;
+  Temp3: TByteArray12;  { temp3 }
   Num: word;
   Num2: word;
   Num3: word;
@@ -171,10 +174,11 @@ begin
 end;
 
 
+{ Return PadRight(Temp4, 20). }
 function DeviDialGetError(Arg: byte): string;
 var
-  Temp: TByteArray1;
-  Temp4: TStr20;
+  Temp: TByteArray1;  { temp }
+  Temp4: TStr20;  { argument to PadRight }
 
 begin
   case Arg of

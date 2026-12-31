@@ -6,9 +6,10 @@ uses Imports;
 procedure FaxSetupUpdateFaxSetup3(var Arg11: openstring);
 implementation
 
+{ Allocate storage for Addr. }
 procedure FaxSetupUpdateFaxSetup3(var Arg11: openstring);
 var
-  Addr: pointer;
+  Addr: pointer;  { addr }
   Num: word;
   Idx: integer;
   Idx2: integer;
@@ -16,6 +17,7 @@ var
   Value: byte absolute Num2;
   Value2: byte absolute Idx2;
 
+  { Allocate storage for Addr. }
   function FaxSetupReadInit(Arg12: word): string;
 
   begin

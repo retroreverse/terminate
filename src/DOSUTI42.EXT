@@ -2,12 +2,12 @@
 {$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var CostLimit: byte;
-var DosStatus: word;
-var CostArea8: word;
-var CostArea9: word;
-var CostArea10: word;
-var CostArea11: word;
-var CostArea12: word;
+var CostLimit: byte;  { imported byte in DOSUTI42 }
+var DosStatus: word;  { imported word in DOSUTI42 }
+var CostArea8: word;  { imported word in DOSUTI42 }
+var CostArea9: word;  { imported word in DOSUTI42 }
+var CostArea10: word;  { imported word in DOSUTI42 }
+var CostArea11: word;  { imported word in DOSUTI42 }
+var CostArea12: word;  { imported word in DOSUTI42 }
 implementation
 end.

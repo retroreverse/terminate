@@ -7,6 +7,7 @@ function DetectEms: boolean;
 function EmsProbeGetEmsProbe3: word;
 implementation
 
+{ Check for an expanded memory manager at interrupt 67h. }
 function DetectEms: boolean;
 
 begin
@@ -61,6 +62,7 @@ begin
 end;
 
 
+{ Query EMS page counts and save the driver status. }
 function EmsProbeGetEmsProbe3: word;
 
 begin

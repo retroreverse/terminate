@@ -44,31 +44,42 @@ procedure ApUartUpdateApUart16;
 procedure ActivateApUart;
 procedure ApUartUpdateApUart17;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ProcessApUart(Arg5: longint; Arg13: byte); near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure RunApUart(Arg13: longint); near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApUartUpdateApUart18; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApUartUpdateApUart19; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApUartUpdateApUart20; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApUartUpdateApUart21; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartIntOne; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartIntTwo; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartIntThree; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartIntFour; near;
 begin end;
 
+{ Update PortResult, FieldCount, CnstArea42View and call SaveUartState. }
 procedure AllocateApUart(var Arg6; Arg3: shortint; Arg5: longint);
 label Branch;
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   Value: byte;
   Value2: byte;
   Value3: byte;
@@ -200,10 +211,11 @@ Branch:
 end;
 
 
+{ Update TimeArea3View, CnstArea152View, Temp and call AllocateApUart. }
 procedure uInitPort(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11: byte; Arg6: byte; Arg4: longint; Arg5:
     word);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   ArgView3: TFields absolute Arg4;
   ArgView4: word absolute Arg4;
 
@@ -237,9 +249,10 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue35, port and call PPointer. }
 procedure ApUartSetVector(Arg5: pointer);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   Value: TByteArray1;
   Value3: word;
 
@@ -282,6 +295,7 @@ begin
 end;
 
 
+{ Update PortResult, CnstArea42View, CnstArea43View. }
 procedure SetApUart6(Arg6: shortint; Arg3: word; Arg4: char; Arg5: byte);
 
 begin
@@ -315,6 +329,7 @@ begin
 end;
 
 
+{ Update PortResult, port, FieldCount17 and call SetApUart3. }
 procedure uSetLine(Arg10: pointer; Arg6: pointer; Arg3: shortint; Arg4: shortint; Arg5: shortint);
 var
   Value: word;
@@ -362,6 +377,7 @@ begin
 end;
 
 
+{ Dispatch on Value3 and call IntOff, inline. }
 procedure uGetLine(Arg7: pointer; var Arg12; var Arg10; var Arg6; var Arg4; Arg5: byte);
 var
   Value: word;
@@ -441,6 +457,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue47, port. }
 procedure uSetModem(Arg3: pointer; Arg4: boolean; Arg5: boolean);
 var
   ArgView3: byte absolute Arg4;
@@ -461,9 +478,10 @@ begin
 end;
 
 
+{ Update PortResult, Temp, FieldValue48. }
 procedure uGetModem(Arg11: pointer; var Arg3; var Arg5);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   PortResult := 0;
@@ -484,9 +502,10 @@ begin
 end;
 
 
+{ Update PortResult, Temp, FieldPtr and call PByte. }
 procedure SetApUart2(Arg3: pointer; Arg5: pointer);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   PortResult := 0;
@@ -537,6 +556,7 @@ begin
 end;
 
 
+{ Call PByte and SetApUart3. }
 procedure uPeekChar(Arg6: pointer; Arg4: pointer; Arg5: word);
 var
   Value3: pointer;
@@ -572,6 +592,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldPtr5, port and call IntOff. }
 procedure uPutChar(Arg4: pointer; Arg5: byte);
 
 begin
@@ -602,6 +623,7 @@ begin
 end;
 
 
+{ Call RunApUart. }
 procedure uStartTransmitter(Arg5: pointer);
 var
   Value3: TByteArray4;
@@ -613,6 +635,7 @@ begin
 end;
 
 
+{ Set the result to PFields5(Arg5)^.f>0. }
 function uCharReady(Arg5: pointer): boolean;
 var
   Num: TByteArray5;
@@ -622,6 +645,7 @@ begin
 end;
 
 
+{ Compute the result using PView11. }
 function uTransReady(Arg5: pointer): boolean;
 
 begin
@@ -635,9 +659,10 @@ begin
 end;
 
 
+{ Update PortResult, Temp, port and call IntOff. }
 procedure uSendBreak(Arg5: pointer);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   Value: byte;
 
 begin
@@ -663,9 +688,10 @@ begin
 end;
 
 
+{ Dispatch on FieldCh2 and call IntOff, inline. }
 procedure uActivatePort(Arg4: pointer; Arg5: byte);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   Value: byte;
   Value2: byte;
   Value3: TByteArray1;
@@ -720,9 +746,10 @@ begin
 end;
 
 
+{ Dispatch on FieldValue67 and call IntOff, inline. }
 procedure ApUartSetVector2(Arg4: pointer; Arg5: byte);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   Value: byte;
   Value3: word;
   Value4: byte;
@@ -763,6 +790,7 @@ begin
 end;
 
 
+{ Call SaveUartState. }
 procedure uSavePort(Arg3: pointer; Arg5: pointer);
 
 begin
@@ -770,9 +798,10 @@ begin
 end;
 
 
+{ Update FieldValue69, FieldValue70, Temp and call RestoreUartState. }
 procedure uRestorePort(Arg3: pointer; Arg5: pointer);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   with PView15(Arg3)^ do begin
@@ -787,6 +816,7 @@ begin
 end;
 
 
+{ Call FieldData7. }
 procedure SetApUart3(Arg4: pointer; Arg5: word);
 
 begin
@@ -802,6 +832,7 @@ begin
 end;
 
 
+{ Update FieldValue72. }
 function uUpdateLineStatus(Arg5: pointer): byte;
 var
   Value: TByteArray1;
@@ -814,6 +845,7 @@ begin
 end;
 
 
+{ Set the result to PFields6(Arg5)^.f. }
 function uUpdateModemStatus(Arg5: pointer): byte;
 
 begin
@@ -821,6 +853,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue73, FieldValue74 and call SetApUart3. }
 procedure SetApUart4(Arg11: pointer; Arg6: byte; Arg3: word; Arg4: word; Arg5: word);
 
 begin
@@ -877,6 +910,7 @@ begin
 end;
 
 
+{ Set the result to Value. }
 function uHWFlowGet(Arg5: pointer): byte;
 var
   Value: byte;
@@ -899,6 +933,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue81, FieldWord47 and call SetApUart3. }
 procedure uSWFlowSet(Arg11: pointer; Arg6: byte; Arg3: word; Arg4: word; Arg5: word);
 var
   ArgView: byte absolute Arg5;
@@ -924,6 +959,7 @@ begin
 end;
 
 
+{ Set the result to Value. }
 function uSWFlowGet(Arg5: pointer): byte;
 var
   Value: byte;
@@ -946,6 +982,7 @@ begin
 end;
 
 
+{ Update FieldValue87, FieldValue88, FieldValue89 and call uStartTransmitter. }
 procedure uSWFlowCtl(Arg6: pointer; Arg3: byte; Arg4: byte; Arg5: byte);
 
 begin
@@ -964,6 +1001,7 @@ begin
 end;
 
 
+{ Call PWord. }
 procedure uBufferStatus(Arg8: pointer; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg5: pointer);
 
 begin
@@ -976,6 +1014,7 @@ begin
 end;
 
 
+{ Update FieldCount24, FieldWord54, FieldValue90 and call IntOff. }
 procedure uBufferFlush(Arg3: pointer; Arg4: byte; Arg5: byte);
 
 begin
@@ -1009,6 +1048,7 @@ begin
 end;
 
 
+{ Call inline and compute the return value. }
 function UartTest1(Arg5: word): boolean;
 var
   Value: byte;
@@ -1029,6 +1069,7 @@ begin
 end;
 
 
+{ Call inline and compute the return value. }
 function UartTest2(Arg5: word): boolean;
 var
   Value: byte;
@@ -1047,6 +1088,7 @@ begin
 end;
 
 
+{ Dispatch on Value and call inline. }
 function ClassifyUart(Arg4: word; Arg5: byte): shortint;
 var
   Value: byte;
@@ -1095,9 +1137,10 @@ begin
 end;
 
 
+{ Update Temp, port and call inline. }
 procedure SetFifoBuffering(Arg3: word; Arg4: boolean; Arg5: byte);
 var
-  Temp: byte;
+  Temp: byte;  { temp }
   ArgView3: byte absolute Arg4;
 
 begin
@@ -1122,6 +1165,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function FifoStatus(Arg5: word): boolean;
 var
   Value: byte;
@@ -1136,9 +1180,10 @@ begin
 end;
 
 
+{ Update FieldValue97, FieldValue98, FieldValue99 and call inline. }
 procedure SaveUartState(Arg3: word; var Arg5);
 var
-  Temp: shortint;
+  Temp: shortint;  { temp }
 
 begin
   with PView25(@Arg5)^ do begin
@@ -1170,9 +1215,10 @@ begin
 end;
 
 
+{ Update port, Temp3 and call inline. }
 procedure RestoreUartState(Arg3: word; Arg5: TByteArray12);
 var
-  Temp3: shortint;
+  Temp3: shortint;  { argument to SetIntVec }
   ArgView: TFields3 absolute Arg5;
   ArgView2: TFields7 absolute Arg5;
   ArgView6: TFields8 absolute Arg5;
@@ -1211,6 +1257,7 @@ begin
 end;
 
 
+{ Update ExitAddress. }
 procedure ApUartUpdateApUart16;
 
 begin
@@ -1218,6 +1265,7 @@ begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure ActivateApUart;
 
 begin
@@ -1253,6 +1301,7 @@ begin
 end;
 
 
+{ Update UartArea52, UartArea17, ExitAddress. }
 procedure ApUartUpdateApUart17;
 
 begin

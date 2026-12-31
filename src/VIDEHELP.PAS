@@ -12,6 +12,7 @@ function VideHelpGetVideHelp4(Arg2: longint; Arg: byte): string;
 function VideHelpGetVideHelp5(Arg: string): longint;
 implementation
 
+{ Set the result to char(Arg+48) or char(Arg+55). }
 function GetVideHelp(Arg: byte): char;
 
 begin
@@ -23,6 +24,7 @@ begin
 end;
 
 
+{ Call GetVideHelp and compute the return value. }
 function VideHelpGetVideHelp(Arg: longint): string;
 var
   ArgView: TFields absolute Arg;
@@ -38,6 +40,7 @@ begin
 end;
 
 
+{ Call GetVideHelp and compute the return value. }
 function VideHelpGetVideHelp2(Arg: word): string;
 var
   ArgView: TFields3 absolute Arg;
@@ -49,6 +52,7 @@ begin
 end;
 
 
+{ Return GetVideHelp(Arg shr 4)+GetVideHelp(Arg and 15). }
 function VideHelpGetVideHelp3(Arg: byte): string;
 
 begin
@@ -56,11 +60,12 @@ begin
 end;
 
 
+{ Update Total2, Total3, Total. }
 function UppercaseVideHelp(Arg: string): longint;
 var
   Total: longint;
-  Total2: longint;
-  Total3: longint;
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
   Value: byte;
   ArgView: byte absolute Arg;
   Num: word absolute Total;
@@ -88,13 +93,14 @@ begin
 end;
 
 
+{ Update Total4, Temp3. }
 function VideHelpGetVideHelp4(Arg2: longint; Arg: byte): string;
 var
   Value2: byte;
-  Temp: TByteArray1;
-  Total4: longint;
-  Temp2: TByteArray1;
-  Temp3: TStr32;
+  Temp: TByteArray1;  { temp }
+  Total4: longint;  { total4 }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr32;  { temp3 }
   Value3: byte absolute Temp3;
 
 begin
@@ -112,12 +118,13 @@ begin
 end;
 
 
+{ Update Total5, Total6. }
 function VideHelpGetVideHelp5(Arg: string): longint;
 var
   Value4: byte;
-  Temp4: TByteArray1;
-  Total5: longint;
-  Total6: longint;
+  Temp4: TByteArray1;  { temp4 }
+  Total5: longint;  { total5 }
+  Total6: longint;  { total6 }
   ArgView: byte absolute Arg;
   ArgView2: TByteArray256 absolute Arg;
 

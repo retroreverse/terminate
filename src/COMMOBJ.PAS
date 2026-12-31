@@ -5,8 +5,8 @@ interface
 uses Imports;
 type
   TObjectView4 = object(TObjectView)
-    y: array[$34B..$3D5] of byte;
-    z: TObjectView2;
+    y: array[$34B..$3D5] of byte;  { raw bytes of TObjectView4 }
+    z: TObjectView2;  { TObjectView4 member z }
     constructor InitCommObj(Arg: byte; Arg2: byte);
   end;
 procedure CommObjUpdateCommObj38(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
@@ -53,6 +53,7 @@ procedure CommObjUpdateCommObj52(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj53(Arg: byte; Arg8: string; var Arg10);
 implementation
 
+{ Call DispatchWindows and IsdnObjClearIsdnObj. }
 procedure CommObjUpdateCommObj38(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
   ArgView: byte absolute Arg8;
@@ -66,6 +67,7 @@ begin
 end;
 
 
+{ Call DispatchWindows and IsdnObjClearIsdnObj. }
 procedure CommObjUpdateCommObj2(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
   ArgView: byte absolute Arg8;
@@ -78,6 +80,7 @@ begin
 end;
 
 
+{ Call DispatchWindows and IsdnObjUpdateIsdnObj. }
 procedure CommObjUpdateCommObj39(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
   ArgView: byte absolute Arg8;
@@ -90,6 +93,7 @@ begin
 end;
 
 
+{ Call DispatchWindows and IsdnObjUpdateIsdnObj. }
 procedure CommObjUpdateCommObj3(Arg7: byte; Arg: byte; Arg2: byte; Arg8: boolean; var Arg10);
 var
   ArgView: byte absolute Arg8;
@@ -102,6 +106,7 @@ begin
 end;
 
 
+{ Initialize the TObjectView4 instance and its nested objects. }
 constructor TObjectView4.InitCommObj(Arg: byte; Arg2: byte);
 
 begin
@@ -120,6 +125,7 @@ begin
 end;
 
 
+{ Call TFields11. }
 procedure CommObjUpdateCommObj40(var Arg10);
 var
   Value: byte;
@@ -131,6 +137,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj40 and TFields11. }
 procedure CommObjUpdateCommObj5(var Arg10);
 var
   Value: byte;
@@ -145,6 +152,7 @@ begin
 end;
 
 
+{ Call UpdateOpCrt5. }
 procedure CommObjUpdateCommObj6(var Arg10);
 var
   Value: byte;
@@ -159,6 +167,7 @@ begin
 end;
 
 
+{ Call PutString. }
 procedure CommObjUpdateCommObj7(Arg8: string; var Arg10);
 
 begin
@@ -166,6 +175,7 @@ begin
 end;
 
 
+{ Call TermEngUpdateTermEng26 and UpdateOpCrt5. }
 procedure CommObjUpdateCommObj41(Arg8: byte; var Arg10);
 var
   Value: char;
@@ -185,6 +195,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call UpdateOpCrt5, CommObjUpdateCommObj38. }
 procedure CommObjWriteWrite(Arg8: byte; var Arg10);
 var
   Value: TByteArray1;
@@ -225,6 +236,7 @@ begin
 end;
 
 
+{ Call UpdateOpCrt10 and UpdateOpCrt5. }
 procedure CommObjUpdateCommObj9(Arg8: byte; Arg9: word; Arg10: word);
 var
   Value: char;
@@ -242,6 +254,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call TFields3, TFields4. }
 procedure CommObjUpdateCommObj10(Arg8: byte; var Arg10);
 
 begin
@@ -312,6 +325,7 @@ begin
 end;
 
 
+{ Dispatch on Arg and call CommObjUpdateCommObj2, CommObjUpdateCommObj38. }
 procedure CommObjUpdateCommObj11(Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 var
   Value2: integer;
@@ -358,6 +372,7 @@ begin
 end;
 
 
+{ Update Arg2, Arg8 and call UpdateOpCrt5. }
 procedure CommObjUpdateCommObj12(Arg2: char; Arg8: byte; var Arg10);
 
 begin
@@ -385,6 +400,7 @@ begin
 end;
 
 
+{ Apply inc to byte. }
 procedure CommObjUpdateCommObj13(var Arg; var Arg8; var Arg10);
 
 begin
@@ -396,6 +412,7 @@ begin
 end;
 
 
+{ Call TFields and TFields3. }
 procedure CommObjUpdateCommObj14(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 
 begin
@@ -407,6 +424,7 @@ begin
 end;
 
 
+{ Call PByte. }
 procedure CommObjUpdateCommObj15(Arg11: pointer; Arg12: pointer; Arg6: pointer; Arg: pointer; Arg8: pointer; Arg10:
   pointer);
 
@@ -419,6 +437,7 @@ begin
 end;
 
 
+{ Call TFields11. }
 procedure CommObjUpdateCommObj42(var Arg10);
 
 begin
@@ -426,6 +445,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj40 and TFields11. }
 procedure CommObjUpdateCommObj17(Arg8: byte; var Arg10);
 
 begin
@@ -437,6 +457,7 @@ begin
 end;
 
 
+{ Update Arg2, Arg8 and call TFields9. }
 procedure CommObjUpdateCommObj18(Arg2: byte; Arg8: byte; var Arg10);
 
 begin
@@ -459,6 +480,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj2 and UpdateOpCrt5. }
 procedure CommObjUpdateCommObj19(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -472,6 +494,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj38 and UpdateOpCrt5. }
 procedure CommObjUpdateCommObj20(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -485,6 +508,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj3. }
 procedure CommObjUpdateCommObj21(Arg8: byte; var Arg10);
 
 begin
@@ -492,6 +516,7 @@ begin
 end;
 
 
+{ Call CommObjUpdateCommObj39. }
 procedure CommObjUpdateCommObj22(Arg8: byte; var Arg10);
 
 begin
@@ -499,6 +524,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call WindowsUpdateWindows43. }
 procedure CommObjUpdateCommObj43(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -519,6 +545,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call WindowsUpdateWindows43, PObjectView3. }
 procedure CommObjUpdateCommObj44(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -545,6 +572,7 @@ begin
 end;
 
 
+{ Call WindowsUpdateWindows43 and TFields. }
 procedure CommObjUpdateCommObj25(Arg8: byte; var Arg10);
 
 begin
@@ -555,6 +583,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call WriteColourAt. }
 procedure CommObjUpdateCommObj26(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -589,6 +618,7 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call WriteColourAt, PObjectView3. }
 procedure CommObjUpdateCommObj27(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -635,12 +665,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure CommObjUpdateCommObj45(var Arg10);
 
 begin
 end;
 
 
+{ Call DialogsUpdateSetup. }
 procedure CommObjUpdateCommObj46(Arg8: word; var Arg10);
 
 begin
@@ -652,6 +684,7 @@ begin
 end;
 
 
+{ Call RunWindows3 and RunWindows4. }
 procedure CommObjUpdateCommObj47(Arg8: byte; var Arg10);
 
 begin
@@ -663,6 +696,7 @@ begin
 end;
 
 
+{ Call WindowsUpdateWindows43. }
 procedure CommObjUpdateCommObj48(Arg8: byte; var Arg10);
 
 begin
@@ -670,12 +704,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure CommObjUpdateCommObj49(Arg8: byte; var Arg10);
 
 begin
 end;
 
 
+{ Call ClearIsdnObj. }
 procedure CommObjUpdateCommObj50(var Arg10);
 
 begin
@@ -683,11 +719,12 @@ begin
 end;
 
 
+{ Associate a path with Temp. }
 function SetWrite(var Arg10): boolean;
 var
   Value6: TByteArray257;
   Num: word;
-  Temp: text absolute Value6;
+  Temp: text absolute Value6;  { file used by SetWrite }
 
 begin
   SetWrite := false;
@@ -709,6 +746,7 @@ begin
 end;
 
 
+{ Call PObjectView3. }
 procedure CommObjUpdateCommObj51(var Arg10);
 
 begin
@@ -720,15 +758,16 @@ begin
 end;
 
 
+{ Associate a path with Temp5. }
 procedure CommObjWriteWrite2(Arg: byte; Arg2: byte; Arg8: char; var Arg10);
 var
-  Temp2: TByteArray256;
+  Temp2: TByteArray256;  { temp2 }
   Value7: byte;
   Value6: byte;
   Num: word;
-  Temp3: TByteArray1;
-  Temp4: TStr160;
-  Temp5: text absolute Temp2;
+  Temp3: TByteArray1;  { temp3 }
+  Temp4: TStr160;  { argument to TrimRight }
+  Temp5: text absolute Temp2;  { file used by CommObjWriteWrite2 }
   Value8: byte absolute Temp4;
 
 begin
@@ -763,6 +802,7 @@ begin
 end;
 
 
+{ Call PObjectView3. }
 procedure CommObjUpdateCommObj35(Arg8: byte; var Arg10);
 
 begin
@@ -770,6 +810,7 @@ begin
 end;
 
 
+{ Test Arg8<>0 before continuing. }
 procedure CommObjUpdateCommObj52(Arg8: byte; var Arg10);
 var
   Value: byte;
@@ -786,6 +827,7 @@ begin
 end;
 
 
+{ Dispatch on Arg. }
 procedure CommObjUpdateCommObj53(Arg: byte; Arg8: string; var Arg10);
 
 begin

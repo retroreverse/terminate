@@ -6,9 +6,10 @@ uses Imports;
 function GetIsdnInfo(var Arg): string;
 implementation
 
+{ Call move and compute the return value. }
 function GetIsdnInfo(var Arg): string;
 var
-  Temp: string;
+  Temp: string;  { temp }
   Value: byte absolute Temp;
   Temp2: TFields absolute Temp;
 

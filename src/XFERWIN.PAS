@@ -14,16 +14,17 @@ procedure XferWinUpdateXferWin7;
 procedure XferWinWriteDownload;
 implementation
 
+{ Associate a path with ImpoArea12. }
 procedure XferWinSetDownload2(Arg12: byte);
 var
-  Flag: byte;
+  Flag: byte;  { argument to FExpand }
   Value: byte;
-  Temp: TStr79;
-  Temp2: TStr79;
-  Temp3: TByteArray26;
-  Temp4: string;
-  Total: longint;
-  Temp5: TByteArray26;
+  Temp: TStr79;  { FExpand result }
+  Temp2: TStr79;  { FExpand result }
+  Temp3: TByteArray26;  { temp3 }
+  Temp4: string;  { argument to PadRight }
+  Total: longint;  { argument to pointer }
+  Temp5: TByteArray26;  { argument to FindNext }
   Temp6: TFields2 absolute Temp;
   Temp7: TFields2 absolute Temp2;
 
@@ -97,6 +98,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19. }
 procedure XferWinUpdateError;
 
 begin
@@ -106,6 +108,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19. }
 procedure XferWinUpdateError2;
 
 begin
@@ -115,11 +118,12 @@ begin
 end;
 
 
+{ Update XferArea7, PbSeArea417, PbSeArea417View and call FindFirst. }
 procedure XferWinUpdateDownload(Arg12: byte);
 var
-  Flag: byte;
+  Flag: byte;  { byte for XferWinUpdateDownload }
   Value: byte;
-  Flag2: boolean;
+  Flag2: boolean;  { RunExternalProgram result }
 
 begin
   Flag := PbFiAreaValue;
@@ -207,19 +211,20 @@ begin
 end;
 
 
+{ Associate a path with Temp13. }
 function XferWinWriteWrite(Arg12: string): string;
 var
-  Temp8: TByteArray256;
+  Temp8: TByteArray256;  { temp8 }
   Num: word;
   Num2: word;
-  Temp9: TStr79;
-  Temp10: TStr79;
+  Temp9: TStr79;  { copy result }
+  Temp10: TStr79;  { argument to ApAbsPclSetStatus4 }
   ArgView: byte absolute Arg12;
   ArgView2: TByteArray256 absolute Arg12;
   Value2: byte absolute Temp9;
   Temp11: TFields2 absolute Temp9;
   Temp12: TFields8 absolute Temp9;
-  Temp13: text absolute Temp8;
+  Temp13: text absolute Temp8;  { file used by XferWinWriteWrite }
 
 begin
   XferWinWriteWrite := Arg12;
@@ -267,6 +272,7 @@ begin
 end;
 
 
+{ Update XferArea6, XferArea5, CallArea4 and call delete. }
 procedure XferWinUpdateSize(Arg9: TStr80; Arg11: longint; Arg12: longint);
 var
   ArgView3: byte absolute Arg9;
@@ -300,9 +306,10 @@ begin
 end;
 
 
+{ Update XferArea7, PbFiArea2Text, FidoArea18 and call UpdateProtHelp. }
 procedure UpdateUpload(Arg12: byte);
 var
-  Flag: boolean;
+  Flag: boolean;  { RunExternalProgram result }
 
 begin
   XferArea7 := 0;
@@ -372,13 +379,15 @@ begin
 end;
 
 
+{ Write "ASCII transfer". }
 procedure XferWinUpdateXferWin7;
 var
-  Flag: boolean;
+  Flag: boolean;  { boolean for XferWinUpdateXferWin7 }
 
+  { Write "ASCII transfer". }
   procedure XferWinCloseTransfer(Arg14: TStr79);
   var
-    Total2: longint;
+    Total2: longint;  { total2 }
     Num3: word;
     Num4: word;
 
@@ -561,6 +570,7 @@ begin
 end;
 
 
+{ Write "ASCII transfer" and other text. }
 procedure XferWinWriteDownload;
 
 begin

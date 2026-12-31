@@ -9,6 +9,7 @@ function RunErrorWriteError2: byte;
 procedure RunErrorUpdateRunError7;
 implementation
 
+{ Associate a path with ErrTArea4. }
 procedure RunErrorSetLog;
 
 begin
@@ -22,6 +23,7 @@ begin
 end;
 
 
+{ Write "Terminate has discovered a runtime error" and other text. }
 procedure RunErrorWriteError;
 
 begin
@@ -54,12 +56,13 @@ begin
 end;
 
 
+{ Dispatch on Temp3.f and call OpenWindow, WriteColourAt. }
 function RunErrorWriteError2: byte;
 var
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Num: word;
   Num2: word;
-  Temp2: TByteArray6;
+  Temp2: TByteArray6;  { temp2 }
   Value: byte;
   Value2: byte absolute Temp2;
   Temp3: TFields absolute Temp2;
@@ -182,6 +185,7 @@ begin
 end;
 
 
+{ Call UpdateBitCrc. }
 procedure RunErrorUpdateRunError7;
 
 begin

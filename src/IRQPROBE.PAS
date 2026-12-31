@@ -7,9 +7,10 @@ procedure DispatchIrqProbe; interrupt;
 procedure RunIrqProbe(var Arg12; Arg11: word);
 implementation
 
+{ Dispatch on Temp. }
 procedure DispatchIrqProbe;
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   Temp := port[PbFiArea+1+1];                                         { Access the hardware port. }
@@ -38,17 +39,19 @@ begin
 end;
 
 
+{ Write "Found" and other text. }
 procedure RunIrqProbe(var Arg12; Arg11: word);
 var
-  Temp: shortint;
+  Temp: shortint;  { temp }
   Value: byte;
-  Total: longint;
+  Total: longint;  { total }
   Value2: byte;
   Value3: byte;
   Value4: byte;
-  Temp2: TByteArray1;
-  Total2: longint;
+  Temp2: TByteArray1;  { temp2 }
+  Total2: longint;  { total2 }
 
+  { Update port. }
   procedure SetIrqProbe;
 
   begin
@@ -58,6 +61,7 @@ var
   end;
 
 
+  { Update port. }
   procedure SetIrqProbe2;
 
   begin
@@ -67,6 +71,7 @@ var
   end;
 
 
+  { Call GetIntVec and SetIntVec. }
   procedure IrqProbeSetVector(Arg13: byte);
 
   begin
@@ -80,6 +85,7 @@ var
   end;
 
 
+  { Call SetIntVec. }
   procedure IrqProbeSetVector2(Arg13: byte);
 
   begin
@@ -91,6 +97,7 @@ var
   end;
 
 
+  { Dispatch on Arg13 and call IntOff, IntOn. }
   procedure DispatchIrqProbe2(Arg13: byte);
   var
     Value5: byte;
@@ -124,6 +131,7 @@ var
   end;
 
 
+  { Dispatch on Arg13 and call IntOff, IntOn. }
   procedure DispatchIrqProbe3(Arg13: byte);
   var
     Value5: byte;
@@ -148,6 +156,7 @@ var
   end;
 
 
+  { Write "Found" and other text. }
   procedure IrqProbeWriteLine;
   var
     Num: word;

@@ -10,6 +10,7 @@ procedure PhoneUISetSize;
 function PhoneUIClearSave(Arg4: byte): boolean;
 implementation
 
+{ Fill the buffer at PhonArea4. }
 procedure ClearPhoneUI;
 
 begin
@@ -24,6 +25,7 @@ begin
 end;
 
 
+{ Update StrUArea2, Total, mem. }
 procedure PhoneUIUpdatePhoneUI6;
 var
   Num: word;
@@ -41,14 +43,15 @@ begin
 end;
 
 
+{ Read a block from PhonArea18. }
 procedure PhoneUISetClose(Arg4: pointer);
 var
-  Temp: TByteArray128;
-  Temp2: TByteArray248;
-  Temp3: TByteArray2;
+  Temp: TByteArray128;  { temp }
+  Temp2: TByteArray248;  { argument to PbFilesClearPbFiles }
+  Temp3: TByteArray2;  { temp3 }
   Num2: word;
-  Temp4: TByteArray2;
-  Temp5: TFields2 absolute Temp;
+  Temp4: TByteArray2;  { temp4 }
+  Temp5: TFields2 absolute Temp;  { file used by PhoneUISetClose }
   ArgView: longint absolute Arg4;
 
 begin
@@ -95,15 +98,16 @@ begin
 end;
 
 
+{ Write "Phonebook has an incorrect size ?" and other text. }
 procedure PhoneUISetSize;
 var
-  Total: longint;
+  Total: longint;  { filesize result }
   Num3: word;
   Value: byte;
-  Temp6: TByteArray1;
-  Total2: longint;
-  Temp7: TByteArray1;
-  Temp8: TStr16;
+  Temp6: TByteArray1;  { temp6 }
+  Total2: longint;  { StartupGetStartup5 result }
+  Temp7: TByteArray1;  { temp7 }
+  Temp8: TStr16;  { ShowDialogsPassword result }
 
 begin
   if FidoArea16<>0 then begin
@@ -298,9 +302,10 @@ begin
 end;
 
 
+{ Write a block to PhonArea18. }
 function PhoneUIClearSave(Arg4: byte): boolean;
 var
-  Temp9: TStr100;
+  Temp9: TStr100;  { temp9 }
 
 begin
   PhoneUIClearSave := false;

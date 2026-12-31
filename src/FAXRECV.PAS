@@ -47,6 +47,7 @@ procedure FaxRecvAllocBufferFile;
 procedure FaxRecvAllocBufferReceive(Arg4: string);
 implementation
 
+{ Call DrawFaxDial. }
 procedure SetFaxRecv(Arg4: byte);
 
 begin
@@ -62,6 +63,7 @@ begin
 end;
 
 
+{ Update LastKey, FaxRArea18 and call SetupIntlUpdateSetupIntl15. }
 function FaxRecvGetFaxRecv9: byte;
 var
   Value: byte;
@@ -90,6 +92,7 @@ begin
 end;
 
 
+{ Update HostArea6, LastKey and call StartClock. }
 function FaxRecvGetFaxRecv10: boolean;
 var
   Value: byte;
@@ -116,10 +119,11 @@ begin
 end;
 
 
+{ Update UserArea76, Temp2 and call WriteAt. }
 procedure DrawFaxRecv(Arg4: TStr79);
 var
-  Temp: TByteArray1;
-  Temp2: TStr12;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr12;  { ApmiApmoGetApmiApmo6 result }
   Value2: byte absolute Temp2;
 
 begin
@@ -139,27 +143,29 @@ begin
 end;
 
 
+{ Fill the buffer at Temp3. }
 function FaxRecvGetFaxRecv11(Arg5: word; Arg4: word): TStr79;
 var
   Value: word;
-  Temp3: TByteArray44;
-  Temp4: TByteArray1;
-  Temp5: TStr2;
-  Temp6: TByteArray1;
-  Temp7: TStr2;
-  Temp8: TByteArray1;
-  Temp9: TStr4;
-  Temp10: string;
-  Temp11: TByteArray2;
-  Temp12: word;
-  Temp13: word;
-  Temp14: TByteArray2;
+  Temp3: TByteArray44;  { temp3 }
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr2;  { temp5 }
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TStr2;  { temp7 }
+  Temp8: TByteArray1;  { temp8 }
+  Temp9: TStr4;  { temp9 }
+  Temp10: string;  { temp10 }
+  Temp11: TByteArray2;  { temp11 }
+  Temp12: word;  { temp12 }
+  Temp13: word;  { temp13 }
+  Temp14: TByteArray2;  { temp14 }
   Temp15: TByteArray5 absolute Temp9;
 
+  { Fill the buffer at Temp3. }
   procedure FaxRecvFindFile(Arg18: word);
   var
-    Temp16: TByteArray1;
-    Temp17: TStr4;
+    Temp16: TByteArray1;  { temp16 }
+    Temp17: TStr4;  { argument to str }
     Num: word;
     Temp18: TByteArray5 absolute Temp17;
 
@@ -201,17 +207,18 @@ begin
 end;
 
 
+{ Associate a path with Temp24. }
 function FaxRecvSetReset2(Arg6: word; Arg7: word; Arg4: TStr20): byte;
 var
-  Temp19: TByteArray256;
-  Temp20: TByteArray1;
-  Temp21: TStr80;
-  Temp22: TByteArray1;
+  Temp19: TByteArray256;  { temp19 }
+  Temp20: TByteArray1;  { temp20 }
+  Temp21: TStr80;  { UpdateApmiApmo4 result }
+  Temp22: TByteArray1;  { temp22 }
   Value3: byte;
-  Temp23: TStr79;
+  Temp23: TStr79;  { TrimLeft result }
   Value4: byte;
   Value5: byte;
-  Temp24: text absolute Temp19;
+  Temp24: text absolute Temp19;  { file used by FaxRecvSetReset2 }
   Value6: byte absolute Temp23;
   Value7: byte absolute Temp21;
   Temp25: TFields2 absolute Temp21;
@@ -270,6 +277,7 @@ begin
 end;
 
 
+{ Call SetFaxData6 and WriteAt. }
 procedure FaxRecvUpdateFaxRecv15;
 
 begin
@@ -278,6 +286,7 @@ begin
 end;
 
 
+{ Call DrawFaxDial. }
 procedure FaxRecvCheckStatus;
 var
   Value: word;
@@ -290,6 +299,7 @@ begin
 end;
 
 
+{ Call SetFaxRecv. }
 procedure RunFaxRecv3(Arg4: word);
 
 begin
@@ -299,6 +309,7 @@ begin
 end;
 
 
+{ Dispatch on Arg5 and call WriteAt. }
 procedure DrawFaxRecv2(Arg5: byte; Arg4: byte);
 
 begin
@@ -326,18 +337,19 @@ begin
 end;
 
 
+{ Dispatch on Temp28 and call StartClock, DrawFaxDial. }
 procedure FaxRecvFindFileCall(Arg7: longint; Arg5: byte; Arg4: byte);
 var
   Idx: longint;
   Value8: TByteArray2;
   Num2: word;
-  Temp26: longint;
-  Temp27: TByteArray4;
-  Temp28: word;
+  Temp26: longint;  { argument to LongStr }
+  Temp27: TByteArray4;  { temp27 }
+  Temp28: word;  { FaxDataGetFaxData15 result }
   Value9: byte;
   Value10: byte;
-  Temp29: TStr13;
-  Temp30: TByteArray30;
+  Temp29: TStr13;  { temp29 }
+  Temp30: TByteArray30;  { argument to FindNext }
 
 begin
   Idx := 0;
@@ -439,6 +451,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4. }
 procedure DispatchFaxRecv(Arg4: byte);
 
 begin
@@ -468,12 +481,13 @@ begin
 end;
 
 
+{ Fill the buffer at Temp7. }
 function FaxRecvFindFile2: longint;
 var
   Num2: longint;
   Num3: word;
-  Temp31: TByteArray14;
-  Temp7: TByteArray30;
+  Temp31: TByteArray14;  { temp31 }
+  Temp7: TByteArray30;  { argument to fillchar }
   Temp32: TStr13 absolute Temp31;
 
 begin
@@ -490,13 +504,14 @@ begin
 end;
 
 
+{ Associate a path with Temp37. }
 procedure FaxRecvAssignFile2(Arg7: TStr79; Arg4: TStr4);
 var
-  Temp33: TByteArray128;
-  Temp34: TStr67;
-  Temp35: TStr9;
-  Temp36: TByteArray6;
-  Temp37: TFields3 absolute Temp33;
+  Temp33: TByteArray128;  { temp33 }
+  Temp34: TStr67;  { argument to FSplit }
+  Temp35: TStr9;  { argument to FSplit }
+  Temp36: TByteArray6;  { argument to FSplit }
+  Temp37: TFields3 absolute Temp33;  { file used by FaxRecvAssignFile2 }
 
 begin
   FSplit(Arg7, Temp34, Temp35, Temp36);                               { Separate the drive, path, name and extension. }
@@ -507,19 +522,20 @@ begin
 end;
 
 
+{ Write "The name of this file indicates the total number" and other text. }
 procedure FaxRecvFindFileName;
 var
-  Temp38: TByteArray256;
-  Temp39: longint;
+  Temp38: TByteArray256;  { temp38 }
+  Temp39: longint;  { argument to str }
   Num4: word;
-  Temp40: TStr79;
+  Temp40: TStr79;  { argument to str }
   Value11: byte;
-  Temp41: TStr12;
-  Temp42: TByteArray30;
+  Temp41: TStr12;  { argument to pos }
+  Temp42: TByteArray30;  { argument to fillchar }
   Value12: byte absolute Temp41;
   Value13: byte absolute Temp40;
   Temp43: TByteArray80 absolute Temp40;
-  Temp44: text absolute Temp38;
+  Temp44: text absolute Temp38;  { file used by FaxRecvFindFileName }
   Temp45: TFields3 absolute Temp38;
 
 begin
@@ -562,6 +578,7 @@ begin
 end;
 
 
+{ Call WriteColourAt and RunTermEng3. }
 procedure DrawFaxRecv3(Arg4: string);
 
 begin
@@ -570,6 +587,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call DrawFaxRecv3, FaxRecvFindFileName. }
 procedure FaxRecvCheckStatus2(Arg13: pointer; Arg6: string; Arg5: TStr79; Arg4: byte);
 var
   Num5: TByteArray4;
@@ -598,6 +616,7 @@ begin
 end;
 
 
+{ Write "+RunApMisc(PortStatus)+". }
 procedure FaxRecvCheckStatus3(Arg4: TStr79);
 
 begin
@@ -609,6 +628,7 @@ begin
 end;
 
 
+{ Call DrawFaxRecv3. }
 procedure RunFaxRecv4(Arg4: byte);
 
 begin
@@ -620,6 +640,7 @@ begin
 end;
 
 
+{ Call DrawFaxRecv3. }
 procedure RunFaxRecv5(Arg4: byte);
 
 begin
@@ -631,10 +652,11 @@ begin
 end;
 
 
+{ Call FaxRecvAssignFile2 and ApTimerUpdateApTimer2. }
 procedure FaxRecvCheckStatusModem;
 var
   Value: integer;
-  Flag: boolean;
+  Flag: boolean;  { GetFaxClass6 result }
 
 begin
   if FaxRArea21=5 then begin
@@ -664,6 +686,7 @@ begin
 end;
 
 
+{ Call WriteAt and compute the return value. }
 function DrawFaxRecv4(Arg5: word; Arg4: word): byte;
 
 begin
@@ -679,6 +702,7 @@ begin
 end;
 
 
+{ Call DrawFaxRecv2 and compute the return value. }
 function GetFaxRecv(Arg5: word; Arg4: word): byte;
 
 begin
@@ -687,6 +711,7 @@ begin
 end;
 
 
+{ Call FaxRecvCheckStatusModem and compute the return value. }
 function GetFaxRecv2(Arg4: word): byte;
 
 begin
@@ -695,10 +720,11 @@ begin
 end;
 
 
+{ Fill the buffer at Temp46. }
 function FaxRecvFindFile3(Arg4: string): longint;
 var
-  Temp46: TByteArray44;
-  Total: longint;
+  Temp46: TByteArray44;  { argument to fillchar }
+  Total: longint;  { total }
 
 begin
   FaxRecvFindFile3 := 0;
@@ -713,15 +739,16 @@ begin
 end;
 
 
+{ Fill the buffer at Temp47. }
 function FaxRecvFindFile4: TStr79;
 var
-  Temp28: TByteArray18;
-  Total2: longint;
-  Temp47: TByteArray22;
-  Temp48: TStr13;
-  Temp49: TByteArray4;
-  Total3: longint;
-  Temp50: TByteArray22;
+  Temp28: TByteArray18;  { temp28 }
+  Total2: longint;  { total2 }
+  Temp47: TByteArray22;  { argument to fillchar }
+  Temp48: TStr13;  { temp48 }
+  Temp49: TByteArray4;  { temp49 }
+  Total3: longint;  { total3 }
+  Temp50: TByteArray22;  { temp50 }
   Temp51: TByteArray43 absolute Temp50;
   Temp52: TByteArray43 absolute Temp47;
 
@@ -743,12 +770,13 @@ begin
 end;
 
 
+{ Associate a path with Temp56. }
 procedure FaxRecvFindFileFiles;
 var
-  Temp53: TByteArray128;
-  Temp54: TStr13;
-  Temp55: TByteArray30;
-  Temp56: TFields3 absolute Temp53;
+  Temp53: TByteArray128;  { temp53 }
+  Temp54: TStr13;  { argument to assign }
+  Temp55: TByteArray30;  { argument to fillchar }
+  Temp56: TFields3 absolute Temp53;  { file used by FaxRecvFindFileFiles }
 
 begin
   if ConfirmChoice('Delete all printed fax files (Y/N)?', 0, 0) then begin
@@ -765,12 +793,13 @@ begin
 end;
 
 
+{ Associate a path with Temp56. }
 procedure FaxRecvFindFileReceive;
 var
-  Temp53: TByteArray128;
-  Temp54: TStr13;
-  Temp55: TByteArray30;
-  Temp56: TFields3 absolute Temp53;
+  Temp53: TByteArray128;  { temp53 }
+  Temp54: TStr13;  { argument to assign }
+  Temp55: TByteArray30;  { argument to fillchar }
+  Temp56: TFields3 absolute Temp53;  { file used by FaxRecvFindFileReceive }
 
 begin
   if ConfirmChoice('Delete "Receive Failed" fax files (Y/N)?', 0, 1) then begin
@@ -787,6 +816,7 @@ begin
 end;
 
 
+{ Call SetFaxData8 and SetFaxData2. }
 procedure FaxRecvUpdateFaxRecv16;
 
 begin
@@ -803,16 +833,17 @@ begin
 end;
 
 
+{ Write "FAXPRINT.APF". }
 function GetModem(Arg4: byte): byte;
 label Branch;
 var
   Value: TByteArray1;
   Idx: integer;
-  Flag2: boolean;
+  Flag2: boolean;  { FaxClassCopyText2 result }
   Value8: byte;
   Num2: word;
   Num3: word;
-  Temp26: TByteArray2;
+  Temp26: TByteArray2;  { temp26 }
   Value14: byte;
 
 begin
@@ -1101,9 +1132,10 @@ Branch:
 end;
 
 
+{ Update Temp57 and call UpdateOpCrt12. }
 procedure FaxRecvUpdateFaxRecv17;
 var
-  Temp57: byte;
+  Temp57: byte;  { GetModem result }
 
 begin
   repeat
@@ -1117,6 +1149,7 @@ begin
 end;
 
 
+{ Call RunExternalProgram. }
 procedure RunFaxRecv7(Arg4: TStr79);
 
 begin
@@ -1124,35 +1157,37 @@ begin
 end;
 
 
+{ Write "View fax before sending". }
 procedure FaxRecvUpdateFaxRecv18(Arg13: TStr79; Arg6: TStr79; Arg5: TStr79; Arg4: byte);
 var
   Value15: byte;
   Value16: byte;
   Num6: word;
-  Temp14: TStr79;
+  Temp14: TStr79;  { temp14 }
   Value17: byte absolute Temp14;
 
+  { Write "View fax before sending". }
   function FaxRecvAssignFileSend(Arg18: TStr79): word;
   var
     Num7: word;
     Num8: word;
     Idx2: integer;
     Idx3: integer;
-    Temp58: string;
-    Temp59: string;
-    Temp60: TByteArray256;
-    Temp61: TByteArray256;
-    Temp62: TByteArray30;
+    Temp58: string;  { argument to readln }
+    Temp59: string;  { copy result }
+    Temp60: TByteArray256;  { temp60 }
+    Temp61: TByteArray256;  { temp61 }
+    Temp62: TByteArray30;  { temp62 }
     Num9: word;
-    Temp63: TByteArray32;
-    Temp64: TByteArray128;
-    Temp65: text absolute Temp60;
-    Temp66: text absolute Temp61;
+    Temp63: TByteArray32;  { argument to fillchar }
+    Temp64: TByteArray128;  { temp64 }
+    Temp65: text absolute Temp60;  { file used by FaxRecvAssignFileSend }
+    Temp66: text absolute Temp61;  { file used by FaxRecvAssignFileSend }
     Value18: byte absolute Temp58;
     Temp67: TFields2 absolute Temp58;
     Temp68: TByteArray256 absolute Temp58;
     Temp69: TFields7 absolute Temp59;
-    Temp70: TFields3 absolute Temp64;
+    Temp70: TFields3 absolute Temp64;  { file used by FaxRecvAssignFileSend }
     Value19: byte absolute Temp59;
     Temp71: TByteArray32 absolute Temp63;
     Temp72: TFields10 absolute Temp64;
@@ -1305,6 +1340,7 @@ begin
 end;
 
 
+{ Dispatch on ProtArea2 and call WinPickUpdateWinPick17, OpenWindow. }
 function ShowFaxRecvPage(var Arg9; var Arg7; var Arg4): boolean;
 var
   Value: byte;
@@ -1408,11 +1444,12 @@ begin
 end;
 
 
+{ Associate a path with Temp76.f. }
 procedure FaxRecvAssignFileSend2;
 var
-  Temp73: TByteArray130;
-  Temp74: TByteArray1;
-  Temp55: TStr40;
+  Temp73: TByteArray130;  { temp73 }
+  Temp74: TByteArray1;  { temp74 }
+  Temp55: TStr40;  { temp55 }
   Temp75: TFields2 absolute Temp73;
   Value20: byte absolute Temp73;
   Temp76: TFields14 absolute Temp73;
@@ -1465,6 +1502,7 @@ begin
 end;
 
 
+{ Write "Convert fax file to which format". }
 procedure ConfirmFaxRecvFile;
 
 begin
@@ -1484,9 +1522,10 @@ begin
 end;
 
 
+{ Update Temp57, PbFiArea2 and call ChangeFileMgr. }
 procedure ReportFaxRecvError;
 var
-  Temp57: byte;
+  Temp57: byte;  { temp57 }
 
 begin
   ChangeFileMgr(2);
@@ -1508,6 +1547,7 @@ begin
 end;
 
 
+{ Write ",   Raster line:". }
 function FaxRecvReadKeyLine(Arg5: word; Arg4: word): byte;
 var
   Value: byte;
@@ -1529,6 +1569,7 @@ begin
 end;
 
 
+{ Update CallArea6, CallArea7, LastKey. }
 function FaxRecvGetFaxRecv12(Arg5: word; Arg4: word): byte;
 
 begin
@@ -1544,19 +1585,20 @@ begin
 end;
 
 
+{ Write "FAXPRINT" and other text. }
 procedure FaxRecvReadBlockPrint(Arg7: TStr79; Arg5: byte; Arg4: byte);
 var
-  Temp77: TByteArray128;
-  Temp78: TByteArray128;
+  Temp77: TByteArray128;  { temp77 }
+  Temp78: TByteArray128;  { temp78 }
   Num10: word;
   Num5: word;
-  Temp79: TByteArray1024;
+  Temp79: TByteArray1024;  { argument to blockread }
   Value21: byte;
-  Temp80: TStr80;
+  Temp80: TStr80;  { argument to UpdateApmiApmo4 }
   Value22: byte;
   ArgView: byte absolute Arg7;
-  Temp81: TFields3 absolute Temp77;
-  Temp82: TFields3 absolute Temp78;
+  Temp81: TFields3 absolute Temp77;  { file used by FaxRecvReadBlockPrint }
+  Temp82: TFields3 absolute Temp78;  { file used by FaxRecvReadBlockPrint }
 
 begin
   if ArgView=0 then begin
@@ -1651,15 +1693,16 @@ begin
 end;
 
 
+{ Write "Waiting for connection, ESC to abort". }
 procedure FaxRecvAllocBufferFile;
 var
-  Temp57: TByteArray1;
-  Temp49: TStr60;
-  Temp83: TByteArray1;
-  Temp84: TStr60;
-  Flag3: boolean;
-  Temp85: TStr8;
-  Temp86: TByteArray22;
+  Temp57: TByteArray1;  { temp57 }
+  Temp49: TStr60;  { temp49 }
+  Temp83: TByteArray1;  { temp83 }
+  Temp84: TStr60;  { temp84 }
+  Flag3: boolean;  { boolean for FaxRecvAllocBufferFile }
+  Temp85: TStr8;  { temp85 }
+  Temp86: TByteArray22;  { argument to FaxPickUpdateFaxPick }
 
 begin
   if TermKeysGetTermKeys22(8) then begin
@@ -1815,6 +1858,7 @@ begin
 end;
 
 
+{ Allocate storage for FaxRArea8. }
 procedure FaxRecvAllocBufferReceive(Arg4: string);
 var
   Value23: byte;

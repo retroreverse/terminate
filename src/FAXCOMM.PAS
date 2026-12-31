@@ -5,33 +5,33 @@ interface
 uses Imports;
 type
   TObjectView4 = object
-    Fields: record case byte of
-      255: (x: array[0..1206] of byte);
-      0: (DataView: TFields);
-      1: (DataView2: TFields2);
-      2: (DataView3: TFields3);
-      3: (DataView4: TFields4);
-      4: (DataView5: TFields5);
-      5: (DataView6: TFields6);
-      6: (DataView7: TFields7);
-      7: (DataView8: TFields8);
-      8: (DataView9: TFields9);
-      9: (DataView10: TFields10);
-      10: (DataView11: TFields12);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..1206] of byte);  { raw bytes of TObjectView4 }
+      0: (DataView: TFields);  { data view }
+      1: (DataView2: TFields2);  { data view2 }
+      2: (DataView3: TFields3);  { data view3 }
+      3: (DataView4: TFields4);  { data view4 }
+      4: (DataView5: TFields5);  { data view5 }
+      5: (DataView6: TFields6);  { data view6 }
+      6: (DataView7: TFields7);  { data view7 }
+      7: (DataView8: TFields8);  { data view8 }
+      8: (DataView9: TFields9);  { data view9 }
+      9: (DataView10: TFields10);  { data view10 }
+      10: (DataView11: TFields12);  { data view11 }
     end;
     constructor InitFaxComm;
   end;
   TObjectView5 = object
-    Fields: record case byte of
-      255: (x: array[0..1206] of byte);
-      0: (DataView12: TFields14);
-      1: (DataView13: TFields15);
-      2: (DataView10: TFields10);
-      3: (DataView14: TFields16);
-      4: (DataView4: TFields4);
-      5: (DataView3: TFields3);
-      6: (DataView2: TFields2);
-      7: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..1206] of byte);  { raw bytes of TObjectView5 }
+      0: (DataView12: TFields14);  { data view12 }
+      1: (DataView13: TFields15);  { data view13 }
+      2: (DataView10: TFields10);  { data view10 }
+      3: (DataView14: TFields16);  { data view14 }
+      4: (DataView4: TFields4);  { data view4 }
+      5: (DataView3: TFields3);  { data view3 }
+      6: (DataView2: TFields2);  { data view2 }
+      7: (DataView: TFields);  { data view }
     end;
     destructor UpdateFaxComm;
   end;
@@ -47,9 +47,10 @@ function FaxCommReadReset(Arg12: TStr79; Arg5: string; var Arg4): integer;
 function FaxCommGetFaxComm4(Arg5: TStr79; Arg4: string): longint;
 implementation
 
+{ Initialize the TObjectView4 instance. }
 constructor TObjectView4.InitFaxComm;
 var
-  Temp: byte;
+  Temp: byte;  { argument to PView }
   Value: TByteArray1;
 
 begin
@@ -74,9 +75,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView5 instance. }
 destructor TObjectView5.UpdateFaxComm;
 var
-  Temp: byte;
+  Temp: byte;  { argument to PView2 }
   Value: TByteArray1;
 
 begin
@@ -98,6 +100,7 @@ begin
 end;
 
 
+{ Call blockread and compute the return value. }
 function ReadFaxComm(var Arg4): byte;
 var
   Value: byte;
@@ -115,6 +118,7 @@ begin
 end;
 
 
+{ Call move and blockread and compute the return value. }
 function FaxCommReadFaxComm(var Arg4): word;
 var
   Num: word;
@@ -133,6 +137,7 @@ begin
 end;
 
 
+{ Call move and blockread and compute the return value. }
 function FaxCommReadFaxComm2(var Arg4): word;
 var
   Num: TByteArray2;
@@ -152,6 +157,7 @@ begin
 end;
 
 
+{ Call move and blockread. }
 procedure FaxCommReadFaxComm3(var Arg2; Arg5: byte; var Arg4);
 
 begin
@@ -167,6 +173,7 @@ begin
 end;
 
 
+{ Call TFields17 and seek. }
 procedure SeekFaxComm(Arg5: longint; var Arg4);
 var
   ArgView: word absolute Arg5;
@@ -180,6 +187,7 @@ begin
 end;
 
 
+{ Set the result to TFields17(Arg4).f or filepos(TFields18(Arg4)). }
 function GetFaxComm(var Arg4): longint;
 
 begin
@@ -191,10 +199,11 @@ begin
 end;
 
 
+{ Set the result to Total. }
 function FaxCommGetFaxComm(Arg4: real): string;
 var
-  Temp: TByteArray1;
-  Total: TStr30;
+  Temp: TByteArray1;  { temp }
+  Total: TStr30;  { argument to str }
   Value2: byte absolute Total;
   Temp2: TByteArray31 absolute Total;
 
@@ -210,49 +219,50 @@ begin
 end;
 
 
+{ Write "Invalid parameter/function at position". }
 function FaxCommGetFaxComm3(Arg5: longint; var Arg4): integer;
 var
   Num: word;
-  Addr: pointer;
+  Addr: pointer;  { addr }
   Idx: integer;
   Num3: word;
   Value3: byte;
-  Temp3: TByteArray1;
+  Temp3: TByteArray1;  { temp3 }
   Num4: word;
-  Total2: longint;
-  Total3: longint;
-  Total4: longint;
-  Total: longint;
-  Total5: longint;
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
+  Total: longint;  { total }
+  Total5: longint;  { total5 }
   Num5: word;
-  Temp4: TByteArray2;
-  Temp5: string;
-  Temp6: string;
-  Temp7: string;
-  Letter: char;
-  Letter2: char;
+  Temp4: TByteArray2;  { temp4 }
+  Temp5: string;  { temp5 }
+  Temp6: string;  { temp6 }
+  Temp7: string;  { temp7 }
+  Letter: char;  { letter }
+  Letter2: char;  { letter2 }
   Value4: byte;
-  Letter3: char;
+  Letter3: char;  { letter3 }
   Value5: byte;
   Value6: byte;
-  Letter4: char;
-  Temp8: TByteArray1;
-  Temp9: real;
-  Temp10: real;
-  Temp11: word;
+  Letter4: char;  { letter4 }
+  Temp8: TByteArray1;  { temp8 }
+  Temp9: real;  { temp9 }
+  Temp10: real;  { temp10 }
+  Temp11: word;  { temp11 }
   Num6: word;
-  Temp12: TByteArray8;
+  Temp12: TByteArray8;  { temp12 }
   Num7: word;
   Num8: word;
   Num9: word;
   Num10: word;
   Num11: word;
-  Temp13: TByteArray2;
+  Temp13: TByteArray2;  { temp13 }
   Num12: word;
   Num13: word;
   Num14: word;
   Num15: word;
-  Temp14: TByteArray128;
+  Temp14: TByteArray128;  { temp14 }
   Num16: word;
   Num17: word;
   Value7: byte;
@@ -278,10 +288,11 @@ var
   Temp22: TFields18 absolute Temp14;
   Temp23: TByteArray256 absolute Temp5;
 
+  { Update Total6 and call NewTimerSecs. }
   procedure FaxCommUpdateFaxComm;
   var
-    Temp24: TByteArray8;
-    Total6: longint;
+    Temp24: TByteArray8;  { argument to NewTimerSecs }
+    Total6: longint;  { LeadingNumber result }
     Temp25: TByteArray8 absolute Temp24;
 
   begin
@@ -293,6 +304,7 @@ var
   end;
 
 
+  { Call OpenWindow. }
   procedure FaxCommUpdateFaxComm2(Arg13: byte; Arg14: byte; Arg15: byte; Arg16: byte; Arg17: byte; Arg18: byte; Arg19:
   byte;
     Arg20: byte; Arg21: byte; Arg22: string);
@@ -303,6 +315,7 @@ var
   end;
 
 
+  { Compute the result using TFields8. }
   function FaxCommGetFaxComm2: boolean;
 
   begin
@@ -314,12 +327,13 @@ var
   end;
 
 
+  { Write "Invalid parameter/function at position". }
   procedure FaxCommWriteWrite;
   var
-    Temp26: TStr13;
-    Total7: longint;
-    Temp27: TByteArray26;
-    Total8: longint;
+    Temp26: TStr13;  { temp26 }
+    Total7: longint;  { total7 }
+    Temp27: TByteArray26;  { argument to FindFirst }
+    Total8: longint;  { total8 }
 
   begin
     PortResult := 9917;
@@ -1651,6 +1665,7 @@ begin
 end;
 
 
+{ Call assign and reset and compute the return value. }
 function FaxCommReadReset(Arg12: TStr79; Arg5: string; var Arg4): integer;
 var
   Num21: word;
@@ -1696,9 +1711,10 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 function FaxCommGetFaxComm4(Arg5: TStr79; Arg4: string): longint;
 var
-  Addr2: pointer;
+  Addr2: pointer;  { addr2 }
   Value14: byte;
 
 begin

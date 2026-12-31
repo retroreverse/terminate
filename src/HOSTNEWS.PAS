@@ -7,16 +7,17 @@ procedure UpdateHostNews;
 procedure HostNewsSetReset;
 implementation
 
+{ Write "HeadLine News". }
 procedure UpdateHostNews;
 var
-  Temp: TByteArray256;
-  Temp2: TByteArray256;
-  Temp3: TByteArray256;
-  Temp4: string;
-  Temp5: string;
-  Temp6: string;
-  Temp7: string;
-  Temp8: string;
+  Temp: TByteArray256;  { temp }
+  Temp2: TByteArray256;  { temp2 }
+  Temp3: TByteArray256;  { temp3 }
+  Temp4: string;  { temp4 }
+  Temp5: string;  { temp5 }
+  Temp6: string;  { temp6 }
+  Temp7: string;  { temp7 }
+  Temp8: string;  { temp8 }
   Num: word;
   Temp9: text absolute Temp;
   Temp10: text absolute Temp3;
@@ -30,6 +31,7 @@ var
   Value5: byte absolute Temp8;
   Value6: byte absolute Num;
 
+  { Write "HeadLine News". }
   function HostNewsWriteClose(Arg5: string; Arg6: byte): string;
   var
     Value7: byte;
@@ -186,15 +188,16 @@ begin
 end;
 
 
+{ Associate a path with Temp16. }
 procedure HostNewsSetReset;
 var
   Value8: byte;
-  Temp14: TByteArray1;
-  Total: longint;
-  Total2: longint;
-  Total3: longint;
-  Temp15: TByteArray128;
-  Temp16: TFields absolute Temp15;
+  Temp14: TByteArray1;  { temp14 }
+  Total: longint;  { argument to GetFTime }
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
+  Temp15: TByteArray128;  { argument to GetFTime }
+  Temp16: TFields absolute Temp15;  { file used by HostNewsSetReset }
 
 begin
   assign(Temp16, HostArea29+'NEWS.TXT');                              { Associate the file with its DOS name. }

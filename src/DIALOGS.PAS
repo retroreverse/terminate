@@ -59,10 +59,11 @@ procedure UpdateBuffer;
 procedure DialogsUpdateDialogs20;
 implementation
 
+{ Update CallArea4, InfoArea4, Temp and call randomize. }
 function GetDialogs: TStr30;
 var
   Value: TByteArray1;
-  Temp: TStr30;
+  Temp: TStr30;  { temp }
   Value2: byte absolute Temp;
 
 begin
@@ -79,6 +80,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys20 and TStr30. }
 procedure SetDialogsPassword(var Arg5);
 
 begin
@@ -89,6 +91,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19 and compute the return value. }
 function ReportDialogsEditor(Arg5: string): boolean;
 
 begin
@@ -101,6 +104,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19 and compute the return value. }
 function ReportDialogsList(Arg4: string; Arg5: byte): boolean;
 
 begin
@@ -115,6 +119,7 @@ begin
 end;
 
 
+{ Update PbSeArea409, DialArea47, DialArea48. }
 procedure SetDialogs;
 
 begin
@@ -150,6 +155,7 @@ begin
 end;
 
 
+{ Update FileArea22. }
 procedure DialogsUpdateDialogs17;
 
 begin
@@ -162,6 +168,7 @@ begin
 end;
 
 
+{ Dispatch on UserArea39 and call MouseDrvUpdateMouseDrv17, SetMouseDrv2. }
 procedure DialogsCallDos;
 
 begin
@@ -227,6 +234,7 @@ begin
 end;
 
 
+{ Dispatch on UserArea39 and call WindowsUpdateWindows41, ProcessWindows4. }
 procedure DialogsCallDos3;
 
 begin
@@ -271,6 +279,7 @@ begin
 end;
 
 
+{ Update EmulArea21, EmulArea22, FidoArea18 and call MouseDrvUpdateMouseDrv17. }
 procedure DialogsUpdateSetup(Arg5: byte);
 
 begin
@@ -319,6 +328,7 @@ begin
 end;
 
 
+{ Update OpCrArea16, EngArea36 and call TermEmulUpdateTermEmul45. }
 procedure DialogsUpdateDialogs18;
 
 begin
@@ -338,6 +348,7 @@ begin
 end;
 
 
+{ Update EngArea13, EmulArea4, DgroArea253 and call SetWinPick3. }
 procedure ReportDialogs;
 
 begin
@@ -361,6 +372,7 @@ begin
 end;
 
 
+{ Update FidoArea23, ExtPArea31, ScrArea9 and call SetWinPick2. }
 procedure ReportDialogsCarrier(Arg5: pointer);
 var
   Num: longint;
@@ -423,9 +435,10 @@ begin
 end;
 
 
+{ Call FlushInBuffer and ReportDialogs. }
 procedure ReportDialogsCarrier2(Arg5: byte);
 var
-  Temp2: TByteArray8;
+  Temp2: TByteArray8;  { argument to NewTimerSecs }
   Temp3: TByteArray8 absolute Temp2;
 
 begin
@@ -470,10 +483,11 @@ begin
 end;
 
 
+{ Update Arg3, UserArea76, HostArea27 and call WinPickUpdateWinPick17. }
 function ConfirmChoice(Arg3: TStr80; Arg4: byte; Arg5: byte): boolean;
 var
-  Temp4: TByteArray1;
-  Temp5: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TByteArray1;  { temp5 }
   Num2: word;
   Value3: byte;
   Value4: byte absolute Temp4;
@@ -516,10 +530,11 @@ begin
 end;
 
 
+{ Update Arg13, UserArea76 and call WinPickUpdateWinPick17. }
 function ShowDialogs(Arg13: TStr80; Arg8: TStr80; Arg3: TStr80; Arg4: byte; Arg5: byte): byte;
 var
-  Temp6: TByteArray1;
-  Temp7: TByteArray1;
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TByteArray1;  { temp7 }
   Num3: word;
   Value5: byte absolute Temp6;
   ArgView3: byte absolute Arg13;
@@ -550,10 +565,11 @@ begin
 end;
 
 
+{ Update Arg11, UserArea76 and call WinPickUpdateWinPick17. }
 function ShowDialogs2(Arg11: TStr80; Arg13: TStr80; Arg8: TStr80; Arg3: TStr80; Arg4: byte; Arg5: byte): char;
 var
-  Temp8: TByteArray1;
-  Temp9: TByteArray1;
+  Temp8: TByteArray1;  { temp8 }
+  Temp9: TByteArray1;  { temp9 }
   Num4: word;
   Value6: byte absolute Temp8;
   ArgView4: byte absolute Arg11;
@@ -585,11 +601,12 @@ begin
 end;
 
 
+{ Update Arg9, UserArea76 and call WinPickUpdateWinPick17. }
 function ShowDialogs5(Arg9: TStr80; Arg11: TStr80; Arg13: TStr80; Arg8: TStr80; Arg3: TStr80; Arg4: byte; Arg5: byte):
   char;
 var
-  Temp10: TByteArray1;
-  Temp11: TByteArray1;
+  Temp10: TByteArray1;  { temp10 }
+  Temp11: TByteArray1;  { temp11 }
   Num5: word;
   Value7: byte absolute Temp10;
   ArgView5: byte absolute Arg9;
@@ -622,11 +639,12 @@ begin
 end;
 
 
+{ Update Arg14, UserArea76 and call WinPickUpdateWinPick17. }
 function DialogsGetDialogs24(Arg14: TStr80; Arg9: TStr80; Arg11: TStr80; Arg13: TStr80; Arg8: TStr80; Arg3: TStr80; Arg4:
   byte; Arg5: byte): char;
 var
-  Temp12: TByteArray1;
-  Temp13: TByteArray1;
+  Temp12: TByteArray1;  { temp12 }
+  Temp13: TByteArray1;  { temp13 }
   Num6: word;
   Value8: byte absolute Temp12;
   ArgView6: byte absolute Arg14;
@@ -660,11 +678,12 @@ begin
 end;
 
 
+{ Update Arg15, UserArea76 and call WinPickUpdateWinPick17. }
 function DialogsGetDialogs25(Arg15: TStr80; Arg14: TStr80; Arg9: TStr80; Arg11: TStr80; Arg13: TStr80; Arg8: TStr80;
   Arg3: TStr80; Arg4: byte; Arg5: byte): byte;
 var
-  Temp14: TByteArray1;
-  Temp15: TByteArray1;
+  Temp14: TByteArray1;  { temp14 }
+  Temp15: TByteArray1;  { temp15 }
   Num7: word;
   Value9: byte absolute Temp14;
   ArgView7: byte absolute Arg15;
@@ -699,12 +718,13 @@ begin
 end;
 
 
+{ Update Arg16, UserArea76 and call WinPickUpdateWinPick17. }
 function DialogsGetDialogs26(Arg16: TStr80; Arg15: TStr80; Arg14: TStr80; Arg9: TStr80; Arg11: TStr80; Arg13: TStr80;
   Arg8: TStr80; Arg3: TStr80; Arg4: byte; Arg5:
     byte): byte;
 var
-  Temp16: TByteArray1;
-  Temp17: TByteArray1;
+  Temp16: TByteArray1;  { temp16 }
+  Temp17: TByteArray1;  { temp17 }
   Num8: word;
   Value10: byte absolute Temp16;
   ArgView8: byte absolute Arg16;
@@ -740,12 +760,13 @@ begin
 end;
 
 
+{ Update Arg17, UserArea76 and call WinPickUpdateWinPick17. }
 function DialogsGetDialogs27(Arg17: TStr80; Arg18: TStr80; Arg19: TStr80; Arg16: TStr80; Arg15: TStr80; Arg14: TStr80;
   Arg9: TStr80; Arg11: TStr80; Arg13: TStr80; Arg8: TStr80;
     Arg3: TStr80; Arg4: byte; Arg5: byte): byte;
 var
-  Temp18: TByteArray1;
-  Temp19: TByteArray1;
+  Temp18: TByteArray1;  { temp18 }
+  Temp19: TByteArray1;  { temp19 }
   Num9: word;
   Value11: byte absolute Temp18;
   ArgView9: byte absolute Arg17;
@@ -784,13 +805,14 @@ begin
 end;
 
 
+{ Associate a path with Temp23. }
 procedure DialogsAssignFile(Arg4: string; Arg5: char);
 var
-  Temp20: TByteArray256;
-  Temp21: TByteArray256;
-  Temp22: string;
-  Temp23: text absolute Temp20;
-  Temp24: text absolute Temp21;
+  Temp20: TByteArray256;  { temp20 }
+  Temp21: TByteArray256;  { temp21 }
+  Temp22: string;  { argument to readln }
+  Temp23: text absolute Temp20;  { file used by DialogsAssignFile }
+  Temp24: text absolute Temp21;  { file used by DialogsAssignFile }
   ArgView10: byte absolute Arg4;
   Value12: byte absolute Temp22;
   Temp25: TFields3 absolute Temp22;
@@ -819,6 +841,7 @@ begin
 end;
 
 
+{ Call TermEngClearBuffer and TermKeysUpdateTermKeys19. }
 procedure ReportDialogsCarrier3(Arg3: byte; Arg4: byte; Arg5: byte);
 var
   Value: byte;
@@ -848,6 +871,7 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 function DialogsAssignFile2(Arg5: byte): boolean;
 
 begin
@@ -881,6 +905,7 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure DialogsSetClose5;
 
 begin
@@ -908,6 +933,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4. }
 function DialogsGetTerminal(Arg4: byte; Arg5: byte): TStr60;
 
 begin
@@ -968,6 +994,7 @@ begin
 end;
 
 
+{ Dispatch on Arg5. }
 function GetDialogsProtocol(Arg5: byte): string;
 
 begin
@@ -1006,9 +1033,10 @@ begin
 end;
 
 
+{ Update DialArea2, UserArea6, SetuArea8 and call OpenWindow. }
 function ShowDialogsPassword(Arg5: TStr40): string;
 var
-  Temp28: TStr17;
+  Temp28: TStr17;  { temp28 }
   Value13: byte absolute Temp28;
   Temp29: TStr16 absolute Temp28;
 
@@ -1030,10 +1058,12 @@ begin
 end;
 
 
+{ Call OpenWindow and RunWindows4. }
 procedure RunDialogs2;
 var
   Num10: TByteArray2;
 
+  { Call WriteColourAt and WriteAt and compute the return value. }
   function ShowDialogsPage(Arg20: byte): word;
   var
     Num11: word;
@@ -1110,6 +1140,7 @@ begin
 end;
 
 
+{ Dispatch on Arg5. }
 function DialogsGetDialogs20(Arg5: char): char;
 
 begin
@@ -1127,6 +1158,7 @@ begin
 end;
 
 
+{ Dispatch on FileArea19 and call OpenWindow, WriteAt. }
 procedure ShowDialogsDevice(Arg3: byte; var Arg5);
 
 begin
@@ -1173,6 +1205,7 @@ begin
 end;
 
 
+{ Dispatch on Arg5. }
 function FormatDialogsError(Arg5: integer): TStr40;
 
 begin
@@ -1339,23 +1372,24 @@ begin
 end;
 
 
+{ Write "Terminate log file". }
 procedure DialogsReadBlockFile;
 var
-  Temp30: TByteArray14;
-  Total: longint;
+  Temp30: TByteArray14;  { temp30 }
+  Total: longint;  { argument to seek }
   Num14: TByteArray26;
-  Temp31: TByteArray128;
-  Temp32: TByteArray128;
-  Addr: pointer;
+  Temp31: TByteArray128;  { temp31 }
+  Temp32: TByteArray128;  { temp32 }
+  Addr: pointer;  { argument to getmem }
   Num15: word;
   Num16: word;
   Num17: word;
   Value14: byte;
-  Temp33: TByteArray1;
-  Total2: longint;
-  Temp34: TStr79;
-  Temp35: TFields4 absolute Temp31;
-  Temp36: TFields4 absolute Temp32;
+  Temp33: TByteArray1;  { temp33 }
+  Total2: longint;  { total2 }
+  Temp34: TStr79;  { ExpandEnv result }
+  Temp35: TFields4 absolute Temp31;  { file used by DialogsReadBlockFile }
+  Temp36: TFields4 absolute Temp32;  { file used by DialogsReadBlockFile }
 
 begin
   if maxavail<4096 then begin                                         { Check the largest free heap block. }
@@ -1407,19 +1441,20 @@ begin
 end;
 
 
+{ Associate a path with Temp41. }
 function DialogsAllocBufferPassword(var Arg3; Arg4: word; Arg5: byte): boolean;
 var
-  Temp30: TStr12;
-  Temp37: TByteArray256;
-  Addr2: pointer;
+  Temp30: TStr12;  { argument to TermKeysFindTermKeys }
+  Temp37: TByteArray256;  { temp37 }
+  Addr2: pointer;  { argument to getmem }
   Value15: byte;
-  Temp32: TStr24;
-  Temp38: TByteArray1;
-  Temp39: TStr24;
+  Temp32: TStr24;  { argument to readln }
+  Temp38: TByteArray1;  { temp38 }
+  Temp39: TStr24;  { UpdateApmiApmo4 result }
   Value16: byte;
   Value17: byte absolute Temp39;
   Temp40: TFields11 absolute Temp39;
-  Temp41: text absolute Temp37;
+  Temp41: text absolute Temp37;  { file used by DialogsAllocBufferPassword }
 
 begin
   Temp30 := 'PASSWORD.BAD';
@@ -1480,6 +1515,7 @@ begin
 end;
 
 
+{ Update UserArea76, LastKey and call OpenWindow. }
 procedure ShowDialogs4;
 
 begin
@@ -1504,6 +1540,7 @@ begin
 end;
 
 
+{ Write a block to ImpoArea12. }
 procedure DialogsWriteBlock;
 
 begin
@@ -1519,6 +1556,7 @@ begin
 end;
 
 
+{ Read a block from ImpoArea12. }
 procedure DialogsReadBlock2;
 var
   Num: longint;
@@ -1544,13 +1582,14 @@ begin
 end;
 
 
+{ Dispatch on Num and call WinPickUpdateWinPick20, OpenWindow. }
 procedure ShowDialogsConfiguration;
 var
   Value: byte;
   Num10: byte;
-  Flag: boolean;
+  Flag: boolean;  { boolean for ShowDialogsConfiguration }
   Num: byte;
-  Flag2: boolean;
+  Flag2: boolean;  { boolean for ShowDialogsConfiguration }
   Num18: boolean;
 
 begin
@@ -1634,6 +1673,7 @@ begin
 end;
 
 
+{ Update PbFiArea2, LastKey and call TermKeysUpdateTransfer. }
 function DrawDialogsCall(Arg5: TStr40): boolean;
 var
   Num14: TByteArray1;
@@ -1682,6 +1722,7 @@ begin
 end;
 
 
+{ Update DialArea5, UserArea76, LastKey and call OpenWindow. }
 function ShowDialogsMenu: word;
 var
   Num: word;
@@ -1858,6 +1899,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function GetDialogs2(Arg5: byte): boolean;
 
 begin
@@ -1875,20 +1917,21 @@ begin
 end;
 
 
+{ Write "exists". }
 function RunDialogs(Arg6: TStr79; Arg7: TStr79; Arg4: pointer; Arg5: byte): boolean;
 var
-  Temp42: TByteArray128;
-  Temp43: TByteArray128;
+  Temp42: TByteArray128;  { temp42 }
+  Temp43: TByteArray128;  { temp43 }
   Num19: word;
   Num20: word;
   Num21: word;
-  Addr3: pointer;
-  Total3: longint;
-  Total4: longint;
+  Addr3: pointer;  { addr3 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
   Value19: byte;
-  Temp44: TByteArray1;
-  Total5: longint;
-  Temp45: TByteArray286;
+  Temp44: TByteArray1;  { temp44 }
+  Total5: longint;  { total5 }
+  Temp45: TByteArray286;  { temp45 }
   Temp46: TFields4 absolute Temp42;
   Temp47: TFields4 absolute Temp43;
   ArgView11: TFields11 absolute Arg7;
@@ -1896,6 +1939,7 @@ var
   ArgView13: longint absolute Arg4;
   Num22: word absolute Total3;
 
+  { Write "exists". }
   procedure DialogsReadBlockFile2(Arg20: string);
   var
     ArgView14: byte absolute Arg20;
@@ -2101,6 +2145,7 @@ begin
 end;
 
 
+{ Call DaysToDate and compute the return value. }
 function DialogsGetDialogs23(Arg5: word): TStr20;
 var
   Num10: word;
@@ -2118,15 +2163,16 @@ begin
 end;
 
 
+{ Call DaysToDate and WinPickUpdateWinPick17. }
 procedure DialogsUpdateDigits(var Arg3; Arg5: TStr40);
 var
   Num14: word;
   Num23: word;
   Num24: word;
   Value20: byte;
-  Temp48: TByteArray1;
+  Temp48: TByteArray1;  { temp48 }
   Num25: word;
-  Temp49: TByteArray2;
+  Temp49: TByteArray2;  { temp49 }
   Value21: byte absolute Num25;
   Value22: byte absolute Num23;
   Temp50: TByteArray6 absolute Num24;
@@ -2178,8 +2224,10 @@ begin
 end;
 
 
+{ Update UserArea76, PbFiArea2, CallArea4 and call OpenWindow. }
 procedure DialogsUpdateDialogs19;
 
+  { Call TermEngWriteWrite10 and RunTermEng4. }
   procedure DialogsWriteWrite3(Arg20: string);
   var
     Value23: byte;
@@ -2197,6 +2245,7 @@ procedure DialogsUpdateDialogs19;
   end;
 
 
+  { Update InfoArea4, Arg21, UserArea76 and call TaskEnvUpdateTaskEnv5. }
   procedure DialogsWriteWrite2(var Arg21: openstring; Arg20: byte);
 
   begin
@@ -2351,6 +2400,7 @@ begin
 end;
 
 
+{ Update DialArea, StarArea2 and call SetSoundQ2. }
 procedure UpdateBuffer;
 
 begin
@@ -2369,6 +2419,7 @@ begin
 end;
 
 
+{ Update LogiArea3, SessArea12 and call TermKeysUpdateTermKeys19. }
 procedure DialogsUpdateDialogs20;
 
 begin

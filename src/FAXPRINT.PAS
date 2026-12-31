@@ -57,6 +57,7 @@ function FaxPrintSetStatus8(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; A
 procedure FaxPrintSetStatus9(Arg7: pointer; Arg4: byte; Arg5: TStr79; Arg2: TStr79);
 implementation
 
+{ Fill the destination with words from AX. }
 procedure RunFaxPrint(var Arg3; Arg2: word); assembler;
 
   asm
@@ -71,6 +72,7 @@ procedure RunFaxPrint(var Arg3; Arg2: word); assembler;
   end;
 
 
+{ Copy words from the source to the destination buffer. }
 procedure RunFaxPrint2(var Arg6; var Arg3; Arg2: word); assembler;
 
   asm
@@ -87,6 +89,7 @@ procedure RunFaxPrint2(var Arg6; var Arg3; Arg2: word); assembler;
   end;
 
 
+{ Scan backwards past zero bytes to find the length of the populated data. }
 function RunFaxPrint3(var Arg3; Arg2: word): word; assembler;
 
   asm
@@ -108,6 +111,7 @@ function RunFaxPrint3(var Arg3; Arg2: word): word; assembler;
   end;
 
 
+{ Query the DOS device flags for the printer handle. }
 procedure RunFaxPrint4(var Arg3; Arg2: byte); assembler;
 
   asm
@@ -134,9 +138,10 @@ procedure RunFaxPrint4(var Arg3; Arg2: byte); assembler;
   end;
 
 
+{ Return Temp. }
 function FaxPrintFormatNumber(Arg2: longint): string;
 var
-  Temp: string;
+  Temp: string;  { argument to str }
 
 begin
   str(Arg2, Temp);                                                    { Convert the number to text. }
@@ -144,6 +149,7 @@ begin
 end;
 
 
+{ Load source and destination far pointers for the fax raster operation. }
 procedure RunFaxPrint5(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
 
   asm
@@ -303,6 +309,7 @@ procedure RunFaxPrint5(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
   end;
 
 
+{ Update FieldData, FieldWord, FieldCount and call ApMiscUpdateApMisc. }
 procedure FaxPrintSetStatus(var Arg2);
 
 begin
@@ -341,6 +348,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeFaxPrint(var Arg2);
 
 begin
@@ -353,6 +361,7 @@ begin
 end;
 
 
+{ Update FieldWord2. }
 procedure SetFaxPrint(var Arg3; Arg2: word);
 
 begin
@@ -362,6 +371,7 @@ begin
 end;
 
 
+{ Update FieldWord3. }
 procedure SetFaxPrint2(var Arg3; Arg2: word);
 
 begin
@@ -371,15 +381,17 @@ begin
 end;
 
 
+{ Compute the result using PFields. }
 function GetFaxPrint(var Arg3; Arg2: word): boolean;
 var
-  Temp4: TByteArray5;
+  Temp4: TByteArray5;  { temp4 }
 
 begin
   GetFaxPrint := PFields(pointer(Arg3))^.f and Arg2=Arg2;
 end;
 
 
+{ Call PFields2. }
 procedure SetFaxPrint3(var Arg5; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -389,6 +401,7 @@ begin
 end;
 
 
+{ Call PFields3. }
 procedure SetFaxPrint4(var Arg5; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -398,6 +411,7 @@ begin
 end;
 
 
+{ Call PFields4. }
 procedure SetFaxPrint5(var Arg5; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -407,6 +421,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and compute the return value. }
 function FaxPrintSetStatus2(Arg2: word): byte;
 var
   Num: TByteArray1;
@@ -423,6 +438,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and compute the return value. }
 function FaxPrintSetStatus3(Arg3: word; Arg2: word): byte;
 var
   Num: TByteArray1;
@@ -440,6 +456,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and compute the return value. }
 function FaxPrintSetStatus4(Arg3: word; Arg2: word): byte;
 var
   Num: TByteArray1;
@@ -457,6 +474,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint and SetFaxPrint2. }
 procedure RunFaxPrint6(var Arg3; Arg2: byte);
 
 begin
@@ -468,6 +486,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint and SetFaxPrint2. }
 procedure RunFaxPrint7(var Arg3; Arg2: byte);
 
 begin
@@ -479,6 +498,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint and SetFaxPrint2. }
 procedure RunFaxPrint8(var Arg3; Arg2: byte);
 
 begin
@@ -490,6 +510,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint and SetFaxPrint2. }
 procedure RunFaxPrint9(var Arg3; Arg2: byte);
 
 begin
@@ -501,6 +522,7 @@ begin
 end;
 
 
+{ Associate a path with FieldData5. }
 procedure FaxPrintAssignFile;
 
 begin
@@ -517,6 +539,7 @@ begin
 end;
 
 
+{ Write a block to FieldData6. }
 procedure FaxPrintWriteFaxPrint;
 
 begin
@@ -537,6 +560,7 @@ begin
 end;
 
 
+{ Call FaxPrintWriteFaxPrint and close. }
 procedure FaxPrintCloseFile;
 
 begin
@@ -551,6 +575,7 @@ begin
 end;
 
 
+{ Call FaxPrintWriteFaxPrint and RunFaxPrint2. }
 procedure PollFaxPrint(var Arg3; Arg2: word);
 var
   Num: word;
@@ -580,6 +605,7 @@ begin
 end;
 
 
+{ Call PollFaxPrint. }
 procedure RunFaxPrint10(Arg2: string);
 var
   ArgView: TFields6 absolute Arg2;
@@ -590,10 +616,11 @@ begin
 end;
 
 
+{ Update Temp6. }
 function GetFaxPrintPage: string;
 var
-  Temp5: TByteArray1;
-  Temp6: TStr100;
+  Temp5: TByteArray1;  { temp5 }
+  Temp6: TStr100;  { temp6 }
 
 begin
   with PView13(FaxPArea13)^ do begin
@@ -604,9 +631,10 @@ begin
 end;
 
 
+{ Update Arg3, Temp5 and call RunFaxPrint10. }
 procedure SetFaxPrint6(var Arg5; Arg3: word; Arg2: char);
 var
-  Temp5: char;
+  Temp5: char;  { argument to RunFaxPrint10 }
   Num: char;
 
 begin
@@ -625,6 +653,7 @@ begin
 end;
 
 
+{ Update FieldValue5, FieldValue6, FieldWord10 and call SetFaxPrint6. }
 procedure FaxPrintClearBuffer;
 
 begin
@@ -647,6 +676,7 @@ begin
 end;
 
 
+{ Call FaxPrintAssignFile and FaxPrintClearBuffer. }
 procedure FaxPrintUpdateFaxPrint34;
 
 begin
@@ -655,6 +685,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint6 and RunFaxPrint10. }
 procedure RunFaxPrint12;
 
 begin
@@ -668,9 +699,10 @@ begin
 end;
 
 
+{ Update Arg5, FieldValue8, FieldValue9 and call ApMiscUpdateApMisc. }
 function FaxPrintSetStatus5(Arg8: word; Arg7: word; Arg6: longint; Arg5: word; Arg2: TByteArray16): byte;
 var
-  Flag: boolean;
+  Flag: boolean;  { GetFaxPrint result }
   ArgView: TFields7 absolute Arg2;
 
 begin
@@ -741,9 +773,10 @@ begin
 end;
 
 
+{ Update Arg3, Temp5 and call RunFaxPrint10. }
 procedure SetFaxPrint7(var Arg5; Arg3: word; Arg2: char);
 var
-  Temp5: char;
+  Temp5: char;  { argument to RunFaxPrint10 }
   Num: char;
   Num2: word;
 
@@ -765,6 +798,7 @@ begin
 end;
 
 
+{ Update FieldValue10, FieldWord13, FieldWord14 and call SetFaxPrint7. }
 procedure ProcessFaxPrint;
 var
   Num: word;
@@ -792,6 +826,7 @@ begin
 end;
 
 
+{ Call FaxPrintAssignFile and ProcessFaxPrint. }
 procedure FaxPrintUpdateFaxPrint35;
 
 begin
@@ -800,6 +835,7 @@ begin
 end;
 
 
+{ Call SetFaxPrint7 and RunFaxPrint10. }
 procedure RunFaxPrint14;
 
 begin
@@ -813,12 +849,13 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and RunFaxPrint5 and compute the return value. }
 function FaxPrintSetStatus6(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 var
   Num3: word;
   Num4: word;
   Num5: word;
-  Flag2: boolean;
+  Flag2: boolean;  { GetFaxPrint result }
   Num6: boolean;
   ArgView: TFields7 absolute Arg2;
 
@@ -914,6 +951,7 @@ begin
 end;
 
 
+{ Fill the destination with bytes from AL. }
 procedure RunFaxPrint15(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
 
   asm
@@ -994,6 +1032,7 @@ procedure RunFaxPrint15(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
   end;
 
 
+{ Run the assembly loop with CX as the counter. }
 procedure RunFaxPrint16(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
 
   asm
@@ -1054,6 +1093,7 @@ procedure RunFaxPrint16(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
   end;
 
 
+{ Fill the destination with words from AX. }
 procedure RunFaxPrint17(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
 
   asm
@@ -1165,6 +1205,7 @@ procedure RunFaxPrint17(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
   end;
 
 
+{ Call PollFaxPrint. }
 procedure ProcessFaxPrint2(var Arg3; Arg2: word);
 var
   Num4: TStr21;
@@ -1195,6 +1236,7 @@ begin
 end;
 
 
+{ Call ProcessFaxPrint2. }
 procedure RunFaxPrint18(Arg2: string);
 var
   ArgView: TFields6 absolute Arg2;
@@ -1205,10 +1247,11 @@ begin
 end;
 
 
+{ Update Temp6. }
 function GetFaxPrintPage2: string;
 var
-  Temp5: TByteArray1;
-  Temp6: TStr100;
+  Temp5: TByteArray1;  { temp5 }
+  Temp6: TStr100;  { temp6 }
 
 begin
   with PView22(FaxPArea13)^ do begin
@@ -1222,6 +1265,7 @@ begin
 end;
 
 
+{ Update FieldWord21, FieldWord23, FieldWord24 and call RunFaxPrint18. }
 procedure FaxPrintClearBuffer2;
 
 begin
@@ -1253,6 +1297,7 @@ begin
 end;
 
 
+{ Call FaxPrintAssignFile and FaxPrintClearBuffer2. }
 procedure FaxPrintUpdateFaxPrint36;
 
 begin
@@ -1261,6 +1306,7 @@ begin
 end;
 
 
+{ Call RunFaxPrint18 and FaxPrintCloseFile. }
 procedure RunFaxPrint20;
 
 begin
@@ -1269,13 +1315,14 @@ begin
 end;
 
 
+{ Update Total, Temp21 and call ApMiscUpdateApMisc. }
 function FaxPrintSetStatus7(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 var
   Num3: word;
   Num4: word;
   Num5: word;
-  Temp21: TStr25;
-  Total: longint;
+  Temp21: TStr25;  { FaxPrintFormatNumber result }
+  Total: longint;  { total }
   ArgView: TFields7 absolute Arg2;
 
 begin
@@ -1350,6 +1397,7 @@ begin
 end;
 
 
+{ Update FieldWord31, FieldWord33, FieldWord34 and call RunFaxPrint18. }
 procedure FaxPrintClearBuffer3;
 
 begin
@@ -1382,6 +1430,7 @@ begin
 end;
 
 
+{ Call FaxPrintAssignFile and FaxPrintClearBuffer3. }
 procedure FaxPrintUpdateFaxPrint37;
 
 begin
@@ -1390,6 +1439,7 @@ begin
 end;
 
 
+{ Call RunFaxPrint20. }
 procedure FaxPrintUpdateFaxPrint38;
 
 begin
@@ -1397,14 +1447,15 @@ begin
 end;
 
 
+{ Update Total2, Temp22 and call ApMiscUpdateApMisc. }
 function FaxPrintSetStatus8(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 var
   Num3: word;
   Num4: word;
   Num5: word;
   Num6: word;
-  Temp22: TStr25;
-  Total2: longint;
+  Temp22: TStr25;  { FaxPrintFormatNumber result }
+  Total2: longint;  { total2 }
   ArgView: TFields7 absolute Arg2;
 
 begin
@@ -1486,12 +1537,13 @@ begin
 end;
 
 
+{ Dispatch on FaxPArea15 and call ApFaxSetStatus12, ApFaxReadBlock13. }
 procedure FaxPrintSetStatus9(Arg7: pointer; Arg4: byte; Arg5: TStr79; Arg2: TStr79);
 var
   Num7: word;
-  Temp23: TByteArray30;
+  Temp23: TByteArray30;  { temp23 }
   Num8: word;
-  Temp24: TByteArray32;
+  Temp24: TByteArray32;  { temp24 }
 
 begin
   FaxPArea13 := Arg7;

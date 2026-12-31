@@ -4,427 +4,576 @@ unit Imports;
 interface
 type
   TCallBack = procedure(Arg: longint; Arg2: byte);
-  TView = record case byte of 0: (FieldCount: longint) end;
+  TView = record case byte of 0: (FieldCount: longint) end;  { field count }
   PView = ^TView;
+  { field ptr, view starts at +0x157, field count2 }
   TView2 = record case byte of 0: (FieldPtr: pointer); 1: (Filler: array[0..342] of byte; FieldCount2: longint) end;
   PView2 = ^TView2;
+  { view starts at +0x149, field word }
   TView3 = record case byte of 0: (Filler2: array[0..328] of byte; FieldWord: word) end;
   PView3 = ^TView3;
+  { view starts at +0x16, field value }
   TView4 = record case byte of 0: (Filler2: array[0..21] of byte; FieldValue: byte) end;
   PView4 = ^TView4;
+  { field ptr2, view starts at +0x105, field word2 }
   TView5 = record case byte of 0: (FieldPtr2: pointer); 1: (Filler: array[0..260] of byte; FieldWord2: word) end;
   PView5 = ^TView5;
   TByteArray2 = array[0..1] of byte;
+  { view starts at +0x05, field data }
   TView6 = record case byte of 0: (Filler2: array[0..4] of byte; FieldData: TByteArray2) end;
   PView6 = ^TView6;
+  { view starts at +0x143, field word3 }
   TView7 = record case byte of 0: (Filler2: array[0..322] of byte; FieldWord3: word) end;
   PView7 = ^TView7;
   TItems = array[1..2] of byte;
   PItems = ^TItems;
+  { field word4, view starts at +0x04, field value2 }
   TView8 = record case byte of 0: (FieldWord4: word); 1: (Filler: array[0..3] of byte; FieldValue2: byte); 2: (Filler3:
   array[0..1] of byte;
+    { field word5, view starts at +0x05, field ptr3 }
     FieldWord5: word); 3: (Filler4: array[0..4] of byte; FieldPtr3: pointer) end;
   PView8 = ^TView8;
+  { view starts at +0x16, field value3 }
   TView9 = record case byte of 0: (Filler2: array[0..21] of byte; FieldValue3: byte) end;
   PView9 = ^TView9;
   TItems2 = array[0..1] of array[0..8] of byte;
+  { field ptr4, view starts at +0x128, field data2 }
   TView10 = record case byte of 0: (FieldPtr4: pointer); 1: (Filler: array[0..295] of byte; FieldData2: TItems2); 2: (
-  Filler3: array[0..297]
+  Filler3: array[0..297]  { view starts at +0x12A }
+    { field value4, view starts at +0x105, field word6, view starts at +0x106 }
     of byte; FieldValue4: byte); 3: (Filler4: array[0..260] of byte; FieldWord6: word); 4: (Filler5: array[0..261] of
   byte; FieldValue5:
-    byte); 5: (Filler6: array[0..260] of byte; FieldValue6: byte) end;
+    byte); 5: (Filler6: array[0..260] of byte; FieldValue6: byte) end;  { view starts at +0x105, field value6 }
   PView10 = ^TView10;
+  { field index, view starts at +0x02, field word7 }
   TView11 = record case byte of 0: (FieldIndex: integer); 1: (Filler: array[0..1] of byte; FieldWord7: word); 2: (
-  Filler3: array[0..3] of
-    byte; FieldValue7: byte) end;
+  Filler3: array[0..3] of  { view starts at +0x04 }
+    byte; FieldValue7: byte) end;  { field value7 }
   PView11 = ^TView11;
-  TView12 = record case byte of 0: (FieldValue8: byte) end;
+  TView12 = record case byte of 0: (FieldValue8: byte) end;  { field value8 }
   PView12 = ^TView12;
+  { field ptr5, view starts at +0x143, field index2 }
   TView13 = record case byte of 0: (FieldPtr5: pointer); 1: (Filler: array[0..322] of byte; FieldIndex2: integer); 2: (
   Filler3:
+    { field word8, view starts at +0x128, field data3 }
     array[0..326] of byte; FieldWord8: word); 3: (Filler4: array[0..295] of byte; FieldData3: TItems2); 4: (Filler5:
   array[0..330] of
+    { field word9, view starts at +0x15B, field count3 }
     byte; FieldWord9: word); 5: (Filler6: array[0..346] of byte; FieldCount3: longint) end;
   PView13 = ^TView13;
-  TFields = record Filler7: array[0..0] of byte; f: byte end;
+  TFields = record Filler7: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   PByte = ^byte;
+  { view starts at +0x05, field ptr6 }
   TView14 = record case byte of 0: (Filler2: array[0..4] of byte; FieldPtr6: pointer) end;
   PView14 = ^TView14;
-  TView15 = record case byte of 0: (FieldValue8: byte) end;
+  TView15 = record case byte of 0: (FieldValue8: byte) end;  { field value8 }
   PView15 = ^TView15;
+  { field ptr7, view starts at +0x145, field count4 }
   TView16 = record case byte of 0: (FieldPtr7: pointer); 1: (Filler: array[0..324] of byte; FieldCount4: longint); 2: (
   Filler3:
+    { field word10, view starts at +0x129, field value9 }
     array[0..330] of byte; FieldWord10: word); 3: (Filler4: array[0..296] of byte; FieldValue9: byte); 4: (Filler5:
   array[0..304] of
-    byte; FieldValue10: byte) end;
+    byte; FieldValue10: byte) end;  { field value10 }
   PView16 = ^TView16;
   TCallBack2 = procedure(Arg: longint; var Arg2);
   TCallBack3 = function(Arg: longint): byte;
-  TView17 = record case byte of 0: (FieldCount5: longint) end;
+  TView17 = record case byte of 0: (FieldCount5: longint) end;  { field count5 }
   PView17 = ^TView17;
+  { field ptr8, view starts at +0x04, field value11 }
   TView18 = record case byte of 0: (FieldPtr8: pointer); 1: (Filler: array[0..3] of byte; FieldValue11: byte); 2: (
-  Filler3: array[0..361] of
-    byte; FieldValue12: byte) end;
+  Filler3: array[0..361] of  { view starts at +0x16A }
+    byte; FieldValue12: byte) end;  { field value12 }
   PView18 = ^TView18;
   TByteArray8 = array[0..7] of byte;
   TCallBack4 = procedure(Arg: longint; Arg2: word);
+  { field count6, view starts at +0x17, field word11 }
   TView19 = record case byte of 0: (FieldCount6: longint); 1: (Filler: array[0..22] of byte; FieldWord11: word); 2: (
-  Filler3: array[0..349]
+  Filler3: array[0..349]  { view starts at +0x15E }
+    { field value13, view starts at +0x16, field value14, view starts at +0x17A }
     of byte; FieldValue13: byte); 3: (Filler4: array[0..21] of byte; FieldValue14: byte); 4: (Filler5: array[0..377] of
   byte; FieldValue15:
+    { view starts at +0x15C, field word12, view starts at +0x15A, field word13 }
     byte); 5: (Filler6: array[0..347] of byte; FieldWord12: word); 6: (Filler8: array[0..345] of byte; FieldWord13: word)
   end;
   PView19 = ^TView19;
+  { field ptr9, view starts at +0x162, field value16 }
   TView20 = record case byte of 0: (FieldPtr9: pointer); 1: (Filler: array[0..353] of byte; FieldValue16: byte); 2: (
   Filler3:
+    { field data4, view starts at +0x160, field value17 }
     array[0..353] of byte; FieldData4: TByteArray8); 3: (Filler4: array[0..351] of byte; FieldValue17: byte); 4: (
-  Filler5: array[0..295] of
+  Filler5: array[0..295] of  { view starts at +0x128 }
+    { field value18, view starts at +0x14F, field count7, view starts at +0x105 }
     byte; FieldValue18: byte); 5: (Filler6: array[0..334] of byte; FieldCount7: longint); 6: (Filler8: array[0..260] of
   byte;
+    { field word14, view starts at +0x173, field word15, view starts at +0x16A }
     FieldWord14: word); 7: (Filler9: array[0..370] of byte; FieldWord15: word); 8: (Filler10: array[0..361] of byte;
-  FieldValue19: byte);
+  FieldValue19: byte);  { field value19 }
+    { view starts at +0x16C, field value20, view starts at +0x175, field word16 }
     9: (Filler11: array[0..363] of byte; FieldValue20: byte); 10: (Filler12: array[0..372] of byte; FieldWord16: word);
   11: (Filler13:
+    { field value21, view starts at +0x12D, field ptr10 }
     array[0..3] of byte; FieldValue21: byte); 12: (Filler14: array[0..300] of byte; FieldPtr10: pointer); 13: (Filler15:
+    { field word17, view starts at +0x143, field word18 }
     array[0..382] of byte; FieldWord17: word); 14: (Filler16: array[0..322] of byte; FieldWord18: word); 15: (Filler17:
+    { field word19, view starts at +0x16F, field value22 }
     array[0..364] of byte; FieldWord19: word); 16: (Filler18: array[0..366] of byte; FieldValue22: byte); 17: (Filler19:
+    { field value23, view starts at +0x129, field value24 }
     array[0..297] of byte; FieldValue23: byte); 18: (Filler20: array[0..296] of byte; FieldValue24: byte); 19: (Filler21:
+    { field word20, view starts at +0x153, field count8 }
     array[0..298] of byte; FieldWord20: word); 20: (Filler22: array[0..338] of byte; FieldCount8: longint) end;
   PView20 = ^TView20;
-  TFields2 = record a: word; z: array[0..6] of byte end;
+  TFields2 = record a: word; z: array[0..6] of byte end;  { TFields2 member a, TFields2 member z }
+  { field count9, view starts at +0x17, field word21 }
   TView21 = record case byte of 0: (FieldCount9: longint); 1: (Filler: array[0..22] of byte; FieldWord21: word); 2: (
-  Filler3: array[0..377]
+  Filler3: array[0..377]  { view starts at +0x17A }
+    { field value25, view starts at +0x15A, field word22, view starts at +0x16 }
     of byte; FieldValue25: byte); 3: (Filler4: array[0..345] of byte; FieldWord22: word); 4: (Filler5: array[0..21] of
   byte; FieldValue26:
-    byte); 5: (Filler6: array[0..347] of byte; FieldWord23: word) end;
+    byte); 5: (Filler6: array[0..347] of byte; FieldWord23: word) end;  { view starts at +0x15C, field word23 }
   PView21 = ^TView21;
   TItems3 = array[0..1] of TFields2;
+  { field ptr11, view starts at +0x129, field value27 }
   TView22 = record case byte of 0: (FieldPtr11: pointer); 1: (Filler: array[0..296] of byte; FieldValue27: byte); 2: (
   Filler3:
+    { field value28, view starts at +0x162, field data5 }
     array[0..353] of byte; FieldValue28: byte); 3: (Filler4: array[0..353] of byte; FieldData5: TByteArray8); 4: (
-  Filler5: array[0..352] of
+  Filler5: array[0..352] of  { view starts at +0x161 }
+    { field value29, view starts at +0x16B, field value30, view starts at +0x15F }
     byte; FieldValue29: byte); 5: (Filler6: array[0..362] of byte; FieldValue30: byte); 6: (Filler8: array[0..350] of
   byte; FieldValue31:
+    { view starts at +0x160, field value32, view starts at +0x16A }
     byte); 7: (Filler9: array[0..351] of byte; FieldValue32: byte); 8: (Filler10: array[0..361] of byte; FieldValue33:
   byte); 9: (Filler11:
+    { field index3, view starts at +0x145, field word24 }
     array[0..370] of byte; FieldIndex3: integer); 10: (Filler12: array[0..324] of byte; FieldWord24: word); 11: (Filler13:
+    { field data6, view starts at +0x14B, field word25 }
     array[0..295] of byte; FieldData6: TItems3); 12: (Filler14: array[0..330] of byte; FieldWord25: word); 13: (Filler15:
+    { field index4, view starts at +0x17E, field value34 }
     array[0..332] of byte; FieldIndex4: integer); 14: (Filler16: array[0..381] of byte; FieldValue34: byte); 15: (
   Filler17:
-    array[0..328] of byte; FieldWord26: word) end;
+    array[0..328] of byte; FieldWord26: word) end;  { field word26 }
   PView22 = ^TView22;
+  { view starts at +0x160, field value35 }
   TView23 = record case byte of 0: (Filler2: array[0..351] of byte; FieldValue35: byte) end;
   PView23 = ^TView23;
   TByteArray1 = array[0..0] of byte;
-  TFields3 = record Filler7: array[0..352] of byte; f: byte end;
+  TFields3 = record Filler7: array[0..352] of byte; f: byte end;  { view starts at +0x161, TFields3 member f }
   PFields3 = ^TFields3;
   TByteArray5 = array[0..4] of byte;
   TCallBack5 = procedure(Arg: pointer);
   PFields = ^TFields;
+  { view starts at +0x05, field ptr12 }
   TView24 = record case byte of 0: (Filler2: array[0..4] of byte; FieldPtr12: pointer) end;
   PView24 = ^TView24;
   TFields4 = file;
   TStr79 = string[79];
+  { view starts at +0x22F, field value36, view starts at +0x230 }
   TView25 = record case byte of 0: (Filler2: array[0..558] of byte; FieldValue36: byte); 1: (Filler: array[0..559] of
   byte; FieldCh:
+    { view starts at +0x195, field data7, view starts at +0x2A }
     char); 2: (Filler3: array[0..404] of byte; FieldData7: TFields4); 3: (Filler4: array[0..41] of byte; FieldData8:
   TStr79); 4: (FieldCount10:
+    { view starts at +0x22E, field value37, view starts at +0x225 }
     longint); 5: (Filler6: array[0..557] of byte; FieldValue37: byte); 6: (Filler8: array[0..548] of byte; FieldCount11:
   longint); 7: (
+    { view starts at +0x156, field count12, view starts at +0x26, field count13 }
     Filler9: array[0..341] of byte; FieldCount12: longint); 8: (Filler10: array[0..37] of byte; FieldCount13: longint);
   9: (Filler11:
+    { field count14, view starts at +0x221, field count15 }
     array[0..536] of byte; FieldCount14: longint); 10: (Filler12: array[0..544] of byte; FieldCount15: longint); 11: (
   Filler13:
+    { field count16, view starts at +0x152, field count17 }
     array[0..540] of byte; FieldCount16: longint); 12: (Filler14: array[0..337] of byte; FieldCount17: longint) end;
   PView25 = ^TView25;
+  { field ptr13, view starts at +0x128, field value38 }
   TView26 = record case byte of 0: (FieldPtr13: pointer); 1: (Filler: array[0..295] of byte; FieldValue38: byte); 2: (
   Filler3:
+    { field data9, view starts at +0x147, field word27 }
     array[0..384] of byte; FieldData9: TCallBack5); 3: (Filler4: array[0..326] of byte; FieldWord27: word); 4: (Filler5:
   array[0..295] of
+    { field data10, view starts at +0x105, field word28 }
     byte; FieldData10: TItems2); 5: (Filler6: array[0..260] of byte; FieldWord28: word) end;
   PView26 = ^TView26;
   TStr67 = string[67];
   TStr8 = string[8];
   TStr4 = string[4];
   PLongint = ^longint;
+  { view starts at +0x04, field value39, view starts at +0x16 }
   TView27 = record case byte of 0: (Filler2: array[0..3] of byte; FieldValue39: byte); 1: (Filler: array[0..21] of byte;
-  FieldValue40: byte);
+  FieldValue40: byte);  { field value40 }
+    { view starts at +0x16C, field word29, view starts at +0x17, field word30 }
     2: (Filler3: array[0..363] of byte; FieldWord29: word); 3: (Filler4: array[0..22] of byte; FieldWord30: word); 4: (
   Filler5:
+    { field word31, view starts at +0x16E, field word32 }
     array[0..367] of byte; FieldWord31: word); 5: (Filler6: array[0..365] of byte; FieldWord32: word); 6: (Filler8:
   array[0..392] of
-    byte; FieldCount18: longint) end;
+    byte; FieldCount18: longint) end;  { field count18 }
   PView27 = ^TView27;
+  { field ptr14, view starts at +0x14F, field count19 }
   TView28 = record case byte of 0: (FieldPtr14: pointer); 1: (Filler: array[0..334] of byte; FieldCount19: longint); 2: (
   Filler3:
+    { field count20, view starts at +0x157, field count21 }
     array[0..338] of byte; FieldCount20: longint); 3: (Filler4: array[0..342] of byte; FieldCount21: longint); 4: (
   Filler5:
+    { field count22, view starts at +0x179, field word33 }
     array[0..346] of byte; FieldCount22: longint); 5: (Filler6: array[0..376] of byte; FieldWord33: word); 6: (Filler8:
   array[0..384]
+    { field count23, view starts at +0x16A, field value41, view starts at +0x17E }
     of byte; FieldCount23: longint); 7: (Filler9: array[0..361] of byte; FieldValue41: byte); 8: (Filler10: array[0..381]
   of byte;
+    { field value42, view starts at +0x172, field flag, view starts at +0x12D }
     FieldValue42: byte); 9: (Filler11: array[0..369] of byte; FieldFlag: boolean); 10: (Filler12: array[0..300] of byte;
   FieldValue43:
-    byte); 11: (Filler13: array[0..300] of byte; FieldData11: TItems2) end;
+    byte); 11: (Filler13: array[0..300] of byte; FieldData11: TItems2) end;  { view starts at +0x12D, field data11 }
   PView28 = ^TView28;
+  { view starts at +0x12D, field data12 }
   TView29 = record case byte of 0: (Filler2: array[0..300] of byte; FieldData12: TItems2); 1: (Filler: array[0..300] of
   byte; FieldValue44:
     byte) end;
   PView29 = ^TView29;
+  { view starts at +0x05, field data13 }
   TView30 = record case byte of 0: (Filler2: array[0..4] of byte; FieldData13: TByteArray2) end;
   PView30 = ^TView30;
+  { view starts at +0x15C, field word34 }
   TView31 = record case byte of 0: (Filler2: array[0..347] of byte; FieldWord34: word) end;
   PView31 = ^TView31;
+  { field ptr15, view starts at +0x145, field count24 }
   TView32 = record case byte of 0: (FieldPtr15: pointer); 1: (Filler: array[0..324] of byte; FieldCount24: longint); 2: (
   Filler3:
+    { field word35, view starts at +0x149, field word36 }
     array[0..330] of byte; FieldWord35: word); 3: (Filler4: array[0..328] of byte; FieldWord36: word); 4: (Filler5:
   array[0..293] of
+    { field word37, view starts at +0x153, field count25, view starts at +0x14F }
     byte; FieldWord37: word); 5: (Filler6: array[0..338] of byte; FieldCount25: longint); 6: (Filler8: array[0..334] of
   byte;
+    { field count26, view starts at +0x15B, field count27, view starts at +0x157 }
     FieldCount26: longint); 7: (Filler9: array[0..346] of byte; FieldCount27: longint); 8: (Filler10: array[0..342] of
   byte; FieldCount28:
-    longint); 9: (Filler11: array[0..295] of byte; FieldValue45: byte) end;
+    longint); 9: (Filler11: array[0..295] of byte; FieldValue45: byte) end;  { view starts at +0x128, field value45 }
   PView32 = ^TView32;
+  { view starts at +0x1D, field word38, view starts at +0x16 }
   TView33 = record case byte of 0: (Filler2: array[0..28] of byte; FieldWord38: word); 1: (Filler: array[0..21] of byte;
   FieldValue46:
     byte) end;
   PView33 = ^TView33;
+  { field ptr16, view starts at +0x143, field word39 }
   TView34 = record case byte of 0: (FieldPtr16: pointer); 1: (Filler: array[0..322] of byte; FieldWord39: word); 2: (
   Filler3:
+    { field word40, view starts at +0x14D, field word41 }
     array[0..328] of byte; FieldWord40: word); 3: (Filler4: array[0..332] of byte; FieldWord41: word); 4: (Filler5:
   array[0..293] of
+    { field word42, view starts at +0x12A, field value47, view starts at +0x05 }
     byte; FieldWord42: word); 5: (Filler6: array[0..297] of byte; FieldValue47: byte); 6: (Filler8: array[0..4] of byte;
   FieldValue48:
+    { view starts at +0x117, field value49, view starts at +0x119 }
     byte); 7: (Filler9: array[0..278] of byte; FieldValue49: byte); 8: (Filler10: array[0..280] of byte; FieldValue50:
   byte); 9: (Filler11:
-    array[0..282] of byte; FieldData14: TByteArray8) end;
+    array[0..282] of byte; FieldData14: TByteArray8) end;  { field data14 }
   PView34 = ^TView34;
-  TFields5 = record Filler7: array[0..1] of byte; f: byte end;
+  TFields5 = record Filler7: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields5 member f }
   PFields5 = ^TFields5;
-  TFields6 = record Filler7: array[0..2] of byte; f: byte end;
+  TFields6 = record Filler7: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields6 member f }
   PFields6 = ^TFields6;
-  TFields7 = record Filler7: array[0..3] of byte; f: byte end;
+  TFields7 = record Filler7: array[0..3] of byte; f: byte end;  { view starts at +0x04, TFields7 member f }
   PFields7 = ^TFields7;
-  TFields8 = record Filler7: array[0..4] of byte; f: byte end;
+  TFields8 = record Filler7: array[0..4] of byte; f: byte end;  { view starts at +0x05, TFields8 member f }
   PFields8 = ^TFields8;
-  TFields9 = record Filler7: array[0..5] of byte; f: byte end;
+  TFields9 = record Filler7: array[0..5] of byte; f: byte end;  { view starts at +0x06, TFields9 member f }
   PFields9 = ^TFields9;
-  TFields10 = record Filler7: array[0..13] of byte; f: byte end;
+  TFields10 = record Filler7: array[0..13] of byte; f: byte end;  { view starts at +0x0E, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler7: array[0..14] of byte; f: byte end;
+  TFields11 = record Filler7: array[0..14] of byte; f: byte end;  { view starts at +0x0F, TFields11 member f }
   PFields11 = ^TFields11;
-  TFields12 = record Filler7: array[0..15] of byte; f: byte end;
+  TFields12 = record Filler7: array[0..15] of byte; f: byte end;  { view starts at +0x10, TFields12 member f }
   PFields12 = ^TFields12;
+  { view starts at +0x05, field ptr17 }
   TView35 = record case byte of 0: (Filler2: array[0..4] of byte; FieldPtr17: pointer) end;
   PView35 = ^TView35;
+  { view starts at +0x147, field word43, view starts at +0x128 }
   TView36 = record case byte of 0: (Filler2: array[0..326] of byte; FieldWord43: word); 1: (Filler: array[0..295] of byte;
   FieldData15:
-    TItems2); 2: (Filler3: array[0..282] of byte; FieldValue51: byte) end;
+    TItems2); 2: (Filler3: array[0..282] of byte; FieldValue51: byte) end;  { view starts at +0x11B, field value51 }
   PView36 = ^TView36;
+  { view starts at +0x1D, field word44, view starts at +0x16 }
   TView37 = record case byte of 0: (Filler2: array[0..28] of byte; FieldWord44: word); 1: (Filler: array[0..21] of byte;
   FieldValue52:
-    byte); 2: (Filler3: array[0..3] of byte; FieldValue53: byte) end;
+    byte); 2: (Filler3: array[0..3] of byte; FieldValue53: byte) end;  { view starts at +0x04, field value53 }
   PView37 = ^TView37;
+  { field ptr18, view starts at +0x11B, field data16 }
   TView38 = record case byte of 0: (FieldPtr18: pointer); 1: (Filler: array[0..282] of byte; FieldData16: TByteArray8);
   2: (Filler3:
+    { field index5, view starts at +0x12D, field ptr19 }
     array[0..298] of byte; FieldIndex5: integer); 3: (Filler4: array[0..300] of byte; FieldPtr19: pointer); 4: (Filler5:
+    { field value54, view starts at +0x10C, field value55 }
     array[0..263] of byte; FieldValue54: byte); 5: (Filler6: array[0..267] of byte; FieldValue55: byte); 6: (Filler8:
   array[0..278] of
+    { field value56, view starts at +0x149, field word45, view starts at +0x109 }
     byte; FieldValue56: byte); 7: (Filler9: array[0..328] of byte; FieldWord45: word); 8: (Filler10: array[0..264] of
   byte; FieldValue57:
+    { view starts at +0x118, field value58, view starts at +0x10A }
     byte); 9: (Filler11: array[0..279] of byte; FieldValue58: byte); 10: (Filler12: array[0..265] of byte; FieldValue59:
   byte); 11: (
+    { view starts at +0x119, field value60, view starts at +0x10B, field value61 }
     Filler13: array[0..280] of byte; FieldValue60: byte); 12: (Filler14: array[0..266] of byte; FieldValue61: byte); 13: (
   Filler15:
+    { field value62, view starts at +0x114, field value63 }
     array[0..281] of byte; FieldValue62: byte); 14: (Filler16: array[0..275] of byte; FieldValue63: byte); 15: (Filler17:
+    { field value64, view starts at +0x115, field value65 }
     array[0..290] of byte; FieldValue64: byte); 16: (Filler18: array[0..276] of byte; FieldValue65: byte); 17: (Filler19:
+    { field value66, view starts at +0x116, field value67 }
     array[0..291] of byte; FieldValue66: byte); 18: (Filler20: array[0..277] of byte; FieldValue67: byte); 19: (Filler21:
+    { field value68, view starts at +0x05, field value69 }
     array[0..292] of byte; FieldValue68: byte); 20: (Filler22: array[0..4] of byte; FieldValue69: byte); 21: (Filler23:
   array[0..267]
+    { field data17, view starts at +0x12A, field value70 }
     of byte; FieldData17: TByteArray8); 22: (Filler24: array[0..297] of byte; FieldValue70: byte) end;
   PView38 = ^TView38;
+  { view starts at +0x16D, field index6, view starts at +0x143 }
   TView39 = record case byte of 0: (Filler2: array[0..364] of byte; FieldIndex6: integer); 1: (Filler: array[0..322] of
   byte;
+    { field word46, view starts at +0x175, field word47 }
     FieldWord46: word); 2: (Filler3: array[0..372] of byte; FieldWord47: word) end;
   PView39 = ^TView39;
   TCallBack6 = procedure(Arg: pointer; Arg2: byte);
   TCallBack7 = function(Arg: pointer): byte;
+  { field count29, view starts at +0x15E, field value71 }
   TView40 = record case byte of 0: (FieldCount29: longint); 1: (Filler: array[0..349] of byte; FieldValue71: byte); 2: (
   Filler3:
+    { field value72, view starts at +0x2A, field data18 }
     array[0..41] of byte; FieldValue72: byte); 3: (Filler4: array[0..41] of byte; FieldData18: TStr79); 4: (Filler5:
   array[0..325] of byte;
+    { field data19, view starts at +0x17D, field data20, view starts at +0x225 }
     FieldData19: TCallBack6); 5: (Filler6: array[0..380] of byte; FieldData20: TCallBack5); 6: (Filler8: array[0..548] of
   byte; FieldCount30:
+    { view starts at +0x14A, field data21, view starts at +0x17A }
     longint); 7: (Filler9: array[0..329] of byte; FieldData21: TCallBack7); 8: (Filler10: array[0..377] of byte;
-  FieldValue73: byte); 9: (Filler11:
-    array[0..392] of byte; FieldData22: TCallBack5) end;
+  FieldValue73: byte); 9: (Filler11:  { field value73 }
+    array[0..392] of byte; FieldData22: TCallBack5) end;  { field data22 }
   PView40 = ^TView40;
+  { field ptr20, view starts at +0x12D, field ptr21 }
   TView41 = record case byte of 0: (FieldPtr20: pointer); 1: (Filler: array[0..300] of byte; FieldPtr21: pointer); 2: (
   Filler3:
+    { field value74, view starts at +0x12B, field index7 }
     array[0..262] of byte; FieldValue74: byte); 3: (Filler4: array[0..298] of byte; FieldIndex7: integer) end;
   PView41 = ^TView41;
+  { view starts at +0x16D, field index8, view starts at +0x143 }
   TView42 = record case byte of 0: (Filler2: array[0..364] of byte; FieldIndex8: integer); 1: (Filler: array[0..322] of
   byte;
+    { field word48, view starts at +0x175, field word49 }
     FieldWord48: word); 2: (Filler3: array[0..372] of byte; FieldWord49: word) end;
   PView42 = ^TView42;
-  TView43 = record case byte of 0: (FieldCount31: longint) end;
+  TView43 = record case byte of 0: (FieldCount31: longint) end;  { field count31 }
   PView43 = ^TView43;
+  { field ptr22, view starts at +0x129, field value75 }
   TView44 = record case byte of 0: (FieldPtr22: pointer); 1: (Filler: array[0..296] of byte; FieldValue75: byte) end;
   PView44 = ^TView44;
-  TFields13 = record Filler7: array[0..106] of byte; f: byte end;
+  TFields13 = record Filler7: array[0..106] of byte; f: byte end;  { view starts at +0x6B, TFields13 member f }
   PFields13 = ^TFields13;
   TCallBack8 = procedure(Arg: pointer; var Arg2);
+  { field ptr23, view starts at +0x17, field word50 }
   TView45 = record case byte of 0: (FieldPtr23: pointer); 1: (Filler: array[0..22] of byte; FieldWord50: word); 2: (
-  Filler3: array[0..21]
-    of byte; FieldValue76: byte) end;
+  Filler3: array[0..21]  { view starts at +0x16 }
+    of byte; FieldValue76: byte) end;  { field value76 }
   PView45 = ^TView45;
+  { field ptr24, view starts at +0x162, field value77 }
   TView46 = record case byte of 0: (FieldPtr24: pointer); 1: (Filler: array[0..353] of byte; FieldValue77: byte); 2: (
   Filler3:
+    { field data23, view starts at +0x105, field word51 }
     array[0..353] of byte; FieldData23: TByteArray8); 3: (Filler4: array[0..260] of byte; FieldWord51: word); 4: (
-  Filler5: array[0..370] of
+  Filler5: array[0..370] of  { view starts at +0x173 }
+    { field word52, view starts at +0x107, field value78 }
     byte; FieldWord52: word); 5: (Filler6: array[0..262] of byte; FieldValue78: byte) end;
   PView46 = ^TView46;
   PPointer = ^pointer;
-  TView47 = record case byte of 0: (FieldCount32: longint) end;
+  TView47 = record case byte of 0: (FieldCount32: longint) end;  { field count32 }
   PView47 = ^TView47;
   TByteArray4 = array[0..3] of byte;
   TCallBack9 = function: byte;
-  TFields14 = record Filler7: array[0..120] of byte; f: TCallBack9 end;
+  TFields14 = record Filler7: array[0..120] of byte; f: TCallBack9 end;  { view starts at +0x79, TFields14 member f }
   PFields14 = ^TFields14;
   TByteArray9 = array[0..8] of byte;
+  { view starts at +0x195, field data24, view starts at +0x22E }
   TView48 = record case byte of 0: (Filler2: array[0..404] of byte; FieldData24: TFields4); 1: (Filler: array[0..557] of
   byte; FieldValue79:
+    { view starts at +0x2A, field data25, field count33 }
     byte); 2: (Filler3: array[0..41] of byte; FieldData25: TStr79); 3: (FieldCount33: longint); 4: (Filler5:
   array[0..558] of byte;
+    { field value80, view starts at +0x156, field count34, view starts at +0x15E }
     FieldValue80: byte); 5: (Filler6: array[0..341] of byte; FieldCount34: longint); 6: (Filler8: array[0..349] of byte;
   FieldValue81:
+    { view starts at +0x225, field count35, view starts at +0x26 }
     byte); 7: (Filler9: array[0..548] of byte; FieldCount35: longint); 8: (Filler10: array[0..37] of byte; FieldCount36:
   longint) end;
   PView48 = ^TView48;
+  { field ptr25, view starts at +0x128, field value82 }
   TView49 = record case byte of 0: (FieldPtr25: pointer); 1: (Filler: array[0..295] of byte; FieldValue82: byte); 2: (
   Filler3:
+    { field count37, view starts at +0x15B, field count38 }
     array[0..338] of byte; FieldCount37: longint); 3: (Filler4: array[0..346] of byte; FieldCount38: longint) end;
   PView49 = ^TView49;
+  { view starts at +0xF9, field value83, view starts at +0xFE }
   TView50 = record case byte of 0: (Filler2: array[0..248] of byte; FieldValue83: byte); 1: (Filler: array[0..253] of
   byte; FieldWord53:
-    word); 2: (FieldPtr26: pointer) end;
+    word); 2: (FieldPtr26: pointer) end;  { field ptr26 }
   PView50 = ^TView50;
+  { field ptr27, view starts at +0x15F, field value84 }
   TView51 = record case byte of 0: (FieldPtr27: pointer); 1: (Filler: array[0..350] of byte; FieldValue84: byte); 2: (
   Filler3:
+    { field word54, view starts at +0x177, field word55 }
     array[0..367] of byte; FieldWord54: word); 3: (Filler4: array[0..374] of byte; FieldWord55: word) end;
   PView51 = ^TView51;
-  TFields15 = record Filler7: array[0..92] of byte; f: byte end;
+  TFields15 = record Filler7: array[0..92] of byte; f: byte end;  { view starts at +0x5D, TFields15 member f }
   PFields15 = ^TFields15;
-  TFields16 = record Filler7: array[0..7] of byte; f: word end;
+  TFields16 = record Filler7: array[0..7] of byte; f: word end;  { view starts at +0x08, TFields16 member f }
   PFields16 = ^TFields16;
   TCallBack10 = function(Arg: pointer; var Arg2; var Arg3): word;
+  { view starts at +0x02, field word56, view starts at +0x05 }
   TView52 = record case byte of 0: (Filler2: array[0..1] of byte; FieldWord56: word); 1: (Filler: array[0..4] of byte;
   FieldPtr28:
     pointer) end;
   PView52 = ^TView52;
+  { view starts at +0x02, field word57 }
   TView53 = record case byte of 0: (Filler2: array[0..1] of byte; FieldWord57: word) end;
   PView53 = ^TView53;
+  { view starts at +0x02, field word58 }
   TView54 = record case byte of 0: (Filler2: array[0..1] of byte; FieldWord58: word) end;
   PView54 = ^TView54;
+  { view starts at +0x05, field ptr29 }
   TView55 = record case byte of 0: (Filler2: array[0..4] of byte; FieldPtr29: pointer) end;
   PView55 = ^TView55;
+  { view starts at +0x17A, field value85, view starts at +0x172 }
   TView56 = record case byte of 0: (Filler2: array[0..377] of byte; FieldValue85: byte); 1: (Filler: array[0..369] of
   byte; FieldData26:
+    { view starts at +0x166, field count39, view starts at +0x15E }
     TByteArray8); 2: (Filler3: array[0..357] of byte; FieldCount39: longint); 3: (Filler4: array[0..349] of byte;
-  FieldData27: TByteArray8); 4: (Filler5:
+  FieldData27: TByteArray8); 4: (Filler5:  { field data27 }
+    { field value86, view starts at +0x17B, field word59 }
     array[0..369] of byte; FieldValue86: byte); 5: (Filler6: array[0..378] of byte; FieldWord59: word); 6: (Filler8:
   array[0..22] of
+    { field word60, field ptr30, view starts at +0x21, field word61 }
     byte; FieldWord60: word); 7: (FieldPtr30: pointer); 8: (Filler10: array[0..32] of byte; FieldWord61: word); 9: (
-  Filler11: array[0..28] of
+  Filler11: array[0..28] of  { view starts at +0x1D }
+    { field word62, view starts at +0x181, field data28 }
     byte; FieldWord62: word); 10: (Filler12: array[0..384] of byte; FieldData28: TCallBack10); 11: (Filler13:
   array[0..548] of byte;
+    { field count40, view starts at +0x23, field word63, view starts at +0x156 }
     FieldCount40: longint); 12: (Filler14: array[0..34] of byte; FieldWord63: word); 13: (Filler15: array[0..341] of byte;
+    { field count41, view starts at +0x152, field count42, view starts at +0x185 }
     FieldCount41: longint); 14: (Filler16: array[0..337] of byte; FieldCount42: longint); 15: (Filler17: array[0..388] of
   byte;
+    { field data29, view starts at +0x146, field data30 }
     FieldData29: TCallBack5); 16: (Filler18: array[0..325] of byte; FieldData30: TCallBack6) end;
   PView56 = ^TView56;
+  { field ptr31, view starts at +0x170, field word64 }
   TView57 = record case byte of 0: (FieldPtr31: pointer); 1: (Filler: array[0..367] of byte; FieldWord64: word); 2: (
   Filler3:
+    { field value87, view starts at +0x177, field word65 }
     array[0..350] of byte; FieldValue87: byte); 3: (Filler4: array[0..374] of byte; FieldWord65: word); 4: (Filler5:
   array[0..353] of
+    { field value88, view starts at +0x17B, field value89, view starts at +0x147 }
     byte; FieldValue88: byte); 5: (Filler6: array[0..378] of byte; FieldValue89: byte); 6: (Filler8: array[0..326] of
   byte; FieldWord66:
+    { view starts at +0x128, field data31, view starts at +0x162 }
     word); 7: (Filler9: array[0..295] of byte; FieldData31: TItems2); 8: (Filler10: array[0..353] of byte; FieldData32:
   TByteArray8); 9: (Filler11:
+    { field word67, view starts at +0x14B, field index9 }
     array[0..379] of byte; FieldWord67: word); 10: (Filler12: array[0..330] of byte; FieldIndex9: integer); 11: (Filler13:
+    { field value90, view starts at +0x149, field index10 }
     array[0..352] of byte; FieldValue90: byte); 12: (Filler14: array[0..328] of byte; FieldIndex10: integer); 13: (
   Filler15:
-    array[0..376] of byte; FieldWord68: word) end;
+    array[0..376] of byte; FieldWord68: word) end;  { field word68 }
   PView57 = ^TView57;
+  { view starts at +0x14E, field data33, field ptr32 }
   TView58 = record case byte of 0: (Filler2: array[0..333] of byte; FieldData33: TCallBack5); 1: (FieldPtr32: pointer)
   end;
   PView58 = ^TView58;
+  { field ptr33, view starts at +0x25, field value91 }
   TView59 = record case byte of 0: (FieldPtr33: pointer); 1: (Filler: array[0..36] of byte; FieldValue91: byte) end;
   PView59 = ^TView59;
+  { field ptr34, view starts at +0x15F, field value92 }
   TView60 = record case byte of 0: (FieldPtr34: pointer); 1: (Filler: array[0..350] of byte; FieldValue92: byte); 2: (
   Filler3:
+    { field word69, view starts at +0x177, field word70 }
     array[0..367] of byte; FieldWord69: word); 3: (Filler4: array[0..374] of byte; FieldWord70: word) end;
   PView60 = ^TView60;
   TCallBack11 = function(Arg: pointer; var Arg2; Arg3: word): word;
   TItems4 = array[1..2] of char;
   PItems4 = ^TItems4;
   TCallBack12 = procedure(Arg: pointer; Arg2: word);
+  { view starts at +0x17A, field value93, view starts at +0x172 }
   TView61 = record case byte of 0: (Filler2: array[0..377] of byte; FieldValue93: byte); 1: (Filler: array[0..369] of
   byte; FieldData34:
+    { view starts at +0x172, field value94, view starts at +0x17B }
     TByteArray8); 2: (Filler3: array[0..369] of byte; FieldValue94: byte); 3: (Filler4: array[0..378] of byte;
-  FieldWord71: word); 4: (Filler5:
+  FieldWord71: word); 4: (Filler5:  { field word71 }
+    { field word72, field ptr35, view starts at +0x15A }
     array[0..22] of byte; FieldWord72: word); 5: (FieldPtr35: pointer); 6: (Filler8: array[0..345] of byte; FieldWord73:
   word); 7: (
+    { view starts at +0x18D, field data35, view starts at +0x225 }
     Filler9: array[0..396] of byte; FieldData35: TCallBack11); 8: (Filler10: array[0..548] of byte; FieldCount43:
   longint); 9: (Filler11:
+    { field count44, view starts at +0x156, field count45 }
     array[0..337] of byte; FieldCount44: longint); 10: (Filler12: array[0..341] of byte; FieldCount45: longint); 11: (
   Filler13:
+    { field count46, view starts at +0x15E, field data36 }
     array[0..357] of byte; FieldCount46: longint); 12: (Filler14: array[0..349] of byte; FieldData36: TByteArray8); 13: (
   Filler15:
+    { field data37, view starts at +0x05, field count47 }
     array[0..400] of byte; FieldData37: TCallBack5); 14: (Filler16: array[0..4] of byte; FieldCount47: longint); 15: (
-  Filler17: array[0..347]
+  Filler17: array[0..347]  { view starts at +0x15C }
+    { field word74, view starts at +0x146, field data38 }
     of byte; FieldWord74: word); 16: (Filler18: array[0..325] of byte; FieldData38: TCallBack6) end;
   PView61 = ^TView61;
+  { field ptr36, view starts at +0x170, field word75 }
   TView62 = record case byte of 0: (FieldPtr36: pointer); 1: (Filler: array[0..367] of byte; FieldWord75: word); 2: (
   Filler3:
+    { field value95, view starts at +0x177, field word76 }
     array[0..350] of byte; FieldValue95: byte); 3: (Filler4: array[0..374] of byte; FieldWord76: word); 4: (Filler5:
   array[0..353] of
+    { field value96, view starts at +0x162, field data39, view starts at +0x16F }
     byte; FieldValue96: byte); 5: (Filler6: array[0..353] of byte; FieldData39: TByteArray8); 6: (Filler8: array[0..366]
   of byte; FieldValue97:
+    { view starts at +0x16D, field index11, view starts at +0x143 }
     byte); 7: (Filler9: array[0..364] of byte; FieldIndex11: integer); 8: (Filler10: array[0..322] of byte; FieldWord77:
   word); 9: (Filler11:
+    { field value98, view starts at +0x16C, field value99 }
     array[0..351] of byte; FieldValue98: byte); 10: (Filler12: array[0..363] of byte; FieldValue99: byte); 11: (Filler13:
+    { field value100, view starts at +0x12D, field ptr37 }
     array[0..369] of byte; FieldValue100: byte); 12: (Filler14: array[0..300] of byte; FieldPtr37: pointer); 13: (
   Filler15:
+    { field index12, view starts at +0x153, field count48 }
     array[0..298] of byte; FieldIndex12: integer); 14: (Filler16: array[0..338] of byte; FieldCount48: longint); 15: (
   Filler17:
+    { field count49, view starts at +0x161, field value101 }
     array[0..346] of byte; FieldCount49: longint); 16: (Filler18: array[0..352] of byte; FieldValue101: byte); 17: (
   Filler19:
-    array[0..376] of byte; FieldWord78: word) end;
+    array[0..376] of byte; FieldWord78: word) end;  { field word78 }
   PView62 = ^TView62;
   TStr3 = string[3];
+  { view starts at +0x14E, field data40 }
   TView63 = record case byte of 0: (Filler2: array[0..333] of byte; FieldData40: TCallBack5) end;
   PView63 = ^TView63;
   TWordArray2 = array[0..1] of word;
   TItems5 = array[0..1] of string[10];
-var FaxCArea30: TCallBack;
-var CnstArea118View: TWordArray2;
-var CompArea4: TCallBack2;
-var CompArea5: TCallBack3;
-var CompArea6: TCallBack4;
-var FaxArea12: char;
-var ExtPArea24: word;
-var CompArea3: byte;
-var DgroArea101: word;
-var DgroArea103: word;
-var DgroArea104: word;
-var BPlusDefaults: TByteArray8;
-var CompArea2: byte;
-var BPlusMask: TByteArray8;
-var BlockProtocolsView: TItems5;
-var CompArea5View2: TCallBack7;
-var CompArea4View2: TCallBack8;
-var CompArea6View2: TCallBack12;
+var FaxCArea30: TCallBack;  { imported callback for COMPB }
+var CnstArea118View: TWordArray2;  { imported TWordArray2 in COMPB }
+var CompArea4: TCallBack2;  { imported callback for COMPB }
+var CompArea5: TCallBack3;  { imported callback for COMPB }
+var CompArea6: TCallBack4;  { imported callback for COMPB }
+var FaxArea12: char;  { imported char in COMPB }
+var ExtPArea24: word;  { imported word in COMPB }
+var CompArea3: byte;  { imported byte in COMPB }
+var DgroArea101: word;  { imported word in COMPB }
+var DgroArea103: word;  { imported word in COMPB }
+var DgroArea104: word;  { imported word in COMPB }
+var BPlusDefaults: TByteArray8;  { imported TByteArray8 in COMPB }
+var CompArea2: byte;  { imported byte in COMPB }
+var BPlusMask: TByteArray8;  { imported TByteArray8 in COMPB }
+var BlockProtocolsView: TItems5;  { imported TItems5 in COMPB }
+var CompArea5View2: TCallBack7;  { imported callback for COMPB }
+var CompArea4View2: TCallBack8;  { imported callback for COMPB }
+var CompArea6View2: TCallBack12;  { imported callback for COMPB }
 procedure NewTimer(var Timer; Ticks: longint);
 function TimerExpired(Timer: TByteArray8): boolean;
 function PortStatus: word;
@@ -448,44 +597,64 @@ procedure FlushInBuffer(Arg5: longint);
 function FlagIsSet(f, m: word): boolean;
   inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
 implementation
+{ Link stub for NewTimer; the defining unit supplies the code. }
 procedure NewTimer(var Timer; Ticks: longint);
 begin end;
+{ Link stub for TimerExpired; the defining unit supplies the code. }
 function TimerExpired(Timer: TByteArray8): boolean;
 begin end;
+{ Link stub for PortStatus; the defining unit supplies the code. }
 function PortStatus: word;
 begin end;
+{ Link stub for ApMiscGetApMisc3; the defining unit supplies the code. }
 function ApMiscGetApMisc3: char;
 begin end;
+{ Link stub for ApAbsPclSetStatus5; the defining unit supplies the code. }
 procedure ApAbsPclSetStatus5(Arg4: pointer; Arg6: boolean; Arg5: boolean);
 begin end;
+{ Link stub for RemainingTimeInSecs; the defining unit supplies the code. }
 function RemainingTimeInSecs(Timer: TByteArray8): longint;
 begin end;
+{ Link stub for ApMiscUpdateApMisc; the defining unit supplies the code. }
 procedure ApMiscUpdateApMisc(Arg5: word);
 begin end;
+{ Link stub for FSplit; the defining unit supplies the code. }
 procedure FSplit(var Arg7; var Arg8; var Arg4; var Arg5);
 begin end;
+{ Link stub for ApAbsPclSetStatus; the defining unit supplies the code. }
 procedure ApAbsPclSetStatus(var Arg9; Arg6: pointer; Arg5: word);
 begin end;
+{ Link stub for GetSmalHel3; the defining unit supplies the code. }
 function GetSmalHel3(var Arg6; Arg5: word): boolean;
 begin end;
+{ Link stub for FreeApAbsPcl4; the defining unit supplies the code. }
 procedure FreeApAbsPcl4(var Arg5);
 begin end;
+{ Link stub for UpdateSmalHel3; the defining unit supplies the code. }
 procedure UpdateSmalHel3(var Arg6; Arg5: word);
 begin end;
+{ Link stub for ResetStatus; the defining unit supplies the code. }
 procedure ResetStatus(Arg5: pointer);
 begin end;
+{ Link stub for ShowFirstStatus; the defining unit supplies the code. }
 procedure ShowFirstStatus(Arg5: pointer);
 begin end;
+{ Link stub for UpdateApmiApmo2; the defining unit supplies the code. }
 function UpdateApmiApmo2(Arg5: byte): char;
 begin end;
+{ Link stub for ShowLastStatus; the defining unit supplies the code. }
 procedure ShowLastStatus(Arg5: pointer);
 begin end;
+{ Link stub for PutString; the defining unit supplies the code. }
 procedure PutString(Arg4: pointer; Arg5: string);
 begin end;
+{ Link stub for ElapsedTime; the defining unit supplies the code. }
 function ElapsedTime(Timer: TByteArray8): longint;
 begin end;
+{ Link stub for OutBuffFree; the defining unit supplies the code. }
 function OutBuffFree(Arg5: longint): word;
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg5: longint);
 begin end;
 end.

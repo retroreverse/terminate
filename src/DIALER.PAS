@@ -16,6 +16,7 @@ procedure ShowDialerCall(Arg11: word);
 procedure DialerFindFileNumber(Arg11: byte);
 implementation
 
+{ Dispatch on Arg11. }
 function DialerGetConnect(Arg11: byte): string;
 
 begin
@@ -56,6 +57,7 @@ begin
 end;
 
 
+{ Update KeysArea24, DialArea8, EngArea20. }
 procedure DialerUpdateDialer4;
 
 begin
@@ -75,12 +77,13 @@ begin
 end;
 
 
+{ Update UserArea76, Temp, Temp3 and call OpenWindow. }
 procedure DialerUpdateConnect(Arg11: word);
 var
   Value: TByteArray1;
-  Temp: TStr60;
-  Temp2: TByteArray1;
-  Temp3: TStr60;
+  Temp: TStr60;  { StrUtilDeleteText4 result }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr60;  { temp3 }
   Value2: byte;
   Value3: byte absolute Temp3;
 
@@ -179,15 +182,16 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure DialerReadDateFile(Arg12: string; Arg11: byte);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { argument to GetDate }
   Num: word;
   Num2: word;
-  Temp5: TByteArray2;
+  Temp5: TByteArray2;  { argument to GetDate }
   Num3: word;
   Num4: word;
-  Temp6: string;
+  Temp6: string;  { WordAt result }
   Num5: word;
   Value4: byte absolute Num3;
   Temp7: TByteArray256 absolute Temp6;
@@ -310,6 +314,7 @@ begin
 end;
 
 
+{ Update ModeArea6, ExtPArea29, LogiArea3 and call TermEngWriteWrite10. }
 procedure UpperDialer2(Arg11: word);
 var
   Value5: word;
@@ -380,6 +385,7 @@ begin
 end;
 
 
+{ Call RunTermEng7 and TermEngUpdateTermEng30. }
 procedure SetDialer(Arg12: char; Arg11: byte);
 var
   Value: char;
@@ -410,10 +416,11 @@ begin
 end;
 
 
+{ Update DosStatus, SessArea8, EngArea36 and call SetDialer. }
 procedure ConfirmDialerSystem(Arg11: word);
 var
-  Temp8: TStr79;
-  Flag: boolean;
+  Temp8: TStr79;  { argument to TermEngWriteWrite10 }
+  Flag: boolean;  { ConfirmChoice result }
 
 begin
   DosStatus := 0;                                                     { Check the DOS return code. }
@@ -468,6 +475,7 @@ begin
 end;
 
 
+{ Update FidoArea18, UserArea76, UserArea12 and call StartClock. }
 procedure TimeDialer(Arg11: longint);
 var
   ArgView: word absolute Arg11;
@@ -514,6 +522,7 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call TermKeysUpdateTermKeys22, PhoneUIClearSave. }
 procedure DialerUpdateDialer5(Arg11: word);
 var
   Value5: integer;
@@ -522,18 +531,19 @@ var
   Num8: word;
   Num9: word;
   Value6: byte;
-  Flag2: boolean;
+  Flag2: boolean;  { boolean for DialerUpdateDialer5 }
   Num10: word;
   Value7: byte;
-  Temp9: TByteArray1;
-  Total: longint;
+  Temp9: TByteArray1;  { temp9 }
+  Total: longint;  { total }
   Value8: byte absolute Num6;
   Value9: byte absolute Num7;
 
+  { Dispatch on LastKey and call WriteAt, move. }
   procedure ShowDialerCarrier;
   var
     Num11: word;
-    Total2: longint;
+    Total2: longint;  { argument to move }
 
   begin
     UserArea76 := SetuArea17;
@@ -997,13 +1007,14 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call OpenWindow, RunWindows4. }
 procedure ShowDialerCall(Arg11: word);
 var
   Value: byte;
   Value5: TByteArray1;
   Num6: word;
   Num7: word;
-  Letter: char;
+  Letter: char;  { letter }
 
 begin
   if EngArea33 then begin
@@ -1187,6 +1198,7 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure DialerFindFileNumber(Arg11: byte);
 var
   Value: byte;

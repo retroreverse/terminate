@@ -6,31 +6,32 @@ uses Imports;
 function FileViewGetFileView3(Arg2: string; Arg3: byte; Arg4: boolean; Arg: longint): byte;
 implementation
 
+{ Associate a path with Temp9. }
 function FileViewGetFileView3(Arg2: string; Arg3: byte; Arg4: boolean; Arg: longint): byte;
 var
-  Temp: TByteArray256;
-  Flag: boolean;
+  Temp: TByteArray256;  { temp }
+  Flag: boolean;  { boolean for FileViewGetFileView3 }
   Value: byte;
-  Flag2: boolean;
-  Temp2: TByteArray129;
+  Flag2: boolean;  { boolean for FileViewGetFileView3 }
+  Temp2: TByteArray129;  { temp2 }
   Num: word;
-  Temp3: TByteArray2;
-  Temp4: string;
+  Temp3: TByteArray2;  { temp3 }
+  Temp4: string;  { temp4 }
   Value2: byte;
-  Temp5: TByteArray1;
+  Temp5: TByteArray1;  { temp5 }
   Num2: word;
-  Flag3: boolean;
-  Temp6: TByteArray233;
-  Total: longint;
-  Total2: longint;
-  Letter: char;
-  Temp7: TByteArray1;
-  Total3: longint;
-  Total4: longint;
-  Total5: longint;
-  Total6: longint;
-  Total7: longint;
-  Temp8: TStr21;
+  Flag3: boolean;  { boolean for FileViewGetFileView3 }
+  Temp6: TByteArray233;  { temp6 }
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
+  Letter: char;  { letter }
+  Temp7: TByteArray1;  { temp7 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
+  Total5: longint;  { total5 }
+  Total6: longint;  { total6 }
+  Total7: longint;  { total7 }
+  Temp8: TStr21;  { temp8 }
   Num3: word;
   Temp9: text absolute Temp;
   Temp10: TCharArray129 absolute Temp2;
@@ -40,6 +41,7 @@ var
   Value4: byte absolute Temp8;
   Temp12: TStr20 absolute Temp8;
 
+  { Dispatch on Arg12. }
   function GetFileView(Arg12: byte): char;
 
   begin
@@ -60,10 +62,11 @@ var
   end;
 
 
+  { Call WriteColourAt and ColourRect. }
   procedure DrawFileView(Arg13: byte; Arg12: string);
   var
-    Temp13: TByteArray1;
-    Temp14: TStr80;
+    Temp13: TByteArray1;  { temp13 }
+    Temp14: TStr80;  { copy result }
     Value5: byte;
     ArgView2: TByteArray256 absolute Arg12;
 
@@ -89,6 +92,7 @@ var
   end;
 
 
+  { Return CostCompGetCostComp7(Temp)>=Total6. }
   function GetFileView2: boolean;
 
   begin
@@ -96,10 +100,11 @@ var
   end;
 
 
+  { Update Arg14, NodeArea8 and call fillchar. }
   procedure FileViewClearBuffer(var Arg14: openstring);
   var
     Value6: word;
-    Letter2: char;
+    Letter2: char;  { argument to read }
 
   begin
     if Flag2 then begin
@@ -152,11 +157,12 @@ var
   end;
 
 
+  { Fill the buffer at Temp2. }
   procedure FileViewClearBuffer2;
   var
     Value7: byte;
     Value6: byte;
-    Temp15: TByteArray2;
+    Temp15: TByteArray2;  { temp15 }
     Num4: word;
     Letter3: char absolute Value7;
 
@@ -227,6 +233,7 @@ var
   end;
 
 
+  { Fill the buffer at Total2. }
   procedure FileViewClearBuffer3(Arg12: byte);
   var
     Value7: byte;
@@ -251,6 +258,7 @@ var
   end;
 
 
+  { Call CostCompGetCostComp5 and FileViewClearBuffer2. }
   procedure ProcessFileView;
   var
     Value7: byte;
@@ -264,6 +272,7 @@ var
   end;
 
 
+  { Update Total2, Total7, NodeArea8 and call CostCompGetCostComp5. }
   procedure DrawFileView2;
   var
     Value7: byte;
@@ -310,6 +319,7 @@ var
   end;
 
 
+  { Update Total2, Total7 and call CostCompGetCostComp5. }
   procedure DrawFileView3;
   var
     Value7: byte;
@@ -355,6 +365,7 @@ var
   end;
 
 
+  { Call WriteColourAt and WriteAt. }
   procedure DrawFileView4;
 
   begin
@@ -367,15 +378,16 @@ var
   end;
 
 
+  { Read a block from Temp18. }
   function FileViewReadBlockList(Arg12: string): boolean;
   var
-    Temp16: string;
+    Temp16: string;  { argument to pos }
     Num5: word;
     Num6: word;
     Num7: word;
     Num8: word;
-    Temp17: TByteArray128;
-    Temp18: TFields3 absolute Temp17;
+    Temp17: TByteArray128;  { temp17 }
+    Temp18: TFields3 absolute Temp17;  { file used by FileViewReadBlockList }
     Value8: byte absolute Temp16;
     Temp19: TFields2 absolute Temp16;
     Temp20: TByteArray256 absolute Temp16;

@@ -23,11 +23,12 @@ procedure MenuFmtUpdateMenuFmt4;
 procedure MenuFmtUpdateMenuFmt5;
 implementation
 
+{ Call GetTime. }
 procedure MenuFmtReadTime(Arg4: byte);
 var
-  ClockHour: word;
-  ClockMinute: word;
-  ClockSecond: word;
+  ClockHour: word;  { argument to GetTime }
+  ClockMinute: word;  { argument to GetTime }
+  ClockSecond: word;  { argument to GetTime }
   ClockFrac: word;                                                { Hundredths of a second }
 
 begin
@@ -42,9 +43,9 @@ end;
 { Record the start time in hundredths of a second. }
 procedure StartClock(Clock: byte);
 var
-  ClockHour: word;
-  ClockMinute: word;
-  ClockSecond: word;
+  ClockHour: word;  { argument to GetTime }
+  ClockMinute: word;  { argument to GetTime }
+  ClockSecond: word;  { argument to GetTime }
   ClockFrac: word;                                                { Hundredths of a second }
 
 begin
@@ -53,12 +54,13 @@ begin
 end;
 
 
+{ Update Total, Temp, Temp2. }
 function GetMenuFmt(Arg4: byte): string;
 var
-  Total: longint;
-  Temp: word;
-  Temp2: word;
-  Temp3: word;
+  Total: longint;  { ElapsedSecs result }
+  Temp: word;  { argument to ZeroPad }
+  Temp2: word;  { argument to ZeroPad }
+  Temp3: word;  { argument to ZeroPad }
   Num: word absolute Total;
 
 begin
@@ -79,6 +81,7 @@ begin
 end;
 
 
+{ Return StopTimes[Clock]-StartTimes[Clock]. }
 function ElapsedTicks(Clock: byte): longint;
 
 begin
@@ -87,14 +90,15 @@ begin
 end;
 
 
+{ Update Temp4, Temp9.f, Temp10.f and call GetTime. }
 function MenuFmtReadTime2: string;
 var
   Value: TByteArray1;
-  Temp4: TStr10;
-  Temp5: word;
-  Temp6: word;
-  Temp7: TByteArray2;
-  Temp8: TByteArray2;
+  Temp4: TStr10;  { ZeroPad result }
+  Temp5: word;  { argument to GetTime }
+  Temp6: word;  { argument to GetTime }
+  Temp7: TByteArray2;  { argument to GetTime }
+  Temp8: TByteArray2;  { argument to GetTime }
   Temp9: TFields absolute Temp4;
   Temp10: TFields2 absolute Temp4;
 
@@ -117,14 +121,15 @@ begin
 end;
 
 
+{ Update Temp4, Temp9.f, Temp10.f and call GetTime. }
 function MenuFmtReadTime3: string;
 var
   Value: TByteArray1;
-  Temp4: TStr10;
-  Temp5: word;
-  Temp6: word;
-  Temp7: word;
-  Temp8: TByteArray2;
+  Temp4: TStr10;  { ZeroPad result }
+  Temp5: word;  { argument to GetTime }
+  Temp6: word;  { argument to GetTime }
+  Temp7: word;  { argument to GetTime }
+  Temp8: TByteArray2;  { argument to GetTime }
   Temp9: TFields absolute Temp4;
   Temp10: TFields2 absolute Temp4;
 
@@ -147,6 +152,7 @@ begin
 end;
 
 
+{ Test MenuArea or (FidoArea14<>0) before continuing. }
 function GetMenuFmt2(Arg3: word; Arg5: word; Arg4: word): string;
 
 begin
@@ -160,12 +166,13 @@ begin
 end;
 
 
+{ Call GetDate and compute the return value. }
 function MenuFmtGetMenuFmt6: string;
 var
   Num2: word;
-  Total: word;
-  Temp: word;
-  Temp2: TByteArray2;
+  Total: word;  { argument to GetDate }
+  Temp: word;  { argument to GetDate }
+  Temp2: TByteArray2;  { argument to GetDate }
 
 begin
   GetDate(Num2, Total, Temp, Temp2);                                  { Read the system date. }
@@ -173,12 +180,13 @@ begin
 end;
 
 
+{ Return 60*Total+Temp. }
 function MenuFmtGetMenuFmt7: word;
 var
-  Total: word;
-  Temp: word;
-  Temp2: TByteArray2;
-  Temp3: TByteArray2;
+  Total: word;  { argument to GetTime }
+  Temp: word;  { argument to GetTime }
+  Temp2: TByteArray2;  { argument to GetTime }
+  Temp3: TByteArray2;  { argument to GetTime }
 
 begin
   GetTime(Total, Temp, Temp2, Temp3);                                 { Read the system clock. }
@@ -186,6 +194,7 @@ begin
 end;
 
 
+{ Call StartClock and TaskEnvUpdateTaskEnv5. }
 procedure WaitTicks(Ticks: longint);
 
 begin
@@ -196,6 +205,7 @@ begin
 end;
 
 
+{ Update Arg4 and call WaitTicks. }
 procedure ScanMenuFmt(Arg4: longint);
 
 begin
@@ -207,13 +217,14 @@ begin
 end;
 
 
+{ Return char(Temp3). }
 function MenuFmtGetMenuFmt8: char;
 var
-  Total: TByteArray3;
-  Temp: TByteArray2;
-  Temp2: TByteArray2;
-  Temp11: TByteArray1;
-  Temp3: byte;
+  Total: TByteArray3;  { argument to GetDate }
+  Temp: TByteArray2;  { argument to GetDate }
+  Temp2: TByteArray2;  { argument to GetDate }
+  Temp11: TByteArray1;  { temp11 }
+  Temp3: byte;  { argument to GetDate }
 
 begin
   GetDate(Total, Temp, Temp2, Temp3);                                 { Read the system date. }
@@ -221,11 +232,12 @@ begin
 end;
 
 
+{ Return NumberField(Total, 4)+MenuArea2+Temp12. }
 function TimeMenuFmt2(Arg4: longint): string;
 var
-  Total: longint;
-  Temp2: longint;
-  Temp12: string;
+  Total: longint;  { argument to NumberField }
+  Temp2: longint;  { argument to str }
+  Temp12: string;  { argument to str }
   Temp13: TFields absolute Temp12;
 
 begin
@@ -239,16 +251,17 @@ begin
 end;
 
 
+{ Call GetDate and GetTime and compute the return value. }
 function MenuFmtGetMenuFmt9: longint;
 var
-  Temp: TByteArray2;
-  Temp2: TByteArray2;
-  Temp3: TByteArray2;
-  Temp4: TByteArray2;
-  Temp5: TByteArray2;
-  Temp6: TByteArray2;
-  Temp7: TByteArray2;
-  Total2: longint;
+  Temp: TByteArray2;  { argument to GetDate }
+  Temp2: TByteArray2;  { argument to GetTime }
+  Temp3: TByteArray2;  { argument to GetTime }
+  Temp4: TByteArray2;  { argument to GetDate }
+  Temp5: TByteArray2;  { argument to GetDate }
+  Temp6: TByteArray2;  { argument to GetDate }
+  Temp7: TByteArray2;  { argument to GetTime }
+  Total2: longint;  { argument to PackTime }
 
 begin
   GetDate(Temp6, Temp5, Temp4, Temp);                                 { Read the system date. }
@@ -258,6 +271,7 @@ begin
 end;
 
 
+{ Compute the result using PadRight. }
 function MenuFmtGetMenuFmt10(Arg4: word): TStr10;
 
 begin
@@ -271,6 +285,7 @@ begin
 end;
 
 
+{ Call StartClock. }
 procedure MenuFmtUpdateMenuFmt4;
 var
   Value: byte;
@@ -282,6 +297,7 @@ begin
 end;
 
 
+{ Call MenuFmtUpdateMenuFmt4. }
 procedure MenuFmtUpdateMenuFmt5;
 
 begin

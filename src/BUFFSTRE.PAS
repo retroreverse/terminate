@@ -5,18 +5,18 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataView: TFields);
-      1: (DataWord: word);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView }
+      0: (DataView: TFields);  { data view }
+      1: (DataWord: word);  { data word }
     end;
     constructor InitBuffStre(Arg3: word);
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataView: TFields);
-      1: (DataWord: word);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView2 }
+      0: (DataView: TFields);  { data view }
+      1: (DataWord: word);  { data word }
     end;
     destructor UpdateBuffStre2;
   end;
@@ -28,6 +28,7 @@ function BuffStreGetBuffStre4(var Arg3; Arg4: word; var Arg2): word;
 procedure UpdateBuffStre(var Arg2);
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitBuffStre(Arg3: word);
 
 begin
@@ -45,6 +46,7 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateBuffStre2;
 
 begin
@@ -55,6 +57,7 @@ begin
 end;
 
 
+{ Call PByteArray2 and TFields3 and compute the return value. }
 function GetBuffStre(Arg4: byte; var Arg2): boolean;
 
 begin
@@ -72,6 +75,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function BuffStreGetBuffStre(Arg4: string; var Arg2): boolean;
 var
   Value: byte;
@@ -92,6 +96,7 @@ begin
 end;
 
 
+{ Call PByteArray2 and TFields3 and compute the return value. }
 function BuffStreGetBuffStre2(var Arg3; Arg4: word; var Arg2): word;
 var
   Num: pointer;
@@ -120,6 +125,7 @@ begin
 end;
 
 
+{ Call TFields4 and compute the return value. }
 function BuffStreGetBuffStre3(var Arg4; var Arg2): boolean;
 
 begin
@@ -137,9 +143,10 @@ begin
 end;
 
 
+{ Call move and TFields4 and compute the return value. }
 function BuffStreGetBuffStre4(var Arg3; Arg4: word; var Arg2): word;
 var
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
   Num: word;
 
 begin
@@ -165,6 +172,7 @@ begin
 end;
 
 
+{ Call TFields4 and TFields3. }
 procedure UpdateBuffStre(var Arg2);
 
 begin

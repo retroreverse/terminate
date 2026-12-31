@@ -9,10 +9,10 @@ type
   TByteArray128 = array[0..127] of byte;
   TStr128 = string[128];
   TStr46 = string[46];
-var HostArea29: TStr46;
-var PbSeArea408: byte;
-var HostArea104: longint;
-var NodeArea8: integer;
+var HostArea29: TStr46;  { imported TStr46 in HOSTNEWS }
+var PbSeArea408: byte;  { imported byte in HOSTNEWS }
+var HostArea104: longint;  { imported longint in HOSTNEWS }
+var NodeArea8: integer;  { imported integer in HOSTNEWS }
 function LeadingNumber(S: string): longint;
 function FormCounGetFormCoun(Arg: byte): string;
 procedure StartClock(Clock: byte);
@@ -26,28 +26,40 @@ procedure CloseWindow;
 procedure GetFTime(var Arg4; var Arg);
 function GetFaxTabl(Arg: TStr128): boolean;
 implementation
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for FormCounGetFormCoun; the defining unit supplies the code. }
 function FormCounGetFormCoun(Arg: byte): string;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys18; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys18(Arg: string);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg3: string; Arg4: word; var Arg);
 begin end;
+{ Link stub for SetFTime; the defining unit supplies the code. }
 procedure SetFTime(var Arg4; Arg: longint);
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for GetFTime; the defining unit supplies the code. }
 procedure GetFTime(var Arg4; var Arg);
 begin end;
+{ Link stub for GetFaxTabl; the defining unit supplies the code. }
 function GetFaxTabl(Arg: TStr128): boolean;
 begin end;
 end.

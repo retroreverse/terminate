@@ -16,9 +16,10 @@ function SetFaxTabl(Arg3: string): boolean;
 function FaxTablCloseClose(Arg2: TStr79; Arg3: TStr79): boolean;
 implementation
 
+{ Call FindFirst and compute the return value. }
 function GetFaxTabl(Arg3: TStr128): boolean;
 var
-  Temp: TByteArray44;
+  Temp: TByteArray44;  { argument to FindFirst }
 
 begin
   FindFirst(Arg3, 32, Temp);                                          { Start the directory search. }
@@ -30,10 +31,11 @@ begin
 end;
 
 
+{ Associate a path with Temp3. }
 function FaxTablSetReset(Arg3: TStr128): longint;
 var
-  Temp2: TByteArray128;
-  Temp3: TFields absolute Temp2;
+  Temp2: TByteArray128;  { temp2 }
+  Temp3: TFields absolute Temp2;  { file used by FaxTablSetReset }
 
 begin
   assign(Temp3, Arg3);                                                { Associate the file with its DOS name. }
@@ -47,6 +49,7 @@ begin
 end;
 
 
+{ Call TStr128 and Intr and compute the return value. }
 function FaxTablGetFaxTabl(var Arg3): boolean;
 var
   Value: byte;
@@ -79,6 +82,7 @@ begin
 end;
 
 
+{ Return ioresult=0. }
 function ChangeFaxTabl(Arg3: TStr128): boolean;
 
 begin
@@ -87,6 +91,7 @@ begin
 end;
 
 
+{ Return copy(Arg3, Value2, 255). }
 function FaxTablGetFaxTabl2(Arg3: TStr128): TStr128;
 var
   Value2: byte;
@@ -102,6 +107,7 @@ begin
 end;
 
 
+{ Return copy(Arg3, 1, Value2-1). }
 function FaxTablGetFaxTabl3(Arg3: TStr128): TStr128;
 var
   Value2: byte;
@@ -117,9 +123,10 @@ begin
 end;
 
 
+{ Call Intr and compute the return value. }
 function FaxTablGetFaxTabl4(Arg3: byte): longint;
 var
-  Temp5: TByteArray12;
+  Temp5: TByteArray12;  { temp5 }
   Value3: word;
   Num7: word;
   Num6: TByteArray2;
@@ -141,9 +148,10 @@ begin
 end;
 
 
+{ Call Intr and compute the return value. }
 function FaxTablGetFaxTabl5(Arg3: byte): longint;
 var
-  Temp5: TByteArray12;
+  Temp5: TByteArray12;  { temp5 }
   Value5: byte;
   Value3: byte;
   Num7: word;
@@ -165,10 +173,11 @@ begin
 end;
 
 
+{ Call mkdir and compute the return value. }
 function FaxTablGetFaxTabl6(Arg3: TStr79): boolean;
 var
   Value6: byte;
-  Temp7: TByteArray1;
+  Temp7: TByteArray1;  { temp7 }
   Num9: word;
   ArgView: byte absolute Arg3;
   ArgView2: TByteArray80 absolute Arg3;
@@ -185,10 +194,11 @@ begin
 end;
 
 
+{ Return ioresult=0. }
 function SetFaxTabl(Arg3: string): boolean;
 var
-  Temp8: TByteArray128;
-  Temp9: TFields absolute Temp8;
+  Temp8: TByteArray128;  { temp8 }
+  Temp9: TFields absolute Temp8;  { file used by SetFaxTabl }
 
 begin
   assign(Temp9, Arg3);                                                { Associate the file with its DOS name. }
@@ -197,15 +207,16 @@ begin
 end;
 
 
+{ Read a block from Temp13. }
 function FaxTablCloseClose(Arg2: TStr79; Arg3: TStr79): boolean;
 var
-  Temp10: TByteArray128;
-  Temp11: TByteArray128;
+  Temp10: TByteArray128;  { temp10 }
+  Temp11: TByteArray128;  { temp11 }
   Num10: word;
   Num11: word;
-  Temp12: TByteArray1024;
-  Temp13: TFields absolute Temp10;
-  Temp14: TFields absolute Temp11;
+  Temp12: TByteArray1024;  { argument to blockread }
+  Temp13: TFields absolute Temp10;  { file used by FaxTablCloseClose }
+  Temp14: TFields absolute Temp11;  { file used by FaxTablCloseClose }
 
 begin
   FaxTablCloseClose := false;

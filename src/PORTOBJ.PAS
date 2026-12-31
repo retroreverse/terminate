@@ -5,16 +5,16 @@ interface
 uses Imports;
 type
   TObjectView3 = object
-    Fields: record case byte of
-      255: (x: array[0..840] of byte);
-      0: (DataView: TFields);
-      1: (DataValue: byte);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..840] of byte);  { raw bytes of TObjectView3 }
+      0: (DataView: TFields);  { data view }
+      1: (DataValue: byte);  { data value }
     end;
     constructor InitPortObj(Arg8: byte; Arg9: byte);
   end;
   TObjectView4 = object
-    Fields: record case byte of
-      255: (x: array[0..840] of byte);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..840] of byte);  { raw bytes of TObjectView4 }
     end;
     destructor UpdatePortObj2;
   end;
@@ -51,6 +51,7 @@ procedure PortObjUpdatePortObj25(var Arg6);
 procedure PortObjUpdatePortObj26(Arg7: byte; var Arg6);
 implementation
 
+{ Fill the destination with bytes from AL. }
 procedure UpdatePortObj(var Arg7; Arg10: word; Arg6: byte); assembler;
 
   asm
@@ -67,6 +68,7 @@ procedure UpdatePortObj(var Arg7; Arg10: word; Arg6: byte); assembler;
   end;
 
 
+{ Initialize the TObjectView3 instance. }
 constructor TObjectView3.InitPortObj(Arg8: byte; Arg9: byte);
 
 begin
@@ -75,30 +77,35 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView4 instance. }
 destructor TObjectView4.UpdatePortObj2;
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure PortObjUpdatePortObj(Arg7: byte; var Arg6);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure PortObjUpdatePortObj2(Arg11: byte; Arg12: byte; Arg8: byte; Arg9: byte; Arg7: byte; var Arg6);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure PortObjUpdatePortObj3(var Arg13; var Arg14; var Arg11; var Arg8; var Arg7; var Arg6);
 
 begin
 end;
 
 
+{ Call PObjectView. }
 procedure PortObjUpdatePortObj4(var Arg6);
 
 begin
@@ -119,6 +126,7 @@ begin
 end;
 
 
+{ Call TFields3. }
 procedure PortObjUpdatePortObj5(Arg7: shortint; var Arg6);
 
 begin
@@ -126,6 +134,7 @@ begin
 end;
 
 
+{ Call ClearPortObj. }
 procedure PortObjUpdatePortObj6(Arg7: shortint; var Arg6);
 
 begin
@@ -133,6 +142,7 @@ begin
 end;
 
 
+{ Call UpdatePortObj and PortObjUpdatePortObj8. }
 procedure PortObjUpdatePortObj7(var Arg6);
 
 begin
@@ -152,6 +162,7 @@ begin
 end;
 
 
+{ Call TFields10. }
 procedure PortObjUpdatePortObj8(Arg9: shortint; Arg7: byte; var Arg6);
 
 begin
@@ -159,12 +170,13 @@ begin
 end;
 
 
+{ Dispatch on Temp2 and call TFields13, UpdatePortObj. }
 procedure ClearPortObj(Arg9: shortint; Arg7: shortint; var Arg6);
 var
-  Flag: byte;
+  Flag: byte;  { TFields14 result }
   Temp: byte;
-  Addr: pointer;
-  Temp2: shortint;
+  Addr: pointer;  { argument to PByte }
+  Temp2: shortint;  { TFields11 result }
 
 begin
   Temp2 := TFields11(Arg6).f[Arg9];
@@ -198,6 +210,7 @@ begin
 end;
 
 
+{ Call TFields7 and TFields16. }
 procedure PortObjUpdatePortObj9(Arg7: byte; var Arg6);
 
 begin
@@ -236,6 +249,7 @@ begin
 end;
 
 
+{ Call PObjectView and TFields31. }
 procedure PortObjUpdatePortObj10(var Arg6);
 
 begin
@@ -247,6 +261,7 @@ begin
 end;
 
 
+{ Call TFields16. }
 procedure PortObjUpdatePortObj11(var Arg6);
 
 begin
@@ -256,6 +271,7 @@ begin
 end;
 
 
+{ Return TFields7(Arg6).f. }
 function GetPortObj(var Arg6): shortint;
 
 begin
@@ -263,10 +279,11 @@ begin
 end;
 
 
+{ Call PObjectView. }
 procedure PortObjUpdatePortObj12(var Arg6);
 var
-  Flag: byte;
-  Temp: byte;
+  Flag: byte;  { ObjBaseGetObjBase result }
+  Temp: byte;  { ObjBaseGetObjBase2 result }
   Value: byte;
 
 begin
@@ -296,6 +313,7 @@ begin
 end;
 
 
+{ Call PObjectView and TFields37. }
 procedure PortObjUpdatePortObj13(var Arg6);
 
 begin
@@ -322,6 +340,7 @@ begin
 end;
 
 
+{ Call TFields36 and PObjectView2. }
 procedure PortObjUpdatePortObj14(var Arg6);
 
 begin
@@ -362,6 +381,7 @@ begin
 end;
 
 
+{ Update FieldValue8, FieldValue9, FieldValue10 and call TFields36. }
 procedure PortObjUpdatePortObj15(var Arg6);
 
 begin
@@ -497,6 +517,7 @@ begin
 end;
 
 
+{ Call TFields30 and TFields36. }
 procedure PortObjUpdatePortObj16(var Arg6);
 
 begin
@@ -512,15 +533,16 @@ begin
 end;
 
 
+{ Update Temp, Temp7 and call PortObjUpdatePortObj12. }
 procedure PortObjUpdatePortObj17(var Arg6);
 var
-  Temp: word;
+  Temp: word;  { ObjBaseGetObjBase result }
   Num: word;
-  Temp3: TStr3;
-  Temp4: TByteArray1;
-  Temp5: TStr10;
-  Temp6: TByteArray1;
-  Temp7: TStr20;
+  Temp3: TStr3;  { temp3 }
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr10;  { temp5 }
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TStr20;  { argument to Dispatch }
   Value2: byte absolute Temp;
   Value3: byte absolute Num;
   Temp8: TFields18 absolute Temp3;
@@ -828,6 +850,7 @@ begin
 end;
 
 
+{ Call TFields7 and TFields30. }
 procedure PortObjUpdatePortObj18(var Arg6);
 
 begin
@@ -870,11 +893,12 @@ begin
 end;
 
 
+{ Call PObjectView and TFields23. }
 procedure PortObjUpdatePortObj19(var Arg6);
 var
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
   Value: byte;
-  Temp9: TStr20;
+  Temp9: TStr20;  { argument to Dispatch }
 
 begin
   if not GetObjBase(char(TFields16(Arg6).f), TFields39(Arg6).f) then begin
@@ -1003,6 +1027,7 @@ begin
 end;
 
 
+{ Call PObjectView and TFields36. }
 procedure PortObjUpdatePortObj20(var Arg6);
 
 begin
@@ -1015,6 +1040,7 @@ begin
 end;
 
 
+{ Call PortObjUpdatePortObj8 and TFields38. }
 procedure PortObjUpdatePortObj21(var Arg6);
 
 begin
@@ -1069,6 +1095,7 @@ begin
 end;
 
 
+{ Call PObjectView and TFields36. }
 procedure PortObjUpdatePortObj22(var Arg6);
 
 begin
@@ -1084,6 +1111,7 @@ begin
 end;
 
 
+{ Call TFields41 and TFields42. }
 procedure PortObjUpdatePortObj23(var Arg6);
 
 begin
@@ -1092,6 +1120,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function PortObjGetPortObj(Arg7: string; var Arg6): boolean;
 var
   Value5: byte;
@@ -1120,14 +1149,15 @@ begin
 end;
 
 
+{ Update Temp10, Temp13 and call PObjectView. }
 procedure PortObjUpdatePortObj24(var Arg6);
 var
-  Flag: byte;
-  Temp10: TStr128;
+  Flag: byte;  { byte for PortObjUpdatePortObj24 }
+  Temp10: TStr128;  { argument to val }
   Value6: byte;
-  Temp11: TByteArray257;
+  Temp11: TByteArray257;  { temp11 }
   Value7: byte;
-  Temp12: TByteArray1;
+  Temp12: TByteArray1;  { temp12 }
   Num2: word;
   Value8: byte absolute Temp10;
   Value9: byte absolute Temp11;
@@ -1163,9 +1193,10 @@ begin
 end;
 
 
+{ Call TFields44 and TFields42. }
 procedure UppercasePortObj(var Arg6);
 var
-  Flag: boolean;
+  Flag: boolean;  { boolean for UppercasePortObj }
 
 begin
   if TFields44(Arg6).f then begin
@@ -1201,6 +1232,7 @@ begin
 end;
 
 
+{ Call TFields24 and TFields20. }
 procedure PortObjUpdatePortObj25(var Arg6);
 
 begin
@@ -1223,6 +1255,7 @@ begin
 end;
 
 
+{ Call TFields17 and TFields16. }
 procedure PortObjUpdatePortObj26(Arg7: byte; var Arg6);
 
 begin

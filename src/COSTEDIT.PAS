@@ -7,6 +7,7 @@ procedure CostEditWriteTime(var Arg);
 procedure CostEditUpdateCostEdit19(Arg: byte);
 implementation
 
+{ Write "% New costfile created" and other text. }
 procedure CostEditWriteTime(var Arg);
 var
   Value: byte;
@@ -37,22 +38,23 @@ begin
 end;
 
 
+{ Write "Comment line" and other text. }
 procedure CostEditUpdateCostEdit19(Arg: byte);
 var
-  Addr: pointer;
-  Total: longint;
+  Addr: pointer;  { addr }
+  Total: longint;  { total }
   Num: word;
   Num2: word;
-  Temp: TStr7;
-  Temp2: TStr13;
-  Total2: longint;
+  Temp: TStr7;  { temp }
+  Temp2: TStr13;  { temp2 }
+  Total2: longint;  { total2 }
   Num3: word;
   Num4: word;
-  Temp3: TStr7;
-  Temp4: TStr13;
-  Total3: longint;
+  Temp3: TStr7;  { temp3 }
+  Temp4: TStr13;  { temp4 }
+  Total3: longint;  { total3 }
   Value2: byte;
-  Temp5: TByteArray1;
+  Temp5: TByteArray1;  { temp5 }
   Num5: word;
   Value3: byte;
   Temp6: TFields11 absolute Total3;
@@ -61,6 +63,7 @@ var
   Temp8: TByteArray8 absolute Temp3;
   Value4: byte absolute Temp4;
 
+  { Call TStr13 and TFields. }
   procedure CostEditUpdateCostEdit14(Arg18: string; var Arg19);
 
   begin
@@ -74,6 +77,7 @@ var
   end;
 
 
+  { Call ZeroPad. }
   procedure CostEditUpdateCostEdit15(var Arg20: openstring);
 
   begin
@@ -86,10 +90,11 @@ var
   end;
 
 
+  { Call PFields7. }
   procedure CostEditUpdateCostEdit16;
   var
-    Temp9: boolean;
-    Temp10: TByteArray1;
+    Temp9: boolean;  { LeadingNumber result }
+    Temp10: TByteArray1;  { temp10 }
     Num6: word;
 
   begin
@@ -103,10 +108,11 @@ var
   end;
 
 
+  { Associate a path with Temp12. }
   function CostEditOpenReset: boolean;
   var
-    Temp11: TByteArray257;
-    Temp12: text absolute Temp11;
+    Temp11: TByteArray257;  { argument to CostEditWriteTime }
+    Temp12: text absolute Temp11;  { file used by CostEditOpenReset }
 
   begin
     CostEditOpenReset := false;
@@ -142,12 +148,13 @@ var
   end;
 
 
+  { Associate a path with Temp15. }
   procedure CostEditSetClose;
   var
-    Temp13: TByteArray256;
-    Temp14: TByteArray256;
-    Temp15: text absolute Temp13;
-    Temp16: text absolute Temp14;
+    Temp13: TByteArray256;  { temp13 }
+    Temp14: TByteArray256;  { temp14 }
+    Temp15: text absolute Temp13;  { file used by CostEditSetClose }
+    Temp16: text absolute Temp14;  { file used by CostEditSetClose }
     Temp17: TFields10 absolute Temp14;
     Temp18: TFields10 absolute Temp13;
 
@@ -173,10 +180,11 @@ var
   end;
 
 
+  { Update PbFiArea2, Temp19, UserArea76 and call DialerGetConnect. }
   procedure CostEditUpdateCostEdit17(Arg20: word; Arg19: word);
   var
-    Temp9: TByteArray1;
-    Temp19: TStr80;
+    Temp9: TByteArray1;  { temp9 }
+    Temp19: TStr80;  { WordAt result }
 
   begin
     if (PItems3(Addr)^[Arg19].a=0) or (PFields9(Addr)^.f[Arg19].a in [37, 59, 64]) then begin
@@ -215,6 +223,7 @@ var
   end;
 
 
+  { Call ColourRect and WriteColourAt. }
   procedure CostEditUpdateCostEdit18;
 
   begin
@@ -224,6 +233,7 @@ var
   end;
 
 
+  { Call CostEditUpdateCostEdit17 and WindowsUpdateWindows43. }
   procedure ProcessCostEdit;
 
   begin
@@ -247,6 +257,7 @@ var
   end;
 
 
+  { Call CostEditUpdateCostEdit17 and CostEditUpdateCostEdit18. }
   procedure RunCostEdit;
 
   begin
@@ -265,6 +276,7 @@ var
   end;
 
 
+  { Write "Comment line" and other text. }
   procedure UpdateSave;
 
   begin

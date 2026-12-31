@@ -9,20 +9,20 @@ type
   TStr1 = string[1];
   TStr9 = string[9];
   TStr69 = string[69];
-var ReleaseInfo: TStr6;
-var ReleaseLineOne: TStr50;
-var ReleaseLineTwo: TStr50;
-var ReleaseLineThree: TStr50;
-var ReleaseLineFour: TStr50;
-var ReleaseId: TStr8;
-var ReleaseCode: TStr8;
-var ReleaseFlag: TStr1;
-var ReleaseMode: TStr1;
-var ReleaseDate: TStr9;
-var ReleaseCheck: TStr8;
-var ReleaseOrder: TStr6;
-var ReleaseText: TStr69;
-var ReleaseMessage: TStr69;
-var ReleaseBuffer: TStr69;
+var ReleaseInfo: TStr6;  { imported TStr6 in RELEASEU }
+var ReleaseLineOne: TStr50;  { imported TStr50 in RELEASEU }
+var ReleaseLineTwo: TStr50;  { imported TStr50 in RELEASEU }
+var ReleaseLineThree: TStr50;  { imported TStr50 in RELEASEU }
+var ReleaseLineFour: TStr50;  { imported TStr50 in RELEASEU }
+var ReleaseId: TStr8;  { imported TStr8 in RELEASEU }
+var ReleaseCode: TStr8;  { imported TStr8 in RELEASEU }
+var ReleaseFlag: TStr1;  { imported TStr1 in RELEASEU }
+var ReleaseMode: TStr1;  { imported TStr1 in RELEASEU }
+var ReleaseDate: TStr9;  { imported TStr9 in RELEASEU }
+var ReleaseCheck: TStr8;  { imported TStr8 in RELEASEU }
+var ReleaseOrder: TStr6;  { imported TStr6 in RELEASEU }
+var ReleaseText: TStr69;  { imported TStr69 in RELEASEU }
+var ReleaseMessage: TStr69;  { imported TStr69 in RELEASEU }
+var ReleaseBuffer: TStr69;  { imported TStr69 in RELEASEU }
 implementation
 end.

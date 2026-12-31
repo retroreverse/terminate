@@ -3,48 +3,50 @@
 unit Imports;
 interface
 type
-  TFields = record a: byte; z: array[0..219] of byte end;
-  TFields2 = record Filler: array[0..106] of byte; f: byte end;
+  TFields = record a: byte; z: array[0..219] of byte end;  { TFields member a, TFields member z }
+  TFields2 = record Filler: array[0..106] of byte; f: byte end;  { view starts at +0x6B, TFields2 member f }
   PFields2 = ^TFields2;
   TStr24 = string[24];
-  TFields3 = record a: TStr24; z: array[0..195] of byte end;
+  TFields3 = record a: TStr24; z: array[0..195] of byte end;  { TFields3 member a, TFields3 member z }
   TStr30 = string[30];
   TStr80 = string[80];
   TItems = array[0..1] of pointer;
   TItems2 = array[0..1] of TFields;
   TItems3 = array[0..1] of TFields3;
-var HelpArea: TStr80;
-var HelpArea2: TStr80;
-var HelpArea3: TStr80;
-var HelpArea4: TStr80;
-var UserArea19: integer;
-var FidoArea32View: TItems;
-var CnstArea72View: TItems2;
-var CnstArea72View2: TItems3;
-var HelpArea5: TStr80;
-var HelpArea6: TStr80;
-var HelpArea7: TStr80;
-var HelpArea8: TStr80;
-var HelpArea9: TStr80;
-var HelpArea10: TStr80;
-var HelpArea11: TStr80;
-var HelpArea12: TStr80;
-var HelpArea13: TStr80;
-var HelpArea14: TStr80;
-var HelpArea15: TStr80;
-var HelpArea16: TStr80;
-var SetuArea65: boolean;
-var HelpArea17: TStr80;
-var HelpArea18: TStr80;
-var HelpArea19: TStr80;
-var HelpArea20: TStr80;
-var HelpArea21: TStr80;
-var HelpArea22: TStr80;
+var HelpArea: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea2: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea3: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea4: TStr80;  { imported TStr80 in MOREHELP }
+var UserArea19: integer;  { imported integer in MOREHELP }
+var FidoArea32View: TItems;  { imported TItems in MOREHELP }
+var CnstArea72View: TItems2;  { imported TItems2 in MOREHELP }
+var CnstArea72View2: TItems3;  { imported TItems3 in MOREHELP }
+var HelpArea5: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea6: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea7: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea8: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea9: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea10: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea11: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea12: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea13: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea14: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea15: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea16: TStr80;  { imported TStr80 in MOREHELP }
+var SetuArea65: boolean;  { imported boolean in MOREHELP }
+var HelpArea17: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea18: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea19: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea20: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea21: TStr80;  { imported TStr80 in MOREHELP }
+var HelpArea22: TStr80;  { imported TStr80 in MOREHELP }
 function TermKeysGetTermKeys28(Arg: TStr30): TStr30;
 function OnOff(Enabled: boolean): string;
 implementation
+{ Link stub for TermKeysGetTermKeys28; the defining unit supplies the code. }
 function TermKeysGetTermKeys28(Arg: TStr30): TStr30;
 begin end;
+{ Link stub for OnOff; the defining unit supplies the code. }
 function OnOff(Enabled: boolean): string;
 begin end;
 end.

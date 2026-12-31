@@ -5,9 +5,9 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..1019] of byte);
-      0: (DataValue: byte);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..1019] of byte);  { raw bytes of TObjectView }
+      0: (DataValue: byte);  { data value }
     end;
     constructor InitIsdnObj;
   end;
@@ -18,6 +18,7 @@ procedure IsdnObjClearIsdnObj(Arg5: byte; Arg2: byte; Arg3: byte; Arg4: byte; va
 procedure IsdnObjUpdateIsdnObj(Arg5: byte; Arg2: byte; Arg3: byte; Arg4: byte; var Arg);
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitIsdnObj;
 
 begin
@@ -25,6 +26,7 @@ begin
 end;
 
 
+{ Call fillchar. }
 procedure ClearIsdnObj(var Arg);
 
 begin
@@ -32,6 +34,7 @@ begin
 end;
 
 
+{ Call TFields. }
 procedure UpdateIsdnObj(Arg2: byte; Arg3: byte; Arg4: byte; var Arg);
 var
   Value: byte;
@@ -53,6 +56,7 @@ begin
 end;
 
 
+{ Apply dec to Arg3. }
 function GetIsdnObj(Arg3: byte; Arg4: byte; var Arg): byte;
 var
   Value2: byte;
@@ -71,6 +75,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call TItems2, fillchar. }
 procedure IsdnObjClearIsdnObj(Arg5: byte; Arg2: byte; Arg3: byte; Arg4: byte; var Arg);
 var
   Value: byte;
@@ -99,6 +104,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call UpdateIsdnObj. }
 procedure IsdnObjUpdateIsdnObj(Arg5: byte; Arg2: byte; Arg3: byte; Arg4: byte; var Arg);
 var
   Value: byte;

@@ -53,6 +53,7 @@ function UpperTermEng: boolean;
 function TermEngSetReset: boolean;
 implementation
 
+{ Copy data from FaxBlankLine to DgroArea288. }
 function TermEngGetTermEng9(var Arg10): boolean;
 
 begin
@@ -67,6 +68,7 @@ begin
 end;
 
 
+{ Update NodeArea8, EngArea39, EngArea18 and call SetTermEng8. }
 procedure TermEngWriteWrite5;
 
 begin
@@ -95,6 +97,7 @@ begin
 end;
 
 
+{ Update EngArea13, EmulArea4, DialArea18 and call TermScrUpdateAbort. }
 procedure UpdateScroll;
 
 begin
@@ -131,22 +134,25 @@ begin
 end;
 
 
+{ Write "Terminate log file". }
 procedure RunTermEng3(Arg10: string);
 var
-  Letter: TByteArray1;
-  Temp: TStr30;
-  Temp2: TByteArray1;
-  Temp3: TStr80;
+  Letter: TByteArray1;  { letter }
+  Temp: TStr30;  { temp }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr80;  { temp3 }
   Value: byte;
   Temp4: TStr80 absolute Temp3;
   Value2: byte absolute Temp;
   ArgView: byte absolute Arg10;
 
+  { Fill the buffer at Temp3. }
   procedure RunTermEng2(Arg21: string; Arg22: byte);
   var
     Value3: byte;
     ArgView2: TByteArray256 absolute Arg21;
 
+    { Write "Terminate log file". }
     procedure TermEngAssignFileLog;
     var
       Value4: byte;
@@ -248,6 +254,7 @@ begin
 end;
 
 
+{ Update EngArea29, EngArea30, EngArea31. }
 procedure SetTermEng(Arg10: byte);
 
 begin
@@ -266,6 +273,7 @@ begin
 end;
 
 
+{ Update Arg12 and call UpdateOpCrt5. }
 procedure PositionTermEng(Arg12: char; Arg10: byte);
 
 begin
@@ -277,6 +285,7 @@ begin
 end;
 
 
+{ Update PbFiArea2, NodeArea8, EngArea47 and call move. }
 procedure TermEngClearTermEng2;
 var
   Value5: TByteArray2;
@@ -299,6 +308,7 @@ begin
 end;
 
 
+{ Update Arg16, memw, EngArea2 and call WaitRetrace. }
 procedure TermEngUpdateTermEng26(Arg16: char; Arg11: byte; Arg12: char; Arg10: char);
 
 begin
@@ -332,6 +342,7 @@ begin
 end;
 
 
+{ Update Arg14, Arg16 and call DispatchWindows. }
 procedure SetTermEng2(Arg13: byte; Arg14: char; Arg15: byte; Arg16: char; Arg11: byte; Arg12: byte; Arg10: byte);
 
 begin
@@ -350,6 +361,7 @@ begin
 end;
 
 
+{ Update Arg14, IemsArea2. }
 procedure SetTermEng3(Arg14: char; Arg15: byte; var Arg11; var Arg10);
 
 begin
@@ -363,12 +375,13 @@ begin
 end;
 
 
+{ Update Arg15, Arg11, Arg16 and call SetTermEng3. }
 procedure ProcessTermEng2(Arg15: char; Arg16: byte; Arg11: char; Arg12: byte; Arg10: byte);
 var
   Value6: byte;
   Value5: byte;
   Value7: TByteArray1;
-  Temp5: byte;
+  Temp5: byte;  { temp5 }
 
 begin
   inc(Arg15, FileArea22);
@@ -394,6 +407,7 @@ begin
 end;
 
 
+{ Update Arg14, Arg16 and call WindowsUpdateWindows43. }
 procedure SetTermEng4(Arg14: char; Arg15: byte; Arg16: char; Arg11: byte; Arg12: byte; Arg10: byte);
 
 begin
@@ -409,6 +423,7 @@ begin
 end;
 
 
+{ Update Arg10 and call WaitTicks. }
 procedure ProcessTermEng3(Arg10: word);
 
 begin
@@ -421,6 +436,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call RunWindows3, RunWindows5. }
 procedure DispatchTermEng(Arg10: byte);
 
 begin
@@ -438,6 +454,7 @@ begin
 end;
 
 
+{ Update EmulArea75, EmulArea74, EmulArea73. }
 procedure SetTermEng5;
 
 begin
@@ -452,6 +469,7 @@ begin
 end;
 
 
+{ Call RunSoundQ3 and ApTimerUpdateApTimer2. }
 procedure RunTermEng4;
 
 begin
@@ -467,6 +485,7 @@ begin
 end;
 
 
+{ Update CallArea4, UserArea12, PbFiArea. }
 procedure SetTermEng6;
 
 begin
@@ -498,6 +517,7 @@ begin
 end;
 
 
+{ Update UserArea75, PbFiArea19, PbFiArea20 and call GetDate. }
 procedure TermEngReadDate;
 
 begin
@@ -600,14 +620,15 @@ begin
 end;
 
 
+{ Update Temp5, HostArea6, KeysArea39 and call UnpackTime. }
 procedure TermEngUpdateTermEng27;
 var
-  Temp5: longint;
-  Temp6: TByteArray6;
-  Total: word;
+  Temp5: longint;  { FaxTablGetFaxTabl5 result }
+  Temp6: TByteArray6;  { temp6 }
+  Total: word;  { total }
   Num: word;
-  Total2: word;
-  Temp7: TByteArray2;
+  Total2: word;  { argument to UnpackTime }
+  Temp7: TByteArray2;  { temp7 }
 
 begin
   if SetuArea24>0 then begin
@@ -640,6 +661,7 @@ begin
 end;
 
 
+{ Compute the result using PadRight. }
 function PadTermEng(Arg10: longint): string;
 
 begin
@@ -649,6 +671,7 @@ begin
 end;
 
 
+{ Read a block from ImpoArea12. }
 procedure TermEngReadBlock3;
 var
   Value5: word;
@@ -679,6 +702,7 @@ begin
 end;
 
 
+{ Compute the result using WinPickGetWinPick22. }
 function GetTermEng3(Arg14: byte; Arg15: byte; Arg16: byte; var Arg12: openstring): word;
 
 begin
@@ -686,15 +710,16 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call MouseDrvUpdateMouseDrv17, UpdateOpCrt9. }
 procedure PositionTermEng3(Arg10: char);
 var
   Value6: byte;
   Value5: byte;
   Value7: byte;
-  Temp5: TByteArray1;
+  Temp5: TByteArray1;  { temp5 }
   Num2: word;
   Value8: TByteArray1;
-  Temp8: TStr132;
+  Temp8: TStr132;  { argument to write }
   Value9: byte absolute Temp8;
 
 begin
@@ -763,6 +788,7 @@ begin
 end;
 
 
+{ Dispatch on KeysArea27 and call DispatchTermEmul8, EmulArea67. }
 procedure TermEngWriteWrite6(Arg10: char);
 
 begin
@@ -802,6 +828,7 @@ begin
 end;
 
 
+{ Call PortObjUpdatePortObj26. }
 procedure TermEngWriteWrite7(Arg10: char);
 
 begin
@@ -823,10 +850,11 @@ begin
 end;
 
 
+{ Dispatch on KeysArea27. }
 procedure TermEngWriteWrite8(Arg10: byte);
 var
   Value6: TByteArray1;
-  Total: TStr10;
+  Total: TStr10;  { argument to write }
   Value10: byte absolute Total;
 
 begin
@@ -858,10 +886,11 @@ begin
 end;
 
 
+{ Update UserArea76, Temp5, PbFiArea2 and call MouseDrvUpdateMouseDrv17. }
 procedure TermEngWriteWrite9(Arg10: char);
 var
   Value5: word;
-  Temp5: word;
+  Temp5: word;  { argument to ProcessWindows }
   Value11: byte absolute Temp5;
   Value12: byte absolute Value5;
 
@@ -908,6 +937,7 @@ begin
 end;
 
 
+{ Dispatch on KeysArea27. }
 procedure TermEngUpdateTermEng28;
 
 begin
@@ -928,11 +958,12 @@ begin
 end;
 
 
+{ Associate a path with EngArea55. }
 procedure TermEngWriteWrite10(Arg12: string; Arg10: byte);
 var
   Letter: char;
   Value13: byte;
-  Letter3: char;
+  Letter3: char;  { letter3 }
   ArgView3: char absolute Arg12;
   ArgView4: TFields2 absolute Arg12;
   ArgView5: TCharArray256 absolute Arg12;
@@ -1094,6 +1125,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure SetTermEng8(Arg12: word; Arg10: byte);
 var
   ArgView3: char absolute Arg12;
@@ -1114,6 +1146,7 @@ begin
 end;
 
 
+{ Fill the buffer at HostLine. }
 procedure TermEngClearBuffer;
 
 begin
@@ -1123,6 +1156,7 @@ begin
 end;
 
 
+{ Call WaitTicks and TermEngWriteWrite10. }
 procedure RunTermEng5(Arg10: string);
 
 begin
@@ -1133,6 +1167,7 @@ begin
 end;
 
 
+{ Associate a path with EngArea57. }
 procedure TermEngSetWrite(Arg10: char);
 var
   Value5: word;
@@ -1161,11 +1196,12 @@ begin
 end;
 
 
+{ Update Total2, ArgView6, Total. }
 function TermEngGetTermEng10(Arg10: pointer): longint;
 var
   Value14: longint;
-  Total: longint;
-  Total2: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   ArgView6: longint absolute Arg10;
 
 begin
@@ -1206,6 +1242,7 @@ begin
 end;
 
 
+{ Update UserArea76, PbFiArea2Text, CallArea4 and call delete. }
 procedure DrawTermEng(Arg12: byte; Arg10: byte);
 
 begin
@@ -1231,21 +1268,22 @@ begin
 end;
 
 
+{ Dispatch on FidoArea23 and call OpenWindow, delete. }
 function TermEngGetTermEng11(var Arg11; var Arg10): boolean;
 var
   Value5: TByteArray1;
   Value14: TStr5;
-  Temp9: TStr15;
-  Temp10: TStr3;
-  Letter4: char;
-  Temp11: TStr30;
+  Temp9: TStr15;  { temp9 }
+  Temp10: TStr3;  { temp10 }
+  Letter4: char;  { letter4 }
+  Temp11: TStr30;  { temp11 }
   Value15: byte;
   Value16: byte;
   Value17: byte;
-  Temp12: TByteArray1;
-  Total3: longint;
-  Flag: boolean;
-  Temp13: TStr148;
+  Temp12: TByteArray1;  { temp12 }
+  Total3: longint;  { total3 }
+  Flag: boolean;  { boolean for TermEngGetTermEng11 }
+  Temp13: TStr148;  { temp13 }
   Temp14: TFields2 absolute Temp11;
   Temp15: TFields11 absolute Temp11;
   Temp16: TFields12 absolute Temp11;
@@ -1271,6 +1309,7 @@ var
   Temp36: TFields13 absolute Value14;
   Temp37: TFields14 absolute Value14;
 
+  { Dispatch on FidoArea23 and call UpdateOpCrt5, OpenWindow. }
   procedure ShowTermEngHelp; near;
 
   begin
@@ -1584,6 +1623,7 @@ begin
 end;
 
 
+{ Update Arg11. }
 procedure TermEngUpdateTermEng29(Arg11: TStr12; var Arg10);
 
 begin
@@ -1596,10 +1636,11 @@ begin
 end;
 
 
+{ Write "WaitFor "" and other text. }
 procedure TermEngWriteSend(var Arg11; var Arg10);
 var
   Value6: byte;
-  Temp38: TStr80;
+  Temp38: TStr80;  { TrimLeft result }
   Value18: byte absolute Temp38;
 
 begin
@@ -1630,6 +1671,7 @@ begin
 end;
 
 
+{ Dispatch on ScreArea and call XferWinUpdateXferWin7, XferWinWriteDownload. }
 function GetTermEngUpload: boolean;
 var
   Value5: byte;
@@ -1825,6 +1867,7 @@ begin
 end;
 
 
+{ Update ExtPArea30, EngArea24, ModeArea5. }
 procedure TermEngUpdateTermEng30(Arg10: char);
 
 begin
@@ -1863,6 +1906,7 @@ begin
 end;
 
 
+{ Update ProtArea3, EngArea3 and call SetFifoBuffering. }
 procedure RunTermEng7;
 
 begin
@@ -1879,6 +1923,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10. }
 function GetTermEng5(Arg10: byte): byte;
 
 begin
@@ -1901,13 +1946,14 @@ begin
 end;
 
 
+{ Dispatch on EngArea24 and call SetApPort23, ActivateApUart. }
 procedure ReportTermEngAddress(Arg10: byte);
 var
-  Temp5: TByteArray4;
+  Temp5: TByteArray4;  { temp5 }
   Num2: word;
   Value8: byte;
   Value14: byte;
-  Total: longint;
+  Total: longint;  { total }
 
 begin
   Total := ModeArea6;
@@ -2000,6 +2046,7 @@ begin
 end;
 
 
+{ Call StartClock. }
 procedure TermEngUpdateTermEng31;
 
 begin
@@ -2007,6 +2054,7 @@ begin
 end;
 
 
+{ Call TermScrUpdateTermScr15. }
 procedure RunTermEng8;
 
 begin
@@ -2016,6 +2064,7 @@ begin
 end;
 
 
+{ Update LastKey. }
 procedure ConfirmTermEng;
 
 begin
@@ -2030,6 +2079,7 @@ begin
 end;
 
 
+{ Update PbFiArea2, CallArea4, PbFiArea2Text. }
 function UpperTermEng: boolean;
 
 begin
@@ -2051,14 +2101,15 @@ begin
 end;
 
 
+{ Associate a path with Temp42. }
 function TermEngSetReset: boolean;
 var
-  Temp7: TByteArray17;
-  Total4: longint;
-  Temp39: TByteArray22;
-  Temp40: TByteArray256;
-  Temp41: TStr5;
-  Temp42: text absolute Temp40;
+  Temp7: TByteArray17;  { temp7 }
+  Total4: longint;  { total4 }
+  Temp39: TByteArray22;  { temp39 }
+  Temp40: TByteArray256;  { temp40 }
+  Temp41: TStr5;  { argument to readln }
+  Temp42: text absolute Temp40;  { file used by TermEngSetReset }
 
 begin
   TermEngSetReset := false;

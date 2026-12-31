@@ -7,12 +7,13 @@ procedure ModemCfgAllocBufferKey;
 procedure RunModemCfg;
 implementation
 
+{ Allocate storage for Addr. }
 procedure ModemCfgAllocBufferKey;
 var
-  Addr: pointer;
-  Addr2: pointer;
+  Addr: pointer;  { argument to getmem }
+  Addr2: pointer;  { argument to getmem }
   Value: byte;
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Idx: integer;
   Idx2: integer;
   Value2: byte;
@@ -259,8 +260,10 @@ begin
 end;
 
 
+{ Dispatch on ModeArea52 and call OpenWindow, WriteAt. }
 procedure RunModemCfg;
 
+  { Update HelpArea, HelpArea2, HelpArea3. }
   procedure ModemCfgCopyTextSend;
 
   begin
@@ -284,6 +287,7 @@ procedure RunModemCfg;
   end;
 
 
+  { Copy data from HostArea11 to HostArea27. }
   procedure ShowModemCfgSend;
 
   begin
@@ -343,6 +347,7 @@ procedure RunModemCfg;
   end;
 
 
+  { Dispatch on ProtArea2 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure ModemCfgUpdateCommand;
 
   begin
@@ -423,6 +428,7 @@ procedure RunModemCfg;
   end;
 
 
+  { Dispatch on ModeArea52 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure ModemCfgUpdateString2;
   var
     Value4: byte;

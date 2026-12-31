@@ -3,57 +3,68 @@
 unit Imports;
 interface
 type
+  { field word, view starts at +0x02, field word2 }
   TView = record case byte of 0: (FieldWord: word); 1: (Filler: array[0..1] of byte; FieldWord2: word) end;
   PView = ^TView;
-  TFields = record Filler2: array[0..1] of byte; f: word end;
+  TFields = record Filler2: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields member f }
   PByte = ^byte;
+  { view starts at +0x04, field ptr, field word3 }
   TView2 = record case byte of 0: (Filler3: array[0..3] of byte; FieldPtr: pointer); 1: (FieldWord3: word); 2: (Filler4:
   array[0..5] of byte;
+    { field word4, view starts at +0x04, field word5, view starts at +0x02 }
     FieldWord4: word); 3: (Filler5: array[0..3] of byte; FieldWord5: word); 4: (Filler6: array[0..1] of byte; FieldWord6:
   word) end;
   PView2 = ^TView2;
-  TFields2 = record Filler2: array[0..3] of byte; f: pointer end;
+  TFields2 = record Filler2: array[0..3] of byte; f: pointer end;  { view starts at +0x04, TFields2 member f }
   TByteArray4 = array[0..3] of byte;
   TByteArray8 = array[0..7] of byte;
   TByteArray2 = array[0..1] of byte;
   PByteArray2 = ^TByteArray2;
-  TFields3 = record Filler2: array[0..0] of byte; f: byte end;
+  TFields3 = record Filler2: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields3 member f }
+  { view starts at +0x02, field word7, field word8 }
   TView3 = record case byte of 0: (Filler3: array[0..1] of byte; FieldWord7: word); 1: (FieldWord8: word) end;
   PView3 = ^TView3;
+  { view starts at +0x02, field word9, field word10 }
   TView4 = record case byte of 0: (Filler3: array[0..1] of byte; FieldWord9: word); 1: (FieldWord10: word); 2: (Filler4:
   array[0..7] of byte;
+    { field word11, view starts at +0x0A, field word12 }
     FieldWord11: word); 3: (Filler5: array[0..9] of byte; FieldWord12: word) end;
   PView4 = ^TView4;
-  TFields4 = record Filler2: array[0..1] of byte; f: byte end;
+  TFields4 = record Filler2: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields4 member f }
   TByteArray256 = array[0..255] of byte;
-  TFields5 = record Filler2: array[0..0] of byte; f: char end;
+  TFields5 = record Filler2: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields5 member f }
   TStr79 = string[79];
   TByteArray128 = array[0..127] of byte;
   TFields6 = file;
   TByteArray20 = array[0..19] of byte;
-var ExecArea23: word;
-var CostArea2: TByteArray20;
-var CostArea2Word: word;
-var CostArea3: word;
-var CostArea4: word;
-var CostArea5: word;
-var CostArea7: byte;
-var CostArea6: word;
-var DosStatus: integer;
+var ExecArea23: word;  { imported word in COSTCOMP }
+var CostArea2: TByteArray20;  { imported TByteArray20 in COSTCOMP }
+var CostArea2Word: word;  { imported word in COSTCOMP }
+var CostArea3: word;  { imported word in COSTCOMP }
+var CostArea4: word;  { imported word in COSTCOMP }
+var CostArea5: word;  { imported word in COSTCOMP }
+var CostArea7: byte;  { imported byte in COSTCOMP }
+var CostArea6: word;  { imported word in COSTCOMP }
+var DosStatus: integer;  { imported integer in COSTCOMP }
 function UpdateApmiApmo4(const Arg: string): string;
 procedure MsDos(var Arg);
 function UpdateApmiApmo2(Arg: byte): char;
 procedure GetFAttr(var Arg2; var Arg);
 procedure SetFAttr(var Arg3; Arg: word);
 implementation
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg: string): string;
 begin end;
+{ Link stub for MsDos; the defining unit supplies the code. }
 procedure MsDos(var Arg);
 begin end;
+{ Link stub for UpdateApmiApmo2; the defining unit supplies the code. }
 function UpdateApmiApmo2(Arg: byte): char;
 begin end;
+{ Link stub for GetFAttr; the defining unit supplies the code. }
 procedure GetFAttr(var Arg2; var Arg);
 begin end;
+{ Link stub for SetFAttr; the defining unit supplies the code. }
 procedure SetFAttr(var Arg3; Arg: word);
 begin end;
 end.

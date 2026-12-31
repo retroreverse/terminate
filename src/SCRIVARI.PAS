@@ -5,19 +5,19 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataView: TFields);
-      1: (DataView2: TFields2);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView }
+      0: (DataView: TFields);  { data view }
+      1: (DataView2: TFields2);  { data view2 }
     end;
     constructor InitScriVari(Arg8: word);
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataView: TFields);
-      1: (DataValue: byte);
-      2: (DataView3: TFields3);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView2 }
+      0: (DataView: TFields);  { data view }
+      1: (DataValue: byte);  { data value }
+      2: (DataView3: TFields3);  { data view3 }
     end;
     destructor UpdateScriVari2;
   end;
@@ -27,6 +27,7 @@ procedure UpdateScriVari(Arg5: word; Arg6: string; var Arg3);
 procedure ScriVariUpdateScriVari(Arg6: word; var Arg3);
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitScriVari(Arg8: word);
 var
   Temp: word;
@@ -40,9 +41,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateScriVari2;
 var
-  Temp: word;
+  Temp: word;  { argument to ScriVariUpdateScriVari }
 
 begin
   for Temp := 0 to Fields.DataView.f do begin
@@ -52,10 +54,11 @@ begin
 end;
 
 
+{ Dispatch on Arg6 and call CompArea4, move. }
 function GetScriVari(Arg6: word; var Arg3): string;
 var
-  Letter: char;
-  Temp: TByteArray1;
+  Letter: char;  { argument to CompArea4 }
+  Temp: TByteArray1;  { temp }
   Num: word;
   Num2: word;
   Num3: word;
@@ -219,6 +222,7 @@ begin
 end;
 
 
+{ Call TFields8 and compute the return value. }
 function ScriVariGetScriVari(Arg6: word; var Arg3): string;
 
 begin
@@ -235,6 +239,7 @@ begin
 end;
 
 
+{ Dispatch on Arg5 and call ScriVariUpdateScriVari, getmem. }
 procedure UpdateScriVari(Arg5: word; Arg6: string; var Arg3);
 var
   ArgView: byte absolute Arg6;
@@ -276,6 +281,7 @@ begin
 end;
 
 
+{ Call PItems2 and freemem. }
 procedure ScriVariUpdateScriVari(Arg6: word; var Arg3);
 
 begin

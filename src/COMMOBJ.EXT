@@ -3,25 +3,25 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..847] of byte; f: byte end;
-  TFields2 = record Filler: array[0..981] of byte; f: byte end;
-  TFields3 = record Filler: array[0..842] of byte; f: byte end;
-  TFields4 = record Filler: array[0..843] of byte; f: byte end;
-  TFields5 = record Filler: array[0..844] of byte; f: byte end;
-  TFields6 = record Filler: array[0..845] of byte; f: byte end;
-  TFields7 = record Filler: array[0..846] of byte; f: byte end;
-  TFields8 = record Filler: array[0..980] of byte; f: byte end;
-  TFields9 = record Filler: array[0..1] of byte; f: byte end;
-  TFields10 = record Filler: array[0..2] of byte; f: byte end;
+  TFields = record Filler: array[0..847] of byte; f: byte end;  { view starts at +0x350, TFields member f }
+  TFields2 = record Filler: array[0..981] of byte; f: byte end;  { view starts at +0x3D6, TFields2 member f }
+  TFields3 = record Filler: array[0..842] of byte; f: byte end;  { view starts at +0x34B, TFields3 member f }
+  TFields4 = record Filler: array[0..843] of byte; f: byte end;  { view starts at +0x34C, TFields4 member f }
+  TFields5 = record Filler: array[0..844] of byte; f: byte end;  { view starts at +0x34D, TFields5 member f }
+  TFields6 = record Filler: array[0..845] of byte; f: byte end;  { view starts at +0x34E, TFields6 member f }
+  TFields7 = record Filler: array[0..846] of byte; f: byte end;  { view starts at +0x34F, TFields7 member f }
+  TFields8 = record Filler: array[0..980] of byte; f: byte end;  { view starts at +0x3D5, TFields8 member f }
+  TFields9 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields9 member f }
+  TFields10 = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields10 member f }
   TByteArray2 = array[0..1] of byte;
-  TFields11 = record Filler: array[0..847] of byte; f: TByteArray2 end;
-  TFields12 = record Filler: array[0..4] of byte; f: byte end;
-  TFields13 = record Filler: array[0..11] of byte; f: byte end;
-  TFields14 = record Filler: array[0..0] of byte; f: byte end;
+  TFields11 = record Filler: array[0..847] of byte; f: TByteArray2 end;  { view starts at +0x350, TFields11 member f }
+  TFields12 = record Filler: array[0..4] of byte; f: byte end;  { view starts at +0x05, TFields12 member f }
+  TFields13 = record Filler: array[0..11] of byte; f: byte end;  { view starts at +0x0C, TFields13 member f }
+  TFields14 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields14 member f }
   TByteArray1 = array[0..0] of byte;
-  TFields15 = record Filler: array[0..847] of byte; f: char end;
-  TFields16 = record Filler: array[0..846] of byte; f: char end;
-  TFields17 = record Filler: array[0..3] of byte; f: byte end;
+  TFields15 = record Filler: array[0..847] of byte; f: char end;  { view starts at +0x350, TFields15 member f }
+  TFields16 = record Filler: array[0..846] of byte; f: char end;  { view starts at +0x34F, TFields16 member f }
+  TFields17 = record Filler: array[0..3] of byte; f: byte end;  { view starts at +0x04, TFields17 member f }
   PByte = ^byte;
   PFields = ^TFields;
   PFields3 = ^TFields3;
@@ -29,23 +29,23 @@ type
   PFields5 = ^TFields5;
   PFields6 = ^TFields6;
   TByteArray257 = array[0..256] of byte;
-  TFields18 = record Filler: array[0..13] of byte; f: byte end;
-  TFields19 = record Filler: array[0..12] of byte; f: byte end;
+  TFields18 = record Filler: array[0..13] of byte; f: byte end;  { view starts at +0x0E, TFields18 member f }
+  TFields19 = record Filler: array[0..12] of byte; f: byte end;  { view starts at +0x0D, TFields19 member f }
   TByteArray256 = array[0..255] of byte;
   TStr160 = string[160];
-  TFields20 = record a: byte; z: array[0..19] of byte end;
+  TFields20 = record a: byte; z: array[0..19] of byte end;  { TFields20 member a, TFields20 member z }
   TStr30 = string[30];
   TItems = array[0..1] of TFields20;
   TItems2 = array[0..1] of string[20];
-  TObjectView = object x: array[0..840] of byte;
+  TObjectView = object x: array[0..840] of byte;  { raw bytes of TObjectView }
     constructor InitPortObj(Arg: byte; Arg2: byte);
   end;
   PObjectView = ^TObjectView;
-  TObjectView2 = object x: array[0..1019] of byte;
+  TObjectView2 = object x: array[0..1019] of byte;  { raw bytes of TObjectView2 }
     constructor InitIsdnObj;
   end;
   PObjectView2 = ^TObjectView2;
-  TObjectView3 = object x: array[0..840] of byte;
+  TObjectView3 = object x: array[0..840] of byte;  { raw bytes of TObjectView3 }
     procedure Dispatch; virtual;
     procedure Dispatch2; virtual;
     procedure Dispatch3; virtual;
@@ -81,16 +81,16 @@ type
     procedure Dispatch33(Arg3: byte); virtual;
   end;
   PObjectView3 = ^TObjectView3;
-var ScreenCols: char;
-var EngArea8: pointer;
-var UserArea76: char;
-var StdOutput: text;
-var ErrTArea: boolean;
-var ScreenRows: char;
-var CfgArea5: byte;
-var CfgArea5View: TStr30;
-var CnstArea35View: TItems;
-var CnstArea35View2: TItems2;
+var ScreenCols: char;  { imported char in COMMOBJ }
+var EngArea8: pointer;  { imported pointer in COMMOBJ }
+var UserArea76: char;  { imported char in COMMOBJ }
+var StdOutput: text;  { imported text in COMMOBJ }
+var ErrTArea: boolean;  { imported boolean in COMMOBJ }
+var ScreenRows: char;  { imported char in COMMOBJ }
+var CfgArea5: byte;  { imported byte in COMMOBJ }
+var CfgArea5View: TStr30;  { imported TStr30 in COMMOBJ }
+var CnstArea35View: TItems;  { imported TItems in COMMOBJ }
+var CnstArea35View2: TItems2;  { imported TItems2 in COMMOBJ }
 procedure DispatchWindows(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; Arg9: byte; Arg10: byte);
 procedure IsdnObjClearIsdnObj(Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 procedure TermEngClearTermEng2;
@@ -114,118 +114,175 @@ procedure ClearIsdnObj(var Arg10);
 function ReadCellChar(Col: byte; Row: byte): char;
 function TrimRight(S: string): string;
 implementation
+{ Link stub for InitPortObj; the defining unit supplies the code. }
 constructor TObjectView.InitPortObj(Arg: byte; Arg2: byte);
 begin end;
+{ Link stub for InitIsdnObj; the defining unit supplies the code. }
 constructor TObjectView2.InitIsdnObj;
 begin end;
+{ Link stub for Dispatch; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch;
 begin end;
+{ Link stub for Dispatch2; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch2;
 begin end;
+{ Link stub for Dispatch3; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch3;
 begin end;
+{ Link stub for Dispatch4; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch4(Arg3: byte);
 begin end;
+{ Link stub for Dispatch5; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch5;
 begin end;
+{ Link stub for Dispatch6; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch6;
 begin end;
+{ Link stub for Dispatch7; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch7;
 begin end;
+{ Link stub for Dispatch8; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch8;
 begin end;
+{ Link stub for Dispatch9; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch9;
 begin end;
+{ Link stub for Dispatch10; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch10;
 begin end;
+{ Link stub for Dispatch11; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch11;
 begin end;
+{ Link stub for Dispatch12; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch12;
 begin end;
+{ Link stub for Dispatch13; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch13;
 begin end;
+{ Link stub for Dispatch14; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch14;
 begin end;
+{ Link stub for Dispatch15; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch15;
 begin end;
+{ Link stub for Dispatch16; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch16;
 begin end;
+{ Link stub for Dispatch17; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch17;
 begin end;
+{ Link stub for Dispatch18; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch18;
 begin end;
+{ Link stub for Dispatch19; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch19(Arg3: byte);
 begin end;
+{ Link stub for Dispatch20; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch20;
 begin end;
+{ Link stub for Dispatch21; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch21;
 begin end;
+{ Link stub for Dispatch22; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch22(Arg3: byte);
 begin end;
+{ Link stub for Dispatch23; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch23;
 begin end;
+{ Link stub for Dispatch24; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch24;
 begin end;
+{ Link stub for Dispatch25; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch25;
 begin end;
+{ Link stub for Dispatch26; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch26;
 begin end;
+{ Link stub for Dispatch27; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch27;
 begin end;
+{ Link stub for Dispatch28; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch28;
 begin end;
+{ Link stub for Dispatch29; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch29;
 begin end;
+{ Link stub for Dispatch30; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch30;
 begin end;
+{ Link stub for Dispatch31; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch31;
 begin end;
+{ Link stub for Dispatch32; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch32(Arg3: byte; Arg4: byte; Arg5: char);
 begin end;
+{ Link stub for Dispatch33; the defining unit supplies the code. }
 procedure TObjectView3.Dispatch33(Arg3: byte);
 begin end;
+{ Link stub for DispatchWindows; the defining unit supplies the code. }
 procedure DispatchWindows(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; Arg9: byte; Arg10: byte);
 begin end;
+{ Link stub for IsdnObjClearIsdnObj; the defining unit supplies the code. }
 procedure IsdnObjClearIsdnObj(Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 begin end;
+{ Link stub for TermEngClearTermEng2; the defining unit supplies the code. }
 procedure TermEngClearTermEng2;
 begin end;
+{ Link stub for IsdnObjUpdateIsdnObj; the defining unit supplies the code. }
 procedure IsdnObjUpdateIsdnObj(Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; var Arg10);
 begin end;
+{ Link stub for UpdateOpCrt6; the defining unit supplies the code. }
 function UpdateOpCrt6: char;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg9: byte; Arg10: byte);
 begin end;
+{ Link stub for UpdateOpCrt7; the defining unit supplies the code. }
 function UpdateOpCrt7: byte;
 begin end;
+{ Link stub for PutString; the defining unit supplies the code. }
 procedure PutString(Arg8: pointer; Arg10: string);
 begin end;
+{ Link stub for TermEngUpdateTermEng26; the defining unit supplies the code. }
 procedure TermEngUpdateTermEng26(Arg2: char; Arg8: byte; Arg9: char; Arg10: char);
 begin end;
+{ Link stub for GetPortObj; the defining unit supplies the code. }
 function GetPortObj(var Arg10): shortint;
 begin end;
+{ Link stub for RunSoundQ5; the defining unit supplies the code. }
 procedure RunSoundQ5;
 begin end;
+{ Link stub for UpdateOpCrt10; the defining unit supplies the code. }
 procedure UpdateOpCrt10;
 begin end;
+{ Link stub for GetWindows; the defining unit supplies the code. }
 function GetWindows(Arg10: byte): char;
 begin end;
+{ Link stub for WindowsUpdateWindows43; the defining unit supplies the code. }
 procedure WindowsUpdateWindows43(Arg7: char; Arg: char; Arg2: char; Arg8: char; Arg9: char; Arg10: byte);
 begin end;
+{ Link stub for GetIsdnObj; the defining unit supplies the code. }
 function GetIsdnObj(Arg2: byte; Arg8: byte; var Arg10): byte;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for DialogsUpdateSetup; the defining unit supplies the code. }
 procedure DialogsUpdateSetup(Arg10: byte);
 begin end;
+{ Link stub for RunWindows3; the defining unit supplies the code. }
 procedure RunWindows3;
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for ClearIsdnObj; the defining unit supplies the code. }
 procedure ClearIsdnObj(var Arg10);
 begin end;
+{ Link stub for ReadCellChar; the defining unit supplies the code. }
 function ReadCellChar(Col: byte; Row: byte): char;
 begin end;
+{ Link stub for TrimRight; the defining unit supplies the code. }
 function TrimRight(S: string): string;
 begin end;
 end.

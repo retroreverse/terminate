@@ -5,17 +5,17 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..7] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..7] of byte);  { raw bytes of TObjectView }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
     end;
     constructor InitScriQueu;
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..7] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..7] of byte);  { raw bytes of TObjectView2 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateScriQueu2;
   end;
@@ -24,6 +24,7 @@ function GetScriQueu(var Arg2): string;
 function ScriQueuGetScriQueu(var Arg2): string;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitScriQueu;
 
 begin
@@ -32,9 +33,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateScriQueu2;
 var
-  Addr: pointer;
+  Addr: pointer;  { copied from Fields.DataPtr }
 
 begin
   while Fields.DataPtr<>nil do begin
@@ -46,9 +48,10 @@ begin
 end;
 
 
+{ Allocate storage for Addr2. }
 procedure UpdateScriQueu(Arg: string; var Arg2);
 var
-  Addr2: pointer;
+  Addr2: pointer;  { argument to getmem }
   ArgView: byte absolute Arg;
 
 begin
@@ -65,9 +68,10 @@ begin
 end;
 
 
+{ Call freemem and compute the return value. }
 function GetScriQueu(var Arg2): string;
 var
-  Addr: pointer;
+  Addr: pointer;  { PFields2 result }
 
 begin
   if pointer(Arg2)<>nil then begin
@@ -83,6 +87,7 @@ begin
 end;
 
 
+{ Compute the result using pointer. }
 function ScriQueuGetScriQueu(var Arg2): string;
 
 begin

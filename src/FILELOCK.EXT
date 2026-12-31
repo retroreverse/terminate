@@ -18,40 +18,40 @@ type
   TStr30 = string[30];
   TStr12 = string[12];
   TStr80 = string[80];
-var CentreCol: byte;
-var ScreenRows: char;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var StrUArea2: longint;
-var FileArea48: TStr12;
-var CallArea5: longint;
-var StdOutput: text;
-var CallArea6: longint;
-var NodeArea8: integer;
-var UserArea76: char;
-var DialArea4: char;
-var ModeArea2: char;
-var ModeArea3: char;
-var SetuArea17: char;
-var FaxRArea25: byte;
-var HelpArea: TStr80;
-var HelpArea2: TStr80;
-var HelpArea3: TStr80;
-var HelpArea4: TStr80;
-var SetuArea8: byte;
-var ModeArea12: longint;
-var LastKey: word;
-var FileArea49: byte;
-var ModeArea38: char;
-var SetuArea10: byte;
-var UserArea6: byte;
-var UserArea12: word;
-var FileArea48Value: byte;
-var PbFiArea2: char;
-var PbFiArea2Text: string;
+var CentreCol: byte;  { imported byte in FILELOCK }
+var ScreenRows: char;  { imported char in FILELOCK }
+var UserArea26: char;  { imported char in FILELOCK }
+var UserArea28: char;  { imported char in FILELOCK }
+var UserArea27: char;  { imported char in FILELOCK }
+var StrUArea2: longint;  { imported longint in FILELOCK }
+var FileArea48: TStr12;  { imported TStr12 in FILELOCK }
+var CallArea5: longint;  { imported longint in FILELOCK }
+var StdOutput: text;  { imported text in FILELOCK }
+var CallArea6: longint;  { imported longint in FILELOCK }
+var NodeArea8: integer;  { imported integer in FILELOCK }
+var UserArea76: char;  { imported char in FILELOCK }
+var DialArea4: char;  { imported char in FILELOCK }
+var ModeArea2: char;  { imported char in FILELOCK }
+var ModeArea3: char;  { imported char in FILELOCK }
+var SetuArea17: char;  { imported char in FILELOCK }
+var FaxRArea25: byte;  { imported byte in FILELOCK }
+var HelpArea: TStr80;  { imported TStr80 in FILELOCK }
+var HelpArea2: TStr80;  { imported TStr80 in FILELOCK }
+var HelpArea3: TStr80;  { imported TStr80 in FILELOCK }
+var HelpArea4: TStr80;  { imported TStr80 in FILELOCK }
+var SetuArea8: byte;  { imported byte in FILELOCK }
+var ModeArea12: longint;  { imported longint in FILELOCK }
+var LastKey: word;  { imported word in FILELOCK }
+var FileArea49: byte;  { imported byte in FILELOCK }
+var ModeArea38: char;  { imported char in FILELOCK }
+var SetuArea10: byte;  { imported byte in FILELOCK }
+var UserArea6: byte;  { imported byte in FILELOCK }
+var UserArea12: word;  { imported word in FILELOCK }
+var FileArea48Value: byte;  { imported byte in FILELOCK }
+var PbFiArea2: char;  { imported char in FILELOCK }
+var PbFiArea2Text: string;  { imported string in FILELOCK }
 procedure OpenWindow(Arg: byte; Arg2: byte; Arg3: char; Arg4: char; Arg5: char; Arg6: char; Arg7: byte; Arg8: byte;
-    Arg9: char; Arg10: string);
+    Arg9: char; Arg10: string);  { imported char in FILELOCK, imported string in FILELOCK }
 function ApmiApmoGetApmiApmo6(Arg10: string): string;
 function StartupGetStartup5(Arg10: string): longint;
 function ApmiApmoGetApmiApmo9(Arg10: string): string;
@@ -73,47 +73,68 @@ function PadRight(S: string; Width: byte): string;
 procedure ToggleOnOff(Arg8: byte; Arg9: byte; var Arg10);
 procedure ChangeFileMgr(Arg10: byte);
 implementation
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg: byte; Arg2: byte; Arg3: char; Arg4: char; Arg5: char; Arg6: char; Arg7: byte; Arg8: byte;
     Arg9: char; Arg10: string);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg10: string): string;
 begin end;
+{ Link stub for StartupGetStartup5; the defining unit supplies the code. }
 function StartupGetStartup5(Arg10: string): longint;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo9; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo9(Arg10: string): string;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo8; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo8(Arg10: string): string;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg11: string; Arg10: byte);
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg7: byte; Arg8: byte; Arg9: byte; Arg11: byte; Arg10: byte);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for TermKeysGetTermKeys28; the defining unit supplies the code. }
 function TermKeysGetTermKeys28(Arg10: TStr30): TStr30;
 begin end;
+{ Link stub for GetStrUtil13; the defining unit supplies the code. }
 function GetStrUtil13(Arg9: string; Arg10: pointer): string;
 begin end;
+{ Link stub for OnOff; the defining unit supplies the code. }
 function OnOff(Enabled: boolean): string;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for PickItem; the defining unit supplies the code. }
 function PickItem(Arg4: byte; Arg5: byte; var Arg7; Arg8: byte; Arg9: byte; Arg11: byte; Arg10: byte): word;
 begin end;
+{ Link stub for ShowDialogsConfiguration; the defining unit supplies the code. }
 procedure ShowDialogsConfiguration;
 begin end;
+{ Link stub for GetTermEng3; the defining unit supplies the code. }
 function GetTermEng3(Arg6: byte; Arg7: byte; Arg8: byte; var Arg11: openstring): word;
 begin end;
+{ Link stub for DialogsAllocBufferPassword; the defining unit supplies the code. }
 function DialogsAllocBufferPassword(var Arg9; Arg11: word; Arg10: byte): boolean;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for ToggleOnOff; the defining unit supplies the code. }
 procedure ToggleOnOff(Arg8: byte; Arg9: byte; var Arg10);
 begin end;
+{ Link stub for ChangeFileMgr; the defining unit supplies the code. }
 procedure ChangeFileMgr(Arg10: byte);
 begin end;
 end.

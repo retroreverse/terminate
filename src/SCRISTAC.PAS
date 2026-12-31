@@ -5,16 +5,16 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..3] of byte);
-      0: (DataCount: longint);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..3] of byte);  { raw bytes of TObjectView }
+      0: (DataCount: longint);  { data count }
     end;
     constructor InitScriStac;
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..3] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..3] of byte);  { raw bytes of TObjectView2 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateScriStac2;
   end;
@@ -23,6 +23,7 @@ function GetScriStac(var Arg2): string;
 function ScriStacGetScriStac(var Arg2): string;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitScriStac;
 
 begin
@@ -30,9 +31,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateScriStac2;
 var
-  Addr: pointer;
+  Addr: pointer;  { copied from Fields.DataPtr }
 
 begin
   while Fields.DataPtr<>nil do begin
@@ -44,9 +46,10 @@ begin
 end;
 
 
+{ Allocate storage for Addr2. }
 procedure UpdateScriStac(Arg: string; var Arg2);
 var
-  Addr2: pointer;
+  Addr2: pointer;  { argument to getmem }
   ArgView: byte absolute Arg;
 
 begin
@@ -58,9 +61,10 @@ begin
 end;
 
 
+{ Call freemem and compute the return value. }
 function GetScriStac(var Arg2): string;
 var
-  Addr: pointer;
+  Addr: pointer;  { PFields result }
 
 begin
   if pointer(Arg2)<>nil then begin
@@ -76,6 +80,7 @@ begin
 end;
 
 
+{ Compute the result using pointer. }
 function ScriStacGetScriStac(var Arg2): string;
 
 begin

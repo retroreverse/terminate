@@ -8,6 +8,7 @@ function ZonesReadTime(Arg: integer): string;
 procedure ShowZonesTime;
 implementation
 
+{ Update Idx2, Idx. }
 function FormatZones(Arg: integer): string;
 var
   Idx: TStr3;
@@ -34,13 +35,14 @@ begin
 end;
 
 
+{ Call GetTime and compute the return value. }
 function ZonesReadTime(Arg: integer): string;
 var
   Value2: integer;
   Idx: word;
   Idx2: word;
   Idx3: word;
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { argument to GetTime }
   Idx4: TStr1;
   Value3: byte absolute Idx4;
 
@@ -60,6 +62,7 @@ begin
 end;
 
 
+{ Fill the buffer at Idx5. }
 procedure ShowZonesTime;
 var
   Value4: byte;
@@ -67,7 +70,7 @@ var
   Idx: integer;
   Idx2: integer;
   Idx3: integer;
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
   Idx4: integer;
   Idx5: integer;
   Temp2: TItems absolute Idx5;

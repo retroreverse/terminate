@@ -9,12 +9,16 @@ function VideHelpGetVideHelp(Arg2: longint): string;
 function UppercaseVideHelp(Arg2: string): longint;
 procedure PackTime(var Arg; var Arg2);
 implementation
+{ Link stub for UnpackTime; the defining unit supplies the code. }
 procedure UnpackTime(Arg: longint; var Arg2);
 begin end;
+{ Link stub for VideHelpGetVideHelp; the defining unit supplies the code. }
 function VideHelpGetVideHelp(Arg2: longint): string;
 begin end;
+{ Link stub for UppercaseVideHelp; the defining unit supplies the code. }
 function UppercaseVideHelp(Arg2: string): longint;
 begin end;
+{ Link stub for PackTime; the defining unit supplies the code. }
 procedure PackTime(var Arg; var Arg2);
 begin end;
 end.

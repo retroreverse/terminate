@@ -20,41 +20,42 @@ procedure NodeListUpdateNodeList5;
 procedure NodeListUpdateNodeList6(Arg: word);
 implementation
 
+{ Write "Zone:" and other text. }
 procedure NodeListUpdateNodeList3(Arg: byte);
 var
-  Letter: TByteArray1;
-  Total: TByteArray17;
+  Letter: TByteArray1;  { letter }
+  Total: TByteArray17;  { total }
   Num: TByteArray128;
-  Temp: longint;
+  Temp: longint;  { temp }
   Value: byte;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Value2: byte;
   Num2: TByteArray3;
-  Temp3: TByteArray128;
-  Temp4: TByteArray14;
-  Addr: pointer;
-  Total2: longint;
-  Temp5: TByteArray22;
+  Temp3: TByteArray128;  { temp3 }
+  Temp4: TByteArray14;  { temp4 }
+  Addr: pointer;  { addr }
+  Total2: longint;  { total2 }
+  Temp5: TByteArray22;  { temp5 }
   Value3: byte;
-  Temp6: TByteArray1;
-  Temp7: TStr79;
-  Temp8: TByteArray256;
-  Temp9: string;
-  Temp10: string;
-  Addr2: pointer;
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TStr79;  { temp7 }
+  Temp8: TByteArray256;  { temp8 }
+  Temp9: string;  { temp9 }
+  Temp10: string;  { temp10 }
+  Addr2: pointer;  { addr2 }
   Num3: word;
   Value4: byte;
-  Temp11: TByteArray1;
-  Total3: longint;
-  Temp12: TByteArray2;
-  Temp13: word;
-  Temp14: word;
-  Temp15: word;
+  Temp11: TByteArray1;  { temp11 }
+  Total3: longint;  { total3 }
+  Temp12: TByteArray2;  { temp12 }
+  Temp13: word;  { temp13 }
+  Temp14: word;  { temp14 }
+  Temp15: word;  { temp15 }
   Num4: word;
   Num5: word;
   Num6: word;
-  Total4: longint;
-  Total5: longint;
+  Total4: longint;  { total4 }
+  Total5: longint;  { total5 }
   Value5: byte absolute Temp9;
   Temp16: text absolute Temp8;
   Temp17: TFields absolute Temp9;
@@ -70,6 +71,7 @@ var
   Temp24: TFields5 absolute Num2;
   Temp25: TFields8 absolute Temp3;
 
+  { Write "Zone:" and other text. }
   procedure NodeListCloseClose2;
 
   begin
@@ -258,6 +260,7 @@ begin
 end;
 
 
+{ Compute the result using AddBackslash. }
 function NodeListExpandPath(Arg: word): string;
 
 begin
@@ -270,9 +273,10 @@ begin
 end;
 
 
+{ Update Temp26. }
 function NodeListExpandPath2(Arg: TByteArray8): TStr79;
 var
-  Temp26: TStr79;
+  Temp26: TStr79;  { AddBackslash result }
   ArgView: word absolute Arg;
   ArgView2: TFields9 absolute Arg;
   ArgView3: TFields10 absolute Arg;
@@ -294,9 +298,10 @@ begin
 end;
 
 
+{ Update Temp26. }
 function NodeListExpandPath3(Arg: TByteArray8): TStr79;
 var
-  Temp26: TStr79;
+  Temp26: TStr79;  { AddBackslash result }
   ArgView: word absolute Arg;
   ArgView2: TFields11 absolute Arg;
   ArgView3: TFields9 absolute Arg;
@@ -316,9 +321,10 @@ begin
 end;
 
 
+{ Update Letter, UserArea76, PbFiArea and call WindowsUpdateWindows43. }
 procedure DrawNodeList(Arg: byte);
 var
-  Letter: byte;
+  Letter: byte;  { letter }
   Value9: byte;
   Value10: byte;
 
@@ -383,6 +389,7 @@ begin
 end;
 
 
+{ Call WinPickUpdateWinPick17 and OpenWindow and compute the return value. }
 function ShowNodeList: char;
 var
   Value9: byte;
@@ -417,15 +424,17 @@ begin
 end;
 
 
+{ Update NodeArea10, LastKey, PbFiArea2 and call WinPickUpdateWinPick20. }
 procedure NodeListUpdateNodeList4(Arg: byte);
 var
-  Temp27: TByteArray14;
-  Total: longint;
-  Temp28: TByteArray26;
-  Temp29: TByteArray22;
+  Temp27: TByteArray14;  { temp27 }
+  Total: longint;  { total }
+  Temp28: TByteArray26;  { temp28 }
+  Temp29: TByteArray22;  { temp29 }
   Num7: word;
   Temp30: TByteArray21 absolute Temp29;
 
+  { Return UppercaseVideHelp(copy(Arg17, 1, 4)). }
   function NodeListCopyText(Arg17: TStr12): word;
 
   begin
@@ -433,6 +442,7 @@ var
   end;
 
 
+  { Return UppercaseVideHelp(copy(Arg17, 5, 4)). }
   function NodeListCopyText2(Arg17: TStr12): word;
 
   begin
@@ -440,6 +450,7 @@ var
   end;
 
 
+  { Set the result to false or true. }
   function GetNodeList(Arg17: TStr20): boolean;
   var
     Value11: byte;
@@ -457,22 +468,24 @@ var
   end;
 
 
+  { Update NodeArea8, LastKey, DosStatus and call FindFirst. }
   procedure RunNodeList(Arg18: TStr79; Arg17: word);
   var
     Num8: TStr13;
     Num9: longint;
     Num10: TByteArray4;
     Value12: byte;
-    Temp31: TByteArray21;
+    Temp31: TByteArray21;  { temp31 }
     Idx: TStr13;
-    Total6: longint;
-    Temp32: TByteArray26;
-    Temp33: string;
+    Total6: longint;  { total6 }
+    Temp32: TByteArray26;  { temp32 }
+    Temp33: string;  { temp33 }
     Value13: byte absolute Temp33;
     Temp34: TFields absolute Temp33;
     Value14: byte absolute Idx;
     Value15: byte absolute Num8;
 
+    { Associate a path with PbFiArea18. }
     procedure NodeListFindFile(Arg19: TStr12; Arg20: longint);
     var
       ArgView7: TFields26 absolute Arg19;
@@ -705,26 +718,27 @@ begin
 end;
 
 
+{ Update UserArea76, Temp39, Temp41 and call WinPickUpdateWinPick17. }
 function GetOpen(Arg3: string; Arg: string): byte;
 var
-  Temp35: TByteArray1;
-  Temp36: TByteArray1;
+  Temp35: TByteArray1;  { temp35 }
+  Temp36: TByteArray1;  { temp36 }
   Num11: word;
-  Temp37: TStr45;
-  Temp38: TByteArray1;
-  Temp39: TStr80;
-  Temp40: TByteArray1;
-  Temp41: TStr80;
+  Temp37: TStr45;  { argument to WriteAt }
+  Temp38: TByteArray1;  { temp38 }
+  Temp39: TStr80;  { ReplaceChars result }
+  Temp40: TByteArray1;  { temp40 }
+  Temp41: TStr80;  { copy result }
   Num12: word;
-  Temp42: TByteArray1;
-  Temp43: TStr60;
-  Temp44: TByteArray1;
-  Temp45: TStr40;
+  Temp42: TByteArray1;  { temp42 }
+  Temp43: TStr60;  { LongStr result }
+  Temp44: TByteArray1;  { temp44 }
+  Temp45: TStr40;  { ZeroPad result }
   Value16: byte;
   Value17: byte;
   Value18: byte;
-  Temp46: TByteArray1;
-  Total7: longint;
+  Temp46: TByteArray1;  { temp46 }
+  Total7: longint;  { LeadingNumber result }
   Value19: byte absolute Temp35;
   Value20: byte absolute Temp37;
   Value21: byte absolute Temp43;
@@ -876,31 +890,33 @@ begin
 end;
 
 
+{ Associate a path with Temp52. }
 function NodeListGetNodeList8(Arg10: word; Arg2: word; Arg3: byte; var Arg): boolean;
 var
   Value9: TByteArray1;
   Value22: longint;
   Value23: byte;
-  Temp48: TByteArray1;
+  Temp48: TByteArray1;  { temp48 }
   Value24: byte;
-  Temp49: TByteArray3;
-  Temp50: TByteArray128;
-  Addr3: pointer;
+  Temp49: TByteArray3;  { temp49 }
+  Temp50: TByteArray128;  { temp50 }
+  Addr3: pointer;  { addr3 }
   Num: word;
   Num13: word;
   Value25: byte;
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Value: byte;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num14: word;
   Num2: word;
-  Temp51: TByteArray534;
+  Temp51: TByteArray534;  { temp51 }
   Value26: byte;
   Temp52: TFields6 absolute Temp50;
   Temp53: TByteArray10 absolute Temp49;
   Value27: byte absolute Temp49;
   Temp54: TFields5 absolute Temp49;
 
+  { Read a block from Temp52. }
   procedure NodeListReadReset;
 
   begin
@@ -954,22 +970,24 @@ begin
 end;
 
 
+{ Associate a path with Temp57. }
 function NodeListGetNodeList9(var Arg13; var Arg14; var Arg15; var Arg12; Arg16: byte; Arg5: string; Arg6: word; var Arg8;
   var Arg10;
     var Arg3; var Arg): boolean;
 var
-  Temp55: TByteArray128;
-  Addr4: pointer;
+  Temp55: TByteArray128;  { temp55 }
+  Addr4: pointer;  { addr4 }
   Value28: byte;
   Value29: byte;
   Value30: byte;
-  Temp56: TByteArray1;
-  Total8: longint;
+  Temp56: TByteArray1;  { temp56 }
+  Total8: longint;  { total8 }
   Temp57: TFields6 absolute Temp55;
   Temp58: TFields42 absolute Temp55;
   ArgView8: byte absolute Arg5;
   ArgView9: TFields absolute Arg5;
 
+  { Associate a path with Temp57. }
   procedure NodeListClearClose(Arg21: TByteArray8; Arg17: TStr150);
   var
     Value31: byte;
@@ -1028,30 +1046,31 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure NodeListCloseClose3(Arg17: byte);
   var
-    Temp59: TByteArray1;
-    Temp60: TStr80;
+    Temp59: TByteArray1;  { temp59 }
+    Temp60: TStr80;  { TermKeysGetTermKeys24 result }
     Value33: byte;
     Value34: byte;
     Value35: byte;
     Value36: byte;
     Value37: byte;
-    Temp61: TByteArray1;
-    Total9: longint;
+    Temp61: TByteArray1;  { temp61 }
+    Total9: longint;  { argument to GetFTime }
     Num8: word;
     Num15: word;
     Num9: word;
     Num16: word;
     Num10: word;
     Num17: word;
-    Temp62: TByteArray1;
-    Temp63: TStr30;
+    Temp62: TByteArray1;  { temp62 }
+    Temp63: TStr30;  { argument to copy }
     Idx: integer;
-    Letter2: char;
-    Temp64: TStr80;
-    Temp65: TByteArray1;
-    Temp66: TStr60;
+    Letter2: char;  { letter2 }
+    Temp64: TStr80;  { TrimLeft result }
+    Temp65: TByteArray1;  { temp65 }
+    Temp66: TStr60;  { argument to pos }
     Value38: byte;
     Value39: byte absolute Temp60;
     Value40: byte absolute Temp66;
@@ -1529,11 +1548,12 @@ begin
 end;
 
 
+{ Write "Remove file". }
 procedure NodeListSetFile;
 var
   Value9: word;
-  Temp67: word;
-  Letter4: boolean;
+  Temp67: word;  { ShowDialogs result }
+  Letter4: boolean;  { letter4 }
 
 begin
   if NodeArea10>0 then begin
@@ -1612,16 +1632,18 @@ begin
 end;
 
 
+{ Write "Manual" and other text. }
 procedure NodeListUpdateNodeList5;
 var
-  Letter: char;
+  Letter: char;  { letter }
   Value9: byte;
-  Temp68: string;
-  Temp69: longint;
+  Temp68: string;  { temp68 }
+  Temp69: longint;  { temp69 }
   Value42: byte;
   Value43: byte;
-  Temp70: TStr25;
+  Temp70: TStr25;  { temp70 }
 
+  { Write "More (Y/n)" and other text. }
   procedure NodeListWriteWrite;
 
   begin
@@ -1797,24 +1819,26 @@ begin
 end;
 
 
+{ Write "Change outbound mail for" and other text. }
 procedure NodeListUpdateNodeList6(Arg: word);
 var
-  Temp67: TByteArray4;
-  Letter4: char;
+  Temp67: TByteArray4;  { temp67 }
+  Letter4: char;  { letter4 }
   Value22: byte;
-  Temp69: string;
-  Temp4: TByteArray36;
+  Temp69: string;  { temp69 }
+  Temp4: TByteArray36;  { temp4 }
   ArgView: char absolute Arg;
 
+  { Write "Change outbound mail for" and other text. }
   function NodeListSetMail(Arg21: TStr79; Arg17: TStr79): boolean;
   var
-    Temp71: TByteArray128;
-    Temp72: TByteArray128;
-    Temp73: TByteArray2;
+    Temp71: TByteArray128;  { temp71 }
+    Temp72: TByteArray128;  { temp72 }
+    Temp73: TByteArray2;  { temp73 }
     Num18: word;
     ArgView5: byte absolute Arg17;
-    Temp74: TFields6 absolute Temp71;
-    Temp75: TFields6 absolute Temp72;
+    Temp74: TFields6 absolute Temp71;  { file used by NodeListSetMail }
+    Temp75: TFields6 absolute Temp72;  { file used by NodeListSetMail }
 
   begin
     NodeListSetMail := false;

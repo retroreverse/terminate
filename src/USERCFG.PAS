@@ -9,8 +9,10 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
 procedure ShowUserCfgFile;
 implementation
 
+{ Dispatch on UserArea66 and call OpenWindow, ProcessWindows. }
 procedure RunUserCfg2;
 
+  { Update UserArea76, CallArea4, ModeArea12 and call OpenWindow. }
   procedure ShowUserCfgName;
 
   begin
@@ -59,6 +61,7 @@ procedure RunUserCfg2;
   end;
 
 
+  { Dispatch on UserArea66 and call OpenWindow, WriteAt. }
   procedure ShowUserCfgSend;
 
   begin
@@ -137,16 +140,19 @@ begin
 end;
 
 
+{ Dispatch on UserArea69 and call OpenWindow, ProcessWindows. }
 procedure UserCfgUpdateUserCfg18;
 
+  { Dispatch on Value and call OpenWindow, ProcessWindows. }
   procedure UserCfgUpdateUserCfg16;
   var
     Value: byte;
 
+    { Associate a path with UserArea73. }
     procedure UserCfgAssignFilePassword;
     var
       Value2: byte;
-      Temp: TStr80;
+      Temp: TStr80;  { argument to ofs }
       Temp2: TStr80 absolute Temp;
 
     begin
@@ -251,15 +257,17 @@ procedure UserCfgUpdateUserCfg18;
     end;
 
 
+    { Dispatch on Value2 and call OpenWindow, ProcessWindows. }
     procedure UserCfgUpdateUserCfg15;
     var
       Value2: byte;
 
+      { Position the file cursor in Temp5. }
       procedure UserCfgSeekFilePassword;
       var
-        Temp3: TByteArray128;
-        Temp4: TByteArray1;
-        Temp5: TFields absolute Temp3;
+        Temp3: TByteArray128;  { argument to TermKeysSetReset2 }
+        Temp4: TByteArray1;  { temp4 }
+        Temp5: TFields absolute Temp3;  { file used by UserCfgSeekFilePassword }
         Temp6: TFields2 absolute Temp3;
 
       begin
@@ -499,6 +507,7 @@ procedure UserCfgUpdateUserCfg18;
   end;
 
 
+  { Call DaysToDate and GetDate. }
   procedure UserCfgUpdateUserCfg17;
   var
     Num: word;
@@ -507,7 +516,7 @@ procedure UserCfgUpdateUserCfg18;
     Num4: word;
     Num5: word;
     Num6: word;
-    Temp7: TByteArray2;
+    Temp7: TByteArray2;  { argument to GetDate }
 
   begin
     DaysToDate(UserArea48, Num3);
@@ -527,6 +536,7 @@ procedure UserCfgUpdateUserCfg18;
   end;
 
 
+  { Dispatch on UserArea70 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure UserCfgUpdateUser(Arg12: byte);
 
   begin
@@ -810,8 +820,10 @@ begin
 end;
 
 
+{ Dispatch on UserArea63 and call OpenWindow, ProcessWindows. }
 procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
 
+  { Dispatch on UserArea64 and call OpenWindow, WriteAt. }
   procedure UserCfgUpdateMenu;
 
   begin
@@ -1020,9 +1032,10 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure UserCfgUpdateUserCfg19;
   var
-    Temp8: TByteArray116;
+    Temp8: TByteArray116;  { temp8 }
     Value3: byte;
     Value4: byte;
     Value5: byte;
@@ -1032,6 +1045,7 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
     Temp10: TItems absolute Value5;
     Temp11: TItems absolute Value4;
 
+    { Write "SET MODEINFO=" and other text. }
     function UserCfgWriteClose: boolean;
 
     begin
@@ -1057,9 +1071,10 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
     end;
 
 
+    { Read a block from ImpoArea12. }
     procedure UserCfgSetStart(Arg13: TStr40; Arg14: byte; Arg15: byte; Arg16: byte);
     var
-      Temp12: TByteArray1;
+      Temp12: TByteArray1;  { temp12 }
       Value8: byte absolute Temp12;
 
     begin
@@ -1129,6 +1144,7 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
   end;
 
 
+  { Dispatch on Arg12. }
   function UserCfgGetUserCfg(Arg12: byte): TStr4;
 
   begin
@@ -1145,6 +1161,7 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
   end;
 
 
+  { Dispatch on Arg12. }
   function UserCfgGetUserCfg2(Arg12: byte): TStr6;
 
   begin
@@ -1168,6 +1185,7 @@ procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
   end;
 
 
+  { Dispatch on Arg12 and call OpenWindow, ProcessWindows. }
   function UserCfgGetScreen(Arg12: byte): TStr10;
 
   begin
@@ -1404,8 +1422,10 @@ begin
 end;
 
 
+{ Write "Select costfile". }
 procedure ShowUserCfgFile;
 
+  { Write "Select costfile". }
   procedure UserCfgSetConnect;
 
   begin

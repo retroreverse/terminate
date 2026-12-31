@@ -4,27 +4,29 @@ unit Imports;
 interface
 type
   PByte = ^byte;
-  TFields = record Filler: array[0..0] of byte; f: longint end;
+  TFields = record Filler: array[0..0] of byte; f: longint end;  { view starts at +0x01, TFields member f }
   TByteArray5 = array[0..4] of byte;
-var BitCArea7: byte;
-var BitCArea14: byte;
-var BitCArea10: pointer;
-var ErrTArea2: integer;
-var BitCArea9: longint;
-var BitCArea13: byte;
-var BitCArea8: longint;
-var BitCArea15: byte;
-var BitCArea12: pointer;
-var BitCArea12Word: word;
-var BitCArea11: word;
-var BitCArea18: word;
-var BitCArea16: byte;
-var BitCArea17: byte;
+var BitCArea7: byte;  { imported byte in BITCRC }
+var BitCArea14: byte;  { imported byte in BITCRC }
+var BitCArea10: pointer;  { imported pointer in BITCRC }
+var ErrTArea2: integer;  { imported integer in BITCRC }
+var BitCArea9: longint;  { imported longint in BITCRC }
+var BitCArea13: byte;  { imported byte in BITCRC }
+var BitCArea8: longint;  { imported longint in BITCRC }
+var BitCArea15: byte;  { imported byte in BITCRC }
+var BitCArea12: pointer;  { imported pointer in BITCRC }
+var BitCArea12Word: word;  { imported word in BITCRC }
+var BitCArea11: word;  { imported word in BITCRC }
+var BitCArea18: word;  { imported word in BITCRC }
+var BitCArea16: byte;  { imported byte in BITCRC }
+var BitCArea17: byte;  { imported byte in BITCRC }
 procedure SetIntVec(Arg: byte; Arg2: longint);
 procedure GetIntVec(Arg: byte; var Arg2);
 implementation
+{ Link stub for SetIntVec; the defining unit supplies the code. }
 procedure SetIntVec(Arg: byte; Arg2: longint);
 begin end;
+{ Link stub for GetIntVec; the defining unit supplies the code. }
 procedure GetIntVec(Arg: byte; var Arg2);
 begin end;
 end.

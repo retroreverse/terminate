@@ -5,17 +5,17 @@ interface
 uses Imports;
 type
   TObjectView4 = object
-    Fields: record case byte of
-      255: (x: array[0..5] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..5] of byte);  { raw bytes of TObjectView4 }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
     end;
     constructor InitFormScri;
   end;
   TObjectView5 = object
-    Fields: record case byte of
-      255: (x: array[0..5] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..5] of byte);  { raw bytes of TObjectView5 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateFormScri2;
   end;
@@ -29,6 +29,7 @@ function FormScriGetFormScri2(var Arg2): word;
 function FormScriGetFormScri3(Arg: TStr30; var Arg2): word;
 implementation
 
+{ Initialize the TObjectView4 instance. }
 constructor TObjectView4.InitFormScri;
 
 begin
@@ -37,6 +38,7 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView5 instance. }
 destructor TObjectView5.UpdateFormScri2;
 
 begin
@@ -44,10 +46,11 @@ begin
 end;
 
 
+{ Update Addr, Temp. }
 function GetFormScri(var Arg3; Arg: word; var Arg2): word;
 var
-  Addr: word;
-  Temp: integer;
+  Addr: word;  { addr }
+  Temp: integer;  { temp }
 
 begin
   Addr := 1;
@@ -69,6 +72,7 @@ begin
 end;
 
 
+{ Write "Illegal character" and other text. }
 function FormScriWriteError(Arg: string; var Arg2): boolean;
 var
   Value: byte;
@@ -124,10 +128,11 @@ begin
 end;
 
 
+{ Update Arg6, Temp2, Temp3 and call UpdateScriQueu. }
 procedure UpdateFormScri(Arg6: string; Arg: pointer; var Arg2);
 var
-  Temp2: string;
-  Temp3: string;
+  Temp2: string;  { argument to UpdateScriQueu }
+  Temp3: string;  { GetScriInte result }
   Value4: byte;
   Value5: byte absolute Temp2;
   ArgView3: byte absolute Arg6;
@@ -193,14 +198,15 @@ begin
 end;
 
 
+{ Update Addr, Addr2, Letter and call UpdateScriQueu. }
 procedure FormScriUpdateFormScri(Arg6: pointer; Arg: pointer; var Arg2);
 var
-  Addr: pointer;
+  Addr: pointer;  { new result }
   Value7: byte;
-  Temp: TByteArray1;
-  Addr2: string;
-  Letter: char;
-  Letter2: char;
+  Temp: TByteArray1;  { temp }
+  Addr2: string;  { ScriQueuGetScriQueu result }
+  Letter: char;  { copied from Temp4.f }
+  Letter2: char;  { copied from Temp4.f }
   Temp4: TFields2 absolute Addr2;
 
 begin
@@ -239,12 +245,13 @@ begin
 end;
 
 
+{ Update ArgView5, Addr3 and call delete. }
 function FormScriGetFormScri(Arg6: string; var Arg; var Arg2): word;
 var
-  Temp5: TByteArray256;
+  Temp5: TByteArray256;  { temp5 }
   Value8: byte;
-  Temp6: TByteArray1;
-  Addr3: pointer;
+  Temp6: TByteArray1;  { temp6 }
+  Addr3: pointer;  { new result }
   ArgView5: TByteArray256 absolute Arg6;
 
 begin
@@ -279,16 +286,17 @@ begin
 end;
 
 
+{ Write "Error in evaluation module". }
 function FormScriWriteError2(Arg7: string; var Arg8: openstring; Arg: pointer; var Arg2): word;
 var
-  Addr2: pointer;
-  Addr4: pointer;
-  Temp7: string;
-  Temp8: string;
-  Temp9: string;
+  Addr2: pointer;  { new result }
+  Addr4: pointer;  { new result }
+  Temp7: string;  { GetScriQueu result }
+  Temp8: string;  { copy result }
+  Temp9: string;  { copy result }
   Num: word;
   Num2: word;
-  Total: longint;
+  Total: longint;  { ClearScriLabe result }
   Letter3: char absolute Num2;
   Temp10: TFields2 absolute Num2;
   ArgView6: byte absolute Arg7;
@@ -588,6 +596,7 @@ begin
 end;
 
 
+{ Compute the result using ScriFuncGetScriFunc. }
 function FormScriGetFormScri2(var Arg2): word;
 
 begin
@@ -595,6 +604,7 @@ begin
 end;
 
 
+{ Call UpdateScriFunc and compute the return value. }
 function FormScriGetFormScri3(Arg: TStr30; var Arg2): word;
 var
   Num3: word;

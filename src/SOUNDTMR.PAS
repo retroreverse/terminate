@@ -19,60 +19,70 @@ procedure SoundTmrUpdateSoundTmr28;
 implementation
 procedure SetSoundTmr2; near; forward;
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure RunSoundTmr(Arg: string);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr20(Arg2: word; Arg3: word; Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr21(Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr22(Arg5: word; Arg6: word; Arg7: word; Arg2: word; Arg3: word; Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr23(Arg6: word; Arg7: word; Arg2: word; Arg3: word; Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr24(Arg6: word; Arg7: word; Arg2: word; Arg3: word; Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr25(Arg7: word; Arg2: word; Arg3: word; Arg4: word; Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr26(Arg: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure SoundTmrUpdateSoundTmr27(Arg: word);
 
 begin
 end;
 
 
+{ Update memw. }
 procedure SetSoundTmr;
 
 begin
@@ -80,6 +90,7 @@ begin
 end;
 
 
+{ Set the result to 1. }
 function SoundTmrGetSoundTmr2(Arg: word): byte;
 
 begin
@@ -87,6 +98,7 @@ begin
 end;
 
 
+{ Update EmulArea68, EmulArea69, EmulArea70. }
 procedure SetSoundTmr2;
 
 begin
@@ -109,11 +121,12 @@ begin
 end;
 
 
+{ Update Addr, Total2, Total and call TaskEnvUpdateTaskEnv5. }
 procedure PollSoundTmr(Arg: word);
 var
-  Addr: pointer;
-  Total: longint;
-  Total2: longint;
+  Addr: pointer;  { argument to PLongint }
+  Total: longint;  { PLongint result }
+  Total2: longint;  { PLongint result }
 
 begin
   Addr := pointer(4194412);
@@ -130,6 +143,7 @@ begin
 end;
 
 
+{ Call SetSoundTmr2. }
 procedure SoundTmrUpdateSoundTmr28;
 
 begin

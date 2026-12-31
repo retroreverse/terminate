@@ -2,13 +2,13 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var UartArea27: pointer;
-var UartArea28: pointer;
-var UartArea29: pointer;
-var UartArea30: pointer;
-var UartArea31: pointer;
-var UartArea32: pointer;
-var UartArea33: pointer;
-var UartArea34: pointer;
+var UartArea27: pointer;  { imported pointer in DOSUTI47 }
+var UartArea28: pointer;  { imported pointer in DOSUTI47 }
+var UartArea29: pointer;  { imported pointer in DOSUTI47 }
+var UartArea30: pointer;  { imported pointer in DOSUTI47 }
+var UartArea31: pointer;  { imported pointer in DOSUTI47 }
+var UartArea32: pointer;  { imported pointer in DOSUTI47 }
+var UartArea33: pointer;  { imported pointer in DOSUTI47 }
+var UartArea34: pointer;  { imported pointer in DOSUTI47 }
 implementation
 end.

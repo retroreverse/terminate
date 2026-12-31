@@ -6,6 +6,7 @@ uses Imports;
 procedure SetMoreHelpSystem;
 implementation
 
+{ Update HelpArea, HelpArea2, HelpArea3. }
 procedure SetMoreHelpSystem;
 
 begin

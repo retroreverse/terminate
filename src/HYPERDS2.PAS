@@ -5,6 +5,7 @@ interface
 uses Imports;
 implementation
 
+{ Set up the HyperDisk multiplex request and save its function number. }
 procedure RunHyperDsk; near; assembler;
 
   asm

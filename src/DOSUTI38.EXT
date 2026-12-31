@@ -2,19 +2,19 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var BitCArea17: byte;
-var BitCArea18: word;
-var BitCArea: word;
-var BitCArea2: word;
-var BitCArea3: word;
-var BitCArea4: word;
-var ErrTArea2: word;
-var BitCArea16: byte;
-var BitCArea5: word;
-var ExecArea23: word;
-var BitCArea6: word;
-var ErrTArea3: word;
-var BitCArea9: pointer;
-var BitCArea12: pointer;
+var BitCArea17: byte;  { imported byte in DOSUTI38 }
+var BitCArea18: word;  { imported word in DOSUTI38 }
+var BitCArea: word;  { imported word in DOSUTI38 }
+var BitCArea2: word;  { imported word in DOSUTI38 }
+var BitCArea3: word;  { imported word in DOSUTI38 }
+var BitCArea4: word;  { imported word in DOSUTI38 }
+var ErrTArea2: word;  { imported word in DOSUTI38 }
+var BitCArea16: byte;  { imported byte in DOSUTI38 }
+var BitCArea5: word;  { imported word in DOSUTI38 }
+var ExecArea23: word;  { imported word in DOSUTI38 }
+var BitCArea6: word;  { imported word in DOSUTI38 }
+var ErrTArea3: word;  { imported word in DOSUTI38 }
+var BitCArea9: pointer;  { imported pointer in DOSUTI38 }
+var BitCArea12: pointer;  { imported pointer in DOSUTI38 }
 implementation
 end.

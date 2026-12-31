@@ -7,7 +7,7 @@ type
   TByteArray44 = array[0..43] of byte;
   TByteArray128 = array[0..127] of byte;
   TFields = file;
-  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields2 member f }
   TByteArray2 = array[0..1] of byte;
   TByteArray10 = array[0..9] of byte;
   TByteArray129 = array[0..128] of byte;
@@ -16,21 +16,26 @@ type
   TByteArray1 = array[0..0] of byte;
   TByteArray80 = array[0..79] of byte;
   TByteArray1024 = array[0..1023] of byte;
-var DosStatus: integer;
+var DosStatus: integer;  { imported integer in FAXTABL }
 procedure FindFirst(const Arg: string; Arg2: word; var Arg3);
 procedure Intr(Arg2: byte; var Arg3);
 function StripBackslash(Path: string): string;
 function ExpandEnv(S: string): string;
 function AddBackslash(Path: string): string;
 implementation
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg: string; Arg2: word; var Arg3);
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg2: byte; var Arg3);
 begin end;
+{ Link stub for StripBackslash; the defining unit supplies the code. }
 function StripBackslash(Path: string): string;
 begin end;
+{ Link stub for ExpandEnv; the defining unit supplies the code. }
 function ExpandEnv(S: string): string;
 begin end;
+{ Link stub for AddBackslash; the defining unit supplies the code. }
 function AddBackslash(Path: string): string;
 begin end;
 end.

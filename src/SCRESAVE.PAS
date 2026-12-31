@@ -8,6 +8,7 @@ procedure UpdateScreSave(Arg2: word);
 function ScreSaveGetScreSave: word;
 implementation
 
+{ Return UpdateOpCrt or (ScreArea2>0). }
 function GetScreSave: boolean;
 
 begin
@@ -15,6 +16,7 @@ begin
 end;
 
 
+{ Update ScreArea2View. }
 procedure UpdateScreSave(Arg2: word);
 
 begin
@@ -25,10 +27,11 @@ begin
 end;
 
 
+{ Update Temp2.f, ScreArea and call Intr. }
 function ScreSaveGetScreSave: word;
 var
   Num: word;
-  Temp: TStr19;
+  Temp: TStr19;  { temp }
   Temp2: TFields absolute Temp;
   Value: byte absolute Temp;
 

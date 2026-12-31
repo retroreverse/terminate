@@ -6,35 +6,35 @@ type
   TStr10 = string[10];
   TByteArray1 = array[0..0] of byte;
   TStr6 = string[6];
-  TFields = record Filler: array[0..1] of byte; f: string end;
+  TFields = record Filler: array[0..1] of byte; f: string end;  { view starts at +0x02, TFields member f }
   PFields = ^TFields;
-  TFields2 = record Filler: array[0..32] of byte; f: string end;
+  TFields2 = record Filler: array[0..32] of byte; f: string end;  { view starts at +0x21, TFields2 member f }
   PFields2 = ^TFields2;
   TByteArray12 = array[0..11] of byte;
   TStr20 = string[20];
-  TFields3 = record a: TStr20; z: array[0..34] of byte end;
+  TFields3 = record a: TStr20; z: array[0..34] of byte end;  { TFields3 member a, TFields3 member z }
   TItems = array[0..1] of pointer;
   TStr79 = string[79];
   TItems2 = array[0..1] of TFields3;
-var SetuArea55: byte;
-var SessArea12: boolean;
-var SessArea18: boolean;
-var HostArea9: byte;
-var FidoArea23: byte;
-var SetuArea36: byte;
-var ExtPArea31: byte;
-var SetuArea38: byte;
-var ScrArea9: byte;
-var EngArea20: byte;
-var FileArea20: integer;
-var FidoArea32View: TItems;
-var DialArea21: longint;
-var DialArea6: TStr79;
-var ProtArea44: byte;
-var DgroArea302: byte;
-var ProtArea3: byte;
-var ModeArea5: char;
-var CnstAreaView: TItems2;
+var SetuArea55: byte;  { imported byte in DEVIDIAL }
+var SessArea12: boolean;  { imported boolean in DEVIDIAL }
+var SessArea18: boolean;  { imported boolean in DEVIDIAL }
+var HostArea9: byte;  { imported byte in DEVIDIAL }
+var FidoArea23: byte;  { imported byte in DEVIDIAL }
+var SetuArea36: byte;  { imported byte in DEVIDIAL }
+var ExtPArea31: byte;  { imported byte in DEVIDIAL }
+var SetuArea38: byte;  { imported byte in DEVIDIAL }
+var ScrArea9: byte;  { imported byte in DEVIDIAL }
+var EngArea20: byte;  { imported byte in DEVIDIAL }
+var FileArea20: integer;  { imported integer in DEVIDIAL }
+var FidoArea32View: TItems;  { imported TItems in DEVIDIAL }
+var DialArea21: longint;  { imported longint in DEVIDIAL }
+var DialArea6: TStr79;  { imported TStr79 in DEVIDIAL }
+var ProtArea44: byte;  { imported byte in DEVIDIAL }
+var DgroArea302: byte;  { imported byte in DEVIDIAL }
+var ProtArea3: byte;  { imported byte in DEVIDIAL }
+var ModeArea5: char;  { imported char in DEVIDIAL }
+var CnstAreaView: TItems2;  { imported TItems2 in DEVIDIAL }
 procedure SetWinPick2(Arg: byte);
 procedure RunTermEng3(Arg: string);
 function NumberField(Number: longint; Width: byte): string;
@@ -42,16 +42,22 @@ procedure StartClock(Clock: byte);
 procedure Intr(Arg3: byte; var Arg);
 function PadRight(S: string; Width: byte): string;
 implementation
+{ Link stub for SetWinPick2; the defining unit supplies the code. }
 procedure SetWinPick2(Arg: byte);
 begin end;
+{ Link stub for RunTermEng3; the defining unit supplies the code. }
 procedure RunTermEng3(Arg: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg3: byte; var Arg);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
 end.

@@ -4,52 +4,52 @@ unit Imports;
 interface
 type
   TStr8 = string[8];
-  TFields = record Filler: array[0..221] of byte; f: byte end;
+  TFields = record Filler: array[0..221] of byte; f: byte end;  { view starts at +0xDE, TFields member f }
   PFields = ^TFields;
-  TFields2 = record Filler: array[0..1] of byte; f: string end;
+  TFields2 = record Filler: array[0..1] of byte; f: string end;  { view starts at +0x02, TFields2 member f }
   PFields2 = ^TFields2;
-  TFields3 = record Filler: array[0..32] of byte; f: string end;
+  TFields3 = record Filler: array[0..32] of byte; f: string end;  { view starts at +0x21, TFields3 member f }
   PFields3 = ^TFields3;
   TStr30 = string[30];
-  TFields4 = record Filler: array[0..1] of byte; f: TStr30 end;
+  TFields4 = record Filler: array[0..1] of byte; f: TStr30 end;  { view starts at +0x02, TFields4 member f }
   PFields4 = ^TFields4;
   TStr24 = string[24];
-  TFields5 = record Filler: array[0..32] of byte; f: TStr24 end;
+  TFields5 = record Filler: array[0..32] of byte; f: TStr24 end;  { view starts at +0x21, TFields5 member f }
   PFields5 = ^TFields5;
-  TFields6 = record Filler: array[0..57] of byte; f: byte end;
+  TFields6 = record Filler: array[0..57] of byte; f: byte end;  { view starts at +0x3A, TFields6 member f }
   PFields6 = ^TFields6;
   PWord = ^word;
-  TFields7 = record Filler: array[0..76] of byte; f: char end;
+  TFields7 = record Filler: array[0..76] of byte; f: char end;  { view starts at +0x4D, TFields7 member f }
   PFields7 = ^TFields7;
   TItems = array[0..1] of pointer;
-var FidoArea32View: TItems;
-var UserArea20: shortint;
-var ProtArea15: byte;
-var UserArea19: integer;
-var ScreenRows: char;
-var ProtArea14: char;
-var PbFiArea3: integer;
-var UserArea19View: shortint;
-var PbFiArea3View: shortint;
-var FidoArea16: byte;
-var FidoArea32: pointer;
-var CentreCol: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var UserArea11: char;
-var UserArea10: char;
-var SmarArea3: char;
-var HostArea4: char;
-var PhonArea3: TStr8;
-var HostArea3: char;
-var PhonArea3Value: byte;
-var ModeArea37: char;
-var WinPArea8: byte;
-var EngArea51: word;
-var LastKey: word;
-var FileArea28: char;
-var CallArea15: integer;
+var FidoArea32View: TItems;  { imported TItems in PICKCALL }
+var UserArea20: shortint;  { imported shortint in PICKCALL }
+var ProtArea15: byte;  { imported byte in PICKCALL }
+var UserArea19: integer;  { imported integer in PICKCALL }
+var ScreenRows: char;  { imported char in PICKCALL }
+var ProtArea14: char;  { imported char in PICKCALL }
+var PbFiArea3: integer;  { imported integer in PICKCALL }
+var UserArea19View: shortint;  { imported shortint in PICKCALL }
+var PbFiArea3View: shortint;  { imported shortint in PICKCALL }
+var FidoArea16: byte;  { imported byte in PICKCALL }
+var FidoArea32: pointer;  { imported pointer in PICKCALL }
+var CentreCol: byte;  { imported byte in PICKCALL }
+var UserArea26: char;  { imported char in PICKCALL }
+var UserArea28: char;  { imported char in PICKCALL }
+var UserArea27: char;  { imported char in PICKCALL }
+var UserArea11: char;  { imported char in PICKCALL }
+var UserArea10: char;  { imported char in PICKCALL }
+var SmarArea3: char;  { imported char in PICKCALL }
+var HostArea4: char;  { imported char in PICKCALL }
+var PhonArea3: TStr8;  { imported TStr8 in PICKCALL }
+var HostArea3: char;  { imported char in PICKCALL }
+var PhonArea3Value: byte;  { imported byte in PICKCALL }
+var ModeArea37: char;  { imported char in PICKCALL }
+var WinPArea8: byte;  { imported byte in PICKCALL }
+var EngArea51: word;  { imported word in PICKCALL }
+var LastKey: word;  { imported word in PICKCALL }
+var FileArea28: char;  { imported char in PICKCALL }
+var CallArea15: integer;  { imported integer in PICKCALL }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 function NumberField(Number: longint; Width: byte): string;
 function PadRight(S: string; Width: byte): string;
@@ -60,7 +60,7 @@ procedure WindowsUpdateWindows43(Arg7: char; Arg: char; Arg2: char; Arg3: char; 
 procedure PhoneUISetSize;
 procedure TermKeysUpdateTermKeys19(Arg5: string; Arg4: byte);
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg11: char; Arg6: char; Arg7: char; Arg: byte; Arg2: byte;
-    Arg3: char; Arg4: string);
+    Arg3: char; Arg4: string);  { imported char in PICKCALL, imported string in PICKCALL }
 procedure RunWindows4;
 function RepeatChar(Code: byte; Width: byte): string;
 procedure WriteAt(Col: byte; Row: byte; S: string);
@@ -81,63 +81,92 @@ function TermKeysGetTermKeys22(Arg4: byte): boolean;
 procedure PbFilesClearPbFiles(var Arg4);
 procedure CloseWindow;
 implementation
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg5: byte; Arg4: byte);
 begin end;
+{ Link stub for DispatchWindows; the defining unit supplies the code. }
 procedure DispatchWindows(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg3: byte; Arg5: byte; Arg4: byte);
 begin end;
+{ Link stub for WindowsUpdateWindows43; the defining unit supplies the code. }
 procedure WindowsUpdateWindows43(Arg7: char; Arg: char; Arg2: char; Arg3: char; Arg5: char; Arg4: byte);
 begin end;
+{ Link stub for PhoneUISetSize; the defining unit supplies the code. }
 procedure PhoneUISetSize;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg5: string; Arg4: byte);
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg11: char; Arg6: char; Arg7: char; Arg: byte; Arg2: byte;
     Arg3: char; Arg4: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for PutCellAttr; the defining unit supplies the code. }
 procedure PutCellAttr(Col: byte; Row: byte; Attr: char);
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv16; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv16;
 begin end;
+{ Link stub for GetMouseDrv3; the defining unit supplies the code. }
 function GetMouseDrv3: boolean;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for TermScrUpdateTermScr15; the defining unit supplies the code. }
 procedure TermScrUpdateTermScr15(Arg3: byte; Arg5: byte; Arg4: byte);
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for GetMouseDrv2; the defining unit supplies the code. }
 function GetMouseDrv2: word;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv17; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv17;
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for UserProfUpdateUserProf3; the defining unit supplies the code. }
 procedure UserProfUpdateUserProf3(Arg5: word; Arg4: byte);
 begin end;
+{ Link stub for TermKeysGetTermKeys22; the defining unit supplies the code. }
 function TermKeysGetTermKeys22(Arg4: byte): boolean;
 begin end;
+{ Link stub for PbFilesClearPbFiles; the defining unit supplies the code. }
 procedure PbFilesClearPbFiles(var Arg4);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
 end.

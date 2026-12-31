@@ -4,19 +4,19 @@ unit Imports;
 interface
 type
   PPointer = ^pointer;
-  TFields = record Filler: array[0..257] of byte; f: byte end;
+  TFields = record Filler: array[0..257] of byte; f: byte end;  { view starts at +0x102, TFields member f }
   PFields = ^TFields;
-  TFields2 = record Filler: array[0..259] of byte; f: byte end;
+  TFields2 = record Filler: array[0..259] of byte; f: byte end;  { view starts at +0x104, TFields2 member f }
   PFields2 = ^TFields2;
-  TFields3 = record Filler: array[0..258] of byte; f: byte end;
+  TFields3 = record Filler: array[0..258] of byte; f: byte end;  { view starts at +0x103, TFields3 member f }
   PFields3 = ^TFields3;
-  TFields4 = record Filler: array[0..257] of byte; f: string end;
+  TFields4 = record Filler: array[0..257] of byte; f: string end;  { view starts at +0x102, TFields4 member f }
   PFields4 = ^TFields4;
   TByteArray8 = array[0..7] of byte;
-  TFields5 = record Filler: array[0..256] of byte; f: string end;
+  TFields5 = record Filler: array[0..256] of byte; f: string end;  { view starts at +0x101, TFields5 member f }
   PFields5 = ^TFields5;
   TByteArray9 = array[0..8] of byte;
-  TFields6 = record Filler: array[0..0] of byte; f: byte end;
+  TFields6 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields6 member f }
   TStr50 = string[50];
   TByteArray1 = array[0..0] of byte;
   TStr4 = string[4];
@@ -24,40 +24,40 @@ type
   TByteArray6 = array[0..5] of byte;
   TByteArray2 = array[0..1] of byte;
   TStr20 = string[20];
-  TFields7 = record a: TStr20; z: array[0..34] of byte end;
-  TFields8 = record a: boolean; z: array[0..54] of byte end;
-  TFields9 = record a: byte; z: array[0..54] of byte end;
-  TView = record case byte of 0: (FieldValue: byte) end;
+  TFields7 = record a: TStr20; z: array[0..34] of byte end;  { TFields7 member a, TFields7 member z }
+  TFields8 = record a: boolean; z: array[0..54] of byte end;  { TFields8 member a, TFields8 member z }
+  TFields9 = record a: byte; z: array[0..54] of byte end;  { TFields9 member a, TFields9 member z }
+  TView = record case byte of 0: (FieldValue: byte) end;  { field value }
   PView = ^TView;
-  TFields10 = record Filler: array[0..248] of byte; f: byte end;
+  TFields10 = record Filler: array[0..248] of byte; f: byte end;  { view starts at +0xF9, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler: array[0..253] of byte; f: word end;
+  TFields11 = record Filler: array[0..253] of byte; f: word end;  { view starts at +0xFE, TFields11 member f }
   PFields11 = ^TFields11;
-  TView2 = record case byte of 0: (Filler2: array[0..32] of byte; FieldWord: word) end;
+  TView2 = record case byte of 0: (Filler2: array[0..32] of byte; FieldWord: word) end;  { view starts at +0x21, field word }
   PView2 = ^TView2;
   TByteArray20 = array[0..19] of byte;
   TStr46 = string[46];
-  TFields12 = record a: TStr46; z: array[0..12] of byte end;
+  TFields12 = record a: TStr46; z: array[0..12] of byte end;  { TFields12 member a, TFields12 member z }
   TByteArray44 = array[0..43] of byte;
   TStr79 = string[79];
   TCallBack = procedure(Arg: pointer; Arg2: byte; Arg3: byte);
   TByteArray12 = array[0..11] of byte;
-  TFields13 = record Filler: array[0..236] of byte; f: longint end;
+  TFields13 = record Filler: array[0..236] of byte; f: longint end;  { view starts at +0xED, TFields13 member f }
   PFields13 = ^TFields13;
-  TFields14 = record Filler: array[0..232] of byte; f: longint end;
+  TFields14 = record Filler: array[0..232] of byte; f: longint end;  { view starts at +0xE9, TFields14 member f }
   PFields14 = ^TFields14;
   TByteArray128 = array[0..127] of byte;
   TStr128 = string[128];
   TFields15 = file;
-  TFields16 = record a: byte; z: array[0..58] of byte end;
+  TFields16 = record a: byte; z: array[0..58] of byte end;  { TFields16 member a, TFields16 member z }
   TByteArray80 = array[0..79] of byte;
-  TFields17 = record Filler: array[0..8] of byte; f: longint end;
+  TFields17 = record Filler: array[0..8] of byte; f: longint end;  { view starts at +0x09, TFields17 member f }
   PFields17 = ^TFields17;
   PWord = ^word;
-  TFields18 = record Filler: array[0..1] of byte; f: byte end;
+  TFields18 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields18 member f }
   TCallBack2 = function(Arg: longint): byte;
   TCallBack3 = procedure(Arg: longint; var Arg2);
-  TFields19 = record Filler: array[0..1] of byte; f: TByteArray8 end;
+  TFields19 = record Filler: array[0..1] of byte; f: TByteArray8 end;  { view starts at +0x02, TFields19 member f }
   TByteArray10 = array[0..9] of byte;
   TStr80 = string[80];
   TCharSet = set of 0..255;
@@ -77,158 +77,158 @@ type
   TItems11 = array[0..1] of string[2];
   TItems12 = array[0..1] of string[3];
   TStr10 = string[10];
-var EngArea8: pointer;
-var ExtPArea2: boolean;
-var LastKey: word;
-var ExtPArea6: longint;
-var PbSeArea408: byte;
-var DosStatus: integer;
-var ExtPArea29: byte;
-var CnstArea23View: TItems;
-var SetuArea: TCharSet;
-var SetuArea2: TCharSet;
-var SetuArea87: byte;
-var ExtPArea26: byte;
-var ExtPArea38: byte;
-var StarArea19: TStr79;
-var ZmodArea9: boolean;
-var ExtPArea32: TByteArray8;
-var ModeArea4: boolean;
-var SetuArea84: byte;
-var EngArea24: char;
-var WinPArea18: boolean;
-var DigiArea: TStr4;
-var DgroArea149: word;
-var DgroArea150: byte;
-var DgroArea152: word;
-var DigiArea2: TStr4;
-var DigiArea7: pointer;
-var ExtPArea32Value: byte;
-var UserArea76: char;
-var SetuArea17: char;
-var ExtPArea21: byte;
-var ExtPArea20: byte;
-var ExtPArea13: byte;
-var FidoArea20: byte;
-var FidoArea21: byte;
-var PortResult: word;
-var DgroArea20: word;
-var PbFiArea2: string;
-var ModeArea5: char;
-var ExtPArea8: longint;
-var TransferRate: real;
-var DialArea21: longint;
-var ProtArea40: byte;
-var ExtPArea4: byte;
-var ExtPArea23: byte;
-var ExtPArea3: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var ExtPArea37: byte;
-var ScreenRows: char;
-var ExtPArea5: byte;
-var ScreenCols: char;
-var DialArea4: char;
-var ModeArea2: char;
-var ModeArea3: char;
-var UserArea11: char;
-var UserArea10: char;
-var SmarArea3: char;
-var CfgArea: char;
-var HostArea4: char;
-var HostArea3: char;
-var CallArea17: TStr5;
-var ModeArea37: char;
-var ProtArea3: byte;
-var DgroArea302: byte;
-var ExtPArea30: char;
-var CnstAreaView: TItems2;
-var DialArea6: TStr79;
-var PbSeArea23View: TItems3;
-var CnstArea101View: TItems4;
-var CnstArea102View: TItems4;
-var ExtPArea12: byte;
-var ExtPArea9: word;
-var ExtPArea10: longint;
-var ExtPArea11: longint;
-var ExtPArea: pointer;
-var XferArea: pointer;
-var NodeArea16: longint;
-var ZmodArea4: word;
-var ZmodArea5: longint;
-var SetuArea10: byte;
-var PbSeArea57: word;
-var StdOutput: text;
-var BlockProtocolsView: TItems5;
-var ExtPArea7: longint;
-var ExtPArea33: TByteArray8;
-var ExtPArea33Value: byte;
-var PbSeArea373: byte;
-var TransferStart: longint;
-var CallArea5: longint;
-var ExtPArea15: byte;
-var CnstArea103View: TItems4;
-var ExtPArea18: real;
-var TransferTotal: longint;
-var ExtPArea18Word: word;
-var FidoArea4: byte;
-var HostArea73: byte;
-var HostArea73View: TStr46;
-var HostArea50: TStr45;
-var CnstArea45View: TItems6;
-var IemsArea2: word;
-var ExtPArea16: boolean;
-var ExtPArea39: TCallBack;
-var ZmodArea2: byte;
-var FidoArea23: byte;
-var ExtPArea31: byte;
-var CnstArea104View: TItems4;
-var SwapMode: byte;
-var PbSeArea83: boolean;
-var ExtPArea18Count: longint;
-var ExtPArea19: word;
-var FileArea20: integer;
-var FidoArea16: byte;
-var FidoArea32View: TItems7;
-var FidoArea3: byte;
-var EngArea52: boolean;
-var CnstArea105View: TItems8;
-var ImpoArea12: TFields15;
-var NodeArea8: integer;
-var CnstArea59View: TItems9;
-var CnstArea59View3: TItems10;
-var WeekdayCodesView: TItems11;
-var ArchiveTypesView: TItems12;
-var ImageTypesView: TItems12;
-var MediaTypesView: TItems12;
-var ProtArea33: byte;
-var ProtArea36: byte;
-var ProtArea37: byte;
-var ProtArea35: byte;
-var ExtPArea14: boolean;
-var XferArea3: byte;
-var XferArea3View: TStr80;
-var OtherProtocols: TStr10;
-var ExtPArea24: word;
-var CompArea5: TCallBack2;
-var CompArea4: TCallBack3;
-var ExtPArea27: char;
-var FaxArea12: char;
-var ExtPArea28: byte;
-var OpCrArea12: byte;
-var ExtPArea34: byte;
-var ModeArea9: char;
-var ExtPArea35: byte;
-var ModeArea7: byte;
-var ExtPArea36: char;
-var ModeArea8: char;
-var DgroArea129: byte;
-var ProtArea32: byte;
-var DgroArea128: byte;
-var ProtArea34: byte;
-var FidoArea22: word;
-var ProtArea41: byte;
+var EngArea8: pointer;  { imported pointer in EXTPROTO }
+var ExtPArea2: boolean;  { imported boolean in EXTPROTO }
+var LastKey: word;  { imported word in EXTPROTO }
+var ExtPArea6: longint;  { imported longint in EXTPROTO }
+var PbSeArea408: byte;  { imported byte in EXTPROTO }
+var DosStatus: integer;  { imported integer in EXTPROTO }
+var ExtPArea29: byte;  { imported byte in EXTPROTO }
+var CnstArea23View: TItems;  { imported TItems in EXTPROTO }
+var SetuArea: TCharSet;  { imported TCharSet in EXTPROTO }
+var SetuArea2: TCharSet;  { imported TCharSet in EXTPROTO }
+var SetuArea87: byte;  { imported byte in EXTPROTO }
+var ExtPArea26: byte;  { imported byte in EXTPROTO }
+var ExtPArea38: byte;  { imported byte in EXTPROTO }
+var StarArea19: TStr79;  { imported TStr79 in EXTPROTO }
+var ZmodArea9: boolean;  { imported boolean in EXTPROTO }
+var ExtPArea32: TByteArray8;  { imported TByteArray8 in EXTPROTO }
+var ModeArea4: boolean;  { imported boolean in EXTPROTO }
+var SetuArea84: byte;  { imported byte in EXTPROTO }
+var EngArea24: char;  { imported char in EXTPROTO }
+var WinPArea18: boolean;  { imported boolean in EXTPROTO }
+var DigiArea: TStr4;  { imported TStr4 in EXTPROTO }
+var DgroArea149: word;  { imported word in EXTPROTO }
+var DgroArea150: byte;  { imported byte in EXTPROTO }
+var DgroArea152: word;  { imported word in EXTPROTO }
+var DigiArea2: TStr4;  { imported TStr4 in EXTPROTO }
+var DigiArea7: pointer;  { imported pointer in EXTPROTO }
+var ExtPArea32Value: byte;  { imported byte in EXTPROTO }
+var UserArea76: char;  { imported char in EXTPROTO }
+var SetuArea17: char;  { imported char in EXTPROTO }
+var ExtPArea21: byte;  { imported byte in EXTPROTO }
+var ExtPArea20: byte;  { imported byte in EXTPROTO }
+var ExtPArea13: byte;  { imported byte in EXTPROTO }
+var FidoArea20: byte;  { imported byte in EXTPROTO }
+var FidoArea21: byte;  { imported byte in EXTPROTO }
+var PortResult: word;  { imported word in EXTPROTO }
+var DgroArea20: word;  { imported word in EXTPROTO }
+var PbFiArea2: string;  { imported string in EXTPROTO }
+var ModeArea5: char;  { imported char in EXTPROTO }
+var ExtPArea8: longint;  { imported longint in EXTPROTO }
+var TransferRate: real;  { imported real in EXTPROTO }
+var DialArea21: longint;  { imported longint in EXTPROTO }
+var ProtArea40: byte;  { imported byte in EXTPROTO }
+var ExtPArea4: byte;  { imported byte in EXTPROTO }
+var ExtPArea23: byte;  { imported byte in EXTPROTO }
+var ExtPArea3: byte;  { imported byte in EXTPROTO }
+var UserArea26: char;  { imported char in EXTPROTO }
+var UserArea28: char;  { imported char in EXTPROTO }
+var UserArea27: char;  { imported char in EXTPROTO }
+var ExtPArea37: byte;  { imported byte in EXTPROTO }
+var ScreenRows: char;  { imported char in EXTPROTO }
+var ExtPArea5: byte;  { imported byte in EXTPROTO }
+var ScreenCols: char;  { imported char in EXTPROTO }
+var DialArea4: char;  { imported char in EXTPROTO }
+var ModeArea2: char;  { imported char in EXTPROTO }
+var ModeArea3: char;  { imported char in EXTPROTO }
+var UserArea11: char;  { imported char in EXTPROTO }
+var UserArea10: char;  { imported char in EXTPROTO }
+var SmarArea3: char;  { imported char in EXTPROTO }
+var CfgArea: char;  { imported char in EXTPROTO }
+var HostArea4: char;  { imported char in EXTPROTO }
+var HostArea3: char;  { imported char in EXTPROTO }
+var CallArea17: TStr5;  { imported TStr5 in EXTPROTO }
+var ModeArea37: char;  { imported char in EXTPROTO }
+var ProtArea3: byte;  { imported byte in EXTPROTO }
+var DgroArea302: byte;  { imported byte in EXTPROTO }
+var ExtPArea30: char;  { imported char in EXTPROTO }
+var CnstAreaView: TItems2;  { imported TItems2 in EXTPROTO }
+var DialArea6: TStr79;  { imported TStr79 in EXTPROTO }
+var PbSeArea23View: TItems3;  { imported TItems3 in EXTPROTO }
+var CnstArea101View: TItems4;  { imported TItems4 in EXTPROTO }
+var CnstArea102View: TItems4;  { imported TItems4 in EXTPROTO }
+var ExtPArea12: byte;  { imported byte in EXTPROTO }
+var ExtPArea9: word;  { imported word in EXTPROTO }
+var ExtPArea10: longint;  { imported longint in EXTPROTO }
+var ExtPArea11: longint;  { imported longint in EXTPROTO }
+var ExtPArea: pointer;  { imported pointer in EXTPROTO }
+var XferArea: pointer;  { imported pointer in EXTPROTO }
+var NodeArea16: longint;  { imported longint in EXTPROTO }
+var ZmodArea4: word;  { imported word in EXTPROTO }
+var ZmodArea5: longint;  { imported longint in EXTPROTO }
+var SetuArea10: byte;  { imported byte in EXTPROTO }
+var PbSeArea57: word;  { imported word in EXTPROTO }
+var StdOutput: text;  { imported text in EXTPROTO }
+var BlockProtocolsView: TItems5;  { imported TItems5 in EXTPROTO }
+var ExtPArea7: longint;  { imported longint in EXTPROTO }
+var ExtPArea33: TByteArray8;  { imported TByteArray8 in EXTPROTO }
+var ExtPArea33Value: byte;  { imported byte in EXTPROTO }
+var PbSeArea373: byte;  { imported byte in EXTPROTO }
+var TransferStart: longint;  { imported longint in EXTPROTO }
+var CallArea5: longint;  { imported longint in EXTPROTO }
+var ExtPArea15: byte;  { imported byte in EXTPROTO }
+var CnstArea103View: TItems4;  { imported TItems4 in EXTPROTO }
+var ExtPArea18: real;  { imported real in EXTPROTO }
+var TransferTotal: longint;  { imported longint in EXTPROTO }
+var ExtPArea18Word: word;  { imported word in EXTPROTO }
+var FidoArea4: byte;  { imported byte in EXTPROTO }
+var HostArea73: byte;  { imported byte in EXTPROTO }
+var HostArea73View: TStr46;  { imported TStr46 in EXTPROTO }
+var HostArea50: TStr45;  { imported TStr45 in EXTPROTO }
+var CnstArea45View: TItems6;  { imported TItems6 in EXTPROTO }
+var IemsArea2: word;  { imported word in EXTPROTO }
+var ExtPArea16: boolean;  { imported boolean in EXTPROTO }
+var ExtPArea39: TCallBack;  { imported callback for EXTPROTO }
+var ZmodArea2: byte;  { imported byte in EXTPROTO }
+var FidoArea23: byte;  { imported byte in EXTPROTO }
+var ExtPArea31: byte;  { imported byte in EXTPROTO }
+var CnstArea104View: TItems4;  { imported TItems4 in EXTPROTO }
+var SwapMode: byte;  { imported byte in EXTPROTO }
+var PbSeArea83: boolean;  { imported boolean in EXTPROTO }
+var ExtPArea18Count: longint;  { imported longint in EXTPROTO }
+var ExtPArea19: word;  { imported word in EXTPROTO }
+var FileArea20: integer;  { imported integer in EXTPROTO }
+var FidoArea16: byte;  { imported byte in EXTPROTO }
+var FidoArea32View: TItems7;  { imported TItems7 in EXTPROTO }
+var FidoArea3: byte;  { imported byte in EXTPROTO }
+var EngArea52: boolean;  { imported boolean in EXTPROTO }
+var CnstArea105View: TItems8;  { imported TItems8 in EXTPROTO }
+var ImpoArea12: TFields15;  { imported TFields15 in EXTPROTO }
+var NodeArea8: integer;  { imported integer in EXTPROTO }
+var CnstArea59View: TItems9;  { imported TItems9 in EXTPROTO }
+var CnstArea59View3: TItems10;  { imported TItems10 in EXTPROTO }
+var WeekdayCodesView: TItems11;  { imported TItems11 in EXTPROTO }
+var ArchiveTypesView: TItems12;  { imported TItems12 in EXTPROTO }
+var ImageTypesView: TItems12;  { imported TItems12 in EXTPROTO }
+var MediaTypesView: TItems12;  { imported TItems12 in EXTPROTO }
+var ProtArea33: byte;  { imported byte in EXTPROTO }
+var ProtArea36: byte;  { imported byte in EXTPROTO }
+var ProtArea37: byte;  { imported byte in EXTPROTO }
+var ProtArea35: byte;  { imported byte in EXTPROTO }
+var ExtPArea14: boolean;  { imported boolean in EXTPROTO }
+var XferArea3: byte;  { imported byte in EXTPROTO }
+var XferArea3View: TStr80;  { imported TStr80 in EXTPROTO }
+var OtherProtocols: TStr10;  { imported TStr10 in EXTPROTO }
+var ExtPArea24: word;  { imported word in EXTPROTO }
+var CompArea5: TCallBack2;  { imported callback for EXTPROTO }
+var CompArea4: TCallBack3;  { imported callback for EXTPROTO }
+var ExtPArea27: char;  { imported char in EXTPROTO }
+var FaxArea12: char;  { imported char in EXTPROTO }
+var ExtPArea28: byte;  { imported byte in EXTPROTO }
+var OpCrArea12: byte;  { imported byte in EXTPROTO }
+var ExtPArea34: byte;  { imported byte in EXTPROTO }
+var ModeArea9: char;  { imported char in EXTPROTO }
+var ExtPArea35: byte;  { imported byte in EXTPROTO }
+var ModeArea7: byte;  { imported byte in EXTPROTO }
+var ExtPArea36: char;  { imported char in EXTPROTO }
+var ModeArea8: char;  { imported char in EXTPROTO }
+var DgroArea129: byte;  { imported byte in EXTPROTO }
+var ProtArea32: byte;  { imported byte in EXTPROTO }
+var DgroArea128: byte;  { imported byte in EXTPROTO }
+var ProtArea34: byte;  { imported byte in EXTPROTO }
+var FidoArea22: word;  { imported word in EXTPROTO }
+var ProtArea41: byte;  { imported byte in EXTPROTO }
 function GetApCom3(Arg4: longint): boolean;
 procedure WinPickUpdateWinPick17;
 procedure TermKeysUpdateTermKeys18(Arg4: string);
@@ -266,7 +266,7 @@ procedure Intr(Arg6: byte; var Arg4);
 function GetInitialFilePos(Arg4: pointer): longint;
 procedure ApAbsPclUpdateApAbsPcl20(Arg6: pointer; Arg4: longint);
 procedure OpenWindow(Arg10: byte; Arg11: byte; Arg12: char; Arg13: char; Arg14: char; Arg8: char; Arg9: byte; Arg5: byte;
-    Arg6: char; Arg4: string);
+    Arg6: char; Arg4: string);  { imported char in EXTPROTO, imported string in EXTPROTO }
 function GetProtocol(Arg4: pointer): byte;
 function YesNo(Enabled: boolean): string;
 procedure UpdateDeviDial(Arg4: shortint);
@@ -383,309 +383,461 @@ procedure XferWinUpdateError2;
 procedure SetDTR(Arg7: pointer; Arg4: byte);
 procedure SetRTS(Arg7: pointer; Arg4: boolean);
 implementation
+{ Link stub for GetApCom3; the defining unit supplies the code. }
 function GetApCom3(Arg4: longint): boolean;
 begin end;
+{ Link stub for WinPickUpdateWinPick17; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick17;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys18; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys18(Arg4: string);
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for WinPickUpdateWinPick18; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick18;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for ReportDialogsCarrier2; the defining unit supplies the code. }
 procedure ReportDialogsCarrier2(Arg4: byte);
 begin end;
+{ Link stub for FaxTablGetFaxTabl5; the defining unit supplies the code. }
 function FaxTablGetFaxTabl5(Arg4: byte): longint;
 begin end;
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg5: string; Arg6: word; var Arg4);
 begin end;
+{ Link stub for AddBackslash; the defining unit supplies the code. }
 function AddBackslash(Path: string): string;
 begin end;
+{ Link stub for TermKeysUpdateTransfer; the defining unit supplies the code. }
 procedure TermKeysUpdateTransfer(Arg4: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys20; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys20(Arg6: string; Arg7: word; Arg4: byte);
 begin end;
+{ Link stub for TermKeysGetTermKeys30; the defining unit supplies the code. }
 function TermKeysGetTermKeys30(var Arg8; Arg5: TStr80; Arg6: byte; Arg4: TCharSet): word;
 begin end;
+{ Link stub for TrimChars; the defining unit supplies the code. }
 function TrimChars(Arg6: string; Arg4: TCharSet): string;
 begin end;
+{ Link stub for TermScrFindDirectory; the defining unit supplies the code. }
 function TermScrFindDirectory(Arg4: TStr128): boolean;
 begin end;
+{ Link stub for SetDestinationDirectory; the defining unit supplies the code. }
 procedure SetDestinationDirectory(Arg6: pointer; Arg4: TStr67);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for StrUtilGetStrUtil50; the defining unit supplies the code. }
 function StrUtilGetStrUtil50(Arg7: string; Arg4: byte): string;
 begin end;
+{ Link stub for TimerExpired; the defining unit supplies the code. }
 function TimerExpired(Timer: TByteArray8): boolean;
 begin end;
+{ Link stub for GetApAbsPcl; the defining unit supplies the code. }
 function GetApAbsPcl(Arg4: pointer): longint;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for NewTimer; the defining unit supplies the code. }
 procedure NewTimer(var Timer; Ticks: longint);
 begin end;
+{ Link stub for TermEngGetTermEng11; the defining unit supplies the code. }
 function TermEngGetTermEng11(var Arg6; var Arg4): boolean;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for RunApMisc; the defining unit supplies the code. }
 function RunApMisc(Arg4: word): string;
 begin end;
+{ Link stub for ApTimerUpdateApTimer2; the defining unit supplies the code. }
 procedure ApTimerUpdateApTimer2(Arg4: word);
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg6: byte; var Arg4);
 begin end;
+{ Link stub for GetInitialFilePos; the defining unit supplies the code. }
 function GetInitialFilePos(Arg4: pointer): longint;
 begin end;
+{ Link stub for ApAbsPclUpdateApAbsPcl20; the defining unit supplies the code. }
 procedure ApAbsPclUpdateApAbsPcl20(Arg6: pointer; Arg4: longint);
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg10: byte; Arg11: byte; Arg12: char; Arg13: char; Arg14: char; Arg8: char; Arg9: byte; Arg5: byte;
     Arg6: char; Arg4: string);
 begin end;
+{ Link stub for GetProtocol; the defining unit supplies the code. }
 function GetProtocol(Arg4: pointer): byte;
 begin end;
+{ Link stub for YesNo; the defining unit supplies the code. }
 function YesNo(Enabled: boolean): string;
 begin end;
+{ Link stub for UpdateDeviDial; the defining unit supplies the code. }
 procedure UpdateDeviDial(Arg4: shortint);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for UpdateOpCrt9; the defining unit supplies the code. }
 procedure UpdateOpCrt9(Arg5: byte; Arg6: byte; Arg7: byte; Arg4: byte);
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg9: byte; Arg5: byte; Arg6: byte; Arg7: byte; Arg4: byte);
 begin end;
+{ Link stub for PutCellChar; the defining unit supplies the code. }
 procedure PutCellChar(Col: byte; Row: byte; Ch: char);
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for StrUtilCopyData; the defining unit supplies the code. }
 function StrUtilCopyData(Arg7: string; Arg4: byte): string;
 begin end;
+{ Link stub for PutCellAttr; the defining unit supplies the code. }
 procedure PutCellAttr(Col: byte; Row: byte; Attr: char);
 begin end;
+{ Link stub for GetApCom; the defining unit supplies the code. }
 function GetApCom(Arg4: longint): byte;
 begin end;
+{ Link stub for GetApCom2; the defining unit supplies the code. }
 function GetApCom2(Arg4: longint): byte;
 begin end;
+{ Link stub for StrUtilCopyText3; the defining unit supplies the code. }
 function StrUtilCopyText3(Arg7: longint; Arg4: byte): string;
 begin end;
+{ Link stub for SupportsBatch; the defining unit supplies the code. }
 function SupportsBatch(Arg4: pointer): boolean;
 begin end;
+{ Link stub for SetFileList; the defining unit supplies the code. }
 procedure SetFileList(Arg6: pointer; Arg4: longint);
 begin end;
+{ Link stub for SetNextFileFunc; the defining unit supplies the code. }
 procedure SetNextFileFunc(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for ApAbsPclSetStatus4; the defining unit supplies the code. }
 function ApAbsPclSetStatus4(Arg6: pointer; var Arg4): boolean;
 begin end;
+{ Link stub for GetFileSize; the defining unit supplies the code. }
 function GetFileSize(Arg4: pointer): longint;
 begin end;
+{ Link stub for GetBlockSize; the defining unit supplies the code. }
 function GetBlockSize(Arg4: pointer): word;
 begin end;
+{ Link stub for GetBytesRemaining; the defining unit supplies the code. }
 function GetBytesRemaining(Arg4: pointer): longint;
 begin end;
+{ Link stub for GetElapsedTics; the defining unit supplies the code. }
 function GetElapsedTics(Arg4: pointer): longint;
 begin end;
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg4: string): string;
 begin end;
+{ Link stub for GetFilename; the defining unit supplies the code. }
 function GetFilename(Arg4: pointer): TStr79;
 begin end;
+{ Link stub for GetTotalErrors; the defining unit supplies the code. }
 function GetTotalErrors(Arg4: pointer): word;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg7: byte; Arg4: byte);
 begin end;
+{ Link stub for GetBlockNum; the defining unit supplies the code. }
 function GetBlockNum(Arg4: pointer): word;
 begin end;
+{ Link stub for GetCheckType; the defining unit supplies the code. }
 function GetCheckType(Arg4: pointer): byte;
 begin end;
+{ Link stub for FormatStrUtil; the defining unit supplies the code. }
 function FormatStrUtil(Arg4: pointer): string;
 begin end;
+{ Link stub for StrUtilDeleteText4; the defining unit supplies the code. }
 function StrUtilDeleteText4(Arg4: longint): string;
 begin end;
+{ Link stub for TermEngGetTermEng10; the defining unit supplies the code. }
 function TermEngGetTermEng10(Arg4: pointer): longint;
 begin end;
+{ Link stub for ApAbsPclGetApAbsPcl7; the defining unit supplies the code. }
 function ApAbsPclGetApAbsPcl7(Arg6: pointer; Arg4: pointer): longint;
 begin end;
+{ Link stub for Tics2Secs; the defining unit supplies the code. }
 function Tics2Secs(Ticks: longint): longint;
 begin end;
+{ Link stub for TimeMenuFmt2; the defining unit supplies the code. }
 function TimeMenuFmt2(Arg4: longint): string;
 begin end;
+{ Link stub for FormatReal; the defining unit supplies the code. }
 function FormatReal(Arg5: longint; Arg6: word; Arg7: byte; Arg4: byte): string;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg4: string): string;
 begin end;
+{ Link stub for GetPathname; the defining unit supplies the code. }
 function GetPathname(Arg4: pointer): TStr79;
 begin end;
+{ Link stub for SetApAbsPcl5; the defining unit supplies the code. }
 procedure SetApAbsPcl5(Arg6: pointer; Arg4: TStr79);
 begin end;
+{ Link stub for FaxTablGetFaxTabl6; the defining unit supplies the code. }
 function FaxTablGetFaxTabl6(Arg4: TStr79): boolean;
 begin end;
+{ Link stub for GetWinPick10; the defining unit supplies the code. }
 function GetWinPick10(Arg4: word): word;
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for ShowCdPlayerTime; the defining unit supplies the code. }
 procedure ShowCdPlayerTime;
 begin end;
+{ Link stub for ModemEdUpdateDownload2; the defining unit supplies the code. }
 procedure ModemEdUpdateDownload2(var Arg4);
 begin end;
+{ Link stub for ModemEdGetModemEd2; the defining unit supplies the code. }
 function ModemEdGetModemEd2(Arg4: byte): string;
 begin end;
+{ Link stub for ShowDialogs; the defining unit supplies the code. }
 function ShowDialogs(Arg14: TStr80; Arg9: TStr80; Arg6: TStr80; Arg7: byte; Arg4: byte): byte;
 begin end;
+{ Link stub for TermKeysUpdateDirectory; the defining unit supplies the code. }
 procedure TermKeysUpdateDirectory(Arg7: string; Arg4: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg7: string; Arg4: byte);
 begin end;
+{ Link stub for UpdateOpCrt10; the defining unit supplies the code. }
 procedure UpdateOpCrt10;
 begin end;
+{ Link stub for UpdateOpCrt12; the defining unit supplies the code. }
 procedure UpdateOpCrt12(Arg4: word);
 begin end;
+{ Link stub for UpdateOpCrt13; the defining unit supplies the code. }
 procedure UpdateOpCrt13;
 begin end;
+{ Link stub for FaxTablGetFaxTabl2; the defining unit supplies the code. }
 function FaxTablGetFaxTabl2(Arg4: TStr128): TStr128;
 begin end;
+{ Link stub for RunTermEng3; the defining unit supplies the code. }
 procedure RunTermEng3(Arg4: string);
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for RunStrUtil2; the defining unit supplies the code. }
 function RunStrUtil2(Arg6: string; Arg4: string): boolean;
 begin end;
+{ Link stub for FaxTablSetReset; the defining unit supplies the code. }
 function FaxTablSetReset(Arg4: TStr128): longint;
 begin end;
+{ Link stub for GetFTime; the defining unit supplies the code. }
 procedure GetFTime(var Arg6; var Arg4);
 begin end;
+{ Link stub for ApAbsPclUnpackDate; the defining unit supplies the code. }
 function ApAbsPclUnpackDate(Arg4: longint): longint;
 begin end;
+{ Link stub for ApAbsPclAssignFile2; the defining unit supplies the code. }
 function ApAbsPclAssignFile2(var Arg4): boolean;
 begin end;
+{ Link stub for ProtocolInProgress; the defining unit supplies the code. }
 function ProtocolInProgress(Arg4: pointer): boolean;
 begin end;
+{ Link stub for SetLogFileProc; the defining unit supplies the code. }
 procedure SetLogFileProc(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetShowStatusProc; the defining unit supplies the code. }
 procedure SetShowStatusProc(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetBackgroundProc; the defining unit supplies the code. }
 procedure SetBackgroundProc(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for ApAbsPclUpdateApAbsPcl19; the defining unit supplies the code. }
 procedure ApAbsPclUpdateApAbsPcl19(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo8; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo8(Arg4: string): string;
 begin end;
+{ Link stub for SetFileMask; the defining unit supplies the code. }
 procedure SetFileMask(Arg6: pointer; Arg4: TStr79);
 begin end;
+{ Link stub for InitZmodem; the defining unit supplies the code. }
 procedure InitZmodem(var Arg6; Arg4: longint);
 begin end;
+{ Link stub for SetApZmodem2; the defining unit supplies the code. }
 procedure SetApZmodem2(Arg7: pointer; Arg4: shortint);
 begin end;
+{ Link stub for SetHandshakeWait; the defining unit supplies the code. }
 procedure SetHandshakeWait(Arg6: pointer; Arg7: word; Arg4: word);
 begin end;
+{ Link stub for Secs2Tics; the defining unit supplies the code. }
 function Secs2Tics(Seconds: longint): longint;
 begin end;
+{ Link stub for SetFileMgmtOptions; the defining unit supplies the code. }
 procedure SetFileMgmtOptions(Arg5: pointer; Arg6: byte; Arg7: byte; Arg4: byte);
 begin end;
+{ Link stub for SetAcceptFileFunc; the defining unit supplies the code. }
 procedure SetAcceptFileFunc(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for ApZmodemUpdateApZmodem27; the defining unit supplies the code. }
 procedure ApZmodemUpdateApZmodem27(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ApZmodemUpdateApZmodem31; the defining unit supplies the code. }
 procedure ApZmodemUpdateApZmodem31(Arg4: pointer);
 begin end;
+{ Link stub for ApZmodemCheckStatus3; the defining unit supplies the code. }
 procedure ApZmodemCheckStatus3(Arg4: pointer);
 begin end;
+{ Link stub for FreeApZmodem2; the defining unit supplies the code. }
 procedure FreeApZmodem2(var Arg4);
 begin end;
+{ Link stub for UpdateProtHelp; the defining unit supplies the code. }
 procedure UpdateProtHelp(var Arg6; Arg4: longint);
 begin end;
+{ Link stub for ProtHelpUpdateProtHelp3; the defining unit supplies the code. }
 procedure ProtHelpUpdateProtHelp3(Arg6: pointer; Arg7: word; Arg4: word);
 begin end;
+{ Link stub for ProtHelpUpdateProtHelp6; the defining unit supplies the code. }
 procedure ProtHelpUpdateProtHelp6(Arg4: pointer);
 begin end;
+{ Link stub for ProtHelpUpdateProtHelp8; the defining unit supplies the code. }
 procedure ProtHelpUpdateProtHelp8(Arg4: pointer);
 begin end;
+{ Link stub for ProtHelpUpdateProtHelp2; the defining unit supplies the code. }
 procedure ProtHelpUpdateProtHelp2(var Arg4);
 begin end;
+{ Link stub for RunApXmodem; the defining unit supplies the code. }
 procedure RunApXmodem(var Arg9; Arg6: longint; Arg7: boolean; Arg4: boolean);
 begin end;
+{ Link stub for ApXmodemUpdateApXmodem21; the defining unit supplies the code. }
 procedure ApXmodemUpdateApXmodem21(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ApXmodemCheckStatus; the defining unit supplies the code. }
 procedure ApXmodemCheckStatus(Arg4: pointer);
 begin end;
+{ Link stub for ApXmodemCheckStatus2; the defining unit supplies the code. }
 procedure ApXmodemCheckStatus2(Arg4: pointer);
 begin end;
+{ Link stub for FreeApXmodem3; the defining unit supplies the code. }
 procedure FreeApXmodem3(var Arg4);
 begin end;
+{ Link stub for RunApYmodem; the defining unit supplies the code. }
 procedure RunApYmodem(var Arg9; Arg6: longint; Arg7: byte; Arg4: boolean);
 begin end;
+{ Link stub for ApYmodemCheckStatus; the defining unit supplies the code. }
 procedure ApYmodemCheckStatus(Arg4: pointer);
 begin end;
+{ Link stub for ApYmodemCheckStatus2; the defining unit supplies the code. }
 procedure ApYmodemCheckStatus2(Arg4: pointer);
 begin end;
+{ Link stub for FreeApYmodem2; the defining unit supplies the code. }
 procedure FreeApYmodem2(var Arg4);
 begin end;
+{ Link stub for InitKermit; the defining unit supplies the code. }
 procedure InitKermit(var Arg6; Arg4: longint);
 begin end;
+{ Link stub for SetApKermit17; the defining unit supplies the code. }
 procedure SetApKermit17(Arg7: pointer; Arg4: word);
 begin end;
+{ Link stub for ApKermitCheckStatus4; the defining unit supplies the code. }
 procedure ApKermitCheckStatus4(Arg4: pointer);
 begin end;
+{ Link stub for ApKermitCheckStatus3; the defining unit supplies the code. }
 procedure ApKermitCheckStatus3(Arg4: pointer);
 begin end;
+{ Link stub for FreeApKermit3; the defining unit supplies the code. }
 procedure FreeApKermit3(var Arg4);
 begin end;
+{ Link stub for CompBUpdateCompB9; the defining unit supplies the code. }
 procedure CompBUpdateCompB9(var Arg6; Arg4: longint);
 begin end;
+{ Link stub for PortStatus; the defining unit supplies the code. }
 function PortStatus: word;
 begin end;
+{ Link stub for NewTimerSecs; the defining unit supplies the code. }
 procedure NewTimerSecs(var Timer; Seconds: longint);
 begin end;
+{ Link stub for CompBUpdateCompB17; the defining unit supplies the code. }
 procedure CompBUpdateCompB17(Arg4: pointer);
 begin end;
+{ Link stub for CompBUpdateCompB18; the defining unit supplies the code. }
 procedure CompBUpdateCompB18(Arg9: pointer; var Arg6; var Arg4);
 begin end;
+{ Link stub for CompBUpdateCompB21; the defining unit supplies the code. }
 procedure CompBUpdateCompB21(Arg4: pointer);
 begin end;
+{ Link stub for CompBUpdateCompB23; the defining unit supplies the code. }
 procedure CompBUpdateCompB23(Arg4: pointer);
 begin end;
+{ Link stub for CompBUpdateCompB11; the defining unit supplies the code. }
 procedure CompBUpdateCompB11(var Arg4);
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetTermEng; the defining unit supplies the code. }
 procedure SetTermEng(Arg4: byte);
 begin end;
+{ Link stub for GetTermEng5; the defining unit supplies the code. }
 function GetTermEng5(Arg4: byte): byte;
 begin end;
+{ Link stub for ChangeParity; the defining unit supplies the code. }
 procedure ChangeParity(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ChangeDataBits; the defining unit supplies the code. }
 procedure ChangeDataBits(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ChangeStopBits; the defining unit supplies the code. }
 procedure ChangeStopBits(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for ChangeBufferSizes; the defining unit supplies the code. }
 procedure ChangeBufferSizes(Arg6: pointer; Arg7: word; Arg4: word);
 begin end;
+{ Link stub for TermEngClearBuffer; the defining unit supplies the code. }
 procedure TermEngClearBuffer;
 begin end;
+{ Link stub for SetApCom6; the defining unit supplies the code. }
 procedure SetApCom6(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetApCom3; the defining unit supplies the code. }
 procedure SetApCom3(Arg6: pointer; Arg4: pointer);
 begin end;
+{ Link stub for XferWinUpdateError; the defining unit supplies the code. }
 procedure XferWinUpdateError;
 begin end;
+{ Link stub for XferWinUpdateError2; the defining unit supplies the code. }
 procedure XferWinUpdateError2;
 begin end;
+{ Link stub for SetDTR; the defining unit supplies the code. }
 procedure SetDTR(Arg7: pointer; Arg4: byte);
 begin end;
+{ Link stub for SetRTS; the defining unit supplies the code. }
 procedure SetRTS(Arg7: pointer; Arg4: boolean);
 begin end;
 end.

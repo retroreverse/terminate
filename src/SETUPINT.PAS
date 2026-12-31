@@ -6,15 +6,16 @@ uses Imports;
 procedure SetupIntlUpdateSetupIntl15;
 implementation
 
+{ Copy data from ModeArea13 to Temp6. }
 procedure SetupIntlUpdateSetupIntl15;
 var
-  Addr: pointer;
-  Temp: TByteArray256;
+  Addr: pointer;  { addr }
+  Temp: TByteArray256;  { temp }
   Idx: integer;
   Idx2: integer;
-  Letter: char;
-  Temp2: TByteArray1;
-  Temp3: TStr79;
+  Letter: char;  { letter }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr79;  { temp3 }
   Value: byte;
   Value2: byte;
   Value3: byte;
@@ -22,24 +23,26 @@ var
   Value5: byte;
   Value6: byte;
   Value7: byte;
-  Temp4: TByteArray1;
-  Temp5: TStr79;
-  Total: longint;
-  Total2: longint;
-  Temp6: TByteArray26;
-  Temp7: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr79;  { temp5 }
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
+  Temp6: TByteArray26;  { temp6 }
+  Temp7: TByteArray1;  { temp7 }
   Value8: byte;
   Temp8: text absolute Temp;
   Value9: byte absolute Idx2;
 
+  { Fill the buffer at Temp11.f. }
   procedure SetupIntlUpdateSetupIntl10;
   var
-    Temp9: TByteArray26;
-    Temp10: TStr79;
+    Temp9: TByteArray26;  { temp9 }
+    Temp10: TStr79;  { temp10 }
     Temp11: TFields absolute Temp9;
     Temp12: TFields2 absolute Temp9;
     Temp13: TFields3 absolute Temp9;
 
+    { Fill the buffer at Temp11.f. }
     function ClearColor(Arg12: byte): string;
 
     begin
@@ -228,6 +231,7 @@ var
   end;
 
 
+  { Call ColourRect and UpdateOpCrt5. }
   procedure SetupIntlUpdateSetupIntl11;
   var
     Num: integer;
@@ -253,6 +257,7 @@ var
   end;
 
 
+  { Call WriteColourAt. }
   procedure SetupIntlUpdateSetupIntl2(Arg13: word; Arg14: word);
   var
     Value11: byte;
@@ -311,6 +316,7 @@ var
   end;
 
 
+  { Call SetupIntlUpdateSetupIntl2 and WindowsUpdateWindows43. }
   procedure SetupIntlUpdateSetupIntl12(Arg14: byte);
 
   begin
@@ -336,6 +342,7 @@ var
   end;
 
 
+  { Call SetupIntlUpdateSetupIntl2 and SetupIntlUpdateSetupIntl11. }
   procedure SetupIntlUpdateSetupIntl13;
   var
     Num: TByteArray2;
@@ -356,6 +363,7 @@ var
   end;
 
 
+  { Call SetupIntlUpdateSetupIntl2 and SetupIntlUpdateSetupIntl11. }
   procedure SetupIntlUpdateSetupIntl14;
   var
     Num: TByteArray2;
@@ -378,6 +386,7 @@ var
   end;
 
 
+  { Update Idx and call freemem. }
   procedure SetupIntlUpdateSetupIntl6;
   var
     Num: word;
@@ -391,6 +400,7 @@ var
   end;
 
 
+  { Dispatch on Arg14. }
   function GetSetupIntl(Arg14: byte): byte;
 
   begin
@@ -497,6 +507,7 @@ var
   end;
 
 
+  { Call TByteArray2. }
   procedure SetupIntlUpdateSetupIntl7(var Arg13; Arg14: word);
   var
     Value11: byte;
@@ -508,10 +519,11 @@ var
   end;
 
 
+  { Associate a path with Temp8. }
   function SetupIntlSetHelp: boolean;
   var
     Num: TByteArray1;
-    Temp14: string;
+    Temp14: string;  { argument to readln }
     Value13: byte absolute Temp14;
 
   begin
@@ -604,6 +616,7 @@ var
   end;
 
 
+  { Update SetuArea11, SetuArea6, FidoArea18 and call SetupIntlUpdateSetupIntl12. }
   function SetupIntlGetSetupIntl: boolean;
 
   begin
@@ -649,6 +662,7 @@ var
   end;
 
 
+  { Call delete. }
   procedure SetupIntlUpdateSetupIntl8(var Arg13; Arg14: word);
 
   begin
@@ -679,6 +693,7 @@ var
   end;
 
 
+  { Update NodeArea8, LastKey and call TermKeysUpdateTermKeys18. }
   function SetupIntlWriteKey(var Arg15; Arg14: string): boolean;
 
   begin
@@ -696,17 +711,18 @@ var
   end;
 
 
+  { Write "Print help". }
   procedure SetPrint;
   var
     Num: word;
-    Temp14: TByteArray256;
-    Temp15: TByteArray1;
-    Temp16: TStr20;
+    Temp14: TByteArray256;  { argument to SetupIntlWriteKey }
+    Temp15: TByteArray1;  { temp15 }
+    Temp16: TStr20;  { argument to TermKeysGetTermKeys30 }
     Idx3: integer;
     Num2: word;
-    Temp17: string;
+    Temp17: string;  { PString result }
     Value14: byte absolute Num;
-    Temp18: text absolute Temp14;
+    Temp18: text absolute Temp14;  { file used by SetPrint }
 
   begin
     Num := ord(ShowDialogs2('Print help    ', 'Print only page', 'Print help file', 'Exit', 0, 1));
@@ -758,6 +774,7 @@ var
   end;
 
 
+  { Allocate storage for Addr. }
   procedure SetupIntlUpdateFind;
 
   begin

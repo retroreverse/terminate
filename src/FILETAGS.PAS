@@ -10,6 +10,7 @@ procedure FileTagsUpdateFileTags10(Arg3: byte);
 procedure RunFileTags5(Arg3: boolean);
 implementation
 
+{ Update UserArea76, CallArea4, FileArea24Count and call WriteAt. }
 procedure DrawFileTags;
 
 begin
@@ -50,25 +51,28 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure RunFileTags3(Arg3: byte);
 var
-  Temp: TStr21;
+  Temp: TStr21;  { temp }
   Value: byte;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
-  Addr: pointer;
+  Addr: pointer;  { addr }
   Value2: byte absolute Temp;
 
+  { Dispatch on LastKey and call TermKeysUpdateTermKeys18, StartClock. }
   procedure RunFileTags2(Arg14: byte);
   var
     Value3: byte;
     Idx: TByteArray1;
-    Total: longint;
+    Total: longint;  { total }
     Value4: byte;
     Idx2: integer absolute Total;
     Temp3: TFields6 absolute Total;
     Temp4: TFields7 absolute Total;
 
+    { Update UserArea76 and call WriteAt. }
     procedure DrawFileTags2(Arg15: word; Arg16: word);
     var
       ArgView: byte absolute Arg15;
@@ -83,6 +87,7 @@ var
     end;
 
 
+    { Update UserArea76, Idx2, Temp3.f and call DrawFileTags2. }
     procedure ProcessFileTags;
 
     begin
@@ -110,6 +115,7 @@ var
     end;
 
 
+    { Update Idx3, Arg16, Idx4 and call UpperFileTags. }
     procedure RunFileTags(Arg15: integer; Arg16: integer);
     var
       Idx3: integer;
@@ -117,6 +123,7 @@ var
       Idx5: integer;
       Num2: word;
 
+      { Update PbFiArea2, Idx3, Arg16 and call PFields5. }
       procedure UpperFileTags(Arg17: word; Arg18: word);
 
       begin
@@ -149,6 +156,7 @@ var
     end;
 
 
+    { Associate a path with PbFiArea18. }
     procedure FileTagsAllocBufferFiles;
 
     begin
@@ -397,21 +405,22 @@ begin
 end;
 
 
+{ Fill the buffer at Temp6. }
 procedure ShowFileTagsScreen;
 var
-  Temp5: TByteArray1004;
+  Temp5: TByteArray1004;  { temp5 }
   Value5: byte;
   Value6: byte;
   Value7: byte;
-  Temp6: TStr12;
+  Temp6: TStr12;  { argument to fillchar }
   Value8: byte;
-  Temp7: TByteArray1;
+  Temp7: TByteArray1;  { temp7 }
   Idx6: integer;
-  Temp8: TByteArray12;
+  Temp8: TByteArray12;  { temp8 }
   Value9: byte;
-  Temp9: TByteArray1;
+  Temp9: TByteArray1;  { temp9 }
   Value10: byte;
-  Flag: boolean;
+  Flag: boolean;  { boolean for ShowFileTagsScreen }
   Temp10: TItems4 absolute Value9;
   Temp11: TItems5 absolute Idx6;
   Temp12: TFields12 absolute Idx6;
@@ -743,23 +752,25 @@ begin
 end;
 
 
+{ Dispatch on CallArea4 and call SetHelpTopic, FileTagsUpdateFile. }
 procedure FileTagsUpdateFileTags10(Arg3: byte);
 var
-  Temp17: TStr13;
-  Temp18: TByteArray30;
+  Temp17: TStr13;  { temp17 }
+  Temp18: TByteArray30;  { temp18 }
   Value11: byte;
   Value12: byte;
-  Addr2: pointer;
-  Temp19: TByteArray1;
-  Temp20: TStr12;
-  Flag2: boolean;
+  Addr2: pointer;  { addr2 }
+  Temp19: TByteArray1;  { temp19 }
+  Temp20: TStr12;  { temp20 }
+  Flag2: boolean;  { boolean for FileTagsUpdateFileTags10 }
   Value13: byte;
-  Total2: longint;
-  Temp21: TByteArray1;
-  Temp22: TStr4;
-  Temp23: TByteArray1;
-  Temp24: TStr4;
+  Total2: longint;  { total2 }
+  Temp21: TByteArray1;  { temp21 }
+  Temp22: TStr4;  { temp22 }
+  Temp23: TByteArray1;  { temp23 }
+  Temp24: TStr4;  { temp24 }
 
+  { Associate a path with PbFiArea18. }
   procedure FileTagsClearSearch;
 
   begin
@@ -889,6 +900,7 @@ var
   end;
 
 
+  { Dispatch on CallArea4 and call FindFirst, TermKeysUpdateTermKeys19. }
   procedure FileTagsUpdateFile(Arg14: byte);
 
   begin
@@ -989,17 +1001,19 @@ begin
 end;
 
 
+{ Write "File exists, select action". }
 procedure RunFileTags5(Arg3: boolean);
 var
-  Flag3: boolean;
-  Temp25: TByteArray1;
+  Flag3: boolean;  { boolean for RunFileTags5 }
+  Temp25: TByteArray1;  { temp25 }
   Idx7: integer;
   Idx8: integer;
   Value14: byte absolute Idx7;
 
+  { Fill the buffer at Temp26. }
   function ShowFileTagsList(var Arg19: openstring): boolean;
   var
-    Temp26: TByteArray261;
+    Temp26: TByteArray261;  { argument to fillchar }
     Value15: byte;
     Temp27: TItems9 absolute Temp26;
 
@@ -1044,15 +1058,17 @@ var
   end;
 
 
+  { Update Idx, Idx9 and call FileTagsFindFileEntry. }
   procedure FileTagsUpdateFileTags11;
   var
     Idx: integer;
     Idx9: integer;
 
+    { Write "File exists, select action". }
     procedure FileTagsFindFileEntry(var Arg20; var Arg16);
     var
-      Temp28: TByteArray16;
-      Temp29: TByteArray16 absolute Temp28;
+      Temp28: TByteArray16;  { temp28 }
+      Temp29: TByteArray16 absolute Temp28;  { TByteArray16 result }
 
     begin
       Temp29 := TByteArray16(Arg20);

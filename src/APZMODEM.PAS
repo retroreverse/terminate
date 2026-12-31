@@ -44,6 +44,7 @@ function ApZmodemSetStatusFile2(Arg4: pointer): byte;
 procedure ApZmodemUpdateApZmodem31(Arg4: pointer);
 implementation
 
+{ Call ApZmodemSetStatus. }
 procedure InitZmodem(var Arg7; Arg4: longint);
 
 begin
@@ -51,9 +52,10 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue11. }
 procedure ApZmodemSetStatus(var Arg5; Arg6: longint; Arg4: word);
 var
-  Temp: longint;
+  Temp: longint;  { argument to ApAbsPclSetStatus }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -125,6 +127,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3 and FreeApAbsPcl4. }
 procedure FreeApZmodem2(var Arg4);
 
 begin
@@ -137,6 +140,7 @@ begin
 end;
 
 
+{ Update FieldValue21, FieldValue22. }
 procedure SetFileMgmtOptions(Arg5: pointer; Arg7: byte; Arg6: byte; Arg4: byte);
 var
   Value: byte;
@@ -154,6 +158,7 @@ begin
 end;
 
 
+{ Call PFields. }
 procedure ApZmodemUpdateApZmodem27(Arg6: pointer; Arg4: byte);
 
 begin
@@ -161,6 +166,7 @@ begin
 end;
 
 
+{ Update FieldData3, FieldWord9. }
 procedure SetApZmodem2(Arg6: pointer; Arg4: shortint);
 
 begin
@@ -175,6 +181,7 @@ begin
 end;
 
 
+{ Update FieldCount6. }
 procedure UpdateBlockCheck(Arg6: pointer; Arg4: byte);
 
 begin
@@ -190,6 +197,7 @@ begin
 end;
 
 
+{ Call ApZmodemUpdateApZmodem29 and UpdateBlockCheck. }
 procedure SendBlockCheck(Arg4: pointer);
 var
   Value: byte;
@@ -213,6 +221,7 @@ begin
 end;
 
 
+{ Call UpdateBlockCheck and compute the return value. }
 function VerifyBlockCheck(Arg4: pointer): boolean;
 var
   Value2: TByteArray2;
@@ -238,11 +247,12 @@ begin
 end;
 
 
+{ Call FlushOutBuffer and PutString. }
 procedure ApZmodemSetStatus2(Arg4: pointer);
 var
   Num: word;
-  Temp: word;
-  Temp2: TByteArray4;
+  Temp: word;  { OutBuffUsed result }
+  Temp2: TByteArray4;  { temp2 }
 
 begin
   with PView14(PPointer(Arg4)^)^ do begin
@@ -259,6 +269,7 @@ begin
 end;
 
 
+{ Call ApZmodemSetStatus2 and CompArea6. }
 procedure RunApZmodem(Arg4: pointer);
 var
   Num2: TByteArray6;
@@ -271,9 +282,10 @@ begin
 end;
 
 
+{ Call RunApZmodem and compute the return value. }
 function GetApZmodem(Arg4: pointer): boolean;
 var
-  Addr: TByteArray9;
+  Addr: TByteArray9;  { addr }
 
 begin
   if PFields2(PLongint(PPointer(Arg4)^)^)^.f<>0 then begin
@@ -285,6 +297,7 @@ begin
 end;
 
 
+{ Call CompArea4 and ApMiscUpdateApMisc. }
 procedure ApZmodemSetStatus7(Arg7: pointer; var Arg4);
 
 begin
@@ -311,10 +324,11 @@ begin
 end;
 
 
+{ Call UartArea42 and NewTimer. }
 procedure ApZmodemStartTimer(Arg4: pointer);
 var
   Num: word;
-  Addr: TByteArray8;
+  Addr: TByteArray8;  { argument to NewTimer }
   Temp3: TByteArray8 absolute Addr;
 
 begin
@@ -344,6 +358,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure PutCharHex(Arg6: pointer; Arg4: byte);
 
 begin
@@ -354,12 +369,13 @@ begin
 end;
 
 
+{ Update Total, FieldValue29, FieldCount15 and call PutString. }
 procedure ProcessApZmodem(Arg6: pointer; Arg4: byte);
 var
   Num: word;
   Value2: byte;
-  Temp: byte;
-  Total: byte;
+  Temp: byte;  { argument to FaxCArea30 }
+  Total: byte;  { total }
   Temp4: TFields3 absolute Num;
   Value3: byte absolute Num;
 
@@ -394,6 +410,7 @@ begin
 end;
 
 
+{ Update FieldValue31, FieldValue33, FieldValue32 and call CompArea4. }
 procedure ApZmodemSetStatus8(Arg7: pointer; var Arg4);
 
 begin
@@ -461,12 +478,14 @@ begin
 end;
 
 
+{ Update FieldValue36, FieldValue35. }
 procedure RunApZmodem3(Arg7: pointer; var Arg4);
 
+  { Update FieldValue34, FieldValue36, FieldValue35 and call CompArea4. }
   function ApZmodemFindText: byte;
   var
     Value4: byte;
-    Letter: char;
+    Letter: char;  { argument to CompArea4 }
 
   begin
     with PView26(Arg7)^ do begin
@@ -515,6 +534,7 @@ begin
 end;
 
 
+{ Dispatch on FieldData7 and call RunApZmodem3, UpdateBlockCheck. }
 function ApZmodemCheckStatus(Arg4: pointer): boolean;
 var
   Num: byte;
@@ -558,6 +578,7 @@ begin
 end;
 
 
+{ Dispatch on FieldData9 and call ApZmodemSetStatus8, UpdateBlockCheck. }
 function ApZmodemCheckStatus2(Arg6: pointer; Arg4: byte): boolean;
 var
   Num: byte;
@@ -617,6 +638,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue46 and call ApMiscUpdateApMisc, ApZmodemSetStatus7. }
 procedure ApZmodemSetStatus3(Arg4: pointer);
 var
   Value: byte;
@@ -720,6 +742,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue54 and call ApZmodemSetStatus8, UpdateBlockCheck. }
 function ApZmodemSetStatus9(Arg8: pointer; var Arg9; var Arg7; var Arg4): boolean;
 var
   Num: byte;
@@ -799,15 +822,16 @@ begin
 end;
 
 
+{ Update Temp9, Idx, FieldData11 and call FSplit. }
 procedure ApZmodemUpdateApZmodem28(Arg4: pointer);
 var
   Num: word;
-  Temp5: string;
+  Temp5: string;  { TrimZeros result }
   Idx: integer;
   Num3: word;
-  Temp6: TByteArray68;
-  Temp7: TStr8;
-  Temp8: TStr4;
+  Temp6: TByteArray68;  { argument to FSplit }
+  Temp7: TStr8;  { argument to FSplit }
+  Temp8: TStr4;  { argument to FSplit }
   Temp9: TCharArray256 absolute Temp5;
   Value5: byte absolute Temp5;
   Value6: byte absolute Idx;
@@ -927,18 +951,19 @@ begin
 end;
 
 
+{ Associate a path with FieldData12. }
 procedure ApZmodemAssignFile(Arg4: pointer);
 label Branch;
 var
   Num: word;
   Value2: boolean;
   Num4: longint;
-  Temp10: TByteArray4;
-  Total2: longint;
+  Temp10: TByteArray4;  { temp10 }
+  Total2: longint;  { ApAbsPclUnpackDate result }
   Value7: byte;
-  Flag: boolean;
-  Total3: longint;
-  Total4: longint;
+  Flag: boolean;  { boolean for ApZmodemAssignFile }
+  Total3: longint;  { argument to pointer }
+  Total4: longint;  { total4 }
 
 begin
   with PView40(Arg4)^ do begin
@@ -1041,13 +1066,14 @@ Branch:
 end;
 
 
+{ Write a block to FieldData13. }
 procedure ApZmodemWriteBlock(Arg4: pointer);
 var
   Num: word;
-  Temp: word;
+  Temp: word;  { temp }
   Num2: word;
-  Addr: pointer;
-  Temp11: TByteArray4;
+  Addr: pointer;  { ApAbsPclPackDate result }
+  Temp11: TByteArray4;  { temp11 }
 
 begin
   with PView41(PPointer(Arg4)^)^ do begin
@@ -1071,6 +1097,7 @@ begin
 end;
 
 
+{ Update FieldWord23, FieldCount47 and call ApZmodemSetStatus2. }
 procedure ApZmodemSetStatus4(Arg4: pointer);
 var
   Num: TByteArray2;
@@ -1095,6 +1122,7 @@ begin
 end;
 
 
+{ Update FieldValue66, FieldValue68, FieldValue69 and call PFields5. }
 procedure ApZmodemSetStatus5(Arg4: pointer);
 
 begin
@@ -1116,11 +1144,12 @@ begin
 end;
 
 
+{ Write "Request file" and other text. }
 function ApZmodemSetStatusFile(Arg4: pointer): byte;
 label Branch2;
 var
-  Temp: TByteArray3;
-  Total: byte;
+  Temp: TByteArray3;  { temp }
+  Total: byte;  { argument to CompArea4View3 }
   Temp12: TFields3 absolute Temp;
 
 begin
@@ -1659,10 +1688,11 @@ Branch2:
 end;
 
 
+{ Call ApZmodemSetStatus5 and FieldData23. }
 procedure ApZmodemCheckStatus3(Arg4: pointer);
 var
   Value: byte;
-  Total: TByteArray4;
+  Total: TByteArray4;  { total }
 
 begin
   with PView48(PPointer(Arg4)^)^ do begin
@@ -1680,6 +1710,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4 and call FaxCArea30. }
 procedure ApZmodemUpdateApZmodem29(Arg6: pointer; Arg4: byte);
 var
   Value: byte;
@@ -1716,6 +1747,7 @@ begin
 end;
 
 
+{ Update FieldValue97, FieldCount57, FieldValue99 and call FaxCArea30. }
 procedure ProcessApZmodem2(Arg6: pointer; Arg4: byte);
 var
   Num: word;
@@ -1746,6 +1778,7 @@ begin
 end;
 
 
+{ Dispatch on Arg4. }
 function ApZmodemGetApZmodem7(Arg6: pointer; Arg4: char): TStr2;
 var
   Value: byte;
@@ -1784,10 +1817,11 @@ begin
 end;
 
 
+{ Update FieldValue103, FieldCount58, FieldWord36 and call UpdateBlockCheck. }
 procedure ApZmodemCopyData(Arg5: pointer; var Arg6; Arg4: word);
 var
   Num: word;
-  Total: TStr2;
+  Total: TStr2;  { ApZmodemGetApZmodem7 result }
   Temp13: TFields3 absolute Total;
   Value8: byte absolute Total;
 
@@ -1821,6 +1855,7 @@ begin
 end;
 
 
+{ Call ApComUpdateApCom12 and UpdateBlockCheck. }
 procedure SetApZmodem3(Arg4: pointer);
 var
   Num: TByteArray2;
@@ -1847,6 +1882,7 @@ begin
 end;
 
 
+{ Update FieldWord39, FieldFlag2, FieldValue106. }
 procedure ApZmodemUpdateApZmodem30(Arg4: pointer);
 
 begin
@@ -1865,14 +1901,15 @@ begin
 end;
 
 
+{ Update FieldData25, Temp17, Temp19 and call fillchar. }
 procedure ApZmodemClearApZmodem2(Arg4: pointer);
 var
   Num: word;
-  Temp14: TByteArray68;
-  Temp15: TStr8;
-  Temp16: TStr4;
-  Temp17: string;
-  Temp18: TStr100;
+  Temp14: TByteArray68;  { argument to FSplit }
+  Temp15: TStr8;  { argument to FSplit }
+  Temp16: TStr4;  { argument to FSplit }
+  Temp17: string;  { argument to str }
+  Temp18: TStr100;  { argument to str }
   Value9: byte;
   Value10: byte absolute Temp17;
   Temp19: TByteArray256 absolute Temp17;
@@ -1923,6 +1960,7 @@ begin
 end;
 
 
+{ Update FieldValue111, FieldWord42, FieldValue114 and call PFields5. }
 procedure ApZmodemSetStatus6(Arg4: pointer);
 
 begin
@@ -1946,10 +1984,11 @@ begin
 end;
 
 
+{ Write "Skip file" and other text. }
 function ApZmodemSetStatusFile2(Arg4: pointer): byte;
 label Branch3;
 var
-  Total: longint;
+  Total: longint;  { ApAbsPclReadBlock result }
   Num4: word;
 
 begin
@@ -2419,6 +2458,7 @@ Branch3:
 end;
 
 
+{ Update FieldValue137, ZmodArea, FieldValue136 and call ApZmodemSetStatus6. }
 procedure ApZmodemUpdateApZmodem31(Arg4: pointer);
 
 begin

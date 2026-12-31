@@ -45,9 +45,10 @@ procedure CompBUpdateCompB23(Arg5: pointer);
 procedure CompBUpdateCompB24(Arg6: word; Arg5: word);
 implementation
 
+{ Return Temp. }
 function GetCompB(Arg5: longint): string;
 var
-  Temp: string;
+  Temp: string;  { argument to str }
 
 begin
   str(Arg5, Temp);                                                    { Convert the number to text. }
@@ -55,6 +56,7 @@ begin
 end;
 
 
+{ Return (Arg5+1) mod 10. }
 function CompBGetCompB(Arg5: integer): integer;
 
 begin
@@ -62,6 +64,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure UpdateCompB(Arg6: pointer; Arg5: byte);
 
 begin
@@ -74,6 +77,7 @@ begin
 end;
 
 
+{ Set the result to 1 or Arg5+1. }
 function CompBGetCompB2(Arg6: pointer; Arg5: word): word;
 
 begin
@@ -87,8 +91,10 @@ begin
 end;
 
 
+{ Update FieldWord2. }
 procedure CompBUpdateCompB(Arg6: pointer; Arg5: byte);
 
+  { Return CnstArea118View[(Arg11 shr 8 xor Arg10) and 255] xor Arg11 shl 8. }
   function CompBGetCompB3(Arg10: byte; Arg11: word): word;
 
   begin
@@ -116,6 +122,7 @@ begin
 end;
 
 
+{ Call UpdateCompB. }
 procedure CompBUpdateCompB2(Arg6: pointer; Arg5: byte);
 
 begin
@@ -130,6 +137,7 @@ begin
 end;
 
 
+{ Call UpdateCompB. }
 procedure CompBUpdateCompB3(Arg5: pointer);
 
 begin
@@ -140,6 +148,7 @@ begin
 end;
 
 
+{ Call UpdateCompB. }
 procedure CompBUpdateCompB4(Arg5: longint);
 
 begin
@@ -147,6 +156,7 @@ begin
 end;
 
 
+{ Call UpdateCompB and CompBUpdateCompB. }
 procedure CompBUpdateCompB5(Arg6: pointer; Arg5: word);
 var
   Num: integer;
@@ -182,6 +192,7 @@ begin
 end;
 
 
+{ Update FieldIndex2, FieldIndex, FieldWord7 and call CompBUpdateCompB5. }
 procedure CompBUpdateCompB6(Arg4: pointer; Arg6: byte; Arg5: word);
 
 begin
@@ -202,6 +213,7 @@ begin
 end;
 
 
+{ Update FieldCount4, FieldWord10, FieldValue9 and call move. }
 procedure CompBUpdateCompB7(Arg4: pointer; Arg5: string);
 var
   ArgView: TFields absolute Arg5;
@@ -222,6 +234,7 @@ begin
 end;
 
 
+{ Update FieldValue11, FieldValue12 and call CompArea4. }
 procedure CompBUpdateCompB8(Arg4: pointer; var Arg5);
 
 begin
@@ -252,6 +265,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue17 and call NewTimer, CompArea6. }
 function CompBGetCompB4(Arg5: pointer): boolean;
 var
   Num: byte;
@@ -432,10 +446,11 @@ begin
 end;
 
 
+{ Dispatch on FieldValue29 and call NewTimer, CompArea4. }
 function CompBGetCompB5(Arg5: pointer): boolean;
 var
   Value: word;
-  Temp2: byte;
+  Temp2: byte;  { argument to CompArea4 }
   Temp3: word;
 
 begin
@@ -687,6 +702,7 @@ begin
 end;
 
 
+{ Update FieldValue35. }
 function CompBGetCompB6(Arg6: pointer; Arg5: byte): boolean;
 var
   Num: TByteArray1;
@@ -704,9 +720,10 @@ begin
 end;
 
 
+{ Return PortStatus=0. }
 function CompBGetCompB7(Arg5: pointer): boolean;
 var
-  Temp3: TByteArray5;
+  Temp3: TByteArray5;  { temp3 }
 
 begin
   PFields3(Arg5)^.f := 0;
@@ -719,18 +736,19 @@ begin
 end;
 
 
+{ Read a block from FieldData7. }
 procedure CompBSetClose(Arg5: pointer);
 label Branch;
 var
-  Temp4: TStr67;
-  Temp5: TStr8;
-  Temp6: TStr4;
+  Temp4: TStr67;  { argument to FSplit }
+  Temp5: TStr8;  { argument to FSplit }
+  Temp6: TStr4;  { argument to FSplit }
   Num2: word;
   Value2: byte;
-  Temp7: TByteArray8;
+  Temp7: TByteArray8;  { argument to NewTimer }
   Idx: integer;
-  Temp8: TStr79;
-  Total: longint;
+  Temp8: TStr79;  { GetCompB result }
+  Total: longint;  { filesize result }
   Temp9: TByteArray8 absolute Temp7;
   Temp10: TFields absolute Temp8;
   Value3: byte absolute Temp8;
@@ -853,6 +871,7 @@ Branch:
 end;
 
 
+{ Call CompBUpdateCompB10. }
 procedure CompBUpdateCompB9(var Arg4; Arg5: longint);
 
 begin
@@ -860,10 +879,11 @@ begin
 end;
 
 
+{ Dispatch on FieldWord29 and call ApMiscUpdateApMisc, ApAbsPclSetStatus. }
 procedure CompBUpdateCompB10(var Arg9; Arg6: longint; Arg5: word);
 var
   Num: word;
-  Temp3: longint;
+  Temp3: longint;  { argument to ApAbsPclSetStatus }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -917,6 +937,7 @@ begin
 end;
 
 
+{ Call FreeApAbsPcl4 and UpdateSmalHel3. }
 procedure CompBUpdateCompB11(var Arg5);
 var
   Num: word;
@@ -933,6 +954,7 @@ begin
 end;
 
 
+{ Update Temp12, FieldData13. }
 procedure CompBUpdateCompB12(Arg4: pointer; Arg5: TByteArray8);
 var
   Temp12: word;
@@ -964,6 +986,7 @@ begin
 end;
 
 
+{ Update FieldCount24, FieldWord35, FieldWord36. }
 procedure CompBUpdateCompB13(Arg5: pointer);
 
 begin
@@ -984,6 +1007,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue48. }
 procedure ClearCompB(Arg5: pointer);
 
 begin
@@ -1006,6 +1030,7 @@ begin
 end;
 
 
+{ Call PByte and PFields. }
 procedure CompBUpdateCompB14(Arg5: pointer);
 
 begin
@@ -1029,6 +1054,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue69. }
 procedure CompBClearCompB(Arg5: pointer);
 var
   Value6: boolean;
@@ -1101,6 +1127,7 @@ begin
 end;
 
 
+{ Update FieldIndex6, FieldWord47 and call CompBUpdateCompB. }
 procedure CompBUpdateCompB15(Arg5: pointer);
 
 begin
@@ -1115,6 +1142,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue74 and call ResetStatus, ShowFirstStatus. }
 procedure CompBUpdateUser(Arg5: pointer);
 var
   Num: word;
@@ -1188,6 +1216,7 @@ begin
 end;
 
 
+{ Update FieldIndex8, FieldWord49 and call CompBUpdateCompB. }
 procedure CompBUpdateCompB16(Arg5: pointer);
 
 begin
@@ -1202,6 +1231,7 @@ begin
 end;
 
 
+{ Update FieldValue75 and call ClearCompB. }
 procedure CompBUpdateCompB17(Arg5: pointer);
 
 begin
@@ -1215,6 +1245,7 @@ begin
 end;
 
 
+{ Dispatch on Value6 and call PFields13, NewTimer. }
 procedure CompBUpdateCompB18(Arg8: pointer; var Arg4; var Arg5);
 var
   Value6: byte;
@@ -1297,10 +1328,11 @@ begin
 end;
 
 
+{ Call CompArea6 and ApMiscUpdateApMisc. }
 procedure CompBUpdateCompB19(Arg5: pointer);
 var
   Num: word;
-  Temp3: TByteArray4;
+  Temp3: TByteArray4;  { temp3 }
 
 begin
   with PView47(PPointer(Arg5)^)^ do begin
@@ -1313,9 +1345,10 @@ begin
 end;
 
 
+{ Call CompBUpdateCompB19 and compute the return value. }
 function CompBGetCompB8(Arg5: pointer): boolean;
 var
-  Temp12: TByteArray9;
+  Temp12: TByteArray9;  { temp12 }
 
 begin
   if PFields14(PLongint(PPointer(Arg5)^)^)^.f<>0 then begin
@@ -1327,11 +1360,12 @@ begin
 end;
 
 
+{ Associate a path with FieldData24. }
 procedure CompBCloseFile(Arg5: pointer);
 var
-  Temp4: TStr67;
-  Temp5: TStr8;
-  Temp6: TStr4;
+  Temp4: TStr67;  { argument to FSplit }
+  Temp5: TStr8;  { argument to FSplit }
+  Temp6: TStr4;  { argument to FSplit }
   Num2: word;
   Temp13: TFields absolute Temp5;
 
@@ -1370,6 +1404,7 @@ begin
 end;
 
 
+{ Update FieldValue83, FieldWord53, FieldValue84 and call PFields13. }
 procedure CompBUpdateCompB20(Arg5: pointer);
 
 begin
@@ -1387,6 +1422,7 @@ begin
 end;
 
 
+{ Dispatch on FieldWord64 and call ApMiscUpdateApMisc, CompBUpdateCompB7. }
 function CompBReadUser(Arg5: pointer): byte;
 
 begin
@@ -1557,9 +1593,10 @@ begin
 end;
 
 
+{ Call CompBUpdateCompB20 and FieldData33. }
 procedure CompBUpdateCompB21(Arg5: pointer);
 var
-  Temp2: TByteArray4;
+  Temp2: TByteArray4;  { temp2 }
 
 begin
   with PView58(PPointer(Arg5)^)^ do begin
@@ -1575,6 +1612,7 @@ begin
 end;
 
 
+{ Update FieldValue91, FieldValue92, FieldWord69 and call PFields13. }
 procedure CompBUpdateCompB22(Arg5: pointer);
 
 begin
@@ -1591,13 +1629,14 @@ begin
 end;
 
 
+{ Dispatch on FieldWord75 and call ApMiscUpdateApMisc, CompBUpdateCompB7. }
 function CompBGetPacket(Arg5: pointer): byte;
 var
-  Temp14: TStr3;
+  Temp14: TStr3;  { temp14 }
   Num5: word;
   Num6: word;
-  Temp15: string;
-  Total2: longint;
+  Temp15: string;  { argument to val }
+  Total2: longint;  { total2 }
   Value7: byte absolute Temp14;
   Value8: byte absolute Temp15;
 
@@ -1801,10 +1840,11 @@ begin
 end;
 
 
+{ Call CompBUpdateCompB22 and FieldData40. }
 procedure CompBUpdateCompB23(Arg5: pointer);
 var
   Value6: byte;
-  Temp14: TByteArray4;
+  Temp14: TByteArray4;  { temp14 }
 
 begin
   with PView63(PPointer(Arg5)^)^ do begin
@@ -1822,6 +1862,7 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure CompBUpdateCompB24(Arg6: word; Arg5: word);
 
 begin

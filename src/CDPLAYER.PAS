@@ -9,6 +9,7 @@ function DrawCdPlayer2(Arg4: word; Arg3: word; Arg: word; Arg2: word): byte;
 procedure ShowCdPlayerTime;
 implementation
 
+{ Call TermKeysUpdateTermKeys19 and NumFmtCallDos14. }
 procedure ReportCdPlayerDrive(Arg2: byte);
 
 begin
@@ -24,6 +25,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4, UserArea12 and call TermKeysUpdateTermKeys20. }
 procedure DrawCdPlayer;
 
 begin
@@ -83,9 +85,10 @@ begin
 end;
 
 
+{ Update UserArea76, CdPlArea3, Temp and call NumFmtCallDos13. }
 function DrawCdPlayer2(Arg4: word; Arg3: word; Arg: word; Arg2: word): byte;
 var
-  Temp: shortint;
+  Temp: shortint;  { argument to GetNumFmt18 }
 
 begin
   DrawCdPlayer2 := 0;
@@ -140,10 +143,12 @@ begin
 end;
 
 
+{ Dispatch on FileArea19 and call OpenWindow, RunWindows4. }
 procedure ShowCdPlayerTime;
 var
   Value: byte;
 
+  { Dispatch on Value and call NumFmtCallDos17, NumFmtCallDos15. }
   procedure CloseStart;
 
   begin

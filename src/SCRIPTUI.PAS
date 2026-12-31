@@ -8,12 +8,13 @@ procedure ScriptUIWriteClose;
 procedure ScriptUIUpdateSelect;
 implementation
 
+{ Update Addr, WindArea4, DgroArea300 and call TermKeysUpdateTermKeys19. }
 function ScriptUIGetRun(Arg3: TStr79; Arg2: string): byte;
 var
   Value: byte;
-  Temp: TByteArray1;
-  Addr: pointer;
-  Temp2: TByteArray2;
+  Temp: TByteArray1;  { temp }
+  Addr: pointer;  { addr }
+  Temp2: TByteArray2;  { temp2 }
   ArgView: byte absolute Arg3;
 
 begin
@@ -46,11 +47,12 @@ begin
 end;
 
 
+{ Write "% PreScription quicklearn script recorded by Terminate" and other text. }
 procedure ScriptUIWriteClose;
 var
   Value2: TByteArray1;
-  Temp3: TStr12;
-  Temp4: TByteArray8;
+  Temp3: TStr12;  { argument to pos }
+  Temp4: TByteArray8;  { temp4 }
   Value3: byte absolute Temp3;
 
 begin
@@ -123,12 +125,13 @@ begin
 end;
 
 
+{ Dispatch on ScriArea8 and call OpenWindow, ProcessWindows. }
 procedure ScriptUIUpdateSelect;
 var
   Value2: byte;
-  Temp5: TByteArray1;
-  Temp6: TStr79;
-  Temp7: TStr79;
+  Temp5: TByteArray1;  { temp5 }
+  Temp6: TStr79;  { argument to ScriptUIGetRun }
+  Temp7: TStr79;  { temp7 }
   Value4: byte absolute Temp6;
 
 begin

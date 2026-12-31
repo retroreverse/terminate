@@ -4,20 +4,21 @@ unit Imports;
 interface
 type
   PLongint = ^longint;
-var EmulArea68: longint;
-var EmulArea69: longint;
-var EmulArea70: longint;
-var EmulArea71: longint;
-var EmulArea72: longint;
-var EmulArea73: longint;
-var EmulArea74: longint;
-var EmulArea75: longint;
-var EmulArea76: longint;
-var EmulArea77: longint;
-var EmulArea78: longint;
-var SounArea15: word;
+var EmulArea68: longint;  { imported longint in SOUNDTMR }
+var EmulArea69: longint;  { imported longint in SOUNDTMR }
+var EmulArea70: longint;  { imported longint in SOUNDTMR }
+var EmulArea71: longint;  { imported longint in SOUNDTMR }
+var EmulArea72: longint;  { imported longint in SOUNDTMR }
+var EmulArea73: longint;  { imported longint in SOUNDTMR }
+var EmulArea74: longint;  { imported longint in SOUNDTMR }
+var EmulArea75: longint;  { imported longint in SOUNDTMR }
+var EmulArea76: longint;  { imported longint in SOUNDTMR }
+var EmulArea77: longint;  { imported longint in SOUNDTMR }
+var EmulArea78: longint;  { imported longint in SOUNDTMR }
+var SounArea15: word;  { imported word in SOUNDTMR }
 procedure TaskEnvUpdateTaskEnv5;
 implementation
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
 end.

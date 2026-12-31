@@ -3,45 +3,45 @@
 unit Imports;
 interface
 type
-  TFields = record a: byte; z: array[0..74] of byte end;
+  TFields = record a: byte; z: array[0..74] of byte end;  { TFields member a, TFields member z }
   TItems = array[1..2] of TFields;
-  TFields2 = record Filler: array[0..70] of byte; f: TItems end;
+  TFields2 = record Filler: array[0..70] of byte; f: TItems end;  { view starts at +0x47, TFields2 member f }
   PFields2 = ^TFields2;
-  TFields3 = record a: pointer; z: array[0..71] of byte end;
+  TFields3 = record a: pointer; z: array[0..71] of byte end;  { TFields3 member a, TFields3 member z }
   TItems2 = array[1..2] of TFields3;
-  TFields4 = record Filler: array[0..71] of byte; f: TItems2 end;
+  TFields4 = record Filler: array[0..71] of byte; f: TItems2 end;  { view starts at +0x48, TFields4 member f }
   PFields4 = ^TFields4;
   PString = ^string;
   PItems = ^TItems;
   TStr70 = string[70];
-  TFields5 = record a: TStr70; z: array[0..4] of byte end;
+  TFields5 = record a: TStr70; z: array[0..4] of byte end;  { TFields5 member a, TFields5 member z }
   TItems3 = array[1..2] of TFields5;
   PItems3 = ^TItems3;
   TStr40 = string[40];
   PStr40 = ^TStr40;
   TItems4 = array[0..1] of string[79];
-var CnstArea54View: TItems4;
-var CallArea4: word;
-var PbFiArea18: text;
-var PbFiArea2: string;
-var PbFiArea2Ch: char;
-var DgroArea316: char;
-var NodeArea8: integer;
-var ScreenCols: char;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var UserArea76: char;
-var HostArea4: char;
-var HostArea3: char;
-var WinPArea18: boolean;
-var ScreenRows: char;
-var ModeArea38: char;
-var LastKey: word;
+var CnstArea54View: TItems4;  { imported TItems4 in FAXSETUP }
+var CallArea4: word;  { imported word in FAXSETUP }
+var PbFiArea18: text;  { imported text in FAXSETUP }
+var PbFiArea2: string;  { imported string in FAXSETUP }
+var PbFiArea2Ch: char;  { imported char in FAXSETUP }
+var DgroArea316: char;  { imported char in FAXSETUP }
+var NodeArea8: integer;  { imported integer in FAXSETUP }
+var ScreenCols: char;  { imported char in FAXSETUP }
+var UserArea26: char;  { imported char in FAXSETUP }
+var UserArea28: char;  { imported char in FAXSETUP }
+var UserArea27: char;  { imported char in FAXSETUP }
+var UserArea76: char;  { imported char in FAXSETUP }
+var HostArea4: char;  { imported char in FAXSETUP }
+var HostArea3: char;  { imported char in FAXSETUP }
+var WinPArea18: boolean;  { imported boolean in FAXSETUP }
+var ScreenRows: char;  { imported char in FAXSETUP }
+var ModeArea38: char;  { imported char in FAXSETUP }
+var LastKey: word;  { imported word in FAXSETUP }
 function TermKeysSetReset3(Arg: string): boolean;
 function LeadingNumber(S: string): longint;
 procedure OpenWindow(Arg2: byte; Arg3: byte; Arg4: char; Arg5: char; Arg6: char; Arg7: char; Arg8: byte; Arg9: byte;
-    Arg10: char; Arg: string);
+    Arg10: char; Arg: string);  { imported char in FAXSETUP, imported string in FAXSETUP }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 function NumberField(Number: longint; Width: byte): string;
 procedure SetHelpTopic(HelpFile: string; Topic: string);
@@ -54,33 +54,47 @@ procedure SetupIntlUpdateSetupIntl15;
 procedure CloseWindow;
 procedure TermKeysUpdateTermKeys19(Arg11: string; Arg: byte);
 implementation
+{ Link stub for TermKeysSetReset3; the defining unit supplies the code. }
 function TermKeysSetReset3(Arg: string): boolean;
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg2: byte; Arg3: byte; Arg4: char; Arg5: char; Arg6: char; Arg7: char; Arg8: byte; Arg9: byte;
     Arg10: char; Arg: string);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg11: byte; Arg: byte);
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg11: string; Arg: byte);
 begin end;
 end.

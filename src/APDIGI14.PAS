@@ -47,12 +47,13 @@ procedure SetApDigi145;
 procedure ApDigi14UpdateApDigi1468;
 implementation
 
+{ Update Temp, DgroArea152, Temp3 and call PWord. }
 procedure ApDigi14UpdateApDigi1436(Arg5: pointer);
 var
   Num: word;
-  Temp: byte;
-  Temp2: TByteArray1;
-  Temp3: word;
+  Temp: byte;  { argument to PByte }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: word;  { IsdnUtilGetIsdnUtil8 result }
   Num2: TByteArray2;
   Num3: word;
   Value: byte absolute Num3;
@@ -99,9 +100,10 @@ begin
 end;
 
 
+{ Update Temp2, Temp3 and call PByte. }
 function ApDigi14GetApDigi1410(Arg5: boolean): word;
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Temp3: word;
   Num2: word;
   ArgView: byte absolute Arg5;
@@ -125,9 +127,10 @@ begin
 end;
 
 
+{ Return Num2. }
 function ApDigi14GetApDigi1411: word;
 var
-  Temp3: TByteArray4;
+  Temp3: TByteArray4;  { temp3 }
   Num2: word;
 
 begin
@@ -138,15 +141,17 @@ begin
 end;
 
 
+{ Dispatch on Num2 and call PFields14, ApDigi14UpdateApDigi1443. }
 function ApDigi14GetApDigi1412(Arg5: pointer): boolean;
 var
   Num: TByteArray1;
-  Temp3: pointer;
+  Temp3: pointer;  { temp3 }
   Num2: word;
   Num3: word;
-  Temp4: TByteArray1;
-  Temp5: TStr50;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr50;  { temp5 }
 
+  { Call PWord and PFields17. }
   procedure ApDigi14UpdateApDigi1437;
 
   begin
@@ -179,6 +184,7 @@ var
   end;
 
 
+  { Call UpdateOpCrt12 and UpdateOpCrt11. }
   procedure ApDigi14UpdateApDigi1438;
 
   begin
@@ -188,6 +194,7 @@ var
   end;
 
 
+  { Call UpdateOpCrt12 and UpdateOpCrt11. }
   procedure ApDigi14UpdateApDigi1439;
 
   begin
@@ -197,11 +204,12 @@ var
   end;
 
 
+  { Update Temp7.f, FieldValue, FieldCount and call SetDate. }
   procedure ApDigi14UpdateApDigi1440(Arg13: TStr30);
   var
-    Total: longint;
+    Total: longint;  { total }
     Num4: word;
-    Temp6: TByteArray30;
+    Temp6: TByteArray30;  { temp6 }
     Num5: word absolute Total;
     Temp7: TFields5 absolute Total;
     ArgView2: byte absolute Arg13;
@@ -230,17 +238,18 @@ var
   end;
 
 
+  { Dispatch on DigiArea9 and call PFields28, PWord. }
   procedure UpdateConnect(Arg13: pointer);
   label Branch;
   var
-    Addr: pointer;
+    Addr: pointer;  { PFields26 result }
     Num6: word;
-    Total2: longint;
+    Total2: longint;  { total2 }
     Num7: word;
-    Temp8: TByteArray2;
-    Total3: longint;
-    Total4: longint;
-    Flag: boolean;
+    Temp8: TByteArray2;  { argument to GetTime }
+    Total3: longint;  { total3 }
+    Total4: longint;  { total4 }
+    Flag: boolean;  { PFields33 result }
     Temp9: TFields5 absolute Total2;
     Num8: word absolute Total2;
     Num9: word absolute Total4;
@@ -457,6 +466,7 @@ Branch:
   end;
 
 
+  { Dispatch on DigiArea9 and call ApDigi14UpdateApDigi1436, PFields14. }
   procedure ApDigi14UpdateApDigi1441(Arg13: pointer);
   var
     Num10: word;
@@ -592,6 +602,7 @@ begin
 end;
 
 
+{ Update DigiArea, DigiArea10, DigiArea9 and call PFields14. }
 procedure ApDigi14UpdateApDigi1442(Arg5: string);
 var
   Num11: word;
@@ -631,11 +642,12 @@ begin
 end;
 
 
+{ Dispatch on DigiArea9 and call PWord, PFields17. }
 procedure ApDigi14UpdateApDigi1443;
 var
   Value2: byte;
   Num: byte;
-  Temp2: word;
+  Temp2: word;  { IsdnUtilGetIsdnUtil8 result }
 
 begin
   DigiArea := 'D-D ';
@@ -698,6 +710,7 @@ begin
 end;
 
 
+{ Call PByte and ApDigi14UpdateApDigi1436. }
 procedure ApDigi14UpdateApDigi1444(Arg5: longint);
 var
   Value2: byte;
@@ -734,6 +747,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApDigi14UpdateApDigi1445(Arg5: longint);
 
 begin
@@ -741,6 +755,7 @@ begin
 end;
 
 
+{ Release the storage at DigiArea7. }
 procedure ApDigi14UpdateApDigi1446(var Arg5);
 var
   Num: word;
@@ -768,12 +783,13 @@ begin
 end;
 
 
+{ Update Temp2, DigiArea7, PortResult and call PObjectView. }
 procedure ApDigi14UpdateApDigi1447(var Arg3; Arg4: byte; Arg5: longint);
 var
   Value2: byte;
   Num: byte;
-  Temp: TByteArray1;
-  Temp2: boolean;
+  Temp: TByteArray1;  { temp }
+  Temp2: boolean;  { GetSmalHel3 result }
   ArgView: TFields5 absolute Arg5;
   ArgView3: word absolute Arg5;
 
@@ -871,6 +887,7 @@ begin
 end;
 
 
+{ Call ApDigi14UpdateApDigi1447 and ApDigi14UpdateApDigi1449. }
 procedure ApDigi14UpdateApDigi1448(Arg9: pointer; Arg10: byte; Arg11: word; Arg8: word; Arg12: word; Arg7: word; Arg3:
   word; Arg6:
     longint; Arg5: word);
@@ -900,6 +917,7 @@ begin
 end;
 
 
+{ Update PortResult, TimeArea3View and call ApDigi14UpdateApDigi1446. }
 procedure ApDigi14UpdateApDigi1449(var Arg5);
 var
   Num: word;
@@ -916,6 +934,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApDigi14UpdateApDigi1450(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
@@ -923,6 +942,7 @@ begin
 end;
 
 
+{ Update PortResult and call PFields54. }
 procedure ApDigi14UpdateApDigi1451(Arg12: pointer; Arg3: pointer; Arg4: byte; Arg6: byte; Arg5: byte);
 
 begin
@@ -936,6 +956,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApDigi14UpdateApDigi1452(Arg9: pointer; var Arg11; var Arg12; var Arg3; var Arg6; Arg5: byte);
 
 begin
@@ -954,6 +975,7 @@ begin
 end;
 
 
+{ Call PFields59 and ApDigi14UpdateApDigi1443. }
 procedure ApDigi14UpdateApDigi1453(Arg4: pointer; Arg6: byte; Arg5: byte);
 var
   Value2: byte;
@@ -977,6 +999,7 @@ begin
 end;
 
 
+{ Update PortResult and call PBoolean. }
 procedure ApDigi14UpdateApDigi1454(Arg7: pointer; Arg4: pointer; Arg5: pointer);
 
 begin
@@ -986,6 +1009,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 function ApDigi14GetApDigi1413(Arg5: pointer): boolean;
 
 begin
@@ -994,6 +1018,7 @@ begin
 end;
 
 
+{ Call PByte and SetApDigi143. }
 procedure ApDigi14UpdateApDigi1455(Arg4: pointer; Arg5: pointer);
 
 begin
@@ -1010,6 +1035,7 @@ begin
 end;
 
 
+{ Update PortResult and call SetApDigi143. }
 procedure ApDigi14UpdateApDigi1456(Arg6: longint; Arg5: byte);
 
 begin
@@ -1024,10 +1050,11 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApDigi14UpdateApDigi1457(Arg12: pointer; var Arg3; Arg4: word; var Arg5);
 var
   Num: word;
-  Temp2: TByteArray2;
+  Temp2: TByteArray2;  { temp2 }
 
 begin
   Num := PFields61(Arg12)^.f-PFields(Arg12)^.f;
@@ -1042,6 +1069,7 @@ begin
 end;
 
 
+{ Return byte(ApDigi14GetApDigi1413(Arg5)). }
 function ApDigi14GetApDigi1414(Arg5: pointer): byte;
 
 begin
@@ -1059,6 +1087,7 @@ begin
 end;
 
 
+{ Compute the result using ApDigi14GetApDigi1412. }
 function ApDigi14GetApDigi1415(Arg5: pointer): boolean;
 
 begin
@@ -1068,6 +1097,7 @@ begin
 end;
 
 
+{ Call SetApDigi143. }
 procedure ApDigi14UpdateApDigi1458(Arg5: longint);
 
 begin
@@ -1075,6 +1105,7 @@ begin
 end;
 
 
+{ Call ApDigi14GetApDigi1412. }
 procedure ApDigi14UpdateApDigi1459(Arg6: longint; Arg5: word);
 
 begin
@@ -1083,24 +1114,28 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApDigi14UpdateApDigi1460(Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApDigi14UpdateApDigi1461(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApDigi14UpdateApDigi1462(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
 
 
+{ Call FieldData2. }
 procedure SetApDigi143(Arg6: pointer; Arg5: word);
 
 begin
@@ -1116,6 +1151,7 @@ begin
 end;
 
 
+{ Call ApDigi14UpdateApDigi1445 and compute the return value. }
 function GetApDigi142(Arg5: pointer): byte;
 
 begin
@@ -1124,6 +1160,7 @@ begin
 end;
 
 
+{ Call ApDigi14UpdateApDigi1445 and compute the return value. }
 function GetApDigi143(Arg5: pointer): byte;
 
 begin
@@ -1132,6 +1169,7 @@ begin
 end;
 
 
+{ Call SetApDigi143. }
 procedure ApDigi14UpdateApDigi1463(Arg7: longint; Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
@@ -1139,9 +1177,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function GetApDigi144(Arg5: pointer): byte;
 var
-  Temp3: TByteArray5;
+  Temp3: TByteArray5;  { temp3 }
 
 begin
   if PFields64(Arg5)^.f=1 then begin
@@ -1152,6 +1191,7 @@ begin
 end;
 
 
+{ Call SetApDigi143. }
 procedure ApDigi14UpdateApDigi1464(Arg7: longint; Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
@@ -1159,9 +1199,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function GetApDigi145(Arg5: pointer): byte;
 var
-  Temp3: TByteArray5;
+  Temp3: TByteArray5;  { temp3 }
 
 begin
   if PFields65(Arg5)^.f<>0 then begin
@@ -1172,6 +1213,7 @@ begin
 end;
 
 
+{ Call SetApDigi143. }
 procedure ApDigi14UpdateApDigi1465(Arg3: longint; Arg4: word; Arg6: word; Arg5: word);
 
 begin
@@ -1179,6 +1221,7 @@ begin
 end;
 
 
+{ Call PWord and ApDigi14UpdateApDigi1436. }
 procedure ApDigi14UpdateApDigi1466(Arg10: pointer; Arg8: pointer; Arg7: pointer; Arg4: pointer; Arg5: pointer);
 
 begin
@@ -1192,6 +1235,7 @@ begin
 end;
 
 
+{ Call UpdateBuffStre. }
 procedure ApDigi14UpdateApDigi1467(Arg4: longint; Arg6: byte; Arg5: byte);
 
 begin
@@ -1204,6 +1248,7 @@ begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure SetApDigi145;
 
 begin
@@ -1237,6 +1282,7 @@ begin
 end;
 
 
+{ Update UartArea53. }
 procedure ApDigi14UpdateApDigi1468;
 
 begin

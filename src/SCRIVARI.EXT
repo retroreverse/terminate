@@ -3,63 +3,63 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..5] of byte; f: word end;
-  TFields2 = record Filler: array[0..7] of byte; f: pointer end;
+  TFields = record Filler: array[0..5] of byte; f: word end;  { view starts at +0x06, TFields member f }
+  TFields2 = record Filler: array[0..7] of byte; f: pointer end;  { view starts at +0x08, TFields2 member f }
   TItems = array[0..1] of longint;
   PItems = ^TItems;
-  TFields3 = record Filler: array[0..7] of byte; f: longint end;
+  TFields3 = record Filler: array[0..7] of byte; f: longint end;  { view starts at +0x08, TFields3 member f }
   TCallBack = function(Arg: pointer): byte;
-  TFields4 = record Filler: array[0..92] of byte; f: byte end;
+  TFields4 = record Filler: array[0..92] of byte; f: byte end;  { view starts at +0x5D, TFields4 member f }
   PFields4 = ^TFields4;
   PFields = ^TFields;
   TCallBack2 = procedure(Arg: pointer; var Arg2);
   TStr50 = string[50];
-  TFields5 = record a: TStr50; z: array[0..169] of byte end;
+  TFields5 = record a: TStr50; z: array[0..169] of byte end;  { TFields5 member a, TFields5 member z }
   TStr24 = string[24];
-  TFields6 = record Filler: array[0..77] of byte; f: TStr24 end;
+  TFields6 = record Filler: array[0..77] of byte; f: TStr24 end;  { view starts at +0x4E, TFields6 member f }
   PFields6 = ^TFields6;
-  TFields7 = record a: TStr24; z: array[0..195] of byte end;
+  TFields7 = record a: TStr24; z: array[0..195] of byte end;  { TFields7 member a, TFields7 member z }
   TByteArray1 = array[0..0] of byte;
-  TFields8 = record Filler: array[0..3] of byte; f: word end;
+  TFields8 = record Filler: array[0..3] of byte; f: word end;  { view starts at +0x04, TFields8 member f }
   TItems2 = array[0..1] of pointer;
   PItems2 = ^TItems2;
   PString = ^string;
-  TFields9 = record Filler: array[0..0] of byte; f: byte end;
+  TFields9 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields9 member f }
   PByte = ^byte;
   TItems3 = array[0..1] of TFields5;
   TItems4 = array[0..1] of TFields7;
-var ScreenRows: char;
-var ScreenCols: char;
-var UserArea76: char;
-var LastKey: word;
-var MousArea6: shortint;
-var EngArea24: char;
-var EngArea8: pointer;
-var CompArea5: TCallBack;
-var ModeArea5: char;
-var ModeArea6: longint;
-var ModeArea7: byte;
-var ModeArea8: char;
-var ModeArea9: char;
-var PortResult: word;
-var CompArea4: TCallBack2;
-var FaxBlankLine: byte;
-var DgroArea288: byte;
-var DgroArea290: char;
-var HostLine: string;
-var DosStatus: integer;
-var FaxCArea15: byte;
-var FaxCArea16: string;
-var ScriArea5: longint;
-var ScriArea3: byte;
-var ScriArea4: longint;
-var FidoArea14: byte;
-var IemsArea13: char;
-var CnstArea32View: TItems3;
-var FileArea20: integer;
-var FidoArea32View: TItems2;
-var CnstArea72View: TItems4;
-var WinPArea18: boolean;
+var ScreenRows: char;  { imported char in SCRIVARI }
+var ScreenCols: char;  { imported char in SCRIVARI }
+var UserArea76: char;  { imported char in SCRIVARI }
+var LastKey: word;  { imported word in SCRIVARI }
+var MousArea6: shortint;  { imported shortint in SCRIVARI }
+var EngArea24: char;  { imported char in SCRIVARI }
+var EngArea8: pointer;  { imported pointer in SCRIVARI }
+var CompArea5: TCallBack;  { imported callback for SCRIVARI }
+var ModeArea5: char;  { imported char in SCRIVARI }
+var ModeArea6: longint;  { imported longint in SCRIVARI }
+var ModeArea7: byte;  { imported byte in SCRIVARI }
+var ModeArea8: char;  { imported char in SCRIVARI }
+var ModeArea9: char;  { imported char in SCRIVARI }
+var PortResult: word;  { imported word in SCRIVARI }
+var CompArea4: TCallBack2;  { imported callback for SCRIVARI }
+var FaxBlankLine: byte;  { imported byte in SCRIVARI }
+var DgroArea288: byte;  { imported byte in SCRIVARI }
+var DgroArea290: char;  { imported char in SCRIVARI }
+var HostLine: string;  { imported string in SCRIVARI }
+var DosStatus: integer;  { imported integer in SCRIVARI }
+var FaxCArea15: byte;  { imported byte in SCRIVARI }
+var FaxCArea16: string;  { imported string in SCRIVARI }
+var ScriArea5: longint;  { imported longint in SCRIVARI }
+var ScriArea3: byte;  { imported byte in SCRIVARI }
+var ScriArea4: longint;  { imported longint in SCRIVARI }
+var FidoArea14: byte;  { imported byte in SCRIVARI }
+var IemsArea13: char;  { imported char in SCRIVARI }
+var CnstArea32View: TItems3;  { imported TItems3 in SCRIVARI }
+var FileArea20: integer;  { imported integer in SCRIVARI }
+var FidoArea32View: TItems2;  { imported TItems2 in SCRIVARI }
+var CnstArea72View: TItems4;  { imported TItems4 in SCRIVARI }
+var WinPArea18: boolean;  { imported boolean in SCRIVARI }
 function LongStr(Number: longint): string;
 function UpdateOpCrt6: char;
 function UpdateOpCrt7: byte;
@@ -80,42 +80,61 @@ function ZeroPad(Number: longint; Width: byte): string;
 function MenuFmtReadTime3: string;
 function LeadingNumber(S: string): longint;
 implementation
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for UpdateOpCrt6; the defining unit supplies the code. }
 function UpdateOpCrt6: char;
 begin end;
+{ Link stub for UpdateOpCrt7; the defining unit supplies the code. }
 function UpdateOpCrt7: byte;
 begin end;
+{ Link stub for GetMouseDrv; the defining unit supplies the code. }
 function GetMouseDrv: boolean;
 begin end;
+{ Link stub for GetMouseDrv2; the defining unit supplies the code. }
 function GetMouseDrv2: word;
 begin end;
+{ Link stub for GetMouseDrv5; the defining unit supplies the code. }
 function GetMouseDrv5: char;
 begin end;
+{ Link stub for GetMouseDrv6; the defining unit supplies the code. }
 function GetMouseDrv6: byte;
 begin end;
+{ Link stub for UpdateOpCrt; the defining unit supplies the code. }
 function UpdateOpCrt: boolean;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for GetWinPick4; the defining unit supplies the code. }
 function GetWinPick4: boolean;
 begin end;
+{ Link stub for GetWinPick2; the defining unit supplies the code. }
 function GetWinPick2: boolean;
 begin end;
+{ Link stub for WinPickGetWinPick19; the defining unit supplies the code. }
 function WinPickGetWinPick19: boolean;
 begin end;
+{ Link stub for GetApCom3; the defining unit supplies the code. }
 function GetApCom3(Arg3: longint): boolean;
 begin end;
+{ Link stub for FindNext; the defining unit supplies the code. }
 procedure FindNext(var Arg3);
 begin end;
+{ Link stub for MenuFmtGetMenuFmt6; the defining unit supplies the code. }
 function MenuFmtGetMenuFmt6: string;
 begin end;
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg4; var Arg5; var Arg6; var Arg3);
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for MenuFmtReadTime3; the defining unit supplies the code. }
 function MenuFmtReadTime3: string;
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
 end.

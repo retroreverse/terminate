@@ -9,6 +9,7 @@ procedure TaskEnvUpdateTaskEnv5;
 procedure UppercaseTaskEnv;
 implementation
 
+{ Dispatch on Arg. }
 function GetTaskEnv(Arg: word): TStr10;
 
 begin
@@ -46,6 +47,7 @@ begin
 end;
 
 
+{ Pass the two halves of the argument to interrupt 15h function 1019h. }
 procedure TaskEnvUpdateTaskEnv4(Arg: longint); assembler;
 
   asm
@@ -56,6 +58,7 @@ procedure TaskEnvUpdateTaskEnv4(Arg: longint); assembler;
   end;
 
 
+{ Dispatch on TaskArea. }
 procedure TaskEnvUpdateTaskEnv5;
 
 begin
@@ -123,10 +126,11 @@ begin
 end;
 
 
+{ Update TaskArea, TaskArea2, Temp2 and call MsDos. }
 procedure UppercaseTaskEnv;
 var
-  Temp: TByteArray1;
-  Temp2: TStr60;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr60;  { GetEnv result }
   Value: byte;
   Value2: byte absolute Temp2;
   Temp3: TCharArray61 absolute Temp2;

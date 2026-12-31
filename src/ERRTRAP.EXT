@@ -4,42 +4,42 @@ unit Imports;
 interface
 type
   PByte = ^byte;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray1 = array[0..0] of byte;
   TByteArray6 = array[0..5] of byte;
   TStr40 = string[40];
   TStr79 = string[79];
   TStr5 = string[5];
   TStr8 = string[8];
-var ErrTArea4: text;
-var StarArea19: TStr79;
-var NodeArea8: integer;
-var UserArea12: word;
-var ScreenRows: char;
-var PbFiArea2: char;
-var CallArea4: word;
-var ScreenCols: char;
-var PbFiArea2Text: string;
-var VideoSeg: word;
-var FidoArea15: TStr5;
-var ErrTArea2: integer;
-var ErrTArea3: pointer;
-var StarArea4: byte;
-var StarArea5: byte;
-var ScrArea3: byte;
-var DgroArea300: byte;
-var ErrTArea: boolean;
-var CentreCol: byte;
-var DgroArea300View: TStr8;
-var ModeArea38: char;
-var FaxCArea13: byte;
-var DgroArea25: byte;
-var LastKey: word;
-var StarArea26: byte;
-var SetuArea57: byte;
-var StarArea45: byte;
-var SetuArea62: byte;
-var StarArea24: boolean;
+var ErrTArea4: text;  { imported text in ERRTRAP }
+var StarArea19: TStr79;  { imported TStr79 in ERRTRAP }
+var NodeArea8: integer;  { imported integer in ERRTRAP }
+var UserArea12: word;  { imported word in ERRTRAP }
+var ScreenRows: char;  { imported char in ERRTRAP }
+var PbFiArea2: char;  { imported char in ERRTRAP }
+var CallArea4: word;  { imported word in ERRTRAP }
+var ScreenCols: char;  { imported char in ERRTRAP }
+var PbFiArea2Text: string;  { imported string in ERRTRAP }
+var VideoSeg: word;  { imported word in ERRTRAP }
+var FidoArea15: TStr5;  { imported TStr5 in ERRTRAP }
+var ErrTArea2: integer;  { imported integer in ERRTRAP }
+var ErrTArea3: pointer;  { imported pointer in ERRTRAP }
+var StarArea4: byte;  { imported byte in ERRTRAP }
+var StarArea5: byte;  { imported byte in ERRTRAP }
+var ScrArea3: byte;  { imported byte in ERRTRAP }
+var DgroArea300: byte;  { imported byte in ERRTRAP }
+var ErrTArea: boolean;  { imported boolean in ERRTRAP }
+var CentreCol: byte;  { imported byte in ERRTRAP }
+var DgroArea300View: TStr8;  { imported TStr8 in ERRTRAP }
+var ModeArea38: char;  { imported char in ERRTRAP }
+var FaxCArea13: byte;  { imported byte in ERRTRAP }
+var DgroArea25: byte;  { imported byte in ERRTRAP }
+var LastKey: word;  { imported word in ERRTRAP }
+var StarArea26: byte;  { imported byte in ERRTRAP }
+var SetuArea57: byte;  { imported byte in ERRTRAP }
+var StarArea45: byte;  { imported byte in ERRTRAP }
+var SetuArea62: byte;  { imported byte in ERRTRAP }
+var StarArea24: boolean;  { imported boolean in ERRTRAP }
 function RepeatChar(Code: byte; Width: byte): string;
 function MenuFmtGetMenuFmt6: string;
 function MenuFmtReadTime2: string;
@@ -48,7 +48,7 @@ function FormatDialogsError(Arg2: integer): TStr40;
 function VideHelpGetVideHelp2(Arg2: word): string;
 procedure SetCursorPos(Col: byte; Row: byte);
 procedure OpenWindow(Arg3: byte; Arg4: byte; Arg5: char; Arg6: char; Arg7: char; Arg8: char; Arg9: byte; Arg10: byte;
-    Arg11: char; Arg2: string);
+    Arg11: char; Arg2: string);  { imported char in ERRTRAP, imported string in ERRTRAP }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 procedure WriteAt(Col: byte; Row: byte; S: string);
 function PadRight(S: string; Width: byte): string;
@@ -64,49 +64,71 @@ procedure SetWinPick3(Arg2: byte);
 procedure RunStartup3;
 procedure UpdateBitCrc(Arg11: byte; Arg2: pointer);
 implementation
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for MenuFmtGetMenuFmt6; the defining unit supplies the code. }
 function MenuFmtGetMenuFmt6: string;
 begin end;
+{ Link stub for MenuFmtReadTime2; the defining unit supplies the code. }
 function MenuFmtReadTime2: string;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for FormatDialogsError; the defining unit supplies the code. }
 function FormatDialogsError(Arg2: integer): TStr40;
 begin end;
+{ Link stub for VideHelpGetVideHelp2; the defining unit supplies the code. }
 function VideHelpGetVideHelp2(Arg2: word): string;
 begin end;
+{ Link stub for SetCursorPos; the defining unit supplies the code. }
 procedure SetCursorPos(Col: byte; Row: byte);
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg3: byte; Arg4: byte; Arg5: char; Arg6: char; Arg7: char; Arg8: char; Arg9: byte; Arg10: byte;
     Arg11: char; Arg2: string);
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for PickItem; the defining unit supplies the code. }
 function PickItem(Arg6: byte; Arg7: byte; var Arg9; Arg10: byte; Arg11: byte; Arg: byte; Arg2: byte): word;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for WindowsUpdateWindows45; the defining unit supplies the code. }
 procedure WindowsUpdateWindows45;
 begin end;
+{ Link stub for DialogsCallDos3; the defining unit supplies the code. }
 procedure DialogsCallDos3;
 begin end;
+{ Link stub for TermKeysSetWrite; the defining unit supplies the code. }
 procedure TermKeysSetWrite(Arg2: byte);
 begin end;
+{ Link stub for DialogsSetClose5; the defining unit supplies the code. }
 procedure DialogsSetClose5;
 begin end;
+{ Link stub for DialogsWriteBlock; the defining unit supplies the code. }
 procedure DialogsWriteBlock;
 begin end;
+{ Link stub for PositionWindows2; the defining unit supplies the code. }
 procedure PositionWindows2;
 begin end;
+{ Link stub for SetWinPick3; the defining unit supplies the code. }
 procedure SetWinPick3(Arg2: byte);
 begin end;
+{ Link stub for RunStartup3; the defining unit supplies the code. }
 procedure RunStartup3;
 begin end;
+{ Link stub for UpdateBitCrc; the defining unit supplies the code. }
 procedure UpdateBitCrc(Arg11: byte; Arg2: pointer);
 begin end;
 end.

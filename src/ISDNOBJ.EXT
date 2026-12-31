@@ -4,7 +4,7 @@ unit Imports;
 interface
 type
   TItems = array[2..3] of array[0..16] of byte;
-  TFields = record Filler: array[0..15] of byte; f: TItems end;
+  TFields = record Filler: array[0..15] of byte; f: TItems end;  { view starts at +0x10, TFields member f }
   TByteArray17 = array[0..16] of byte;
   TItems2 = array[1..2] of TByteArray17;
   TItems3 = array[1..2] of array[0..16] of byte;

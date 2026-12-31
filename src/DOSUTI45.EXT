@@ -2,10 +2,10 @@
 {$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var miApArea5: word;
-var miApArea4: word;
-var miApArea3: byte;
-var DosLower: byte;
-var OpCrArea8: byte;
+var miApArea5: word;  { imported word in DOSUTI45 }
+var miApArea4: word;  { imported word in DOSUTI45 }
+var miApArea3: byte;  { imported byte in DOSUTI45 }
+var DosLower: byte;  { imported byte in DOSUTI45 }
+var OpCrArea8: byte;  { imported byte in DOSUTI45 }
 implementation
 end.

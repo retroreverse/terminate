@@ -8,8 +8,10 @@ procedure TermCfgUpdateTermCfg6;
 procedure TermCfgClearSelect;
 implementation
 
+{ Fill the buffer at PbSeArea409. }
 procedure TermCfgUpdateTermCfg5;
 
+  { Dispatch on Arg12. }
   function GetTermCfg(Arg12: byte): TStr10;
 
   begin
@@ -30,6 +32,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Update UserArea76, CallArea4, ModeArea12 and call WinPickUpdateWinPick17. }
   procedure TermCfgUpdateSelect(var Arg12);
   var
     Value: byte;
@@ -55,6 +58,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Update UserArea76, CallArea4, ModeArea12 and call WinPickUpdateWinPick17. }
   procedure TermCfgUpdateSelect2(var Arg12);
 
   begin
@@ -78,6 +82,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Update UserArea76, CallArea4, ModeArea12 and call WinPickUpdateWinPick17. }
   procedure TermCfgUpdateSelect3(var Arg12);
   var
     Value: byte;
@@ -103,6 +108,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Dispatch on CfgArea9 and call OpenWindow, ProcessWindows. }
   procedure TermCfgUpdateScreen(Arg12: byte);
 
   begin
@@ -182,6 +188,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Dispatch on CfgArea10 and call OpenWindow, ProcessWindows. }
   procedure TermCfgUpdateTerminal(Arg12: byte);
 
   begin
@@ -254,6 +261,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Dispatch on CfgArea11 and call OpenWindow, ProcessWindows. }
   procedure TermCfgUpdateTerminal2(Arg12: byte);
 
   begin
@@ -347,8 +355,10 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Dispatch on CfgArea8 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure TermCfgUpdateTermCfg3(Arg12: byte);
 
+    { Dispatch on Arg13 and call WinPickUpdateWinPick17, OpenWindow. }
     function TermCfgGetTerminal(Arg13: byte): TStr10;
 
     begin
@@ -467,10 +477,12 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Update UserArea76, ModeArea12, ModeArea and call WinPickUpdateWinPick17. }
   procedure TermCfgUpdateTermCfg4;
   var
-    Temp: TByteArray1;
+    Temp: TByteArray1;  { temp }
 
+    { Update UserArea76, ModeArea12, ModeArea and call WriteColourAt. }
     procedure TermCfgUpdateTerminal3;
     var
       Value2: byte;
@@ -525,6 +537,7 @@ procedure TermCfgUpdateTermCfg5;
   end;
 
 
+  { Fill the buffer at PbSeArea409. }
   procedure TermCfgOpenSetup;
 
   begin
@@ -645,19 +658,21 @@ begin
 end;
 
 
+{ Fill the buffer at Temp2. }
 procedure TermCfgUpdateTermCfg6;
 var
   Value3: byte;
   Value4: byte;
-  Temp2: TByteArray2346;
+  Temp2: TByteArray2346;  { temp2 }
   Temp3: TFields5 absolute Temp2;
   Temp4: TItems4 absolute Temp2;
   Temp5: TFields8 absolute Temp2;
   Temp6: TFields10 absolute Temp2;
 
+  { Fill the buffer at Temp2. }
   procedure TermCfgClearLine(Arg14: TStr79; Arg15: TStr79; Arg12: byte);
   var
-    Temp7: TStr79;
+    Temp7: TStr79;  { FSearch result }
     Value5: byte absolute Temp7;
 
   begin
@@ -748,10 +763,11 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure TermCfgClearSelect;
 var
   Value3: byte;
-  Temp8: TByteArray517;
+  Temp8: TByteArray517;  { argument to fillchar }
   Temp9: TFields12 absolute Temp8;
   Temp10: TItems6 absolute Temp8;
 

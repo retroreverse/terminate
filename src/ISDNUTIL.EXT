@@ -10,22 +10,25 @@ type
   PByte = ^byte;
   PWord = ^word;
   TByteArray3 = array[0..2] of byte;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray4 = array[0..3] of byte;
   TByteArray203 = array[0..202] of byte;
   TByteArray204 = array[0..203] of byte;
-var IsdnArea: word;
-var DgroArea155: word;
-var DigiArea6: pointer;
-var IsdnArea2: word;
+var IsdnArea: word;  { imported word in ISDNUTIL }
+var DgroArea155: word;  { imported word in ISDNUTIL }
+var DigiArea6: pointer;  { imported pointer in ISDNUTIL }
+var IsdnArea2: word;  { imported word in ISDNUTIL }
 procedure Intr(Arg: byte; var Arg2);
 function GetIsdnInfo(var Arg2): string;
 procedure MsDos(var Arg2);
 implementation
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg: byte; var Arg2);
 begin end;
+{ Link stub for GetIsdnInfo; the defining unit supplies the code. }
 function GetIsdnInfo(var Arg2): string;
 begin end;
+{ Link stub for MsDos; the defining unit supplies the code. }
 procedure MsDos(var Arg2);
 begin end;
 end.

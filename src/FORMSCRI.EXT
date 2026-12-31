@@ -3,35 +3,35 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..3] of byte; f: word end;
+  TFields = record Filler: array[0..3] of byte; f: word end;  { view starts at +0x04, TFields member f }
   PByte = ^byte;
   TByteArray2 = array[0..1] of byte;
   TCharArray256 = array[0..255] of char;
-  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TFields2 = record Filler: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields2 member f }
   TByteArray1 = array[0..0] of byte;
   TByteArray256 = array[0..255] of byte;
-  TFields3 = record Filler: array[0..0] of byte; f: byte end;
-  TFields4 = record Filler: array[0..1] of byte; f: byte end;
+  TFields3 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields3 member f }
+  TFields4 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields4 member f }
   TStr30 = string[30];
   TCharSet = set of 0..255;
   TItems = array[0..1] of array[0..6] of byte;
   TItems2 = array[0..1] of array[0..20] of byte;
-  TObjectView = object x: array[0..9] of byte;
+  TObjectView = object x: array[0..9] of byte;  { raw bytes of TObjectView }
     constructor InitScriFunc;
   end;
   PObjectView = ^TObjectView;
-  TObjectView2 = object x: array[0..3] of byte;
+  TObjectView2 = object x: array[0..3] of byte;  { raw bytes of TObjectView2 }
     constructor InitScriStac;
   end;
   PObjectView2 = ^TObjectView2;
-  TObjectView3 = object x: array[0..7] of byte;
+  TObjectView3 = object x: array[0..7] of byte;  { raw bytes of TObjectView3 }
     constructor InitScriQueu;
   end;
   PObjectView3 = ^TObjectView3;
-var StdOutput: text;
-var FormulaFlagsView: TItems;
-var FormulaTokens: string;
-var FormulaRankView: TItems2;
+var StdOutput: text;  { imported text in FORMSCRI }
+var FormulaFlagsView: TItems;  { imported TItems in FORMSCRI }
+var FormulaTokens: string;  { imported string in FORMSCRI }
+var FormulaRankView: TItems2;  { imported TItems2 in FORMSCRI }
 procedure UpdateScriFunc2(Arg: byte; var Arg2);
 function ReplaceChars(Arg3: string; Arg4: TCharSet; Arg2: byte): string;
 procedure UpdateScriQueu(Arg: string; var Arg2);
@@ -52,48 +52,70 @@ function ClearScriLabe(Arg5: string; Arg6: longint; Arg: longint; var Arg2): lon
 function LeadingNumber(S: string): longint;
 function ScriFuncGetScriFunc(var Arg2): word;
 implementation
+{ Link stub for InitScriFunc; the defining unit supplies the code. }
 constructor TObjectView.InitScriFunc;
 begin end;
+{ Link stub for InitScriStac; the defining unit supplies the code. }
 constructor TObjectView2.InitScriStac;
 begin end;
+{ Link stub for InitScriQueu; the defining unit supplies the code. }
 constructor TObjectView3.InitScriQueu;
 begin end;
+{ Link stub for UpdateScriFunc2; the defining unit supplies the code. }
 procedure UpdateScriFunc2(Arg: byte; var Arg2);
 begin end;
+{ Link stub for ReplaceChars; the defining unit supplies the code. }
 function ReplaceChars(Arg3: string; Arg4: TCharSet; Arg2: byte): string;
 begin end;
+{ Link stub for UpdateScriQueu; the defining unit supplies the code. }
 procedure UpdateScriQueu(Arg: string; var Arg2);
 begin end;
+{ Link stub for GetScriInte; the defining unit supplies the code. }
 function GetScriInte(Arg2: string): string;
 begin end;
+{ Link stub for ScriInteGetScriInte5; the defining unit supplies the code. }
 function ScriInteGetScriInte5(Arg4: string; Arg2: byte): byte;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for ScriInteGetScriInte3; the defining unit supplies the code. }
 function ScriInteGetScriInte3(Arg4: string; Arg2: byte): byte;
 begin end;
+{ Link stub for UpdateScriStac; the defining unit supplies the code. }
 procedure UpdateScriStac(Arg: string; var Arg2);
 begin end;
+{ Link stub for ScriQueuGetScriQueu; the defining unit supplies the code. }
 function ScriQueuGetScriQueu(var Arg2): string;
 begin end;
+{ Link stub for GetScriQueu; the defining unit supplies the code. }
 function GetScriQueu(var Arg2): string;
 begin end;
+{ Link stub for ScriStacGetScriStac; the defining unit supplies the code. }
 function ScriStacGetScriStac(var Arg2): string;
 begin end;
+{ Link stub for GetScriStac; the defining unit supplies the code. }
 function GetScriStac(var Arg2): string;
 begin end;
+{ Link stub for UpdateScriStac2; the defining unit supplies the code. }
 procedure UpdateScriStac2(Arg: byte; var Arg2);
 begin end;
+{ Link stub for UpdateScriQueu2; the defining unit supplies the code. }
 procedure UpdateScriQueu2(Arg: byte; var Arg2);
 begin end;
+{ Link stub for GetScriFunc; the defining unit supplies the code. }
 function GetScriFunc(Arg: TStr30; var Arg2): word;
 begin end;
+{ Link stub for UpdateScriFunc; the defining unit supplies the code. }
 procedure UpdateScriFunc(Arg: TStr30; var Arg2);
 begin end;
+{ Link stub for ClearScriLabe; the defining unit supplies the code. }
 function ClearScriLabe(Arg5: string; Arg6: longint; Arg: longint; var Arg2): longint;
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for ScriFuncGetScriFunc; the defining unit supplies the code. }
 function ScriFuncGetScriFunc(var Arg2): word;
 begin end;
 end.

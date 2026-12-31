@@ -3,48 +3,48 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..65] of byte; f: string end;
+  TFields = record Filler: array[0..65] of byte; f: string end;  { view starts at +0x42, TFields member f }
   PFields = ^TFields;
-  TFields2 = record Filler: array[0..4] of byte; f: string end;
+  TFields2 = record Filler: array[0..4] of byte; f: string end;  { view starts at +0x05, TFields2 member f }
   PFields2 = ^TFields2;
-  TFields3 = record Filler: array[0..126] of byte; f: string end;
+  TFields3 = record Filler: array[0..126] of byte; f: string end;  { view starts at +0x7F, TFields3 member f }
   PFields3 = ^TFields3;
   TByteArray1 = array[0..0] of byte;
   TStr20 = string[20];
   PWord = ^word;
   PPointer = ^pointer;
-  TFields4 = record Filler: array[0..23] of byte; f: longint end;
+  TFields4 = record Filler: array[0..23] of byte; f: longint end;  { view starts at +0x18, TFields4 member f }
   PFields4 = ^TFields4;
-  TFields5 = record Filler: array[0..3] of byte; f: longint end;
+  TFields5 = record Filler: array[0..3] of byte; f: longint end;  { view starts at +0x04, TFields5 member f }
   PFields5 = ^TFields5;
-  TFields6 = record Filler: array[0..660] of byte; f: string end;
+  TFields6 = record Filler: array[0..660] of byte; f: string end;  { view starts at +0x295, TFields6 member f }
   PFields6 = ^TFields6;
   TByteArray4 = array[0..3] of byte;
   TStr79 = string[79];
-  TView = record case byte of 0: (FieldValue: byte) end;
+  TView = record case byte of 0: (FieldValue: byte) end;  { field value }
   PView = ^TView;
   TStr30 = string[30];
   TStr24 = string[24];
   TStr40 = string[40];
   TStr12 = string[12];
   PByte = ^byte;
-  TFields7 = record Filler: array[0..0] of byte; f: byte end;
+  TFields7 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields7 member f }
   PFields7 = ^TFields7;
   TStr60 = string[60];
-  TFields8 = record Filler: array[0..4] of byte; f: TStr60 end;
+  TFields8 = record Filler: array[0..4] of byte; f: TStr60 end;  { view starts at +0x05, TFields8 member f }
   PFields8 = ^TFields8;
-  TFields9 = record Filler: array[0..65] of byte; f: TStr60 end;
+  TFields9 = record Filler: array[0..65] of byte; f: TStr60 end;  { view starts at +0x42, TFields9 member f }
   PFields9 = ^TFields9;
-  TFields10 = record Filler: array[0..126] of byte; f: TStr60 end;
+  TFields10 = record Filler: array[0..126] of byte; f: TStr60 end;  { view starts at +0x7F, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler: array[0..1] of byte; f: byte end;
+  TFields11 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields11 member f }
   PFields11 = ^TFields11;
-  TFields12 = record Filler: array[0..2] of byte; f: byte end;
+  TFields12 = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields12 member f }
   PFields12 = ^TFields12;
-  TFields13 = record Filler: array[0..3] of byte; f: byte end;
+  TFields13 = record Filler: array[0..3] of byte; f: byte end;  { view starts at +0x04, TFields13 member f }
   PFields13 = ^TFields13;
   TStr80 = string[80];
-  TFields14 = record Filler: array[0..226] of byte; f: word end;
+  TFields14 = record Filler: array[0..226] of byte; f: word end;  { view starts at +0xE3, TFields14 member f }
   PFields14 = ^TFields14;
   TByteArray257 = array[0..256] of byte;
   TStr128 = string[128];
@@ -54,73 +54,73 @@ type
   TStr76 = string[76];
   TStr38 = string[38];
   TItems = array[0..1] of pointer;
-var SetuArea17: char;
-var UserArea76: char;
-var ExtPArea30: char;
-var FaxRArea21: byte;
-var FaxRArea22: TStr16;
-var FaxRArea8: pointer;
-var CentreCol: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var ModeArea2: char;
-var ModeArea3: char;
-var CallArea17: TStr5;
-var ModeArea37: char;
-var LastKey: word;
-var FaxRArea23: byte;
-var FaxDArea2: longint;
-var FaxRArea9: longint;
-var FaxDArea4: word;
-var FaxDArea3: byte;
-var FaxRArea7: pointer;
-var FaxRArea38: TStr24;
-var EngArea20: byte;
-var FaxDArea: longint;
-var FaxDArea8: word;
-var FaxCArea28: TStr46;
-var SetuArea10: byte;
-var StarArea12: byte;
-var NodeArea8: integer;
-var PbSeArea354: TStr40;
-var EngArea8: pointer;
-var PbSeArea401: TStr12;
-var FaxCArea12: TStr79;
-var FaxVArea10: TStr76;
-var CallArea4: word;
-var FidoArea15: TStr5;
-var FaxRArea36: TStr30;
-var FaxRArea37: TStr30;
-var FaxVArea7: TStr38;
-var FaxVArea4: byte;
-var PortResult: word;
-var FaxVArea18: TStr46;
-var FaxVArea5: longint;
-var FaxVArea8: byte;
-var FaxCArea27: word;
-var DgroArea74: word;
-var FaxVArea15: word;
-var EngArea24: char;
-var EngArea25: word;
-var FidoArea22: word;
-var EngArea25Count: longint;
-var FaxDArea5: byte;
-var FaxDArea6: byte;
-var FaxDArea7: byte;
-var ModeArea6: longint;
-var FaxCArea22: byte;
-var UserArea52: byte;
-var ExtPArea26: byte;
-var FileArea20: integer;
-var FidoArea32View: TItems;
+var SetuArea17: char;  { imported char in FAXDIAL }
+var UserArea76: char;  { imported char in FAXDIAL }
+var ExtPArea30: char;  { imported char in FAXDIAL }
+var FaxRArea21: byte;  { imported byte in FAXDIAL }
+var FaxRArea22: TStr16;  { imported TStr16 in FAXDIAL }
+var FaxRArea8: pointer;  { imported pointer in FAXDIAL }
+var CentreCol: byte;  { imported byte in FAXDIAL }
+var UserArea26: char;  { imported char in FAXDIAL }
+var UserArea28: char;  { imported char in FAXDIAL }
+var UserArea27: char;  { imported char in FAXDIAL }
+var ModeArea2: char;  { imported char in FAXDIAL }
+var ModeArea3: char;  { imported char in FAXDIAL }
+var CallArea17: TStr5;  { imported TStr5 in FAXDIAL }
+var ModeArea37: char;  { imported char in FAXDIAL }
+var LastKey: word;  { imported word in FAXDIAL }
+var FaxRArea23: byte;  { imported byte in FAXDIAL }
+var FaxDArea2: longint;  { imported longint in FAXDIAL }
+var FaxRArea9: longint;  { imported longint in FAXDIAL }
+var FaxDArea4: word;  { imported word in FAXDIAL }
+var FaxDArea3: byte;  { imported byte in FAXDIAL }
+var FaxRArea7: pointer;  { imported pointer in FAXDIAL }
+var FaxRArea38: TStr24;  { imported TStr24 in FAXDIAL }
+var EngArea20: byte;  { imported byte in FAXDIAL }
+var FaxDArea: longint;  { imported longint in FAXDIAL }
+var FaxDArea8: word;  { imported word in FAXDIAL }
+var FaxCArea28: TStr46;  { imported TStr46 in FAXDIAL }
+var SetuArea10: byte;  { imported byte in FAXDIAL }
+var StarArea12: byte;  { imported byte in FAXDIAL }
+var NodeArea8: integer;  { imported integer in FAXDIAL }
+var PbSeArea354: TStr40;  { imported TStr40 in FAXDIAL }
+var EngArea8: pointer;  { imported pointer in FAXDIAL }
+var PbSeArea401: TStr12;  { imported TStr12 in FAXDIAL }
+var FaxCArea12: TStr79;  { imported TStr79 in FAXDIAL }
+var FaxVArea10: TStr76;  { imported TStr76 in FAXDIAL }
+var CallArea4: word;  { imported word in FAXDIAL }
+var FidoArea15: TStr5;  { imported TStr5 in FAXDIAL }
+var FaxRArea36: TStr30;  { imported TStr30 in FAXDIAL }
+var FaxRArea37: TStr30;  { imported TStr30 in FAXDIAL }
+var FaxVArea7: TStr38;  { imported TStr38 in FAXDIAL }
+var FaxVArea4: byte;  { imported byte in FAXDIAL }
+var PortResult: word;  { imported word in FAXDIAL }
+var FaxVArea18: TStr46;  { imported TStr46 in FAXDIAL }
+var FaxVArea5: longint;  { imported longint in FAXDIAL }
+var FaxVArea8: byte;  { imported byte in FAXDIAL }
+var FaxCArea27: word;  { imported word in FAXDIAL }
+var DgroArea74: word;  { imported word in FAXDIAL }
+var FaxVArea15: word;  { imported word in FAXDIAL }
+var EngArea24: char;  { imported char in FAXDIAL }
+var EngArea25: word;  { imported word in FAXDIAL }
+var FidoArea22: word;  { imported word in FAXDIAL }
+var EngArea25Count: longint;  { imported longint in FAXDIAL }
+var FaxDArea5: byte;  { imported byte in FAXDIAL }
+var FaxDArea6: byte;  { imported byte in FAXDIAL }
+var FaxDArea7: byte;  { imported byte in FAXDIAL }
+var ModeArea6: longint;  { imported longint in FAXDIAL }
+var FaxCArea22: byte;  { imported byte in FAXDIAL }
+var UserArea52: byte;  { imported byte in FAXDIAL }
+var ExtPArea26: byte;  { imported byte in FAXDIAL }
+var FileArea20: integer;  { imported integer in FAXDIAL }
+var FidoArea32View: TItems;  { imported TItems in FAXDIAL }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 function PadRight(S: string; Width: byte): string;
 procedure UpdateOpCrt5(Arg5: byte; Arg4: byte);
 procedure WriteAt(Col: byte; Row: byte; S: string);
 function DeviDialGetError(Arg4: byte): string;
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg10: char; Arg11: char; Arg: byte; Arg2: byte;
-    Arg3: char; Arg4: string);
+    Arg3: char; Arg4: string);  { imported char in FAXDIAL, imported string in FAXDIAL }
 procedure RunWindows4;
 function RepeatChar(Code: byte; Width: byte): string;
 procedure ProcessWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg5: byte; Arg4: byte);
@@ -194,159 +194,235 @@ procedure TermKeysUpdateTransfer(Arg4: byte);
 procedure TermKeysUpdateTime(Arg3: byte; Arg4: pointer);
 procedure CloseWindow;
 implementation
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg5: byte; Arg4: byte);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for DeviDialGetError; the defining unit supplies the code. }
 function DeviDialGetError(Arg4: byte): string;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg10: char; Arg11: char; Arg: byte; Arg2: byte;
     Arg3: char; Arg4: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg5: byte; Arg4: byte);
 begin end;
+{ Link stub for StrUtilCopyData; the defining unit supplies the code. }
 function StrUtilCopyData(Arg5: string; Arg4: byte): string;
 begin end;
+{ Link stub for WindowsCopyText; the defining unit supplies the code. }
 procedure WindowsCopyText(Arg2: byte; Arg3: byte; Arg4: string);
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for RunApMisc; the defining unit supplies the code. }
 function RunApMisc(Arg4: word): string;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg5: string; Arg4: byte);
 begin end;
+{ Link stub for PortStatus; the defining unit supplies the code. }
 function PortStatus: word;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for FaxDataGetFaxData15; the defining unit supplies the code. }
 function FaxDataGetFaxData15(Arg4: pointer): word;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg4: string): string;
 begin end;
+{ Link stub for GetFaxData4; the defining unit supplies the code. }
 function GetFaxData4(Arg4: pointer): TStr79;
 begin end;
+{ Link stub for TrimLeft; the defining unit supplies the code. }
 function TrimLeft(S: string): string;
 begin end;
+{ Link stub for GetFaxClass3; the defining unit supplies the code. }
 function GetFaxClass3(Arg4: pointer): TStr20;
 begin end;
+{ Link stub for RunTermEng3; the defining unit supplies the code. }
 procedure RunTermEng3(Arg4: string);
 begin end;
+{ Link stub for SetFaxClass6; the defining unit supplies the code. }
 procedure SetFaxClass6(Arg10: pointer; var Arg; var Arg3; var Arg4);
 begin end;
+{ Link stub for OnOff; the defining unit supplies the code. }
 function OnOff(Enabled: boolean): string;
 begin end;
+{ Link stub for SetFaxQueue2; the defining unit supplies the code. }
 procedure SetFaxQueue2(Arg8: pointer; var Arg10; var Arg; var Arg3; var Arg4);
 begin end;
+{ Link stub for SetFaxClass5; the defining unit supplies the code. }
 procedure SetFaxClass5(Arg8: pointer; var Arg10; var Arg; var Arg3; var Arg4);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for GetMenuFmt; the defining unit supplies the code. }
 function GetMenuFmt(Arg4: byte): string;
 begin end;
+{ Link stub for StrUtilDeleteText4; the defining unit supplies the code. }
 function StrUtilDeleteText4(Arg4: longint): string;
 begin end;
+{ Link stub for TermEngGetTermEng10; the defining unit supplies the code. }
 function TermEngGetTermEng10(Arg4: pointer): longint;
 begin end;
+{ Link stub for ScanMenuFmt; the defining unit supplies the code. }
 procedure ScanMenuFmt(Arg4: longint);
 begin end;
+{ Link stub for ApMiscUpdateApMisc; the defining unit supplies the code. }
 procedure ApMiscUpdateApMisc(Arg4: word);
 begin end;
+{ Link stub for GetStrUtil14; the defining unit supplies the code. }
 function GetStrUtil14(Arg: string; Arg3: longint; Arg4: longint): string;
 begin end;
+{ Link stub for SetFAttr; the defining unit supplies the code. }
 procedure SetFAttr(var Arg5; Arg4: word);
 begin end;
+{ Link stub for FaxDataSetStatus2; the defining unit supplies the code. }
 procedure FaxDataSetStatus2(Arg10: pointer; Arg: string; Arg3: TStr79; Arg4: TStr79);
 begin end;
+{ Link stub for PollFaxQueue; the defining unit supplies the code. }
 procedure PollFaxQueue(Arg4: longint);
 begin end;
+{ Link stub for FaxClassSetStatus8; the defining unit supplies the code. }
 procedure FaxClassSetStatus8(Arg4: pointer);
 begin end;
+{ Link stub for RunFaxClass10; the defining unit supplies the code. }
 function RunFaxClass10(Arg4: pointer): byte;
 begin end;
+{ Link stub for FaxQueueSetStatus; the defining unit supplies the code. }
 procedure FaxQueueSetStatus(var Arg3; Arg4: TStr20);
 begin end;
+{ Link stub for SetFaxQueue; the defining unit supplies the code. }
 procedure SetFaxQueue(Arg3: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetFaxData2; the defining unit supplies the code. }
 procedure SetFaxData2(Arg3: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetFaxData7; the defining unit supplies the code. }
 procedure SetFaxData7(Arg3: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetFaxData5; the defining unit supplies the code. }
 procedure SetFaxData5(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for SetFaxData4; the defining unit supplies the code. }
 procedure SetFaxData4(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for FreeFaxQueue; the defining unit supplies the code. }
 procedure FreeFaxQueue(var Arg4);
 begin end;
+{ Link stub for FaxClassSetStatus7; the defining unit supplies the code. }
 procedure FaxClassSetStatus7(var Arg; Arg3: TStr20; Arg4: longint);
 begin end;
+{ Link stub for SetApCom6; the defining unit supplies the code. }
 procedure SetApCom6(Arg3: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetApCom3; the defining unit supplies the code. }
 procedure SetApCom3(Arg3: pointer; Arg4: pointer);
 begin end;
+{ Link stub for SetFaxClass8; the defining unit supplies the code. }
 procedure SetFaxClass8(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for SetFaxData3; the defining unit supplies the code. }
 procedure SetFaxData3(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for SetFaxClass; the defining unit supplies the code. }
 procedure SetFaxClass(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for SetFaxClass9; the defining unit supplies the code. }
 procedure SetFaxClass9(Arg3: pointer; Arg4: string);
 begin end;
+{ Link stub for FaxDataUpdateFaxData26; the defining unit supplies the code. }
 procedure FaxDataUpdateFaxData26(Arg5: pointer; Arg4: word);
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg5: string; Arg4: byte);
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg4: longint);
 begin end;
+{ Link stub for FaxClassCopyText2; the defining unit supplies the code. }
 function FaxClassCopyText2(Arg12: pointer; var Arg6; var Arg8: openstring; var Arg11: openstring; var Arg3: openstring;
   Arg4:
     byte): boolean;
 begin end;
+{ Link stub for FaxClassGetFaxClass22; the defining unit supplies the code. }
 function FaxClassGetFaxClass22(Arg9: pointer; var Arg11; var Arg2; var Arg5; Arg4: byte): boolean;
 begin end;
+{ Link stub for FreeFaxClass2; the defining unit supplies the code. }
 procedure FreeFaxClass2(var Arg4);
 begin end;
+{ Link stub for GetFaxClass; the defining unit supplies the code. }
 function GetFaxClass(Arg5: pointer; Arg4: byte): byte;
 begin end;
+{ Link stub for DispatchFaxClass; the defining unit supplies the code. }
 procedure DispatchFaxClass(Arg: pointer; var Arg3; var Arg4);
 begin end;
+{ Link stub for FaxClassUpdateFaxClass59; the defining unit supplies the code. }
 procedure FaxClassUpdateFaxClass59(Arg2: pointer; Arg5: longint; Arg4: byte);
 begin end;
+{ Link stub for FaxClassGetFaxClass27; the defining unit supplies the code. }
 function FaxClassGetFaxClass27(Arg4: pointer): word;
 begin end;
+{ Link stub for Secs2Tics; the defining unit supplies the code. }
 function Secs2Tics(Seconds: longint): longint;
 begin end;
+{ Link stub for FaxTablSetReset; the defining unit supplies the code. }
 function FaxTablSetReset(Arg4: TStr128): longint;
 begin end;
+{ Link stub for RunTermEng7; the defining unit supplies the code. }
 procedure RunTermEng7;
 begin end;
+{ Link stub for ReportTermEngAddress; the defining unit supplies the code. }
 procedure ReportTermEngAddress(Arg4: byte);
 begin end;
+{ Link stub for ChangeBaud; the defining unit supplies the code. }
 procedure ChangeBaud(Arg3: pointer; Arg4: longint);
 begin end;
+{ Link stub for DialerReadDateFile; the defining unit supplies the code. }
 procedure DialerReadDateFile(Arg5: string; Arg4: byte);
 begin end;
+{ Link stub for ReportDialogsCarrier2; the defining unit supplies the code. }
 procedure ReportDialogsCarrier2(Arg4: byte);
 begin end;
+{ Link stub for TermKeysUpdateTransfer; the defining unit supplies the code. }
 procedure TermKeysUpdateTransfer(Arg4: byte);
 begin end;
+{ Link stub for TermKeysUpdateTime; the defining unit supplies the code. }
 procedure TermKeysUpdateTime(Arg3: byte; Arg4: pointer);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
 end.

@@ -18,6 +18,7 @@ procedure IemsiAllocBufferServer;
 procedure WriteIrq;
 implementation
 
+{ Associate a path with PbFiArea18. }
 procedure IemsiWriteWrite;
 
 begin
@@ -37,6 +38,7 @@ begin
 end;
 
 
+{ Update FileArea19 and call PItems. }
 procedure ProcessIemsi(Arg3: string);
 var
   ArgView: byte absolute Arg3;
@@ -53,6 +55,7 @@ begin
 end;
 
 
+{ Update IemsArea2. }
 function GetIemsi(Arg3: string): word;
 var
   Value: byte;
@@ -87,6 +90,7 @@ begin
 end;
 
 
+{ Call TStr10 and StartClock and compute the return value. }
 function IemsiReadKey(var Arg5; Arg3: longint): boolean;
 
 begin
@@ -124,10 +128,11 @@ begin
 end;
 
 
+{ Update LastKey, EmsiArea, CallArea4 and call fillchar. }
 function IemsiReadKey2(Arg3: byte): boolean;
 var
-  Temp: TByteArray1;
-  Total: longint;
+  Temp: TByteArray1;  { temp }
+  Total: longint;  { UpdateCrc32 result }
 
 begin
   IemsiReadKey2 := false;
@@ -185,9 +190,10 @@ begin
 end;
 
 
+{ Fill the buffer at IemsArea4. }
 procedure UpperIemsi;
 var
-  Temp: word;
+  Temp: word;  { GetIemsi result }
 
 begin
   HostArea9 := 1;
@@ -265,6 +271,7 @@ begin
 end;
 
 
+{ Update UserArea76, LastKey and call OpenWindow. }
 procedure IemsiUnpackDateSession(Arg3: byte);
 
 begin
@@ -315,11 +322,12 @@ begin
 end;
 
 
+{ Fill the buffer at IemsArea11. }
 procedure IemsiClearIemsi3;
 var
-  Temp: word;
-  Temp2: TByteArray1;
-  Temp3: TStr50;
+  Temp: word;  { GetIemsi result }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr50;  { argument to UpdateApmiApmo4 }
   Value3: byte absolute Temp3;
 
 begin
@@ -387,12 +395,13 @@ begin
 end;
 
 
+{ Call DaysToDate and compute the return value. }
 function IemsiGetIemsi2: string;
 var
-  Temp: word;
+  Temp: word;  { argument to ZeroPad }
   Num2: word;
-  Total: word;
-  Temp4: TByteArray4;
+  Total: word;  { argument to DaysToDate }
+  Temp4: TByteArray4;  { temp4 }
 
 begin
   if (UserArea48=0) or (UserArea48=21914) then begin
@@ -407,14 +416,15 @@ begin
 end;
 
 
+{ Dispatch on KeysArea27 and call fillchar, ProcessIemsi. }
 function IemsiClearIemsi4: boolean;
 var
-  Temp: TByteArray1;
-  Total: longint;
-  Temp5: TByteArray1;
-  Temp6: TStr80;
+  Temp: TByteArray1;  { temp }
+  Total: longint;  { UpdateCrc32 result }
+  Temp5: TByteArray1;  { temp5 }
+  Temp6: TStr80;  { argument to ProcessIemsi }
   Value4: TByteArray1;
-  Temp7: TStr80;
+  Temp7: TStr80;  { argument to ProcessIemsi }
   Value5: byte absolute Temp7;
   Value6: byte absolute Temp6;
   Temp8: TByteArray81 absolute Temp6;
@@ -523,20 +533,21 @@ begin
 end;
 
 
+{ Update EmsiArea, PbFiArea2Text, FileArea19 and call fillchar. }
 function IemsiClearIemsi5: byte;
 var
-  Temp: TByteArray1;
-  Total: longint;
-  Temp6: TByteArray82;
+  Temp: TByteArray1;  { temp }
+  Total: longint;  { UpdateCrc32 result }
+  Temp6: TByteArray82;  { temp6 }
   Value4: byte;
-  Temp9: TByteArray3;
-  Temp10: TByteArray2;
-  Temp11: TByteArray2;
-  Temp12: TByteArray2;
-  Temp13: TByteArray2;
-  Temp14: TByteArray2;
-  Temp15: TByteArray2;
-  Total2: longint;
+  Temp9: TByteArray3;  { argument to GetTime }
+  Temp10: TByteArray2;  { argument to GetTime }
+  Temp11: TByteArray2;  { argument to GetTime }
+  Temp12: TByteArray2;  { argument to GetDate }
+  Temp13: TByteArray2;  { argument to GetDate }
+  Temp14: TByteArray2;  { argument to GetDate }
+  Temp15: TByteArray2;  { argument to GetDate }
+  Total2: longint;  { argument to PackTime }
 
 begin
   IemsiClearIemsi5 := 1;
@@ -579,11 +590,12 @@ begin
 end;
 
 
+{ Write "Received IEMSI request" and other text. }
 procedure IemsiAllocBufferServer;
 label Branch, Branch2, Branch3;
 var
   Value7: byte;
-  Temp16: TByteArray11;
+  Temp16: TByteArray11;  { argument to IemsiReadKey }
   Temp17: TStr10 absolute Temp16;
 
 begin
@@ -681,11 +693,12 @@ Branch3:
 end;
 
 
+{ Write "Nice tune" and other text. }
 procedure WriteIrq;
 label Branch4, Branch5, Branch6, Branch7, Branch8;
 var
   Value7: byte;
-  Temp16: TByteArray11;
+  Temp16: TByteArray11;  { argument to IemsiReadKey }
   Temp17: TStr10 absolute Temp16;
 
 begin

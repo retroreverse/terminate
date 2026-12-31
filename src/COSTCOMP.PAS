@@ -27,9 +27,11 @@ function CostCompGetCostComp8(Arg: string): boolean;
 function ChangeCostComp(Arg: string): boolean;
 function SetCostComp(Arg5: string; Arg2: string; var Arg): boolean;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 function CostCompGetCostComp9(Arg: byte): boolean;
 begin end;
 
+{ Call fillchar. }
 procedure ClearCostComp(var Arg);
 
 begin
@@ -37,11 +39,12 @@ begin
 end;
 
 
+{ Set the result to Num2 or Num. }
 function GetCostComp(Arg: byte): word;
 var
   Num: word;
   Num2: word;
-  Total: word;
+  Total: word;  { total }
 
 begin
   asm
@@ -68,6 +71,7 @@ begin
 end;
 
 
+{ Test the DOS memory block signature and owner segment. }
 function CostCompGetCostComp(Arg3: word; Arg: word): boolean;
 
 begin
@@ -75,6 +79,7 @@ begin
 end;
 
 
+{ Update FieldWord, FieldWord2 and call ClearCostComp. }
 procedure UpdateCostComp(Arg2: word; var Arg);
 var
   Num3: word;
@@ -103,6 +108,7 @@ begin
 end;
 
 
+{ Call UpdateCostComp. }
 procedure CostCompUpdateCostComp(var Arg);
 
 begin
@@ -110,6 +116,7 @@ begin
 end;
 
 
+{ Call CostCompUpdateCostComp and TFields. }
 procedure CostCompUpdateCostComp2(Arg4: word; Arg2: word; var Arg);
 
 begin
@@ -122,6 +129,7 @@ begin
 end;
 
 
+{ Call ClearCostComp and CostCompUpdateCostComp2. }
 procedure CostCompUpdateCostComp3(var Arg);
 var
   Num3: word;
@@ -137,6 +145,7 @@ begin
 end;
 
 
+{ Allocate storage for FieldPtr. }
 procedure CostCompClearCostComp(var Arg3; Arg: word);
 var
   Num3: word;
@@ -162,6 +171,7 @@ begin
 end;
 
 
+{ Call freemem and ClearCostComp. }
 procedure CostCompUpdateCostComp4(var Arg);
 var
   Num: TByteArray4;
@@ -174,6 +184,7 @@ begin
 end;
 
 
+{ Update memw. }
 procedure CostCompUpdateCostComp5(Arg: TByteArray8);
 var
   ArgView: word absolute Arg;
@@ -185,11 +196,12 @@ begin
 end;
 
 
+{ Update Addr, Addr2 and call move. }
 procedure CostCompClearCostComp2(Arg2: TByteArray8; Arg: TByteArray8);
 var
   Num4: word;
-  Addr: pointer;
-  Addr2: pointer;
+  Addr: pointer;  { argument to PByte }
+  Addr2: pointer;  { argument to PByte }
   ArgView2: word absolute Arg2;
   ArgView3: word absolute Arg;
   ArgView4: TFields absolute Arg2;
@@ -211,6 +223,7 @@ begin
 end;
 
 
+{ Apply inc to word. }
 procedure CostCompUpdateCostComp6(Arg2: pointer; var Arg);
 
 begin
@@ -220,6 +233,7 @@ begin
 end;
 
 
+{ Call CostCompUpdateCostComp6 and compute the return value. }
 function CostCompGetCostComp2(Arg: pointer): word;
 var
   Num: word;
@@ -236,12 +250,13 @@ begin
 end;
 
 
+{ Call TByteArray2 and CostCompUpdateCostComp6 and compute the return value. }
 function CostCompGetCostComp3(Arg2: pointer; var Arg): word;
 var
   Num: word;
   Num2: word;
-  Total: word;
-  Flag: boolean;
+  Total: word;  { total }
+  Flag: boolean;  { PByteArray2 result }
 
 begin
   string(Arg) := UpdateApmiApmo4(string(Arg));
@@ -271,9 +286,10 @@ begin
 end;
 
 
+{ Call CostCompUpdateCostComp6 and move and compute the return value. }
 function CostCompClearCostComp3(Arg5: TByteArray8; Arg2: string; Arg: string): boolean;
 var
-  Addr3: pointer;
+  Addr3: pointer;  { argument to CostCompGetCostComp3 }
   Num5: word;
   Num6: word;
   Num7: word;
@@ -323,11 +339,12 @@ begin
 end;
 
 
+{ Update Addr4, Arg and call move. }
 function CostCompGetCostComp4(Arg2: TByteArray8; Arg: string): boolean;
 var
   Num11: word;
   Num12: word;
-  Addr4: pointer;
+  Addr4: pointer;  { argument to CostCompGetCostComp2 }
   ArgView2: word absolute Arg2;
   ArgView3: byte absolute Arg;
   ArgView4: TFields absolute Arg2;
@@ -353,13 +370,15 @@ begin
 end;
 
 
+{ Update ax, bx, cx and call MsDos. }
 function CostCompGetCostComp5(var Arg2; Arg: longint): byte;
 type
-  regs = record ax, bx, cx, dx, bp, si, di, ds, es, flags: word end;
+  regs = record ax, bx, cx, dx, bp, si, di, ds, es, flags: word end;  { ax, bx, cx, dx, bp, si, di, ds, es, flags }
+  { handle, mode, bufsize, private, bufpos, bufend }
   textrec = record handle, mode, bufsize, private, bufpos, bufend: word end;
-  long = record lo, hi: word end;
+  long = record lo, hi: word end;  { lo, hi }
 var
-  Total2: longint;
+  Total2: longint;  { argument to long }
 
 begin
   with regs(CostArea2), textrec(Arg2) do begin
@@ -384,10 +403,11 @@ begin
 end;
 
 
+{ Update CostArea2Word, CostArea3, CostArea4 and call MsDos. }
 function CostCompGetCostComp6(var Arg): longint;
 var
   Num2: word;
-  Total: word;
+  Total: word;  { total }
 
 begin
   with PView3(@Arg)^ do begin
@@ -428,9 +448,10 @@ begin
 end;
 
 
+{ Update CostArea2Word, CostArea3, CostArea4 and call MsDos. }
 function CostCompGetCostComp7(var Arg): longint;
 var
-  Total: longint;
+  Total: longint;  { total }
   Temp: TFields absolute Total;
   Num13: word absolute Total;
 
@@ -461,6 +482,7 @@ begin
 end;
 
 
+{ Update ArgView5, CostArea2Word, CostArea6 and call MsDos. }
 function CostCompGetCostComp8(Arg: string): boolean;
 var
   ArgView: byte absolute Arg;
@@ -485,11 +507,12 @@ begin
 end;
 
 
+{ Call getdir and chdir and compute the return value. }
 function ChangeCostComp(Arg: string): boolean;
 var
   Num14: word;
-  Temp2: TStr79;
-  Temp3: TStr79;
+  Temp2: TStr79;  { argument to getdir }
+  Temp3: TStr79;  { argument to getdir }
   Value: byte;
   ArgView: byte absolute Arg;
   ArgView3: TFields4 absolute Arg;
@@ -525,15 +548,16 @@ begin
 end;
 
 
+{ Associate a path with Temp7. }
 function SetCostComp(Arg5: string; Arg2: string; var Arg): boolean;
 var
-  Temp5: TByteArray128;
-  Temp6: TByteArray128;
+  Temp5: TByteArray128;  { argument to GetFAttr }
+  Temp6: TByteArray128;  { argument to GetFAttr }
   Num15: word;
   Num16: word;
   Num17: word;
-  Temp7: TFields6 absolute Temp5;
-  Temp8: TFields6 absolute Temp6;
+  Temp7: TFields6 absolute Temp5;  { file used by SetCostComp }
+  Temp8: TFields6 absolute Temp6;  { file used by SetCostComp }
 
 begin
   SetCostComp := false;

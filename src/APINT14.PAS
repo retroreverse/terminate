@@ -37,6 +37,7 @@ procedure SetApInt143;
 procedure ApInt14UpdateApInt1449;
 implementation
 
+{ Update Int1Area2, Int1Area3, FieldValue and call Intr. }
 procedure ApInt14CallDos(Arg4: pointer);
 
 begin
@@ -50,6 +51,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue3, TimeArea3View and call UpdateSmalHel3. }
 procedure AllocateApInt14(var Arg6; Arg3: shortint; Arg4: longint);
 var
   Value: byte;
@@ -122,6 +124,7 @@ begin
 end;
 
 
+{ Update PortResult, TimeArea3View and call AllocateApInt14. }
 procedure iInitPort(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11: byte; Arg6: byte; Arg5: longint; Arg4:
     word);
 
@@ -141,6 +144,7 @@ begin
 end;
 
 
+{ Update PortResult, TimeArea3View and call UpdateSmalHel3. }
 procedure iDonePort(Arg4: pointer);
 
 begin
@@ -151,12 +155,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1442(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Dispatch on ArgView and call SetApInt142, Intr. }
 procedure iSetLine(Arg10: pointer; Arg6: longint; Arg3: byte; Arg5: shortint; Arg4: shortint);
 var
   Value: byte;
@@ -231,6 +237,7 @@ begin
 end;
 
 
+{ Call PLongint and PByte. }
 procedure iGetLine(Arg7: pointer; Arg12: pointer; Arg10: pointer; Arg6: pointer; Arg5: pointer; Arg4: byte);
 
 begin
@@ -250,6 +257,7 @@ begin
 end;
 
 
+{ Call SetApInt142. }
 procedure iSetModem(Arg3: longint; Arg5: word; Arg4: word);
 
 begin
@@ -257,6 +265,7 @@ begin
 end;
 
 
+{ Call SetApInt142 and PByte. }
 procedure SetApInt14(Arg11: longint; Arg3: pointer; Arg4: pointer);
 
 begin
@@ -266,6 +275,7 @@ begin
 end;
 
 
+{ Update PortResult, FieldValue32, Int1Area2 and call Intr. }
 procedure ApInt14CallDos2(Arg3: pointer; var Arg4);
 
 begin
@@ -293,6 +303,7 @@ begin
 end;
 
 
+{ Update FieldValue36, FieldValue35 and call PByte. }
 procedure ApInt14UpdateApInt1429(Arg6: pointer; Arg5: pointer; Arg4: word);
 
 begin
@@ -314,6 +325,7 @@ begin
 end;
 
 
+{ Update PortResult, Int1Area, Int1Area2 and call Intr. }
 procedure ApInt14CallDos3(Arg5: pointer; Arg4: byte);
 
 begin
@@ -332,11 +344,12 @@ begin
 end;
 
 
+{ Return odd(Temp3.f). }
 function iCharReady(Arg4: pointer): boolean;
 var
-  Temp: TByteArray12;
+  Temp: TByteArray12;  { temp }
   Num2: word;
-  Temp2: TStr5;
+  Temp2: TStr5;  { temp2 }
   Temp3: TFields3 absolute Temp2;
   Value5: byte absolute Temp2;
 
@@ -352,6 +365,7 @@ begin
 end;
 
 
+{ Update Int1Area2, Int1Area3, FieldValue40 and call Intr. }
 function iTransReady(Arg4: pointer): boolean;
 
 begin
@@ -366,6 +380,7 @@ begin
 end;
 
 
+{ Call SetApInt142. }
 procedure RunApInt142(Arg4: longint);
 
 begin
@@ -373,30 +388,35 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1443(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1444(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1445(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1446(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Call FieldData9. }
 procedure SetApInt142(Arg5: pointer; Arg4: word);
 
 begin
@@ -412,6 +432,7 @@ begin
 end;
 
 
+{ Call ApInt14CallDos and compute the return value. }
 function GetApInt14(Arg4: pointer): byte;
 
 begin
@@ -420,6 +441,7 @@ begin
 end;
 
 
+{ Call ApInt14CallDos and compute the return value. }
 function GetApInt142(Arg4: pointer): byte;
 
 begin
@@ -428,6 +450,7 @@ begin
 end;
 
 
+{ Call SetApInt142. }
 procedure RunApInt147(Arg11: longint; Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
@@ -435,6 +458,7 @@ begin
 end;
 
 
+{ Call SetApInt142 and compute the return value. }
 function GetApInt143(Arg4: longint): byte;
 
 begin
@@ -443,6 +467,7 @@ begin
 end;
 
 
+{ Call SetApInt142. }
 procedure RunApInt148(Arg11: longint; Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
@@ -450,6 +475,7 @@ begin
 end;
 
 
+{ Call SetApInt142 and compute the return value. }
 function GetApInt144(Arg4: longint): byte;
 
 begin
@@ -458,6 +484,7 @@ begin
 end;
 
 
+{ Call SetApInt142. }
 procedure RunApInt149(Arg6: longint; Arg3: word; Arg5: word; Arg4: word);
 
 begin
@@ -465,6 +492,7 @@ begin
 end;
 
 
+{ Call PWord. }
 procedure ApInt14UpdateApInt1447(Arg7: word; Arg8: word; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
 
 begin
@@ -475,12 +503,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApInt14UpdateApInt1448(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure SetApInt143;
 
 begin
@@ -515,6 +545,7 @@ begin
 end;
 
 
+{ Update UartArea53. }
 procedure ApInt14UpdateApInt1449;
 
 begin

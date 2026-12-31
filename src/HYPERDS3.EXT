@@ -2,7 +2,7 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var HypeArea: byte;
-var HypeArea2: word;
+var HypeArea: byte;  { imported byte in HYPERDS3 }
+var HypeArea2: word;  { imported word in HYPERDS3 }
 implementation
 end.

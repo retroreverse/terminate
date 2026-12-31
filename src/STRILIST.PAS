@@ -5,17 +5,17 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
     end;
     constructor InitStriList;
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..11] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..11] of byte);  { raw bytes of TObjectView2 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateStriList2;
   end;
@@ -24,6 +24,7 @@ function GetStriList(var Arg2): string;
 function StriListGetStriList(var Arg2): string;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitStriList;
 
 begin
@@ -32,9 +33,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateStriList2;
 var
-  Addr: pointer;
+  Addr: pointer;  { copied from Fields.DataPtr }
 
 begin
   while Fields.DataPtr<>nil do begin
@@ -48,9 +50,10 @@ begin
 end;
 
 
+{ Allocate storage for Addr2. }
 procedure UpdateStriList(Arg: string; var Arg2);
 var
-  Addr2: pointer;
+  Addr2: pointer;  { argument to getmem }
   ArgView: byte absolute Arg;
 
 begin
@@ -74,6 +77,7 @@ begin
 end;
 
 
+{ Call TFields4 and compute the return value. }
 function GetStriList(var Arg2): string;
 
 begin
@@ -86,6 +90,7 @@ begin
 end;
 
 
+{ Call TFields4 and compute the return value. }
 function StriListGetStriList(var Arg2): string;
 
 begin

@@ -8,8 +8,8 @@ type
   TByteArray256 = array[0..255] of byte;
   TByteArray2 = array[0..1] of byte;
   TItems = array[0..0] of longint;
-  TFields = record Filler: array[0..1] of byte; f: TItems end;
-  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..1] of byte; f: TItems end;  { view starts at +0x02, TFields member f }
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields2 member f }
   TByteArray128 = array[0..127] of byte;
   TFields3 = file;
   TCallBack = procedure;
@@ -19,26 +19,26 @@ type
   TCharArray129 = array[0..128] of char;
   TStr20 = string[20];
   TCharSet = set of 0..255;
-var UserArea28: char;
-var SetuArea17: char;
-var ModeArea37: char;
-var ScreenCols: char;
-var NodeArea8: integer;
-var ScreenRows: char;
-var EngArea50: char;
-var ModeArea38: char;
-var FaxArea12: char;
-var WinPArea18: boolean;
-var DialArea4: char;
-var ProtArea11: byte;
-var PbFiArea2: string;
-var WinPArea8: byte;
-var ScrArea15: TCallBack;
-var LastKey: word;
-var FileArea28: char;
-var FileArea27: char;
-var SetuArea8: byte;
-var SetuArea: TCharSet;
+var UserArea28: char;  { imported char in FILEVIEW }
+var SetuArea17: char;  { imported char in FILEVIEW }
+var ModeArea37: char;  { imported char in FILEVIEW }
+var ScreenCols: char;  { imported char in FILEVIEW }
+var NodeArea8: integer;  { imported integer in FILEVIEW }
+var ScreenRows: char;  { imported char in FILEVIEW }
+var EngArea50: char;  { imported char in FILEVIEW }
+var ModeArea38: char;  { imported char in FILEVIEW }
+var FaxArea12: char;  { imported char in FILEVIEW }
+var WinPArea18: boolean;  { imported boolean in FILEVIEW }
+var DialArea4: char;  { imported char in FILEVIEW }
+var ProtArea11: byte;  { imported byte in FILEVIEW }
+var PbFiArea2: string;  { imported string in FILEVIEW }
+var WinPArea8: byte;  { imported byte in FILEVIEW }
+var ScrArea15: TCallBack;  { imported callback for FILEVIEW }
+var LastKey: word;  { imported word in FILEVIEW }
+var FileArea28: char;  { imported char in FILEVIEW }
+var FileArea27: char;  { imported char in FILEVIEW }
+var SetuArea8: byte;  { imported byte in FILEVIEW }
+var SetuArea: TCharSet;  { imported TCharSet in FILEVIEW }
 function VideHelpGetVideHelp(Arg: longint): string;
 function CostCompGetCostComp7(var Arg): longint;
 function VideHelpGetVideHelp3(Arg: byte): string;
@@ -55,7 +55,7 @@ procedure WriteAt(Col: byte; Row: byte; S: string);
 procedure TermKeysCloseClose;
 procedure TermKeysUpdateError;
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg10: char; Arg11: char; Arg2: byte; Arg3: byte;
-    Arg4: char; Arg: string);
+    Arg4: char; Arg: string);  { imported char in FILEVIEW, imported string in FILEVIEW }
 procedure RunWindows4;
 function ApmiApmoGetApmiApmo6(Arg: string): string;
 function CostCompGetCostComp6(var Arg): longint;
@@ -81,84 +81,123 @@ function WinPickGetWinPick22(Arg7: byte; Arg8: byte; Arg9: char; Arg10: char; Ar
 procedure ShowFileTagsScreen;
 procedure DispatchWindows(Arg10: byte; Arg11: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg: byte);
 implementation
+{ Link stub for VideHelpGetVideHelp; the defining unit supplies the code. }
 function VideHelpGetVideHelp(Arg: longint): string;
 begin end;
+{ Link stub for CostCompGetCostComp7; the defining unit supplies the code. }
 function CostCompGetCostComp7(var Arg): longint;
 begin end;
+{ Link stub for VideHelpGetVideHelp3; the defining unit supplies the code. }
 function VideHelpGetVideHelp3(Arg: byte): string;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for CostCompGetCostComp5; the defining unit supplies the code. }
 function CostCompGetCostComp5(var Arg4; Arg: longint): byte;
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg: byte);
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg: string): string;
 begin end;
+{ Link stub for WinPickUpdateWinPick20; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick20;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for TermKeysCloseClose; the defining unit supplies the code. }
 procedure TermKeysCloseClose;
 begin end;
+{ Link stub for TermKeysUpdateError; the defining unit supplies the code. }
 procedure TermKeysUpdateError;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg10: char; Arg11: char; Arg2: byte; Arg3: byte;
     Arg4: char; Arg: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg: string): string;
 begin end;
+{ Link stub for CostCompGetCostComp6; the defining unit supplies the code. }
 function CostCompGetCostComp6(var Arg): longint;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys18; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys18(Arg: string);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg5: byte; Arg: byte);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv16; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv16;
 begin end;
+{ Link stub for GetMouseDrv3; the defining unit supplies the code. }
 function GetMouseDrv3: boolean;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for GetWinPick10; the defining unit supplies the code. }
 function GetWinPick10(Arg: word): word;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for GetMouseDrv; the defining unit supplies the code. }
 function GetMouseDrv: boolean;
 begin end;
+{ Link stub for GetMouseDrv2; the defining unit supplies the code. }
 function GetMouseDrv2: word;
 begin end;
+{ Link stub for MouseDrvUpdateMouseDrv17; the defining unit supplies the code. }
 procedure MouseDrvUpdateMouseDrv17;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for RunWinPick3; the defining unit supplies the code. }
 procedure RunWinPick3;
 begin end;
+{ Link stub for WinPickGetWinPick22; the defining unit supplies the code. }
 function WinPickGetWinPick22(Arg7: byte; Arg8: byte; Arg9: char; Arg10: char; Arg11: byte; var Arg3: openstring; Arg:
   TCharSet): word;
 begin end;
+{ Link stub for ShowFileTagsScreen; the defining unit supplies the code. }
 procedure ShowFileTagsScreen;
 begin end;
+{ Link stub for DispatchWindows; the defining unit supplies the code. }
 procedure DispatchWindows(Arg10: byte; Arg11: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg: byte);
 begin end;
 end.

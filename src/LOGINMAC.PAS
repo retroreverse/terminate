@@ -8,6 +8,7 @@ procedure UpdateCountry;
 procedure LoginMacUpdateSend;
 implementation
 
+{ Update HostArea27, ModeArea23, PbFiArea2 and call LongStr. }
 procedure LoginMacUpdateCarrier;
 var
   Num: word;
@@ -38,6 +39,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys22 and TermScrUpdateAbort. }
 procedure UpdateCountry;
 var
   Num: word;
@@ -74,6 +76,7 @@ begin
 end;
 
 
+{ Write "Enter password for   :". }
 procedure LoginMacUpdateSend;
 var
   Num: word;

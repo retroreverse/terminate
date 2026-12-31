@@ -4,56 +4,58 @@ unit Imports;
 interface
 type
   PByte = ^byte;
-  TFields = record Filler: array[0..1] of byte; f: word end;
+  TFields = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields member f }
+  { view starts at +0x03, field value, view starts at +0x02 }
   TView = record case byte of 0: (Filler2: array[0..2] of byte; FieldValue: byte); 1: (Filler3: array[0..1] of byte;
-  FieldValue2: byte) end;
+  FieldValue2: byte) end;  { field value2 }
   PView = ^TView;
   TByteArray1 = array[0..0] of byte;
   TByteArray12 = array[0..11] of byte;
   TStr3 = string[3];
-  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TFields2 = record Filler: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields2 member f }
   TCharArray256 = array[0..255] of char;
   TCallBack = procedure(var Arg);
-  TFields3 = record Filler: array[0..108] of byte; f: TCallBack end;
+  TFields3 = record Filler: array[0..108] of byte; f: TCallBack end;  { view starts at +0x6D, TFields3 member f }
   PFields3 = ^TFields3;
   TItems = array[0..1] of pointer;
-var OpCrArea11: word;
-var PortResult: word;
-var UartArea35: longint;
-var UartArea36: longint;
-var UartArea37: longint;
-var ComArea3: longint;
-var UartArea38: longint;
-var ExtPArea39: longint;
-var UartArea39: longint;
-var CompArea4: longint;
-var UartArea40: longint;
-var FaxCArea30: longint;
-var ComArea4: longint;
-var CompArea5: longint;
-var UartArea41: longint;
-var UartArea42: longint;
-var ComArea5: longint;
-var UartArea43: longint;
-var UartArea44: longint;
-var UartArea45: longint;
-var UartArea46: longint;
-var UartArea47: longint;
-var UartArea48: longint;
-var UartArea49: longint;
-var ComArea6: longint;
-var UartArea50: longint;
-var UartArea51: longint;
-var ComArea7: longint;
-var ComArea8: longint;
-var UartArea52: longint;
-var ExitAddress: longint;
-var PortArea4: longint;
-var TimeArea3View: TItems;
-var PortArea5: word;
-var UartArea53: longint;
+var OpCrArea11: word;  { imported word in APPORT }
+var PortResult: word;  { imported word in APPORT }
+var UartArea35: longint;  { imported longint in APPORT }
+var UartArea36: longint;  { imported longint in APPORT }
+var UartArea37: longint;  { imported longint in APPORT }
+var ComArea3: longint;  { imported longint in APPORT }
+var UartArea38: longint;  { imported longint in APPORT }
+var ExtPArea39: longint;  { imported longint in APPORT }
+var UartArea39: longint;  { imported longint in APPORT }
+var CompArea4: longint;  { imported longint in APPORT }
+var UartArea40: longint;  { imported longint in APPORT }
+var FaxCArea30: longint;  { imported longint in APPORT }
+var ComArea4: longint;  { imported longint in APPORT }
+var CompArea5: longint;  { imported longint in APPORT }
+var UartArea41: longint;  { imported longint in APPORT }
+var UartArea42: longint;  { imported longint in APPORT }
+var ComArea5: longint;  { imported longint in APPORT }
+var UartArea43: longint;  { imported longint in APPORT }
+var UartArea44: longint;  { imported longint in APPORT }
+var UartArea45: longint;  { imported longint in APPORT }
+var UartArea46: longint;  { imported longint in APPORT }
+var UartArea47: longint;  { imported longint in APPORT }
+var UartArea48: longint;  { imported longint in APPORT }
+var UartArea49: longint;  { imported longint in APPORT }
+var ComArea6: longint;  { imported longint in APPORT }
+var UartArea50: longint;  { imported longint in APPORT }
+var UartArea51: longint;  { imported longint in APPORT }
+var ComArea7: longint;  { imported longint in APPORT }
+var ComArea8: longint;  { imported longint in APPORT }
+var UartArea52: longint;  { imported longint in APPORT }
+var ExitAddress: longint;  { imported longint in APPORT }
+var PortArea4: longint;  { imported longint in APPORT }
+var TimeArea3View: TItems;  { imported TItems in APPORT }
+var PortArea5: word;  { imported word in APPORT }
+var UartArea53: longint;  { imported longint in APPORT }
 procedure Intr(Arg2: byte; var Arg3);
 implementation
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg2: byte; var Arg3);
 begin end;
 end.

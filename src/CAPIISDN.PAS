@@ -5,14 +5,14 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..531] of byte);
-      0: (DataValue: byte);
-      1: (DataView: TFields);
-      2: (DataView2: TFields2);
-      3: (DataView3: TFields3);
-      4: (DataView4: TFields4);
-      5: (DataView5: TFields5);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..531] of byte);  { raw bytes of TObjectView }
+      0: (DataValue: byte);  { data value }
+      1: (DataView: TFields);  { data view }
+      2: (DataView2: TFields2);  { data view2 }
+      3: (DataView3: TFields3);  { data view3 }
+      4: (DataView4: TFields4);  { data view4 }
+      5: (DataView5: TFields5);  { data view5 }
     end;
     constructor InitCapiIsdn;
   end;
@@ -26,6 +26,7 @@ procedure CapiIsdnSetReset(var Arg2);
 function CapiIsdnWriteClose(var Arg2): boolean;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitCapiIsdn;
 
 begin
@@ -39,11 +40,12 @@ begin
 end;
 
 
+{ Update Temp2. }
 function GetCapiIsdn(var Arg; var Arg2): word;
 var
   Num: word;
-  Temp: TByteArray1;
-  Temp2: TStr10;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr10;  { argument to val }
   Num2: word;
   Value: byte;
   Value2: byte absolute Temp2;
@@ -70,12 +72,13 @@ begin
 end;
 
 
+{ Update Temp3, Temp4. }
 function CapiIsdnGetCapiIsdn(var Arg2): string;
 var
   Temp3: byte;
   Value3: byte;
-  Letter: TByteArray1;
-  Temp4: TStr10;
+  Letter: TByteArray1;  { letter }
+  Temp4: TStr10;  { temp4 }
   Value4: byte absolute Temp4;
 
 begin
@@ -99,6 +102,7 @@ begin
 end;
 
 
+{ Call TFields6 and TFields10 and compute the return value. }
 function UppercaseError(Arg: char; var Arg2): boolean;
 
 begin
@@ -139,18 +143,19 @@ begin
 end;
 
 
+{ Dispatch on Letter and call TFields5, TFields. }
 procedure UpdateCapiIsdn(var Arg2);
 var
-  Temp3: byte;
+  Temp3: byte;  { temp3 }
   Value3: byte;
-  Letter: char;
-  Temp5: TStr40;
-  Letter2: char;
-  Temp6: TByteArray1;
+  Letter: char;  { letter }
+  Temp5: TStr40;  { temp5 }
+  Letter2: char;  { letter2 }
+  Temp6: TByteArray1;  { temp6 }
   Num3: word;
   Num4: word;
   Value5: byte;
-  Temp7: TByteArray3;
+  Temp7: TByteArray3;  { temp7 }
   Value6: byte;
   Value7: byte;
   Value8: byte;
@@ -162,10 +167,11 @@ var
   Temp9: TByteArray41 absolute Temp5;
   Letter3: char absolute Num3;
 
+  { Dispatch on Letter and call TFields5, TFields. }
   function ClearAnswer(Arg3: word; Arg4: word): string;
   var
-    Temp10: TByteArray1;
-    Temp11: TStr20;
+    Temp10: TByteArray1;  { temp10 }
+    Temp11: TStr20;  { argument to str }
     Value13: byte absolute Temp11;
 
   begin
@@ -545,9 +551,10 @@ begin
 end;
 
 
+{ Call TFields6 and TFields37. }
 procedure CapiIsdnUpdateCapiIsdn(var Arg2);
 var
-  Temp3: byte;
+  Temp3: byte;  { temp3 }
 
 begin
   TFields6(Arg2).f := 0;
@@ -579,10 +586,11 @@ begin
 end;
 
 
+{ Update Temp12. }
 function CapiIsdnGetCapiIsdn2(var Arg2): string;
 var
-  Temp3: TByteArray1;
-  Temp12: TStr128;
+  Temp3: TByteArray1;  { temp3 }
+  Temp12: TStr128;  { copy result }
   Value14: byte absolute Temp12;
 
 begin
@@ -595,12 +603,13 @@ begin
 end;
 
 
+{ Associate a path with Temp15. }
 procedure CapiIsdnSetReset(var Arg2);
 var
-  Temp13: TByteArray256;
-  Temp14: string;
+  Temp13: TByteArray256;  { temp13 }
+  Temp14: string;  { argument to readln }
   Value15: byte;
-  Temp15: text absolute Temp13;
+  Temp15: text absolute Temp13;  { file used by CapiIsdnSetReset }
   Value16: byte absolute Temp14;
   Temp16: TByteArray256 absolute Temp14;
 
@@ -627,10 +636,11 @@ begin
 end;
 
 
+{ Associate a path with Temp18. }
 function CapiIsdnWriteClose(var Arg2): boolean;
 var
-  Temp17: TByteArray257;
-  Temp18: text absolute Temp17;
+  Temp17: TByteArray257;  { temp17 }
+  Temp18: text absolute Temp17;  { file used by CapiIsdnWriteClose }
 
 begin
   assign(Temp18, CapiIsdnGetCapiIsdn2(byte(Arg2)));                   { Associate the file with its DOS name. }

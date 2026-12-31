@@ -3,77 +3,77 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
-  TFields2 = record Filler: array[0..256] of byte; f: byte end;
-  TFields3 = record Filler: array[0..287] of byte; f: byte end;
-  TFields4 = record Filler: array[0..369] of byte; f: byte end;
-  TFields5 = record Filler: array[0..368] of byte; f: byte end;
-  TFields6 = record Filler: array[0..450] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
+  TFields2 = record Filler: array[0..256] of byte; f: byte end;  { view starts at +0x101, TFields2 member f }
+  TFields3 = record Filler: array[0..287] of byte; f: byte end;  { view starts at +0x120, TFields3 member f }
+  TFields4 = record Filler: array[0..369] of byte; f: byte end;  { view starts at +0x172, TFields4 member f }
+  TFields5 = record Filler: array[0..368] of byte; f: byte end;  { view starts at +0x171, TFields5 member f }
+  TFields6 = record Filler: array[0..450] of byte; f: byte end;  { view starts at +0x1C3, TFields6 member f }
   TCharArray2 = array[0..1] of char;
-  TFields7 = record Filler: array[0..450] of byte; f: TCharArray2 end;
+  TFields7 = record Filler: array[0..450] of byte; f: TCharArray2 end;  { view starts at +0x1C3, TFields7 member f }
   TByteArray1 = array[0..0] of byte;
   TStr10 = string[10];
   TByteArray2 = array[0..1] of byte;
-  TFields8 = record Filler: array[0..355] of byte; f: TByteArray2 end;
-  TFields9 = record Filler: array[0..346] of byte; f: char end;
+  TFields8 = record Filler: array[0..355] of byte; f: TByteArray2 end;  { view starts at +0x164, TFields8 member f }
+  TFields9 = record Filler: array[0..346] of byte; f: char end;  { view starts at +0x15B, TFields9 member f }
   TStr80 = string[80];
-  TFields10 = record Filler: array[0..450] of byte; f: TStr80 end;
-  TFields11 = record Filler: array[0..369] of byte; f: TStr80 end;
-  TFields12 = record Filler: array[0..344] of byte; f: char end;
-  TFields13 = record Filler: array[0..0] of byte; f: string end;
-  TFields14 = record Filler: array[0..345] of byte; f: char end;
+  TFields10 = record Filler: array[0..450] of byte; f: TStr80 end;  { view starts at +0x1C3, TFields10 member f }
+  TFields11 = record Filler: array[0..369] of byte; f: TStr80 end;  { view starts at +0x172, TFields11 member f }
+  TFields12 = record Filler: array[0..344] of byte; f: char end;  { view starts at +0x159, TFields12 member f }
+  TFields13 = record Filler: array[0..0] of byte; f: string end;  { view starts at +0x01, TFields13 member f }
+  TFields14 = record Filler: array[0..345] of byte; f: char end;  { view starts at +0x15A, TFields14 member f }
   TStr20 = string[20];
-  TFields15 = record Filler: array[0..318] of byte; f: byte end;
-  TFields16 = record Filler: array[0..0] of byte; f: char end;
-  TFields17 = record Filler: array[0..366] of byte; f: char end;
-  TFields18 = record Filler: array[0..355] of byte; f: byte end;
-  TFields19 = record Filler: array[0..365] of byte; f: byte end;
-  TFields20 = record Filler: array[0..321] of byte; f: shortint end;
-  TFields21 = record Filler: array[0..336] of byte; f: shortint end;
-  TFields22 = record Filler: array[0..367] of byte; f: char end;
-  TFields23 = record Filler: array[0..320] of byte; f: char end;
-  TFields24 = record Filler: array[0..341] of byte; f: char end;
-  TFields25 = record Filler: array[0..347] of byte; f: char end;
-  TFields26 = record Filler: array[0..348] of byte; f: word end;
-  TFields27 = record Filler: array[0..350] of byte; f: word end;
-  TFields28 = record Filler: array[0..352] of byte; f: char end;
-  TFields29 = record Filler: array[0..353] of byte; f: char end;
-  TFields30 = record Filler: array[0..450] of byte; f: string end;
+  TFields15 = record Filler: array[0..318] of byte; f: byte end;  { view starts at +0x13F, TFields15 member f }
+  TFields16 = record Filler: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields16 member f }
+  TFields17 = record Filler: array[0..366] of byte; f: char end;  { view starts at +0x16F, TFields17 member f }
+  TFields18 = record Filler: array[0..355] of byte; f: byte end;  { view starts at +0x164, TFields18 member f }
+  TFields19 = record Filler: array[0..365] of byte; f: byte end;  { view starts at +0x16E, TFields19 member f }
+  TFields20 = record Filler: array[0..321] of byte; f: shortint end;  { view starts at +0x142, TFields20 member f }
+  TFields21 = record Filler: array[0..336] of byte; f: shortint end;  { view starts at +0x151, TFields21 member f }
+  TFields22 = record Filler: array[0..367] of byte; f: char end;  { view starts at +0x170, TFields22 member f }
+  TFields23 = record Filler: array[0..320] of byte; f: char end;  { view starts at +0x141, TFields23 member f }
+  TFields24 = record Filler: array[0..341] of byte; f: char end;  { view starts at +0x156, TFields24 member f }
+  TFields25 = record Filler: array[0..347] of byte; f: char end;  { view starts at +0x15C, TFields25 member f }
+  TFields26 = record Filler: array[0..348] of byte; f: word end;  { view starts at +0x15D, TFields26 member f }
+  TFields27 = record Filler: array[0..350] of byte; f: word end;  { view starts at +0x15F, TFields27 member f }
+  TFields28 = record Filler: array[0..352] of byte; f: char end;  { view starts at +0x161, TFields28 member f }
+  TFields29 = record Filler: array[0..353] of byte; f: char end;  { view starts at +0x162, TFields29 member f }
+  TFields30 = record Filler: array[0..450] of byte; f: string end;  { view starts at +0x1C3, TFields30 member f }
   TStr30 = string[30];
-  TFields31 = record Filler: array[0..287] of byte; f: TStr30 end;
-  TFields32 = record Filler: array[0..256] of byte; f: TStr30 end;
-  TFields33 = record Filler: array[0..319] of byte; f: byte end;
-  TFields34 = record Filler: array[0..342] of byte; f: char end;
-  TFields35 = record Filler: array[0..343] of byte; f: char end;
-  TFields36 = record Filler: array[0..354] of byte; f: char end;
+  TFields31 = record Filler: array[0..287] of byte; f: TStr30 end;  { view starts at +0x120, TFields31 member f }
+  TFields32 = record Filler: array[0..256] of byte; f: TStr30 end;  { view starts at +0x101, TFields32 member f }
+  TFields33 = record Filler: array[0..319] of byte; f: byte end;  { view starts at +0x140, TFields33 member f }
+  TFields34 = record Filler: array[0..342] of byte; f: char end;  { view starts at +0x157, TFields34 member f }
+  TFields35 = record Filler: array[0..343] of byte; f: char end;  { view starts at +0x158, TFields35 member f }
+  TFields36 = record Filler: array[0..354] of byte; f: char end;  { view starts at +0x163, TFields36 member f }
   TStr40 = string[40];
   TByteArray3 = array[0..2] of byte;
   TByteArray41 = array[0..40] of byte;
-  TFields37 = record Filler: array[0..367] of byte; f: byte end;
-  TFields38 = record Filler: array[0..354] of byte; f: byte end;
-  TFields39 = record Filler: array[0..341] of byte; f: byte end;
-  TFields40 = record Filler: array[0..342] of byte; f: byte end;
-  TFields41 = record Filler: array[0..343] of byte; f: byte end;
-  TFields42 = record Filler: array[0..344] of byte; f: byte end;
-  TFields43 = record Filler: array[0..345] of byte; f: byte end;
-  TFields44 = record Filler: array[0..346] of byte; f: byte end;
-  TFields45 = record Filler: array[0..347] of byte; f: byte end;
-  TFields46 = record Filler: array[0..352] of byte; f: byte end;
-  TFields47 = record Filler: array[0..353] of byte; f: byte end;
-  TFields48 = record Filler: array[0..366] of byte; f: byte end;
-  TFields49 = record Filler: array[0..320] of byte; f: byte end;
-  TFields50 = record Filler: array[0..321] of byte; f: byte end;
-  TFields51 = record Filler: array[0..322] of byte; f: byte end;
-  TFields52 = record Filler: array[0..336] of byte; f: byte end;
-  TFields53 = record Filler: array[0..337] of byte; f: longint end;
+  TFields37 = record Filler: array[0..367] of byte; f: byte end;  { view starts at +0x170, TFields37 member f }
+  TFields38 = record Filler: array[0..354] of byte; f: byte end;  { view starts at +0x163, TFields38 member f }
+  TFields39 = record Filler: array[0..341] of byte; f: byte end;  { view starts at +0x156, TFields39 member f }
+  TFields40 = record Filler: array[0..342] of byte; f: byte end;  { view starts at +0x157, TFields40 member f }
+  TFields41 = record Filler: array[0..343] of byte; f: byte end;  { view starts at +0x158, TFields41 member f }
+  TFields42 = record Filler: array[0..344] of byte; f: byte end;  { view starts at +0x159, TFields42 member f }
+  TFields43 = record Filler: array[0..345] of byte; f: byte end;  { view starts at +0x15A, TFields43 member f }
+  TFields44 = record Filler: array[0..346] of byte; f: byte end;  { view starts at +0x15B, TFields44 member f }
+  TFields45 = record Filler: array[0..347] of byte; f: byte end;  { view starts at +0x15C, TFields45 member f }
+  TFields46 = record Filler: array[0..352] of byte; f: byte end;  { view starts at +0x161, TFields46 member f }
+  TFields47 = record Filler: array[0..353] of byte; f: byte end;  { view starts at +0x162, TFields47 member f }
+  TFields48 = record Filler: array[0..366] of byte; f: byte end;  { view starts at +0x16F, TFields48 member f }
+  TFields49 = record Filler: array[0..320] of byte; f: byte end;  { view starts at +0x141, TFields49 member f }
+  TFields50 = record Filler: array[0..321] of byte; f: byte end;  { view starts at +0x142, TFields50 member f }
+  TFields51 = record Filler: array[0..322] of byte; f: byte end;  { view starts at +0x143, TFields51 member f }
+  TFields52 = record Filler: array[0..336] of byte; f: byte end;  { view starts at +0x151, TFields52 member f }
+  TFields53 = record Filler: array[0..337] of byte; f: longint end;  { view starts at +0x152, TFields53 member f }
   TStr128 = string[128];
   TByteArray256 = array[0..255] of byte;
-  TFields54 = record Filler: array[0..367] of byte; f: shortint end;
-  TFields55 = record Filler: array[0..319] of byte; f: shortint end;
-  TFields56 = record Filler: array[0..318] of byte; f: shortint end;
+  TFields54 = record Filler: array[0..367] of byte; f: shortint end;  { view starts at +0x170, TFields54 member f }
+  TFields55 = record Filler: array[0..319] of byte; f: shortint end;  { view starts at +0x140, TFields55 member f }
+  TFields56 = record Filler: array[0..318] of byte; f: shortint end;  { view starts at +0x13F, TFields56 member f }
   TByteArray257 = array[0..256] of byte;
-var DigiArea5: word;
-var DigiArea15: byte;
+var DigiArea5: word;  { imported word in CAPIISDN }
+var DigiArea15: byte;  { imported byte in CAPIISDN }
 function GetIsdnUtil: string;
 function IsdnUtilGetIsdnUtil3: string;
 function IsdnUtilGetIsdnUtil2: string;
@@ -82,18 +82,25 @@ procedure SetHelpTopic(HelpFile: string; Topic: string);
 procedure SetupIntlUpdateSetupIntl15;
 function FExpand(const Arg2: string): string;
 implementation
+{ Link stub for GetIsdnUtil; the defining unit supplies the code. }
 function GetIsdnUtil: string;
 begin end;
+{ Link stub for IsdnUtilGetIsdnUtil3; the defining unit supplies the code. }
 function IsdnUtilGetIsdnUtil3: string;
 begin end;
+{ Link stub for IsdnUtilGetIsdnUtil2; the defining unit supplies the code. }
 function IsdnUtilGetIsdnUtil2: string;
 begin end;
+{ Link stub for NewTimerSecs; the defining unit supplies the code. }
 procedure NewTimerSecs(var Timer; Seconds: longint);
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for FExpand; the defining unit supplies the code. }
 function FExpand(const Arg2: string): string;
 begin end;
 end.

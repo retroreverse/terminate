@@ -6,15 +6,16 @@ uses Imports;
 procedure RunSmartPad4;
 implementation
 
+{ Associate a path with PbFiArea18. }
 procedure RunSmartPad4;
 var
   Num: word;
-  Addr: pointer;
-  Temp: shortint;
-  Temp2: TByteArray7;
-  Letter: char;
-  Temp3: TStr20;
-  Flag: boolean;
+  Addr: pointer;  { addr }
+  Temp: shortint;  { temp }
+  Temp2: TByteArray7;  { temp2 }
+  Letter: char;  { letter }
+  Temp3: TStr20;  { temp3 }
+  Flag: boolean;  { boolean for RunSmartPad4 }
   Temp4: TFields absolute Temp2;
   Temp5: TFields2 absolute Temp2;
   Idx: integer absolute Temp2;
@@ -24,9 +25,10 @@ var
   Temp7: TFields12 absolute Temp2;
   Total: longint absolute Temp2;
 
+  { Associate a path with PbFiArea18. }
   procedure SmartPadAssignFile(Arg12: byte);
   var
-    Temp8: string;
+    Temp8: string;  { argument to readln }
 
   begin
     Num := 0;
@@ -67,9 +69,10 @@ var
   end;
 
 
+  { Write "SMARTNOTE:". }
   procedure SmartPadAssignFileLine;
   var
-    Temp9: TStr79;
+    Temp9: TStr79;  { ExpandEnv result }
 
   begin
     Temp9 := ExpandEnv(PhonArea16+DgroArea26View);
@@ -112,6 +115,7 @@ var
   end;
 
 
+  { Call WriteColourAt. }
   procedure DrawSmartPad(Arg13: word; Arg12: word);
   var
     ArgView: byte absolute Arg13;
@@ -122,6 +126,7 @@ var
   end;
 
 
+  { Call ColourRect. }
   procedure PaintSmartPad;
 
   begin
@@ -129,6 +134,7 @@ var
   end;
 
 
+  { Call DrawSmartPad. }
   procedure RunSmartPad;
 
   begin
@@ -136,6 +142,7 @@ var
   end;
 
 
+  { Call RunSmartPad and PaintSmartPad. }
   procedure RunSmartPad2;
 
   begin
@@ -154,6 +161,7 @@ var
   end;
 
 
+  { Call RunSmartPad and PaintSmartPad. }
   procedure RunSmartPad3(Arg12: byte);
 
   begin
@@ -178,6 +186,7 @@ var
   end;
 
 
+  { Update Temp5.f, Temp4.f, Idx2 and call WindowsUpdateWindows43. }
   procedure ProcessSmartPad;
   var
     Idx2: integer;
@@ -213,6 +222,7 @@ var
   end;
 
 
+  { Update Idx2, Temp4.f, Temp5.f and call ProcessSmartPad. }
   procedure ScanSmartPad;
   var
     Idx2: integer;
@@ -234,6 +244,7 @@ var
   end;
 
 
+  { Update UserArea76 and call WriteAt. }
   procedure DrawSmartPad2;
 
   begin
@@ -246,6 +257,7 @@ var
   end;
 
 
+  { Update CallArea4 and call PItems2. }
   procedure ProcessSmartPad2;
 
   begin
@@ -257,6 +269,7 @@ var
   end;
 
 
+  { Update CallArea4, Idx. }
   procedure ScanSmartPad2;
 
   begin
@@ -275,6 +288,7 @@ var
   end;
 
 
+  { Call WriteColourAt. }
   procedure DrawSmartPad3;
   var
     Idx2: integer;
@@ -292,13 +306,14 @@ var
   end;
 
 
+  { Allocate storage for Addr2. }
   procedure SmartPadAllocBufferSearch;
   var
-    Temp10: TByteArray14;
-    Temp11: TByteArray30;
+    Temp10: TByteArray14;  { temp10 }
+    Temp11: TByteArray30;  { argument to FindNext }
     Value4: byte;
     Value5: byte;
-    Addr2: pointer;
+    Addr2: pointer;  { argument to getmem }
     Temp12: TStr13 absolute Temp10;
 
   begin
@@ -381,6 +396,7 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure SmartPadWriteCursor(Arg12: string);
 
   begin

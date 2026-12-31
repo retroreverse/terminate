@@ -22,9 +22,10 @@ procedure StartupFindFileConfiguration; near; forward;
 procedure StartupUpdateStartup9; near; forward;
 procedure StartupAssignFile2; near; forward;
 
+{ Dispatch on Value. }
 function StartupGetStartup4(Arg12: byte; Arg11: byte): byte;
 var
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Num: pointer;
   Value: byte;
   Value2: byte;
@@ -47,13 +48,14 @@ begin
 end;
 
 
+{ Update StarArea3, Total, Total2 and call OpenWindow. }
 procedure StartupGetDirectoryInformation;
 var
-  Temp2: TStr79;
+  Temp2: TStr79;  { argument to getdir }
   Num2: word;
   Num3: word;
-  Total: longint;
-  Total2: longint;
+  Total: longint;  { argument to LongStr }
+  Total2: longint;  { argument to LongStr }
 
 begin
   if StarArea3=0 then begin
@@ -155,9 +157,10 @@ begin
 end;
 
 
+{ Update Total3. }
 function StartupGetStartup5(Arg11: string): longint;
 var
-  Total3: longint;
+  Total3: longint;  { UpdateCrc32 result }
   Value4: byte;
   ArgView: byte absolute Arg11;
   ArgView2: TByteArray256 absolute Arg11;
@@ -175,6 +178,7 @@ begin
 end;
 
 
+{ Update OpCrArea12, StarArea29. }
 procedure StartupUpdateStartup7;
 
 begin
@@ -189,6 +193,7 @@ begin
 end;
 
 
+{ Dispatch on StarArea12 and call TermKeysUpdateTermKeys18, ScreSaveGetScreSave. }
 procedure StartupReadKeyError;
 
 begin
@@ -222,11 +227,12 @@ begin
 end;
 
 
+{ Write "Bios data area updated," and other text. }
 procedure StartupWriteLineData;
 var
   Temp3: shortint;
-  Temp: TByteArray1;
-  Temp4: word;
+  Temp: TByteArray1;  { temp }
+  Temp4: word;  { argument to UartTest1 }
   Value5: byte;
 
 begin
@@ -254,35 +260,36 @@ begin
 end;
 
 
+{ Associate a path with Temp18. }
 function StartupSetReset2: boolean;
 var
-  Temp5: TByteArray9;
-  Temp6: TByteArray6;
+  Temp5: TByteArray9;  { argument to ofs }
+  Temp6: TByteArray6;  { temp6 }
   Value6: byte;
-  Temp7: byte;
-  Temp8: TByteArray108;
-  Temp9: word;
-  Temp10: TByteArray786;
+  Temp7: byte;  { temp7 }
+  Temp8: TByteArray108;  { temp8 }
+  Temp9: word;  { temp9 }
+  Temp10: TByteArray786;  { temp10 }
   Value7: byte;
   Value8: byte;
-  Temp11: TByteArray6;
-  Temp12: TByteArray80;
-  Temp13: TByteArray128;
-  Total4: longint;
-  Total5: longint;
-  Temp14: TByteArray1;
-  Temp15: TByteArray137;
+  Temp11: TByteArray6;  { argument to ofs }
+  Temp12: TByteArray80;  { temp12 }
+  Temp13: TByteArray128;  { temp13 }
+  Total4: longint;  { total4 }
+  Total5: longint;  { total5 }
+  Temp14: TByteArray1;  { argument to ofs }
+  Temp15: TByteArray137;  { temp15 }
   Num4: word;
-  Temp16: TByteArray108;
-  Temp17: TByteArray128;
-  Total6: longint;
-  Temp18: TFields7 absolute Temp13;
+  Temp16: TByteArray108;  { temp16 }
+  Temp17: TByteArray128;  { temp17 }
+  Total6: longint;  { UpdateCrc32 result }
+  Temp18: TFields7 absolute Temp13;  { file used by StartupSetReset2 }
   Temp19: TByteArray80 absolute Temp12;
   Temp20: TFields8 absolute Temp13;
   Temp21: TFields2 absolute Temp5;
   Temp22: TFields3 absolute Temp5;
   Temp23: TFields4 absolute Temp5;
-  Temp24: TFields7 absolute Temp17;
+  Temp24: TFields7 absolute Temp17;  { file used by StartupSetReset2 }
   Temp25: TByteArray108 absolute Temp16;
   Temp26: TFields9 absolute Temp17;
   Temp27: TFields5 absolute Temp16;
@@ -337,6 +344,7 @@ begin
 end;
 
 
+{ Release the storage at ScrArea11. }
 procedure StartupUpdateStartup8;
 
 begin
@@ -355,10 +363,11 @@ begin
 end;
 
 
+{ Write "Configuration was bad or missing, load backup (.CBK) instead" and other text. }
 procedure StartupFindFileConfiguration;
 var
-  Temp9: TByteArray128;
-  Temp29: TFields7 absolute Temp9;
+  Temp9: TByteArray128;  { temp9 }
+  Temp29: TFields7 absolute Temp9;  { file used by StartupFindFileConfiguration }
 
 begin
   FindFirst(StarArea17, 32, PbSeArea408);                             { Start the directory search. }
@@ -534,6 +543,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4 and call UpdateOpCrt10. }
 procedure StartupWriteLine;
 
 begin
@@ -550,17 +560,18 @@ begin
 end;
 
 
+{ Update Temp, Addr, Addr2 and call MsDos. }
 procedure StartupUpdateStartup9;
 var
-  Temp: word;
-  Temp4: TByteArray2;
+  Temp: word;  { temp }
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp7: TByteArray12;
+  Temp7: TByteArray12;  { temp7 }
   Num5: word;
   Value9: byte;
   Value10: byte;
-  Addr: pointer;
-  Addr2: pointer;
+  Addr: pointer;  { addr }
+  Addr2: pointer;  { argument to PWord }
 
 begin
   Temp := 16713;
@@ -575,6 +586,7 @@ begin
 end;
 
 
+{ Associate a path with EngArea55. }
 procedure StartupAssignFile2;
 var
   Temp3: shortint;
@@ -723,10 +735,11 @@ begin
 end;
 
 
+{ Write "A runtime error occured, check ERRORS.LOG for details". }
 procedure StartupSetWindowError;
 var
-  Temp: TByteArray2;
-  Temp4: TByteArray2;
+  Temp: TByteArray2;  { temp }
+  Temp4: TByteArray2;  { temp4 }
 
 begin
   StrUtilCopyData2(longint(ErrTArea3), Temp, Temp4);
@@ -747,6 +760,7 @@ begin
 end;
 
 
+{ Write "Assuming videomode". }
 procedure StartupWriteTime;
 
 begin
@@ -848,6 +862,7 @@ begin
 end;
 
 
+{ Write "TERMINAT.EXE cannot be renamed, please rename back." and other text. }
 procedure StartupClearStart;
 
 begin
@@ -1114,14 +1129,15 @@ begin
 end;
 
 
+{ Release the storage at EmulArea2. }
 procedure RunStartup3;
 var
-  Temp30: TByteArray190;
-  Temp31: TByteArray1;
-  Temp32: TByteArray1;
-  Temp33: TByteArray190;
-  Temp34: TByteArray1;
-  Temp35: TByteArray1;
+  Temp30: TByteArray190;  { temp30 }
+  Temp31: TByteArray1;  { temp31 }
+  Temp32: TByteArray1;  { temp32 }
+  Temp33: TByteArray190;  { temp33 }
+  Temp34: TByteArray1;  { temp34 }
+  Temp35: TByteArray1;  { temp35 }
   Temp36: TByteArray192 absolute Temp35;
   Temp37: TByteArray192 absolute Temp32;
   Temp38: TItems absolute Temp35;
@@ -1131,6 +1147,7 @@ var
   Temp42: TItems absolute Temp31;
   Temp43: TItems2 absolute Temp30;
 
+  { Call UpdateOpCrt11 and WaitRetrace. }
   procedure RunStartup2(Arg13: TByteArray192); near;
 
   begin
@@ -1148,6 +1165,7 @@ var
   end;
 
 
+  { Update Temp36, FidoArea18, CallArea4 and call RunStartup2. }
   procedure ScanStartup; near;
 
   begin
@@ -1175,6 +1193,7 @@ var
   end;
 
 
+  { Release the storage at EmulArea2. }
   procedure StartupFreeBufferPhonebook; near;
 
   begin
@@ -1441,6 +1460,7 @@ begin
 end;
 
 
+{ Update StarArea16, ExitAddress. }
 procedure StartupUpdateStartup10;
 
 begin

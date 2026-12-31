@@ -10,49 +10,49 @@ type
   TByteArray6 = array[0..5] of byte;
   TByteArray2 = array[0..1] of byte;
   TCharArray7 = array[0..6] of char;
-  TFields = record Filler: array[0..1] of byte; f: word end;
+  TFields = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields member f }
   TByteArray16 = array[0..15] of byte;
-  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields2 member f }
   TByteArray11 = array[0..10] of byte;
   TStr4 = string[4];
   TStr1 = string[1];
   TStr8 = string[8];
-var ScrArea5: integer;
-var CpuPArea3: byte;
-var CpuPArea4: boolean;
-var CpuPArea5: boolean;
-var CpuPArea6: byte;
-var CpuPArea7: boolean;
-var CpuPArea8: byte;
-var CpuPArea9: boolean;
-var PbSeArea7: word;
-var CpuPArea10: byte;
-var CpuPArea11: TStr4;
-var CpuPArea12: TStr1;
-var CpuPArea13: TStr1;
-var CpuPArea14: TStr1;
-var CpuPArea15: TStr1;
-var CpuPArea16: boolean;
-var CpuPArea17: boolean;
-var CpuPArea18: boolean;
-var CpuPArea19: byte;
-var PbSeArea12: boolean;
-var DgroArea45: word;
-var ScrArea4: word;
-var CpuPArea: word;
-var CpuPArea2: byte;
-var DgroArea35: boolean;
-var DgroArea36: byte;
-var DgroArea37: byte;
-var DgroArea41: word;
-var DgroArea43: byte;
-var NodeArea7: TStr1;
-var MenuArea2: TStr1;
-var StrUArea: TStr1;
-var WinPArea19: TStr1;
-var WinPArea21: byte;
-var ScrArea13: byte;
-var ScrArea13View: TStr8;
+var ScrArea5: integer;  { imported integer in CPUPROBE }
+var CpuPArea3: byte;  { imported byte in CPUPROBE }
+var CpuPArea4: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea5: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea6: byte;  { imported byte in CPUPROBE }
+var CpuPArea7: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea8: byte;  { imported byte in CPUPROBE }
+var CpuPArea9: boolean;  { imported boolean in CPUPROBE }
+var PbSeArea7: word;  { imported word in CPUPROBE }
+var CpuPArea10: byte;  { imported byte in CPUPROBE }
+var CpuPArea11: TStr4;  { imported TStr4 in CPUPROBE }
+var CpuPArea12: TStr1;  { imported TStr1 in CPUPROBE }
+var CpuPArea13: TStr1;  { imported TStr1 in CPUPROBE }
+var CpuPArea14: TStr1;  { imported TStr1 in CPUPROBE }
+var CpuPArea15: TStr1;  { imported TStr1 in CPUPROBE }
+var CpuPArea16: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea17: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea18: boolean;  { imported boolean in CPUPROBE }
+var CpuPArea19: byte;  { imported byte in CPUPROBE }
+var PbSeArea12: boolean;  { imported boolean in CPUPROBE }
+var DgroArea45: word;  { imported word in CPUPROBE }
+var ScrArea4: word;  { imported word in CPUPROBE }
+var CpuPArea: word;  { imported word in CPUPROBE }
+var CpuPArea2: byte;  { imported byte in CPUPROBE }
+var DgroArea35: boolean;  { imported boolean in CPUPROBE }
+var DgroArea36: byte;  { imported byte in CPUPROBE }
+var DgroArea37: byte;  { imported byte in CPUPROBE }
+var DgroArea41: word;  { imported word in CPUPROBE }
+var DgroArea43: byte;  { imported byte in CPUPROBE }
+var NodeArea7: TStr1;  { imported TStr1 in CPUPROBE }
+var MenuArea2: TStr1;  { imported TStr1 in CPUPROBE }
+var StrUArea: TStr1;  { imported TStr1 in CPUPROBE }
+var WinPArea19: TStr1;  { imported TStr1 in CPUPROBE }
+var WinPArea21: byte;  { imported byte in CPUPROBE }
+var ScrArea13: byte;  { imported byte in CPUPROBE }
+var ScrArea13View: TStr8;  { imported TStr8 in CPUPROBE }
 var EquipmentFlags: word absolute $40: $10;
 procedure MsDos(var Arg);
 procedure Intr(Arg2: byte; var Arg);
@@ -62,18 +62,25 @@ function GetStrUtil16(Arg: byte): byte;
 function LeadingNumber(S: string): longint;
 function ValidDate(Arg: TByteArray6): boolean;
 implementation
+{ Link stub for MsDos; the defining unit supplies the code. }
 procedure MsDos(var Arg);
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg2: byte; var Arg);
 begin end;
+{ Link stub for HyperDskUpdateHyperDsk14; the defining unit supplies the code. }
 procedure HyperDskUpdateHyperDsk14;
 begin end;
+{ Link stub for RunHyperDsk2; the defining unit supplies the code. }
 function RunHyperDsk2: boolean;
 begin end;
+{ Link stub for GetStrUtil16; the defining unit supplies the code. }
 function GetStrUtil16(Arg: byte): byte;
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for ValidDate; the defining unit supplies the code. }
 function ValidDate(Arg: TByteArray6): boolean;
 begin end;
 end.

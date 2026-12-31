@@ -3,7 +3,7 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..1] of byte; f: byte end;
+  TFields = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields member f }
   PFields = ^TFields;
   PByte = ^byte;
   TByteArray128 = array[0..127] of byte;
@@ -11,38 +11,42 @@ type
   TByteArray2 = array[0..1] of byte;
   TFields2 = file;
   PWord = ^word;
-  TFields3 = record Filler: array[0..228] of byte; f: longint end;
+  TFields3 = record Filler: array[0..228] of byte; f: longint end;  { view starts at +0xE5, TFields3 member f }
   PFields3 = ^TFields3;
-  TFields4 = record Filler: array[0..32] of byte; f: byte end;
+  TFields4 = record Filler: array[0..32] of byte; f: byte end;  { view starts at +0x21, TFields4 member f }
   PFields4 = ^TFields4;
-  TFields5 = record Filler: array[0..57] of byte; f: byte end;
+  TFields5 = record Filler: array[0..57] of byte; f: byte end;  { view starts at +0x3A, TFields5 member f }
   PFields5 = ^TFields5;
-  TFields6 = record Filler: array[0..32] of byte; f: string end;
+  TFields6 = record Filler: array[0..32] of byte; f: string end;  { view starts at +0x21, TFields6 member f }
   PFields6 = ^TFields6;
-  TFields7 = record Filler: array[0..62] of byte; f: byte end;
+  TFields7 = record Filler: array[0..62] of byte; f: byte end;  { view starts at +0x3F, TFields7 member f }
   PFields7 = ^TFields7;
-  TFields8 = record Filler: array[0..244] of byte; f: longint end;
+  TFields8 = record Filler: array[0..244] of byte; f: longint end;  { view starts at +0xF5, TFields8 member f }
   PFields8 = ^TFields8;
   TStr40 = string[40];
-  TFields9 = record Filler: array[0..107] of byte; f: TStr40 end;
+  TFields9 = record Filler: array[0..107] of byte; f: TStr40 end;  { view starts at +0x6C, TFields9 member f }
   PFields9 = ^TFields9;
   TStr30 = string[30];
-  TFields10 = record Filler: array[0..1] of byte; f: TStr30 end;
+  TFields10 = record Filler: array[0..1] of byte; f: TStr30 end;  { view starts at +0x02, TFields10 member f }
   PFields10 = ^TFields10;
   TStr24 = string[24];
-  TFields11 = record Filler: array[0..32] of byte; f: TStr24 end;
+  TFields11 = record Filler: array[0..32] of byte; f: TStr24 end;  { view starts at +0x21, TFields11 member f }
   PFields11 = ^TFields11;
-  TFields12 = record Filler: array[0..58] of byte; f: longint end;
+  TFields12 = record Filler: array[0..58] of byte; f: longint end;  { view starts at +0x3B, TFields12 member f }
   PFields12 = ^TFields12;
   TByteArray1 = array[0..0] of byte;
   TStr16 = string[16];
   TStr8 = string[8];
+  { field data, view starts at +0x1F, field data2 }
   TView = record case byte of 0: (FieldData: TStr30); 1: (Filler2: array[0..30] of byte; FieldData2: TStr24); 2: (
-  Filler3: array[0..63] of byte;
+  Filler3: array[0..63] of byte;  { view starts at +0x40 }
+    { field data3, view starts at +0x4C, field data4, view starts at +0x6A }
     FieldData3: TStr8); 3: (Filler4: array[0..75] of byte; FieldData4: TStr24); 4: (Filler5: array[0..105] of byte;
-  FieldData5: TStr40); 5: (Filler6:
+  FieldData5: TStr40); 5: (Filler6:  { field data5 }
+    { field data6, view starts at +0xBE, field data7 }
     array[0..146] of byte; FieldData6: TStr40); 6: (Filler7: array[0..189] of byte; FieldData7: TStr8); 7: (Filler8:
   array[0..198] of byte;
+    { field data8, view starts at +0xD0, field data9 }
     FieldData8: TStr8); 8: (Filler9: array[0..207] of byte; FieldData9: TStr8) end;
   PView = ^TView;
   TStr100 = string[100];
@@ -53,63 +57,63 @@ type
   TItems2 = array[0..1] of longint;
   TStr26 = string[26];
   TStr35 = string[35];
-var PhonArea4: byte;
-var FidoArea32: pointer;
-var UserArea21: byte;
-var UserArea20: shortint;
-var UserArea19: integer;
-var CallArea14: longint;
-var CallArea2: word;
-var CallArea3: word;
-var PhonArea: word;
-var PhonArea2: byte;
-var PhonArea7: byte;
-var CallArea3Value: byte;
-var StrUArea2: longint;
-var PhonArea5: longint;
-var PbFiArea3: integer;
-var FidoArea32View: TItems;
-var PhonArea16: TStr46;
-var PhonArea3: TStr8;
-var NodeArea8: integer;
-var PhonArea18: TFields2;
-var CallArea5: longint;
-var CallArea6: longint;
-var CallArea7: longint;
-var CallArea5Word: word;
-var FidoArea16: byte;
-var PbSeArea408: byte;
-var DosStatus: integer;
-var CallArea10: byte;
-var CallArea11: pointer;
-var SetuArea49: byte;
-var UserArea12: word;
-var PhonArea6: TStr5;
-var PbSeArea373: byte;
-var LastKey: word;
-var PbFiArea: word;
-var CnstArea92View: TItems2;
-var CallArea12: longint;
-var CallArea13: longint;
-var CallArea10View: TStr26;
-var FidoArea18: boolean;
-var CallArea15: integer;
-var PhonArea8: longint;
-var PhonArea9: longint;
-var PhonArea10: pointer;
-var PhonArea11: longint;
-var PhonArea12: longint;
-var PhonArea13: longint;
-var PhonArea14: longint;
-var PhonArea15: longint;
-var PbSeArea57: word;
-var PbSeArea106: TStr35;
-var SetuArea59: byte;
-var SetuArea60: byte;
-var ImpoArea12: TFields2;
-var FidoArea15: TStr5;
-var SetuArea71: byte;
-var SetuArea80: byte;
+var PhonArea4: byte;  { imported byte in PHONEUI }
+var FidoArea32: pointer;  { imported pointer in PHONEUI }
+var UserArea21: byte;  { imported byte in PHONEUI }
+var UserArea20: shortint;  { imported shortint in PHONEUI }
+var UserArea19: integer;  { imported integer in PHONEUI }
+var CallArea14: longint;  { imported longint in PHONEUI }
+var CallArea2: word;  { imported word in PHONEUI }
+var CallArea3: word;  { imported word in PHONEUI }
+var PhonArea: word;  { imported word in PHONEUI }
+var PhonArea2: byte;  { imported byte in PHONEUI }
+var PhonArea7: byte;  { imported byte in PHONEUI }
+var CallArea3Value: byte;  { imported byte in PHONEUI }
+var StrUArea2: longint;  { imported longint in PHONEUI }
+var PhonArea5: longint;  { imported longint in PHONEUI }
+var PbFiArea3: integer;  { imported integer in PHONEUI }
+var FidoArea32View: TItems;  { imported TItems in PHONEUI }
+var PhonArea16: TStr46;  { imported TStr46 in PHONEUI }
+var PhonArea3: TStr8;  { imported TStr8 in PHONEUI }
+var NodeArea8: integer;  { imported integer in PHONEUI }
+var PhonArea18: TFields2;  { imported TFields2 in PHONEUI }
+var CallArea5: longint;  { imported longint in PHONEUI }
+var CallArea6: longint;  { imported longint in PHONEUI }
+var CallArea7: longint;  { imported longint in PHONEUI }
+var CallArea5Word: word;  { imported word in PHONEUI }
+var FidoArea16: byte;  { imported byte in PHONEUI }
+var PbSeArea408: byte;  { imported byte in PHONEUI }
+var DosStatus: integer;  { imported integer in PHONEUI }
+var CallArea10: byte;  { imported byte in PHONEUI }
+var CallArea11: pointer;  { imported pointer in PHONEUI }
+var SetuArea49: byte;  { imported byte in PHONEUI }
+var UserArea12: word;  { imported word in PHONEUI }
+var PhonArea6: TStr5;  { imported TStr5 in PHONEUI }
+var PbSeArea373: byte;  { imported byte in PHONEUI }
+var LastKey: word;  { imported word in PHONEUI }
+var PbFiArea: word;  { imported word in PHONEUI }
+var CnstArea92View: TItems2;  { imported TItems2 in PHONEUI }
+var CallArea12: longint;  { imported longint in PHONEUI }
+var CallArea13: longint;  { imported longint in PHONEUI }
+var CallArea10View: TStr26;  { imported TStr26 in PHONEUI }
+var FidoArea18: boolean;  { imported boolean in PHONEUI }
+var CallArea15: integer;  { imported integer in PHONEUI }
+var PhonArea8: longint;  { imported longint in PHONEUI }
+var PhonArea9: longint;  { imported longint in PHONEUI }
+var PhonArea10: pointer;  { imported pointer in PHONEUI }
+var PhonArea11: longint;  { imported longint in PHONEUI }
+var PhonArea12: longint;  { imported longint in PHONEUI }
+var PhonArea13: longint;  { imported longint in PHONEUI }
+var PhonArea14: longint;  { imported longint in PHONEUI }
+var PhonArea15: longint;  { imported longint in PHONEUI }
+var PbSeArea57: word;  { imported word in PHONEUI }
+var PbSeArea106: TStr35;  { imported TStr35 in PHONEUI }
+var SetuArea59: byte;  { imported byte in PHONEUI }
+var SetuArea60: byte;  { imported byte in PHONEUI }
+var ImpoArea12: TFields2;  { imported TFields2 in PHONEUI }
+var FidoArea15: TStr5;  { imported TStr5 in PHONEUI }
+var SetuArea71: byte;  { imported byte in PHONEUI }
+var SetuArea80: byte;  { imported byte in PHONEUI }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 function RunStrUtil(Arg4: word): word;
 function ExpandEnv(S: string): string;
@@ -134,50 +138,73 @@ function GetWinPick10(Arg4: word): word;
 procedure WriteTermScr(Arg6: string; Arg4: byte);
 procedure CpuProbeUpdateCpuProbe19;
 implementation
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 begin end;
+{ Link stub for RunStrUtil; the defining unit supplies the code. }
 function RunStrUtil(Arg4: word): word;
 begin end;
+{ Link stub for ExpandEnv; the defining unit supplies the code. }
 function ExpandEnv(S: string): string;
 begin end;
+{ Link stub for PbFilesClearPbFiles; the defining unit supplies the code. }
 procedure PbFilesClearPbFiles(var Arg4);
 begin end;
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg5: string; Arg3: word; var Arg4);
 begin end;
+{ Link stub for ConfirmChoice; the defining unit supplies the code. }
 function ConfirmChoice(Arg3: TStr80; Arg6: byte; Arg4: byte): boolean;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg6: string; Arg4: byte);
 begin end;
+{ Link stub for ShowDialogs2; the defining unit supplies the code. }
 function ShowDialogs2(Arg7: TStr80; Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg6: byte; Arg4: byte): char;
 begin end;
+{ Link stub for ShowDialogsPassword; the defining unit supplies the code. }
 function ShowDialogsPassword(Arg4: TStr40): string;
 begin end;
+{ Link stub for StartupGetStartup5; the defining unit supplies the code. }
 function StartupGetStartup5(Arg4: string): longint;
 begin end;
+{ Link stub for WinPickUpdateWinPick20; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick20;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys18; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys18(Arg4: string);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for GetWinPick10; the defining unit supplies the code. }
 function GetWinPick10(Arg4: word): word;
 begin end;
+{ Link stub for WriteTermScr; the defining unit supplies the code. }
 procedure WriteTermScr(Arg6: string; Arg4: byte);
 begin end;
+{ Link stub for CpuProbeUpdateCpuProbe19; the defining unit supplies the code. }
 procedure CpuProbeUpdateCpuProbe19;
 begin end;
 end.

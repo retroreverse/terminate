@@ -4,10 +4,10 @@ unit Imports;
 interface
 type
   TWordArray2 = array[0..1] of word;
-var CnstArea118View: TWordArray2;
-var PortResult: word;
-var DgroArea335: byte;
-var MiscArea: word;
-var Crc32Table: byte;
+var CnstArea118View: TWordArray2;  { imported TWordArray2 in APMISC }
+var PortResult: word;  { imported word in APMISC }
+var DgroArea335: byte;  { imported byte in APMISC }
+var MiscArea: word;  { imported word in APMISC }
+var Crc32Table: byte;  { imported byte in APMISC }
 implementation
 end.

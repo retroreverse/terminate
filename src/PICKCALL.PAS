@@ -6,10 +6,12 @@ uses Imports;
 function RunPickCall4(Arg9: TStr8; var Arg11; var Arg7; var Arg2; var Arg5; Arg4: byte): boolean;
 implementation
 
+{ Dispatch on LastKey and call PhoneUISetSize, TermKeysUpdateTermKeys19. }
 function RunPickCall4(Arg9: TStr8; var Arg11; var Arg7; var Arg2; var Arg5; Arg4: byte): boolean;
 var
-  Temp: shortint;
+  Temp: shortint;  { temp }
 
+  { Call WriteColourAt. }
   procedure DrawPickCall(Arg12: word; Arg13: word);
 
   begin
@@ -22,6 +24,7 @@ var
   end;
 
 
+  { Call ColourRect and UpdateOpCrt5. }
   procedure PickCallUpdatePickCall6;
 
   begin
@@ -30,6 +33,7 @@ var
   end;
 
 
+  { Call DrawPickCall. }
   procedure RunPickCall;
 
   begin
@@ -37,6 +41,7 @@ var
   end;
 
 
+  { Call RunPickCall and PickCallUpdatePickCall6. }
   procedure RunPickCall2;
 
   begin
@@ -55,6 +60,7 @@ var
   end;
 
 
+  { Call RunPickCall and PickCallUpdatePickCall6. }
   procedure RunPickCall3;
 
   begin
@@ -75,6 +81,7 @@ var
   end;
 
 
+  { Update UserArea19, UserArea20, Idx and call WindowsUpdateWindows43. }
   procedure ProcessPickCall;
   var
     Idx: integer;
@@ -109,6 +116,7 @@ var
   end;
 
 
+  { Dispatch on LastKey and call ProcessPickCall, PhoneUISetSize. }
   procedure PickCallAllocBufferPhone;
 
   begin

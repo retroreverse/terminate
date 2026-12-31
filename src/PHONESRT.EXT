@@ -3,73 +3,73 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..1] of byte; f: byte end;
+  TFields = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields member f }
   PFields = ^TFields;
   TStr30 = string[30];
-  TFields2 = record Filler: array[0..1] of byte; f: TStr30 end;
+  TFields2 = record Filler: array[0..1] of byte; f: TStr30 end;  { view starts at +0x02, TFields2 member f }
   PFields2 = ^TFields2;
-  TFields3 = record Filler: array[0..32] of byte; f: byte end;
+  TFields3 = record Filler: array[0..32] of byte; f: byte end;  { view starts at +0x21, TFields3 member f }
   PFields3 = ^TFields3;
   TStr24 = string[24];
-  TFields4 = record Filler: array[0..32] of byte; f: TStr24 end;
+  TFields4 = record Filler: array[0..32] of byte; f: TStr24 end;  { view starts at +0x21, TFields4 member f }
   PFields4 = ^TFields4;
-  TFields5 = record Filler: array[0..107] of byte; f: byte end;
+  TFields5 = record Filler: array[0..107] of byte; f: byte end;  { view starts at +0x6C, TFields5 member f }
   PFields5 = ^TFields5;
   TStr40 = string[40];
-  TFields6 = record Filler: array[0..107] of byte; f: TStr40 end;
+  TFields6 = record Filler: array[0..107] of byte; f: TStr40 end;  { view starts at +0x6C, TFields6 member f }
   PFields6 = ^TFields6;
-  TFields7 = record Filler: array[0..148] of byte; f: byte end;
+  TFields7 = record Filler: array[0..148] of byte; f: byte end;  { view starts at +0x95, TFields7 member f }
   PFields7 = ^TFields7;
-  TFields8 = record Filler: array[0..148] of byte; f: TStr40 end;
+  TFields8 = record Filler: array[0..148] of byte; f: TStr40 end;  { view starts at +0x95, TFields8 member f }
   PFields8 = ^TFields8;
-  TFields9 = record Filler: array[0..77] of byte; f: byte end;
+  TFields9 = record Filler: array[0..77] of byte; f: byte end;  { view starts at +0x4E, TFields9 member f }
   PFields9 = ^TFields9;
-  TFields10 = record Filler: array[0..77] of byte; f: TStr24 end;
+  TFields10 = record Filler: array[0..77] of byte; f: TStr24 end;  { view starts at +0x4E, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler: array[0..1] of byte; f: string end;
+  TFields11 = record Filler: array[0..1] of byte; f: string end;  { view starts at +0x02, TFields11 member f }
   PFields11 = ^TFields11;
-  TFields12 = record Filler: array[0..32] of byte; f: string end;
+  TFields12 = record Filler: array[0..32] of byte; f: string end;  { view starts at +0x21, TFields12 member f }
   PFields12 = ^TFields12;
-  TFields13 = record Filler: array[0..226] of byte; f: word end;
+  TFields13 = record Filler: array[0..226] of byte; f: word end;  { view starts at +0xE3, TFields13 member f }
   PFields13 = ^TFields13;
-  TFields14 = record Filler: array[0..222] of byte; f: word end;
+  TFields14 = record Filler: array[0..222] of byte; f: word end;  { view starts at +0xDF, TFields14 member f }
   PFields14 = ^TFields14;
-  TFields15 = record Filler: array[0..107] of byte; f: string end;
+  TFields15 = record Filler: array[0..107] of byte; f: string end;  { view starts at +0x6C, TFields15 member f }
   PFields15 = ^TFields15;
-  TFields16 = record Filler: array[0..148] of byte; f: string end;
+  TFields16 = record Filler: array[0..148] of byte; f: string end;  { view starts at +0x95, TFields16 member f }
   PFields16 = ^TFields16;
-  TFields17 = record Filler: array[0..77] of byte; f: string end;
+  TFields17 = record Filler: array[0..77] of byte; f: string end;  { view starts at +0x4E, TFields17 member f }
   PFields17 = ^TFields17;
-  TFields18 = record Filler: array[0..221] of byte; f: byte end;
+  TFields18 = record Filler: array[0..221] of byte; f: byte end;  { view starts at +0xDE, TFields18 member f }
   PFields18 = ^TFields18;
-  TFields19 = record Filler: array[0..106] of byte; f: byte end;
+  TFields19 = record Filler: array[0..106] of byte; f: byte end;  { view starts at +0x6B, TFields19 member f }
   PFields19 = ^TFields19;
-  TFields20 = record Filler: array[0..58] of byte; f: longint end;
+  TFields20 = record Filler: array[0..58] of byte; f: longint end;  { view starts at +0x3B, TFields20 member f }
   PFields20 = ^TFields20;
   TStr80 = string[80];
   TItems = array[0..1] of pointer;
-var FidoArea32View: TItems;
-var FileArea20: integer;
-var CallArea4: word;
-var PhonArea17: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var UserArea76: char;
-var SetuArea17: char;
-var CallArea14: integer;
-var CallArea15: integer;
-var ModeArea12: longint;
-var LastKey: word;
-var ModeArea38: char;
-var UserArea12: word;
-var SetuArea18: byte;
-var CallArea14Count: longint;
-var PbFiArea3: integer;
+var FidoArea32View: TItems;  { imported TItems in PHONESRT }
+var FileArea20: integer;  { imported integer in PHONESRT }
+var CallArea4: word;  { imported word in PHONESRT }
+var PhonArea17: byte;  { imported byte in PHONESRT }
+var UserArea26: char;  { imported char in PHONESRT }
+var UserArea28: char;  { imported char in PHONESRT }
+var UserArea27: char;  { imported char in PHONESRT }
+var UserArea76: char;  { imported char in PHONESRT }
+var SetuArea17: char;  { imported char in PHONESRT }
+var CallArea14: integer;  { imported integer in PHONESRT }
+var CallArea15: integer;  { imported integer in PHONESRT }
+var ModeArea12: longint;  { imported longint in PHONESRT }
+var LastKey: word;  { imported word in PHONESRT }
+var ModeArea38: char;  { imported char in PHONESRT }
+var UserArea12: word;  { imported word in PHONESRT }
+var SetuArea18: byte;  { imported byte in PHONESRT }
+var CallArea14Count: longint;  { imported longint in PHONESRT }
+var PbFiArea3: integer;  { imported integer in PHONESRT }
 function UpdateApmiApmo4(const Arg: string): string;
 procedure WinPickUpdateWinPick17;
 procedure OpenWindow(Arg2: byte; Arg3: byte; Arg4: char; Arg5: char; Arg6: char; Arg7: char; Arg8: byte; Arg9: byte;
-    Arg10: char; Arg: string);
+    Arg10: char; Arg: string);  { imported char in PHONESRT, imported string in PHONESRT }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 function NumberField(Number: longint; Width: byte): string;
 function LongStr(Number: longint): string;
@@ -83,35 +83,50 @@ procedure TermKeysUpdateTermKeys18(Arg: string);
 procedure CloseWindow;
 procedure WinPickUpdateWinPick18;
 implementation
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg: string): string;
 begin end;
+{ Link stub for WinPickUpdateWinPick17; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick17;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg2: byte; Arg3: byte; Arg4: char; Arg5: char; Arg6: char; Arg7: char; Arg8: byte; Arg9: byte;
     Arg10: char; Arg: string);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for PickItem; the defining unit supplies the code. }
 function PickItem(Arg5: byte; Arg6: byte; var Arg8; Arg9: byte; Arg10: byte; Arg11: byte; Arg: byte): word;
 begin end;
+{ Link stub for DrawWinPick5; the defining unit supplies the code. }
 function DrawWinPick5(Arg5: byte; Arg6: byte; Arg7: byte; Arg8: byte; Arg9: byte; Arg10: word; var Arg): word;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for ConfirmChoice; the defining unit supplies the code. }
 function ConfirmChoice(Arg10: TStr80; Arg11: byte; Arg: byte): boolean;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys18; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys18(Arg: string);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for WinPickUpdateWinPick18; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick18;
 begin end;
 end.

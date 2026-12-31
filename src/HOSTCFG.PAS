@@ -7,8 +7,10 @@ procedure HostCfgUpdateHostCfg3;
 procedure HostCfgUpdateHostCfg5;
 implementation
 
+{ Dispatch on HostArea65 and call OpenWindow, ProcessWindows. }
 procedure HostCfgUpdateHostCfg3;
 
+  { Dispatch on Value and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateUser;
   var
     Value: byte;
@@ -80,6 +82,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea42. }
   function HostCfgGetUser: TStr30;
 
   begin
@@ -100,6 +103,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea76 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateMenu2;
 
   begin
@@ -200,6 +204,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea81 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateReceive;
 
   begin
@@ -286,9 +291,10 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea89 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateString;
   var
-    Temp: TByteArray1;
+    Temp: TByteArray1;  { temp }
 
   begin
     WinPickUpdateWinPick17;
@@ -414,6 +420,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea90 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateFile;
 
   begin
@@ -498,6 +505,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea61. }
   function GetMenu: TStr30;
 
   begin
@@ -515,6 +523,7 @@ procedure HostCfgUpdateHostCfg3;
   end;
 
 
+  { Dispatch on HostArea80 and call OpenWindow, ProcessWindows. }
   function GetHost: TStr30;
 
   begin
@@ -675,8 +684,10 @@ begin
 end;
 
 
+{ Dispatch on HostArea68 and call OpenWindow, ProcessWindows. }
 procedure HostCfgUpdateHostCfg5;
 
+  { Dispatch on Value and call OpenWindow, LongStr. }
   procedure HostCfgUpdateSetup(Arg12: byte);
   var
     Value: byte;
@@ -766,8 +777,10 @@ procedure HostCfgUpdateHostCfg5;
   end;
 
 
+  { Copy data from HostArea11 to HostArea27. }
   procedure HostCfgUpdateHostCfg4;
 
+    { Copy data from HostArea11 to HostArea27. }
     function HostCfgGetDial(Arg13: byte): TStr20;
 
     begin
@@ -823,6 +836,7 @@ procedure HostCfgUpdateHostCfg5;
   end;
 
 
+  { Dispatch on Arg12. }
   function HostCfgGetHostCfg2(Arg12: byte): TStr20;
 
   begin
@@ -840,6 +854,7 @@ procedure HostCfgUpdateHostCfg5;
   end;
 
 
+  { Update HelpArea, HelpArea2, HelpArea3. }
   procedure HostCfgUpdateAddress;
 
   begin
@@ -862,6 +877,7 @@ procedure HostCfgUpdateHostCfg5;
   end;
 
 
+  { Dispatch on HostArea75 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure HostCfgUpdateMail;
 
   begin

@@ -43,6 +43,7 @@ implementation
 function WinPickCallDos: byte; near; forward;
 procedure WinPickClearWinPick2; near; forward;
 
+{ Call UpdateOpCrt12 and ApTimerUpdateApTimer2. }
 procedure WinPickUpdateWinPick15;
 
 begin
@@ -52,12 +53,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure WinPickUpdateWinPick16;
 
 begin
 end;
 
 
+{ Set the result to 0. }
 function WinPickGetWinPick18(Arg11: word; Arg12: word; Arg13: word; Arg3: word): byte;
 
 begin
@@ -65,6 +68,7 @@ begin
 end;
 
 
+{ Call OpenWindow. }
 procedure WinPickUpdateWinPick17;
 
 begin
@@ -75,6 +79,7 @@ begin
 end;
 
 
+{ Call CloseWindow. }
 procedure WinPickUpdateWinPick18;
 
 begin
@@ -84,6 +89,7 @@ begin
 end;
 
 
+{ Call SetMouseWindow. }
 procedure WinPickUpdateWinPick19;
 
 begin
@@ -95,9 +101,10 @@ begin
 end;
 
 
+{ Update Temp.f and call Intr. }
 function WinPickCallDos: byte;
 var
-  Total: TStr20;
+  Total: TStr20;  { total }
   Temp: TFields absolute Total;
   Value: byte absolute Total;
 
@@ -108,6 +115,7 @@ begin
 end;
 
 
+{ Return WinPickCallDos and 8=8. }
 function GetWinPick2: boolean;
 
 begin
@@ -115,6 +123,7 @@ begin
 end;
 
 
+{ Set the result to WinPickCallDos and 4=4 or true. }
 function WinPickGetWinPick19: boolean;
 
 begin
@@ -125,6 +134,7 @@ begin
 end;
 
 
+{ Return WinPickCallDos and 2=2. }
 function WinPickGetWinPick20: boolean;
 
 begin
@@ -132,6 +142,7 @@ begin
 end;
 
 
+{ Return WinPickCallDos and 1=1. }
 function WinPickGetWinPick21: boolean;
 
 begin
@@ -139,6 +150,7 @@ begin
 end;
 
 
+{ Return (WinPickCallDos and 2=2) or (WinPickCallDos and 1=1). }
 function GetWinPick4: boolean;
 
 begin
@@ -146,6 +158,7 @@ begin
 end;
 
 
+{ Return Value3 and 16384<>0. }
 function GetWinPick5: boolean;
 var
   Value2: TByteArray1;
@@ -157,6 +170,7 @@ begin
 end;
 
 
+{ Return Value3 and 8192<>0. }
 function GetWinPick6: boolean;
 var
   Value2: TByteArray1;
@@ -168,6 +182,7 @@ begin
 end;
 
 
+{ Return Value3 and 4096<>0. }
 function GetWinPick7: boolean;
 var
   Value2: TByteArray1;
@@ -179,6 +194,7 @@ begin
 end;
 
 
+{ Update ShiftFlags. }
 procedure SetWinPick(Arg3: byte);
 
 begin
@@ -190,6 +206,7 @@ begin
 end;
 
 
+{ Update ShiftFlags. }
 procedure SetWinPick2(Arg3: byte);
 
 begin
@@ -201,6 +218,7 @@ begin
 end;
 
 
+{ Update ShiftFlags. }
 procedure SetWinPick3(Arg3: byte);
 
 begin
@@ -212,6 +230,7 @@ begin
 end;
 
 
+{ Update CnstArea31View, WinPArea22. }
 procedure WinPickCopyText(Arg3: string);
 var
   Value4: byte;
@@ -224,6 +243,7 @@ begin
 end;
 
 
+{ Allocate storage for Value7. }
 procedure RunWinPick3;
 var
   Value5: byte;
@@ -231,15 +251,16 @@ var
   Value6: byte;
   Value3: byte;
   Value7: pointer;
-  Flag: boolean;
-  Temp2: TByteArray3;
-  Letter: char;
+  Flag: boolean;  { boolean for RunWinPick3 }
+  Temp2: TByteArray3;  { temp2 }
+  Letter: char;  { letter }
   Value8: byte;
   Value9: byte;
   Value10: byte;
   Value11: byte;
-  Temp3: boolean;
+  Temp3: boolean;  { temp3 }
 
+  { Call RunWindows10 and PItems. }
   procedure ProcessWinPick; near;
   var
     Value12: byte;
@@ -256,6 +277,7 @@ var
   end;
 
 
+  { Allocate storage for Value7. }
   procedure WinPickReadKey; near;
   var
     Value12: byte;
@@ -508,23 +530,25 @@ begin
 end;
 
 
+{ Fill the buffer at Temp8.f. }
 function WinPickGetWinPick22(Arg5: byte; Arg6: byte; Arg7: char; Arg8: char; Arg9: byte; var Arg11: openstring; Arg3:
   TCharSet): word;
 var
   Idx: integer;
-  Temp4: TByteArray136;
+  Temp4: TByteArray136;  { temp4 }
   Value14: byte;
-  Letter2: char;
+  Letter2: char;  { letter2 }
   Num: word;
-  Temp5: shortint;
+  Temp5: shortint;  { temp5 }
   Value15: byte;
-  Letter3: char;
-  Temp6: TByteArray9;
+  Letter3: char;  { letter3 }
+  Temp6: TByteArray9;  { temp6 }
   Temp7: TFields absolute Temp4;
   Value16: byte absolute Temp4;
   Temp8: TFields2 absolute Temp4;
   Temp9: TByteArray8 absolute Temp6;
 
+  { Compute the result using RepeatChar. }
   function GetWinPick8(Arg14: string): string; near;
   var
     ArgView: byte absolute Arg14;
@@ -538,6 +562,7 @@ var
   end;
 
 
+  { Call delete and WriteColourAt. }
   procedure DrawWinPick; near;
 
   begin
@@ -550,6 +575,7 @@ var
   end;
 
 
+  { Fill the buffer at Temp8.f. }
   procedure DrawWinPick2; near;
   var
     Value12: byte;
@@ -833,6 +859,7 @@ begin
 end;
 
 
+{ Update UserArea6, LastKey and call WriteAt. }
 function DrawWinPick3(Arg7: byte; Arg8: byte; Arg9: byte; Arg10: byte; Arg11: byte; Arg12: byte; var Arg3): word;
 var
   Value17: TStr3;
@@ -856,6 +883,7 @@ begin
 end;
 
 
+{ Update UserArea6, LastKey. }
 function GetWinPick9(Arg9: byte; Arg10: byte; Arg11: byte; Arg12: byte; var Arg3): word;
 var
   Value3: TStr1;
@@ -873,6 +901,7 @@ begin
 end;
 
 
+{ Update UserArea6, LastKey and call WriteAt. }
 function DrawWinPick4(Arg7: byte; Arg8: byte; Arg9: byte; Arg10: byte; Arg11: byte; Arg12: word; var Arg3): word;
 var
   Value7: TStr5;
@@ -892,6 +921,7 @@ begin
 end;
 
 
+{ Update UserArea6, LastKey and call WriteAt. }
 function DrawWinPick5(Arg7: byte; Arg8: byte; Arg9: byte; Arg10: byte; Arg11: byte; Arg12: word; var Arg3): word;
 var
   Value7: TStr5;
@@ -911,9 +941,10 @@ begin
 end;
 
 
+{ Update Temp3, UserArea6, LastKey and call WriteAt. }
 function DrawWinPick6(Arg6: byte; Arg7: byte; Arg8: byte; Arg9: byte; Arg10: byte; Arg12: pointer; var Arg3): word;
 var
-  Temp3: TStr15;
+  Temp3: TStr15;  { LongStr result }
   ArgView2: longint absolute Arg12;
 
 begin
@@ -931,10 +962,11 @@ begin
 end;
 
 
+{ Update Total, ArgView2, Temp3 and call insert. }
 function DrawWinPick7(Arg6: byte; Arg7: byte; Arg8: byte; Arg9: byte; Arg10: byte; Arg12: pointer; var Arg3): word;
 var
-  Temp3: TStr15;
-  Total: longint;
+  Temp3: TStr15;  { LongStr result }
+  Total: longint;  { total }
   Value19: byte;
   ArgView2: longint absolute Arg12;
   Value20: byte absolute Temp3;
@@ -998,6 +1030,7 @@ begin
 end;
 
 
+{ Update LastKey. }
 function WinPickGetWinPick23(Arg9: byte; Arg10: byte; Arg11: byte; Arg12: byte; var Arg3): word;
 var
   Value7: TStr5;
@@ -1016,6 +1049,7 @@ begin
 end;
 
 
+{ Update LastKey. }
 procedure WinPickUpdateWinPick20;
 
 begin
@@ -1026,6 +1060,7 @@ begin
 end;
 
 
+{ Set the result to Arg3 or Arg3-32. }
 function GetWinPick10(Arg3: word): word;
 
 begin
@@ -1048,22 +1083,23 @@ begin
 end;
 
 
+{ Fill the buffer at HelpArea. }
 function PickItem(Arg7: byte; Arg8: byte; var Arg10; Arg11: byte; Arg12: byte; Arg13: byte; Arg3: byte): word;
 var
   Value6: char;
   Value3: byte;
   Value21: byte;
   Value17: byte;
-  Flag2: byte;
+  Flag2: byte;  { argument to ReadCellChar }
   Value7: byte;
-  Temp11: TByteArray132;
+  Temp11: TByteArray132;  { temp11 }
   Num2: word;
   Value22: byte;
   Value23: byte;
   Value24: byte;
-  Letter4: char;
+  Letter4: char;  { argument to SetuArea13 }
   Value25: byte;
-  Flag3: boolean;
+  Flag3: boolean;  { boolean for PickItem }
   Temp12: TFields6 absolute Num2;
   Value26: byte absolute Num2;
 
@@ -1329,14 +1365,16 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call OpenWindow, RunWindows4. }
 function WinPickGetWinPick24(Arg8: byte; Arg9: byte; Arg10: byte; Arg11: char; Arg12: byte; var Arg3): word;
 var
   Value6: byte;
   Value3: byte;
   Value21: char;
   Value17: byte;
-  Flag2: boolean;
+  Flag2: boolean;  { boolean for WinPickGetWinPick24 }
 
+  { Dispatch on LastKey and call WriteColourAt, OpenWindow. }
   procedure WinPickUpdateColor; near;
   var
     Value12: byte;
@@ -1467,6 +1505,7 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call OpenWindow, RunWindows4. }
 function WinPickGetAscii(Arg6: byte; Arg7: byte; Arg8: byte; Arg9: char; Arg10: char; Arg11: byte; var Arg13; Arg3:
   byte): word;
 var
@@ -1596,6 +1635,7 @@ begin
 end;
 
 
+{ Fill the buffer at WinPArea22. }
 procedure WinPickClearWinPick2;
 var
   Value5: byte;
@@ -1616,6 +1656,7 @@ begin
 end;
 
 
+{ Call WinPickClearWinPick2. }
 procedure WinPickUpdateWinPick21;
 
 begin

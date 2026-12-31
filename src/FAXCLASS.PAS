@@ -79,6 +79,7 @@ function RunFaxClass12(Arg8: pointer): byte;
 procedure FaxClassSetStatus12(Arg8: pointer);
 implementation
 
+{ Run the assembly loop with CX as the counter. }
 function RunFaxClass(Arg8: byte): byte; assembler;
 
   asm
@@ -92,6 +93,7 @@ function RunFaxClass(Arg8: byte): byte; assembler;
   end;
 
 
+{ Update FieldCount, FieldValue2, FieldValue3 and call ApMiscUpdateApMisc. }
 procedure FaxClassSetStatus(var Arg9; Arg8: longint);
 
 begin
@@ -131,6 +133,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeFaxClass(var Arg8);
 var
   Num: TByteArray4;
@@ -141,9 +144,10 @@ begin
 end;
 
 
+{ Update FieldData. }
 procedure SetFaxClass(Arg9: pointer; Arg8: string);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView2(PFields2(Arg9)^.f)^ do begin
@@ -155,9 +159,10 @@ begin
 end;
 
 
+{ Update FieldValue16. }
 function GetFaxClass(Arg7: pointer; Arg8: byte): byte;
 var
-  Temp2: byte;
+  Temp2: byte;  { argument to FaxClassFindText4 }
   Value: byte;
 
 begin
@@ -186,6 +191,7 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and ChangeBaud. }
 procedure SetFaxClass3(Arg7: pointer; Arg8: byte);
 
 begin
@@ -209,10 +215,11 @@ begin
 end;
 
 
+{ Update FieldCount6, FieldPtr6 and call UartArea38. }
 procedure FaxClassUpdateFaxClass43(Arg10: pointer; Arg9: longint; Arg8: pointer);
 var
   Value2: TByteArray1;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { argument to UartArea38 }
   Value: TByteArray1;
 
 begin
@@ -232,6 +239,7 @@ begin
 end;
 
 
+{ Call CompArea6 and compute the return value. }
 function FaxClassGetFaxClass26(Arg8: pointer): boolean;
 
 begin
@@ -250,12 +258,13 @@ begin
 end;
 
 
+{ Read a block from FieldData2. }
 function FaxClassReadBlock(Arg7: pointer; Arg8: word): word;
 var
   Num: word;
   Value3: longint;
   Num2: word;
-  Temp3: TByteArray12;
+  Temp3: TByteArray12;  { temp3 }
   Num3: longint;
 
 begin
@@ -297,6 +306,7 @@ begin
 end;
 
 
+{ Compute the result using PView18. }
 function FaxClassFindText(Arg8: pointer): boolean;
 var
   Value4: TByteArray5;
@@ -308,6 +318,7 @@ begin
 end;
 
 
+{ Compute the result using PView19. }
 function FaxClassFindText2(Arg8: pointer): boolean;
 var
   Value4: TByteArray5;
@@ -319,6 +330,7 @@ begin
 end;
 
 
+{ Compute the result using PView20. }
 function FaxClassFindTextCarrier(Arg8: pointer): boolean;
 var
   Value4: TByteArray5;
@@ -330,6 +342,7 @@ begin
 end;
 
 
+{ Compute the result using PView21. }
 function FaxClassFindTextError(Arg8: pointer): boolean;
 var
   Value4: TByteArray5;
@@ -341,6 +354,7 @@ begin
 end;
 
 
+{ Compute the result using PView22. }
 function FaxClassFindText3(Arg8: pointer): boolean;
 var
   Value4: TByteArray5;
@@ -352,15 +366,16 @@ begin
 end;
 
 
+{ Update Temp4. }
 function FaxClassCopyText(Arg8: pointer): word;
 var
   Value: TByteArray1;
-  Temp4: TStr20;
+  Temp4: TStr20;  { copy result }
   Num3: word;
   Value5: byte;
-  Temp5: TByteArray1;
+  Temp5: TByteArray1;  { temp5 }
   Num4: word;
-  Temp6: TByteArray4;
+  Temp6: TByteArray4;  { temp6 }
 
 begin
   with PView23(PFields2(Arg8)^.f)^ do begin
@@ -378,9 +393,10 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and CompArea4 and compute the return value. }
 function FaxClassSetStatus3(Arg11: pointer; var Arg7; Arg8: word): boolean;
 var
-  Temp2: byte;
+  Temp2: byte;  { argument to CompArea4 }
 
 begin
   with PView26(Arg11)^ do begin
@@ -405,6 +421,7 @@ begin
 end;
 
 
+{ Update FieldValue19, FieldValue20, FieldValue21 and call NewTimer. }
 procedure FaxClassStartTimer(Arg8: pointer);
 
 begin
@@ -422,9 +439,10 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and FaxCArea30. }
 procedure ProcessFaxClass(Arg9: pointer; Arg8: string);
 var
-  Temp7: word;
+  Temp7: word;  { argument to FaxCArea30 }
   ArgView: byte absolute Arg8;
   ArgView2: TByteArray256 absolute Arg8;
 
@@ -442,9 +460,10 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and ProcessFaxClass. }
 procedure RunFaxClass2(Arg9: pointer; Arg8: string);
 var
-  Temp7: TByteArray2;
+  Temp7: TByteArray2;  { temp7 }
 
 begin
   with PView35(Arg9)^ do begin
@@ -459,6 +478,7 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and ProcessFaxClass. }
 procedure RunFaxClass3(Arg9: pointer; Arg8: string);
 
 begin
@@ -474,6 +494,7 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and ProcessFaxClass. }
 procedure RunFaxClass4(Arg8: pointer);
 
 begin
@@ -489,6 +510,7 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and ProcessFaxClass. }
 procedure RunFaxClass5(Arg8: pointer);
 
 begin
@@ -504,12 +526,13 @@ begin
 end;
 
 
+{ Call RunFaxClass2 and ApMiscUpdateApMisc and compute the return value. }
 function FaxClassSetStatus4(Arg9: pointer; Arg8: string): boolean;
 var
-  Temp8: TByteArray256;
+  Temp8: TByteArray256;  { temp8 }
   Value6: byte;
   Value7: byte;
-  Flag: boolean;
+  Flag: boolean;  { FaxClassSetStatus3 result }
 
 begin
   with PView47(Arg9)^ do begin
@@ -549,6 +572,7 @@ begin
 end;
 
 
+{ Call FlushInBuffer and FlushOutBuffer. }
 procedure RunFaxClass6(Arg8: pointer);
 
 begin
@@ -567,11 +591,12 @@ begin
 end;
 
 
+{ Call RunFaxClass6 and ApFaxUpdateApFax86 and compute the return value. }
 function FaxClassFindText4(Arg13: pointer; var Arg11; var Arg7; Arg8: byte): boolean;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: integer;
-  Temp9: TByteArray28;
+  Temp9: TByteArray28;  { temp9 }
 
 begin
   with PView51(PFields2(Arg13)^.f)^ do begin
@@ -599,11 +624,12 @@ begin
 end;
 
 
+{ Call RunFaxClass6 and ApFaxUpdateApFax86 and compute the return value. }
 function FaxClassGetFaxClass22(Arg12: pointer; var Arg13; var Arg11; var Arg7; Arg8: byte): boolean;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: integer;
-  Temp9: TByteArray28;
+  Temp9: TByteArray28;  { temp9 }
 
 begin
   with PView52(PFields2(Arg12)^.f)^ do begin
@@ -637,11 +663,12 @@ begin
 end;
 
 
+{ Update FieldValue26, Arg14, Arg13 and call RunFaxClass6. }
 function FaxClassCopyText2(Arg16: pointer; var Arg17; var Arg14: openstring; var Arg13: openstring; var Arg9: openstring;
   Arg8:
     byte): boolean;
 var
-  Temp2: byte;
+  Temp2: byte;  { argument to FaxClassGetFaxClass22 }
   Value: byte;
   Num: byte;
   Value3: TByteArray4;
@@ -692,10 +719,11 @@ begin
 end;
 
 
+{ Dispatch on Temp2 and call ApMiscUpdateApMisc. }
 procedure DispatchFaxClass(Arg10: pointer; var Arg9; var Arg8);
 var
   Value2: char;
-  Temp2: char;
+  Temp2: char;  { temp2 }
   Value: byte;
   Value4: TByteArray3;
 
@@ -752,6 +780,7 @@ begin
 end;
 
 
+{ Update FieldWord10, FieldValue28. }
 procedure FaxClassUpdateFaxClass59(Arg11: pointer; Arg7: longint; Arg8: byte);
 var
   Num: TByteArray4;
@@ -765,6 +794,7 @@ begin
 end;
 
 
+{ Set the result to chr(48) or chr(49). }
 function GetFaxClass2(Arg8: pointer): char;
 var
   Num2: TByteArray9;
@@ -792,9 +822,10 @@ begin
 end;
 
 
+{ Update Temp2. }
 procedure SetFaxClass5(Arg14: pointer; var Arg15; var Arg10; var Arg9; var Arg8);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
 
 begin
   with PView60(Arg14)^ do begin
@@ -828,6 +859,7 @@ begin
 end;
 
 
+{ Set the result to PFields6(FieldCount17)^.f. }
 function GetFaxClass3(Arg8: pointer): TStr20;
 
 begin
@@ -839,6 +871,7 @@ begin
 end;
 
 
+{ Call PView63. }
 procedure SetFaxClass6(Arg15: pointer; var Arg10; var Arg9; var Arg8);
 var
   Num: TByteArray4;
@@ -852,6 +885,7 @@ begin
 end;
 
 
+{ Compute the result using PFields7. }
 function FaxClassGetFaxClass27(Arg8: pointer): word;
 var
   Num2: TByteArray8;
@@ -861,6 +895,7 @@ begin
 end;
 
 
+{ Update FieldWord13. }
 procedure SetFaxClass7(Arg8: pointer);
 
 begin
@@ -874,6 +909,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue34. }
 procedure FaxClassClearBuffer(Arg11: pointer; Arg9: byte; Arg7: byte; Arg8: byte);
 var
   Num: TByteArray4;
@@ -969,9 +1005,10 @@ begin
 end;
 
 
+{ Dispatch on ArgView.f and call SetFaxClass7. }
 procedure DispatchFaxClass2(Arg9: pointer; Arg8: string);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   ArgView: TFields8 absolute Arg8;
   ArgView2: TFields9 absolute Arg8;
   ArgView4: TFields10 absolute Arg8;
@@ -1014,6 +1051,7 @@ begin
 end;
 
 
+{ Call SetFaxClass7 and compute the return value. }
 function GetFaxClass5(Arg8: pointer): boolean;
 
 begin
@@ -1034,10 +1072,11 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue45. }
 procedure FaxClassSetStatus5(Arg7: pointer; Arg8: byte);
 var
   Value2: boolean;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
 
 begin
@@ -1083,6 +1122,7 @@ begin
 end;
 
 
+{ Call ApTimerUpdateApTimer2 and FaxCArea30. }
 procedure RunFaxClass7(Arg7: pointer; Arg8: byte);
 
 begin
@@ -1102,6 +1142,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure RunFaxClass8(Arg8: pointer);
 
 begin
@@ -1116,6 +1157,7 @@ begin
 end;
 
 
+{ Call RunFaxClass7 and FaxCArea30. }
 procedure RunFaxClass9(Arg7: pointer; Arg8: byte);
 
 begin
@@ -1131,9 +1173,10 @@ begin
 end;
 
 
+{ Call RunFaxClass7 and FaxCArea30. }
 procedure ProcessFaxClass2(Arg8: pointer);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
 
 begin
   with PView86(Arg8)^ do begin
@@ -1154,6 +1197,7 @@ begin
 end;
 
 
+{ Dispatch on FieldWord20 and call RunFaxClass7, FaxCArea30. }
 procedure DispatchFaxClass3(Arg7: pointer; Arg8: byte);
 var
   Value2: byte;
@@ -1235,9 +1279,10 @@ begin
 end;
 
 
+{ Call RunFaxClass7 and FaxCArea30. }
 procedure ProcessFaxClass3(Arg8: pointer);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
 
 begin
   with PView92(Arg8)^ do begin
@@ -1258,9 +1303,10 @@ begin
 end;
 
 
+{ Call FaxCArea30 and RunFaxClass8. }
 procedure ProcessFaxClass4(Arg8: pointer);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Num: word;
 
 begin
@@ -1278,9 +1324,10 @@ begin
 end;
 
 
+{ Update FieldValue57, FieldData15, FieldValue53 and call delete. }
 function FaxClassSetStatus6(Arg9: pointer; var Arg8): boolean;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
 
 begin
@@ -1336,6 +1383,7 @@ begin
 end;
 
 
+{ Update FieldPtr58, FieldValue65, FieldValue66 and call ApMiscUpdateApMisc. }
 procedure FaxClassSetStatus7(var Arg10; Arg9: TStr20; Arg8: longint);
 
 begin
@@ -1383,6 +1431,7 @@ begin
 end;
 
 
+{ Call FreeFaxData and FreeApFax2. }
 procedure FreeFaxClass2(var Arg8);
 
 begin
@@ -1397,6 +1446,7 @@ begin
 end;
 
 
+{ Update FieldText14. }
 procedure SetFaxClass8(Arg9: pointer; Arg8: string);
 
 begin
@@ -1406,9 +1456,10 @@ begin
 end;
 
 
+{ Update FieldData18. }
 procedure SetFaxClass9(Arg9: pointer; Arg8: string);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView105(PFields2(Arg9)^.f)^ do begin
@@ -1417,9 +1468,10 @@ begin
 end;
 
 
+{ Call PutString and FaxCArea30. }
 procedure ProcessFaxClass5(Arg7: pointer; Arg8: word);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Num: word;
 
 begin
@@ -1438,9 +1490,10 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure ProcessFaxClass6(Arg11: pointer; var Arg7; Arg8: word);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Num: TByteArray2;
 
 begin
@@ -1459,9 +1512,10 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure PollFaxClass(Arg11: pointer; var Arg7; Arg8: word);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Num: word;
   Value4: word;
 
@@ -1496,10 +1550,11 @@ begin
 end;
 
 
+{ Read a block from FieldData20. }
 function FaxClassReadBlock2(Arg9: pointer; Arg8: TStr79): word;
 var
   Num5: word;
-  Temp10: TStr7;
+  Temp10: TStr7;  { temp10 }
   Temp11: TFields9 absolute Temp10;
   Value8: byte absolute Temp10;
 
@@ -1543,6 +1598,7 @@ begin
 end;
 
 
+{ Read a block from FieldData21. }
 function FaxClassReadBlock3(Arg8: pointer): boolean;
 var
   Num: TByteArray3;
@@ -1596,6 +1652,7 @@ begin
 end;
 
 
+{ Read a block from FieldData22. }
 function FaxClassCloseClose5(Arg8: pointer): boolean;
 
 begin
@@ -1649,22 +1706,24 @@ begin
 end;
 
 
+{ Read a block from FieldData28. }
 function RunFaxClass10(Arg8: pointer): byte;
 label Branch;
 var
-  Temp2: byte;
+  Temp2: byte;  { temp2 }
   Value: byte;
   Num: byte;
-  Letter: char;
+  Letter: char;  { letter }
   Value4: char;
   Value3: TByteArray2;
   Num2: word;
   Num6: word;
-  Temp12: string;
+  Temp12: string;  { temp12 }
   Temp13: TFields9 absolute Temp12;
   Value9: byte absolute Temp12;
   Value10: byte absolute Num2;
 
+  { Dispatch on FieldValue92 and call CompArea4, CompArea6. }
   procedure FaxClassCheckStatus;
 
   begin
@@ -1719,10 +1778,11 @@ var
   end;
 
 
+  { Read a block from FieldData23. }
   function FaxClassReadBlock4: word;
   var
     Num7: word;
-    Temp14: TByteArray2;
+    Temp14: TByteArray2;  { temp14 }
 
   begin
     with PView129(Arg8)^ do begin
@@ -1745,6 +1805,7 @@ var
   end;
 
 
+  { Read a block from FieldData28. }
   procedure FaxClassReadBlock5;
 
   begin
@@ -2644,9 +2705,10 @@ Branch:
 end;
 
 
+{ Fill the buffer at FieldValue115. }
 procedure FaxClassSetStatus8(Arg8: pointer);
 var
-  Temp2: TByteArray2;
+  Temp2: TByteArray2;  { temp2 }
 
 begin
   with PView138(Arg8)^ do begin
@@ -2690,6 +2752,7 @@ begin
 end;
 
 
+{ Fill the buffer at FieldValue120. }
 procedure FaxClassSetStatus9(var Arg10; Arg9: TStr20; Arg8: longint);
 
 begin
@@ -2729,6 +2792,7 @@ begin
 end;
 
 
+{ Call FreeFaxData and FreeFaxClass. }
 procedure FreeFaxClass3(var Arg8);
 
 begin
@@ -2740,6 +2804,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue129 and call RunFaxClass6, CompArea6. }
 function GetFaxClass6(Arg8: pointer): boolean;
 var
   Num: TByteArray3;
@@ -2793,6 +2858,7 @@ begin
 end;
 
 
+{ Update FieldValue140, FieldValue141, FieldValue135 and call ApMiscUpdateApMisc. }
 procedure FaxClassUpdateFaxClass60(Arg8: pointer);
 
 begin
@@ -2820,6 +2886,7 @@ begin
 end;
 
 
+{ Update FieldWord58. }
 procedure FaxClassUpdateFaxClass61(Arg7: pointer; Arg8: word);
 var
   Num: TByteArray4;
@@ -2831,6 +2898,7 @@ begin
 end;
 
 
+{ Update FieldValue143. }
 procedure SetFaxClass11(Arg7: pointer; Arg8: byte);
 var
   Num: TByteArray4;
@@ -2846,6 +2914,7 @@ begin
 end;
 
 
+{ Update FieldValue144. }
 procedure SetFaxClass12(Arg7: pointer; Arg8: byte);
 
 begin
@@ -2855,9 +2924,10 @@ begin
 end;
 
 
+{ Write a block to FieldData30. }
 procedure FaxClassWriteBlock(Arg8: pointer);
 var
-  Temp2: word;
+  Temp2: word;  { temp2 }
 
 begin
   with PView155(Arg8)^ do begin
@@ -2879,11 +2949,13 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and CompArea4 and compute the return value. }
 function RunFaxClass11(Arg8: pointer): boolean;
 var
-  Temp2: byte;
+  Temp2: byte;  { temp2 }
   Num: word;
 
+  { Update RunFaxClass11, FieldValue147 and call PByteArray2. }
   function FaxClassSetStatus10(Arg18: byte): boolean;
 
   begin
@@ -2956,6 +3028,7 @@ begin
 end;
 
 
+{ Write a block to FieldData33. }
 function FaxClassWriteBlock2(Arg8: pointer): word;
 var
   Num: word;
@@ -2999,6 +3072,7 @@ begin
 end;
 
 
+{ Write a block to FieldData34. }
 function FaxClassWriteBlock3(Arg11: pointer; Arg9: word; var Arg8): word;
 var
   Num: word;
@@ -3038,17 +3112,19 @@ begin
 end;
 
 
+{ Write a block to FieldData41. }
 function RunFaxClass12(Arg8: pointer): byte;
 label Branch2;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
-  Letter: char;
+  Letter: char;  { letter }
   Value4: byte;
   Value11: byte;
   Value3: byte;
   Num2: word;
 
+  { Update FieldText29, FieldValue153, FieldWord62 and call CompArea4. }
   procedure FaxClassSetStatus11;
 
   begin
@@ -3098,6 +3174,7 @@ var
   end;
 
 
+  { Write a block to FieldData37. }
   function FaxClassWriteBlock4: boolean;
 
   begin
@@ -3132,6 +3209,7 @@ var
   end;
 
 
+  { Write a block to FieldData41. }
   function FaxClassWriteBlock5: word;
   var
     Num7: word;
@@ -3839,6 +3917,7 @@ Branch2:
 end;
 
 
+{ Update FieldValue179, FieldWord81, FieldValue177 and call ApMiscUpdateApMisc. }
 procedure FaxClassSetStatus12(Arg8: pointer);
 
 begin

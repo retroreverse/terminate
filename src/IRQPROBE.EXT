@@ -4,24 +4,24 @@ unit Imports;
 interface
 type
   TByteArray1 = array[0..0] of byte;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TCallBack = procedure(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: word; Arg8: word;
   Arg9: word);
   TCallBack2 = procedure(var Arg);
   TByteArray2 = array[0..1] of byte;
   TWordArray2 = array[0..1] of word;
-var PbFiArea: word;
-var FileArea19: char;
-var FidoArea18: boolean;
-var ImpoArea: boolean;
-var IrqOffsets: byte;
-var DgroArea63: byte;
-var IrqCascade: byte;
-var CnstArea42View: TWordArray2;
-var UartArea35: TCallBack;
-var PortResult: word;
-var UartArea37: TCallBack2;
-var StdOutput: text;
+var PbFiArea: word;  { imported word in IRQPROBE }
+var FileArea19: char;  { imported char in IRQPROBE }
+var FidoArea18: boolean;  { imported boolean in IRQPROBE }
+var ImpoArea: boolean;  { imported boolean in IRQPROBE }
+var IrqOffsets: byte;  { imported byte in IRQPROBE }
+var DgroArea63: byte;  { imported byte in IRQPROBE }
+var IrqCascade: byte;  { imported byte in IRQPROBE }
+var CnstArea42View: TWordArray2;  { imported TWordArray2 in IRQPROBE }
+var UartArea35: TCallBack;  { imported callback for IRQPROBE }
+var PortResult: word;  { imported word in IRQPROBE }
+var UartArea37: TCallBack2;  { imported callback for IRQPROBE }
+var StdOutput: text;  { imported text in IRQPROBE }
 procedure GetIntVec(Arg10: byte; var Arg11);
 procedure SetIntVec(Arg10: byte; Arg11: longint);
 function UartTest1(Arg11: word): boolean;
@@ -36,22 +36,31 @@ procedure IntOff;
 procedure IntOn;
   inline($9D);
 implementation
+{ Link stub for GetIntVec; the defining unit supplies the code. }
 procedure GetIntVec(Arg10: byte; var Arg11);
 begin end;
+{ Link stub for SetIntVec; the defining unit supplies the code. }
 procedure SetIntVec(Arg10: byte; Arg11: longint);
 begin end;
+{ Link stub for UartTest1; the defining unit supplies the code. }
 function UartTest1(Arg11: word): boolean;
 begin end;
+{ Link stub for UartTest2; the defining unit supplies the code. }
 function UartTest2(Arg11: word): boolean;
 begin end;
+{ Link stub for ClassifyUart; the defining unit supplies the code. }
 function ClassifyUart(Arg12: word; Arg11: byte): shortint;
 begin end;
+{ Link stub for GetBaseAddr; the defining unit supplies the code. }
 function GetBaseAddr(Arg11: pointer): word;
 begin end;
+{ Link stub for SetFifoBuffering; the defining unit supplies the code. }
 procedure SetFifoBuffering(Arg10: word; Arg12: boolean; Arg11: byte);
 begin end;
+{ Link stub for ComNameString; the defining unit supplies the code. }
 function ComNameString(Arg11: shortint): string;
 begin end;
+{ Link stub for VideHelpGetVideHelp2; the defining unit supplies the code. }
 function VideHelpGetVideHelp2(Arg11: word): string;
 begin end;
 end.

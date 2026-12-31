@@ -7,25 +7,25 @@ type
   TByteArray2 = array[0..1] of byte;
   TStr1 = string[1];
   TItems = array[1..2] of word;
-var ProtArea20: TStr1;
-var CentreCol: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var ModeArea37: char;
-var ZoneArea2: word;
-var PbSeArea57: word;
-var ZoneArea: integer;
-var SetuArea17: char;
-var ZoneArea3: integer;
-var CallArea4: word;
-var StarArea12: byte;
-var LastKey: word;
+var ProtArea20: TStr1;  { imported TStr1 in ZONES }
+var CentreCol: byte;  { imported byte in ZONES }
+var UserArea26: char;  { imported char in ZONES }
+var UserArea28: char;  { imported char in ZONES }
+var UserArea27: char;  { imported char in ZONES }
+var ModeArea37: char;  { imported char in ZONES }
+var ZoneArea2: word;  { imported word in ZONES }
+var PbSeArea57: word;  { imported word in ZONES }
+var ZoneArea: integer;  { imported integer in ZONES }
+var SetuArea17: char;  { imported char in ZONES }
+var ZoneArea3: integer;  { imported integer in ZONES }
+var CallArea4: word;  { imported word in ZONES }
+var StarArea12: byte;  { imported byte in ZONES }
+var LastKey: word;  { imported word in ZONES }
 function LongStr(Number: longint): string;
 procedure GetTime(var Arg2; var Arg3; var Arg4; var Arg);
 function ZeroPad(Number: longint; Width: byte): string;
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg2: char; Arg10: char; Arg3: byte; Arg11: byte;
-    Arg4: char; Arg: string);
+    Arg4: char; Arg: string);  { imported char in ZONES, imported string in ZONES }
 procedure RunWindows4;
 procedure WriteAt(Col: byte; Row: byte; S: string);
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
@@ -48,55 +48,80 @@ function ScreSaveGetScreSave: word;
 procedure SetupIntlUpdateSetupIntl15;
 procedure RunDialogs2;
 implementation
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for GetTime; the defining unit supplies the code. }
 procedure GetTime(var Arg2; var Arg3; var Arg4; var Arg);
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg2: char; Arg10: char; Arg3: byte; Arg11: byte;
     Arg4: char; Arg: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for PutCellAttr; the defining unit supplies the code. }
 procedure PutCellAttr(Col: byte; Row: byte; Attr: char);
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for GetCountry4; the defining unit supplies the code. }
 function GetCountry4(Arg: word): byte;
 begin end;
+{ Link stub for GetCountry11; the defining unit supplies the code. }
 function GetCountry11(Arg3: word; var Arg4; var Arg): byte;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg5: byte; Arg: byte);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for GetCountry10; the defining unit supplies the code. }
 function GetCountry10(Arg: word): word;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for GetCountry9; the defining unit supplies the code. }
 function GetCountry9(Arg: word): string;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for ShowDialogsConfiguration; the defining unit supplies the code. }
 procedure ShowDialogsConfiguration;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for RunDialogs2; the defining unit supplies the code. }
 procedure RunDialogs2;
 begin end;
 end.

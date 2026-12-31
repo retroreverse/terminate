@@ -12,11 +12,12 @@ function EmsiLinkGetEmsiLink3(var Arg9; var Arg10; var Arg11; var Arg12; var Arg
 function ClearError(var Arg8; var Arg7; var Arg3; var Arg4): boolean;
 implementation
 
+{ Associate a path with PbFiArea18. }
 function EmsiLinkSetReset(Arg3: TStr24; Arg4: TStr24): boolean;
 var
-  Temp: TByteArray8;
-  Temp2: TByteArray1;
-  Temp3: TStr80;
+  Temp: TByteArray8;  { argument to ClearTermKeys }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr80;  { argument to readln }
   Value: byte absolute Temp3;
   Temp4: TFields absolute Temp3;
   Temp5: TByteArray8 absolute Temp;
@@ -43,6 +44,7 @@ begin
 end;
 
 
+{ Update UserArea76, Arg4, FidoArea14 and call RunTermEng3. }
 procedure EmsiLinkWriteLine(Arg4: string);
 var
   Value2: byte;
@@ -63,6 +65,7 @@ begin
 end;
 
 
+{ Return GetStrUtil15(Value3). }
 function EmsiLinkGetEmsiLink2(Arg4: char): string;
 var
   Value3: string;
@@ -88,9 +91,10 @@ begin
 end;
 
 
+{ Update FieldData2. }
 procedure ScanEmsiLink;
 var
-  Temp6: TByteArray254;
+  Temp6: TByteArray254;  { temp6 }
   Value5: byte;
   Value3: byte;
 
@@ -122,37 +126,38 @@ begin
 end;
 
 
+{ Update FidoArea6, FidoArea7, Temp8 and call StartClock. }
 function EmsiLinkGetEmsiLink3(var Arg9; var Arg10; var Arg11; var Arg12; var Arg13; var Arg6; Arg3: byte; var Arg4):
   boolean;
 label Branch, Branch2, Branch3, Branch4, Branch5, Branch6, Branch7, Branch8;
 var
   Value6: byte;
-  Temp7: TByteArray1;
-  Temp8: TStr10;
-  Temp9: TByteArray1;
-  Temp10: TStr80;
+  Temp7: TByteArray1;  { temp7 }
+  Temp8: TStr10;  { temp8 }
+  Temp9: TByteArray1;  { temp9 }
+  Temp10: TStr80;  { temp10 }
   Num: word;
   Num2: word;
   Num3: word;
   Num4: word;
   Num5: word;
-  Temp11: TByteArray2;
+  Temp11: TByteArray2;  { temp11 }
   Value7: byte;
-  Temp12: TByteArray1;
+  Temp12: TByteArray1;  { temp12 }
   Num6: word;
-  Temp13: TByteArray12;
+  Temp13: TByteArray12;  { temp13 }
   Num7: word;
-  Temp3: TByteArray16;
+  Temp3: TByteArray16;  { temp3 }
   Num8: word;
   Num9: word;
   Num10: word;
   Num11: word;
-  Temp14: TByteArray20;
-  Temp15: TByteArray60;
+  Temp14: TByteArray20;  { temp14 }
+  Temp15: TByteArray60;  { temp15 }
   Num12: word;
   Num13: word;
   Num14: word;
-  Temp16: TByteArray4;
+  Temp16: TByteArray4;  { temp16 }
   Temp17: TFields absolute Num2;
   Value8: byte absolute Num2;
   Value9: byte absolute Num14;
@@ -161,6 +166,7 @@ var
   Value10: byte absolute Temp8;
   Value11: byte absolute Num;
 
+  { Fill the buffer at Temp16. }
   procedure EmsiLinkReadDateError;
 
   begin
@@ -644,20 +650,21 @@ Branch8:
 end;
 
 
+{ Update FidoArea6, FidoArea7, IemsArea2 and call StartClock. }
 function ClearError(var Arg8; var Arg7; var Arg3; var Arg4): boolean;
 label Branch9, Branch10, Branch11, Branch12, Branch13, Branch14, Branch15;
 var
   Value6: byte;
-  Temp7: TByteArray1;
-  Temp8: TStr10;
+  Temp7: TByteArray1;  { temp7 }
+  Temp8: TStr10;  { temp8 }
   Num15: word;
-  Temp20: TByteArray8;
+  Temp20: TByteArray8;  { temp20 }
   Value12: byte;
-  Temp21: TByteArray1;
+  Temp21: TByteArray1;  { temp21 }
   Num16: word;
-  Temp22: TByteArray1;
-  Temp12: TStr80;
-  Flag: boolean;
+  Temp22: TByteArray1;  { temp22 }
+  Temp12: TStr80;  { argument to pos }
+  Flag: boolean;  { EmsiLinkSetReset result }
   Value13: byte absolute Temp8;
   Value14: byte absolute Num16;
 

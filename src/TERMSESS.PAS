@@ -7,6 +7,7 @@ procedure CloseDownload;
 procedure ExitTermSess;
 implementation
 
+{ Fill the buffer at HostLine. }
 procedure CloseDownload;
 
 begin
@@ -570,6 +571,7 @@ begin
 end;
 
 
+{ Call NewTimerSecs and TermKeysUpdateConvert. }
 procedure ExitTermSess;
 
 begin

@@ -3,85 +3,93 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..581] of byte; f: byte end;
-  TFields2 = record Filler: array[0..15] of byte; f: byte end;
+  TFields = record Filler: array[0..581] of byte; f: byte end;  { view starts at +0x246, TFields member f }
+  TFields2 = record Filler: array[0..15] of byte; f: byte end;  { view starts at +0x10, TFields2 member f }
   TByteArray2 = array[0..1] of byte;
-  TFields3 = record Filler: array[0..536] of byte; f: TByteArray2 end;
-  TFields4 = record Filler: array[0..534] of byte; f: TByteArray2 end;
-  TFields5 = record Filler: array[0..22] of byte; f: byte end;
-  TFields6 = record Filler: array[0..278] of byte; f: byte end;
-  TFields7 = record Filler: array[0..582] of byte; f: byte end;
-  TFields8 = record Filler: array[0..536] of byte; f: word end;
-  TFields9 = record Filler: array[0..534] of byte; f: word end;
-  TFields10 = record Filler: array[0..540] of byte; f: TByteArray2 end;
+  TFields3 = record Filler: array[0..536] of byte; f: TByteArray2 end;  { view starts at +0x219, TFields3 member f }
+  TFields4 = record Filler: array[0..534] of byte; f: TByteArray2 end;  { view starts at +0x217, TFields4 member f }
+  TFields5 = record Filler: array[0..22] of byte; f: byte end;  { view starts at +0x17, TFields5 member f }
+  TFields6 = record Filler: array[0..278] of byte; f: byte end;  { view starts at +0x117, TFields6 member f }
+  TFields7 = record Filler: array[0..582] of byte; f: byte end;  { view starts at +0x247, TFields7 member f }
+  TFields8 = record Filler: array[0..536] of byte; f: word end;  { view starts at +0x219, TFields8 member f }
+  TFields9 = record Filler: array[0..534] of byte; f: word end;  { view starts at +0x217, TFields9 member f }
+  TFields10 = record Filler: array[0..540] of byte; f: TByteArray2 end;  { view starts at +0x21D, TFields10 member f }
   TItems = array[0..1] of shortint;
-  TFields11 = record Filler: array[0..540] of byte; f: TItems end;
-  TFields12 = record Filler: array[0..581] of byte; f: shortint end;
-  TFields13 = record Filler: array[0..534] of byte; f: TItems end;
-  TFields14 = record Filler: array[0..22] of byte; f: TByteArray2 end;
+  TFields11 = record Filler: array[0..540] of byte; f: TItems end;  { view starts at +0x21D, TFields11 member f }
+  TFields12 = record Filler: array[0..581] of byte; f: shortint end;  { view starts at +0x246, TFields12 member f }
+  TFields13 = record Filler: array[0..534] of byte; f: TItems end;  { view starts at +0x217, TFields13 member f }
+  TFields14 = record Filler: array[0..22] of byte; f: TByteArray2 end;  { view starts at +0x17, TFields14 member f }
   PByte = ^byte;
   PByteArray2 = ^TByteArray2;
-  TFields15 = record Filler: array[0..278] of byte; f: TByteArray2 end;
-  TFields16 = record Filler: array[0..20] of byte; f: byte end;
-  TFields17 = record Filler: array[0..21] of byte; f: byte end;
-  TFields18 = record Filler: array[0..0] of byte; f: byte end;
-  TFields19 = record Filler: array[0..3] of byte; f: byte end;
-  TFields20 = record Filler: array[0..4] of byte; f: byte end;
-  TFields21 = record Filler: array[0..5] of byte; f: byte end;
-  TFields22 = record Filler: array[0..6] of byte; f: byte end;
-  TFields23 = record Filler: array[0..7] of byte; f: byte end;
-  TFields24 = record Filler: array[0..8] of byte; f: byte end;
-  TFields25 = record Filler: array[0..9] of byte; f: byte end;
-  TFields26 = record Filler: array[0..10] of byte; f: byte end;
-  TFields27 = record Filler: array[0..11] of byte; f: byte end;
-  TFields28 = record Filler: array[0..12] of byte; f: byte end;
-  TFields29 = record Filler: array[0..13] of byte; f: byte end;
-  TFields30 = record Filler: array[0..14] of byte; f: byte end;
-  TFields31 = record Filler: array[0..1] of byte; f: byte end;
-  TFields32 = record Filler: array[0..2] of byte; f: byte end;
-  TFields33 = record Filler: array[0..17] of byte; f: byte end;
-  TFields34 = record Filler: array[0..18] of byte; f: byte end;
-  TFields35 = record Filler: array[0..16] of byte; f: byte end;
-  TFields36 = record Filler: array[0..19] of byte; f: byte end;
-  TFields37 = record Filler: array[0..538] of byte; f: byte end;
-  TFields38 = record Filler: array[0..539] of byte; f: byte end;
-  TFields39 = record Filler: array[0..544] of byte; f: byte end;
-  TFields40 = record Filler: array[0..570] of byte; f: byte end;
+  TFields15 = record Filler: array[0..278] of byte; f: TByteArray2 end;  { view starts at +0x117, TFields15 member f }
+  TFields16 = record Filler: array[0..20] of byte; f: byte end;  { view starts at +0x15, TFields16 member f }
+  TFields17 = record Filler: array[0..21] of byte; f: byte end;  { view starts at +0x16, TFields17 member f }
+  TFields18 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields18 member f }
+  TFields19 = record Filler: array[0..3] of byte; f: byte end;  { view starts at +0x04, TFields19 member f }
+  TFields20 = record Filler: array[0..4] of byte; f: byte end;  { view starts at +0x05, TFields20 member f }
+  TFields21 = record Filler: array[0..5] of byte; f: byte end;  { view starts at +0x06, TFields21 member f }
+  TFields22 = record Filler: array[0..6] of byte; f: byte end;  { view starts at +0x07, TFields22 member f }
+  TFields23 = record Filler: array[0..7] of byte; f: byte end;  { view starts at +0x08, TFields23 member f }
+  TFields24 = record Filler: array[0..8] of byte; f: byte end;  { view starts at +0x09, TFields24 member f }
+  TFields25 = record Filler: array[0..9] of byte; f: byte end;  { view starts at +0x0A, TFields25 member f }
+  TFields26 = record Filler: array[0..10] of byte; f: byte end;  { view starts at +0x0B, TFields26 member f }
+  TFields27 = record Filler: array[0..11] of byte; f: byte end;  { view starts at +0x0C, TFields27 member f }
+  TFields28 = record Filler: array[0..12] of byte; f: byte end;  { view starts at +0x0D, TFields28 member f }
+  TFields29 = record Filler: array[0..13] of byte; f: byte end;  { view starts at +0x0E, TFields29 member f }
+  TFields30 = record Filler: array[0..14] of byte; f: byte end;  { view starts at +0x0F, TFields30 member f }
+  TFields31 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields31 member f }
+  TFields32 = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields32 member f }
+  TFields33 = record Filler: array[0..17] of byte; f: byte end;  { view starts at +0x12, TFields33 member f }
+  TFields34 = record Filler: array[0..18] of byte; f: byte end;  { view starts at +0x13, TFields34 member f }
+  TFields35 = record Filler: array[0..16] of byte; f: byte end;  { view starts at +0x11, TFields35 member f }
+  TFields36 = record Filler: array[0..19] of byte; f: byte end;  { view starts at +0x14, TFields36 member f }
+  TFields37 = record Filler: array[0..538] of byte; f: byte end;  { view starts at +0x21B, TFields37 member f }
+  TFields38 = record Filler: array[0..539] of byte; f: byte end;  { view starts at +0x21C, TFields38 member f }
+  TFields39 = record Filler: array[0..544] of byte; f: byte end;  { view starts at +0x221, TFields39 member f }
+  TFields40 = record Filler: array[0..570] of byte; f: byte end;  { view starts at +0x23B, TFields40 member f }
+  { field value, view starts at +0x01, field value2 }
   TView = record case byte of 0: (FieldValue: byte); 1: (Filler2: array[0..0] of byte; FieldValue2: byte); 2: (Filler3:
   array[0..5] of byte;
+    { field value3, view starts at +0x02, field value4, view starts at +0x03 }
     FieldValue3: byte); 3: (Filler4: array[0..1] of byte; FieldValue4: byte); 4: (Filler5: array[0..2] of byte;
-  FieldValue5: byte); 5: (Filler6:
+  FieldValue5: byte); 5: (Filler6:  { field value5 }
+    { field value6, view starts at +0x05, field value7 }
     array[0..3] of byte; FieldValue6: byte); 6: (Filler7: array[0..4] of byte; FieldValue7: byte); 7: (Filler8:
   array[0..6] of byte;
+    { field value8, view starts at +0x08, field value9, view starts at +0x09 }
     FieldValue8: byte); 8: (Filler9: array[0..7] of byte; FieldValue9: byte); 9: (Filler10: array[0..8] of byte;
-  FieldValue10: byte); 10: (Filler11:
-    array[0..9] of byte; FieldValue11: byte) end;
+  FieldValue10: byte); 10: (Filler11:  { field value10 }
+    array[0..9] of byte; FieldValue11: byte) end;  { field value11 }
   PView = ^TView;
+  { field value12, view starts at +0x01, field value13 }
   TView2 = record case byte of 0: (FieldValue12: byte); 1: (Filler2: array[0..0] of byte; FieldValue13: byte); 2: (
-  Filler3: array[0..5] of byte;
+  Filler3: array[0..5] of byte;  { view starts at +0x06 }
+    { field value14, view starts at +0x02, field value15, view starts at +0x03 }
     FieldValue14: byte); 3: (Filler4: array[0..1] of byte; FieldValue15: byte); 4: (Filler5: array[0..2] of byte;
-  FieldValue16: byte); 5: (Filler6:
+  FieldValue16: byte); 5: (Filler6:  { field value16 }
+    { field value17, view starts at +0x05, field value18 }
     array[0..3] of byte; FieldValue17: byte); 6: (Filler7: array[0..4] of byte; FieldValue18: byte); 7: (Filler8:
   array[0..6] of byte;
+    { field value19, view starts at +0x08, field value20, view starts at +0x09 }
     FieldValue19: byte); 8: (Filler9: array[0..7] of byte; FieldValue20: byte); 9: (Filler10: array[0..8] of byte;
-  FieldValue21: byte); 10: (Filler11:
-    array[0..9] of byte; FieldValue22: byte) end;
+  FieldValue21: byte); 10: (Filler11:  { field value21 }
+    array[0..9] of byte; FieldValue22: byte) end;  { field value22 }
   PView2 = ^TView2;
   TStr3 = string[3];
   TByteArray1 = array[0..0] of byte;
   TStr10 = string[10];
   TStr20 = string[20];
-  TFields41 = record Filler: array[0..583] of byte; f: byte end;
-  TFields42 = record Filler: array[0..839] of byte; f: byte end;
+  TFields41 = record Filler: array[0..583] of byte; f: byte end;  { view starts at +0x248, TFields41 member f }
+  TFields42 = record Filler: array[0..839] of byte; f: byte end;  { view starts at +0x348, TFields42 member f }
   TCharArray2 = array[0..1] of char;
-  TFields43 = record Filler: array[0..583] of byte; f: TCharArray2 end;
+  TFields43 = record Filler: array[0..583] of byte; f: TCharArray2 end;  { view starts at +0x248, TFields43 member f }
   TStr128 = string[128];
   TByteArray257 = array[0..256] of byte;
-  TFields44 = record Filler: array[0..18] of byte; f: boolean end;
-  TFields45 = record Filler: array[0..20] of byte; f: char end;
-  TFields46 = record Filler: array[0..583] of byte; f: string end;
+  TFields44 = record Filler: array[0..18] of byte; f: boolean end;  { view starts at +0x13, TFields44 member f }
+  TFields45 = record Filler: array[0..20] of byte; f: char end;  { view starts at +0x15, TFields45 member f }
+  TFields46 = record Filler: array[0..583] of byte; f: string end;  { view starts at +0x248, TFields46 member f }
   TItems2 = array[0..1] of array[0..13] of pointer;
-  TObjectView = object x: array[0..840] of byte;
+  TObjectView = object x: array[0..840] of byte;  { raw bytes of TObjectView }
     procedure Dispatch(Arg: string); virtual;
     procedure Dispatch2(Arg: byte); virtual;
     procedure Dispatch3(Arg: byte); virtual;
@@ -119,93 +127,132 @@ type
     procedure Dispatch35(Arg: byte; Arg2: string); virtual;
   end;
   PObjectView = ^TObjectView;
-  TObjectView2 = object x: array[0..23] of byte;
+  TObjectView2 = object x: array[0..23] of byte;  { raw bytes of TObjectView2 }
     constructor InitObjBase;
   end;
   PObjectView2 = ^TObjectView2;
-var VtAsciiPtrView: TItems2;
-var VtHighBitView: TByteArray2;
-var VtNationalKeysView: TByteArray2;
+var VtAsciiPtrView: TItems2;  { imported TItems2 in PORTOBJ }
+var VtHighBitView: TByteArray2;  { imported TByteArray2 in PORTOBJ }
+var VtNationalKeysView: TByteArray2;  { imported TByteArray2 in PORTOBJ }
 function ObjBaseGetObjBase2(var Arg6): byte;
 function ObjBaseGetObjBase(Arg7: byte; var Arg6): byte;
 function GetObjBase(Arg7: char; var Arg6): boolean;
 implementation
+{ Link stub for Dispatch; the defining unit supplies the code. }
 procedure TObjectView.Dispatch(Arg: string);
 begin end;
+{ Link stub for Dispatch2; the defining unit supplies the code. }
 procedure TObjectView.Dispatch2(Arg: byte);
 begin end;
+{ Link stub for Dispatch3; the defining unit supplies the code. }
 procedure TObjectView.Dispatch3(Arg: byte);
 begin end;
+{ Link stub for Dispatch4; the defining unit supplies the code. }
 procedure TObjectView.Dispatch4(Arg: byte);
 begin end;
+{ Link stub for Dispatch5; the defining unit supplies the code. }
 procedure TObjectView.Dispatch5;
 begin end;
+{ Link stub for Dispatch6; the defining unit supplies the code. }
 procedure TObjectView.Dispatch6(Arg: byte);
 begin end;
+{ Link stub for Dispatch7; the defining unit supplies the code. }
 procedure TObjectView.Dispatch7(Arg: byte; Arg2: byte; Arg3: byte);
 begin end;
+{ Link stub for Dispatch8; the defining unit supplies the code. }
 procedure TObjectView.Dispatch8(Arg: char; Arg2: byte);
 begin end;
+{ Link stub for Dispatch9; the defining unit supplies the code. }
 procedure TObjectView.Dispatch9(var Arg; var Arg2);
 begin end;
+{ Link stub for Dispatch10; the defining unit supplies the code. }
 procedure TObjectView.Dispatch10(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte);
 begin end;
+{ Link stub for Dispatch11; the defining unit supplies the code. }
 procedure TObjectView.Dispatch11(var Arg; var Arg2; var Arg3; var Arg4; var Arg5);
 begin end;
+{ Link stub for Dispatch12; the defining unit supplies the code. }
 procedure TObjectView.Dispatch12;
 begin end;
+{ Link stub for Dispatch13; the defining unit supplies the code. }
 procedure TObjectView.Dispatch13(Arg: byte);
 begin end;
+{ Link stub for Dispatch14; the defining unit supplies the code. }
 procedure TObjectView.Dispatch14(Arg: byte; Arg2: byte);
 begin end;
+{ Link stub for Dispatch15; the defining unit supplies the code. }
 procedure TObjectView.Dispatch15(Arg: byte);
 begin end;
+{ Link stub for Dispatch16; the defining unit supplies the code. }
 procedure TObjectView.Dispatch16(Arg: byte);
 begin end;
+{ Link stub for Dispatch17; the defining unit supplies the code. }
 procedure TObjectView.Dispatch17(Arg: byte);
 begin end;
+{ Link stub for Dispatch18; the defining unit supplies the code. }
 procedure TObjectView.Dispatch18(Arg: byte);
 begin end;
+{ Link stub for Dispatch19; the defining unit supplies the code. }
 procedure TObjectView.Dispatch19(Arg: byte);
 begin end;
+{ Link stub for Dispatch20; the defining unit supplies the code. }
 procedure TObjectView.Dispatch20(Arg: byte);
 begin end;
+{ Link stub for Dispatch21; the defining unit supplies the code. }
 procedure TObjectView.Dispatch21(Arg: byte);
 begin end;
+{ Link stub for Dispatch22; the defining unit supplies the code. }
 procedure TObjectView.Dispatch22(Arg: byte);
 begin end;
+{ Link stub for Dispatch23; the defining unit supplies the code. }
 procedure TObjectView.Dispatch23(Arg: byte);
 begin end;
+{ Link stub for Dispatch24; the defining unit supplies the code. }
 procedure TObjectView.Dispatch24;
 begin end;
+{ Link stub for Dispatch25; the defining unit supplies the code. }
 procedure TObjectView.Dispatch25(Arg: word);
 begin end;
+{ Link stub for Dispatch26; the defining unit supplies the code. }
 procedure TObjectView.Dispatch26(Arg: byte);
 begin end;
+{ Link stub for Dispatch27; the defining unit supplies the code. }
 procedure TObjectView.Dispatch27(Arg: byte);
 begin end;
+{ Link stub for Dispatch28; the defining unit supplies the code. }
 procedure TObjectView.Dispatch28(Arg: byte);
 begin end;
+{ Link stub for Dispatch29; the defining unit supplies the code. }
 procedure TObjectView.Dispatch29;
 begin end;
+{ Link stub for Dispatch30; the defining unit supplies the code. }
 function TObjectView.Dispatch30: boolean;
 begin end;
+{ Link stub for Dispatch31; the defining unit supplies the code. }
 procedure TObjectView.Dispatch31;
 begin end;
+{ Link stub for Dispatch32; the defining unit supplies the code. }
 procedure TObjectView.Dispatch32;
 begin end;
+{ Link stub for Dispatch33; the defining unit supplies the code. }
 procedure TObjectView.Dispatch33(Arg: byte);
 begin end;
+{ Link stub for Dispatch34; the defining unit supplies the code. }
 procedure TObjectView.Dispatch34(Arg: byte);
 begin end;
+{ Link stub for Dispatch35; the defining unit supplies the code. }
 procedure TObjectView.Dispatch35(Arg: byte; Arg2: string);
 begin end;
+{ Link stub for InitObjBase; the defining unit supplies the code. }
 constructor TObjectView2.InitObjBase;
 begin end;
+{ Link stub for ObjBaseGetObjBase2; the defining unit supplies the code. }
 function ObjBaseGetObjBase2(var Arg6): byte;
 begin end;
+{ Link stub for ObjBaseGetObjBase; the defining unit supplies the code. }
 function ObjBaseGetObjBase(Arg7: byte; var Arg6): byte;
 begin end;
+{ Link stub for GetObjBase; the defining unit supplies the code. }
 function GetObjBase(Arg7: char; var Arg6): boolean;
 begin end;
 end.

@@ -3,8 +3,8 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
-  TFields2 = record Filler: array[0..1] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
+  TFields2 = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields2 member f }
   TByteArray1 = array[0..0] of byte;
   TStr10 = string[10];
   TByteArray2 = array[0..1] of byte;
@@ -12,13 +12,13 @@ type
   TItems = array[0..1] of longint;
   TStr1 = string[1];
   TItems2 = array[0..1] of string[3];
-var StopTimes: TItems;
-var StartTimes: TItems;
-var MenuArea2: TStr1;
-var MenuArea: boolean;
-var FidoArea14: byte;
-var NodeArea7: TStr1;
-var MonthAbbrevView: TItems2;
+var StopTimes: TItems;  { imported TItems in MENUFMT }
+var StartTimes: TItems;  { imported TItems in MENUFMT }
+var MenuArea2: TStr1;  { imported TStr1 in MENUFMT }
+var MenuArea: boolean;  { imported boolean in MENUFMT }
+var FidoArea14: byte;  { imported byte in MENUFMT }
+var NodeArea7: TStr1;  { imported TStr1 in MENUFMT }
+var MonthAbbrevView: TItems2;  { imported TItems2 in MENUFMT }
 procedure GetTime(var Arg; var Arg2; var Arg3; var Arg4);
 function ZeroPad(Number: longint; Width: byte): string;
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
@@ -29,22 +29,31 @@ function GetScreSave: boolean;
 procedure PackTime(var Arg3; var Arg4);
 function PadRight(S: string; Width: byte): string;
 implementation
+{ Link stub for GetTime; the defining unit supplies the code. }
 procedure GetTime(var Arg; var Arg2; var Arg3; var Arg4);
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for PackTime; the defining unit supplies the code. }
 procedure PackTime(var Arg3; var Arg4);
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
 end.

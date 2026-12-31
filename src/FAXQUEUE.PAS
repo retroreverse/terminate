@@ -30,9 +30,10 @@ procedure PollFaxQueue(Arg2: longint);
 function FaxQueueSetStatus12(Arg2: pointer): byte;
 implementation
 
+{ Return Temp. }
 function GetFaxQueue(var Arg2): byte;
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   Temp := 0;
@@ -43,6 +44,7 @@ begin
 end;
 
 
+{ Call fillchar. }
 procedure FaxQueueClearBuffer(var Arg3; Arg2: byte);
 
 begin
@@ -51,6 +53,7 @@ begin
 end;
 
 
+{ Update FaxQArea2, FaxQArea3 and call TFields. }
 procedure FaxQueueCallDos(var Arg2);
 
 begin
@@ -61,9 +64,10 @@ begin
 end;
 
 
+{ Return Value=255. }
 function GetFaxQueue2: boolean;
 var
-  Temp2: TStr20;
+  Temp2: TStr20;  { temp2 }
   Value: byte absolute Temp2;
 
 begin
@@ -73,6 +77,7 @@ begin
 end;
 
 
+{ Update FieldWord, FieldValue, FieldWord2 and call ApMiscUpdateApMisc. }
 procedure FaxQueueSetStatus(var Arg; Arg2: TStr20);
 
 begin
@@ -99,6 +104,7 @@ begin
 end;
 
 
+{ Call FreeFaxData and UpdateSmalHel3. }
 procedure FreeFaxQueue(var Arg2);
 var
   Num: TByteArray4;
@@ -109,9 +115,10 @@ begin
 end;
 
 
+{ Copy data from ArgView.f to Temp3. }
 procedure FaxQueueSetStatus2(Arg6: pointer; Arg: TStr79; var Arg2);
 var
-  Temp3: TByteArray82;
+  Temp3: TByteArray82;  { argument to move }
   ArgView: TFields absolute Arg;
   ArgView2: byte absolute Arg;
 
@@ -138,6 +145,7 @@ begin
 end;
 
 
+{ Update FieldWord6, FieldValue5, FieldValue6 and call FaxQueueClearBuffer. }
 procedure FaxQueueSetStatus3(Arg5: pointer; Arg6: byte; Arg7: byte; Arg: word; var Arg2);
 
 begin
@@ -162,6 +170,7 @@ begin
 end;
 
 
+{ Call FaxQueueClearBuffer and FaxQueueCallDos. }
 procedure FaxQueueSetStatus4(Arg7: pointer; Arg: byte; var Arg2);
 
 begin
@@ -184,6 +193,7 @@ begin
 end;
 
 
+{ Update FieldWord11, FieldWord12, FieldValue10 and call FaxQueueClearBuffer. }
 procedure FaxQueueSetStatus5(Arg7: pointer; Arg: word; Arg3: word; Arg2: byte);
 
 begin
@@ -206,6 +216,7 @@ begin
 end;
 
 
+{ Update FieldValue12, FieldValue13 and call FaxQueueClearBuffer. }
 procedure FaxQueueSetStatus6(Arg7: pointer; var Arg3; Arg2: word);
 var
   ArgView3: byte absolute Arg2;
@@ -231,6 +242,7 @@ begin
 end;
 
 
+{ Update FieldWord15, FieldWord16 and call FaxQueueClearBuffer. }
 procedure FaxQueueSetStatus7(Arg: pointer; var Arg2);
 
 begin
@@ -252,9 +264,10 @@ begin
 end;
 
 
+{ Copy data from ArgView3.f to Temp3. }
 procedure FaxQueueSetStatus8(Arg6: pointer; Arg7: word; Arg: word; Arg2: TStr79);
 var
-  Temp3: TByteArray82;
+  Temp3: TByteArray82;  { argument to move }
   ArgView3: TFields absolute Arg2;
   ArgView4: byte absolute Arg2;
 
@@ -281,24 +294,25 @@ begin
 end;
 
 
+{ Write a block to Temp13. }
 procedure RunFaxQueue(Arg8: pointer; Arg9: word; Arg10: word; Arg11: word; Arg12: word; Arg13: string; Arg14: TStr79;
   Arg6:
     string; Arg: TStr79; var Arg2);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num2: word;
   Num3: word;
   Num4: word;
   Value2: byte;
-  Temp5: TByteArray1;
-  Addr: pointer;
-  Addr2: pointer;
-  Temp6: TByteArray116;
+  Temp5: TByteArray1;  { temp5 }
+  Addr: pointer;  { addr }
+  Addr2: pointer;  { addr2 }
+  Temp6: TByteArray116;  { temp6 }
   Value3: byte;
-  Temp7: TByteArray11;
-  Temp8: TByteArray128;
-  Temp9: string;
-  Temp10: TStr79;
+  Temp7: TByteArray11;  { temp7 }
+  Temp8: TByteArray128;  { temp8 }
+  Temp9: string;  { temp9 }
+  Temp10: TStr79;  { temp10 }
   Value4: byte absolute Temp9;
   Temp11: TFields absolute Temp9;
   Value5: byte absolute Temp7;
@@ -318,13 +332,14 @@ var
   Temp16: TFields5 absolute Temp6;
   Num5: word absolute Addr2;
 
+  { Associate a path with Temp19. }
   function FaxQueueAssignFile(var Arg17): boolean;
   var
-    Temp17: TByteArray257;
+    Temp17: TByteArray257;  { temp17 }
     Num6: word;
-    Flag: boolean;
-    Temp18: TByteArray5;
-    Temp19: text absolute Temp17;
+    Flag: boolean;  { eof result }
+    Temp18: TByteArray5;  { temp18 }
+    Temp19: text absolute Temp17;  { file used by FaxQueueAssignFile }
 
   begin
     with PView24(PPointer(Arg8)^)^ do begin
@@ -362,6 +377,7 @@ var
   end;
 
 
+  { Read a block from Temp24. }
   function FaxQueueReadBlock: word;
   var
     Num7: word;
@@ -369,12 +385,12 @@ var
     Num9: word;
     Num10: word;
     Num11: word;
-    Temp20: TByteArray128;
-    Temp21: TByteArray256;
-    Temp22: TByteArray4100;
-    Letter: char;
-    Temp23: text absolute Temp21;
-    Temp24: TFields2 absolute Temp20;
+    Temp20: TByteArray128;  { temp20 }
+    Temp21: TByteArray256;  { temp21 }
+    Temp22: TByteArray4100;  { argument to blockread }
+    Letter: char;  { letter }
+    Temp23: text absolute Temp21;  { file used by FaxQueueReadBlock }
+    Temp24: TFields2 absolute Temp20;  { file used by FaxQueueReadBlock }
     Temp25: TItems absolute Temp22;
 
   begin
@@ -560,6 +576,7 @@ begin
 end;
 
 
+{ Update FieldCount2. }
 procedure SetFaxQueue(Arg: pointer; Arg2: pointer);
 var
   ArgView3: longint absolute Arg2;
@@ -573,22 +590,23 @@ begin
 end;
 
 
+{ Call FaxQueueSetStatus7 and move. }
 procedure FaxQueueCheckStatus(Arg15: pointer; var Arg9; var Arg11; var Arg16; var Arg4; var Arg5; var Arg7; var Arg3;
   Arg2: word);
 var
-  Temp26: TByteArray114;
+  Temp26: TByteArray114;  { argument to GetFaxQueue }
   Num12: word;
-  Temp27: TByteArray6;
-  Total: longint;
-  Temp28: TByteArray168;
-  Temp29: TByteArray84;
+  Temp27: TByteArray6;  { temp27 }
+  Total: longint;  { total }
+  Temp28: TByteArray168;  { argument to GetFaxQueue }
+  Temp29: TByteArray84;  { temp29 }
   Value6: byte;
-  Temp30: TByteArray129;
+  Temp30: TByteArray129;  { temp30 }
   Num13: word;
-  Temp31: TByteArray1;
+  Temp31: TByteArray1;  { temp31 }
   Value7: byte;
   Value8: byte;
-  Temp32: TByteArray5;
+  Temp32: TByteArray5;  { temp32 }
   Temp33: TFields7 absolute Temp30;
 
 begin
@@ -611,6 +629,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and compute the return value. }
 function FaxQueueSetStatus9(Arg2: pointer): boolean;
 
 begin
@@ -631,10 +650,11 @@ begin
 end;
 
 
+{ Call FaxQueueCheckStatus. }
 procedure SetFaxQueue2(Arg13: pointer; var Arg14; var Arg6; var Arg; var Arg2);
 var
-  Temp34: TByteArray6;
-  Temp35: TByteArray80;
+  Temp34: TByteArray6;  { argument to FaxQueueCheckStatus }
+  Temp35: TByteArray80;  { temp35 }
   Temp36: TFields5 absolute Temp34;
 
 begin
@@ -653,14 +673,15 @@ begin
 end;
 
 
+{ Dispatch on Num14 and call FaxQueueCheckStatus, ApMiscUpdateApMisc. }
 function FaxQueueSetStatus10(Arg2: pointer): byte;
 var
-  Temp34: TByteArray5;
+  Temp34: TByteArray5;  { temp34 }
   Num14: word;
   Num15: word;
   Num16: word;
-  Total2: longint;
-  Temp37: TByteArray80;
+  Total2: longint;  { argument to FaxQueueCheckStatus }
+  Temp37: TByteArray80;  { argument to FaxQueueCheckStatus }
   Temp36: TFields absolute Temp34;
   Temp38: TFields8 absolute Temp34;
 
@@ -750,6 +771,7 @@ begin
 end;
 
 
+{ Update FieldWord43, FieldValue46 and call ApMiscUpdateApMisc. }
 procedure FaxQueueSetStatus11(Arg2: pointer);
 
 begin
@@ -764,6 +786,7 @@ begin
 end;
 
 
+{ Call FaxQueueSetStatus11. }
 procedure PollFaxQueue(Arg2: longint);
 var
   Value9: byte;
@@ -776,18 +799,19 @@ begin
 end;
 
 
+{ Dispatch on Num14 and call FaxQueueCheckStatus, RunFaxData. }
 function FaxQueueSetStatus12(Arg2: pointer): byte;
 var
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Num: word;
-  Temp39: TByteArray1;
-  Temp34: TByteArray1;
+  Temp39: TByteArray1;  { argument to FaxQueueCheckStatus }
+  Temp34: TByteArray1;  { temp34 }
   Num14: word;
   Num15: word;
   Num16: word;
-  Total2: longint;
-  Temp37: TByteArray80;
-  Temp40: TByteArray256;
+  Total2: longint;  { argument to FaxQueueCheckStatus }
+  Temp37: TByteArray80;  { argument to FaxQueueCheckStatus }
+  Temp40: TByteArray256;  { temp40 }
 
 begin
   with PView43(Arg2)^ do begin

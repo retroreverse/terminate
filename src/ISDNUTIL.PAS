@@ -15,15 +15,16 @@ function IsdnUtilGetIsdnUtil8(Arg3: byte; Arg4: TByteArray203; Arg2: word): word
 function IsdnUtilGetIsdnUtil9(Arg5: byte; Arg: TByteArray203; Arg4: word; Arg2: word): word;
 implementation
 
+{ Return GetIsdnInfo(Temp4). }
 function GetIsdnUtil: string;
 var
-  Temp: TByteArray2;
-  Temp2: word;
+  Temp: TByteArray2;  { temp }
+  Temp2: word;  { temp2 }
   Num: TByteArray12;
-  Total: word;
+  Total: word;  { ofs result }
   Value: byte;
-  Temp3: TByteArray1;
-  Temp4: TByteArray256;
+  Temp3: TByteArray1;  { argument to Intr }
+  Temp4: TByteArray256;  { argument to ofs }
 
 begin
   Value := 240;
@@ -34,6 +35,7 @@ begin
 end;
 
 
+{ Request ISDN service 4 for the configured channel. }
 function IsdnUtilGetIsdnUtil(var Arg2): word; assembler;
 
   asm
@@ -50,15 +52,16 @@ function IsdnUtilGetIsdnUtil(var Arg2): word; assembler;
   end;
 
 
+{ Return GetIsdnInfo(Temp4). }
 function IsdnUtilGetIsdnUtil2: string;
 var
-  Temp: TByteArray2;
-  Temp2: word;
+  Temp: TByteArray2;  { temp }
+  Temp2: word;  { temp2 }
   Num: TByteArray12;
-  Total: word;
+  Total: word;  { ofs result }
   Value: byte;
-  Temp3: TByteArray1;
-  Temp4: TByteArray256;
+  Temp3: TByteArray1;  { argument to Intr }
+  Temp4: TByteArray256;  { argument to ofs }
 
 begin
   Value := 242;
@@ -69,15 +72,16 @@ begin
 end;
 
 
+{ Return GetIsdnInfo(Temp4). }
 function IsdnUtilGetIsdnUtil3: string;
 var
-  Temp: TByteArray2;
-  Temp2: word;
+  Temp: TByteArray2;  { temp }
+  Temp2: word;  { temp2 }
   Num: TByteArray12;
-  Total: word;
+  Total: word;  { ofs result }
   Value: byte;
-  Temp3: TByteArray1;
-  Temp4: TByteArray256;
+  Temp3: TByteArray1;  { argument to Intr }
+  Temp4: TByteArray256;  { argument to ofs }
 
 begin
   Value := 241;
@@ -88,16 +92,17 @@ begin
 end;
 
 
+{ Update Addr, Addr2 and call MsDos. }
 function IsdnUtilGetIsdnUtil4: boolean;
 var
-  Temp2: TByteArray3;
+  Temp2: TByteArray3;  { temp2 }
   Num2: word;
-  Total: TByteArray12;
-  Temp3: word;
+  Total: TByteArray12;  { total }
+  Temp3: word;  { argument to ptr }
   Value2: byte;
   Num3: byte;
-  Addr: pointer;
-  Addr2: pointer;
+  Addr: pointer;  { argument to PByte }
+  Addr2: pointer;  { argument to PWord }
 
 begin
   Value2 := 53;
@@ -115,6 +120,7 @@ begin
 end;
 
 
+{ Pass the caller buffer to ISDN service 3. }
 function IsdnUtilGetIsdnUtil5(var Arg2): word; assembler;
 
   asm
@@ -126,15 +132,16 @@ function IsdnUtilGetIsdnUtil5(var Arg2): word; assembler;
   end;
 
 
+{ Update Temp7.f, Temp3, Total and call Intr. }
 function IsdnUtilGetIsdnUtil6: word;
 var
-  Temp2: TByteArray2;
+  Temp2: TByteArray2;  { temp2 }
   Num2: word;
-  Temp5: TByteArray2;
-  Total2: longint;
-  Temp6: TByteArray2;
-  Total: longint;
-  Temp3: word;
+  Temp5: TByteArray2;  { temp5 }
+  Total2: longint;  { total2 }
+  Temp6: TByteArray2;  { temp6 }
+  Total: longint;  { total }
+  Temp3: word;  { ofs result }
   Num3: word;
   Temp7: TFields absolute Num3;
 
@@ -159,11 +166,12 @@ begin
 end;
 
 
+{ Update Temp7.f, IsdnArea and call Intr. }
 function IsdnUtilGetIsdnUtil7: word;
 var
-  Temp6: TByteArray12;
+  Temp6: TByteArray12;  { temp6 }
   Num: word;
-  Temp3: TByteArray4;
+  Temp3: TByteArray4;  { temp3 }
   Num3: word;
   Temp7: TFields absolute Num3;
 
@@ -180,9 +188,10 @@ begin
 end;
 
 
+{ Return IsdnUtilGetIsdnUtil5(Num6). }
 function IsdnUtilGetIsdnUtil8(Arg3: byte; Arg4: TByteArray203; Arg2: word): word;
 var
-  Temp8: TByteArray204;
+  Temp8: TByteArray204;  { temp8 }
   Num4: word;
   Value3: byte;
   Value4: byte;
@@ -206,9 +215,10 @@ begin
 end;
 
 
+{ Return IsdnUtilGetIsdnUtil5(Num6). }
 function IsdnUtilGetIsdnUtil9(Arg5: byte; Arg: TByteArray203; Arg4: word; Arg2: word): word;
 var
-  Temp8: TByteArray204;
+  Temp8: TByteArray204;  { temp8 }
   Num4: word;
   Value3: byte;
   Value4: byte;

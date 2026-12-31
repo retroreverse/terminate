@@ -3,27 +3,27 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..3] of byte; f: longint end;
-  TFields2 = record Filler: array[0..3] of byte; f: pointer end;
+  TFields = record Filler: array[0..3] of byte; f: longint end;  { view starts at +0x04, TFields member f }
+  TFields2 = record Filler: array[0..3] of byte; f: pointer end;  { view starts at +0x04, TFields2 member f }
   PByte = ^byte;
-  TFields3 = record Filler: array[0..0] of byte; f: byte end;
-  TFields4 = record Filler: array[0..2] of byte; f: byte end;
-  TFields5 = record Filler: array[0..6] of byte; f: byte end;
+  TFields3 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields3 member f }
+  TFields4 = record Filler: array[0..2] of byte; f: byte end;  { view starts at +0x03, TFields4 member f }
+  TFields5 = record Filler: array[0..6] of byte; f: byte end;  { view starts at +0x07, TFields5 member f }
   TByteArray22 = array[0..21] of byte;
   TStr21 = string[21];
   TFields6 = file;
   TByteArray1 = array[0..0] of byte;
   TStr20 = string[20];
   TStr30 = string[30];
-  TObjectView = object x: array[0..9] of byte;
+  TObjectView = object x: array[0..9] of byte;  { raw bytes of TObjectView }
     constructor InitListBase;
   end;
   PObjectView = ^TObjectView;
-  TObjectView2 = object x: array[0..11] of byte;
+  TObjectView2 = object x: array[0..11] of byte;  { raw bytes of TObjectView2 }
     constructor InitStriList;
   end;
   PObjectView2 = ^TObjectView2;
-var StdOutput: text;
+var StdOutput: text;  { imported text in SCRILABE }
 procedure UpdateStriList2(Arg: byte; var Arg2);
 procedure UpdateListBase2(Arg: byte; var Arg2);
 function GetListBase(Arg3: TStr30; Arg: longint; var Arg2): word;
@@ -33,24 +33,34 @@ function GetStriList(var Arg2): string;
 procedure ListBaseUpdateListBase2(var Arg2);
 function StriListGetStriList(var Arg2): string;
 implementation
+{ Link stub for InitListBase; the defining unit supplies the code. }
 constructor TObjectView.InitListBase;
 begin end;
+{ Link stub for InitStriList; the defining unit supplies the code. }
 constructor TObjectView2.InitStriList;
 begin end;
+{ Link stub for UpdateStriList2; the defining unit supplies the code. }
 procedure UpdateStriList2(Arg: byte; var Arg2);
 begin end;
+{ Link stub for UpdateListBase2; the defining unit supplies the code. }
 procedure UpdateListBase2(Arg: byte; var Arg2);
 begin end;
+{ Link stub for GetListBase; the defining unit supplies the code. }
 function GetListBase(Arg3: TStr30; Arg: longint; var Arg2): word;
 begin end;
+{ Link stub for ListBaseGetListBase2; the defining unit supplies the code. }
 function ListBaseGetListBase2(Arg: word; var Arg2): longint;
 begin end;
+{ Link stub for UpdateStriList; the defining unit supplies the code. }
 procedure UpdateStriList(Arg: string; var Arg2);
 begin end;
+{ Link stub for GetStriList; the defining unit supplies the code. }
 function GetStriList(var Arg2): string;
 begin end;
+{ Link stub for ListBaseUpdateListBase2; the defining unit supplies the code. }
 procedure ListBaseUpdateListBase2(var Arg2);
 begin end;
+{ Link stub for StriListGetStriList; the defining unit supplies the code. }
 function StriListGetStriList(var Arg2): string;
 begin end;
 end.

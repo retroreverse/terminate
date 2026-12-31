@@ -7,6 +7,7 @@ procedure PbFilesClearPbFiles(var Arg3);
 procedure PbFilesUpdatePbFiles2;
 implementation
 
+{ Call fillchar and TFields. }
 procedure PbFilesClearPbFiles(var Arg3);
 
 begin
@@ -26,72 +27,74 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure PbFilesUpdatePbFiles2;
 var
-  Temp: TByteArray38;
+  Temp: TByteArray38;  { temp }
   Value: byte;
   Value2: byte;
-  Temp2: TByteArray112;
+  Temp2: TByteArray112;  { temp2 }
   Value3: byte;
-  Temp3: TByteArray47;
+  Temp3: TByteArray47;  { temp3 }
   Value4: byte;
   Value5: byte;
   Value6: byte;
-  Temp4: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
   Value7: byte;
   Value8: byte;
-  Temp5: TByteArray14;
+  Temp5: TByteArray14;  { temp5 }
   Value9: byte;
   Value10: byte;
   Value11: byte;
-  Letter: char;
-  Letter2: char;
-  Letter3: char;
-  Letter4: char;
-  Letter5: char;
-  Letter6: char;
-  Temp6: TByteArray3;
+  Letter: char;  { letter }
+  Letter2: char;  { letter2 }
+  Letter3: char;  { letter3 }
+  Letter4: char;  { letter4 }
+  Letter5: char;  { letter5 }
+  Letter6: char;  { letter6 }
+  Temp6: TByteArray3;  { temp6 }
   Value12: byte;
   Value13: byte;
   Value14: byte;
-  Temp7: TByteArray7;
+  Temp7: TByteArray7;  { temp7 }
   Value15: byte;
   Value16: byte;
-  Temp8: TByteArray1;
+  Temp8: TByteArray1;  { temp8 }
   Value17: byte;
-  Temp9: TByteArray1;
+  Temp9: TByteArray1;  { temp9 }
   Value18: byte;
   Value19: byte;
   Value20: byte;
-  Letter7: char;
-  Letter8: char;
-  Letter9: char;
-  Letter10: char;
-  Letter11: char;
-  Letter12: char;
-  Temp10: TByteArray8;
+  Letter7: char;  { letter7 }
+  Letter8: char;  { letter8 }
+  Letter9: char;  { letter9 }
+  Letter10: char;  { letter10 }
+  Letter11: char;  { letter11 }
+  Letter12: char;  { letter12 }
+  Temp10: TByteArray8;  { temp10 }
   Value21: byte;
   Value22: byte;
   Value23: byte;
   Value24: byte;
-  Temp11: TByteArray2;
-  Letter13: char;
-  Letter14: char;
-  Letter15: char;
-  Letter16: char;
-  Temp12: TByteArray8;
+  Temp11: TByteArray2;  { temp11 }
+  Letter13: char;  { letter13 }
+  Letter14: char;  { letter14 }
+  Letter15: char;  { letter15 }
+  Letter16: char;  { letter16 }
+  Temp12: TByteArray8;  { temp12 }
   Value25: byte;
   Value26: byte;
-  Temp13: TByteArray1;
+  Temp13: TByteArray1;  { temp13 }
   Value27: byte;
-  Temp14: TByteArray20;
+  Temp14: TByteArray20;  { temp14 }
   Value28: byte;
   Value29: byte;
-  Temp15: TStr5;
+  Temp15: TStr5;  { temp15 }
   Num: word;
   Value30: byte absolute Temp15;
   Temp16: TCharArray6 absolute Temp15;
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesReadPhone;
 
   begin
@@ -201,6 +204,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone;
 
   begin
@@ -249,6 +253,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone2;
 
   begin
@@ -297,6 +302,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone3;
 
   begin
@@ -361,6 +367,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone4;
 
   begin
@@ -418,6 +425,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetUser;
 
   begin
@@ -475,9 +483,10 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone5;
   var
-    Flag: byte;
+    Flag: byte;  { byte for PbFilesSetPhone5 }
     Num2: byte;
 
   begin
@@ -539,6 +548,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesReadPhone2;
 
   begin
@@ -589,6 +599,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesReadPhone3;
 
   begin
@@ -641,6 +652,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesReadPhone4;
 
   begin
@@ -736,20 +748,21 @@ var
   end;
 
 
+  { Associate a path with Temp23. }
   procedure PbFilesSetPhone6;
   var
-    Temp17: TByteArray48;
+    Temp17: TByteArray48;  { temp17 }
     Value31: byte;
     Value32: byte;
-    Temp18: TByteArray2;
+    Temp18: TByteArray2;  { temp18 }
     Value33: byte;
     Value34: byte;
-    Temp19: TByteArray2;
+    Temp19: TByteArray2;  { temp19 }
     Value35: byte;
-    Temp20: TByteArray25;
-    Temp21: TByteArray52;
-    Temp22: TByteArray128;
-    Temp23: TFields28 absolute Temp22;
+    Temp20: TByteArray25;  { temp20 }
+    Temp21: TByteArray52;  { temp21 }
+    Temp22: TByteArray128;  { temp22 }
+    Temp23: TFields28 absolute Temp22;  { file used by PbFilesSetPhone6 }
     Temp24: TStr51 absolute Temp21;
     Temp25: TFields29 absolute Temp22;
     Value36: byte absolute Temp21;
@@ -796,6 +809,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure PbFilesSetPhone7;
   var
     Num2: word;
@@ -858,6 +872,7 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure PbFilesSetStart;
 
   begin
@@ -1015,11 +1030,12 @@ var
   end;
 
 
+  { Update FieldData7, Temp20, FieldData8 and call getmem. }
   procedure PbFilesUpdatePbFiles;
   var
-    Flag: byte;
-    Temp20: TStr80;
-    Temp30: TStr25;
+    Flag: byte;  { argument to TermKeysGetTermKeys7 }
+    Temp20: TStr80;  { copy result }
+    Temp30: TStr25;  { PadRight result }
     Value37: byte absolute Temp30;
 
   begin
@@ -1059,9 +1075,10 @@ var
   end;
 
 
+  { Write "Skip mailonly systems ?". }
   procedure PbFilesOpenAbort;
   var
-    Flag: boolean;
+    Flag: boolean;  { boolean for PbFilesOpenAbort }
 
   begin
     CallArea4 := ord(ShowDialogs2('Skip mailonly systems ?', 'Yes', 'No', 'Abort', 3, 2));
@@ -1097,10 +1114,11 @@ var
   end;
 
 
+  { Write "Only import first found ?" and other text. }
   procedure PbFilesOpenAbort2(Arg12: TStr128);
   var
-    Flag2: boolean;
-    Flag3: boolean;
+    Flag2: boolean;  { boolean for PbFilesOpenAbort2 }
+    Flag3: boolean;  { boolean for PbFilesOpenAbort2 }
 
   begin
     CallArea4 := ord(ShowDialogs2('Only import first found ?', 'Yes', 'No', 'Abort', 3, 2));
@@ -1164,6 +1182,7 @@ var
   end;
 
 
+  { Write "This list has been exported from Terminate version" and other text. }
   procedure PbFilesWriteFile;
 
   begin
@@ -1196,6 +1215,7 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure PbFilesSetName;
 
   begin
@@ -1237,6 +1257,7 @@ var
   end;
 
 
+  { Write "; Commafile exported by Terminate". }
   procedure PbFilesWriteFile2;
 
   begin
@@ -1264,11 +1285,12 @@ var
   end;
 
 
+  { Write "Export phonebook" and other text. }
   procedure PbFilesWriteFile3;
   var
     Num2: word;
     Num3: word;
-    Flag4: boolean;
+    Flag4: boolean;  { ConfirmChoice result }
 
   begin
     PbFiArea2 := '1';

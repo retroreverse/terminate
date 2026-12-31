@@ -8,6 +8,7 @@ procedure UpdateSmalHel3(var Arg2; Arg: word);
 procedure SmalHel3UpdateSmalHel3;
 implementation
 
+{ Return pointer(Arg2)<>nil. }
 function GetSmalHel3(var Arg2; Arg: word): boolean;
 
 begin
@@ -16,6 +17,7 @@ begin
 end;
 
 
+{ Call freemem. }
 procedure UpdateSmalHel3(var Arg2; Arg: word);
 
 begin
@@ -26,6 +28,7 @@ begin
 end;
 
 
+{ Update SmalArea. }
 procedure SmalHel3UpdateSmalHel3;
 
 begin

@@ -13,12 +13,14 @@ function FaxConvWriteText(Arg5: word; Arg10: word; Arg2: word; Arg11: word; Arg3
 function ShowFaxConvError(Arg5: byte; Arg10: byte; Arg11: TStr79; Arg4: TStr79; Arg: byte): byte;
 implementation
 
+{ Read a block from Temp3. }
 function RunFaxConv(Arg: TStr79): boolean;
 var
-  Temp: TByteArray128;
-  Temp2: TByteArray64;
+  Temp: TByteArray128;  { temp }
+  Temp2: TByteArray64;  { temp2 }
   Temp3: TFields absolute Temp;
 
+  { Return TItems(Arg12)=FaxCArea11. }
   function FaxConvReadBlock(var Arg12): boolean;
 
   begin
@@ -48,6 +50,7 @@ begin
 end;
 
 
+{ Update Arg. }
 function FaxConvCopyText(Arg: string): string;
 var
   Value: byte;
@@ -62,6 +65,7 @@ begin
 end;
 
 
+{ Dispatch on Arg. }
 function GetFaxConvFile(Arg: byte): string;
 
 begin
@@ -88,11 +92,12 @@ begin
 end;
 
 
+{ Write "Processing line :". }
 function FaxConvCheckStatusLine(Arg3: pointer; Arg4: word; Arg: word): boolean;
 var
-  Temp4: TByteArray1;
-  Temp5: longint;
-  Temp6: integer;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: longint;  { argument to SetApFax2 }
+  Temp6: integer;  { argument to SetApFax2 }
 
 begin
   SetApFax2(Arg3, Temp5, Temp6);
@@ -109,11 +114,12 @@ begin
 end;
 
 
+{ Call FSplit and compute the return value. }
 function GetFaxConv(Arg: TStr79): byte;
 var
-  Temp7: TByteArray68;
-  Temp8: TByteArray10;
-  Addr: TStr5;
+  Temp7: TByteArray68;  { argument to FSplit }
+  Temp8: TByteArray10;  { argument to FSplit }
+  Addr: TStr5;  { argument to FSplit }
 
 begin
   FSplit(Arg, Temp7, Temp8, Addr);                                    { Separate the drive, path, name and extension. }
@@ -131,13 +137,15 @@ begin
 end;
 
 
+{ Write "Loading HP font" and other text. }
 function RunFaxConv2(Arg2: TStr79; Arg11: byte; var Arg4; Arg: byte): boolean;
 var
-  Flag: boolean;
-  Temp9: TByteArray1;
-  Total: longint;
+  Flag: boolean;  { boolean for RunFaxConv2 }
+  Temp9: TByteArray1;  { temp9 }
+  Total: longint;  { total }
   Value2: byte;
 
+  { Write "Conversion complete" and other text. }
   procedure ShowFaxConvFile;
 
   begin
@@ -269,6 +277,7 @@ begin
 end;
 
 
+{ Set the result to ScreSaveGetScreSave=27 or false. }
 function FaxConvWriteText(Arg5: word; Arg10: word; Arg2: word; Arg11: word; Arg3: word; Arg: TByteArray16): boolean;
 
 begin
@@ -284,10 +293,11 @@ begin
 end;
 
 
+{ Write "Error initializing unpacker" and other text. }
 function ShowFaxConvError(Arg5: byte; Arg10: byte; Arg11: TStr79; Arg4: TStr79; Arg: byte): byte;
 var
-  Addr: pointer;
-  Temp10: TStr79;
+  Addr: pointer;  { argument to RunApFax13 }
+  Temp10: TStr79;  { ApmiApmoGetApmiApmo9 result }
   Num: word;
   ArgView: byte absolute Arg4;
 

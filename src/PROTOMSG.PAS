@@ -18,6 +18,7 @@ procedure ProtoMsgWriteSend(Arg2: string);
 procedure ProtoMsgOpenTime;
 implementation
 
+{ Dispatch on Arg2. }
 function ProtoMsgGetProtoMsg10(Arg2: byte): word;
 
 begin
@@ -47,9 +48,10 @@ begin
 end;
 
 
+{ Update Temp. }
 function ProtoMsgGetProtoMsg11(Arg2: word): byte;
 var
-  Temp: byte;
+  Temp: byte;  { argument to ProtoMsgGetProtoMsg10 }
 
 begin
   ProtoMsgGetProtoMsg11 := 0;
@@ -61,9 +63,10 @@ begin
 end;
 
 
+{ Dispatch on Arg2. }
 function ProtoMsgGetProtoMsg12(Arg2: word): TStr30;
 var
-  Temp: word;
+  Temp: word;  { ProtoMsgGetProtoMsg10 result }
 
 begin
   if ProtoMsgGetProtoMsg11(PbSeArea5)<=1 then begin
@@ -97,9 +100,10 @@ begin
 end;
 
 
+{ Dispatch on PbSeArea57. }
 function ProtoMsgGetProtoMsg13: byte;
 var
-  Temp: byte;
+  Temp: byte;  { temp }
 
 begin
   case PbSeArea57 of
@@ -143,6 +147,7 @@ begin
 end;
 
 
+{ Dispatch on Arg2. }
 function ProtoMsgGetProtoMsg14(Arg2: byte): TStr50;
 
 begin
@@ -199,6 +204,7 @@ begin
 end;
 
 
+{ Update CallArea4, UserArea12 and call WindowsUpdateWindows43. }
 procedure ProtoMsgUpdateProtoMsg25;
 
 begin
@@ -219,14 +225,15 @@ begin
 end;
 
 
+{ Update Total, Temp, UserArea76 and call RunWindows4. }
 procedure ProtoMsgUpdateProtoMsg26;
 var
   Value: TByteArray1;
-  Temp: byte;
+  Temp: byte;  { temp }
   Value2: byte;
-  Total: byte;
+  Total: byte;  { total }
   Num: word;
-  Temp2: word;
+  Temp2: word;  { RunStrUtil result }
   Temp3: TCharArray1 absolute Total;
 
 begin
@@ -267,44 +274,45 @@ begin
 end;
 
 
+{ Associate a path with Temp28. }
 procedure ProtoMsgUpdateProtoMsg27(Arg2: byte);
 var
-  Total: longint;
-  Temp2: longint;
-  Temp4: TByteArray1;
-  Temp5: TByteArray185;
+  Total: longint;  { total }
+  Temp2: longint;  { temp2 }
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TByteArray185;  { temp5 }
   Num2: word;
-  Temp6: TByteArray20;
+  Temp6: TByteArray20;  { temp6 }
   Value3: byte;
-  Temp7: TByteArray135;
-  Temp8: TByteArray128;
-  Total2: longint;
-  Temp9: TByteArray1;
-  Temp10: TByteArray9;
-  Temp11: TByteArray6;
+  Temp7: TByteArray135;  { temp7 }
+  Temp8: TByteArray128;  { temp8 }
+  Total2: longint;  { total2 }
+  Temp9: TByteArray1;  { temp9 }
+  Temp10: TByteArray9;  { temp10 }
+  Temp11: TByteArray6;  { temp11 }
   Value4: byte;
   Value5: byte;
-  Temp12: TByteArray210;
+  Temp12: TByteArray210;  { temp12 }
   Value6: byte;
-  Temp13: TByteArray409;
-  Temp14: TStr101;
-  Temp15: TByteArray174;
+  Temp13: TByteArray409;  { temp13 }
+  Temp14: TStr101;  { temp14 }
+  Temp15: TByteArray174;  { temp15 }
   Value7: byte;
   Value8: byte;
-  Temp16: TByteArray6;
-  Temp17: TByteArray80;
-  Temp18: TByteArray128;
-  Total3: longint;
-  Total4: longint;
-  Temp19: TByteArray1;
-  Temp20: TByteArray247;
-  Temp21: TByteArray128;
-  Temp22: TByteArray1;
-  Temp23: TStr50;
-  Temp24: TByteArray1;
-  Temp25: TStr50;
-  Temp26: TByteArray1;
-  Temp27: TStr50;
+  Temp16: TByteArray6;  { temp16 }
+  Temp17: TByteArray80;  { temp17 }
+  Temp18: TByteArray128;  { temp18 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
+  Temp19: TByteArray1;  { temp19 }
+  Temp20: TByteArray247;  { temp20 }
+  Temp21: TByteArray128;  { temp21 }
+  Temp22: TByteArray1;  { temp22 }
+  Temp23: TStr50;  { temp23 }
+  Temp24: TByteArray1;  { temp24 }
+  Temp25: TStr50;  { temp25 }
+  Temp26: TByteArray1;  { temp26 }
+  Temp27: TStr50;  { temp27 }
   Value9: byte;
   Temp28: TFields13 absolute Temp18;
   Temp29: TByteArray80 absolute Temp17;
@@ -333,6 +341,7 @@ var
   Temp50: TItems absolute Value3;
   Temp51: TItems2 absolute Value3;
 
+  { Return StrUtilGetStrUtil49(Arg12, 11-(ArgView+1) shr 1). }
   function ProtoMsgSetReset(Arg12: string): string;
   var
     ArgView: byte absolute Arg12;
@@ -612,6 +621,7 @@ begin
 end;
 
 
+{ Dispatch on Arg2. }
 procedure ProtoMsgUpdateProtoMsg28(Arg2: byte);
 var
   Value: byte;
@@ -935,13 +945,15 @@ begin
 end;
 
 
+{ Write a block to ImpoArea12. }
 procedure ProtoMsgUpdateProtoMsg30;
 var
   Num3: TStr79;
-  Temp52: TStr79;
-  Flag: boolean;
-  Flag2: boolean;
+  Temp52: TStr79;  { temp52 }
+  Flag: boolean;  { boolean for ProtoMsgUpdateProtoMsg30 }
+  Flag2: boolean;  { boolean for ProtoMsgUpdateProtoMsg30 }
 
+  { Call WriteAt. }
   procedure ProtoMsgUpdateProtoMsg29;
 
   begin
@@ -973,6 +985,7 @@ var
   end;
 
 
+  { Update UserArea76, UserArea12, CallArea4Word and call WriteAt. }
   procedure ProtoMsgUpdateTable;
 
   begin
@@ -995,6 +1008,7 @@ var
   end;
 
 
+  { Read a block from ImpoArea12. }
   procedure ProtoMsgWriteFile;
   var
     Num4: word;
@@ -1257,17 +1271,18 @@ begin
 end;
 
 
+{ Associate a path with Temp57. }
 procedure ReadSend;
 var
-  Temp53: TByteArray4096;
-  Temp54: TByteArray256;
-  Temp55: TByteArray1;
-  Temp56: TStr100;
+  Temp53: TByteArray4096;  { argument to settextbuf }
+  Temp54: TByteArray256;  { temp54 }
+  Temp55: TByteArray1;  { temp55 }
+  Temp56: TStr100;  { argument to readln }
   Value12: byte;
   Value13: byte;
   Value14: byte;
   Value15: byte;
-  Temp57: text absolute Temp54;
+  Temp57: text absolute Temp54;  { file used by ReadSend }
 
 begin
   FileArea19 := ProtArea17;
@@ -1384,6 +1399,7 @@ begin
 end;
 
 
+{ Write "Fax command line switches:" and other text. }
 procedure ProtoMsgWriteSend(Arg2: string);
 
 begin
@@ -1463,30 +1479,31 @@ begin
 end;
 
 
+{ Fill the buffer at Temp58. }
 procedure ProtoMsgOpenTime;
 var
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
   Value2: byte;
-  Temp2: TByteArray5;
-  Total5: longint;
-  Temp58: TByteArray2;
-  Temp59: TByteArray2;
+  Temp2: TByteArray5;  { temp2 }
+  Total5: longint;  { argument to StrUtilCopyData2 }
+  Temp58: TByteArray2;  { argument to fillchar }
+  Temp59: TByteArray2;  { temp59 }
   Num6: word;
-  Temp60: TByteArray8;
+  Temp60: TByteArray8;  { temp60 }
   Num7: word;
-  Total6: longint;
+  Total6: longint;  { argument to pointer }
   Num8: word;
-  Temp61: word;
+  Temp61: word;  { argument to StrUtilCopyData2 }
   Num9: word;
-  Total7: longint;
-  Temp62: TByteArray8;
-  Temp63: TByteArray8;
+  Total7: longint;  { PtrLong result }
+  Temp62: TByteArray8;  { argument to DosUtil4UpdateDosUtil44 }
+  Temp63: TByteArray8;  { argument to SetDateCalc4 }
   Num10: word;
   Num11: word;
   Num12: word;
-  Temp64: TByteArray2;
-  Temp65: TByteArray2;
-  Temp66: TByteArray2;
+  Temp64: TByteArray2;  { argument to GetDate }
+  Temp65: TByteArray2;  { argument to GetDate }
+  Temp66: TByteArray2;  { argument to GetDate }
   Num13: word;
   Num14: word;
   Num15: word;

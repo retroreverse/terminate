@@ -7,35 +7,39 @@ type
   TByteArray1 = array[0..0] of byte;
   TStr60 = string[60];
   TCharArray61 = array[0..60] of char;
-var TaskArea: shortint;
-var DgroArea256: byte;
-var TaskArea2: word;
-var TaskArea4: word;
-var TaskArea6: byte;
-var TaskArea7: byte;
-var TaskArea6Word: word;
-var TaskArea9: byte;
-var TaskArea8: byte;
-var TaskArea11: byte;
-var TaskArea10: byte;
-var TaskArea4Value: byte;
-var OpCrArea12: byte;
-var TaskArea13: word;
-var VideoSeg: word;
-var TaskArea5: byte;
-var TaskArea3: word;
-var TaskArea12: word;
+var TaskArea: shortint;  { imported shortint in TASKENV }
+var DgroArea256: byte;  { imported byte in TASKENV }
+var TaskArea2: word;  { imported word in TASKENV }
+var TaskArea4: word;  { imported word in TASKENV }
+var TaskArea6: byte;  { imported byte in TASKENV }
+var TaskArea7: byte;  { imported byte in TASKENV }
+var TaskArea6Word: word;  { imported word in TASKENV }
+var TaskArea9: byte;  { imported byte in TASKENV }
+var TaskArea8: byte;  { imported byte in TASKENV }
+var TaskArea11: byte;  { imported byte in TASKENV }
+var TaskArea10: byte;  { imported byte in TASKENV }
+var TaskArea4Value: byte;  { imported byte in TASKENV }
+var OpCrArea12: byte;  { imported byte in TASKENV }
+var TaskArea13: word;  { imported word in TASKENV }
+var VideoSeg: word;  { imported word in TASKENV }
+var TaskArea5: byte;  { imported byte in TASKENV }
+var TaskArea3: word;  { imported word in TASKENV }
+var TaskArea12: word;  { imported word in TASKENV }
 function DosVersion: word;
 function GetEnv(const Arg: string): string;
 procedure MsDos(var Arg);
 procedure Intr(Arg2: byte; var Arg);
 implementation
+{ Link stub for DosVersion; the defining unit supplies the code. }
 function DosVersion: word;
 begin end;
+{ Link stub for GetEnv; the defining unit supplies the code. }
 function GetEnv(const Arg: string): string;
 begin end;
+{ Link stub for MsDos; the defining unit supplies the code. }
 procedure MsDos(var Arg);
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg2: byte; var Arg);
 begin end;
 end.

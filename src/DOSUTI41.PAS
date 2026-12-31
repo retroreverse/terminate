@@ -19,10 +19,13 @@ procedure UpdateOpCrt12;
 procedure UpdateOpCrt13;
 implementation
 {$L CRTA.OBJ}
+{ Leave state unchanged; this entry has an empty body. }
 procedure ExitOpCrt; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure GetAdapterType; near;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure FlushScreen; near;
 begin end;
 procedure UpdateOpCrt; external;

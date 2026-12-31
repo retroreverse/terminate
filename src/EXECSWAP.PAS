@@ -16,20 +16,25 @@ function RunExecSwap2(Arg7: string; Arg3: byte): integer;
 procedure ExecSwapUpdateExecSwap11;
 procedure SetExecSwap4;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ExecSwapUpdateExecSwap12(Arg3: word);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure SetSwapMessages(Arg3: byte);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function EmsInstalled: boolean;
 begin end;
 { Obtain the segment of the EMS page frame. }
 function EmsPageFrame: word;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function AllocEmsPages(Arg3: word): word;
 begin end;
 { Save the parent and give its memory to DOS. }
 procedure SwapAndExec(var Arg4; var Arg3);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function LinearAddress(Arg7: longint; Arg8: longint): longint; near;
 begin end;
 procedure SetExecSwap(Arg8: word); near; forward;
@@ -38,15 +43,16 @@ function RunExecSwap(Arg7: char; var Arg8): shortint; near; forward;
 function GetExecSwap2(Arg8: byte): boolean; near; forward;
 function GetExecSwap3(Arg8: longint): boolean; near; forward;
 
+{ Update Temp2, Addr and call MsDos. }
 procedure SetExecSwap(Arg8: word);
 var
   Value: TByteArray4;
   Num: word;
-  Temp: TByteArray6;
-  Addr: word;
+  Temp: TByteArray6;  { temp }
+  Addr: word;  { ofs result }
   Num2: word;
   Num3: word;
-  Temp2: byte;
+  Temp2: byte;  { temp2 }
   Value2: byte;
 
 begin
@@ -64,6 +70,7 @@ begin
 end;
 
 
+{ Update SwapToEms, SwapToXms, SwapToDisk and call ExecSwapUpdateExecSwap12. }
 procedure SetExecSwap2;
 
 begin
@@ -81,16 +88,17 @@ begin
 end;
 
 
+{ Call MsDos and compute the return value. }
 function GetExecSwap(var Arg8): boolean;
 var
-  Temp3: TByteArray1;
-  Temp4: byte;
+  Temp3: TByteArray1;  { temp3 }
+  Temp4: byte;  { argument to odd }
   Num4: TByteArray2;
   Num5: word;
-  Temp5: TByteArray6;
+  Temp5: TByteArray6;  { temp5 }
   Value3: word;
   Num6: word;
-  Temp2: word;
+  Temp2: word;  { temp2 }
   Num7: word;
   Temp6: TFields absolute Num7;
   Value4: byte absolute Num7;
@@ -150,28 +158,30 @@ begin
 end;
 
 
+{ Dispatch on FieldWord2 and call MsDos. }
 function RunExecSwap(Arg7: char; var Arg8): shortint;
 var
-  Temp3: byte;
-  Temp4: byte;
+  Temp3: byte;  { temp3 }
+  Temp4: byte;  { temp4 }
   Value: byte;
   Num: word;
-  Addr2: pointer;
-  Addr: pointer;
+  Addr2: pointer;  { addr2 }
+  Addr: pointer;  { addr }
   Value3: byte;
-  Temp2: TByteArray4;
+  Temp2: TByteArray4;  { temp2 }
   Num7: word;
   Num8: word;
-  Temp7: TByteArray2;
+  Temp7: TByteArray2;  { temp7 }
   Num9: word;
-  Temp8: TByteArray3;
+  Temp8: TByteArray3;  { temp8 }
   Value5: byte;
-  Temp9: TByteArray2;
+  Temp9: TByteArray2;  { temp9 }
   Num10: word;
   Num11: word;
   Temp10: TFields absolute Num11;
   Value6: byte absolute Num11;
 
+  { Return (Num14<>65535) and (Num13<>0). }
   function ExecSwapClearExecSwap2: boolean; near;
   var
     Num12: TByteArray16;
@@ -186,9 +196,10 @@ var
   end;
 
 
+  { Fill the buffer at Num14. }
   function ExecSwapUppercaseExecSwap3(Arg9: char): boolean; near;
   var
-    Temp11: TByteArray14;
+    Temp11: TByteArray14;  { temp11 }
     Num12: word;
     Num13: word;
     Num14: word;
@@ -287,10 +298,11 @@ begin
 end;
 
 
+{ Dispatch on Temp3. }
 function GetExecSwap2(Arg8: byte): boolean;
 var
-  Temp3: shortint;
-  Temp4: byte;
+  Temp3: shortint;  { RunExecSwap result }
+  Temp4: byte;  { temp4 }
 
 begin
   repeat
@@ -307,9 +319,10 @@ begin
 end;
 
 
+{ Set the result to Num4>=Num5 or false. }
 function GetExecSwap3(Arg8: longint): boolean;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { argument to GetXmsDrv2 }
   Num4: word;
   Num5: word;
 
@@ -327,11 +340,12 @@ begin
 end;
 
 
+{ Update SwapSize, ExecArea26, ExecArea25 and call SetSwapMessages. }
 function ExecSwapFindText(Arg4: longint; Arg3: TStr79): boolean;
 var
   Num16: word;
-  Letter: char;
-  Temp12: TByteArray4;
+  Letter: char;  { upcase result }
+  Temp12: TByteArray4;  { temp12 }
   Num17: word;
   ArgView: byte absolute Arg3;
   ArgView2: TFields2 absolute Arg3;
@@ -394,16 +408,17 @@ begin
 end;
 
 
+{ Update Arg6, Temp13, Temp14 and call ArgView4. }
 function ExecSwapCopyText(Arg5: string; Arg6: byte; Arg4: pointer; Arg3: TStr79): integer;
 var
-  Temp13: TStr127;
-  Temp14: TStr127;
-  Total: longint;
+  Temp13: TStr127;  { copy result }
+  Temp14: TStr127;  { copy result }
+  Total: longint;  { total }
   Num18: word;
   Num19: word;
   ArgView3: byte absolute Arg5;
   Value7: byte absolute Temp14;
-  ArgView4: TCallBack absolute Arg4;
+  ArgView4: TCallBack absolute Arg4;  { imported callback for EXECSWAP }
 
 begin
   if not ExecSwapFindText(ExecArea21, Arg3) then begin
@@ -454,21 +469,23 @@ begin
 end;
 
 
+{ Update Total3, ExecArea22, Arg3 and call ExecSwapCopyText2. }
 function RunExecSwap2(Arg7: string; Arg3: byte): integer;
 var
-  Temp15: TByteArray8;
-  Total2: longint;
+  Temp15: TByteArray8;  { temp15 }
+  Total2: longint;  { total2 }
   Num20: word;
   Num21: word;
   Num22: word;
-  Total3: longint;
+  Total3: longint;  { total3 }
   Num23: word;
-  Temp16: TStr127;
-  Temp17: TStr127;
-  Temp18: TByteArray20;
+  Temp16: TStr127;  { temp16 }
+  Temp17: TStr127;  { temp17 }
+  Temp18: TByteArray20;  { temp18 }
   ArgView5: byte absolute Arg7;
   Value8: byte absolute Temp17;
 
+  { Return not odd(FieldValue7). }
   function GetExecSwap4(var Arg9): boolean; near;
 
   begin
@@ -483,6 +500,7 @@ var
   end;
 
 
+  { Update FieldValue8, FieldWord5, FieldWord6 and call MsDos. }
   procedure SetExecSwap3(Arg9: longint); near;
 
   begin
@@ -495,6 +513,7 @@ var
   end;
 
 
+  { Update FieldValue9, RunExecSwap2, Total3 and call MsDos. }
   procedure ExecSwapCopyText2(var Arg9); near;
 
   begin
@@ -550,6 +569,7 @@ begin
 end;
 
 
+{ Update ExitAddress and call SetExecSwap2. }
 procedure ExecSwapUpdateExecSwap11;
 
 begin
@@ -558,6 +578,7 @@ begin
 end;
 
 
+{ Update SwapToEms, SwapToXms, SwapToDisk. }
 procedure SetExecSwap4;
 
 begin

@@ -4,7 +4,7 @@ unit FaxComm2;
 interface
 uses Imports;
 type
-  TObjectView = object x: array[0..1206] of byte;
+  TObjectView = object x: array[0..1206] of byte;  { raw bytes of TObjectView }
     constructor InitFaxComm;
   end;
   PObjectView = ^TObjectView;
@@ -12,16 +12,20 @@ function FaxCommReadReset(Arg: TStr79; Arg2: string; var Arg3): integer;
 procedure UpdateFaxComm(Arg2: byte; var Arg3);
 function FaxCommGetFaxComm4(Arg2: TStr79; Arg3: string): longint;
 implementation
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitFaxComm;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function FaxCommReadReset(Arg: TStr79; Arg2: string; var Arg3): integer;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure UpdateFaxComm(Arg2: byte; var Arg3);
 begin end;
 
+{ Update Addr, NodeArea8 and call FaxCommReadReset. }
 function FaxCommGetFaxComm4(Arg2: TStr79; Arg3: string): longint;
 var
-  Addr: pointer;
+  Addr: pointer;  { new result }
   Value: byte;
 
 begin

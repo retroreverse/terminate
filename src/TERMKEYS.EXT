@@ -3,104 +3,110 @@
 unit Imports;
 interface
 type
-  TFields = record a: byte; z: array[0..15] of byte end;
+  TFields = record a: byte; z: array[0..15] of byte end;  { TFields member a, TFields member z }
   TStr16 = string[16];
   TStr20 = string[20];
   TStr10 = string[10];
   TByteArray1 = array[0..0] of byte;
-  TFields2 = record Filler: array[0..3] of byte; f: word end;
+  TFields2 = record Filler: array[0..3] of byte; f: word end;  { view starts at +0x04, TFields2 member f }
   TFields3 = file;
   TFields4 = file of char;
   TStr50 = string[50];
   TByteArray2 = array[0..1] of byte;
   TByteArray128 = array[0..127] of byte;
   TStr45 = string[45];
-  TFields5 = record a: TStr45; z: array[0..0] of byte end;
+  TFields5 = record a: TStr45; z: array[0..0] of byte end;  { TFields5 member a, TFields5 member z }
   TStr128 = string[128];
   TStr13 = string[13];
   TByteArray4 = array[0..3] of byte;
   TByteArray22 = array[0..21] of byte;
-  TFields6 = record a: word; z: array[0..218] of byte end;
+  TFields6 = record a: word; z: array[0..218] of byte end;  { TFields6 member a, TFields6 member z }
   TByteArray51 = array[0..50] of byte;
   TByteArray8 = array[0..7] of byte;
-  TFields7 = record Filler: array[0..5] of byte; f: word end;
-  TFields8 = record Filler: array[0..1] of byte; f: word end;
+  TFields7 = record Filler: array[0..5] of byte; f: word end;  { view starts at +0x06, TFields7 member f }
+  TFields8 = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields8 member f }
   TStr6 = string[6];
   TByteArray68 = array[0..67] of byte;
   TStr9 = string[9];
   TStr5 = string[5];
-  TFields9 = record Filler: array[0..228] of byte; f: longint end;
+  TFields9 = record Filler: array[0..228] of byte; f: longint end;  { view starts at +0xE5, TFields9 member f }
   PFields9 = ^TFields9;
-  TFields10 = record Filler: array[0..240] of byte; f: longint end;
+  TFields10 = record Filler: array[0..240] of byte; f: longint end;  { view starts at +0xF1, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler: array[0..244] of byte; f: longint end;
+  TFields11 = record Filler: array[0..244] of byte; f: longint end;  { view starts at +0xF5, TFields11 member f }
   PFields11 = ^TFields11;
   TStr79 = string[79];
   TStr40 = string[40];
-  TFields12 = record a: byte; z: array[0..79] of byte end;
+  TFields12 = record a: byte; z: array[0..79] of byte end;  { TFields12 member a, TFields12 member z }
   TByteArray406 = array[0..405] of byte;
   TItems = array[1..2] of string[80];
   TItems2 = array[1..2] of TFields12;
-  TFields13 = record a: char; z: array[0..2] of byte end;
-  TFields14 = record a: word; z: array[0..1] of byte end;
+  TFields13 = record a: char; z: array[0..2] of byte end;  { TFields13 member a, TFields13 member z }
+  TFields14 = record a: word; z: array[0..1] of byte end;  { TFields14 member a, TFields14 member z }
   TStr30 = string[30];
-  TFields15 = record Filler: array[0..846] of byte; f: char end;
+  TFields15 = record Filler: array[0..846] of byte; f: char end;  { view starts at +0x34F, TFields15 member f }
   PFields15 = ^TFields15;
-  TFields16 = record Filler: array[0..847] of byte; f: char end;
+  TFields16 = record Filler: array[0..847] of byte; f: char end;  { view starts at +0x350, TFields16 member f }
   PFields16 = ^TFields16;
   TByteArray256 = array[0..255] of byte;
   TStr80 = string[80];
   TCharSet = set of 0..255;
   TStr8 = string[8];
   PByte = ^byte;
-  TFields17 = record Filler: array[0..0] of byte; f: byte end;
+  TFields17 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields17 member f }
   PFields17 = ^TFields17;
-  TFields18 = record Filler: array[0..14] of byte; f: byte end;
+  TFields18 = record Filler: array[0..14] of byte; f: byte end;  { view starts at +0x0F, TFields18 member f }
   PFields18 = ^TFields18;
-  TFields19 = record Filler: array[0..19] of byte; f: byte end;
+  TFields19 = record Filler: array[0..19] of byte; f: byte end;  { view starts at +0x14, TFields19 member f }
   PFields19 = ^TFields19;
-  TFields20 = record Filler: array[0..349] of byte; f: longint end;
+  TFields20 = record Filler: array[0..349] of byte; f: longint end;  { view starts at +0x15E, TFields20 member f }
   PFields20 = ^TFields20;
-  TFields21 = record Filler: array[0..348] of byte; f: byte end;
+  TFields21 = record Filler: array[0..348] of byte; f: byte end;  { view starts at +0x15D, TFields21 member f }
   PFields21 = ^TFields21;
   TCharArray256 = array[0..255] of char;
-  TFields22 = record a: boolean; z: array[0..37] of byte end;
-  TFields23 = record a: byte; z: array[0..0] of byte end;
-  TFields24 = record a: byte; z: array[0..37] of byte end;
-  TFields25 = record Filler: array[0..17] of byte; f: byte end;
+  TFields22 = record a: boolean; z: array[0..37] of byte end;  { TFields22 member a, TFields22 member z }
+  TFields23 = record a: byte; z: array[0..0] of byte end;  { TFields23 member a, TFields23 member z }
+  TFields24 = record a: byte; z: array[0..37] of byte end;  { TFields24 member a, TFields24 member z }
+  TFields25 = record Filler: array[0..17] of byte; f: byte end;  { view starts at +0x12, TFields25 member f }
   PFields25 = ^TFields25;
-  TFields26 = record Filler: array[0..980] of byte; f: byte end;
+  TFields26 = record Filler: array[0..980] of byte; f: byte end;  { view starts at +0x3D5, TFields26 member f }
   PFields26 = ^TFields26;
-  TFields27 = record Filler: array[0..4] of byte; f: byte end;
+  TFields27 = record Filler: array[0..4] of byte; f: byte end;  { view starts at +0x05, TFields27 member f }
   PFields27 = ^TFields27;
-  TFields28 = record Filler: array[0..15] of byte; f: byte end;
+  TFields28 = record Filler: array[0..15] of byte; f: byte end;  { view starts at +0x10, TFields28 member f }
   PFields28 = ^TFields28;
-  TFields29 = record Filler: array[0..18] of byte; f: byte end;
+  TFields29 = record Filler: array[0..18] of byte; f: byte end;  { view starts at +0x13, TFields29 member f }
   PFields29 = ^TFields29;
-  TFields30 = record Filler: array[0..16] of byte; f: byte end;
+  TFields30 = record Filler: array[0..16] of byte; f: byte end;  { view starts at +0x11, TFields30 member f }
   PFields30 = ^TFields30;
+  { view starts at +0x01, field value, view starts at +0x17 }
   TView = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue: byte); 1: (Filler3: array[0..22] of byte;
-  FieldCh: char);
+  FieldCh: char);  { field ch }
+    { view starts at +0x16, field flag, view starts at +0x19, field value2 }
     2: (Filler4: array[0..21] of byte; FieldFlag: boolean); 3: (Filler5: array[0..24] of byte; FieldValue2: byte); 4: (
-  Filler6: array[0..25]
+  Filler6: array[0..25]  { view starts at +0x1A }
+    { field value3, view starts at +0x1C, field flag2, view starts at +0x1B }
     of byte; FieldValue3: byte); 5: (Filler7: array[0..27] of byte; FieldFlag2: boolean); 6: (Filler8: array[0..26] of
   byte; FieldFlag3:
+    { view starts at +0x1E, field value4, view starts at +0x1F }
     boolean); 7: (Filler9: array[0..29] of byte; FieldValue4: byte); 8: (Filler10: array[0..30] of byte; FieldFlag4:
   boolean); 9: (Filler11:
+    { field word, view starts at +0x24, field value5 }
     array[0..31] of byte; FieldWord: word); 10: (Filler12: array[0..35] of byte; FieldValue5: byte); 11: (Filler13:
   array[0..36] of
+    { field value6, view starts at +0x22, field value7, view starts at +0x26 }
     byte; FieldValue6: byte); 12: (Filler14: array[0..33] of byte; FieldValue7: byte); 13: (Filler15: array[0..37] of
   byte; FieldValue8:
-    byte); 14: (Filler16: array[0..34] of byte; FieldValue9: byte) end;
+    byte); 14: (Filler16: array[0..34] of byte; FieldValue9: byte) end;  { view starts at +0x23, field value9 }
   PView = ^TView;
   TCharArray2 = array[0..1] of char;
-  TFields31 = record a: byte; z: array[0..58] of byte end;
-  TFields32 = record a: boolean; z: array[0..58] of byte end;
+  TFields31 = record a: byte; z: array[0..58] of byte end;  { TFields31 member a, TFields31 member z }
+  TFields32 = record a: boolean; z: array[0..58] of byte end;  { TFields32 member a, TFields32 member z }
   TCallBack = procedure(Arg: byte);
   TCallBack2 = function(Arg: pointer): byte;
   TStr25 = string[25];
   TStr1 = string[1];
-  TFields33 = record Filler: array[0..50] of byte; f: TStr50 end;
+  TFields33 = record Filler: array[0..50] of byte; f: TStr50 end;  { view starts at +0x33, TFields33 member f }
   TByteArray102 = array[0..101] of byte;
   TItems3 = array[1..2] of string[50];
   TByteArray6 = array[0..5] of byte;
@@ -122,221 +128,221 @@ type
   TItems15 = array[0..1] of TFields24;
   TItems16 = array[0..1] of TFields31;
   TItems17 = array[0..1] of TFields32;
-  TObjectView = object x: array[0..840] of byte;
+  TObjectView = object x: array[0..840] of byte;  { raw bytes of TObjectView }
     constructor InitCommObj(Arg2: byte; Arg3: byte);
   end;
   PObjectView = ^TObjectView;
-var CnstArea71View: TItems4;
-var SetuArea10: byte;
-var CnstArea71View2: TItems5;
-var LastKey: word;
-var KeysArea7: byte;
-var KeysArea23: word;
-var KeysArea31: word;
-var KeysArea39: byte;
-var IemsArea2: word;
-var KeysArea: longint;
-var PbFiArea2: string;
-var StarArea12: byte;
-var KeysArea37: TStr30;
-var StarArea10: byte;
-var FidoArea15: TStr5;
-var PbSeArea353: TStr40;
-var ImpoArea9: TStr50;
-var CallArea5: longint;
-var CallArea6: longint;
-var KeysArea32: word;
-var CallArea4: word;
-var UserArea12: word;
-var PbFiArea: word;
-var FidoArea18: boolean;
-var InfoArea4: char;
-var ScrArea3: byte;
-var ImpoArea: boolean;
-var FaxArea12: char;
-var StarArea18: TStr79;
-var FileArea19: char;
-var WinPArea18: boolean;
-var ReleaseInfoView: TCharArray2;
-var MiscArea: word;
-var UserArea76: char;
-var CentreCol: byte;
-var ScreenRows: char;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var StdOutput: text;
-var ReleaseOrderView: TCharArray2;
-var OpCrArea12: byte;
-var DgroArea297: byte;
-var CnstArea87View: TItems6;
-var CnstArea26View: TItems7;
-var DosStatus: integer;
-var ProtArea4: integer;
-var KeysArea19: TStr8;
-var KeysArea20: TStr8;
-var KeysArea21: TStr8;
-var KeysArea22: TStr8;
-var KeysArea14: byte;
-var KeysArea15: TStr8;
-var KeysArea16: TStr8;
-var KeysArea17: TStr8;
-var KeysArea18: TStr8;
-var FidoArea37: byte;
-var CnstArea21View: TItems8;
-var KeysArea20Value: byte;
-var CnstArea22View: TItems8;
-var KeysArea21Value: byte;
-var SetuArea: TCharSet;
-var NodeArea12: word;
-var PbSeArea358: word;
-var PbFiArea18: text;
-var PbFiArea2Ch: char;
-var HostArea11: char;
-var ImpoArea3: string;
-var PbFiArea2View: TCharArray2;
-var FidoArea46: word;
-var FidoArea47: word;
-var FidoArea48: word;
-var FidoArea49: word;
-var ImpoArea3Value: byte;
-var HostArea48: byte;
-var SetuArea94: byte;
-var KeysArea33: byte;
-var KeysArea34: byte;
-var StarArea19: TStr79;
-var SetuArea94View: TStr46;
-var PbSeArea408: byte;
-var HostArea29: byte;
-var KeysArea35: byte;
-var KeysArea36: byte;
-var HostArea29View: TStr46;
-var FidoArea43: byte;
-var NodeArea8: integer;
-var FileArea20: integer;
-var KeysArea24: longint;
-var EngArea20: byte;
-var DialArea10: byte;
-var EngArea54: longint;
-var FidoArea32View: TItems9;
-var CallArea13: longint;
-var PbSeArea373: byte;
-var CallArea17: TStr5;
-var UserArea55: longint;
-var UserArea54: TStr5;
-var FidoArea35: byte;
-var ProtArea10: char;
-var NodeArea11: char;
-var PbSeArea56: byte;
-var ScrArea17: char;
-var ModeArea6: longint;
-var DialArea21: longint;
-var ModeArea5: char;
-var ExtPArea29: byte;
-var CnstArea23View: TItems10;
-var UserArea43View: TItems11;
-var UserArea41View: TItems12;
-var FileArea54: TStr79;
-var FileArea55: TStr79;
-var NodeArea18: TStr79;
-var NodeArea20: TStr79;
-var HostArea8: boolean;
-var PbSeArea82: byte;
-var SetuArea56: byte;
-var CallArea7: longint;
-var ScrArea5: integer;
-var KeysArea27: byte;
-var KeysArea2: pointer;
-var KeysArea9: char;
-var SessArea13: boolean;
-var ScreenCols: char;
-var StrUArea2: longint;
-var KeysArea30: longint;
-var KeysArea29: longint;
-var SetuArea59: byte;
-var SetuArea60: byte;
-var StarArea17: TStr79;
-var ImpoArea12: TFields3;
-var PbSeArea14: word;
-var StarArea40: TStr5;
-var StarArea46: TFields3;
-var StarArea39: byte;
-var SetuArea71: byte;
-var StarArea46View: TFields34;
-var SetuArea80: byte;
-var EngArea14: byte;
-var KeysArea8: TStr8;
-var EngArea55: text;
-var KeysArea40: byte;
-var SetuArea91: TStr46;
-var SetuArea66: byte;
-var SetuArea67: byte;
-var EngArea55Value: byte;
-var CallArea16: char;
-var SetuArea17: char;
-var SetuArea18: byte;
-var SetuArea8: byte;
-var DgroArea247: TCharSet;
-var PbSeArea409: TStr20;
-var KeysArea25: TStr8;
-var PbSeArea416: TFields3;
-var PhonArea16: TStr46;
-var PbSeArea409View: TStr20;
-var PbSeArea416View2: TFields35;
-var KeysArea6: byte;
-var StarArea: pointer;
-var KeysArea5: byte;
-var UserArea38: byte;
-var SetuArea41: byte;
-var EngArea52: boolean;
-var SetuArea43: byte;
-var EmulArea2: pointer;
-var AvtPrefix: byte;
-var KeysArea28: byte;
-var CnstArea9View: TItems13;
-var EngArea13: byte;
-var HostArea63View: TItems14;
-var EmulArea22: char;
-var EmulArea21: char;
-var HostArea62View: TItems14;
-var KeysArea3: byte;
-var AvtPrefixView: TStr80;
-var AvtReply: byte;
-var EmulArea26: byte;
-var EmulArea23: boolean;
-var EmulArea24: byte;
-var EmulArea25: byte;
-var DialArea: boolean;
-var EmulArea: byte;
-var EngArea33: boolean;
-var EngArea34: boolean;
-var KeysArea26: byte;
-var CnstArea95View: TItems15;
-var PbSeArea5: word;
-var PbSeArea375View: TItems16;
-var UserArea60View: TItems17;
-var KeysArea38: byte;
-var EngArea8: pointer;
-var DgroArea296: byte;
-var StarArea20: word;
-var FidoArea16: byte;
-var SetuArea48: byte;
-var KeysArea11: byte;
-var HostArea12: char;
-var EngArea49: TCallBack;
-var CompArea5: TCallBack2;
-var SetuArea22: byte;
-var EngArea50: char;
-var SetuArea23: TStr20;
-var SetuArea102: TStr20;
-var KeysArea12: byte;
-var KeysArea10: byte;
-var EngArea56: text;
-var KeysArea13: byte;
-var EngArea56Value: byte;
-var ModeArea37: char;
-var EngArea: longint;
-var FileArea17: TStr79;
+var CnstArea71View: TItems4;  { imported TItems4 in TERMKEYS }
+var SetuArea10: byte;  { imported byte in TERMKEYS }
+var CnstArea71View2: TItems5;  { imported TItems5 in TERMKEYS }
+var LastKey: word;  { imported word in TERMKEYS }
+var KeysArea7: byte;  { imported byte in TERMKEYS }
+var KeysArea23: word;  { imported word in TERMKEYS }
+var KeysArea31: word;  { imported word in TERMKEYS }
+var KeysArea39: byte;  { imported byte in TERMKEYS }
+var IemsArea2: word;  { imported word in TERMKEYS }
+var KeysArea: longint;  { imported longint in TERMKEYS }
+var PbFiArea2: string;  { imported string in TERMKEYS }
+var StarArea12: byte;  { imported byte in TERMKEYS }
+var KeysArea37: TStr30;  { imported TStr30 in TERMKEYS }
+var StarArea10: byte;  { imported byte in TERMKEYS }
+var FidoArea15: TStr5;  { imported TStr5 in TERMKEYS }
+var PbSeArea353: TStr40;  { imported TStr40 in TERMKEYS }
+var ImpoArea9: TStr50;  { imported TStr50 in TERMKEYS }
+var CallArea5: longint;  { imported longint in TERMKEYS }
+var CallArea6: longint;  { imported longint in TERMKEYS }
+var KeysArea32: word;  { imported word in TERMKEYS }
+var CallArea4: word;  { imported word in TERMKEYS }
+var UserArea12: word;  { imported word in TERMKEYS }
+var PbFiArea: word;  { imported word in TERMKEYS }
+var FidoArea18: boolean;  { imported boolean in TERMKEYS }
+var InfoArea4: char;  { imported char in TERMKEYS }
+var ScrArea3: byte;  { imported byte in TERMKEYS }
+var ImpoArea: boolean;  { imported boolean in TERMKEYS }
+var FaxArea12: char;  { imported char in TERMKEYS }
+var StarArea18: TStr79;  { imported TStr79 in TERMKEYS }
+var FileArea19: char;  { imported char in TERMKEYS }
+var WinPArea18: boolean;  { imported boolean in TERMKEYS }
+var ReleaseInfoView: TCharArray2;  { imported TCharArray2 in TERMKEYS }
+var MiscArea: word;  { imported word in TERMKEYS }
+var UserArea76: char;  { imported char in TERMKEYS }
+var CentreCol: byte;  { imported byte in TERMKEYS }
+var ScreenRows: char;  { imported char in TERMKEYS }
+var UserArea26: char;  { imported char in TERMKEYS }
+var UserArea28: char;  { imported char in TERMKEYS }
+var UserArea27: char;  { imported char in TERMKEYS }
+var StdOutput: text;  { imported text in TERMKEYS }
+var ReleaseOrderView: TCharArray2;  { imported TCharArray2 in TERMKEYS }
+var OpCrArea12: byte;  { imported byte in TERMKEYS }
+var DgroArea297: byte;  { imported byte in TERMKEYS }
+var CnstArea87View: TItems6;  { imported TItems6 in TERMKEYS }
+var CnstArea26View: TItems7;  { imported TItems7 in TERMKEYS }
+var DosStatus: integer;  { imported integer in TERMKEYS }
+var ProtArea4: integer;  { imported integer in TERMKEYS }
+var KeysArea19: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea20: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea21: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea22: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea14: byte;  { imported byte in TERMKEYS }
+var KeysArea15: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea16: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea17: TStr8;  { imported TStr8 in TERMKEYS }
+var KeysArea18: TStr8;  { imported TStr8 in TERMKEYS }
+var FidoArea37: byte;  { imported byte in TERMKEYS }
+var CnstArea21View: TItems8;  { imported TItems8 in TERMKEYS }
+var KeysArea20Value: byte;  { imported byte in TERMKEYS }
+var CnstArea22View: TItems8;  { imported TItems8 in TERMKEYS }
+var KeysArea21Value: byte;  { imported byte in TERMKEYS }
+var SetuArea: TCharSet;  { imported TCharSet in TERMKEYS }
+var NodeArea12: word;  { imported word in TERMKEYS }
+var PbSeArea358: word;  { imported word in TERMKEYS }
+var PbFiArea18: text;  { imported text in TERMKEYS }
+var PbFiArea2Ch: char;  { imported char in TERMKEYS }
+var HostArea11: char;  { imported char in TERMKEYS }
+var ImpoArea3: string;  { imported string in TERMKEYS }
+var PbFiArea2View: TCharArray2;  { imported TCharArray2 in TERMKEYS }
+var FidoArea46: word;  { imported word in TERMKEYS }
+var FidoArea47: word;  { imported word in TERMKEYS }
+var FidoArea48: word;  { imported word in TERMKEYS }
+var FidoArea49: word;  { imported word in TERMKEYS }
+var ImpoArea3Value: byte;  { imported byte in TERMKEYS }
+var HostArea48: byte;  { imported byte in TERMKEYS }
+var SetuArea94: byte;  { imported byte in TERMKEYS }
+var KeysArea33: byte;  { imported byte in TERMKEYS }
+var KeysArea34: byte;  { imported byte in TERMKEYS }
+var StarArea19: TStr79;  { imported TStr79 in TERMKEYS }
+var SetuArea94View: TStr46;  { imported TStr46 in TERMKEYS }
+var PbSeArea408: byte;  { imported byte in TERMKEYS }
+var HostArea29: byte;  { imported byte in TERMKEYS }
+var KeysArea35: byte;  { imported byte in TERMKEYS }
+var KeysArea36: byte;  { imported byte in TERMKEYS }
+var HostArea29View: TStr46;  { imported TStr46 in TERMKEYS }
+var FidoArea43: byte;  { imported byte in TERMKEYS }
+var NodeArea8: integer;  { imported integer in TERMKEYS }
+var FileArea20: integer;  { imported integer in TERMKEYS }
+var KeysArea24: longint;  { imported longint in TERMKEYS }
+var EngArea20: byte;  { imported byte in TERMKEYS }
+var DialArea10: byte;  { imported byte in TERMKEYS }
+var EngArea54: longint;  { imported longint in TERMKEYS }
+var FidoArea32View: TItems9;  { imported TItems9 in TERMKEYS }
+var CallArea13: longint;  { imported longint in TERMKEYS }
+var PbSeArea373: byte;  { imported byte in TERMKEYS }
+var CallArea17: TStr5;  { imported TStr5 in TERMKEYS }
+var UserArea55: longint;  { imported longint in TERMKEYS }
+var UserArea54: TStr5;  { imported TStr5 in TERMKEYS }
+var FidoArea35: byte;  { imported byte in TERMKEYS }
+var ProtArea10: char;  { imported char in TERMKEYS }
+var NodeArea11: char;  { imported char in TERMKEYS }
+var PbSeArea56: byte;  { imported byte in TERMKEYS }
+var ScrArea17: char;  { imported char in TERMKEYS }
+var ModeArea6: longint;  { imported longint in TERMKEYS }
+var DialArea21: longint;  { imported longint in TERMKEYS }
+var ModeArea5: char;  { imported char in TERMKEYS }
+var ExtPArea29: byte;  { imported byte in TERMKEYS }
+var CnstArea23View: TItems10;  { imported TItems10 in TERMKEYS }
+var UserArea43View: TItems11;  { imported TItems11 in TERMKEYS }
+var UserArea41View: TItems12;  { imported TItems12 in TERMKEYS }
+var FileArea54: TStr79;  { imported TStr79 in TERMKEYS }
+var FileArea55: TStr79;  { imported TStr79 in TERMKEYS }
+var NodeArea18: TStr79;  { imported TStr79 in TERMKEYS }
+var NodeArea20: TStr79;  { imported TStr79 in TERMKEYS }
+var HostArea8: boolean;  { imported boolean in TERMKEYS }
+var PbSeArea82: byte;  { imported byte in TERMKEYS }
+var SetuArea56: byte;  { imported byte in TERMKEYS }
+var CallArea7: longint;  { imported longint in TERMKEYS }
+var ScrArea5: integer;  { imported integer in TERMKEYS }
+var KeysArea27: byte;  { imported byte in TERMKEYS }
+var KeysArea2: pointer;  { imported pointer in TERMKEYS }
+var KeysArea9: char;  { imported char in TERMKEYS }
+var SessArea13: boolean;  { imported boolean in TERMKEYS }
+var ScreenCols: char;  { imported char in TERMKEYS }
+var StrUArea2: longint;  { imported longint in TERMKEYS }
+var KeysArea30: longint;  { imported longint in TERMKEYS }
+var KeysArea29: longint;  { imported longint in TERMKEYS }
+var SetuArea59: byte;  { imported byte in TERMKEYS }
+var SetuArea60: byte;  { imported byte in TERMKEYS }
+var StarArea17: TStr79;  { imported TStr79 in TERMKEYS }
+var ImpoArea12: TFields3;  { imported TFields3 in TERMKEYS }
+var PbSeArea14: word;  { imported word in TERMKEYS }
+var StarArea40: TStr5;  { imported TStr5 in TERMKEYS }
+var StarArea46: TFields3;  { imported TFields3 in TERMKEYS }
+var StarArea39: byte;  { imported byte in TERMKEYS }
+var SetuArea71: byte;  { imported byte in TERMKEYS }
+var StarArea46View: TFields34;  { imported TFields34 in TERMKEYS }
+var SetuArea80: byte;  { imported byte in TERMKEYS }
+var EngArea14: byte;  { imported byte in TERMKEYS }
+var KeysArea8: TStr8;  { imported TStr8 in TERMKEYS }
+var EngArea55: text;  { imported text in TERMKEYS }
+var KeysArea40: byte;  { imported byte in TERMKEYS }
+var SetuArea91: TStr46;  { imported TStr46 in TERMKEYS }
+var SetuArea66: byte;  { imported byte in TERMKEYS }
+var SetuArea67: byte;  { imported byte in TERMKEYS }
+var EngArea55Value: byte;  { imported byte in TERMKEYS }
+var CallArea16: char;  { imported char in TERMKEYS }
+var SetuArea17: char;  { imported char in TERMKEYS }
+var SetuArea18: byte;  { imported byte in TERMKEYS }
+var SetuArea8: byte;  { imported byte in TERMKEYS }
+var DgroArea247: TCharSet;  { imported TCharSet in TERMKEYS }
+var PbSeArea409: TStr20;  { imported TStr20 in TERMKEYS }
+var KeysArea25: TStr8;  { imported TStr8 in TERMKEYS }
+var PbSeArea416: TFields3;  { imported TFields3 in TERMKEYS }
+var PhonArea16: TStr46;  { imported TStr46 in TERMKEYS }
+var PbSeArea409View: TStr20;  { imported TStr20 in TERMKEYS }
+var PbSeArea416View2: TFields35;  { imported TFields35 in TERMKEYS }
+var KeysArea6: byte;  { imported byte in TERMKEYS }
+var StarArea: pointer;  { imported pointer in TERMKEYS }
+var KeysArea5: byte;  { imported byte in TERMKEYS }
+var UserArea38: byte;  { imported byte in TERMKEYS }
+var SetuArea41: byte;  { imported byte in TERMKEYS }
+var EngArea52: boolean;  { imported boolean in TERMKEYS }
+var SetuArea43: byte;  { imported byte in TERMKEYS }
+var EmulArea2: pointer;  { imported pointer in TERMKEYS }
+var AvtPrefix: byte;  { imported byte in TERMKEYS }
+var KeysArea28: byte;  { imported byte in TERMKEYS }
+var CnstArea9View: TItems13;  { imported TItems13 in TERMKEYS }
+var EngArea13: byte;  { imported byte in TERMKEYS }
+var HostArea63View: TItems14;  { imported TItems14 in TERMKEYS }
+var EmulArea22: char;  { imported char in TERMKEYS }
+var EmulArea21: char;  { imported char in TERMKEYS }
+var HostArea62View: TItems14;  { imported TItems14 in TERMKEYS }
+var KeysArea3: byte;  { imported byte in TERMKEYS }
+var AvtPrefixView: TStr80;  { imported TStr80 in TERMKEYS }
+var AvtReply: byte;  { imported byte in TERMKEYS }
+var EmulArea26: byte;  { imported byte in TERMKEYS }
+var EmulArea23: boolean;  { imported boolean in TERMKEYS }
+var EmulArea24: byte;  { imported byte in TERMKEYS }
+var EmulArea25: byte;  { imported byte in TERMKEYS }
+var DialArea: boolean;  { imported boolean in TERMKEYS }
+var EmulArea: byte;  { imported byte in TERMKEYS }
+var EngArea33: boolean;  { imported boolean in TERMKEYS }
+var EngArea34: boolean;  { imported boolean in TERMKEYS }
+var KeysArea26: byte;  { imported byte in TERMKEYS }
+var CnstArea95View: TItems15;  { imported TItems15 in TERMKEYS }
+var PbSeArea5: word;  { imported word in TERMKEYS }
+var PbSeArea375View: TItems16;  { imported TItems16 in TERMKEYS }
+var UserArea60View: TItems17;  { imported TItems17 in TERMKEYS }
+var KeysArea38: byte;  { imported byte in TERMKEYS }
+var EngArea8: pointer;  { imported pointer in TERMKEYS }
+var DgroArea296: byte;  { imported byte in TERMKEYS }
+var StarArea20: word;  { imported word in TERMKEYS }
+var FidoArea16: byte;  { imported byte in TERMKEYS }
+var SetuArea48: byte;  { imported byte in TERMKEYS }
+var KeysArea11: byte;  { imported byte in TERMKEYS }
+var HostArea12: char;  { imported char in TERMKEYS }
+var EngArea49: TCallBack;  { imported callback for TERMKEYS }
+var CompArea5: TCallBack2;  { imported callback for TERMKEYS }
+var SetuArea22: byte;  { imported byte in TERMKEYS }
+var EngArea50: char;  { imported char in TERMKEYS }
+var SetuArea23: TStr20;  { imported TStr20 in TERMKEYS }
+var SetuArea102: TStr20;  { imported TStr20 in TERMKEYS }
+var KeysArea12: byte;  { imported byte in TERMKEYS }
+var KeysArea10: byte;  { imported byte in TERMKEYS }
+var EngArea56: text;  { imported text in TERMKEYS }
+var KeysArea13: byte;  { imported byte in TERMKEYS }
+var EngArea56Value: byte;  { imported byte in TERMKEYS }
+var ModeArea37: char;  { imported char in TERMKEYS }
+var EngArea: longint;  { imported longint in TERMKEYS }
+var FileArea17: TStr79;  { imported TStr79 in TERMKEYS }
 function ShowDialogsPassword(Arg4: TStr40): string;
 function GetStrUtil13(Arg5: string; Arg4: pointer): string;
 function ElapsedSecs(Clock: byte): longint;
@@ -352,7 +358,7 @@ procedure GetDate(var Arg7; var Arg2; var Arg5; var Arg4);
 function TermEngGetTermEng9(var Arg4): boolean;
 procedure StartClock(Clock: byte);
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg11: char; Arg7: char; Arg12: char; Arg2: byte; Arg3: byte;
-    Arg5: char; Arg4: string);
+    Arg5: char; Arg4: string);  { imported char in TERMKEYS, imported string in TERMKEYS }
 procedure RunWindows4;
 procedure WriteAt(Col: byte; Row: byte; S: string);
 procedure WaitTicks(Ticks: longint);
@@ -464,248 +470,368 @@ function UpdateCrc32(b: byte; c: longint): longint;
   inline($5B/$5A/$59/$52/$53/$31/$CB/$30/$FF/$D1/$E3/$D1/$E3/$03/$1E/>MiscArea/$8B/$07/$8B/$4F/$02/$5B/$5A/$51/$B9/$08/
     $00/$D1/$EA/$D1/$DB/$E2/$FA/$81/$E2/$FF/$00/$59/$31/$D8/$89/$CB/$31/$DA);
 implementation
+{ Link stub for InitCommObj; the defining unit supplies the code. }
 constructor TObjectView.InitCommObj(Arg2: byte; Arg3: byte);
 begin end;
+{ Link stub for ShowDialogsPassword; the defining unit supplies the code. }
 function ShowDialogsPassword(Arg4: TStr40): string;
 begin end;
+{ Link stub for GetStrUtil13; the defining unit supplies the code. }
 function GetStrUtil13(Arg5: string; Arg4: pointer): string;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for StrUtilCopyText7; the defining unit supplies the code. }
 function StrUtilCopyText7(Arg4: string): string;
 begin end;
+{ Link stub for TrimRight; the defining unit supplies the code. }
 function TrimRight(S: string): string;
 begin end;
+{ Link stub for GetKeyTables; the defining unit supplies the code. }
 function GetKeyTables(Arg6: byte; Arg4: byte): string;
 begin end;
+{ Link stub for ReplaceChars; the defining unit supplies the code. }
 function ReplaceChars(Arg3: string; Arg6: TCharSet; Arg4: byte): string;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for GetStrUtil14; the defining unit supplies the code. }
 function GetStrUtil14(Arg2: string; Arg5: longint; Arg4: longint): string;
 begin end;
+{ Link stub for TrimChars; the defining unit supplies the code. }
 function TrimChars(Arg5: string; Arg4: TCharSet): string;
 begin end;
+{ Link stub for GetTime; the defining unit supplies the code. }
 procedure GetTime(var Arg7; var Arg2; var Arg5; var Arg4);
 begin end;
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg7; var Arg2; var Arg5; var Arg4);
 begin end;
+{ Link stub for TermEngGetTermEng9; the defining unit supplies the code. }
 function TermEngGetTermEng9(var Arg4): boolean;
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg11: char; Arg7: char; Arg12: char; Arg2: byte; Arg3: byte;
     Arg5: char; Arg4: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for SetFAttr; the defining unit supplies the code. }
 procedure SetFAttr(var Arg6; Arg4: word);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for WindowsUpdateWindows43; the defining unit supplies the code. }
 procedure WindowsUpdateWindows43(Arg12: char; Arg2: char; Arg3: char; Arg5: char; Arg6: char; Arg4: byte);
 begin end;
+{ Link stub for UpdateOpCrt12; the defining unit supplies the code. }
 procedure UpdateOpCrt12(Arg4: word);
 begin end;
+{ Link stub for UpdateOpCrt11; the defining unit supplies the code. }
 procedure UpdateOpCrt11(Arg4: word);
 begin end;
+{ Link stub for UpdateOpCrt10; the defining unit supplies the code. }
 procedure UpdateOpCrt10;
 begin end;
+{ Link stub for RunWindows3; the defining unit supplies the code. }
 procedure RunWindows3;
 begin end;
+{ Link stub for FindFirst; the defining unit supplies the code. }
 procedure FindFirst(const Arg3: string; Arg5: word; var Arg4);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo9; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo9(Arg4: string): string;
 begin end;
+{ Link stub for FaxTablGetFaxTabl3; the defining unit supplies the code. }
 function FaxTablGetFaxTabl3(Arg4: TStr128): TStr128;
 begin end;
+{ Link stub for FindNext; the defining unit supplies the code. }
 procedure FindNext(var Arg4);
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg4: string): string;
 begin end;
+{ Link stub for StrUtilGetStrUtil52; the defining unit supplies the code. }
 function StrUtilGetStrUtil52(Arg6: string; Arg4: byte): string;
 begin end;
+{ Link stub for FSplit; the defining unit supplies the code. }
 procedure FSplit(var Arg7; var Arg2; var Arg5; var Arg4);
 begin end;
+{ Link stub for TermEngGetTermEng10; the defining unit supplies the code. }
 function TermEngGetTermEng10(Arg4: pointer): longint;
 begin end;
+{ Link stub for PadTermEng; the defining unit supplies the code. }
 function PadTermEng(Arg4: longint): string;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for StrUtilDeleteText4; the defining unit supplies the code. }
 function StrUtilDeleteText4(Arg4: longint): string;
 begin end;
+{ Link stub for RunTermEng3; the defining unit supplies the code. }
 procedure RunTermEng3(Arg4: string);
 begin end;
+{ Link stub for DialerUpdateDialer4; the defining unit supplies the code. }
 procedure DialerUpdateDialer4;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg6: byte; Arg4: byte);
 begin end;
+{ Link stub for WinPickUpdateWinPick20; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick20;
 begin end;
+{ Link stub for WinPickUpdateWinPick17; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick17;
 begin end;
+{ Link stub for ElapsedTicks; the defining unit supplies the code. }
 function ElapsedTicks(Clock: byte): longint;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for WinPickUpdateWinPick18; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick18;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for StripBackslash; the defining unit supplies the code. }
 function StripBackslash(Path: string): string;
 begin end;
+{ Link stub for VideHelpGetVideHelp2; the defining unit supplies the code. }
 function VideHelpGetVideHelp2(Arg4: word): string;
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for SetTermEmul11; the defining unit supplies the code. }
 procedure SetTermEmul11(Arg4: byte);
 begin end;
+{ Link stub for RunTermEmul11; the defining unit supplies the code. }
 procedure RunTermEmul11(Arg6: byte; Arg4: byte);
 begin end;
+{ Link stub for RunStrUtil; the defining unit supplies the code. }
 function RunStrUtil(Arg4: word): word;
 begin end;
+{ Link stub for CpuProbeUpdateCpuProbe19; the defining unit supplies the code. }
 procedure CpuProbeUpdateCpuProbe19;
 begin end;
+{ Link stub for ShowDialogs2; the defining unit supplies the code. }
 function ShowDialogs2(Arg10: TStr80; Arg7: TStr80; Arg2: TStr80; Arg5: TStr80; Arg6: byte; Arg4: byte): char;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo4; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo4(Arg5: string; Arg4: TStr4): string;
 begin end;
+{ Link stub for FormatDialogsError; the defining unit supplies the code. }
 function FormatDialogsError(Arg4: integer): TStr40;
 begin end;
+{ Link stub for FExpand; the defining unit supplies the code. }
 function FExpand(const Arg4: string): string;
 begin end;
+{ Link stub for ExpandEnv; the defining unit supplies the code. }
 function ExpandEnv(S: string): string;
 begin end;
+{ Link stub for CentreText; the defining unit supplies the code. }
 function CentreText(S: string; Centre: byte): string;
 begin end;
+{ Link stub for MenuFmtGetMenuFmt6; the defining unit supplies the code. }
 function MenuFmtGetMenuFmt6: string;
 begin end;
+{ Link stub for MenuFmtReadTime2; the defining unit supplies the code. }
 function MenuFmtReadTime2: string;
 begin end;
+{ Link stub for WinPickGetWinPick22; the defining unit supplies the code. }
 function WinPickGetWinPick22(Arg9: byte; Arg10: byte; Arg11: char; Arg7: char; Arg12: byte; var Arg3: openstring; Arg4:
   TCharSet): word;
 begin end;
+{ Link stub for GetTermEng3; the defining unit supplies the code. }
 function GetTermEng3(Arg12: byte; Arg2: byte; Arg3: byte; var Arg6: openstring): word;
 begin end;
+{ Link stub for SetDialogs; the defining unit supplies the code. }
 procedure SetDialogs;
 begin end;
+{ Link stub for StrUtilCopyData2; the defining unit supplies the code. }
 procedure StrUtilCopyData2(Arg2: longint; var Arg5; var Arg4);
 begin end;
+{ Link stub for ScanSoundQ; the defining unit supplies the code. }
 procedure ScanSoundQ(Arg6: integer; Arg4: integer);
 begin end;
+{ Link stub for WordAt; the defining unit supplies the code. }
 function WordAt(S: string; Which: byte): TStr80;
 begin end;
+{ Link stub for ScanMenuFmt; the defining unit supplies the code. }
 procedure ScanMenuFmt(Arg4: longint);
 begin end;
+{ Link stub for SoundQUpdateSoundQ19; the defining unit supplies the code. }
 procedure SoundQUpdateSoundQ19;
 begin end;
+{ Link stub for SoundQUpdateSoundQ20; the defining unit supplies the code. }
 procedure SoundQUpdateSoundQ20;
 begin end;
+{ Link stub for RunSoundQ3; the defining unit supplies the code. }
 procedure RunSoundQ3(Arg4: word);
 begin end;
+{ Link stub for SetWinPick2; the defining unit supplies the code. }
 procedure SetWinPick2(Arg4: byte);
 begin end;
+{ Link stub for ProcessTermEmul2; the defining unit supplies the code. }
 procedure ProcessTermEmul2(Arg6: word; Arg4: word);
 begin end;
+{ Link stub for SetTermEmul10; the defining unit supplies the code. }
 procedure SetTermEmul10(Arg4: byte);
 begin end;
+{ Link stub for SetTermEmul9; the defining unit supplies the code. }
 procedure SetTermEmul9;
 begin end;
+{ Link stub for DispatchTermEmul3; the defining unit supplies the code. }
 procedure DispatchTermEmul3(Arg4: byte);
 begin end;
+{ Link stub for ProtoMsgGetProtoMsg11; the defining unit supplies the code. }
 function ProtoMsgGetProtoMsg11(Arg4: word): byte;
 begin end;
+{ Link stub for ProtoMsgGetProtoMsg13; the defining unit supplies the code. }
 function ProtoMsgGetProtoMsg13: byte;
 begin end;
+{ Link stub for TermEngUpdateTermEng28; the defining unit supplies the code. }
 procedure TermEngUpdateTermEng28;
 begin end;
+{ Link stub for DialogsUpdateDialogs17; the defining unit supplies the code. }
 procedure DialogsUpdateDialogs17;
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg4: longint);
 begin end;
+{ Link stub for FidoMailUpdateFidoMail18; the defining unit supplies the code. }
 procedure FidoMailUpdateFidoMail18(Arg3: byte; Arg6: string; Arg4: integer);
 begin end;
+{ Link stub for StartupClearStart; the defining unit supplies the code. }
 procedure StartupClearStart;
 begin end;
+{ Link stub for HostMailUpdateHostMail15; the defining unit supplies the code. }
 procedure HostMailUpdateHostMail15;
 begin end;
+{ Link stub for ScriptUIGetRun; the defining unit supplies the code. }
 function ScriptUIGetRun(Arg5: TStr79; Arg4: string): byte;
 begin end;
+{ Link stub for TrimLeft; the defining unit supplies the code. }
 function TrimLeft(S: string): string;
 begin end;
+{ Link stub for SkipWord; the defining unit supplies the code. }
 function SkipWord(S: string; Which: byte): string;
 begin end;
+{ Link stub for NodeListUpdateNodeList3; the defining unit supplies the code. }
 procedure NodeListUpdateNodeList3(Arg4: byte);
 begin end;
+{ Link stub for PhoneUISetSize; the defining unit supplies the code. }
 procedure PhoneUISetSize;
 begin end;
+{ Link stub for UserProfUpdateUserProf4; the defining unit supplies the code. }
 procedure UserProfUpdateUserProf4(Arg4: string);
 begin end;
+{ Link stub for UserProfUpdateUserProf15; the defining unit supplies the code. }
 procedure UserProfUpdateUserProf15(Arg4: integer);
 begin end;
+{ Link stub for FaxRecvAllocBufferReceive; the defining unit supplies the code. }
 procedure FaxRecvAllocBufferReceive(Arg4: string);
 begin end;
+{ Link stub for GetMouseDrv3; the defining unit supplies the code. }
 function GetMouseDrv3: boolean;
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg6: string; Arg4: byte);
 begin end;
+{ Link stub for PutCellAttr; the defining unit supplies the code. }
 procedure PutCellAttr(Col: byte; Row: byte; Attr: char);
 begin end;
+{ Link stub for StrUtilGetStrUtil42; the defining unit supplies the code. }
 function StrUtilGetStrUtil42(Arg4: string): string;
 begin end;
+{ Link stub for UpdateApmiApmo3; the defining unit supplies the code. }
 function UpdateApmiApmo3(const Arg4: string): string;
 begin end;
+{ Link stub for ShowDialogs5; the defining unit supplies the code. }
 function ShowDialogs5(Arg8: TStr80; Arg10: TStr80; Arg7: TStr80; Arg2: TStr80; Arg5: TStr80; Arg6: byte; Arg4: byte):
   char;
 begin end;
+{ Link stub for StartupGetStartup5; the defining unit supplies the code. }
 function StartupGetStartup5(Arg4: string): longint;
 begin end;
+{ Link stub for VideHelpGetVideHelp; the defining unit supplies the code. }
 function VideHelpGetVideHelp(Arg4: longint): string;
 begin end;
+{ Link stub for PutString; the defining unit supplies the code. }
 procedure PutString(Arg5: pointer; Arg4: string);
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for TermEngClearBuffer; the defining unit supplies the code. }
 procedure TermEngClearBuffer;
 begin end;
+{ Link stub for ChangeFaxTabl; the defining unit supplies the code. }
 function ChangeFaxTabl(Arg4: TStr128): boolean;
 begin end;
+{ Link stub for CostCompUpdateCostComp3; the defining unit supplies the code. }
 procedure CostCompUpdateCostComp3(var Arg4);
 begin end;
+{ Link stub for GetEnv; the defining unit supplies the code. }
 function GetEnv(const Arg4: string): string;
 begin end;
+{ Link stub for CostCompClearCostComp; the defining unit supplies the code. }
 procedure CostCompClearCostComp(var Arg6; Arg4: word);
 begin end;
+{ Link stub for CostCompClearCostComp2; the defining unit supplies the code. }
 procedure CostCompClearCostComp2(Arg5: TByteArray8; Arg4: TByteArray8);
 begin end;
+{ Link stub for CostCompClearCostComp3; the defining unit supplies the code. }
 function CostCompClearCostComp3(Arg2: TByteArray8; Arg5: string; Arg4: string): boolean;
 begin end;
+{ Link stub for CostCompGetCostComp4; the defining unit supplies the code. }
 function CostCompGetCostComp4(Arg5: TByteArray8; Arg4: string): boolean;
 begin end;
+{ Link stub for CostCompUpdateCostComp5; the defining unit supplies the code. }
 procedure CostCompUpdateCostComp5(Arg4: TByteArray8);
 begin end;
+{ Link stub for RunExternalProgram; the defining unit supplies the code. }
 function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
   boolean;
 begin end;
+{ Link stub for CostCompUpdateCostComp4; the defining unit supplies the code. }
 procedure CostCompUpdateCostComp4(var Arg4);
 begin end;
+{ Link stub for ShowDialogs; the defining unit supplies the code. }
 function ShowDialogs(Arg7: TStr80; Arg2: TStr80; Arg5: TStr80; Arg6: byte; Arg4: byte): byte;
 begin end;
+{ Link stub for UpdateTextEdit; the defining unit supplies the code. }
 procedure UpdateTextEdit(Arg5: TStr80; Arg6: byte; Arg4: byte);
 begin end;
+{ Link stub for TermScrUpdateTermScr9; the defining unit supplies the code. }
 procedure TermScrUpdateTermScr9;
 begin end;
 end.

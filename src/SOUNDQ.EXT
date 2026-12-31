@@ -3,38 +3,40 @@
 unit Imports;
 interface
 type
+  { field word, view starts at +0x02, field index }
   TView = record case byte of 0: (FieldWord: word); 1: (Filler: array[0..1] of byte; FieldIndex: integer) end;
   PView = ^TView;
-  TFields = record a: word; z: array[0..1] of byte end;
+  TFields = record a: word; z: array[0..1] of byte end;  { TFields member a, TFields member z }
+  { field index2, view starts at +0x02, field index3 }
   TView2 = record case byte of 0: (FieldIndex2: integer); 1: (Filler: array[0..1] of byte; FieldIndex3: integer) end;
   PView2 = ^TView2;
-  TFields2 = record Filler2: array[0..1] of byte; f: word end;
-  TFields3 = record Filler2: array[0..0] of byte; f: byte end;
+  TFields2 = record Filler2: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields2 member f }
+  TFields3 = record Filler2: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields3 member f }
   TItems = array[0..1] of array[0..3] of byte;
   TItems2 = array[0..1] of TFields;
   TByteArray2 = array[0..1] of byte;
   TWordArray2 = array[0..1] of word;
-var SounArea13: byte;
-var CnstArea156View: TItems;
-var SounArea: integer;
-var SounArea3: byte;
-var SounArea14: byte;
-var SounArea8: pointer;
-var SounArea4: integer;
-var StarArea2: byte;
-var SounArea2: byte;
-var SounArea7: byte;
-var SounArea11: byte;
-var SounArea10: byte;
-var SounArea5: byte;
-var SounArea10View: TItems2;
-var SounArea8Count: longint;
-var ExitAddress: longint;
-var SounArea9: longint;
-var SounArea12: byte;
-var NoteNumbersView: TByteArray2;
-var DgroArea155View: TWordArray2;
-var OplPorts: byte;
+var SounArea13: byte;  { imported byte in SOUNDQ }
+var CnstArea156View: TItems;  { imported TItems in SOUNDQ }
+var SounArea: integer;  { imported integer in SOUNDQ }
+var SounArea3: byte;  { imported byte in SOUNDQ }
+var SounArea14: byte;  { imported byte in SOUNDQ }
+var SounArea8: pointer;  { imported pointer in SOUNDQ }
+var SounArea4: integer;  { imported integer in SOUNDQ }
+var StarArea2: byte;  { imported byte in SOUNDQ }
+var SounArea2: byte;  { imported byte in SOUNDQ }
+var SounArea7: byte;  { imported byte in SOUNDQ }
+var SounArea11: byte;  { imported byte in SOUNDQ }
+var SounArea10: byte;  { imported byte in SOUNDQ }
+var SounArea5: byte;  { imported byte in SOUNDQ }
+var SounArea10View: TItems2;  { imported TItems2 in SOUNDQ }
+var SounArea8Count: longint;  { imported longint in SOUNDQ }
+var ExitAddress: longint;  { imported longint in SOUNDQ }
+var SounArea9: longint;  { imported longint in SOUNDQ }
+var SounArea12: byte;  { imported byte in SOUNDQ }
+var NoteNumbersView: TByteArray2;  { imported TByteArray2 in SOUNDQ }
+var DgroArea155View: TWordArray2;  { imported TWordArray2 in SOUNDQ }
+var OplPorts: byte;  { imported byte in SOUNDQ }
 procedure PollSoundTmr(Arg: word);
 procedure TaskEnvUpdateTaskEnv4(Arg: longint);
 procedure TaskEnvUpdateTaskEnv5;
@@ -44,20 +46,28 @@ procedure UpdateOpCrt13;
 procedure UpdateOpCrt11(Arg: word);
 procedure UpdateOpCrt12(Arg: word);
 implementation
+{ Link stub for PollSoundTmr; the defining unit supplies the code. }
 procedure PollSoundTmr(Arg: word);
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv4; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv4(Arg: longint);
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for SetIntVec; the defining unit supplies the code. }
 procedure SetIntVec(Arg2: byte; Arg: longint);
 begin end;
+{ Link stub for GetIntVec; the defining unit supplies the code. }
 procedure GetIntVec(Arg2: byte; var Arg);
 begin end;
+{ Link stub for UpdateOpCrt13; the defining unit supplies the code. }
 procedure UpdateOpCrt13;
 begin end;
+{ Link stub for UpdateOpCrt11; the defining unit supplies the code. }
 procedure UpdateOpCrt11(Arg: word);
 begin end;
+{ Link stub for UpdateOpCrt12; the defining unit supplies the code. }
 procedure UpdateOpCrt12(Arg: word);
 begin end;
 end.

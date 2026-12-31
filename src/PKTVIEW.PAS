@@ -6,33 +6,34 @@ uses Imports;
 procedure PktViewUpdatePktView2(Arg4: string);
 implementation
 
+{ Write "packing" and other text. }
 procedure PktViewUpdatePktView2(Arg4: string);
 var
-  Temp: TByteArray14;
-  Total: longint;
-  Temp2: TByteArray26;
-  Temp3: TByteArray128;
-  Temp4: TByteArray128;
+  Temp: TByteArray14;  { temp }
+  Total: longint;  { total }
+  Temp2: TByteArray26;  { temp2 }
+  Temp3: TByteArray128;  { temp3 }
+  Temp4: TByteArray128;  { temp4 }
   Num: word;
   Num2: word;
   Num3: word;
-  Temp5: string;
-  Temp6: TByteArray20;
+  Temp5: string;  { temp5 }
+  Temp6: TByteArray20;  { temp6 }
   Num4: word;
   Num5: word;
-  Temp7: TByteArray34;
-  Addr: pointer;
+  Temp7: TByteArray34;  { temp7 }
+  Addr: pointer;  { addr }
   Num6: word;
-  Temp8: TStr71;
-  Temp9: TStr35;
-  Temp10: TStr35;
-  Temp11: TByteArray32;
+  Temp8: TStr71;  { temp8 }
+  Temp9: TStr35;  { temp9 }
+  Temp10: TStr35;  { temp10 }
+  Temp11: TByteArray32;  { temp11 }
   Num7: word;
   Num8: word;
-  Temp12: TStr3;
+  Temp12: TStr3;  { temp12 }
   Value: byte;
-  Temp13: TByteArray1;
-  Total2: longint;
+  Temp13: TByteArray1;  { temp13 }
+  Total2: longint;  { total2 }
   Num9: word;
   Num10: word;
   Num11: word;
@@ -41,15 +42,16 @@ var
   Num14: word;
   Num15: word;
   Num16: word;
-  Total3: longint;
-  Addr2: pointer;
-  Flag: boolean;
-  Flag2: boolean;
+  Total3: longint;  { total3 }
+  Addr2: pointer;  { addr2 }
+  Flag: boolean;  { boolean for PktViewUpdatePktView2 }
+  Flag2: boolean;  { boolean for PktViewUpdatePktView2 }
   Temp14: TFields4 absolute Temp3;
   Value2: byte absolute Temp12;
   Value3: byte absolute Temp5;
   Temp15: TFields4 absolute Temp4;
 
+  { Call WriteColourAt and WriteAt. }
   procedure PktViewUpdateBaud;
 
   begin
@@ -74,12 +76,14 @@ var
   end;
 
 
+  { Read a block from Temp14. }
   procedure UpdatePktView(Arg12: longint);
   var
     Num17: word;
-    Temp16: TByteArray1024;
+    Temp16: TByteArray1024;  { temp16 }
     Temp17: TItems3 absolute Temp16;
 
+    { Read a block from Temp14. }
     function PktViewReadReset: char;
 
     begin
@@ -153,6 +157,7 @@ var
   end;
 
 
+  { Update UserArea76, Temp5, Total4 and call WindowsUpdateWindows43. }
   procedure PktViewUpdatePktView;
   var
     Num17: word;
@@ -164,13 +169,14 @@ var
     Num23: word;
     Num24: word;
     Num25: word;
-    Total4: longint;
+    Total4: longint;  { total4 }
     Idx: integer;
     Idx2: integer;
     Value4: byte absolute Idx;
     Num26: word absolute Total4;
     Value5: byte absolute Idx2;
 
+    { Update Arg13. }
     function GetPktView(var Arg13: openstring): boolean;
 
     begin
@@ -190,13 +196,14 @@ var
     end;
 
 
+    { Write "packing" and other text. }
     procedure PktViewReadClose;
     var
       Num27: word;
-      Temp18: TByteArray1;
-      Temp19: TStr80;
-      Temp20: TByteArray1;
-      Temp21: TStr80;
+      Temp18: TByteArray1;  { temp18 }
+      Temp19: TStr80;  { copy result }
+      Temp20: TByteArray1;  { temp20 }
+      Temp21: TStr80;  { argument to delete }
       Value6: byte absolute Temp21;
       Value7: byte absolute Temp19;
 

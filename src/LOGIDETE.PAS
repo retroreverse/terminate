@@ -6,16 +6,17 @@ uses Imports;
 procedure LogiDeteUpdateError;
 implementation
 
+{ Update LogiArea3, LogiArea, SessArea12 and call StartClock. }
 procedure LogiDeteUpdateError;
 var
   Value: byte;
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Num: word;
   Num2: word;
   Num3: word;
   Value2: byte;
-  Temp2: TByteArray1;
-  Temp3: string;
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: string;  { UpdateApmiApmo4 result }
   Value3: byte absolute Temp3;
   Temp4: TFields7 absolute Temp3;
   Letter: char absolute Num3;

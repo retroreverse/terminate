@@ -2,9 +2,9 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var InteArea: word;
-var InteArea2: byte;
-var InteArea13: byte;
-var InteArea14: byte;
+var InteArea: word;  { imported word in DOSUTI44 }
+var InteArea2: byte;  { imported byte in DOSUTI44 }
+var InteArea13: byte;  { imported byte in DOSUTI44 }
+var InteArea14: byte;  { imported byte in DOSUTI44 }
 implementation
 end.

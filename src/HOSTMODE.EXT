@@ -4,84 +4,96 @@ unit Imports;
 interface
 type
   TByteArray8 = array[0..7] of byte;
-  TFields = record a: TByteArray8; z: array[0..212] of byte end;
+  TFields = record a: TByteArray8; z: array[0..212] of byte end;  { TFields member a, TFields member z }
   TStr20 = string[20];
-  TFields2 = record a: TStr20; z: array[0..34] of byte end;
-  TFields3 = record a: byte; z: array[0..54] of byte end;
+  TFields2 = record a: TStr20; z: array[0..34] of byte end;  { TFields2 member a, TFields2 member z }
+  TFields3 = record a: byte; z: array[0..54] of byte end;  { TFields3 member a, TFields3 member z }
+  { view starts at +0x01, field value, view starts at +0x17 }
   TView = record case byte of 0: (Filler: array[0..0] of byte; FieldValue: byte); 1: (Filler2: array[0..22] of byte;
-  FieldCount: longint);
+  FieldCount: longint);  { field count }
+    { view starts at +0x1C, field value2, view starts at +0x1D, field ch }
     2: (Filler3: array[0..27] of byte; FieldValue2: byte); 3: (Filler4: array[0..28] of byte; FieldCh: char); 4: (
-  Filler5: array[0..29] of
-    byte; FieldValue3: byte) end;
+  Filler5: array[0..29] of  { view starts at +0x1E }
+    byte; FieldValue3: byte) end;  { field value3 }
   PView = ^TView;
   TStr80 = string[80];
-  TFields4 = record Filler6: array[0..3] of byte; f: TStr80 end;
+  TFields4 = record Filler6: array[0..3] of byte; f: TStr80 end;  { view starts at +0x04, TFields4 member f }
   PFields4 = ^TFields4;
   TByteArray1 = array[0..0] of byte;
   TByteArray26 = array[0..25] of byte;
-  TFields5 = record Filler6: array[0..2918] of byte; f: TByteArray26 end;
+  TFields5 = record Filler6: array[0..2918] of byte; f: TByteArray26 end;  { view starts at +0xB67, TFields5 member f }
   PFields5 = ^TFields5;
   TStr3 = string[3];
   TStr2 = string[2];
   TStr5 = string[5];
+  { view starts at +0xB67, field data, view starts at +0xB81 }
   TView2 = record case byte of 0: (Filler: array[0..2918] of byte; FieldData: TByteArray26); 1: (Filler2: array[0..2944]
   of byte; FieldData2:
+    { view starts at +0xB9B, field data3, view starts at +0xB9F }
     TByteArray26); 2: (Filler3: array[0..2970] of byte; FieldData3: TStr3); 3: (Filler4: array[0..2974] of byte;
-  FieldValue4: byte); 4: (Filler5:
+  FieldValue4: byte); 4: (Filler5:  { field value4 }
+    { field data4, view starts at +0xBA3, field data5 }
     array[0..2975] of byte; FieldData4: TStr2); 5: (Filler7: array[0..2978] of byte; FieldData5: TStr2); 6: (Filler8:
   array[0..2981] of
+    { field data6, view starts at +0xBA9, field data7, view starts at +0xBAD }
     byte; FieldData6: TStr2); 7: (Filler9: array[0..2984] of byte; FieldData7: TStr3); 8: (Filler10: array[0..2988] of
   byte; FieldData8:
+    { view starts at +0xBB1, field data9, view starts at +0xBB4 }
     TStr3); 9: (Filler11: array[0..2992] of byte; FieldData9: TStr2); 10: (Filler12: array[0..2995] of byte; FieldData10:
   TStr2); 11: (Filler13:
+    { field data11, view starts at +0xBBA, field data12 }
     array[0..2998] of byte; FieldData11: TStr2); 12: (Filler14: array[0..3001] of byte; FieldData12: TStr2); 13: (
   Filler15:
+    { field data13, view starts at +0xBC0, field data14 }
     array[0..3004] of byte; FieldData13: TStr2); 14: (Filler16: array[0..3007] of byte; FieldData14: TStr2); 15: (
   Filler17:
+    { field data15, view starts at +0xBC7, field data16 }
     array[0..3010] of byte; FieldData15: TStr3); 16: (Filler18: array[0..3014] of byte; FieldData16: TStr2); 17: (
   Filler19:
+    { field data17, view starts at +0xBCD, field data18 }
     array[0..3017] of byte; FieldData17: TStr2); 18: (Filler20: array[0..3020] of byte; FieldData18: TStr5); 19: (
   Filler21:
+    { field value5, view starts at +0xBCF, field value6 }
     array[0..3026] of byte; FieldValue5: byte); 20: (Filler22: array[0..3022] of byte; FieldValue6: byte) end;
   PView2 = ^TView2;
   TByteArray2 = array[0..1] of byte;
-  TFields6 = record Filler6: array[0..2943] of byte; f: TByteArray2 end;
+  TFields6 = record Filler6: array[0..2943] of byte; f: TByteArray2 end;  { view starts at +0xB80, TFields6 member f }
   PFields6 = ^TFields6;
-  TFields7 = record Filler6: array[0..2970] of byte; f: TStr3 end;
+  TFields7 = record Filler6: array[0..2970] of byte; f: TStr3 end;  { view starts at +0xB9B, TFields7 member f }
   PFields7 = ^TFields7;
-  TFields8 = record Filler6: array[0..2974] of byte; f: byte end;
+  TFields8 = record Filler6: array[0..2974] of byte; f: byte end;  { view starts at +0xB9F, TFields8 member f }
   PFields8 = ^TFields8;
-  TFields9 = record Filler6: array[0..2975] of byte; f: TStr2 end;
+  TFields9 = record Filler6: array[0..2975] of byte; f: TStr2 end;  { view starts at +0xBA0, TFields9 member f }
   PFields9 = ^TFields9;
-  TFields10 = record Filler6: array[0..2978] of byte; f: TStr2 end;
+  TFields10 = record Filler6: array[0..2978] of byte; f: TStr2 end;  { view starts at +0xBA3, TFields10 member f }
   PFields10 = ^TFields10;
-  TFields11 = record Filler6: array[0..2981] of byte; f: TStr2 end;
+  TFields11 = record Filler6: array[0..2981] of byte; f: TStr2 end;  { view starts at +0xBA6, TFields11 member f }
   PFields11 = ^TFields11;
-  TFields12 = record Filler6: array[0..2984] of byte; f: TStr3 end;
+  TFields12 = record Filler6: array[0..2984] of byte; f: TStr3 end;  { view starts at +0xBA9, TFields12 member f }
   PFields12 = ^TFields12;
-  TFields13 = record Filler6: array[0..2988] of byte; f: TStr3 end;
+  TFields13 = record Filler6: array[0..2988] of byte; f: TStr3 end;  { view starts at +0xBAD, TFields13 member f }
   PFields13 = ^TFields13;
-  TFields14 = record Filler6: array[0..2992] of byte; f: TStr2 end;
+  TFields14 = record Filler6: array[0..2992] of byte; f: TStr2 end;  { view starts at +0xBB1, TFields14 member f }
   PFields14 = ^TFields14;
-  TFields15 = record Filler6: array[0..2995] of byte; f: TStr2 end;
+  TFields15 = record Filler6: array[0..2995] of byte; f: TStr2 end;  { view starts at +0xBB4, TFields15 member f }
   PFields15 = ^TFields15;
-  TFields16 = record Filler6: array[0..2998] of byte; f: TStr2 end;
+  TFields16 = record Filler6: array[0..2998] of byte; f: TStr2 end;  { view starts at +0xBB7, TFields16 member f }
   PFields16 = ^TFields16;
-  TFields17 = record Filler6: array[0..3001] of byte; f: TStr2 end;
+  TFields17 = record Filler6: array[0..3001] of byte; f: TStr2 end;  { view starts at +0xBBA, TFields17 member f }
   PFields17 = ^TFields17;
-  TFields18 = record Filler6: array[0..3004] of byte; f: TStr2 end;
+  TFields18 = record Filler6: array[0..3004] of byte; f: TStr2 end;  { view starts at +0xBBD, TFields18 member f }
   PFields18 = ^TFields18;
-  TFields19 = record Filler6: array[0..3007] of byte; f: TStr2 end;
+  TFields19 = record Filler6: array[0..3007] of byte; f: TStr2 end;  { view starts at +0xBC0, TFields19 member f }
   PFields19 = ^TFields19;
-  TFields20 = record Filler6: array[0..3010] of byte; f: TStr3 end;
+  TFields20 = record Filler6: array[0..3010] of byte; f: TStr3 end;  { view starts at +0xBC3, TFields20 member f }
   PFields20 = ^TFields20;
-  TFields21 = record Filler6: array[0..3014] of byte; f: TStr2 end;
+  TFields21 = record Filler6: array[0..3014] of byte; f: TStr2 end;  { view starts at +0xBC7, TFields21 member f }
   PFields21 = ^TFields21;
-  TFields22 = record Filler6: array[0..3017] of byte; f: TStr2 end;
+  TFields22 = record Filler6: array[0..3017] of byte; f: TStr2 end;  { view starts at +0xBCA, TFields22 member f }
   PFields22 = ^TFields22;
-  TFields23 = record Filler6: array[0..3020] of byte; f: TStr5 end;
+  TFields23 = record Filler6: array[0..3020] of byte; f: TStr5 end;  { view starts at +0xBCD, TFields23 member f }
   PFields23 = ^TFields23;
-  TFields24 = record Filler6: array[0..3026] of byte; f: byte end;
+  TFields24 = record Filler6: array[0..3026] of byte; f: byte end;  { view starts at +0xBD3, TFields24 member f }
   PFields24 = ^TFields24;
   PPointer = ^pointer;
   TStr30 = string[30];
@@ -91,184 +103,241 @@ type
   TStr69 = string[69];
   TStr59 = string[59];
   TStr49 = string[49];
+  { field data19, view starts at +0x1F, field data20 }
   TView3 = record case byte of 0: (FieldData19: TStr30); 1: (Filler2: array[0..30] of byte; FieldData20: TStr30); 2: (
-  Filler3: array[0..61] of byte;
+  Filler3: array[0..61] of byte;  { view starts at +0x3E }
+    { field data21, view starts at +0x8E, field data22, view starts at +0xAD }
     FieldData21: TStr79); 3: (Filler4: array[0..141] of byte; FieldData22: TStr30); 4: (Filler5: array[0..172] of byte;
-  FieldData23: TStr40); 5: (Filler7:
+  FieldData23: TStr40); 5: (Filler7:  { field data23 }
+    { field data24, view starts at +0x126, field data25 }
     array[0..213] of byte; FieldData24: TStr79); 6: (Filler8: array[0..293] of byte; FieldData25: TStr79); 7: (Filler9:
   array[0..373] of byte;
+    { field data26, view starts at +0x1C6, field data27, view starts at +0x1E5 }
     FieldData26: TStr79); 8: (Filler10: array[0..453] of byte; FieldData27: TStr30); 9: (Filler11: array[0..484] of byte;
-  FieldData28: TStr79); 10: (
+  FieldData28: TStr79); 10: (  { field data28 }
+    { view starts at +0x235, field data29, view starts at +0x285, field data30 }
     Filler12: array[0..564] of byte; FieldData29: TStr79); 11: (Filler13: array[0..644] of byte; FieldData30: TStr79);
   12: (Filler14:
+    { field data31, view starts at +0x2F4, field data32 }
     array[0..724] of byte; FieldData31: TStr30); 13: (Filler15: array[0..755] of byte; FieldData32: TStr79); 14: (
-  Filler16: array[0..835]
+  Filler16: array[0..835]  { view starts at +0x344 }
+    { field data33, view starts at +0x394, field data34 }
     of byte; FieldData33: TStr79); 15: (Filler17: array[0..915] of byte; FieldData34: TStr79); 16: (Filler18:
   array[0..995] of byte;
+    { field data35, view starts at +0x434, field data36, view starts at +0x484 }
     FieldData35: TStr79); 17: (Filler19: array[0..1075] of byte; FieldData36: TStr79); 18: (Filler20: array[0..1155] of
   byte; FieldData37:
+    { view starts at +0x4D4, field data38, view starts at +0x524 }
     TStr79); 19: (Filler21: array[0..1235] of byte; FieldData38: TStr79); 20: (Filler22: array[0..1315] of byte;
-  FieldData39: TStr79); 21: (
+  FieldData39: TStr79); 21: (  { field data39 }
+    { view starts at +0x574, field data40, view starts at +0x593, field data41 }
     Filler23: array[0..1395] of byte; FieldData40: TStr30); 22: (Filler24: array[0..1426] of byte; FieldData41: TStr30);
   23: (Filler25:
+    { field data42, view starts at +0x602, field data43 }
     array[0..1457] of byte; FieldData42: TStr79); 24: (Filler26: array[0..1537] of byte; FieldData43: TStr79); 25: (
   Filler27:
+    { field data44, view starts at +0x6A2, field data45 }
     array[0..1617] of byte; FieldData44: TStr79); 26: (Filler28: array[0..1697] of byte; FieldData45: TStr30); 27: (
   Filler29:
+    { field data46, view starts at +0x6E0, field data47 }
     array[0..1728] of byte; FieldData46: TStr30); 28: (Filler30: array[0..1759] of byte; FieldData47: TStr30); 29: (
   Filler31:
+    { field data48, view starts at +0x71E, field data49 }
     array[0..1790] of byte; FieldData48: TStr30); 30: (Filler32: array[0..1821] of byte; FieldData49: TStr30); 31: (
   Filler33:
+    { field data50, view starts at +0x75C, field data51 }
     array[0..1852] of byte; FieldData50: TStr30); 32: (Filler34: array[0..1883] of byte; FieldData51: TStr79); 33: (
   Filler35:
+    { field data52, view starts at +0x7C1, field data53 }
     array[0..1963] of byte; FieldData52: TStr20); 34: (Filler36: array[0..1984] of byte; FieldData53: TStr20); 35: (
-  Filler37: array[0..2005]
+  Filler37: array[0..2005]  { view starts at +0x7D6 }
+    { field data54, view starts at +0x7EB, field data55 }
     of byte; FieldData54: TStr20); 36: (Filler38: array[0..2026] of byte; FieldData55: TStr20); 37: (Filler39:
   array[0..2047] of byte;
+    { field data56, view starts at +0x850, field data57, view starts at +0x8A0 }
     FieldData56: TStr79); 38: (Filler40: array[0..2127] of byte; FieldData57: TStr79); 39: (Filler41: array[0..2207] of
   byte; FieldData58:
+    { view starts at +0x8F0, field data59, view starts at +0x940 }
     TStr79); 40: (Filler42: array[0..2287] of byte; FieldData59: TStr79); 41: (Filler43: array[0..2367] of byte;
-  FieldData60: TStr79); 42: (
+  FieldData60: TStr79); 42: (  { field data60 }
+    { view starts at +0x990, field data61, view starts at +0x9E0, field data62 }
     Filler44: array[0..2447] of byte; FieldData61: TStr79); 43: (Filler45: array[0..2527] of byte; FieldData62: TStr79);
   44: (Filler46:
+    { field data63, view starts at +0xA80, field data64 }
     array[0..2607] of byte; FieldData63: TStr79); 45: (Filler47: array[0..2687] of byte; FieldData64: TStr79); 46: (
   Filler48:
+    { field data65, view starts at +0xB20, field data66 }
     array[0..2767] of byte; FieldData65: TStr79); 47: (Filler49: array[0..2847] of byte; FieldData66: TStr79); 48: (
   Filler50:
+    { field data67, view starts at +0xBC0, field data68 }
     array[0..2927] of byte; FieldData67: TStr79); 49: (Filler51: array[0..3007] of byte; FieldData68: TStr50); 50: (
   Filler52:
+    { field data69, view starts at +0xC43, field data70 }
     array[0..3058] of byte; FieldData69: TStr79); 51: (Filler53: array[0..3138] of byte; FieldData70: TStr79); 52: (
   Filler54:
+    { field data71, view starts at +0xCE3, field data72 }
     array[0..3218] of byte; FieldData71: TStr79); 53: (Filler55: array[0..3298] of byte; FieldData72: TStr79); 54: (
   Filler56:
+    { field data73, view starts at +0xD52, field data74 }
     array[0..3378] of byte; FieldData73: TStr30); 55: (Filler57: array[0..3409] of byte; FieldData74: TStr79); 56: (
   Filler58:
+    { field data75, view starts at +0xDF2, field data76 }
     array[0..3489] of byte; FieldData75: TStr79); 57: (Filler59: array[0..3569] of byte; FieldData76: TStr69); 58: (
   Filler60:
+    { field data77, view starts at +0xE7E, field data78 }
     array[0..3639] of byte; FieldData77: TStr69); 59: (Filler61: array[0..3709] of byte; FieldData78: TStr69); 60: (
   Filler62:
+    { field data79, view starts at +0xF14, field data80 }
     array[0..3779] of byte; FieldData79: TStr79); 61: (Filler63: array[0..3859] of byte; FieldData80: TStr50); 62: (
   Filler64:
+    { field data81, view starts at +0xF97, field data82 }
     array[0..3910] of byte; FieldData81: TStr79); 63: (Filler65: array[0..3990] of byte; FieldData82: TStr79); 64: (
   Filler66:
+    { field data83, view starts at +0x1037, field data84 }
     array[0..4070] of byte; FieldData83: TStr79); 65: (Filler67: array[0..4150] of byte; FieldData84: TStr79); 66: (
   Filler68:
+    { field data85, view starts at +0x10C3, field data86 }
     array[0..4230] of byte; FieldData85: TStr59); 67: (Filler69: array[0..4290] of byte; FieldData86: TStr79); 68: (
   Filler70:
+    { field data87, view starts at +0x114F, field data88 }
     array[0..4370] of byte; FieldData87: TStr59); 69: (Filler71: array[0..4430] of byte; FieldData88: TStr79); 70: (
   Filler72:
+    { field data89, view starts at +0x11EF, field data90 }
     array[0..4510] of byte; FieldData89: TStr79); 71: (Filler73: array[0..4590] of byte; FieldData90: TStr79); 72: (
   Filler74:
-    array[0..4670] of byte; FieldData91: TStr49) end;
+    array[0..4670] of byte; FieldData91: TStr49) end;  { field data91 }
   PView3 = ^TView3;
   TByteArray128 = array[0..127] of byte;
   TByteArray4 = array[0..3] of byte;
   TFields25 = file;
   TFields26 = file of word;
-  TFields27 = record a: byte; z: array[0..97] of byte end;
+  TFields27 = record a: byte; z: array[0..97] of byte end;  { TFields27 member a, TFields27 member z }
   TItems = array[1..2] of TFields27;
-  TFields28 = record Filler6: array[0..84] of byte; f: TItems end;
+  TFields28 = record Filler6: array[0..84] of byte; f: TItems end;  { view starts at +0x55, TFields28 member f }
   PFields28 = ^TFields28;
-  TFields29 = record Filler6: array[0..2892] of byte; f: byte end;
+  TFields29 = record Filler6: array[0..2892] of byte; f: byte end;  { view starts at +0xB4D, TFields29 member f }
   PFields29 = ^TFields29;
-  TFields30 = record Filler6: array[0..2720] of byte; f: byte end;
+  TFields30 = record Filler6: array[0..2720] of byte; f: byte end;  { view starts at +0xAA1, TFields30 member f }
   PFields30 = ^TFields30;
-  TFields31 = record Filler6: array[0..2721] of byte; f: byte end;
+  TFields31 = record Filler6: array[0..2721] of byte; f: byte end;  { view starts at +0xAA2, TFields31 member f }
   PFields31 = ^TFields31;
+  { view starts at +0x01, field text, view starts at +0x16 }
   TView4 = record case byte of 0: (Filler: array[0..0] of byte; FieldText: string); 1: (Filler2: array[0..21] of byte;
-  FieldValue7: byte);
+  FieldValue7: byte);  { field value7 }
+    { view starts at +0x17, field text2, view starts at +0x61, field value8 }
     2: (Filler3: array[0..22] of byte; FieldText2: string); 3: (Filler4: array[0..96] of byte; FieldValue8: byte); 4: (
-  Filler5: array[0..91]
+  Filler5: array[0..91]  { view starts at +0x5C }
+    { field value9, view starts at +0x5D, field value10, view starts at +0x5E }
     of byte; FieldValue9: byte); 5: (Filler7: array[0..92] of byte; FieldValue10: byte); 6: (Filler8: array[0..93] of
-  byte; FieldValue11: byte);
+  byte; FieldValue11: byte);  { field value11 }
+    { view starts at +0x5F, field value12, view starts at +0x60, field value13 }
     7: (Filler9: array[0..94] of byte; FieldValue12: byte); 8: (Filler10: array[0..95] of byte; FieldValue13: byte); 9: (
-  Filler11: array[0..88] of
+  Filler11: array[0..88] of  { view starts at +0x59 }
+    { field value14, view starts at +0x5A, field value15, view starts at +0x5B }
     byte; FieldValue14: byte); 10: (Filler12: array[0..89] of byte; FieldValue15: byte); 11: (Filler13: array[0..90] of
   byte; FieldValue16:
     byte) end;
   PView4 = ^TView4;
-  TFields32 = record Filler6: array[0..2893] of byte; f: byte end;
+  TFields32 = record Filler6: array[0..2893] of byte; f: byte end;  { view starts at +0xB4E, TFields32 member f }
   PFields32 = ^TFields32;
-  TFields33 = record Filler6: array[0..248] of byte; f: byte end;
+  TFields33 = record Filler6: array[0..248] of byte; f: byte end;  { view starts at +0xF9, TFields33 member f }
   PFields33 = ^TFields33;
-  TFields34 = record Filler6: array[0..253] of byte; f: word end;
+  TFields34 = record Filler6: array[0..253] of byte; f: word end;  { view starts at +0xFE, TFields34 member f }
   PFields34 = ^TFields34;
   TByteArray257 = array[0..256] of byte;
   TStr1 = string[1];
+  { field value17, view starts at +0x01, field text3 }
   TView5 = record case byte of 0: (FieldValue17: byte); 1: (Filler2: array[0..0] of byte; FieldText3: string); 2: (
-  Filler3: array[0..21] of
+  Filler3: array[0..21] of  { view starts at +0x16 }
+    { field value18, view starts at +0x4D, field text4, view starts at +0x55 }
     byte; FieldValue18: byte); 3: (Filler4: array[0..76] of byte; FieldText4: string); 4: (Filler5: array[0..84] of byte;
-  FieldWord: word);
+  FieldWord: word);  { field word }
+    { view starts at +0x5A, field value19, view starts at +0x59, field value20 }
     5: (Filler7: array[0..89] of byte; FieldValue19: byte); 6: (Filler8: array[0..88] of byte; FieldValue20: byte); 7: (
-  Filler9: array[0..90] of
+  Filler9: array[0..90] of  { view starts at +0x5B }
+    { field value21, view starts at +0x17, field text5 }
     byte; FieldValue21: byte); 8: (Filler10: array[0..22] of byte; FieldText5: string) end;
   PView5 = ^TView5;
+  { field value22, view starts at +0x16, field value23 }
   TView6 = record case byte of 0: (FieldValue22: byte); 1: (Filler2: array[0..21] of byte; FieldValue23: byte) end;
   PView6 = ^TView6;
+  { field value24, view starts at +0x01, field text6 }
   TView7 = record case byte of 0: (FieldValue24: byte); 1: (Filler2: array[0..0] of byte; FieldText6: string); 2: (
-  Filler3: array[0..76] of
+  Filler3: array[0..76] of  { view starts at +0x4D }
+    { field text7, view starts at +0x55, field word2, view starts at +0x16 }
     byte; FieldText7: string); 3: (Filler4: array[0..84] of byte; FieldWord2: word); 4: (Filler5: array[0..21] of byte;
-  FieldValue25: byte);
+  FieldValue25: byte);  { field value25 }
+    { view starts at +0x17, field text8, view starts at +0x59, field value26 }
     5: (Filler7: array[0..22] of byte; FieldText8: string); 6: (Filler8: array[0..88] of byte; FieldValue26: byte); 7: (
-  Filler9: array[0..89]
+  Filler9: array[0..89]  { view starts at +0x5A }
+    { field value27, view starts at +0x5B, field value28, view starts at +0x61 }
     of byte; FieldValue27: byte); 8: (Filler10: array[0..90] of byte; FieldValue28: byte); 9: (Filler11: array[0..96] of
-  byte; FieldValue29: byte);
+  byte; FieldValue29: byte);  { field value29 }
+    { view starts at +0x5C, field value30, view starts at +0x5D, field value31 }
     10: (Filler12: array[0..91] of byte; FieldValue30: byte); 11: (Filler13: array[0..92] of byte; FieldValue31: byte);
   12: (Filler14:
+    { field value32, view starts at +0x5F, field value33 }
     array[0..93] of byte; FieldValue32: byte); 13: (Filler15: array[0..94] of byte; FieldValue33: byte); 14: (Filler16:
   array[0..95] of
-    byte; FieldValue34: byte) end;
+    byte; FieldValue34: byte) end;  { field value34 }
   PView7 = ^TView7;
-  TFields35 = record a: word; z: array[0..96] of byte end;
+  TFields35 = record a: word; z: array[0..96] of byte end;  { TFields35 member a, TFields35 member z }
   TItems2 = array[0..1] of TFields35;
-  TFields36 = record Filler6: array[0..70] of byte; f: TItems2 end;
+  TFields36 = record Filler6: array[0..70] of byte; f: TItems2 end;  { view starts at +0x47, TFields36 member f }
   PFields36 = ^TFields36;
   TByteArray99 = array[0..98] of byte;
   TItems3 = array[1..2] of TByteArray99;
-  TFields37 = record Filler6: array[0..84] of byte; f: TItems3 end;
+  TFields37 = record Filler6: array[0..84] of byte; f: TItems3 end;  { view starts at +0x55, TFields37 member f }
   PFields37 = ^TFields37;
   TStr7 = string[7];
   TCharArray2 = array[0..1] of char;
   TStr53 = string[53];
+  { view starts at +0x16, field value35, field value36 }
   TView8 = record case byte of 0: (Filler: array[0..21] of byte; FieldValue35: byte); 1: (FieldValue36: byte); 2: (
-  Filler3: array[0..0] of
+  Filler3: array[0..0] of  { view starts at +0x01 }
+    { field data92, view starts at +0x4D, field value37 }
     byte; FieldData92: TStr20); 3: (Filler4: array[0..76] of byte; FieldValue37: byte); 4: (Filler5: array[0..76] of byte;
-  FieldData93: TStr7); 5: (
+  FieldData93: TStr7); 5: (  { field data93 }
+    { view starts at +0x4D, field data94, view starts at +0x55, field word3 }
     Filler7: array[0..76] of byte; FieldData94: TCharArray2); 6: (Filler8: array[0..84] of byte; FieldWord3: word); 7: (
-  Filler9: array[0..86] of
+  Filler9: array[0..86] of  { view starts at +0x57 }
+    { field word4, view starts at +0x17, field data95, view starts at +0x59 }
     byte; FieldWord4: word); 8: (Filler10: array[0..22] of byte; FieldData95: TStr53); 9: (Filler11: array[0..88] of byte;
-  FieldValue38: byte);
+  FieldValue38: byte);  { field value38 }
+    { view starts at +0x5A, field value39, view starts at +0x5B, field value40 }
     10: (Filler12: array[0..89] of byte; FieldValue39: byte); 11: (Filler13: array[0..90] of byte; FieldValue40: byte);
   12: (Filler14:
+    { field value41, view starts at +0x5C, field value42 }
     array[0..96] of byte; FieldValue41: byte); 13: (Filler15: array[0..91] of byte; FieldValue42: byte); 14: (Filler16:
   array[0..92] of
+    { field value43, view starts at +0x5E, field value44, view starts at +0x5F }
     byte; FieldValue43: byte); 15: (Filler17: array[0..93] of byte; FieldValue44: byte); 16: (Filler18: array[0..94] of
   byte; FieldValue45:
-    byte); 17: (Filler19: array[0..95] of byte; FieldValue46: byte) end;
+    byte); 17: (Filler19: array[0..95] of byte; FieldValue46: byte) end;  { view starts at +0x60, field value46 }
   PView8 = ^TView8;
-  TFields38 = record Filler6: array[0..2064] of byte; f: TFields25 end;
+  TFields38 = record Filler6: array[0..2064] of byte; f: TFields25 end;  { view starts at +0x811, TFields38 member f }
   PFields38 = ^TFields38;
-  TFields39 = record Filler6: array[0..84] of byte; f: TByteArray2 end;
+  TFields39 = record Filler6: array[0..84] of byte; f: TByteArray2 end;  { view starts at +0x55, TFields39 member f }
   PFields39 = ^TFields39;
   TFields40 = file of TByteArray2;
-  TFields41 = record Filler6: array[0..2064] of byte; f: TFields40 end;
+  TFields41 = record Filler6: array[0..2064] of byte; f: TFields40 end;  { view starts at +0x811, TFields41 member f }
   PFields41 = ^TFields41;
   TByteArray100 = array[0..99] of byte;
-  TFields42 = record Filler6: array[0..0] of byte; f: byte end;
+  TFields42 = record Filler6: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields42 member f }
   TByteArray24 = array[0..23] of byte;
   TItems4 = array[3..4] of byte;
-  TFields43 = record Filler6: array[0..2589] of byte; f: byte end;
+  TFields43 = record Filler6: array[0..2589] of byte; f: byte end;  { view starts at +0xA1E, TFields43 member f }
   PFields43 = ^TFields43;
-  TFields44 = record Filler6: array[0..2592] of byte; f: string end;
+  TFields44 = record Filler6: array[0..2592] of byte; f: string end;  { view starts at +0xA21, TFields44 member f }
   PFields44 = ^TFields44;
   TStr35 = string[35];
-  TFields45 = record a: TStr35; z: array[0..15] of byte end;
-  TFields46 = record Filler6: array[0..2590] of byte; f: byte end;
+  TFields45 = record a: TStr35; z: array[0..15] of byte end;  { TFields45 member a, TFields45 member z }
+  TFields46 = record Filler6: array[0..2590] of byte; f: byte end;  { view starts at +0xA1F, TFields46 member f }
   PFields46 = ^TFields46;
-  TFields47 = record Filler6: array[0..2591] of byte; f: byte end;
+  TFields47 = record Filler6: array[0..2591] of byte; f: byte end;  { view starts at +0xA20, TFields47 member f }
   PFields47 = ^TFields47;
   TStr24 = string[24];
-  TFields48 = record Filler6: array[0..2246] of byte; f: TStr24 end;
+  TFields48 = record Filler6: array[0..2246] of byte; f: TStr24 end;  { view starts at +0x8C7, TFields48 member f }
   PFields48 = ^TFields48;
   TStr25 = string[25];
   TStr10 = string[10];
@@ -282,146 +351,146 @@ type
   TItems9 = array[0..1] of string[80];
   TItems10 = array[0..1] of string[9];
   TItems11 = array[0..1] of TFields45;
-var ScreenCols: char;
-var ScreenRows: char;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var ModeArea37: char;
-var ProtArea12: char;
-var UserArea10: char;
-var ProtArea21: char;
-var WindArea13: byte;
-var HostArea4: char;
-var HostArea3: char;
-var UserArea76: char;
-var TaskArea: shortint;
-var ScrArea5: byte;
-var ModeArea2: char;
-var ModeArea3: char;
-var HostArea51: byte;
-var HostArea51View: TStr30;
-var StarArea12: byte;
-var SetuArea10: byte;
-var HostArea71: byte;
-var SetuArea17: char;
-var FidoArea37: byte;
-var CnstArea19View: TItems5;
-var ExtPArea30: char;
-var CnstAreaView: TItems6;
-var CnstAreaView3: TItems7;
-var ModeArea5: char;
-var ModeArea6: longint;
-var ModeArea7: byte;
-var ModeArea9: char;
-var ModeArea8: char;
-var HostArea82: byte;
-var HostArea83: char;
-var ImpoArea4: char;
-var CnstArea39View: TItems7;
-var HostArea15: pointer;
-var HostCommandKeys: TByteArray26;
-var PbFiArea18: text;
-var HostArea29: TStr46;
-var PbFiArea2: string;
-var PbFiArea2Ch: char;
-var HostArea11: char;
-var ImpoArea2: char;
-var NodeArea8: integer;
-var ModeArea50: byte;
-var HostArea: byte;
-var FidoArea9: byte;
-var HostArea2: byte;
-var HostArea58: byte;
-var FidoArea10: boolean;
-var FidoArea: byte;
-var LastKey: word;
-var HostArea46: byte;
-var HostArea60: byte;
-var HostArea46Text: string;
-var HostArea62: byte;
-var HostArea6: word;
-var DgroArea7: byte;
-var ModeArea12: longint;
-var CallArea4: word;
-var CallArea4Ch: char;
-var SetuArea: TCharSet;
-var XferArea: pointer;
-var ExtPArea: pointer;
-var XferArea2: word;
-var EngArea8: pointer;
-var HostArea72: TStr12;
-var ProtArea20: TStr1;
-var SetuArea9: byte;
-var CnstArea2View: TItems8;
-var HostArea23: byte;
-var HostArea24: byte;
-var HostArea25: byte;
-var ProtArea8: byte;
-var HostArea22: byte;
-var ModeArea14: byte;
-var ModeArea15: byte;
-var ProtArea7: byte;
-var ModeArea16: byte;
-var HostArea26: byte;
-var ModeArea17: byte;
-var TextArea: byte;
-var ModeArea18: byte;
-var ProtArea9: byte;
-var HostArea95: byte;
-var CentreCol: byte;
-var DialArea4: char;
-var HostArea92: byte;
-var HostArea27: byte;
-var ModeArea: byte;
-var ModeArea35: longint;
-var HelpArea: TStr80;
-var CnstArea27View: TItems9;
-var HostArea91: byte;
-var ModeArea38: char;
-var HelpArea2: TStr80;
-var HelpArea3: TStr80;
-var HelpArea4: TStr80;
-var HelpArea5: TStr80;
-var HelpArea6: TStr80;
-var HelpArea7: TStr80;
-var HelpArea8: TStr80;
-var HelpArea9: TStr80;
-var HelpArea10: TStr80;
-var HelpArea11: TStr80;
-var HelpArea12: TStr80;
-var HelpArea13: TStr80;
-var HelpArea14: TStr80;
-var HelpArea15: TStr80;
-var HostArea93: byte;
-var WeekdayNamesView: TItems10;
-var HostArea94: byte;
-var FileArea29: char;
-var UserArea12: word;
-var SetuArea18: byte;
-var WinPArea: TCharSet;
-var CallArea5: longint;
-var CallArea6: longint;
-var PbSeArea59: longint;
-var CallArea5Value: byte;
-var CallArea5Word: word;
-var FidoArea18: boolean;
-var ImpoArea: boolean;
-var HostArea10: byte;
-var NumFArea: byte;
-var PbSeArea417: TStr79;
-var ImpoArea3: string;
-var CallArea7: longint;
-var CallArea8: longint;
-var UserArea12Ch: char;
-var DialArea42: TStr30;
-var HostArea36: byte;
-var StdOutput: text;
-var CnstArea12View: TItems11;
-var PbSeArea106View: TItems11;
-var DialArea43: word;
+var ScreenCols: char;  { imported char in HOSTMODE }
+var ScreenRows: char;  { imported char in HOSTMODE }
+var UserArea26: char;  { imported char in HOSTMODE }
+var UserArea28: char;  { imported char in HOSTMODE }
+var UserArea27: char;  { imported char in HOSTMODE }
+var ModeArea37: char;  { imported char in HOSTMODE }
+var ProtArea12: char;  { imported char in HOSTMODE }
+var UserArea10: char;  { imported char in HOSTMODE }
+var ProtArea21: char;  { imported char in HOSTMODE }
+var WindArea13: byte;  { imported byte in HOSTMODE }
+var HostArea4: char;  { imported char in HOSTMODE }
+var HostArea3: char;  { imported char in HOSTMODE }
+var UserArea76: char;  { imported char in HOSTMODE }
+var TaskArea: shortint;  { imported shortint in HOSTMODE }
+var ScrArea5: byte;  { imported byte in HOSTMODE }
+var ModeArea2: char;  { imported char in HOSTMODE }
+var ModeArea3: char;  { imported char in HOSTMODE }
+var HostArea51: byte;  { imported byte in HOSTMODE }
+var HostArea51View: TStr30;  { imported TStr30 in HOSTMODE }
+var StarArea12: byte;  { imported byte in HOSTMODE }
+var SetuArea10: byte;  { imported byte in HOSTMODE }
+var HostArea71: byte;  { imported byte in HOSTMODE }
+var SetuArea17: char;  { imported char in HOSTMODE }
+var FidoArea37: byte;  { imported byte in HOSTMODE }
+var CnstArea19View: TItems5;  { imported TItems5 in HOSTMODE }
+var ExtPArea30: char;  { imported char in HOSTMODE }
+var CnstAreaView: TItems6;  { imported TItems6 in HOSTMODE }
+var CnstAreaView3: TItems7;  { imported TItems7 in HOSTMODE }
+var ModeArea5: char;  { imported char in HOSTMODE }
+var ModeArea6: longint;  { imported longint in HOSTMODE }
+var ModeArea7: byte;  { imported byte in HOSTMODE }
+var ModeArea9: char;  { imported char in HOSTMODE }
+var ModeArea8: char;  { imported char in HOSTMODE }
+var HostArea82: byte;  { imported byte in HOSTMODE }
+var HostArea83: char;  { imported char in HOSTMODE }
+var ImpoArea4: char;  { imported char in HOSTMODE }
+var CnstArea39View: TItems7;  { imported TItems7 in HOSTMODE }
+var HostArea15: pointer;  { imported pointer in HOSTMODE }
+var HostCommandKeys: TByteArray26;  { imported TByteArray26 in HOSTMODE }
+var PbFiArea18: text;  { imported text in HOSTMODE }
+var HostArea29: TStr46;  { imported TStr46 in HOSTMODE }
+var PbFiArea2: string;  { imported string in HOSTMODE }
+var PbFiArea2Ch: char;  { imported char in HOSTMODE }
+var HostArea11: char;  { imported char in HOSTMODE }
+var ImpoArea2: char;  { imported char in HOSTMODE }
+var NodeArea8: integer;  { imported integer in HOSTMODE }
+var ModeArea50: byte;  { imported byte in HOSTMODE }
+var HostArea: byte;  { imported byte in HOSTMODE }
+var FidoArea9: byte;  { imported byte in HOSTMODE }
+var HostArea2: byte;  { imported byte in HOSTMODE }
+var HostArea58: byte;  { imported byte in HOSTMODE }
+var FidoArea10: boolean;  { imported boolean in HOSTMODE }
+var FidoArea: byte;  { imported byte in HOSTMODE }
+var LastKey: word;  { imported word in HOSTMODE }
+var HostArea46: byte;  { imported byte in HOSTMODE }
+var HostArea60: byte;  { imported byte in HOSTMODE }
+var HostArea46Text: string;  { imported string in HOSTMODE }
+var HostArea62: byte;  { imported byte in HOSTMODE }
+var HostArea6: word;  { imported word in HOSTMODE }
+var DgroArea7: byte;  { imported byte in HOSTMODE }
+var ModeArea12: longint;  { imported longint in HOSTMODE }
+var CallArea4: word;  { imported word in HOSTMODE }
+var CallArea4Ch: char;  { imported char in HOSTMODE }
+var SetuArea: TCharSet;  { imported TCharSet in HOSTMODE }
+var XferArea: pointer;  { imported pointer in HOSTMODE }
+var ExtPArea: pointer;  { imported pointer in HOSTMODE }
+var XferArea2: word;  { imported word in HOSTMODE }
+var EngArea8: pointer;  { imported pointer in HOSTMODE }
+var HostArea72: TStr12;  { imported TStr12 in HOSTMODE }
+var ProtArea20: TStr1;  { imported TStr1 in HOSTMODE }
+var SetuArea9: byte;  { imported byte in HOSTMODE }
+var CnstArea2View: TItems8;  { imported TItems8 in HOSTMODE }
+var HostArea23: byte;  { imported byte in HOSTMODE }
+var HostArea24: byte;  { imported byte in HOSTMODE }
+var HostArea25: byte;  { imported byte in HOSTMODE }
+var ProtArea8: byte;  { imported byte in HOSTMODE }
+var HostArea22: byte;  { imported byte in HOSTMODE }
+var ModeArea14: byte;  { imported byte in HOSTMODE }
+var ModeArea15: byte;  { imported byte in HOSTMODE }
+var ProtArea7: byte;  { imported byte in HOSTMODE }
+var ModeArea16: byte;  { imported byte in HOSTMODE }
+var HostArea26: byte;  { imported byte in HOSTMODE }
+var ModeArea17: byte;  { imported byte in HOSTMODE }
+var TextArea: byte;  { imported byte in HOSTMODE }
+var ModeArea18: byte;  { imported byte in HOSTMODE }
+var ProtArea9: byte;  { imported byte in HOSTMODE }
+var HostArea95: byte;  { imported byte in HOSTMODE }
+var CentreCol: byte;  { imported byte in HOSTMODE }
+var DialArea4: char;  { imported char in HOSTMODE }
+var HostArea92: byte;  { imported byte in HOSTMODE }
+var HostArea27: byte;  { imported byte in HOSTMODE }
+var ModeArea: byte;  { imported byte in HOSTMODE }
+var ModeArea35: longint;  { imported longint in HOSTMODE }
+var HelpArea: TStr80;  { imported TStr80 in HOSTMODE }
+var CnstArea27View: TItems9;  { imported TItems9 in HOSTMODE }
+var HostArea91: byte;  { imported byte in HOSTMODE }
+var ModeArea38: char;  { imported char in HOSTMODE }
+var HelpArea2: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea3: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea4: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea5: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea6: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea7: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea8: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea9: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea10: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea11: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea12: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea13: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea14: TStr80;  { imported TStr80 in HOSTMODE }
+var HelpArea15: TStr80;  { imported TStr80 in HOSTMODE }
+var HostArea93: byte;  { imported byte in HOSTMODE }
+var WeekdayNamesView: TItems10;  { imported TItems10 in HOSTMODE }
+var HostArea94: byte;  { imported byte in HOSTMODE }
+var FileArea29: char;  { imported char in HOSTMODE }
+var UserArea12: word;  { imported word in HOSTMODE }
+var SetuArea18: byte;  { imported byte in HOSTMODE }
+var WinPArea: TCharSet;  { imported TCharSet in HOSTMODE }
+var CallArea5: longint;  { imported longint in HOSTMODE }
+var CallArea6: longint;  { imported longint in HOSTMODE }
+var PbSeArea59: longint;  { imported longint in HOSTMODE }
+var CallArea5Value: byte;  { imported byte in HOSTMODE }
+var CallArea5Word: word;  { imported word in HOSTMODE }
+var FidoArea18: boolean;  { imported boolean in HOSTMODE }
+var ImpoArea: boolean;  { imported boolean in HOSTMODE }
+var HostArea10: byte;  { imported byte in HOSTMODE }
+var NumFArea: byte;  { imported byte in HOSTMODE }
+var PbSeArea417: TStr79;  { imported TStr79 in HOSTMODE }
+var ImpoArea3: string;  { imported string in HOSTMODE }
+var CallArea7: longint;  { imported longint in HOSTMODE }
+var CallArea8: longint;  { imported longint in HOSTMODE }
+var UserArea12Ch: char;  { imported char in HOSTMODE }
+var DialArea42: TStr30;  { imported TStr30 in HOSTMODE }
+var HostArea36: byte;  { imported byte in HOSTMODE }
+var StdOutput: text;  { imported text in HOSTMODE }
+var CnstArea12View: TItems11;  { imported TItems11 in HOSTMODE }
+var PbSeArea106View: TItems11;  { imported TItems11 in HOSTMODE }
+var DialArea43: word;  { imported word in HOSTMODE }
 procedure OpenWindow(Arg: byte; Arg2: byte; Arg3: char; Arg4: char; Arg5: char; Arg6: char; Arg7: byte; Arg8: byte;
-    Arg9: char; Arg10: string);
+    Arg9: char; Arg10: string);  { imported char in HOSTMODE, imported string in HOSTMODE }
 procedure RunWindows4;
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 function RepeatChar(Code: byte; Width: byte): string;
@@ -467,8 +536,8 @@ procedure CloseWindow;
 procedure TermKeysUpdateTermKeys19(Arg11: string; Arg10: byte);
 procedure SetupIntlUpdateSetupIntl15;
 function DialogsGetDialogs27(Arg12: TStr80; Arg13: TStr80; Arg14: TStr80; Arg15: TStr80; Arg16: TStr80; Arg17: TStr80;
-  Arg: TStr80; Arg3: TStr80; Arg5: TStr80; Arg7: TStr80;
-    Arg9: TStr80; Arg11: byte; Arg10: byte): byte;
+  Arg: TStr80; Arg3: TStr80; Arg5: TStr80; Arg7: TStr80;  { imported TStr80 in HOSTMODE }
+    Arg9: TStr80; Arg11: byte; Arg10: byte): byte;  { imported TStr80 in HOSTMODE, imported byte in HOSTMODE }
 function HostUserGetKeyboard(Arg10: byte): TStr50;
 function TermKeysGetTermKeys30(var Arg6; Arg8: TStr80; Arg9: byte; Arg10: TCharSet): word;
 procedure ChangeFileMgr(Arg10: byte);
@@ -523,203 +592,300 @@ function GetKeyboard: word;
 function GetApCom3(Arg10: longint): boolean;
 procedure FlushInBuffer(Arg10: longint);
 implementation
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg: byte; Arg2: byte; Arg3: char; Arg4: char; Arg5: char; Arg6: char; Arg7: byte; Arg8: byte;
     Arg9: char; Arg10: string);
 begin end;
+{ Link stub for RunWindows4; the defining unit supplies the code. }
 procedure RunWindows4;
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for WindowsUpdateWindows43; the defining unit supplies the code. }
 procedure WindowsUpdateWindows43(Arg6: char; Arg7: char; Arg8: char; Arg9: char; Arg11: char; Arg10: byte);
 begin end;
+{ Link stub for DrawWindows; the defining unit supplies the code. }
 procedure DrawWindows(Arg5: byte; Arg6: byte; Arg7: byte; Arg8: byte; Arg9: char; Arg11: byte; Arg10: byte);
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for GetTaskEnv; the defining unit supplies the code. }
 function GetTaskEnv(Arg10: word): TStr10;
 begin end;
+{ Link stub for GetCpuProbe; the defining unit supplies the code. }
 function GetCpuProbe(Arg10: byte): string;
 begin end;
+{ Link stub for WindowsUpdateWindows44; the defining unit supplies the code. }
 procedure WindowsUpdateWindows44(Arg8: byte; Arg9: byte; Arg10: string);
 begin end;
+{ Link stub for TermKeysGetTermKeys36; the defining unit supplies the code. }
 function TermKeysGetTermKeys36: word;
 begin end;
+{ Link stub for GetStrUtil14; the defining unit supplies the code. }
 function GetStrUtil14(Arg7: string; Arg9: longint; Arg10: longint): string;
 begin end;
+{ Link stub for NumberField; the defining unit supplies the code. }
 function NumberField(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for PadRight; the defining unit supplies the code. }
 function PadRight(S: string; Width: byte): string;
 begin end;
+{ Link stub for TermKeysGetTermKeys9; the defining unit supplies the code. }
 function TermKeysGetTermKeys9(Arg10: TByteArray8): string;
 begin end;
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
+{ Link stub for DeviDialGetError; the defining unit supplies the code. }
 function DeviDialGetError(Arg10: byte): string;
 begin end;
+{ Link stub for TrimLeft; the defining unit supplies the code. }
 function TrimLeft(S: string): string;
 begin end;
+{ Link stub for LeadingNumber; the defining unit supplies the code. }
 function LeadingNumber(S: string): longint;
 begin end;
+{ Link stub for StrUtilGetStrUtil43; the defining unit supplies the code. }
 function StrUtilGetStrUtil43(Arg10: string): byte;
 begin end;
+{ Link stub for WordAt; the defining unit supplies the code. }
 function WordAt(S: string; Which: byte): TStr80;
 begin end;
+{ Link stub for UpdateApmiApmo4; the defining unit supplies the code. }
 function UpdateApmiApmo4(const Arg10: string): string;
 begin end;
+{ Link stub for StrUtilGetStrUtil51; the defining unit supplies the code. }
 function StrUtilGetStrUtil51(Arg10: string): byte;
 begin end;
+{ Link stub for StrUtilCopyText5; the defining unit supplies the code. }
 function StrUtilCopyText5(Arg11: string; Arg10: byte): string;
 begin end;
+{ Link stub for SkipWord; the defining unit supplies the code. }
 function SkipWord(S: string; Which: byte): string;
 begin end;
+{ Link stub for DaysToDate; the defining unit supplies the code. }
 procedure DaysToDate(Arg9: word; var Arg10);
 begin end;
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for MenuFmtGetMenuFmt10; the defining unit supplies the code. }
 function MenuFmtGetMenuFmt10(Arg10: word): TStr10;
 begin end;
+{ Link stub for StrUtilGetStrUtil50; the defining unit supplies the code. }
 function StrUtilGetStrUtil50(Arg11: string; Arg10: byte): string;
 begin end;
+{ Link stub for StrUtilGetStrUtil42; the defining unit supplies the code. }
 function StrUtilGetStrUtil42(Arg10: string): string;
 begin end;
+{ Link stub for MenuFmtGetMenuFmt7; the defining unit supplies the code. }
 function MenuFmtGetMenuFmt7: word;
 begin end;
+{ Link stub for DosUtil8GetDosUtil85; the defining unit supplies the code. }
 function DosUtil8GetDosUtil85: word;
 begin end;
+{ Link stub for RunTermEng3; the defining unit supplies the code. }
 procedure RunTermEng3(Arg10: string);
 begin end;
+{ Link stub for RunExternalProgram; the defining unit supplies the code. }
 function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
   boolean;
 begin end;
+{ Link stub for SetDialer; the defining unit supplies the code. }
 procedure SetDialer(Arg11: char; Arg10: byte);
 begin end;
+{ Link stub for ReportDialogsCarrier3; the defining unit supplies the code. }
 procedure ReportDialogsCarrier3(Arg9: byte; Arg11: byte; Arg10: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys24; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys24(var Arg10);
 begin end;
+{ Link stub for FidoMailUpdateFidoMail18; the defining unit supplies the code. }
 procedure FidoMailUpdateFidoMail18(Arg8: byte; Arg11: string; Arg10: integer);
 begin end;
+{ Link stub for ReplaceChars; the defining unit supplies the code. }
 function ReplaceChars(Arg8: string; Arg11: TCharSet; Arg10: byte): string;
 begin end;
+{ Link stub for TrimRight; the defining unit supplies the code. }
 function TrimRight(S: string): string;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg11: string; Arg10: byte);
 begin end;
+{ Link stub for SetupIntlUpdateSetupIntl15; the defining unit supplies the code. }
 procedure SetupIntlUpdateSetupIntl15;
 begin end;
+{ Link stub for DialogsGetDialogs27; the defining unit supplies the code. }
 function DialogsGetDialogs27(Arg12: TStr80; Arg13: TStr80; Arg14: TStr80; Arg15: TStr80; Arg16: TStr80; Arg17: TStr80;
   Arg: TStr80; Arg3: TStr80; Arg5: TStr80; Arg7: TStr80;
     Arg9: TStr80; Arg11: byte; Arg10: byte): byte;
 begin end;
+{ Link stub for HostUserGetKeyboard; the defining unit supplies the code. }
 function HostUserGetKeyboard(Arg10: byte): TStr50;
 begin end;
+{ Link stub for TermKeysGetTermKeys30; the defining unit supplies the code. }
 function TermKeysGetTermKeys30(var Arg6; Arg8: TStr80; Arg9: byte; Arg10: TCharSet): word;
 begin end;
+{ Link stub for ChangeFileMgr; the defining unit supplies the code. }
 procedure ChangeFileMgr(Arg10: byte);
 begin end;
+{ Link stub for ApAbsPclUpdateApAbsPcl18; the defining unit supplies the code. }
 procedure ApAbsPclUpdateApAbsPcl18(Arg8: longint; var Arg11; Arg10: word);
 begin end;
+{ Link stub for ConfirmChoice; the defining unit supplies the code. }
 function ConfirmChoice(Arg9: TStr80; Arg11: byte; Arg10: byte): boolean;
 begin end;
+{ Link stub for UpdateProtHelp; the defining unit supplies the code. }
 procedure UpdateProtHelp(var Arg9; Arg10: longint);
 begin end;
+{ Link stub for SetNextFileFunc; the defining unit supplies the code. }
 procedure SetNextFileFunc(Arg9: pointer; Arg10: pointer);
 begin end;
+{ Link stub for ApAbsPclSetStatus4; the defining unit supplies the code. }
 function ApAbsPclSetStatus4(Arg9: pointer; var Arg10): boolean;
 begin end;
+{ Link stub for SetFileList; the defining unit supplies the code. }
 procedure SetFileList(Arg9: pointer; Arg10: longint);
 begin end;
+{ Link stub for ProtHelpUpdateProtHelp2; the defining unit supplies the code. }
 procedure ProtHelpUpdateProtHelp2(var Arg10);
 begin end;
+{ Link stub for ReportDialogsEditor; the defining unit supplies the code. }
 function ReportDialogsEditor(Arg10: string): boolean;
 begin end;
+{ Link stub for SetFaxTabl; the defining unit supplies the code. }
 function SetFaxTabl(Arg10: string): boolean;
 begin end;
+{ Link stub for HostNewsSetReset; the defining unit supplies the code. }
 procedure HostNewsSetReset;
 begin end;
+{ Link stub for GetAnswer; the defining unit supplies the code. }
 function GetAnswer(Arg9: byte; Arg11: byte; Arg10: byte): TStr40;
 begin end;
+{ Link stub for YesNo; the defining unit supplies the code. }
 function YesNo(Enabled: boolean): string;
 begin end;
+{ Link stub for WinPickUpdateWinPick17; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick17;
 begin end;
+{ Link stub for ProcessWindows; the defining unit supplies the code. }
 procedure ProcessWindows(Arg7: byte; Arg8: byte; Arg9: byte; Arg11: byte; Arg10: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys16; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys16(Arg6: byte; Arg7: byte; Arg9: TStr1; Arg10: TStr80);
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for PickItem; the defining unit supplies the code. }
 function PickItem(Arg4: byte; Arg5: byte; var Arg7; Arg8: byte; Arg9: byte; Arg11: byte; Arg10: byte): word;
 begin end;
+{ Link stub for ToggleYesNo; the defining unit supplies the code. }
 procedure ToggleYesNo(Arg8: byte; Arg9: byte; var Arg10);
 begin end;
+{ Link stub for GetTermEng3; the defining unit supplies the code. }
 function GetTermEng3(Arg6: byte; Arg7: byte; Arg8: byte; var Arg11: openstring): word;
 begin end;
+{ Link stub for WinPickUpdateWinPick18; the defining unit supplies the code. }
 procedure WinPickUpdateWinPick18;
 begin end;
+{ Link stub for WinPickGetWinPick22; the defining unit supplies the code. }
 function WinPickGetWinPick22(Arg2: byte; Arg3: byte; Arg4: char; Arg5: char; Arg6: byte; var Arg8: openstring; Arg10:
   TCharSet): word;
 begin end;
+{ Link stub for TermEngUpdateTermEng29; the defining unit supplies the code. }
 procedure TermEngUpdateTermEng29(Arg9: TStr12; var Arg10);
 begin end;
+{ Link stub for ShowDialogsDevice; the defining unit supplies the code. }
 procedure ShowDialogsDevice(Arg9: byte; var Arg10);
 begin end;
+{ Link stub for FaxTablGetFaxTabl4; the defining unit supplies the code. }
 function FaxTablGetFaxTabl4(Arg10: byte): longint;
 begin end;
+{ Link stub for UpdateHostMail; the defining unit supplies the code. }
 procedure UpdateHostMail;
 begin end;
+{ Link stub for HostMailUpdateHostMail2; the defining unit supplies the code. }
 procedure HostMailUpdateHostMail2(Arg10: string);
 begin end;
+{ Link stub for NumFmtGetNumFmt20; the defining unit supplies the code. }
 function NumFmtGetNumFmt20(Arg10: byte): boolean;
 begin end;
+{ Link stub for SetNumFmt; the defining unit supplies the code. }
 procedure SetNumFmt(Arg9: longint; var Arg10);
 begin end;
+{ Link stub for NumFmtCallDos6; the defining unit supplies the code. }
 function NumFmtCallDos6: longint;
 begin end;
+{ Link stub for NumFmtCallDos5; the defining unit supplies the code. }
 function NumFmtCallDos5(Arg10: byte): word;
 begin end;
+{ Link stub for FaxTablGetFaxTabl5; the defining unit supplies the code. }
 function FaxTablGetFaxTabl5(Arg10: byte): longint;
 begin end;
+{ Link stub for StrUtilCopyText3; the defining unit supplies the code. }
 function StrUtilCopyText3(Arg11: longint; Arg10: byte): string;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo9; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo9(Arg10: string): string;
 begin end;
+{ Link stub for FaxTablGetFaxTabl; the defining unit supplies the code. }
 function FaxTablGetFaxTabl(var Arg10): boolean;
 begin end;
+{ Link stub for HostMailUpdateHostMail3; the defining unit supplies the code. }
 procedure HostMailUpdateHostMail3;
 begin end;
+{ Link stub for TermEngClearBuffer; the defining unit supplies the code. }
 procedure TermEngClearBuffer;
 begin end;
+{ Link stub for HostMailGetHostMail3; the defining unit supplies the code. }
 function HostMailGetHostMail3(var Arg8: openstring; Arg11: byte; Arg10: byte): word;
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for ReportDialogsCarrier2; the defining unit supplies the code. }
 procedure ReportDialogsCarrier2(Arg10: byte);
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg11: string; Arg10: byte);
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for UpdateOpCrt5; the defining unit supplies the code. }
 procedure UpdateOpCrt5(Arg11: byte; Arg10: byte);
 begin end;
+{ Link stub for UpdateOpCrt7; the defining unit supplies the code. }
 function UpdateOpCrt7: byte;
 begin end;
+{ Link stub for ScanMenuFmt; the defining unit supplies the code. }
 procedure ScanMenuFmt(Arg10: longint);
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for GetKeyboard; the defining unit supplies the code. }
 function GetKeyboard: word;
 begin end;
+{ Link stub for GetApCom3; the defining unit supplies the code. }
 function GetApCom3(Arg10: longint): boolean;
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg10: longint);
 begin end;
 end.

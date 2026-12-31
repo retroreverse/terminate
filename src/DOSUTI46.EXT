@@ -2,22 +2,22 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var MousArea8: byte;
-var MousArea6: byte;
-var MousArea14: byte;
-var MousArea7: byte;
-var MousArea2: word;
-var MousArea: word;
-var MousArea3: byte;
-var MousArea4: byte;
-var MousArea5: byte;
-var OpCrArea21: byte;
-var MousArea10: byte;
-var MousArea9: byte;
-var OpCrArea22: byte;
-var MousArea11: byte;
-var MousArea12: byte;
-var SessArea3: byte;
-var MouseKeys: byte;
+var MousArea8: byte;  { imported byte in DOSUTI46 }
+var MousArea6: byte;  { imported byte in DOSUTI46 }
+var MousArea14: byte;  { imported byte in DOSUTI46 }
+var MousArea7: byte;  { imported byte in DOSUTI46 }
+var MousArea2: word;  { imported word in DOSUTI46 }
+var MousArea: word;  { imported word in DOSUTI46 }
+var MousArea3: byte;  { imported byte in DOSUTI46 }
+var MousArea4: byte;  { imported byte in DOSUTI46 }
+var MousArea5: byte;  { imported byte in DOSUTI46 }
+var OpCrArea21: byte;  { imported byte in DOSUTI46 }
+var MousArea10: byte;  { imported byte in DOSUTI46 }
+var MousArea9: byte;  { imported byte in DOSUTI46 }
+var OpCrArea22: byte;  { imported byte in DOSUTI46 }
+var MousArea11: byte;  { imported byte in DOSUTI46 }
+var MousArea12: byte;  { imported byte in DOSUTI46 }
+var SessArea3: byte;  { imported byte in DOSUTI46 }
+var MouseKeys: byte;  { imported byte in DOSUTI46 }
 implementation
 end.

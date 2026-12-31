@@ -27,6 +27,7 @@ function GetFaxData6(Arg11: pointer; var Arg12: openstring; Arg10: longint; Arg7
 function RunFaxData3(Arg7: pointer): TStr79;
 implementation
 
+{ Update FieldData, FieldValue, FieldValue2 and call ApMiscUpdateApMisc. }
 procedure FaxDataSetStatus(var Arg10; Arg7: TStr20);
 
 begin
@@ -61,10 +62,11 @@ begin
 end;
 
 
+{ Update Temp, Temp2 and call UpdateSmalHel3. }
 procedure FreeFaxData(var Arg7);
 var
-  Temp: pointer;
-  Temp2: pointer;
+  Temp: pointer;  { argument to PFields }
+  Temp2: pointer;  { PFields result }
 
 begin
   with PView2(pointer(Arg7))^ do begin
@@ -81,9 +83,10 @@ begin
 end;
 
 
+{ Update FieldWord8. }
 procedure FaxDataUpdateFaxData26(Arg6: pointer; Arg7: word);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView3(PPointer(Arg6)^)^ do begin
@@ -92,9 +95,10 @@ begin
 end;
 
 
+{ Call FieldData2. }
 procedure RunFaxData(Arg10: pointer; Arg6: byte; Arg7: byte);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
 
 begin
   with PView4(PPointer(Arg10)^)^ do begin
@@ -105,9 +109,10 @@ begin
 end;
 
 
+{ Update FieldCount9. }
 procedure SetFaxData2(Arg10: pointer; Arg7: pointer);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   ArgView: longint absolute Arg7;
 
 begin
@@ -117,6 +122,7 @@ begin
 end;
 
 
+{ Update FieldText. }
 procedure SetFaxData3(Arg10: pointer; Arg7: string);
 var
   Idx: TByteArray4;
@@ -128,6 +134,7 @@ begin
 end;
 
 
+{ Update FieldText2. }
 procedure SetFaxData4(Arg10: pointer; Arg7: string);
 var
   Idx: TByteArray4;
@@ -139,6 +146,7 @@ begin
 end;
 
 
+{ Update FieldText3. }
 procedure SetFaxData5(Arg10: pointer; Arg7: string);
 var
   Idx: TByteArray4;
@@ -150,9 +158,10 @@ begin
 end;
 
 
+{ Update FieldData3. }
 procedure SetFaxData6(Arg10: pointer; Arg7: TStr79);
 var
-  Temp3: TByteArray4;
+  Temp3: TByteArray4;  { temp3 }
 
 begin
   with PView9(PPointer(Arg10)^)^ do begin
@@ -161,9 +170,10 @@ begin
 end;
 
 
+{ Update FieldCount10. }
 procedure SetFaxData7(Arg10: pointer; Arg7: pointer);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   ArgView: longint absolute Arg7;
 
 begin
@@ -173,9 +183,10 @@ begin
 end;
 
 
+{ Update FieldCount11. }
 procedure SetFaxData8(Arg10: pointer; Arg7: pointer);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   ArgView: longint absolute Arg7;
 
 begin
@@ -185,9 +196,10 @@ begin
 end;
 
 
+{ Update FieldCount12. }
 procedure SetFaxData9(Arg10: pointer; Arg7: pointer);
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   ArgView: longint absolute Arg7;
 
 begin
@@ -197,9 +209,10 @@ begin
 end;
 
 
+{ Call TStr79 and compute the return value. }
 function GetFaxData(Arg11: pointer; var Arg12; Arg9: word; var Arg10; var Arg7): byte;
 var
-  Temp4: TByteArray5;
+  Temp4: TByteArray5;  { temp4 }
 
 begin
   with PView13(PPointer(Arg11)^)^ do begin
@@ -214,9 +227,10 @@ begin
 end;
 
 
+{ Call FieldData5. }
 procedure RunFaxData2(Arg12: pointer; Arg13: string; Arg6: TStr79; Arg7: byte);
 var
-  Temp5: TByteArray4;
+  Temp5: TByteArray4;  { temp5 }
 
 begin
   with PView14(PPointer(Arg12)^)^ do begin
@@ -227,11 +241,12 @@ begin
 end;
 
 
+{ Compute the result using pjob. }
 function GetFaxData2(Arg7: longint): TStr79;
 type
   name = string[79];
   getname = function(p: pointer): name;
-  prot = record Filler23: array[0..$498] of byte; f: getname end;
+  prot = record Filler23: array[0..$498] of byte; f: getname end;  { layout padding, prot member f }
   job = record o: ^prot end;
   pjob = ^job;
 
@@ -242,9 +257,10 @@ begin
 end;
 
 
+{ Set the result to lo(FieldData6(Arg10, Arg7)) or 1. }
 function GetFaxData3(Arg10: pointer; Arg7: TStr20): byte;
 var
-  Temp6: TByteArray4;
+  Temp6: TByteArray4;  { temp6 }
 
 begin
   with PView15(PPointer(Arg10)^)^ do begin
@@ -257,12 +273,13 @@ begin
 end;
 
 
+{ Update Idx2, Idx, Temp7 and call delete. }
 function FaxDataCopyText(Arg10: pointer; Arg7: string): string;
 var
   Idx2: integer;
   Idx: integer;
-  Temp7: string;
-  Temp8: TByteArray4;
+  Temp7: string;  { copy result }
+  Temp8: TByteArray4;  { temp8 }
   ArgView: byte absolute Arg7;
   ArgView2: TByteArray256 absolute Arg7;
   Temp9: TFields2 absolute Temp7;
@@ -323,10 +340,11 @@ begin
 end;
 
 
+{ Update FieldData7, FieldData8, FieldData9 and call ApMiscUpdateApMisc. }
 procedure FaxDataSetStatus2(Arg8: pointer; Arg9: string; Arg10: TStr79; Arg7: TStr79);
 var
-  Addr: pointer;
-  Temp10: TByteArray4;
+  Addr: pointer;  { argument to GetSmalHel3 }
+  Temp10: TByteArray4;  { temp10 }
 
 begin
   with PView18(PPointer(Arg8)^)^ do begin
@@ -355,27 +373,30 @@ begin
 end;
 
 
+{ Set the result to PFields3(PLongint(Arg7)^)^.f. }
 function GetFaxData4(Arg7: pointer): TStr79;
 var
-  Temp2: TByteArray8;
+  Temp2: TByteArray8;  { temp2 }
 
 begin
   GetFaxData4 := PFields3(PLongint(Arg7)^)^.f;
 end;
 
 
+{ Set the result to PFields4(PPointer(Arg7)^)^.f. }
 function FaxDataGetFaxData15(Arg7: pointer): word;
 var
-  Temp11: TByteArray8;
+  Temp11: TByteArray8;  { temp11 }
 
 begin
   FaxDataGetFaxData15 := PFields4(PPointer(Arg7)^)^.f;
 end;
 
 
+{ Update Arg12, FieldPtr10 and call PStr79. }
 function GetFaxData6(Arg11: pointer; var Arg12: openstring; Arg10: longint; Arg7: longint): byte;
 var
-  Temp11: TByteArray9;
+  Temp11: TByteArray9;  { temp11 }
 
 begin
   with PView20(PPointer(Arg11)^)^ do begin
@@ -394,31 +415,33 @@ begin
 end;
 
 
+{ Update Temp15, Temp22 and call GetDate. }
 function RunFaxData3(Arg7: pointer): TStr79;
 var
   Num: word;
-  Temp12: TByteArray1;
-  Temp4: TStr2;
-  Temp13: TByteArray1;
-  Temp11: TStr2;
-  Temp14: TByteArray1;
-  Temp15: TStr4;
-  Temp16: string;
-  Temp17: TByteArray2;
-  Temp18: word;
-  Temp19: word;
-  Temp20: TByteArray2;
-  Temp21: TByteArray8;
+  Temp12: TByteArray1;  { temp12 }
+  Temp4: TStr2;  { temp4 }
+  Temp13: TByteArray1;  { temp13 }
+  Temp11: TStr2;  { temp11 }
+  Temp14: TByteArray1;  { temp14 }
+  Temp15: TStr4;  { temp15 }
+  Temp16: string;  { temp16 }
+  Temp17: TByteArray2;  { temp17 }
+  Temp18: word;  { temp18 }
+  Temp19: word;  { temp19 }
+  Temp20: TByteArray2;  { temp20 }
+  Temp21: TByteArray8;  { temp21 }
   Temp22: TByteArray5 absolute Temp15;
 
+  { Update Temp16, Temp15, Temp22 and call GetDate. }
   procedure FaxDataReadDate(Arg14: word);
   type
     num = string[4];
-    obj = record Filler23: array[0..$6B] of byte; dir: string[79] end;
+    obj = record Filler23: array[0..$6B] of byte; dir: string[79] end;  { layout padding, dir }
     job = record o: ^obj end;
     pjob = ^job;
   var
-    Temp23: num;
+    Temp23: num;  { argument to str }
     Num2: word;
 
   begin

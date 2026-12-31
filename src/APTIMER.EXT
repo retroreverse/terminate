@@ -4,13 +4,14 @@ unit Imports;
 interface
 type
   PLongint = ^longint;
+  { field count, view starts at +0x04, field count2 }
   TView = record case byte of 0: (FieldCount: longint); 1: (Filler: array[0..3] of byte; FieldCount2: longint) end;
   PView = ^TView;
   TByteArray8 = array[0..7] of byte;
-  TFields = record Filler2: array[0..3] of byte; f: longint end;
-var TimeArea2: pointer;
-var BiosSeg: word;
-var TimeArea: word;
-var TimeArea3: pointer;
+  TFields = record Filler2: array[0..3] of byte; f: longint end;  { view starts at +0x04, TFields member f }
+var TimeArea2: pointer;  { imported pointer in APTIMER }
+var BiosSeg: word;  { imported word in APTIMER }
+var TimeArea: word;  { imported word in APTIMER }
+var TimeArea3: pointer;  { imported pointer in APTIMER }
 implementation
 end.

@@ -18,6 +18,7 @@ function ProtHelpGetProtHelp3(Arg3: pointer): byte;
 procedure ProtHelpUpdateProtHelp8(Arg3: pointer);
 implementation
 
+{ Call ProtHelpUpdateProtHelp. }
 procedure UpdateProtHelp(var Arg6; Arg3: longint);
 
 begin
@@ -25,6 +26,7 @@ begin
 end;
 
 
+{ Update FieldPtr, FieldWord, FieldWord2 and call ApMiscUpdateApMisc. }
 procedure ProtHelpUpdateProtHelp(var Arg8; Arg4: longint; Arg6: word; Arg5: word; Arg3: word);
 var
   Num: pointer;
@@ -59,6 +61,7 @@ begin
 end;
 
 
+{ Call FreeApAbsPcl4 and UpdateSmalHel3. }
 procedure ProtHelpUpdateProtHelp2(var Arg3);
 
 begin
@@ -70,6 +73,7 @@ begin
 end;
 
 
+{ Update FieldWord5, FieldWord6. }
 procedure ProtHelpUpdateProtHelp3(Arg6: pointer; Arg5: word; Arg3: word);
 
 begin
@@ -80,9 +84,10 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and compute the return value. }
 function GetProtHelp(Arg3: pointer): boolean;
 var
-  Temp: TByteArray9;
+  Temp: TByteArray9;  { temp }
 
 begin
   if PFields4(PLongint(PPointer(Arg3)^)^)^.f<>0 then begin
@@ -94,6 +99,7 @@ begin
 end;
 
 
+{ Call FaxCArea30 and ApTimerUpdateApTimer2 and compute the return value. }
 function ProtHelpGetProtHelp(Arg6: pointer; var Arg3): boolean;
 var
   Value: byte;
@@ -134,6 +140,7 @@ begin
 end;
 
 
+{ Update FieldValue6, FieldCount4, FieldCount5. }
 procedure ProtHelpUpdateProtHelp4(Arg9: pointer; var Arg7; var Arg6; var Arg3);
 var
   Value: word;
@@ -158,6 +165,7 @@ begin
 end;
 
 
+{ Update FieldValue7, FieldWord13, FieldValue10 and call PFields5. }
 procedure ProtHelpUpdateProtHelp5(Arg3: pointer);
 
 begin
@@ -184,6 +192,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue15 and call NewTimer, ApAbsPclSetStatus5. }
 function ProtHelpGetProtHelp2(Arg3: pointer): byte;
 label Branch;
 
@@ -297,6 +306,7 @@ Branch:
 end;
 
 
+{ Call ProtHelpUpdateProtHelp5 and FieldData8. }
 procedure ProtHelpUpdateProtHelp6(Arg3: pointer);
 var
   Value3: byte;
@@ -320,6 +330,7 @@ begin
 end;
 
 
+{ Update FieldValue19, FieldValue20, FieldValue21 and call PFields5. }
 procedure ProtHelpUpdateProtHelp7(Arg3: pointer);
 
 begin
@@ -338,13 +349,14 @@ begin
 end;
 
 
+{ Dispatch on FieldValue27 and call ApMiscUpdateApMisc, NewTimer. }
 function ProtHelpGetProtHelp3(Arg3: pointer): byte;
 label Branch2;
 var
   Value: byte;
   Num: word;
   Value4: byte;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num2: word;
   Value5: byte;
 
@@ -468,10 +480,11 @@ Branch2:
 end;
 
 
+{ Call ProtHelpUpdateProtHelp7 and FieldData14. }
 procedure ProtHelpUpdateProtHelp8(Arg3: pointer);
 var
   Value3: byte;
-  Temp2: TByteArray5;
+  Temp2: TByteArray5;  { temp2 }
 
 begin
   with PView18(PPointer(Arg3)^)^ do begin

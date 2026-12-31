@@ -8,10 +8,11 @@ procedure TFaxUpdateTFax(Arg4: byte; Arg5: byte);
 procedure TFaxUpdateTFax2;
 implementation
 
+{ Call WaitRetrace and move. }
 procedure UpdateTFax(Arg5: word);
 var
-  Temp: TByteArray1;
-  Temp2: TStr160;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr160;  { temp2 }
   Num: word;
   Num2: word;
   Temp3: TFields absolute Temp2;
@@ -75,10 +76,11 @@ begin
 end;
 
 
+{ Call WaitRetrace and move. }
 procedure TFaxUpdateTFax(Arg4: byte; Arg5: byte);
 var
-  Temp: TByteArray1;
-  Temp4: TStr32;
+  Temp: TByteArray1;  { temp }
+  Temp4: TStr32;  { temp4 }
   Num3: word;
   Temp5: TFields absolute Temp4;
 
@@ -111,10 +113,11 @@ begin
 end;
 
 
+{ Update UserArea76, Temp6 and call WriteAt. }
 procedure TFaxUpdateTFax2;
 var
-  Temp: TByteArray1;
-  Temp6: TStr62;
+  Temp: TByteArray1;  { temp }
+  Temp6: TStr62;  { RepeatChar result }
   Num4: word;
   Num5: word;
   Num6: word;

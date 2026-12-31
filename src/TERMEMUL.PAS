@@ -52,6 +52,7 @@ procedure SetTermEmul11(Arg10: byte);
 procedure SetTermEmul12(Arg9: byte; Arg10: byte);
 implementation
 
+{ Call TFields and TFields2. }
 procedure SetTermEmul(Arg8: longint; var Arg10);
 var
   ArgView: TFields2 absolute Arg8;
@@ -71,10 +72,11 @@ begin
 end;
 
 
+{ Call TFields4 and TFields5. }
 procedure SetTermEmul2(Arg11: byte; Arg8: byte; var Arg10);
 var
   Value: byte;
-  Letter: byte;
+  Letter: byte;  { TFields3 result }
 
 begin
   Value := TFields2(Arg10).f-byte(Arg10)+1;
@@ -92,6 +94,7 @@ begin
 end;
 
 
+{ Call EmulArea74. }
 procedure RunTermEmul(Arg8: byte; var Arg10);
 
 begin
@@ -99,6 +102,7 @@ begin
 end;
 
 
+{ Call TFields4 and TFields11. }
 procedure SetTermEmul13(Arg11: byte; Arg8: char; var Arg10);
 
 begin
@@ -116,6 +120,7 @@ begin
 end;
 
 
+{ Update Arg11, Arg8 and call TFields4. }
 procedure SetTermEmul4(Arg11: integer; Arg8: integer; var Arg10);
 var
   ArgView3: byte absolute Arg11;
@@ -142,6 +147,7 @@ begin
 end;
 
 
+{ Call EmulArea74View. }
 procedure RunTermEmul2(Arg12: byte; Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 
 begin
@@ -149,6 +155,7 @@ begin
 end;
 
 
+{ Call EmulArea71 and TFields8. }
 procedure SetTermEmul5(Arg15: byte; Arg12: byte; Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 
 begin
@@ -164,10 +171,11 @@ begin
 end;
 
 
+{ Call EmulArea72. }
 procedure SetTermEmul6(Arg15: byte; Arg12: byte; Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 var
   Value: byte;
-  Letter: byte;
+  Letter: byte;  { TFields result }
 
 begin
   Value := byte(Arg10)+Arg13-1;
@@ -182,6 +190,7 @@ begin
 end;
 
 
+{ Call SetTermEmul6. }
 procedure RunTermEmul3(var Arg10);
 
 begin
@@ -201,6 +210,7 @@ begin
 end;
 
 
+{ Call SetTermEmul5. }
 procedure RunTermEmul4(var Arg10);
 
 begin
@@ -218,6 +228,7 @@ begin
 end;
 
 
+{ Call SetTermEmul5. }
 procedure RunTermEmul5(var Arg10);
 
 begin
@@ -229,6 +240,7 @@ begin
 end;
 
 
+{ Call SetTermEmul5. }
 procedure RunTermEmul6(var Arg10);
 
 begin
@@ -240,6 +252,7 @@ begin
 end;
 
 
+{ Call RunTermEmul2. }
 procedure RunTermEmul7(Arg8: byte; var Arg10);
 
 begin
@@ -257,6 +270,7 @@ begin
 end;
 
 
+{ Call EmulArea72View. }
 procedure RunTermEmul8(Arg11: byte; Arg8: byte; var Arg10);
 
 begin
@@ -264,6 +278,7 @@ begin
 end;
 
 
+{ Call EmulArea69. }
 procedure RunTermEmul9(Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 
 begin
@@ -271,6 +286,7 @@ begin
 end;
 
 
+{ Call TFields and TFields2. }
 procedure SetTermEmul7(Arg8: char; var Arg10);
 
 begin
@@ -302,6 +318,7 @@ begin
 end;
 
 
+{ Update FieldValue11, FieldValue12, FieldValue13. }
 procedure SetTermEmul8(var Arg10);
 
 begin
@@ -322,6 +339,7 @@ begin
 end;
 
 
+{ Call SetTermEmul13. }
 procedure ProcessTermEmul;
 var
   Value: byte;
@@ -338,6 +356,7 @@ begin
 end;
 
 
+{ Update Arg13, Arg14 and call EmulArea72View. }
 procedure SetTermEmul14(Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; Arg9: byte; Arg10: byte);
 
 begin
@@ -351,6 +370,7 @@ begin
 end;
 
 
+{ Update Arg10 and call EmulArea71View. }
 procedure SetTermEmul15(Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; Arg9: byte; Arg10: byte);
 
 begin
@@ -365,6 +385,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call StarArea34, SetTermEmul15. }
 procedure TermEmulUpdateTermEmul42(Arg10: byte);
 
 begin
@@ -479,10 +500,12 @@ begin
 end;
 
 
+{ Fill the buffer at EmulArea28. }
 procedure RunTermEmul10(Arg10: byte);
 var
-  Letter: TByteArray2;
+  Letter: TByteArray2;  { letter }
 
+  { Fill the buffer at EmulArea28. }
   procedure TermEmulClearBuffer;
 
   begin
@@ -656,6 +679,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10. }
 procedure TermEmulUpdateTermEmul43(Arg10: byte);
 
 begin
@@ -677,6 +701,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10. }
 procedure TermEmulUpdateTermEmul44(Arg10: byte);
 
 begin
@@ -696,6 +721,7 @@ begin
 end;
 
 
+{ Fill the buffer at EmulArea28. }
 procedure TermEmulClearBuffer2(Arg10: byte);
 
 begin
@@ -730,19 +756,20 @@ begin
 end;
 
 
+{ Dispatch on EmulArea62 and call move, SetSoundQ3. }
 procedure TermEmulCopyData;
 var
   Value2: longint;
-  Total: longint;
-  Total2: longint;
-  Total3: longint;
-  Total4: longint;
+  Total: longint;  { argument to val }
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
+  Total4: longint;  { total4 }
   Idx: integer;
   Idx2: integer;
   Idx3: integer;
-  Temp: shortint;
-  Temp2: shortint;
-  Temp3: TStr5;
+  Temp: shortint;  { argument to SetSoundQ3 }
+  Temp2: shortint;  { argument to SetSoundQ3 }
+  Temp3: TStr5;  { argument to val }
   Temp4: TFields absolute Temp3;
   Value3: byte absolute Temp3;
   Value4: byte absolute Idx2;
@@ -974,6 +1001,7 @@ begin
 end;
 
 
+{ Update EmulArea58, CnstArea112View and call TermEmulCopyData. }
 procedure TermEmulUpperChar(Arg10: char);
 
 begin
@@ -996,6 +1024,7 @@ begin
 end;
 
 
+{ Dispatch on EmulArea36 and call SetTermEmul13, SetTermEmul15. }
 procedure DispatchTermEmul2(Arg10: byte);
 
 begin
@@ -1039,10 +1068,11 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call SetTermEmul13, RunTermEmul8. }
 procedure TermEmulFormatNumber(Arg10: byte);
 var
   Idx4: TByteArray6;
-  Letter2: char;
+  Letter2: char;  { letter2 }
   Idx5: integer absolute Idx4;
   Value5: TStr2 absolute Idx4;
   Temp5: TFields23 absolute Idx4;
@@ -1356,6 +1386,7 @@ begin
 end;
 
 
+{ Fill the buffer at EmulArea28. }
 procedure TermEmulClearBuffer4;
 
 begin
@@ -1378,6 +1409,7 @@ begin
 end;
 
 
+{ Compute the result using ofs. }
 function GetTermEmul: boolean;
 
 begin
@@ -1386,6 +1418,7 @@ begin
 end;
 
 
+{ Call SetTermEmul13. }
 procedure RunTermEmul11(Arg9: byte; Arg10: byte);
 
 begin
@@ -1393,6 +1426,7 @@ begin
 end;
 
 
+{ Update Letter, FieldValue21, FieldValue22. }
 procedure TermEmulUpdateTermEmul45(Arg9: word; Arg10: word);
 var
   Letter: word;
@@ -1416,6 +1450,7 @@ begin
 end;
 
 
+{ Update EmulArea22, EmulArea21, Letter and call TermEmulClearBuffer4. }
 procedure ProcessTermEmul2(Arg9: word; Arg10: word);
 var
   Letter: word;
@@ -1454,6 +1489,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call ProcessTermEmul2, SetTermEmul9. }
 procedure DispatchTermEmul3(Arg10: byte);
 
 begin
@@ -1484,9 +1520,10 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call SetTermEmul13, SetTermEmul5. }
 procedure DispatchTermEmul4(Arg10: byte);
 var
-  Letter: word;
+  Letter: word;  { letter }
 
 begin
   if EmulArea78(Arg10)<>0 then begin
@@ -1737,8 +1774,10 @@ begin
 end;
 
 
+{ Dispatch on EmulArea43 and call EmulArea68, EmulArea68View. }
 procedure RunTermEmul12(Arg10: byte);
 
+  { Dispatch on EmulArea43 and call EmulArea68, EmulArea68View. }
   function GetTermEmul2(Arg16: char): TStr2;
 
   begin
@@ -1827,6 +1866,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call RunTermEmul10, DispatchTermEmul4. }
 procedure DispatchTermEmul5(Arg10: byte);
 
 begin
@@ -1870,6 +1910,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10 and call SetTermEmul4, RunTermEmul3. }
 procedure DispatchTermEmul6(Arg10: char);
 
 begin
@@ -2029,10 +2070,11 @@ begin
 end;
 
 
+{ Write "PAVT120: GetMem Failure.". }
 procedure TermEmulAllocBuffer(Arg10: char);
 var
   Value: char;
-  Letter: char;
+  Letter: char;  { letter }
   Value2: integer;
   Idx4: integer;
   Value7: byte absolute Value2;
@@ -2275,10 +2317,11 @@ begin
 end;
 
 
+{ Update CnstArea113View, EmulArea67, Letter and call PItems2. }
 procedure TermEmulFreeBuffer(Arg10: byte);
 var
   Value: byte;
-  Letter: char;
+  Letter: char;  { letter }
   Value6: byte;
   Value2: byte;
   Value8: byte;
@@ -2306,8 +2349,10 @@ begin
 end;
 
 
+{ Dispatch on EmulArea19 and call DispatchTermEmul7, RunTermEmul8. }
 procedure RunTermEmul13(Arg10: char);
 
+  { Dispatch on EmulArea19 and call DispatchTermEmul4, RunTermEmul8. }
   procedure DispatchTermEmul7(Arg16: TStr3);
   var
     Value9: byte;
@@ -2355,6 +2400,7 @@ begin
 end;
 
 
+{ Dispatch on EmulArea6 and call EmulArea67View, RunTermEmul12. }
 procedure DispatchTermEmul8(Arg10: byte);
 
 begin
@@ -2405,6 +2451,7 @@ begin
 end;
 
 
+{ Update EmulArea26, EmulArea10, EmulArea67. }
 procedure SetTermEmul9;
 
 begin
@@ -2415,6 +2462,7 @@ begin
 end;
 
 
+{ Update EmulArea8, EmulArea26, EmulArea25 and call SetTermEmul7. }
 procedure SetTermEmul10(Arg10: byte);
 
 begin
@@ -2431,6 +2479,7 @@ begin
 end;
 
 
+{ Update FieldValue31, FieldValue32 and call SetTermEmul7. }
 procedure SetTermEmul11(Arg10: byte);
 
 begin
@@ -2442,6 +2491,7 @@ begin
 end;
 
 
+{ Update FieldValue33, FieldValue34 and call SetTermEmul7. }
 procedure SetTermEmul12(Arg9: byte; Arg10: byte);
 
 begin

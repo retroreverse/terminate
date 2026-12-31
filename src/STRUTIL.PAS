@@ -58,6 +58,7 @@ function StrUtilGetStrUtil55(Arg2: longint; Arg4: word; Arg3: longint; Arg: word
 function StrUtilGetStrUtil56(Arg4: real; Arg: real): real;
 implementation
 
+{ Update Arg2. }
 procedure StrUtilCopyText(var Arg2: openstring; Arg3: string; Arg: byte);
 
 begin
@@ -65,6 +66,7 @@ begin
 end;
 
 
+{ Update Arg, Temp, ArgView2.f. }
 function StrUtilGetStrUtil42(Arg: string): string;
 var
   Temp: integer;
@@ -90,7 +92,7 @@ end;
 { Mark overflow with a question mark. }
 function NumberField(Number: longint; Width: byte): string;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: TStr20;
   Value: byte absolute Num;
 
@@ -106,7 +108,7 @@ end;
 { Convert the number to decimal without leading blanks. }
 function LongStr(Number: longint): string;
 var
-  Temp3: TStr11;
+  Temp3: TStr11;  { argument to str }
 
 begin
   str(Number, Temp3);
@@ -117,7 +119,7 @@ end;
 { Fill the field with leading zeroes. }
 function ZeroPad(Number: longint; Width: byte): string;
 var
-  Temp3: TStr11;
+  Temp3: TStr11;  { argument to str }
   Value2: byte absolute Temp3;
 
 begin
@@ -132,6 +134,7 @@ begin
 end;
 
 
+{ Compute the result using LongStr. }
 function FormatStrUtil(Arg: pointer): string;
 
 begin
@@ -143,11 +146,12 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function LeadingNumber(S: string): longint;
 var
-  Temp4: word;
-  Total: longint;
-  Temp5: real;
+  Temp4: word;  { argument to val }
+  Total: longint;  { argument to val }
+  Temp5: real;  { argument to val }
   ArgView: byte absolute S;
   Num2: word absolute Total;
   ArgView3: TByteArray256 absolute S;
@@ -180,6 +184,7 @@ begin
 end;
 
 
+{ Set the result to 0 or ArgView2.f. }
 function StrUtilGetStrUtil43(Arg: string): byte;
 var
   ArgView: byte absolute Arg;
@@ -194,10 +199,11 @@ begin
 end;
 
 
+{ Call insert and delete and compute the return value. }
 function StrUtilGetStrUtil44(Arg: string): real;
 var
   Num3: word;
-  Temp6: real;
+  Temp6: real;  { argument to val }
   ArgView: byte absolute Arg;
   ArgView2: TByteArray256 absolute Arg;
 
@@ -224,9 +230,10 @@ begin
 end;
 
 
+{ Set the result to Num. }
 function FormatReal(Arg4: longint; Arg5: word; Arg3: byte; Arg: byte): string;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: TStr20;
   ArgView4: real absolute Arg5;
   Value3: byte absolute Num;
@@ -240,6 +247,7 @@ begin
 end;
 
 
+{ Return S. }
 function CentreText(S: string; Centre: byte): string;
 var
   Value4: byte;
@@ -254,6 +262,7 @@ begin
 end;
 
 
+{ Return Arg3. }
 function GetStrUtil6(Arg3: string; Arg: byte): string;
 var
   ArgView5: byte absolute Arg3;
@@ -266,9 +275,10 @@ begin
 end;
 
 
+{ Return GetStrUtil6(Num, Arg). }
 function StrUtilCopyText3(Arg3: longint; Arg: byte): string;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: TStr20;
   Value: byte absolute Num;
 
@@ -296,6 +306,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function TrimChars(Arg5: string; Arg: TCharSet): string;
 var
   Value5: byte;
@@ -314,6 +325,7 @@ begin
 end;
 
 
+{ Return Arg4. }
 function ReplaceChars(Arg4: string; Arg3: TCharSet; Arg: byte): string;
 var
   Value5: byte;
@@ -330,6 +342,7 @@ begin
 end;
 
 
+{ Call insert and compute the return value. }
 function StrUtilGetStrUtil45(Arg2: string; Arg5: TCharSet; Arg: TStr1): string;
 var
   Value6: byte;
@@ -346,6 +359,7 @@ begin
 end;
 
 
+{ Set the result to false or true. }
 function GetStrUtil8(Arg5: TCharSet; Arg: string): boolean;
 var
   Value6: byte;
@@ -391,6 +405,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function StrUtilGetStrUtil46(Arg5: string; Arg: TCharSet): string;
 var
   ArgView4: byte absolute Arg5;
@@ -404,6 +419,7 @@ begin
 end;
 
 
+{ Return Arg5. }
 function StrUtilGetStrUtil47(Arg5: string; Arg: TCharSet): string;
 var
   ArgView4: byte absolute Arg5;
@@ -420,7 +436,7 @@ end;
 { Build a row of up to 132 characters. }
 function RepeatChar(Code: byte; Width: byte): string;
 var
-  Temp7: string;
+  Temp7: string;  { temp7 }
   Temp8: TFields2 absolute Temp7;
   Value7: byte absolute Temp7;
 
@@ -434,9 +450,10 @@ begin
 end;
 
 
+{ Copy data from ArgView11.f to Temp10.f. }
 function PadRight(S: string; Width: byte): string;
 var
-  Temp9: string;
+  Temp9: string;  { temp9 }
   ArgView5: byte absolute S;
   Value8: byte absolute Temp9;
   ArgView11: TFields2 absolute S;
@@ -457,9 +474,10 @@ begin
 end;
 
 
+{ Fill the buffer at Temp11.f. }
 function StrUtilCopyData(Arg3: string; Arg: byte): string;
 var
-  Temp9: string;
+  Temp9: string;  { temp9 }
   ArgView5: byte absolute Arg3;
   Value8: byte absolute Temp9;
   ArgView11: TFields2 absolute Arg3;
@@ -478,6 +496,7 @@ begin
 end;
 
 
+{ Return Arg3. }
 function StrUtilGetStrUtil48(Arg3: string; Arg: byte): string;
 var
   Value4: byte;
@@ -490,6 +509,7 @@ begin
 end;
 
 
+{ Return Arg3. }
 function StrUtilGetStrUtil49(Arg3: string; Arg: byte): string;
 var
   Value4: byte;
@@ -502,6 +522,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function StrUtilGetStrUtil50(Arg3: string; Arg: byte): string;
 var
   ArgView5: byte absolute Arg3;
@@ -516,6 +537,7 @@ begin
 end;
 
 
+{ Update Path. }
 function AddBackslash(Path: string): string;
 var
   ArgView: byte absolute Path;
@@ -546,10 +568,11 @@ begin
 end;
 
 
+{ Update Temp12, Idx, Temp13. }
 function GetStrUtil11(Arg: word): string;
 var
-  Temp2: TByteArray1;
-  Temp12: TStr16;
+  Temp2: TByteArray1;  { temp2 }
+  Temp12: TStr16;  { RepeatChar result }
   Idx: word;
   Num: word;
   Temp13: TByteArray17 absolute Temp12;
@@ -576,6 +599,7 @@ begin
 end;
 
 
+{ Set the result to 0 or ArgView2.f. }
 function StrUtilGetStrUtil51(Arg: string): byte;
 var
   ArgView: byte absolute Arg;
@@ -590,6 +614,7 @@ begin
 end;
 
 
+{ Test ArgView<>0 before continuing. }
 function OnOff(Enabled: boolean): string;
 var
   ArgView: byte absolute Enabled;
@@ -603,6 +628,7 @@ begin
 end;
 
 
+{ Test ArgView<>0 before continuing. }
 function YesNo(Enabled: boolean): string;
 var
   ArgView: byte absolute Enabled;
@@ -620,9 +646,9 @@ end;
 function WordAt(S: string; Which: byte): TStr80;
 var
   Value4: byte;
-  Temp: byte;
+  Temp: byte;  { argument to copy }
   Value9: TByteArray1;
-  Temp14: TStr80;
+  Temp14: TStr80;  { copy result }
   Value10: byte absolute Temp14;
   ArgView13: TByteArray256 absolute S;
   ArgView11: byte absolute S;
@@ -647,10 +673,11 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function SkipWord(S: string; Which: byte): string;
 var
   Value4: byte;
-  Temp: byte;
+  Temp: byte;  { temp }
   Value9: byte;
   ArgView5: TByteArray256 absolute S;
   ArgView13: byte absolute S;
@@ -675,9 +702,10 @@ begin
 end;
 
 
+{ Update Arg3, Temp, Arg. }
 function StrUtilGetStrUtil52(Arg3: string; Arg: byte): string;
 var
-  Temp: word;
+  Temp: word;  { temp }
   ArgView5: byte absolute Arg3;
   ArgView13: TByteArray256 absolute Arg3;
   Value11: byte absolute Temp;
@@ -703,9 +731,10 @@ begin
 end;
 
 
+{ Update Temp, Arg. }
 function StrUtilCopyText5(Arg3: string; Arg: byte): string;
 var
-  Temp: word;
+  Temp: word;  { temp }
   ArgView5: byte absolute Arg3;
   ArgView13: TByteArray256 absolute Arg3;
   Value11: byte absolute Temp;
@@ -730,6 +759,7 @@ begin
 end;
 
 
+{ Return TrimRight(copy(Arg3, Arg, 255)). }
 function StrUtilCopyText6(Arg3: string; Arg: integer): string;
 var
   ArgView5: TByteArray256 absolute Arg3;
@@ -743,10 +773,11 @@ begin
 end;
 
 
+{ Update Temp15. }
 function GetStrUtil12(Arg5: string; Arg: string): byte;
 var
   Value12: byte;
-  Temp15: byte;
+  Temp15: byte;  { temp15 }
   Value13: byte;
   ArgView: byte absolute Arg;
   ArgView6: byte absolute Arg5;
@@ -772,6 +803,7 @@ begin
 end;
 
 
+{ Return Arg5. }
 function GetStrUtil13(Arg5: string; Arg: pointer): string;
 var
   Value4: byte;
@@ -788,12 +820,13 @@ begin
 end;
 
 
+{ Allocate storage for Temp16. }
 function StrUtilGetStrUtil53(Arg6: string; Arg2: real; Arg3: real; Arg: byte): string;
 var
-  Temp16: pointer;
+  Temp16: pointer;  { argument to getmem }
   Value14: byte;
-  Temp4: TByteArray1;
-  Temp17: string;
+  Temp4: TByteArray1;  { temp4 }
+  Temp17: string;  { PString result }
   Num4: word;
   Temp18: TByteArray256 absolute Temp17;
   ArgView16: byte absolute Arg6;
@@ -835,9 +868,10 @@ begin
 end;
 
 
+{ Update Arg2, Temp16, StarArea10. }
 function GetStrUtil14(Arg2: string; Arg5: longint; Arg: longint): string;
 var
-  Temp16: longint;
+  Temp16: longint;  { temp16 }
   Value14: byte;
   ArgView9: byte absolute Arg2;
   ArgView10: TByteArray256 absolute Arg2;
@@ -861,13 +895,14 @@ begin
 end;
 
 
+{ Update Temp, Temp15 and call delete. }
 function ExpandEnv(S: string): string;
 var
   Value4: byte;
-  Temp: byte;
+  Temp: byte;  { temp }
   Value9: byte;
-  Temp16: TByteArray1;
-  Temp15: string;
+  Temp16: TByteArray1;  { temp16 }
+  Temp15: string;  { GetEnv result }
   ArgView: byte absolute S;
   ArgView2: TByteArray256 absolute S;
   Value15: byte absolute Temp15;
@@ -901,11 +936,12 @@ begin
 end;
 
 
+{ Return copy(Temp19, 1, 256). }
 function StrUtilCopyText7(Arg: string): string;
 var
   Value4: byte;
-  Temp: TByteArray1;
-  Temp19: string;
+  Temp: TByteArray1;  { temp }
+  Temp19: string;  { argument to copy }
   Value16: byte absolute Temp19;
   ArgView2: byte absolute Arg;
   ArgView3: TCharArray256 absolute Arg;
@@ -926,11 +962,12 @@ begin
 end;
 
 
+{ Update Temp19. }
 function GetStrUtil15(Arg: string): string;
 var
   Value4: byte;
-  Temp: TByteArray1;
-  Temp19: string;
+  Temp: TByteArray1;  { temp }
+  Temp19: string;  { temp19 }
   Value16: byte absolute Temp19;
   ArgView2: byte absolute Arg;
   ArgView3: TCharArray256 absolute Arg;
@@ -954,6 +991,7 @@ begin
 end;
 
 
+{ Combine the two state words with shifts and multiplication. }
 function RunStrUtil(Arg: word): word; assembler;
 
   asm
@@ -989,6 +1027,7 @@ function RunStrUtil(Arg: word): word; assembler;
   end;
 
 
+{ Update Arg5, Arg and call insert. }
 function RunStrUtil2(Arg5: string; Arg: string): boolean;
 var
   Value12: byte;
@@ -999,10 +1038,11 @@ var
   ArgView17: TByteArray256 absolute Arg5;
   ArgView18: TByteArray256 absolute Arg;
 
+  { Update Temp21, Arg7, RunStrUtil2 and call StrUtilCopyText. }
   procedure PadStrUtil(var Arg7: openstring);
   var
-    Temp20: TStr9;
-    Temp21: TStr3;
+    Temp20: TStr9;  { argument to pos }
+    Temp21: TStr3;  { argument to StrUtilCopyText }
     Temp22: TStr8 absolute Temp20;
 
   begin
@@ -1061,10 +1101,11 @@ begin
 end;
 
 
+{ Update Temp12, Idx, Temp13 and call delete. }
 function StrUtilDeleteText4(Arg: longint): string;
 var
-  Temp2: TByteArray1;
-  Temp12: TStr16;
+  Temp2: TByteArray1;  { temp2 }
+  Temp12: TStr16;  { NumberField result }
   Idx: word;
   Num: word;
   Num5: word;
@@ -1097,9 +1138,10 @@ begin
 end;
 
 
+{ Copy data from Arg2 to Total2. }
 procedure StrUtilCopyData2(Arg2: longint; var Arg5; var Arg);
 var
-  Total2: longint;
+  Total2: longint;  { argument to move }
 
 begin
   move(Arg2, Total2, 4);                                              { Copy the data to the destination. }
@@ -1108,6 +1150,7 @@ begin
 end;
 
 
+{ Return byte(Arg and 240) shr 4*10+byte(Arg and 15). }
 function GetStrUtil16(Arg: byte): byte;
 
 begin
@@ -1115,6 +1158,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function StrUtilGetStrUtil54(Arg5: string; Arg: string): string;
 var
   Value17: byte;
@@ -1131,10 +1175,11 @@ begin
 end;
 
 
+{ Update Temp12, Temp3, Idx. }
 function StrUtilGetStrUtil55(Arg2: longint; Arg4: word; Arg3: longint; Arg: word): real;
 var
-  Temp3: real;
-  Temp12: real;
+  Temp3: real;  { copied from 1.0 }
+  Temp12: real;  { copied from 1.0 }
   Idx: integer;
   ArgView: real absolute Arg;
   ArgView8: real absolute Arg4;
@@ -1176,6 +1221,7 @@ begin
 end;
 
 
+{ Return Arg-trunc(Arg/Arg4)*Arg4. }
 function StrUtilGetStrUtil56(Arg4: real; Arg: real): real;
 
 begin

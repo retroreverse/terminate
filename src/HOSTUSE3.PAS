@@ -4,7 +4,7 @@ unit HostUse3;
 interface
 uses Imports;
 type
-  TObjectView = object x: array[0..304] of byte;
+  TObjectView = object x: array[0..304] of byte;  { raw bytes of TObjectView }
     constructor InitHostUser(Arg4: TStr79);
   end;
   PObjectView = ^TObjectView;
@@ -12,18 +12,22 @@ function HostUserGetHostUser(Arg2: byte; var Arg): TStr50;
 procedure HostUserUpdateHostUser(Arg2: byte; var Arg);
 function HostUserGetKeyboard(Arg: byte): TStr50;
 implementation
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitHostUser(Arg4: TStr79);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 function HostUserGetHostUser(Arg2: byte; var Arg): TStr50;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure HostUserUpdateHostUser(Arg2: byte; var Arg);
 begin end;
 
+{ Write "Keyboard locked". }
 function HostUserGetKeyboard(Arg: byte): TStr50;
 var
-  Addr: pointer;
-  Temp: TByteArray1;
-  Temp2: TStr8;
+  Addr: pointer;  { new result }
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr8;  { ShowDialogsPassword result }
 
 begin
   if UserArea62<>0 then begin

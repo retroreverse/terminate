@@ -3,17 +3,18 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..3] of byte; f: pointer end;
-  TFields2 = record Filler: array[0..1] of byte; f: word end;
-  TFields3 = record Filler: array[0..9] of byte; f: word end;
+  TFields = record Filler: array[0..3] of byte; f: pointer end;  { view starts at +0x04, TFields member f }
+  TFields2 = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields2 member f }
+  TFields3 = record Filler: array[0..9] of byte; f: word end;  { view starts at +0x0A, TFields3 member f }
   TByteArray2 = array[0..1] of byte;
   PByteArray2 = ^TByteArray2;
   TByteArray256 = array[0..255] of byte;
   PByte = ^byte;
-  TFields4 = record Filler: array[0..7] of byte; f: word end;
+  TFields4 = record Filler: array[0..7] of byte; f: word end;  { view starts at +0x08, TFields4 member f }
   TItems = array[1..2] of byte;
 function GetSmalHel3(var Arg; Arg2: word): boolean;
 implementation
+{ Link stub for GetSmalHel3; the defining unit supplies the code. }
 function GetSmalHel3(var Arg; Arg2: word): boolean;
 begin end;
 end.

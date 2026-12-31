@@ -12,6 +12,7 @@ procedure FidoMailSetFile(var Arg6);
 procedure FidoMailClearError(var Arg6);
 implementation
 
+{ Call RunExternalProgram and WinPickUpdateWinPick20. }
 procedure FidoMailUpdateFidoMail12;
 
 begin
@@ -20,9 +21,10 @@ begin
 end;
 
 
+{ Call StartClock and WaitTicks. }
 procedure FidoMailUpdateFidoMail13(Arg6: byte);
 var
-  Temp: TByteArray24;
+  Temp: TByteArray24;  { temp }
   Num: word;
   Temp2: TFields absolute Temp;
   Temp3: TFields2 absolute Temp;
@@ -51,42 +53,44 @@ begin
 end;
 
 
+{ Write a block to ImpoArea12. }
 procedure FidoMailUpdateFidoMail14(var Arg7; Arg3: byte; Arg4: byte; Arg6: TStr24);
 var
   Value: byte;
-  Temp4: TByteArray7;
+  Temp4: TByteArray7;  { temp4 }
   Num2: word;
   Num3: word;
   Num4: word;
   Num5: word;
   Value2: byte;
-  Temp5: byte;
+  Temp5: byte;  { temp5 }
   Num6: word;
-  Temp6: TByteArray2;
+  Temp6: TByteArray2;  { temp6 }
   Num7: word;
   Num8: word;
-  Temp7: TByteArray8;
+  Temp7: TByteArray8;  { temp7 }
   Value3: byte;
-  Addr: byte;
-  Temp8: TByteArray2;
+  Addr: byte;  { addr }
+  Temp8: TByteArray2;  { temp8 }
   Num9: word;
   Num10: word;
-  Temp9: TByteArray16;
+  Temp9: TByteArray16;  { temp9 }
   Num11: word;
-  Temp10: TByteArray1;
-  Temp11: TStr12;
-  Temp12: TByteArray14;
-  Total: longint;
-  Temp13: TByteArray26;
-  Temp14: TByteArray256;
-  Temp15: TStr79;
+  Temp10: TByteArray1;  { temp10 }
+  Temp11: TStr12;  { temp11 }
+  Temp12: TByteArray14;  { temp12 }
+  Total: longint;  { total }
+  Temp13: TByteArray26;  { temp13 }
+  Temp14: TByteArray256;  { temp14 }
+  Temp15: TStr79;  { temp15 }
   Temp16: text absolute Temp14;
 
+  { Call FindFirst and SetNextFileFunc and compute the return value. }
   function GetFidoMail(Arg19: TStr79): boolean;
   var
-    Temp17: TByteArray14;
-    Addr2: pointer;
-    Temp18: TByteArray26;
+    Temp17: TByteArray14;  { temp17 }
+    Addr2: pointer;  { addr2 }
+    Temp18: TByteArray26;  { argument to FindFirst }
 
   begin
     GetFidoMail := false;
@@ -104,16 +108,17 @@ var
   end;
 
 
+  { Write a block to ImpoArea12. }
   function FidoMailSetClose3: longint;
   var
     Idx: TByteArray2;
-    Temp19: TByteArray2;
+    Temp19: TByteArray2;  { argument to GetTime }
     Value4: TByteArray2;
     Value5: TByteArray2;
-    Temp20: TByteArray2;
+    Temp20: TByteArray2;  { argument to GetDate }
     Num12: TByteArray2;
-    Temp21: TByteArray2;
-    Total2: longint;
+    Temp21: TByteArray2;  { argument to GetTime }
+    Total2: longint;  { argument to PackTime }
 
   begin
     GetDate(Num12, Temp20, Value5, Value4);                           { Read the system date. }
@@ -431,6 +436,7 @@ begin
 end;
 
 
+{ Call StartClock and TermEngGetTermEng11 and compute the return value. }
 function FidoMailGetFidoMail(Arg3: word; Arg4: word; Arg5: word; Arg6: word): byte;
 var
   Num13: TByteArray3;
@@ -449,23 +455,25 @@ begin
 end;
 
 
+{ Allocate storage for NodeArea9. }
 procedure FidoMailUpdateFidoMail18(Arg3: byte; Arg5: string; Arg6: integer);
 var
   Value6: byte;
   Value7: byte;
-  Total3: longint;
-  Flag: boolean;
-  Flag2: boolean;
-  Flag3: boolean;
+  Total3: longint;  { total3 }
+  Flag: boolean;  { boolean for FidoMailUpdateFidoMail18 }
+  Flag2: boolean;  { boolean for FidoMailUpdateFidoMail18 }
+  Flag3: boolean;  { boolean for FidoMailUpdateFidoMail18 }
   Value8: byte;
   Value9: byte;
-  Temp22: TStr26;
+  Temp22: TStr26;  { temp22 }
   Value10: byte;
   Value11: byte;
-  Letter: char;
+  Letter: char;  { letter }
   Value12: byte absolute Temp22;
   ArgView: byte absolute Arg5;
 
+  { Update UserArea76 and call UpdateOpCrt9. }
   procedure FidoMailUpdateFidoMail15; near;
 
   begin
@@ -475,16 +483,17 @@ var
   end;
 
 
+  { Associate a path with ImpoArea12. }
   function FidoMailAllocBufferDevice(Arg20: TStr80; Arg21: TStr80; Arg22: TStr30; Arg23: byte; Arg24: byte; Arg25: byte;
   Arg26: longint; Arg19:
     TStr80; Arg27: char): boolean; near;
   var
     Num14: word;
-    Letter2: char;
-    Flag4: boolean;
+    Letter2: char;  { letter2 }
+    Flag4: boolean;  { boolean for FidoMailAllocBufferDevice }
     Value13: byte;
-    Letter3: char;
-    Total4: longint;
+    Letter3: char;  { argument to TermEngUpdateTermEng30 }
+    Total4: longint;  { argument to EmsiLinkGetEmsiLink3 }
     Num15: word;
     Num16: word;
     ArgView2: byte absolute Arg19;
@@ -861,28 +870,29 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure FidoMailClearReset; near;
   var
-    Temp23: byte;
+    Temp23: byte;  { temp23 }
     Num17: byte;
     Value14: boolean;
     Value15: TByteArray1;
     Idx: word;
-    Temp19: word;
+    Temp19: word;  { argument to TermKeysGetTermKeys26 }
     Value16: byte;
-    Temp24: TByteArray401;
+    Temp24: TByteArray401;  { argument to fillchar }
     Num18: word;
-    Temp25: TByteArray6;
-    Temp26: TByteArray8;
-    Temp27: TByteArray1;
-    Temp28: TStr40;
+    Temp25: TByteArray6;  { argument to fillchar }
+    Temp26: TByteArray8;  { temp26 }
+    Temp27: TByteArray1;  { temp27 }
+    Temp28: TStr40;  { argument to readln }
     Value17: byte;
-    Temp29: TByteArray501;
-    Temp30: TByteArray1;
-    Temp31: TByteArray23;
-    Total5: longint;
+    Temp29: TByteArray501;  { argument to fillchar }
+    Temp30: TByteArray1;  { temp30 }
+    Temp31: TByteArray23;  { temp31 }
+    Total5: longint;  { argument to FidoMailAllocBufferDevice }
     Value18: byte;
-    Temp32: TStr26;
+    Temp32: TStr26;  { argument to FidoMailAllocBufferDevice }
     Temp33: TItems10 absolute Temp25;
     Temp34: TFields22 absolute Temp31;
     Temp35: TFields24 absolute Temp31;
@@ -1051,12 +1061,13 @@ var
   end;
 
 
+  { Update NodeArea18Value, FidoArea46View, FidoArea48 and call FidoMailAllocBufferDevice. }
   procedure FidoMailUpdateNumber; near;
   var
     Value15: longint;
     Value19: byte;
     Idx: byte;
-    Temp42: TStr25;
+    Temp42: TStr25;  { argument to FidoMailAllocBufferDevice }
 
   begin
     NodeArea18Value := 0;
@@ -1078,22 +1089,23 @@ var
   end;
 
 
+  { Write "- Files from" and other text. }
   procedure FidoMailFindFileFiles; near;
   var
-    Temp43: TStr61;
-    Temp44: TStr25;
-    Temp45: TStr25;
-    Temp46: TByteArray256;
-    Temp47: TByteArray512;
-    Temp48: TByteArray1;
-    Temp49: TStr30;
+    Temp43: TStr61;  { argument to FidoMailAllocBufferDevice }
+    Temp44: TStr25;  { argument to FidoMailAllocBufferDevice }
+    Temp45: TStr25;  { argument to ClearTermKeys }
+    Temp46: TByteArray256;  { temp46 }
+    Temp47: TByteArray512;  { argument to settextbuf }
+    Temp48: TByteArray1;  { temp48 }
+    Temp49: TStr30;  { VideHelpGetVideHelp2 result }
     Value20: byte;
     Value21: byte;
     Value22: byte;
-    Temp50: TByteArray1;
-    Temp51: TStr1;
-    Temp52: TByteArray6;
-    Temp53: TStr25;
+    Temp50: TByteArray1;  { temp50 }
+    Temp51: TStr1;  { argument to writeln }
+    Temp52: TByteArray6;  { temp52 }
+    Temp53: TStr25;  { argument to FidoMailAllocBufferDevice }
     Value23: byte absolute Temp45;
     Value24: byte absolute Temp43;
     Value25: byte absolute Temp44;
@@ -1101,7 +1113,7 @@ var
     Temp55: TFields26 absolute Temp52;
     Value26: byte absolute Temp52;
     Value27: byte absolute Temp51;
-    Temp56: text absolute Temp46;
+    Temp56: text absolute Temp46;  { file used by FidoMailFindFileFiles }
 
   begin
     Value23 := 0;
@@ -1266,12 +1278,13 @@ var
   end;
 
 
+  { Update FidoArea18, UserArea12, CallArea4 and call ClearTermKeys. }
   procedure FidoMailFindFileAddress; near;
   var
-    Temp43: TStr61;
-    Temp44: TStr25;
-    Temp45: TStr25;
-    Temp57: TByteArray6;
+    Temp43: TStr61;  { argument to FidoMailAllocBufferDevice }
+    Temp44: TStr25;  { argument to FidoMailAllocBufferDevice }
+    Temp45: TStr25;  { argument to ClearTermKeys }
+    Temp57: TByteArray6;  { temp57 }
     Num19: TStr25;
     Value23: byte absolute Temp45;
     Value24: byte absolute Temp43;
@@ -1340,6 +1353,7 @@ var
   end;
 
 
+  { Dispatch on ProtArea2 and call OpenWindow, WriteAt. }
   procedure FidoMailUpdateFidoMail16; near;
   var
     Num17: word;
@@ -1347,17 +1361,19 @@ var
     Value15: byte;
     Idx: integer;
     Value29: byte;
-    Temp19: TByteArray1;
-    Temp60: TByteArray26;
+    Temp19: TByteArray1;  { temp19 }
+    Temp60: TByteArray26;  { temp60 }
 
+    { Associate a path with PbFiArea18. }
     procedure FidoMailFindFileDirectory(Arg28: byte); near;
     var
       Num20: word;
-      Temp61: word;
+      Temp61: word;  { temp61 }
       Num21: word;
       Num22: word;
       Num23: word;
 
+      { Associate a path with PbFiArea18. }
       procedure FidoMailSetDirectory2; near;
 
       begin
@@ -1469,9 +1485,10 @@ var
     end;
 
 
+    { Dispatch on ProtArea2 and call ModemEdUpdateDial3, WriteColourAt. }
     procedure ShowFidoMailFiles; near;
     var
-      Temp61: TByteArray4;
+      Temp61: TByteArray4;  { temp61 }
 
     begin
       ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
@@ -1588,15 +1605,16 @@ var
   end;
 
 
+  { Write "Where do you want the message routed to". }
   procedure FidoMailReadBlockMessage; near;
   var
-    Temp62: TByteArray128;
-    Addr3: pointer;
-    Temp63: TByteArray2;
-    Temp64: TByteArray2;
+    Temp62: TByteArray128;  { temp62 }
+    Addr3: pointer;  { argument to getmem }
+    Temp63: TByteArray2;  { argument to GetDate }
+    Temp64: TByteArray2;  { argument to GetTime }
     Num24: word;
     Num25: word;
-    Temp65: TByteArray4;
+    Temp65: TByteArray4;  { temp65 }
     Num19: word;
     Num26: word;
     Num27: word;
@@ -1605,10 +1623,10 @@ var
     Value30: byte;
     Value31: byte;
     Num30: word;
-    Temp66: TByteArray2;
+    Temp66: TByteArray2;  { temp66 }
     Num31: word;
     Num32: word;
-    Temp67: TByteArray8;
+    Temp67: TByteArray8;  { argument to move }
     Value32: byte;
     Value33: byte;
     Num33: word;
@@ -1623,27 +1641,27 @@ var
     Num42: word;
     Num43: word;
     Num44: word;
-    Temp68: TByteArray20;
-    Temp69: TByteArray2;
+    Temp68: TByteArray20;  { argument to move }
+    Temp69: TByteArray2;  { temp69 }
     Num45: word;
     Num46: word;
     Num47: word;
     Num48: word;
     Num49: word;
     Num50: word;
-    Temp70: string;
-    Temp71: TStr5;
+    Temp70: string;  { ZeroPad result }
+    Temp71: TStr5;  { copy result }
     Num51: word;
-    Temp72: TByteArray6;
-    Temp73: TByteArray60;
+    Temp72: TByteArray6;  { temp72 }
+    Temp73: TByteArray60;  { temp73 }
     Value34: byte;
     Value35: byte;
-    Temp74: TByteArray4;
-    Flag5: boolean;
+    Temp74: TByteArray4;  { temp74 }
+    Flag5: boolean;  { NodeListGetNodeList9 result }
     Value36: byte;
     Value37: byte;
-    Temp75: TStr26;
-    Temp76: TFields39 absolute Temp62;
+    Temp75: TStr26;  { argument to FidoMailAllocBufferDevice }
+    Temp76: TFields39 absolute Temp62;  { file used by FidoMailReadBlockMessage }
     Temp77: TByteArray8 absolute Temp72;
     Temp78: TFields26 absolute Temp70;
     Value38: byte absolute Temp70;
@@ -1844,10 +1862,11 @@ var
   end;
 
 
+  { Call WriteColourAt and WriteAt. }
   procedure FidoMailUpdateFidoMail17; near;
   var
-    Temp23: TByteArray1;
-    Temp80: TStr80;
+    Temp23: TByteArray1;  { temp23 }
+    Temp80: TStr80;  { TermKeysGetTermKeys9 result }
     Value39: byte absolute Temp80;
 
   begin
@@ -1858,15 +1877,16 @@ var
   end;
 
 
+  { Update CallArea4, Temp81, FidoArea38 and call TermKeysUpdateTermKeys18. }
   procedure DrawFidoMailDial(Arg27: byte); near;
   var
-    Temp19: TByteArray8;
+    Temp19: TByteArray8;  { temp19 }
     Value16: byte;
     Value4: byte;
     Value40: byte;
     Value5: byte;
     Value41: byte;
-    Temp20: TByteArray1;
+    Temp20: TByteArray1;  { temp20 }
     Num12: word;
     Value42: byte;
     Temp81: TItems11 absolute Value16;
@@ -1944,6 +1964,7 @@ var
   end;
 
 
+  { Update FidoArea18, CallArea4, Arg6 and call TermKeysUpdateTermKeys19. }
   procedure ShowFidoMailDial; near;
 
   begin
@@ -2043,6 +2064,7 @@ var
   end;
 
 
+  { Allocate storage for NodeArea9. }
   procedure FidoMailUpdateMail; near;
 
   begin
@@ -2353,28 +2375,29 @@ begin
 end;
 
 
+{ Associate a path with Temp94. }
 procedure FidoMailSetFile(var Arg6);
 var
-  Temp82: TStr13;
-  Temp5: TByteArray30;
-  Temp83: TStr13;
-  Addr: pointer;
-  Temp84: TByteArray26;
-  Temp85: TByteArray256;
-  Temp86: TByteArray256;
-  Temp87: TByteArray256;
-  Temp88: TStr79;
-  Temp89: TStr79;
-  Temp90: TByteArray1;
-  Temp91: TStr24;
-  Temp92: TByteArray1;
-  Temp93: TStr24;
+  Temp82: TStr13;  { argument to assign }
+  Temp5: TByteArray30;  { argument to FindFirst }
+  Temp83: TStr13;  { argument to EmsiLinkWriteLine }
+  Addr: pointer;  { addr }
+  Temp84: TByteArray26;  { argument to FindNext }
+  Temp85: TByteArray256;  { temp85 }
+  Temp86: TByteArray256;  { temp86 }
+  Temp87: TByteArray256;  { temp87 }
+  Temp88: TStr79;  { ApmiApmoGetApmiApmo6 result }
+  Temp89: TStr79;  { UpdateApmiApmo4 result }
+  Temp90: TByteArray1;  { temp90 }
+  Temp91: TStr24;  { UpdateApmiApmo4 result }
+  Temp92: TByteArray1;  { temp92 }
+  Temp93: TStr24;  { UpdateApmiApmo4 result }
   Value43: byte;
   Value44: byte absolute Temp82;
-  Temp94: text absolute Temp86;
+  Temp94: text absolute Temp86;  { file used by FidoMailSetFile }
   Temp95: TFields39 absolute Temp86;
-  Temp96: text absolute Temp87;
-  Temp97: text absolute Temp85;
+  Temp96: text absolute Temp87;  { file used by FidoMailSetFile }
+  Temp97: text absolute Temp85;  { file used by FidoMailSetFile }
   Value45: byte absolute Temp88;
   Value46: byte absolute Temp93;
   Temp98: TFields26 absolute Temp93;
@@ -2519,15 +2542,16 @@ begin
 end;
 
 
+{ Associate a path with Temp106. }
 procedure FidoMailClearError(var Arg6);
 var
   Value49: byte;
-  Temp102: TByteArray1;
+  Temp102: TByteArray1;  { temp102 }
   Num13: word;
-  Temp103: TByteArray26;
-  Temp104: TByteArray256;
+  Temp103: TByteArray26;  { argument to ClearError }
+  Temp104: TByteArray256;  { temp104 }
   Temp105: TStr25 absolute Temp103;
-  Temp106: text absolute Temp104;
+  Temp106: text absolute Temp104;  { file used by FidoMailClearError }
   Temp107: TFields39 absolute Temp104;
 
 begin

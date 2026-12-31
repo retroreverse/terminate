@@ -11,8 +11,10 @@ procedure OpCrtUpdateOpCrt33;
 procedure ExitOpCrt;
 procedure OpCrtOpenReset4;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure OpCrtUpdateOpCrt34(var Arg);
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure OpCrtUpdateOpCrt35; near;
 begin end;
 function GetAdapterType: byte; near; forward;
@@ -20,6 +22,7 @@ procedure OpCrtUpdateOpCrt32; near; forward;
 procedure FlushScreen; near; forward;
 procedure SetOpCrt; near; forward;
 
+{ Transfer control to near in assembly. }
 function CheckMono: boolean;
 
 begin
@@ -49,6 +52,7 @@ begin
 end;
 
 
+{ Set the result to 0 or 1. }
 function GetAdapterType: byte;
 
 begin
@@ -76,6 +80,7 @@ begin
 end;
 
 
+{ Write to the hardware I/O port from assembly. }
 procedure SetMonoCursor(Arg: byte); assembler;
 
   asm
@@ -93,6 +98,7 @@ procedure SetMonoCursor(Arg: byte); assembler;
   end;
 
 
+{ Update OpCrArea39 and call move. }
 procedure OpCrtUpdateOpCrt32;
 
 begin
@@ -102,6 +108,7 @@ begin
 end;
 
 
+{ Write "CRT/OPCRT conflict". }
 procedure FlushScreen;
 
 begin
@@ -112,6 +119,7 @@ begin
 end;
 
 
+{ Compute the result using PByte. }
 function ExtendedKeyboard: boolean;
 
 begin
@@ -119,12 +127,13 @@ begin
 end;
 
 
+{ Associate a path with Temp3. }
 procedure SetOpCrt;
 var
-  Temp: TByteArray236;
+  Temp: TByteArray236;  { temp }
   Num: word;
-  Temp2: TByteArray18;
-  Temp3: text absolute Temp2;
+  Temp2: TByteArray18;  { temp2 }
+  Temp3: text absolute Temp2;  { file used by SetOpCrt }
 
 begin
   assign(Temp3, '');                                                  { Associate the file with its DOS name. }
@@ -135,6 +144,7 @@ begin
 end;
 
 
+{ Update ExitAddress and call SetCBreak. }
 procedure OpCrtUpdateOpCrt33;
 
 begin
@@ -143,6 +153,7 @@ begin
 end;
 
 
+{ Call halt. }
 procedure ExitOpCrt;
 
 begin
@@ -150,6 +161,7 @@ begin
 end;
 
 
+{ Update DirectVideo, CheckSnow, OpCrArea38 and call OpCrtUpdateOpCrt32. }
 procedure OpCrtOpenReset4;
 
 begin

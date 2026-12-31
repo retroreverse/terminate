@@ -22,10 +22,11 @@ procedure HostMessSetReset;
 procedure HostMessUpdateProtocol2;
 implementation
 
+{ Update Temp2. }
 function GetAnswer(Arg4: byte; Arg: byte; Arg2: byte): TStr40;
 var
-  Temp: TByteArray1;
-  Temp2: TStr50;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr50;  { temp2 }
 
 begin
   if Arg4<>0 then begin
@@ -47,6 +48,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19 and PFields. }
 procedure HostMessUpdateMenu;
 
 begin
@@ -60,12 +62,13 @@ begin
 end;
 
 
+{ Call HostMailUpdateHostMail2 and FindFirst. }
 procedure UpdateDirectory(Arg2: TStr79);
 var
-  Temp3: TStr13;
-  Temp4: TByteArray8;
+  Temp3: TStr13;  { argument to UpdateDirectory }
+  Temp4: TByteArray8;  { temp4 }
   Value: byte;
-  Temp5: TByteArray21;
+  Temp5: TByteArray21;  { argument to FindFirst }
 
 begin
   inc(CallArea4);
@@ -106,6 +109,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue and call UpdateOpCrt9, UpdateOpCrt5. }
 procedure HostMessWriteWrite(Arg2: string);
 
 begin
@@ -150,6 +154,7 @@ begin
 end;
 
 
+{ Call WriteColourAt. }
 procedure UpdateHostMess(Arg2: string);
 
 begin
@@ -158,9 +163,10 @@ begin
 end;
 
 
+{ Call WaitTicks and StartClock and compute the return value. }
 function GetHostMess(Arg2: byte): boolean;
 var
-  Letter: byte;
+  Letter: byte;  { letter }
   Value2: byte;
 
 begin
@@ -233,16 +239,17 @@ begin
 end;
 
 
+{ Write "BAUD-R,". }
 procedure HostMessWriteWrite2;
 var
-  Temp6: TByteArray256;
-  Temp7: TByteArray256;
+  Temp6: TByteArray256;  { temp6 }
+  Temp7: TByteArray256;  { temp7 }
   Num: word;
-  Total: word;
+  Total: word;  { argument to ZeroPad }
   Num2: word;
-  Temp8: TByteArray4;
-  Temp9: text absolute Temp7;
-  Temp10: text absolute Temp6;
+  Temp8: TByteArray4;  { temp8 }
+  Temp9: text absolute Temp7;  { file used by HostMessWriteWrite2 }
+  Temp10: text absolute Temp6;  { file used by HostMessWriteWrite2 }
   Temp11: TFields21 absolute Temp7;
   Temp12: TFields21 absolute Temp6;
 
@@ -401,20 +408,21 @@ begin
 end;
 
 
+{ Associate a path with Temp9. }
 procedure HostMessSetClose(Arg2: string);
 var
-  Temp7: TByteArray256;
-  Temp13: TByteArray256;
-  Temp14: string;
+  Temp7: TByteArray256;  { temp7 }
+  Temp13: TByteArray256;  { temp13 }
+  Temp14: string;  { argument to readln }
   Value3: boolean;
-  Temp15: TByteArray1;
-  Temp16: TStr79;
-  Temp17: TByteArray128;
+  Temp15: TByteArray1;  { temp15 }
+  Temp16: TStr79;  { TrimChars result }
+  Temp17: TByteArray128;  { temp17 }
   Temp9: text absolute Temp7;
-  Temp18: text absolute Temp13;
+  Temp18: text absolute Temp13;  { file used by HostMessSetClose }
   Value4: byte absolute Temp16;
   Temp19: TFields22 absolute Temp14;
-  Temp20: TFields21 absolute Temp17;
+  Temp20: TFields21 absolute Temp17;  { file used by HostMessSetClose }
   Temp21: TFields21 absolute Temp7;
   Temp22: TFields21 absolute Temp13;
 
@@ -522,17 +530,19 @@ begin
 end;
 
 
+{ Update Total3, XferArea2, Total and call ApAbsPclSetStatus2. }
 procedure HostMessUpdateHostMess(Arg4: string; Arg2: string);
 var
-  Total: longint;
+  Total: longint;  { total }
   Num2: word;
-  Temp23: TStr13;
-  Total2: longint;
-  Temp24: TByteArray26;
-  Total3: longint;
+  Temp23: TStr13;  { temp23 }
+  Total2: longint;  { total2 }
+  Temp24: TByteArray26;  { temp24 }
+  Total3: longint;  { total3 }
   ArgView: byte absolute Arg2;
   Value5: byte absolute Num2;
 
+  { Update Total3, XferArea2, Total and call HostMailUpdateHostMail2. }
   procedure HostMessUpdateProtocol(Arg12: TStr79; Arg13: TStr79; Arg14: longint);
 
   begin
@@ -705,10 +715,11 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure SetHostMess;
 var
-  Letter: word;
-  Temp25: TStr5;
+  Letter: word;  { HostMailWriteWrite result }
+  Temp25: TStr5;  { argument to HostMailGetHostMail3 }
   Value6: byte absolute Temp25;
   Value7: byte absolute Letter;
 
@@ -751,14 +762,15 @@ begin
 end;
 
 
+{ Associate a path with Temp28. }
 procedure SetMenu(Arg3: byte; Arg: TStr12; Arg2: byte);
 var
   Num3: word;
-  Temp26: TByteArray256;
-  Letter2: char;
+  Temp26: TByteArray256;  { temp26 }
+  Letter2: char;  { letter2 }
   Value8: byte;
-  Temp27: TByteArray1050;
-  Temp28: text absolute Temp26;
+  Temp27: TByteArray1050;  { argument to fillchar }
+  Temp28: text absolute Temp26;  { file used by SetMenu }
   Temp29: TItems3 absolute Temp27;
   Temp30: TFields54 absolute Temp27;
   Value9: byte absolute Num3;
@@ -837,6 +849,7 @@ begin
 end;
 
 
+{ Write "[MSGBEGIN]" and other text. }
 procedure HostMessWriteClose(Arg4: TStr70; Arg2: TStr70);
 var
   ArgView2: byte absolute Arg4;
@@ -1021,23 +1034,24 @@ begin
 end;
 
 
+{ Associate a path with Temp9. }
 procedure HostMessReadReset(Arg: string; Arg2: byte);
 var
-  Temp7: TByteArray256;
-  Temp13: TByteArray256;
-  Temp14: string;
+  Temp7: TByteArray256;  { temp7 }
+  Temp13: TByteArray256;  { temp13 }
+  Temp14: string;  { argument to readln }
   Value3: byte;
-  Temp15: TByteArray1;
-  Total4: longint;
-  Total5: longint;
+  Temp15: TByteArray1;  { temp15 }
+  Total4: longint;  { total4 }
+  Total5: longint;  { total5 }
   Value10: byte;
   Value11: byte;
   Value12: byte;
-  Temp31: TStr70;
-  Temp32: TByteArray1;
-  Temp33: TStr70;
+  Temp31: TStr70;  { copy result }
+  Temp32: TByteArray1;  { temp32 }
+  Temp33: TStr70;  { copy result }
   Temp9: text absolute Temp7;
-  Temp18: text absolute Temp13;
+  Temp18: text absolute Temp13;  { file used by HostMessReadReset }
   Temp11: TFields21 absolute Temp7;
   Temp34: TFields21 absolute Temp13;
 
@@ -1202,10 +1216,11 @@ begin
 end;
 
 
+{ Update Temp35, LastKey, Letter and call UpdateHostMail. }
 function HostMessGetHostMess(var Arg2): boolean;
 var
-  Letter: char;
-  Temp35: string;
+  Letter: char;  { letter }
+  Temp35: string;  { RepeatChar result }
   Value13: byte;
   Value14: byte;
   Value15: byte;
@@ -1311,6 +1326,7 @@ begin
 end;
 
 
+{ Update FidoArea18, NodeArea8 and call settextbuf. }
 function HostMessOpenFile: boolean;
 
 begin
@@ -1338,15 +1354,16 @@ begin
 end;
 
 
+{ Associate a path with Temp40. }
 procedure HostMessSetReset;
 var
-  Temp6: TByteArray256;
-  Temp36: TByteArray44;
-  Temp37: TByteArray1;
-  Temp38: TStr200;
-  Total6: longint;
-  Temp39: string;
-  Temp40: text absolute Temp6;
+  Temp6: TByteArray256;  { temp6 }
+  Temp36: TByteArray44;  { argument to FindFirst }
+  Temp37: TByteArray1;  { temp37 }
+  Temp38: TStr200;  { RepeatChar result }
+  Total6: longint;  { LeadingNumber result }
+  Temp39: string;  { AddBackslash result }
+  Temp40: text absolute Temp6;  { file used by HostMessSetReset }
 
 begin
   LastKey := 0;                                                       { Check the keyboard input. }
@@ -1454,6 +1471,7 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call UpdateHostMail, HostMailUpdateHostMail2. }
 procedure HostMessUpdateProtocol2;
 
 begin

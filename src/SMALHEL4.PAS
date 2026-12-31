@@ -6,6 +6,7 @@ uses Imports;
 function GetSmalHel4(Arg: word): word;
 implementation
 
+{ Set the result to 2 or 1. }
 function GetSmalHel4(Arg: word): word;
 
 begin

@@ -52,6 +52,7 @@ procedure WindowsClearWindows2;
 procedure WindowsUpdateWindows49;
 implementation
 
+{ Update WindArea5, WindArea6, WindArea7. }
 procedure WindowsUpdateWindows40;
 
 begin
@@ -63,6 +64,7 @@ begin
 end;
 
 
+{ Update UserArea76, OpCrArea14, OpCrArea16 and call UpdateOpCrt5. }
 procedure PositionWindows;
 
 begin
@@ -73,6 +75,7 @@ begin
 end;
 
 
+{ Call WindowsUpdateWindows43 and UpdateOpCrt5. }
 procedure PositionWindows2;
 
 begin
@@ -81,11 +84,12 @@ begin
 end;
 
 
+{ Update ScreenCols, CentreCol, DgroArea258 and call Intr. }
 procedure WindowsCallDos;
 var
-  Temp: TByteArray16;
+  Temp: TByteArray16;  { temp }
   Value: byte;
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num: word;
   Value2: TFields absolute Num;
 
@@ -122,6 +126,7 @@ begin
 end;
 
 
+{ Call UpdateOpCrt8 and WindowsCallDos. }
 procedure WindowsUpdateWindows41;
 
 begin
@@ -130,13 +135,14 @@ begin
 end;
 
 
+{ Update Temp, Total, Temp4 and call UpdateOpCrt8. }
 procedure ProcessWindows4;
 var
-  Temp3: longint;
-  Temp4: longint;
-  Total: longint;
-  Temp: longint;
-  Temp2: word;
+  Temp3: longint;  { temp3 }
+  Temp4: longint;  { temp4 }
+  Total: longint;  { total }
+  Temp: longint;  { temp }
+  Temp2: word;  { temp2 }
   Value3: byte;
   Num: byte;
   Temp5: TWordArray1 absolute Temp2;
@@ -174,6 +180,7 @@ begin
 end;
 
 
+{ Call UpdateOpCrt8 and WindowsCallDos. }
 procedure WindowsUpdateWindows42;
 
 begin
@@ -182,6 +189,7 @@ begin
 end;
 
 
+{ Load the row and column before testing the active display mode. }
 function WindowsGetWindows4(Arg: byte; Arg2: byte): word; assembler;
 
   asm
@@ -223,6 +231,7 @@ begin
 end;
 
 
+{ Apply inc to Col. }
 function ReadCellChar(Col: byte; Row: byte): char;
 var
   Num2: char;
@@ -254,6 +263,7 @@ begin
 end;
 
 
+{ Apply inc to Col. }
 function ReadCellAttr(Col: byte; Row: byte): char;
 var
   Num2: char;
@@ -285,9 +295,10 @@ begin
 end;
 
 
+{ Call WaitRetrace. }
 procedure PutCellChar(Col: byte; Row: byte; Ch: char);
 var
-  Temp6: char;
+  Temp6: char;  { temp6 }
 
 begin
   if WindArea12<>0 then begin
@@ -322,9 +333,10 @@ begin
 end;
 
 
+{ Call WaitRetrace. }
 procedure PutCellAttr(Col: byte; Row: byte; Attr: char);
 var
-  Temp6: char;
+  Temp6: char;  { ReadCellChar result }
 
 begin
   if WindArea12<>0 then begin
@@ -360,6 +372,7 @@ begin
 end;
 
 
+{ Return char(Num2). }
 function GetWindows(Arg2: byte): char;
 var
   Num2: byte;
@@ -374,7 +387,7 @@ end;
 { Change the attributes without disturbing the characters. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 var
-  Temp6: byte;
+  Temp6: byte;  { argument to PutCellAttr }
   Num2: byte;
 
 begin
@@ -388,9 +401,10 @@ begin
 end;
 
 
+{ Update Temp6 and call ProcessWindows3. }
 procedure ProcessWindows(Arg5: byte; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 var
-  Temp6: byte;
+  Temp6: byte;  { argument to ProcessWindows3 }
 
 begin
   if WindArea12<>0 then begin
@@ -401,6 +415,7 @@ begin
 end;
 
 
+{ Update UserArea76, Arg6, Arg5 and call ProcessWindows3. }
 procedure WindowsUpdateWindows43(Arg6: char; Arg5: char; Arg4: char; Arg3: char; Arg: char; Arg2: byte);
 var
   Temp6: byte;
@@ -445,11 +460,12 @@ begin
 end;
 
 
+{ Update Temp3, Temp6, memw and call WaitRetrace. }
 procedure ProcessWindows3(Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 var
   Temp6: byte;
   Num2: TByteArray1;
-  Temp3: word;
+  Temp3: word;  { WindowsGetWindows4 result }
 
 begin
   if (WindArea12<>0) and (Arg2>0) then begin
@@ -559,6 +575,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure WindowsUpdateWindows44(Arg4: byte; Arg3: byte; Arg2: string);
 var
   Value6: byte;
@@ -581,6 +598,7 @@ begin
 end;
 
 
+{ Update Arg4, UserArea76 and call delete. }
 procedure WindowsCopyText(Arg4: byte; Arg3: byte; Arg2: string);
 var
   Value6: byte;
@@ -612,6 +630,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure WriteNumberAt(Arg4: byte; Arg3: byte; Arg2: longint);
 
 begin
@@ -619,11 +638,12 @@ begin
 end;
 
 
+{ Update Temp and call Intr. }
 procedure SetCursorPos(Col: byte; Row: byte);
 var
-  Temp7: TByteArray14;
-  Temp: word;
-  Temp2: TByteArray2;
+  Temp7: TByteArray14;  { temp7 }
+  Temp: word;  { temp }
+  Temp2: TByteArray2;  { temp2 }
   Num: word;
 
 begin
@@ -633,12 +653,13 @@ begin
 end;
 
 
+{ Call Intr. }
 procedure WindowsCallDos2(var Arg3; var Arg2);
 var
-  Temp7: TByteArray14;
+  Temp7: TByteArray14;  { temp7 }
   Value7: byte;
-  Temp: byte;
-  Temp2: TByteArray2;
+  Temp: byte;  { temp }
+  Temp2: TByteArray2;  { temp2 }
   Num: word;
 
 begin
@@ -651,6 +672,7 @@ begin
 end;
 
 
+{ Call SetCursorPos. }
 procedure RunWindows3;
 
 begin
@@ -662,6 +684,7 @@ begin
 end;
 
 
+{ Call SetCursorPos. }
 procedure RunWindows4;
 
 begin
@@ -675,6 +698,7 @@ begin
 end;
 
 
+{ Call SetCursorPos. }
 procedure RunWindows5;
 
 begin
@@ -686,6 +710,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure ToggleOnOff(Arg4: byte; Arg3: byte; var Arg2);
 
 begin
@@ -694,6 +719,7 @@ begin
 end;
 
 
+{ Call WriteAt. }
 procedure ToggleYesNo(Arg4: byte; Arg3: byte; var Arg2);
 
 begin
@@ -702,10 +728,11 @@ begin
 end;
 
 
+{ Update UserArea76, Temp8, Arg and call WriteAt. }
 procedure DrawWindows(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: byte; Arg3: char; Arg: byte; Arg2: byte);
 var
-  Temp6: TByteArray1;
-  Temp8: TStr132;
+  Temp6: TByteArray1;  { temp6 }
+  Temp8: TStr132;  { StrUtilGetStrUtil48 result }
   Value8: byte;
 
 begin
@@ -739,12 +766,13 @@ begin
 end;
 
 
+{ Update Temp4, Temp3 and call DrawWindows. }
 procedure PollWindows(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 var
   Num2: integer;
-  Temp3: integer;
+  Temp3: integer;  { temp3 }
   Num4: integer;
-  Temp4: integer;
+  Temp4: integer;  { temp4 }
   Value9: byte absolute Num2;
   Value10: byte absolute Temp3;
   Value11: byte absolute Num4;
@@ -957,9 +985,10 @@ begin
 end;
 
 
+{ Update Temp6, WindArea4 and call CloseWindow. }
 procedure WindowsUpdateWindows45;
 var
-  Temp6: byte;
+  Temp6: byte;  { temp6 }
 
 begin
   Temp6 := WindArea4;
@@ -971,6 +1000,7 @@ begin
 end;
 
 
+{ Copy words from the source to the destination buffer. }
 procedure RunWindows7(Arg3: word; Arg: word; Arg2: word); assembler;
 
   asm
@@ -997,9 +1027,10 @@ procedure RunWindows7(Arg3: word; Arg: word; Arg2: word); assembler;
   end;
 
 
+{ Dispatch on Arg7 and call WindowsUpdateWindows43, RunWindows7. }
 procedure DispatchWindows(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 var
-  Temp6: byte;
+  Temp6: byte;  { temp6 }
 
 begin
   if Arg6>Arg4 then begin
@@ -1111,6 +1142,7 @@ begin
 end;
 
 
+{ Convert one-based coordinates to the BIOS cursor position on page zero. }
 procedure RunWindows10(Arg: byte; Arg2: byte); assembler;
 
   asm
@@ -1124,10 +1156,11 @@ procedure RunWindows10(Arg: byte; Arg2: byte); assembler;
   end;
 
 
+{ Update WindArea, Temp, Temp10.f and call Intr. }
 procedure WindowsCallDos3;
 var
-  Temp7: TByteArray14;
-  Temp: word;
+  Temp7: TByteArray14;  { temp7 }
+  Temp: word;  { temp }
   Num: longint;
   Value2: word absolute Num;
   Value14: byte absolute Num;
@@ -1170,6 +1203,7 @@ begin
 end;
 
 
+{ Update VideoSeg, ErrTArea, StarArea9 and call WindowsCallDos3. }
 procedure SetWindows2(Arg2: word);
 
 begin
@@ -1194,18 +1228,19 @@ begin
 end;
 
 
+{ Update Temp2, PbSeArea5 and call Intr. }
 procedure WindowsUpdateWindows46;
 var
   Num2: word;
-  Temp3: TByteArray2;
+  Temp3: TByteArray2;  { argument to ofs }
   Num4: word;
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num5: word;
-  Temp: TByteArray6;
-  Temp2: word;
+  Temp: TByteArray6;  { temp }
+  Temp2: word;  { ofs result }
   Value3: byte;
   Num: byte;
-  Temp12: TByteArray2;
+  Temp12: TByteArray2;  { temp12 }
   Num6: word;
 
 begin
@@ -1221,14 +1256,15 @@ begin
 end;
 
 
+{ Dispatch on Arg2. }
 procedure WindowsUpdateWindows47(Arg2: word);
 var
-  Temp6: TByteArray1;
-  Temp13: TStr72;
-  Temp14: TByteArray1;
-  Temp15: TStr72;
-  Temp16: TByteArray1;
-  Temp17: TStr72;
+  Temp6: TByteArray1;  { temp6 }
+  Temp13: TStr72;  { temp13 }
+  Temp14: TByteArray1;  { temp14 }
+  Temp15: TStr72;  { temp15 }
+  Temp16: TByteArray1;  { temp16 }
+  Temp17: TStr72;  { temp17 }
   Value15: byte;
   Value16: byte;
   Temp18: TByteArray73 absolute Temp17;
@@ -1309,11 +1345,12 @@ begin
 end;
 
 
+{ Update Temp2 and call Intr. }
 procedure WindowsCallDos6(Arg2: byte);
 var
-  Temp: TByteArray16;
+  Temp: TByteArray16;  { temp }
   Value: byte;
-  Temp2: boolean;
+  Temp2: boolean;  { temp2 }
   Num: word;
 
 begin
@@ -1327,6 +1364,7 @@ begin
 end;
 
 
+{ Call WindowsUpdateWindows47. }
 procedure WindowsUpdateWindows48;
 
 begin
@@ -1338,9 +1376,10 @@ begin
 end;
 
 
+{ Fill the buffer at StarArea37. }
 procedure WindowsClearWindows2;
 var
-  Temp2: TByteArray18;
+  Temp2: TByteArray18;  { temp2 }
   Num: word;
   Value2: byte absolute Num;
 
@@ -1370,6 +1409,7 @@ begin
 end;
 
 
+{ Call WindowsClearWindows2. }
 procedure WindowsUpdateWindows49;
 
 begin

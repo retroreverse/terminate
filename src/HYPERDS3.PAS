@@ -5,6 +5,7 @@ interface
 uses Imports;
 implementation
 
+{ Send the saved HyperDisk request through interrupt 2Fh. }
 procedure HyperDskUpdateHyperDsk11; near; assembler;
 
   asm

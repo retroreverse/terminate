@@ -6,8 +6,10 @@ uses Imports;
 procedure RunProtoCfg3;
 implementation
 
+{ Dispatch on ProtArea45 and call OpenWindow, WriteAt. }
 procedure RunProtoCfg3;
 
+  { Update Arg12. }
   function PadProtoCfg(Arg12: byte): string;
 
   begin
@@ -22,6 +24,7 @@ procedure RunProtoCfg3;
   end;
 
 
+  { Test (byte(Arg12)<=9) and ProtArea41View[byte(Arg12)].a before continuing. }
   procedure SetProtoCfg(var Arg12);
 
   begin
@@ -35,9 +38,10 @@ procedure RunProtoCfg3;
   end;
 
 
+  { Update Temp, SetuArea8, UserArea12 and call TermKeysUpdateTermKeys20. }
   procedure ProcessProtoCfgKey(Arg13: byte; Arg14: byte; var Arg12);
   var
-    Temp: TStr1;
+    Temp: TStr1;  { argument to GetTermEng3 }
     Temp2: TFields4 absolute Temp;
 
   begin
@@ -78,6 +82,7 @@ procedure RunProtoCfg3;
   end;
 
 
+  { Dispatch on ProtArea48 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure ShowProtoCfgReceive;
 
   begin
@@ -188,8 +193,10 @@ procedure RunProtoCfg3;
   end;
 
 
+  { Dispatch on ProtArea46 and call OpenWindow, ProcessWindows. }
   procedure RunProtoCfg;
 
+    { Dispatch on ProtArea46 and call OpenWindow, WriteColourAt. }
     procedure ShowProtoCfgProtocol;
 
     begin
@@ -333,8 +340,10 @@ procedure RunProtoCfg3;
   end;
 
 
+  { Fill the buffer at PbFiArea2. }
   procedure RunProtoCfg2;
 
+    { Fill the buffer at PbFiArea2. }
     procedure ShowProtoCfgProtocol2;
 
     begin

@@ -11,12 +11,14 @@ implementation
 procedure RunHyperDsk; near; forward;
 procedure HyperDskUpdateHyperDsk11; near; forward;
 
+{ Set up the HyperDisk multiplex request and save its function number. }
 procedure RunHyperDsk;
 
 begin
 end;
 
 
+{ Transfer control to RunHyperDsk in assembly. }
 function RunHyperDsk2: boolean; assembler;
 
   asm
@@ -41,12 +43,14 @@ function RunHyperDsk2: boolean; assembler;
   end;
 
 
+{ Send the saved HyperDisk request through interrupt 2Fh. }
 procedure HyperDskUpdateHyperDsk11;
 
 begin
 end;
 
 
+{ Transfer control to HyperDskUpdateHyperDsk11 in assembly. }
 procedure HyperDskUpdateHyperDsk12; assembler;
 
   asm
@@ -56,6 +60,7 @@ procedure HyperDskUpdateHyperDsk12; assembler;
   end;
 
 
+{ Transfer control to HyperDskUpdateHyperDsk11 in assembly. }
 procedure HyperDskUpdateHyperDsk13(Arg: byte); assembler;
 
   asm
@@ -65,6 +70,7 @@ procedure HyperDskUpdateHyperDsk13(Arg: byte); assembler;
   end;
 
 
+{ Transfer control to HyperDskUpdateHyperDsk12 in assembly. }
 procedure HyperDskUpdateHyperDsk14; assembler;
 
   asm

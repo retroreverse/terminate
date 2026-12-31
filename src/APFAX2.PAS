@@ -6,12 +6,15 @@ uses Imports;
 function ApFaxReadBlock9(Arg: pointer): word;
 implementation
 
+{ Read a block from f. }
 function ApFaxReadBlock9(Arg: pointer): word;
 type
+  { id, version, encoding, bits, layout padding, rest }
   pcxhead = record id, version, encoding, bits: byte; Filler, Filler2, Filler3, Filler4: word; rest: array[12..127] of
   byte end;
+  { layout padding, width, head, size, image member f }
   image = record Filler5: longint; width: word; Filler6: longint; head: pcxhead; size: longint; f: file end;
-  fax = record Filler5: array[0..$3C0] of byte; name: string[83]; mode: byte end;
+  fax = record Filler5: array[0..$3C0] of byte; name: string[83]; mode: byte end;  { layout padding, name, mode }
   job = record a: ^fax; b: ^image end;
   pjob = ^job;
 var

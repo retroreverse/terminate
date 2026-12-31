@@ -28,17 +28,18 @@ function ModemEdGetSend(var Arg7; Arg8: byte): word;
 procedure ModemEdUpdateSetup2;
 implementation
 
+{ Associate a path with ImpoArea12. }
 procedure ModemEdUpdateModemEd21(Arg14: TStr12; Arg9: TStr128; Arg5: TStr8; Arg6: byte; var Arg8);
 var
-  Addr: pointer;
-  Temp: TByteArray18;
-  Temp2: TByteArray1;
-  Temp3: TStr8;
+  Addr: pointer;  { addr }
+  Temp: TByteArray18;  { temp }
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr8;  { temp3 }
   Value: byte;
   Value2: byte;
-  Total: longint;
+  Total: longint;  { total }
   Value3: byte;
-  Temp4: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
   Idx: integer;
   Idx2: integer;
   Value4: byte absolute Total;
@@ -46,6 +47,7 @@ var
   Idx3: integer absolute Total;
   Temp6: TByteArray17 absolute Temp;
 
+  { Call ColourRect. }
   procedure ModemEdUpdateModemEd18;
 
   begin
@@ -53,6 +55,7 @@ var
   end;
 
 
+  { Call WriteAt and WindowsUpdateWindows43. }
   procedure ModemEdUpdateModemEd19;
 
   begin
@@ -72,6 +75,7 @@ var
   end;
 
 
+  { Update Idx3, Temp5.f and call ModemEdUpdateModemEd18. }
   procedure ModemEdUpdateModemEd20;
 
   begin
@@ -92,6 +96,7 @@ var
   end;
 
 
+  { Associate a path with ImpoArea12. }
   procedure ClearName;
 
   begin
@@ -303,14 +308,16 @@ begin
 end;
 
 
+{ Dispatch on LastKey and call WinPickUpdateWinPick17, OpenWindow. }
 procedure ModemEdUpdateModemEd8(var Arg8);
 var
   Value5: word;
-  Temp7: integer;
+  Temp7: integer;  { temp7 }
   Idx4: integer;
   Value6: byte absolute Idx4;
   Value7: byte absolute Value5;
 
+  { Call ColourRect. }
   procedure ModemEdUpdateModemEd22;
 
   begin
@@ -318,6 +325,7 @@ var
   end;
 
 
+  { Call WriteColourAt. }
   procedure ModemEdUpdateModemEd23(Arg15: word; Arg16: word);
   var
     ArgView: byte absolute Arg15;
@@ -328,6 +336,7 @@ var
   end;
 
 
+  { Update Temp7, Idx4, CallArea4 and call ModemEdUpdateModemEd23. }
   procedure ModemEdUpdateModemEd6;
 
   begin
@@ -355,6 +364,7 @@ var
   end;
 
 
+  { Call ModemEdUpdateModemEd22 and DispatchWindows. }
   procedure ModemEdUpdateModemEd24;
 
   begin
@@ -371,6 +381,7 @@ var
   end;
 
 
+  { Dispatch on LastKey and call ModemEdUpdateModemEd22, DispatchWindows. }
   procedure ModemEdUpdateSelect;
 
   begin
@@ -467,6 +478,7 @@ begin
 end;
 
 
+{ Call ModemEdUpdateModemEd21. }
 procedure ModemEdUpdateModemEd9(var Arg8);
 
 begin
@@ -474,6 +486,7 @@ begin
 end;
 
 
+{ Dispatch on Arg6. }
 procedure ModemEdUpdateModemEd25(Arg6: byte; var Arg8);
 var
   Letter: byte;
@@ -537,9 +550,10 @@ begin
 end;
 
 
+{ Update SetuArea9, Letter, CnstArea2View and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateSetup(Arg6: byte; var Arg8);
 var
-  Letter: byte;
+  Letter: byte;  { argument to PickItem }
   Value5: byte;
 
 begin
@@ -576,6 +590,7 @@ begin
 end;
 
 
+{ Update UserArea76, Arg6, FileArea19 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateModemEd11(Arg6: byte; var Arg8);
 
 begin
@@ -603,12 +618,13 @@ begin
 end;
 
 
+{ Dispatch on Arg8 and call WinPickUpdateWinPick17, OpenWindow. }
 procedure ModemEdUpdateSelect4(Arg5: byte; var Arg7; Arg8: byte);
 var
-  Letter: byte;
-  Temp8: TStr10;
-  Total2: longint;
-  Total3: longint;
+  Letter: byte;  { letter }
+  Temp8: TStr10;  { LongStr result }
+  Total2: longint;  { total2 }
+  Total3: longint;  { total3 }
 
 begin
   WinPickUpdateWinPick17;
@@ -729,6 +745,7 @@ begin
 end;
 
 
+{ Update UserArea76, Arg6, FileArea19 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateModemEd12(Arg6: byte; var Arg8);
 
 begin
@@ -759,6 +776,7 @@ begin
 end;
 
 
+{ Update UserArea76, Arg6, FileArea19 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateModemEd13(Arg6: byte; var Arg8);
 
 begin
@@ -787,6 +805,7 @@ begin
 end;
 
 
+{ Dispatch on FileArea19 and call WinPickUpdateWinPick17, OpenWindow. }
 procedure ModemEdUpdateModemEd14(Arg5: byte; var Arg7; Arg8: byte);
 
 begin
@@ -859,9 +878,10 @@ begin
 end;
 
 
+{ Dispatch on ProtArea2 and call WinPickUpdateWinPick17, OpenWindow. }
 procedure ModemEdUpdateBaud2;
 var
-  Letter: char;
+  Letter: char;  { letter }
   Value5: char;
 
 begin
@@ -1016,12 +1036,13 @@ begin
 end;
 
 
+{ Update Letter, UserArea76, Temp7 and call TermKeysUpdateTermKeys19. }
 procedure ModemEdUpdateTerminal2(var Arg8);
 var
-  Letter: char;
+  Letter: char;  { letter }
   Value5: byte;
   Value8: byte;
-  Temp7: byte;
+  Temp7: byte;  { temp7 }
   Value9: byte;
 
 begin
@@ -1101,6 +1122,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4, FileArea19 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateModemEd26(var Arg8);
 
 begin
@@ -1128,9 +1150,10 @@ begin
 end;
 
 
+{ Update Letter, CallArea4, CnstArea3View and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateDial3(var Arg8);
 var
-  Letter: byte;
+  Letter: byte;  { letter }
 
 begin
   Letter := byte(Arg8);
@@ -1182,6 +1205,7 @@ begin
 end;
 
 
+{ Update SessArea10, UserArea76, CallArea4 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateDial4(var Arg8);
 
 begin
@@ -1235,17 +1259,19 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 function ModemEdGetModemEd3: word;
 var
   Value8: byte;
-  Temp7: TByteArray1;
-  Addr2: pointer;
-  Letter2: char;
+  Temp7: TByteArray1;  { temp7 }
+  Addr2: pointer;  { addr2 }
+  Letter2: char;  { letter2 }
 
+  { Update Temp10, Letter2 and call WriteColourAt. }
   procedure ModemEdUpdateModemEd27(Arg16: byte);
   var
-    Temp9: TByteArray1;
-    Temp10: TStr12;
+    Temp9: TByteArray1;  { temp9 }
+    Temp10: TStr12;  { StrUtilCopyText3 result }
 
   begin
     if PFields15(Addr2)^.f[Arg16].a=0 then begin
@@ -1263,9 +1289,10 @@ var
   end;
 
 
+  { Update Total4, CallArea4 and call WriteColourAt. }
   procedure ModemEdUpdateModemEd28;
   var
-    Total4: longint;
+    Total4: longint;  { argument to StrUtilCopyText3 }
 
   begin
     Total4 := 0;
@@ -1284,6 +1311,7 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure ModemEdClearUpload;
 
   begin
@@ -1484,11 +1512,13 @@ begin
 end;
 
 
+{ Update UserArea12, CallArea4, PbFiArea and call TermKeysUpdateTermKeys19. }
 function ModemEdGetModemEd4(var Arg5; Arg7: TStr40; Arg8: byte): word;
 var
   Value10: byte;
-  Temp11: byte;
+  Temp11: byte;  { temp11 }
 
+  { Update PbFiArea, CallArea4, FidoArea18 and call TermKeysUpdateTermKeys19. }
   procedure ModemEdUpdateProtocol;
 
   begin
@@ -1608,6 +1638,7 @@ begin
 end;
 
 
+{ Allocate storage for ScrArea11. }
 procedure ModemEdUpdateMemory2;
 
 begin
@@ -1627,12 +1658,13 @@ begin
 end;
 
 
+{ Copy data from Temp13.f to HostArea27. }
 procedure ModemEdUpdateAddress(var Arg7; Arg8: byte);
 var
-  Letter: TByteArray1;
-  Temp12: TStr40;
+  Letter: TByteArray1;  { letter }
+  Temp12: TStr40;  { TermKeysGetTermKeys9 result }
   Num: word;
-  Temp11: TByteArray2;
+  Temp11: TByteArray2;  { temp11 }
   Value11: byte;
   Value12: byte absolute Num;
   Temp13: TFields29 absolute Temp12;
@@ -1712,6 +1744,7 @@ begin
 end;
 
 
+{ Test Arg8=0 before continuing. }
 function ModemEdGetModemEd2(Arg8: byte): string;
 
 begin
@@ -1723,6 +1756,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4, FileArea19 and call WinPickUpdateWinPick17. }
 procedure ModemEdUpdateDownload2(var Arg8);
 
 begin
@@ -1780,6 +1814,7 @@ begin
 end;
 
 
+{ Update UserArea76, CallArea4, ModeArea and call WinPickUpdateWinPick17. }
 function ModemEdGetSend(var Arg7; Arg8: byte): word;
 var
   Value8: byte;
@@ -1829,9 +1864,10 @@ begin
 end;
 
 
+{ Copy data from HostArea11 to HostArea27. }
 procedure ModemEdUpdateSetup2;
 var
-  Letter: char;
+  Letter: char;  { letter }
 
 begin
   WinPickUpdateWinPick17;

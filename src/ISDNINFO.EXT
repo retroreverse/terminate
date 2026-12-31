@@ -4,6 +4,6 @@ unit Imports;
 interface
 type
   TByteArray2 = array[0..1] of byte;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
 implementation
 end.

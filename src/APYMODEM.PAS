@@ -14,6 +14,7 @@ function RunApYmodem3(Arg4: pointer): byte;
 procedure ApYmodemCheckStatus2(Arg4: pointer);
 implementation
 
+{ Call ApYmodemSetStatus. }
 procedure RunApYmodem(var Arg9; Arg7: longint; Arg6: byte; Arg4: boolean);
 var
   ArgView: byte absolute Arg4;
@@ -23,9 +24,10 @@ begin
 end;
 
 
+{ Update FieldValue6, FieldValue7, FieldValue8 and call ApMiscUpdateApMisc. }
 procedure ApYmodemSetStatus(var Arg10; Arg5: longint; Arg7: byte; Arg6: byte; Arg4: word);
 var
-  Total: longint;
+  Total: longint;  { argument to ApAbsPclSetStatus }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -72,6 +74,7 @@ begin
 end;
 
 
+{ Call FreeApAbsPcl4 and UpdateSmalHel3. }
 procedure FreeApYmodem2(var Arg4);
 
 begin
@@ -84,6 +87,7 @@ begin
 end;
 
 
+{ Update FieldValue12, FieldWord3, FieldValue13 and call PFields3. }
 procedure ApYmodemSetStatus2(Arg4: pointer);
 
 begin
@@ -103,20 +107,22 @@ begin
 end;
 
 
+{ Dispatch on FieldValue22 and call FieldData, NewTimer. }
 function RunApYmodem2(Arg4: pointer): byte;
 var
-  Temp: string;
+  Temp: string;  { temp }
   Value: byte;
   Idx: integer;
-  Temp2: TByteArray68;
-  Temp3: TStr8;
-  Temp4: TByteArray6;
+  Temp2: TByteArray68;  { temp2 }
+  Temp3: TStr8;  { temp3 }
+  Temp4: TByteArray6;  { temp4 }
   Value2: byte;
   Temp5: TFields4 absolute Temp4;
   Value3: byte absolute Temp;
   Temp6: TByteArray256 absolute Temp;
   Temp7: TFields5 absolute Temp;
 
+  { Dispatch on FieldValue22 and call FieldData, NewTimer. }
   function ApYmodemStartTimer: boolean;
 
   begin
@@ -350,10 +356,11 @@ begin
 end;
 
 
+{ Call ApYmodemSetStatus2 and FieldData8. }
 procedure ApYmodemCheckStatus(Arg4: pointer);
 var
   Value4: byte;
-  Temp8: TByteArray4;
+  Temp8: TByteArray4;  { temp8 }
 
 begin
   with PView10(PPointer(Arg4)^)^ do begin
@@ -371,6 +378,7 @@ begin
 end;
 
 
+{ Update FieldValue32, FieldValue33, FieldValue34 and call PFields3. }
 procedure SetApYmodem2(Arg4: pointer);
 
 begin
@@ -387,15 +395,16 @@ begin
 end;
 
 
+{ Associate a path with Temp16. }
 function RunApYmodem3(Arg4: pointer): byte;
 label Branch;
 var
-  Temp9: TByteArray68;
-  Temp10: TStr8;
-  Temp11: TStr5;
-  Temp12: TByteArray128;
-  Temp13: string;
-  Total2: longint;
+  Temp9: TByteArray68;  { temp9 }
+  Temp10: TStr8;  { temp10 }
+  Temp11: TStr5;  { temp11 }
+  Temp12: TByteArray128;  { temp12 }
+  Temp13: string;  { temp13 }
+  Total2: longint;  { total2 }
   Num: word;
   Idx2: integer;
   Idx3: integer;
@@ -411,6 +420,7 @@ var
   Temp15: TFields4 absolute Temp11;
   Temp16: TFields6 absolute Temp12;
 
+  { Associate a path with Temp16. }
   function ApYmodemAssignFile: boolean;
 
   begin
@@ -712,10 +722,11 @@ Branch:
 end;
 
 
+{ Call SetApYmodem2 and FieldData13. }
 procedure ApYmodemCheckStatus2(Arg4: pointer);
 var
   Value4: byte;
-  Temp8: TByteArray4;
+  Temp8: TByteArray4;  { temp8 }
 
 begin
   with PView17(PPointer(Arg4)^)^ do begin

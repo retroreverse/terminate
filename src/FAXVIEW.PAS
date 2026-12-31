@@ -8,14 +8,15 @@ function GetPrint(Arg10: byte): string;
 procedure FaxViewUpdateFaxView2;
 implementation
 
+{ Update UserArea76, FaxVArea4, FaxVArea3 and call WinPickUpdateWinPick17. }
 procedure OpenInit;
 var
   Value: byte;
   Value2: byte;
-  Temp: TByteArray1;
-  Temp2: TByteArray1;
-  Total: longint;
-  Temp3: TByteArray1;
+  Temp: TByteArray1;  { argument to FaxClassGetFaxClass22 }
+  Temp2: TByteArray1;  { temp2 }
+  Total: longint;  { argument to DispatchFaxClass }
+  Temp3: TByteArray1;  { argument to DispatchFaxClass }
 
 begin
   WinPickUpdateWinPick17;
@@ -90,6 +91,7 @@ begin
 end;
 
 
+{ Dispatch on Arg10. }
 function GetPrint(Arg10: byte): string;
 
 begin
@@ -119,8 +121,10 @@ begin
 end;
 
 
+{ Dispatch on FaxVArea21 and call OpenWindow, ProcessWindows. }
 procedure FaxViewUpdateFaxView2;
 
+  { Update UserArea76, FileArea19, CallArea4 and call WinPickUpdateWinPick17. }
   procedure UpdateFaxView;
 
   begin
@@ -144,8 +148,10 @@ procedure FaxViewUpdateFaxView2;
   end;
 
 
+  { Dispatch on FaxVArea23 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure FaxViewUpdateFaxView;
 
+    { Dispatch on FaxVArea23 and call WinPickUpdateWinPick17, OpenWindow. }
     procedure FaxViewUpdatePrint;
 
     begin
@@ -238,6 +244,7 @@ procedure FaxViewUpdateFaxView2;
   end;
 
 
+  { Dispatch on FaxVArea22 and call WinPickUpdateWinPick17, OpenWindow. }
   procedure FaxViewUpdatePath;
 
   begin
@@ -351,6 +358,7 @@ procedure FaxViewUpdateFaxView2;
   end;
 
 
+  { Dispatch on FaxVArea21 and call WriteAt, OpenWindow. }
   procedure OpenDial;
 
   begin

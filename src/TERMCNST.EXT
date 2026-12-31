@@ -4,7 +4,7 @@ unit Imports;
 interface
 type
   TPortObjObject = object
-    x: array[0..840] of byte;
+    x: array[0..840] of byte;  { raw bytes of TPortObjObject }
     constructor init;
     procedure Dispatch; virtual;
     procedure Dispatch2; virtual;
@@ -121,232 +121,346 @@ procedure VtSpanish865;
 procedure VtSwedish865;
 procedure VtSwiss865;
 implementation
+{ Link stub for init; the defining unit supplies the code. }
 constructor TPortObjObject.init;
 begin end;
+{ Link stub for Dispatch; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch;
 begin end;
+{ Link stub for Dispatch2; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch2;
 begin end;
+{ Link stub for Dispatch3; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch3;
 begin end;
+{ Link stub for Dispatch4; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch4;
 begin end;
+{ Link stub for Dispatch5; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch5;
 begin end;
+{ Link stub for Dispatch6; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch6;
 begin end;
+{ Link stub for Dispatch7; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch7;
 begin end;
+{ Link stub for Dispatch8; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch8;
 begin end;
+{ Link stub for Dispatch9; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch9;
 begin end;
+{ Link stub for Dispatch10; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch10;
 begin end;
+{ Link stub for Dispatch11; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch11;
 begin end;
+{ Link stub for Dispatch12; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch12;
 begin end;
+{ Link stub for Dispatch13; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch13;
 begin end;
+{ Link stub for Dispatch14; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch14;
 begin end;
+{ Link stub for Dispatch15; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch15;
 begin end;
+{ Link stub for Dispatch16; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch16;
 begin end;
+{ Link stub for Dispatch17; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch17;
 begin end;
+{ Link stub for Dispatch18; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch18;
 begin end;
+{ Link stub for Dispatch19; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch19;
 begin end;
+{ Link stub for Dispatch20; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch20;
 begin end;
+{ Link stub for Dispatch21; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch21;
 begin end;
+{ Link stub for Dispatch22; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch22;
 begin end;
+{ Link stub for Dispatch23; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch23;
 begin end;
+{ Link stub for Dispatch24; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch24;
 begin end;
+{ Link stub for Dispatch25; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch25;
 begin end;
+{ Link stub for Dispatch26; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch26;
 begin end;
+{ Link stub for Dispatch27; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch27;
 begin end;
+{ Link stub for Dispatch28; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch28;
 begin end;
+{ Link stub for Dispatch29; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch29;
 begin end;
+{ Link stub for Dispatch30; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch30;
 begin end;
+{ Link stub for Dispatch31; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch31;
 begin end;
+{ Link stub for Dispatch32; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch32;
 begin end;
+{ Link stub for Dispatch33; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch33;
 begin end;
+{ Link stub for Dispatch34; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch34;
 begin end;
+{ Link stub for Dispatch35; the defining unit supplies the code. }
 procedure TPortObjObject.Dispatch35;
 begin end;
+{ Link stub for VtLineDraw; the defining unit supplies the code. }
 procedure VtLineDraw;
 begin end;
+{ Link stub for VtDecSuppl; the defining unit supplies the code. }
 procedure VtDecSuppl;
 begin end;
+{ Link stub for VtUk; the defining unit supplies the code. }
 procedure VtUk;
 begin end;
+{ Link stub for VtDutch; the defining unit supplies the code. }
 procedure VtDutch;
 begin end;
+{ Link stub for VtFinnish; the defining unit supplies the code. }
 procedure VtFinnish;
 begin end;
+{ Link stub for VtFrench; the defining unit supplies the code. }
 procedure VtFrench;
 begin end;
+{ Link stub for VtCanadian; the defining unit supplies the code. }
 procedure VtCanadian;
 begin end;
+{ Link stub for VtGerman; the defining unit supplies the code. }
 procedure VtGerman;
 begin end;
+{ Link stub for VtItalian; the defining unit supplies the code. }
 procedure VtItalian;
 begin end;
+{ Link stub for VtNordic; the defining unit supplies the code. }
 procedure VtNordic;
 begin end;
+{ Link stub for VtSpanish; the defining unit supplies the code. }
 procedure VtSpanish;
 begin end;
+{ Link stub for VtSwedish; the defining unit supplies the code. }
 procedure VtSwedish;
 begin end;
+{ Link stub for VtSwiss; the defining unit supplies the code. }
 procedure VtSwiss;
 begin end;
+{ Link stub for VtLineDraw850; the defining unit supplies the code. }
 procedure VtLineDraw850;
 begin end;
+{ Link stub for VtDecSuppl850; the defining unit supplies the code. }
 procedure VtDecSuppl850;
 begin end;
+{ Link stub for VtUk850; the defining unit supplies the code. }
 procedure VtUk850;
 begin end;
+{ Link stub for VtDutch850; the defining unit supplies the code. }
 procedure VtDutch850;
 begin end;
+{ Link stub for VtFinnish850; the defining unit supplies the code. }
 procedure VtFinnish850;
 begin end;
+{ Link stub for VtFrench850; the defining unit supplies the code. }
 procedure VtFrench850;
 begin end;
+{ Link stub for VtCanadian850; the defining unit supplies the code. }
 procedure VtCanadian850;
 begin end;
+{ Link stub for VtGerman850; the defining unit supplies the code. }
 procedure VtGerman850;
 begin end;
+{ Link stub for VtItalian850; the defining unit supplies the code. }
 procedure VtItalian850;
 begin end;
+{ Link stub for VtNordic850; the defining unit supplies the code. }
 procedure VtNordic850;
 begin end;
+{ Link stub for VtSpanish850; the defining unit supplies the code. }
 procedure VtSpanish850;
 begin end;
+{ Link stub for VtSwedish850; the defining unit supplies the code. }
 procedure VtSwedish850;
 begin end;
+{ Link stub for VtSwiss850; the defining unit supplies the code. }
 procedure VtSwiss850;
 begin end;
+{ Link stub for VtLineDraw857; the defining unit supplies the code. }
 procedure VtLineDraw857;
 begin end;
+{ Link stub for VtDecSuppl857; the defining unit supplies the code. }
 procedure VtDecSuppl857;
 begin end;
+{ Link stub for VtUk857; the defining unit supplies the code. }
 procedure VtUk857;
 begin end;
+{ Link stub for VtDutch857; the defining unit supplies the code. }
 procedure VtDutch857;
 begin end;
+{ Link stub for VtFinnish857; the defining unit supplies the code. }
 procedure VtFinnish857;
 begin end;
+{ Link stub for VtFrench857; the defining unit supplies the code. }
 procedure VtFrench857;
 begin end;
+{ Link stub for VtCanadian857; the defining unit supplies the code. }
 procedure VtCanadian857;
 begin end;
+{ Link stub for VtGerman857; the defining unit supplies the code. }
 procedure VtGerman857;
 begin end;
+{ Link stub for VtItalian857; the defining unit supplies the code. }
 procedure VtItalian857;
 begin end;
+{ Link stub for VtNordic857; the defining unit supplies the code. }
 procedure VtNordic857;
 begin end;
+{ Link stub for VtSpanish857; the defining unit supplies the code. }
 procedure VtSpanish857;
 begin end;
+{ Link stub for VtSwedish857; the defining unit supplies the code. }
 procedure VtSwedish857;
 begin end;
+{ Link stub for VtSwiss857; the defining unit supplies the code. }
 procedure VtSwiss857;
 begin end;
+{ Link stub for VtLineDraw860; the defining unit supplies the code. }
 procedure VtLineDraw860;
 begin end;
+{ Link stub for VtDecSuppl860; the defining unit supplies the code. }
 procedure VtDecSuppl860;
 begin end;
+{ Link stub for VtUk860; the defining unit supplies the code. }
 procedure VtUk860;
 begin end;
+{ Link stub for VtDutch860; the defining unit supplies the code. }
 procedure VtDutch860;
 begin end;
+{ Link stub for VtFinnish860; the defining unit supplies the code. }
 procedure VtFinnish860;
 begin end;
+{ Link stub for VtFrench860; the defining unit supplies the code. }
 procedure VtFrench860;
 begin end;
+{ Link stub for VtCanadian860; the defining unit supplies the code. }
 procedure VtCanadian860;
 begin end;
+{ Link stub for VtGerman860; the defining unit supplies the code. }
 procedure VtGerman860;
 begin end;
+{ Link stub for VtItalian860; the defining unit supplies the code. }
 procedure VtItalian860;
 begin end;
+{ Link stub for VtNordic860; the defining unit supplies the code. }
 procedure VtNordic860;
 begin end;
+{ Link stub for VtSpanish860; the defining unit supplies the code. }
 procedure VtSpanish860;
 begin end;
+{ Link stub for VtSwedish860; the defining unit supplies the code. }
 procedure VtSwedish860;
 begin end;
+{ Link stub for VtSwiss860; the defining unit supplies the code. }
 procedure VtSwiss860;
 begin end;
+{ Link stub for VtLineDraw863; the defining unit supplies the code. }
 procedure VtLineDraw863;
 begin end;
+{ Link stub for VtDecSuppl863; the defining unit supplies the code. }
 procedure VtDecSuppl863;
 begin end;
+{ Link stub for VtUk863; the defining unit supplies the code. }
 procedure VtUk863;
 begin end;
+{ Link stub for VtDutch863; the defining unit supplies the code. }
 procedure VtDutch863;
 begin end;
+{ Link stub for VtFinnish863; the defining unit supplies the code. }
 procedure VtFinnish863;
 begin end;
+{ Link stub for VtFrench863; the defining unit supplies the code. }
 procedure VtFrench863;
 begin end;
+{ Link stub for VtCanadian863; the defining unit supplies the code. }
 procedure VtCanadian863;
 begin end;
+{ Link stub for VtGerman863; the defining unit supplies the code. }
 procedure VtGerman863;
 begin end;
+{ Link stub for VtItalian863; the defining unit supplies the code. }
 procedure VtItalian863;
 begin end;
+{ Link stub for VtNordic863; the defining unit supplies the code. }
 procedure VtNordic863;
 begin end;
+{ Link stub for VtSpanish863; the defining unit supplies the code. }
 procedure VtSpanish863;
 begin end;
+{ Link stub for VtSwedish863; the defining unit supplies the code. }
 procedure VtSwedish863;
 begin end;
+{ Link stub for VtSwiss863; the defining unit supplies the code. }
 procedure VtSwiss863;
 begin end;
+{ Link stub for VtLineDraw865; the defining unit supplies the code. }
 procedure VtLineDraw865;
 begin end;
+{ Link stub for VtDecSuppl865; the defining unit supplies the code. }
 procedure VtDecSuppl865;
 begin end;
+{ Link stub for VtUk865; the defining unit supplies the code. }
 procedure VtUk865;
 begin end;
+{ Link stub for VtDutch865; the defining unit supplies the code. }
 procedure VtDutch865;
 begin end;
+{ Link stub for VtFinnish865; the defining unit supplies the code. }
 procedure VtFinnish865;
 begin end;
+{ Link stub for VtFrench865; the defining unit supplies the code. }
 procedure VtFrench865;
 begin end;
+{ Link stub for VtCanadian865; the defining unit supplies the code. }
 procedure VtCanadian865;
 begin end;
+{ Link stub for VtGerman865; the defining unit supplies the code. }
 procedure VtGerman865;
 begin end;
+{ Link stub for VtItalian865; the defining unit supplies the code. }
 procedure VtItalian865;
 begin end;
+{ Link stub for VtNordic865; the defining unit supplies the code. }
 procedure VtNordic865;
 begin end;
+{ Link stub for VtSpanish865; the defining unit supplies the code. }
 procedure VtSpanish865;
 begin end;
+{ Link stub for VtSwedish865; the defining unit supplies the code. }
 procedure VtSwedish865;
 begin end;
+{ Link stub for VtSwiss865; the defining unit supplies the code. }
 procedure VtSwiss865;
 begin end;
 end.

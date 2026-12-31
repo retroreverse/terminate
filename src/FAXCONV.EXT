@@ -15,7 +15,7 @@ type
   TByteArray10 = array[0..9] of byte;
   TStr5 = string[5];
   TByteArray16 = array[0..15] of byte;
-  TFields2 = record Filler: array[0..3] of byte; f: longint end;
+  TFields2 = record Filler: array[0..3] of byte; f: longint end;  { view starts at +0x04, TFields2 member f }
   PFields2 = ^TFields2;
   TStr20 = string[20];
   TStr4 = string[4];
@@ -23,26 +23,26 @@ type
   TStr16 = string[16];
   TStr12 = string[12];
   TStr3 = string[3];
-var FaxCArea11: TItems;
-var StdOutput: text;
-var LastKey: word;
-var CentreCol: byte;
-var UserArea26: char;
-var UserArea28: char;
-var UserArea27: char;
-var FaxVArea18: TStr46;
-var FaxVArea11: byte;
-var FaxVArea13: word;
-var FaxVArea12: byte;
-var FaxCArea23: byte;
-var FaxRArea22: TStr16;
-var FaxCArea28: TStr46;
-var PbSeArea401: TStr12;
-var FaxCArea12: TStr79;
-var PbSeArea402: byte;
-var PbSeArea402Text: string;
-var FaxRArea10: TStr3;
-var CallArea4: word;
+var FaxCArea11: TItems;  { imported TItems in FAXCONV }
+var StdOutput: text;  { imported text in FAXCONV }
+var LastKey: word;  { imported word in FAXCONV }
+var CentreCol: byte;  { imported byte in FAXCONV }
+var UserArea26: char;  { imported char in FAXCONV }
+var UserArea28: char;  { imported char in FAXCONV }
+var UserArea27: char;  { imported char in FAXCONV }
+var FaxVArea18: TStr46;  { imported TStr46 in FAXCONV }
+var FaxVArea11: byte;  { imported byte in FAXCONV }
+var FaxVArea13: word;  { imported word in FAXCONV }
+var FaxVArea12: byte;  { imported byte in FAXCONV }
+var FaxCArea23: byte;  { imported byte in FAXCONV }
+var FaxRArea22: TStr16;  { imported TStr16 in FAXCONV }
+var FaxCArea28: TStr46;  { imported TStr46 in FAXCONV }
+var PbSeArea401: TStr12;  { imported TStr12 in FAXCONV }
+var FaxCArea12: TStr79;  { imported TStr79 in FAXCONV }
+var PbSeArea402: byte;  { imported byte in FAXCONV }
+var PbSeArea402Text: string;  { imported string in FAXCONV }
+var FaxRArea10: TStr3;  { imported TStr3 in FAXCONV }
+var CallArea4: word;  { imported word in FAXCONV }
 function GetFileLock(Arg: TStr79): byte;
 procedure UpdateFileLock3(Arg: TStr79);
 function ApmiApmoGetApmiApmo6(Arg: string): string;
@@ -61,7 +61,7 @@ procedure ApFaxUpdateApFax92(var Arg);
 procedure FreeApFax3(var Arg);
 procedure CloseWindow;
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg5: char; Arg10: char; Arg2: byte; Arg11: byte;
-    Arg3: char; Arg: string);
+    Arg3: char; Arg: string);  { imported char in FAXCONV, imported string in FAXCONV }
 procedure UpdateOpCrt9(Arg11: byte; Arg3: byte; Arg4: byte; Arg: byte);
 procedure ApFaxSetStatus6(var Arg);
 procedure ApFaxSetStatus7(var Arg);
@@ -93,101 +93,149 @@ procedure ApFaxAssignFile3(Arg2: pointer; Arg3: TStr79; Arg: TStr79);
 procedure RunApFax14(var Arg);
 procedure FreeApFax11(var Arg);
 implementation
+{ Link stub for GetFileLock; the defining unit supplies the code. }
 function GetFileLock(Arg: TStr79): byte;
 begin end;
+{ Link stub for UpdateFileLock3; the defining unit supplies the code. }
 procedure UpdateFileLock3(Arg: TStr79);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg: string): string;
 begin end;
+{ Link stub for SetApFax2; the defining unit supplies the code. }
 procedure SetApFax2(Arg2: pointer; var Arg3; var Arg);
 begin end;
+{ Link stub for PortStatus; the defining unit supplies the code. }
 function PortStatus: word;
 begin end;
+{ Link stub for ClearApmiApmo; the defining unit supplies the code. }
 function ClearApmiApmo(Arg3: string; Arg4: byte; Arg: byte): string;
 begin end;
+{ Link stub for GetApmiApmo; the defining unit supplies the code. }
 function GetApmiApmo(Arg: longint): string;
 begin end;
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for FSplit; the defining unit supplies the code. }
 procedure FSplit(var Arg5; var Arg2; var Arg3; var Arg);
 begin end;
+{ Link stub for RunApMisc; the defining unit supplies the code. }
 function RunApMisc(Arg: word): string;
 begin end;
+{ Link stub for FreeApFax5; the defining unit supplies the code. }
 procedure FreeApFax5(var Arg);
 begin end;
+{ Link stub for FreeApFax6; the defining unit supplies the code. }
 procedure FreeApFax6(var Arg);
 begin end;
+{ Link stub for FreeApFax7; the defining unit supplies the code. }
 procedure FreeApFax7(var Arg);
 begin end;
+{ Link stub for ApFaxUpdateApFax92; the defining unit supplies the code. }
 procedure ApFaxUpdateApFax92(var Arg);
 begin end;
+{ Link stub for FreeApFax3; the defining unit supplies the code. }
 procedure FreeApFax3(var Arg);
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for OpenWindow; the defining unit supplies the code. }
 procedure OpenWindow(Arg6: byte; Arg7: byte; Arg8: char; Arg9: char; Arg5: char; Arg10: char; Arg2: byte; Arg11: byte;
     Arg3: char; Arg: string);
 begin end;
+{ Link stub for UpdateOpCrt9; the defining unit supplies the code. }
 procedure UpdateOpCrt9(Arg11: byte; Arg3: byte; Arg4: byte; Arg: byte);
 begin end;
+{ Link stub for ApFaxSetStatus6; the defining unit supplies the code. }
 procedure ApFaxSetStatus6(var Arg);
 begin end;
+{ Link stub for ApFaxSetStatus7; the defining unit supplies the code. }
 procedure ApFaxSetStatus7(var Arg);
 begin end;
+{ Link stub for ApFaxSetStatus8; the defining unit supplies the code. }
 procedure ApFaxSetStatus8(var Arg);
 begin end;
+{ Link stub for ApFaxClearApFax18; the defining unit supplies the code. }
 procedure ApFaxClearApFax18(var Arg);
 begin end;
+{ Link stub for ApFaxSetStatus3; the defining unit supplies the code. }
 procedure ApFaxSetStatus3(var Arg);
 begin end;
+{ Link stub for SetApFax3; the defining unit supplies the code. }
 procedure SetApFax3(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo8; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo8(Arg: string): string;
 begin end;
+{ Link stub for SetApFax; the defining unit supplies the code. }
 procedure SetApFax(Arg3: pointer; Arg: pointer);
 begin end;
+{ Link stub for SetApFax7; the defining unit supplies the code. }
 procedure SetApFax7(Arg4: pointer; Arg: word);
 begin end;
+{ Link stub for SetApFax5; the defining unit supplies the code. }
 procedure SetApFax5(Arg3: pointer; Arg4: word; Arg: word);
 begin end;
+{ Link stub for SetApFax8; the defining unit supplies the code. }
 procedure SetApFax8(Arg4: pointer; Arg: byte);
 begin end;
+{ Link stub for SetApFax4; the defining unit supplies the code. }
 procedure SetApFax4(Arg3: pointer; Arg: TStr20);
 begin end;
+{ Link stub for RunApFax6; the defining unit supplies the code. }
 function RunApFax6(Arg11: pointer; Arg4: TStr79; Arg: shortint): boolean;
 begin end;
+{ Link stub for ApFaxReadBlock; the defining unit supplies the code. }
 function ApFaxReadBlock(Arg3: pointer; Arg4: byte; Arg: boolean): boolean;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo4; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo4(Arg3: string; Arg: TStr4): string;
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo9; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo9(Arg: string): string;
 begin end;
+{ Link stub for ApFaxRemoveFile2; the defining unit supplies the code. }
 procedure ApFaxRemoveFile2(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for ApFaxReadBlock11; the defining unit supplies the code. }
 procedure ApFaxReadBlock11(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for RunApFax11; the defining unit supplies the code. }
 procedure RunApFax11(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for ApFaxCloseClose12; the defining unit supplies the code. }
 procedure ApFaxCloseClose12(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for ApFaxRemoveFile; the defining unit supplies the code. }
 procedure ApFaxRemoveFile(Arg3: pointer; Arg: TStr79);
 begin end;
+{ Link stub for RunApFax13; the defining unit supplies the code. }
 procedure RunApFax13(var Arg);
 begin end;
+{ Link stub for ApFaxSetStatus15; the defining unit supplies the code. }
 procedure ApFaxSetStatus15(var Arg);
 begin end;
+{ Link stub for SetApFax12; the defining unit supplies the code. }
 procedure SetApFax12(Arg4: pointer; Arg: word);
 begin end;
+{ Link stub for SetApFax13; the defining unit supplies the code. }
 procedure SetApFax13(Arg3: pointer; Arg: pointer);
 begin end;
+{ Link stub for ApFaxWriteBlock8; the defining unit supplies the code. }
 procedure ApFaxWriteBlock8(Arg2: pointer; Arg3: TStr79; Arg: TStr79);
 begin end;
+{ Link stub for ApFaxAssignFile3; the defining unit supplies the code. }
 procedure ApFaxAssignFile3(Arg2: pointer; Arg3: TStr79; Arg: TStr79);
 begin end;
+{ Link stub for RunApFax14; the defining unit supplies the code. }
 procedure RunApFax14(var Arg);
 begin end;
+{ Link stub for FreeApFax11; the defining unit supplies the code. }
 procedure FreeApFax11(var Arg);
 begin end;
 end.

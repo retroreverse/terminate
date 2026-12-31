@@ -35,6 +35,7 @@ begin
 end;
 
 
+{ Call delete and WindowsUpdateWindows41 and compute the return value. }
 function GetTermMain(var Arg3; Arg14: word): byte;
 var
   Value: byte;
@@ -69,19 +70,19 @@ end;
 function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
   boolean;
 var
-  Total: longint;
+  Total: longint;  { total }
   Idx: integer;
   Value2: byte;
-  Letter: char;
-  Letter2: char;
-  Letter3: char;
-  Letter4: char;
-  Temp: TByteArray1;
-  Temp2: TStr79;
-  Temp3: TByteArray12;
-  Temp4: TByteArray1;
+  Letter: char;  { letter }
+  Letter2: char;  { letter2 }
+  Letter3: char;  { letter3 }
+  Letter4: char;  { letter4 }
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr79;  { ExpandEnv result }
+  Temp3: TByteArray12;  { argument to UartArea44 }
+  Temp4: TByteArray1;  { temp4 }
   Value3: byte;
-  Temp5: TStr51;
+  Temp5: TStr51;  { argument to insert }
   Value4: byte absolute Temp5;
   ArgView: byte absolute Command;
   ArgView2: byte absolute Arguments;

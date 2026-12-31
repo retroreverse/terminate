@@ -5,18 +5,18 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..9] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
-      2: (DataView2: TFields2);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..9] of byte);  { raw bytes of TObjectView }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
+      2: (DataView2: TFields2);  { data view2 }
     end;
     constructor InitScriFunc;
   end;
   TObjectView2 = object
-    Fields: record case byte of
-      255: (x: array[0..9] of byte);
-      0: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..9] of byte);  { raw bytes of TObjectView2 }
+      0: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateScriFunc2;
   end;
@@ -26,6 +26,7 @@ function GetScriFunc(Arg: TStr30; var Arg2): word;
 function ScriFuncGetScriFunc(var Arg2): word;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitScriFunc;
 
 begin
@@ -35,9 +36,10 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView2 instance. }
 destructor TObjectView2.UpdateScriFunc2;
 var
-  Addr: pointer;
+  Addr: pointer;  { PFields3 result }
 
 begin
   while Fields.DataPtr<>nil do begin
@@ -48,6 +50,7 @@ begin
 end;
 
 
+{ Dispatch on ArgView.f. }
 function ScriFuncGetCarrier(Arg: TStr30; var Arg2): word;
 var
   ArgView: TFields4 absolute Arg;
@@ -174,6 +177,7 @@ begin
 end;
 
 
+{ Allocate storage for Num. }
 procedure UpdateScriFunc(Arg: TStr30; var Arg2);
 var
   Num: pointer;
@@ -194,10 +198,11 @@ begin
 end;
 
 
+{ Update Addr2. }
 function GetScriFunc(Arg: TStr30; var Arg2): word;
 var
   Num: word;
-  Addr2: pointer;
+  Addr2: pointer;  { PFields3 result }
 
 begin
   Num := ScriFuncGetCarrier(Arg, pointer(Arg2));
@@ -221,6 +226,7 @@ begin
 end;
 
 
+{ Return TFields2(Arg2).f. }
 function ScriFuncGetScriFunc(var Arg2): word;
 
 begin

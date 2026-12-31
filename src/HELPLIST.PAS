@@ -6,6 +6,7 @@ uses Imports;
 procedure FormatHelpListFiles(Arg: byte);
 implementation
 
+{ Dispatch on Arg and call SetMoreHelpSystem. }
 procedure FormatHelpListFiles(Arg: byte);
 var
   Num: word;

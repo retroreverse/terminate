@@ -6,11 +6,13 @@ uses Imports;
 procedure UpdateTextEdit(Arg11: TStr80; Arg: byte; Arg2: byte);
 implementation
 
+{ Associate a path with PbSeArea416. }
 procedure UpdateTextEdit(Arg11: TStr80; Arg: byte; Arg2: byte);
 var
   Value: byte;
   Value2: byte;
 
+  { Associate a path with PbSeArea416. }
   function TextEditWriteKeyboard(Arg12: TStr40): TStr80;
   var
     ArgView: byte absolute Arg12;

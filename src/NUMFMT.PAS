@@ -45,6 +45,7 @@ procedure NumFmtClearNumFmt12;
 procedure NumFmtUpdateNumFmt8;
 implementation
 
+{ Call TFields and TFields2. }
 procedure SetNumFmt(Arg3: longint; var Arg2);
 
 begin
@@ -54,6 +55,7 @@ begin
 end;
 
 
+{ Return word(ArgView.f)+(ArgView2.f*75+longint(word(ArgView3))*60*75). }
 function GetNumFmt(Arg2: TByteArray3): longint;
 var
   ArgView: TFields absolute Arg2;
@@ -65,6 +67,7 @@ begin
 end;
 
 
+{ Call TFields and TFields2. }
 procedure SetNumFmt2(Arg3: longint; var Arg2);
 var
   ArgView4: byte absolute Arg3;
@@ -78,9 +81,10 @@ begin
 end;
 
 
+{ Return GetNumFmt(Temp2). }
 function GetNumFmt2(Arg2: longint): longint;
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { argument to SetNumFmt2 }
   Temp2: TByteArray3 absolute Temp;
 
 begin
@@ -89,10 +93,11 @@ begin
 end;
 
 
+{ Call SetNumFmt2 and compute the return value. }
 function GetNumFmt3(Arg2: longint): string;
 var
-  Temp3: TByteArray1;
-  Temp4: byte;
+  Temp3: TByteArray1;  { temp3 }
+  Temp4: byte;  { argument to ZeroPad }
   Value: byte;
   Num: byte;
 
@@ -102,10 +107,11 @@ begin
 end;
 
 
+{ Call SetNumFmt and compute the return value. }
 function GetNumFmt4(Arg2: longint): string;
 var
-  Temp3: TByteArray1;
-  Temp4: byte;
+  Temp3: TByteArray1;  { temp3 }
+  Temp4: byte;  { argument to ZeroPad }
   Value: byte;
   Num: byte;
 
@@ -115,6 +121,7 @@ begin
 end;
 
 
+{ Update CdPlArea2, CdPlArea and call Intr. }
 procedure NumFmtUpdateNumFmt7;
 var
   Num2: TByteArray16;
@@ -134,6 +141,7 @@ begin
 end;
 
 
+{ Call Intr and compute the return value. }
 function NumFmtGetNumFmt20(Arg2: byte): boolean;
 var
   Num2: TByteArray15;
@@ -154,14 +162,15 @@ begin
 end;
 
 
+{ Update Temp10, Temp7, Temp9 and call Intr. }
 function NumFmtGetNumFmt21: byte;
 var
-  Temp5: TStr26;
-  Temp6: TByteArray2;
-  Temp7: word;
-  Temp8: TByteArray12;
-  Temp9: word;
-  Temp10: word;
+  Temp5: TStr26;  { temp5 }
+  Temp6: TByteArray2;  { temp6 }
+  Temp7: word;  { temp7 }
+  Temp8: TByteArray12;  { temp8 }
+  Temp9: word;  { ofs result }
+  Temp10: word;  { argument to Intr }
   Temp11: byte absolute Temp5;
 
 begin
@@ -173,6 +182,7 @@ begin
 end;
 
 
+{ Call fillchar and TFields. }
 procedure NumFmtClearBuffer(var Arg3; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -186,19 +196,20 @@ begin
 end;
 
 
+{ Return Temp15.f. }
 function NumFmtCallDos4: longint;
 var
   Num6: TByteArray2;
-  Temp: word;
+  Temp: word;  { temp }
   Num3: TByteArray10;
   Num4: word;
   Num5: word;
-  Total: word;
-  Temp8: TByteArray20;
+  Total: word;  { argument to Intr }
+  Temp8: TByteArray20;  { temp8 }
   Value3: byte;
-  Temp12: TByteArray5;
+  Temp12: TByteArray5;  { argument to NumFmtClearBuffer }
   Value4: TByteArray1;
-  Temp13: TByteArray5;
+  Temp13: TByteArray5;  { temp13 }
   Value5: byte absolute Temp13;
   Temp14: TFields4 absolute Temp12;
   Temp15: TFields5 absolute Temp13;
@@ -217,6 +228,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 1=1. }
 function GetNumFmt5: boolean;
 
 begin
@@ -224,6 +236,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 2=0. }
 function GetNumFmt6: boolean;
 
 begin
@@ -231,6 +244,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 4=4. }
 function GetNumFmt7: boolean;
 
 begin
@@ -238,6 +252,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 16=16. }
 function GetNumFmt8: boolean;
 
 begin
@@ -245,6 +260,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 256=256. }
 function GetNumFmt9: boolean;
 
 begin
@@ -252,6 +268,7 @@ begin
 end;
 
 
+{ Return NumFmtCallDos4 and 512=512. }
 function GetNumFmt10: boolean;
 
 begin
@@ -259,20 +276,21 @@ begin
 end;
 
 
+{ Fill the buffer at Total2. }
 function NumFmtCallDos5(Arg2: byte): word;
 var
   Num5: TByteArray20;
   Value6: byte;
-  Temp5: TByteArray5;
-  Temp6: TByteArray2;
-  Temp7: word;
+  Temp5: TByteArray5;  { argument to NumFmtClearBuffer }
+  Temp6: TByteArray2;  { temp6 }
+  Temp7: word;  { temp7 }
   Value7: TByteArray10;
-  Temp8: word;
-  Temp9: word;
-  Temp10: word;
-  Temp12: word;
+  Temp8: word;  { temp8 }
+  Temp9: word;  { ofs result }
+  Temp10: word;  { argument to Intr }
+  Temp12: word;  { temp12 }
   Value4: byte;
-  Total2: byte;
+  Total2: byte;  { argument to fillchar }
   Temp11: TFields4 absolute Temp5;
 
 begin
@@ -290,19 +308,20 @@ begin
 end;
 
 
+{ Return Temp15.f. }
 function NumFmtCallDos6: longint;
 var
   Num6: TByteArray2;
-  Temp: word;
+  Temp: word;  { temp }
   Num3: TByteArray10;
   Num4: word;
   Num5: word;
-  Total: word;
-  Temp8: TByteArray20;
+  Total: word;  { argument to Intr }
+  Temp8: TByteArray20;  { temp8 }
   Value3: byte;
-  Temp12: TByteArray5;
+  Temp12: TByteArray5;  { argument to NumFmtClearBuffer }
   Value4: TByteArray1;
-  Temp13: TByteArray5;
+  Temp13: TByteArray5;  { temp13 }
   Value5: byte absolute Temp13;
   Temp14: TFields4 absolute Temp12;
   Temp15: TFields5 absolute Temp13;
@@ -321,6 +340,7 @@ begin
 end;
 
 
+{ Fill the buffer at Temp12. }
 function NumFmtCallDos7: byte;
 var
   Num: TByteArray3;
@@ -331,9 +351,9 @@ var
   Num5: word;
   Value7: TByteArray20;
   Value8: byte;
-  Temp10: TByteArray5;
+  Temp10: TByteArray5;  { argument to NumFmtClearBuffer }
   Value9: byte;
-  Temp12: byte;
+  Temp12: byte;  { argument to fillchar }
   Temp16: TFields4 absolute Temp10;
 
 begin
@@ -350,20 +370,21 @@ begin
 end;
 
 
+{ Fill the buffer at Value11. }
 procedure NumFmtCallDos8(var Arg3; var Arg2);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp9: TByteArray5;
-  Temp12: TByteArray4;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp9: TByteArray5;  { argument to NumFmtClearBuffer }
+  Temp12: TByteArray4;  { temp12 }
   Value4: byte;
-  Total2: byte;
+  Total2: byte;  { total2 }
   Value10: byte;
   Value11: byte;
   Temp20: TFields4 absolute Temp9;
@@ -383,9 +404,10 @@ begin
 end;
 
 
+{ Return Temp4. }
 function GetNumFmt11: byte;
 var
-  Temp4: byte;
+  Temp4: byte;  { argument to NumFmtCallDos8 }
   Value: TByteArray1;
 
 begin
@@ -394,9 +416,10 @@ begin
 end;
 
 
+{ Call NumFmtCallDos8 and compute the return value. }
 function GetNumFmt12: byte;
 var
-  Temp4: TByteArray1;
+  Temp4: TByteArray1;  { argument to NumFmtCallDos8 }
   Value: byte;
 
 begin
@@ -405,20 +428,21 @@ begin
 end;
 
 
+{ Fill the buffer at Value11. }
 procedure NumFmtCallDos9(Arg4: byte; var Arg3; var Arg2);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp9: TByteArray5;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp9: TByteArray5;  { argument to NumFmtClearBuffer }
   Value12: TByteArray1;
-  Temp10: byte;
-  Total2: longint;
+  Temp10: byte;  { temp10 }
+  Total2: longint;  { total2 }
   Value10: byte;
   Value11: byte;
   Temp20: TFields4 absolute Temp9;
@@ -439,9 +463,10 @@ begin
 end;
 
 
+{ Return Temp. }
 function GetNumFmt13(Arg2: byte): longint;
 var
-  Temp: longint;
+  Temp: longint;  { argument to NumFmtCallDos9 }
   Value13: TByteArray1;
 
 begin
@@ -450,9 +475,10 @@ begin
 end;
 
 
+{ Return Temp21.f and 32=0. }
 function GetNumFmt14(Arg2: byte): boolean;
 var
-  Temp: TByteArray7;
+  Temp: TByteArray7;  { temp }
   Temp2: TFields absolute Temp;
   Temp21: TFields2 absolute Temp;
 
@@ -462,9 +488,10 @@ begin
 end;
 
 
+{ Return Temp21.f and 64=0. }
 function GetNumFmt15(Arg2: byte): boolean;
 var
-  Temp: TByteArray7;
+  Temp: TByteArray7;  { temp }
   Temp2: TFields absolute Temp;
   Temp21: TFields2 absolute Temp;
 
@@ -474,18 +501,19 @@ begin
 end;
 
 
+{ Fill the buffer at Value14. }
 procedure NumFmtCallDos10(var Arg2);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp9: TByteArray5;
-  Temp22: TStr11;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp9: TByteArray5;  { argument to NumFmtClearBuffer }
+  Temp22: TStr11;  { temp22 }
   Value14: byte absolute Temp22;
   Temp23: TFields4 absolute Temp9;
   Temp24: TFields6 absolute Temp22;
@@ -504,9 +532,10 @@ begin
 end;
 
 
+{ Call NumFmtCallDos10 and compute the return value. }
 function GetNumFmt16: shortint;
 var
-  Temp25: TStr10;
+  Temp25: TStr10;  { temp25 }
   Value15: byte absolute Temp25;
   Temp26: TFields2 absolute Temp25;
 
@@ -520,13 +549,14 @@ begin
 end;
 
 
+{ Return word(Value13)+(Value16*75+longint(word(Value17))*60*75). }
 function GetNumFmt17: longint;
 var
-  Temp: TByteArray4;
+  Temp: TByteArray4;  { temp }
   Value13: byte;
   Value16: byte;
   Value17: byte;
-  Temp17: TByteArray3;
+  Temp17: TByteArray3;  { argument to NumFmtCallDos10 }
 
 begin
   NumFmtCallDos10(Temp17);
@@ -534,6 +564,7 @@ begin
 end;
 
 
+{ Compute the result using GetNumFmt2. }
 function GetNumFmt18(Arg2: byte): longint;
 
 begin
@@ -545,6 +576,7 @@ begin
 end;
 
 
+{ Call fillchar and TFields. }
 procedure NumFmtClearBuffer2(var Arg3; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -558,17 +590,18 @@ begin
 end;
 
 
+{ Update Temp27.f, NumFArea2 and call NumFmtClearBuffer2. }
 procedure NumFmtCallDos11;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp10: TByteArray7;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp10: TByteArray7;  { temp10 }
   Temp16: TFields absolute Temp10;
   Temp27: TFields2 absolute Temp10;
   Temp28: TFields7 absolute Temp10;
@@ -585,19 +618,20 @@ begin
 end;
 
 
+{ Update Temp10, NumFArea2 and call NumFmtClearBuffer2. }
 procedure NumFmtCallDos12(Arg2: boolean);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp9: TByteArray5;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp9: TByteArray5;  { argument to NumFmtClearBuffer2 }
   Value12: byte;
-  Temp10: byte;
+  Temp10: byte;  { argument to NumFmtClearBuffer2 }
   ArgView: byte absolute Arg2;
   Temp23: TFields4 absolute Temp9;
 
@@ -614,17 +648,18 @@ begin
 end;
 
 
+{ Update Temp27.f, NumFArea2 and call NumFmtClearBuffer2. }
 procedure NumFmtCallDos13;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp10: TByteArray7;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp10: TByteArray7;  { temp10 }
   Temp16: TFields absolute Temp10;
   Temp27: TFields2 absolute Temp10;
   Temp28: TFields7 absolute Temp10;
@@ -641,17 +676,18 @@ begin
 end;
 
 
+{ Update Temp27.f, NumFArea2 and call NumFmtClearBuffer2. }
 procedure NumFmtCallDos17;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp18: TByteArray20;
-  Temp19: byte;
-  Temp10: TByteArray7;
+  Temp18: TByteArray20;  { temp18 }
+  Temp19: byte;  { temp19 }
+  Temp10: TByteArray7;  { temp10 }
   Temp16: TFields absolute Temp10;
   Temp27: TFields2 absolute Temp10;
   Temp28: TFields7 absolute Temp10;
@@ -668,21 +704,22 @@ begin
 end;
 
 
+{ Fill the buffer at Value7. }
 procedure NumFmtCallDos14(Arg3: longint; Arg2: longint);
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Total: longint;
-  Temp5: longint;
+  Total: longint;  { total }
+  Temp5: longint;  { temp5 }
   Value18: byte;
-  Temp29: TByteArray7;
+  Temp29: TByteArray7;  { temp29 }
   Value19: byte;
-  Temp18: TByteArray3;
-  Temp19: TByteArray1;
+  Temp18: TByteArray3;  { temp18 }
+  Temp19: TByteArray1;  { temp19 }
   Value7: byte;
   Value20: byte absolute Temp18;
   Temp30: TFields8 absolute Temp18;
@@ -703,18 +740,19 @@ begin
 end;
 
 
+{ Fill the buffer at Value21. }
 procedure NumFmtCallDos15;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp5: TByteArray8;
+  Temp5: TByteArray8;  { temp5 }
   Value18: byte;
-  Temp7: TByteArray3;
-  Temp31: TByteArray1;
+  Temp7: TByteArray3;  { temp7 }
+  Temp31: TByteArray1;  { temp31 }
   Value21: byte;
   Value22: byte absolute Temp7;
   Temp32: TFields8 absolute Temp7;
@@ -732,18 +770,19 @@ begin
 end;
 
 
+{ Fill the buffer at Value21. }
 procedure NumFmtClearNumFmt12;
 var
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num: word;
-  Temp17: TByteArray10;
+  Temp17: TByteArray10;  { temp17 }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp5: TByteArray8;
+  Temp5: TByteArray8;  { temp5 }
   Value18: byte;
-  Temp7: TByteArray3;
-  Temp31: TByteArray1;
+  Temp7: TByteArray3;  { temp7 }
+  Temp31: TByteArray1;  { temp31 }
   Value21: byte;
   Value22: byte absolute Temp7;
   Temp32: TFields8 absolute Temp7;
@@ -761,6 +800,7 @@ begin
 end;
 
 
+{ Update NumFArea and call NumFmtUpdateNumFmt7. }
 procedure NumFmtUpdateNumFmt8;
 
 begin

@@ -2,9 +2,10 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var SmalArea: longint;
+var SmalArea: longint;  { imported longint in SMALHEL3 }
 function GetSmalHel4(Arg: word): word;
 implementation
+{ Link stub for GetSmalHel4; the defining unit supplies the code. }
 function GetSmalHel4(Arg: word): word;
 begin end;
 end.

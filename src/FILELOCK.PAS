@@ -9,11 +9,12 @@ procedure UpdateFileLock3(Arg10: TStr79);
 procedure UpdateFileLock2;
 implementation
 
+{ Associate a path with Temp3. }
 function GetFileLock(Arg10: TStr79): byte;
 var
-  Temp: TStr13;
-  Temp2: TByteArray128;
-  Temp3: TFields absolute Temp2;
+  Temp: TStr13;  { temp }
+  Temp2: TByteArray128;  { temp2 }
+  Temp3: TFields absolute Temp2;  { file used by GetFileLock }
   Temp4: TStr13 absolute Temp;
   Temp5: TFields2 absolute Temp2;
 
@@ -38,20 +39,21 @@ begin
 end;
 
 
+{ Read a block from Temp9. }
 procedure UpdateFileLock(Arg10: TStr79);
 var
   Num: word;
-  Total: longint;
+  Total: longint;  { total }
   Value: byte;
-  Temp6: TStr6;
-  Temp7: TByteArray128;
-  Temp8: TByteArray128;
-  Addr: pointer;
+  Temp6: TStr6;  { argument to blockwrite }
+  Temp7: TByteArray128;  { temp7 }
+  Temp8: TByteArray128;  { temp8 }
+  Addr: pointer;  { argument to getmem }
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp9: TFields absolute Temp7;
-  Temp10: TFields absolute Temp8;
+  Temp9: TFields absolute Temp7;  { file used by UpdateFileLock }
+  Temp10: TFields absolute Temp8;  { file used by UpdateFileLock }
 
 begin
   case GetFileLock(Arg10) of
@@ -106,23 +108,24 @@ begin
 end;
 
 
+{ Read a block from Temp17. }
 procedure UpdateFileLock3(Arg10: TStr79);
 var
-  Temp11: TByteArray128;
-  Temp12: TByteArray2;
-  Total2: longint;
-  Temp7: TByteArray8;
-  Temp8: TByteArray128;
-  Temp13: TByteArray128;
-  Addr2: pointer;
+  Temp11: TByteArray128;  { temp11 }
+  Temp12: TByteArray2;  { temp12 }
+  Total2: longint;  { total2 }
+  Temp7: TByteArray8;  { argument to blockread }
+  Temp8: TByteArray128;  { temp8 }
+  Temp13: TByteArray128;  { temp13 }
+  Addr2: pointer;  { argument to getmem }
   Num5: word;
   Num6: word;
   Num7: word;
-  Temp14: TFields absolute Temp11;
+  Temp14: TFields absolute Temp11;  { file used by UpdateFileLock3 }
   Temp15: TByteArray8 absolute Temp7;
   Temp16: TFields3 absolute Temp11;
-  Temp17: TFields absolute Temp8;
-  Temp18: TFields absolute Temp13;
+  Temp17: TFields absolute Temp8;  { file used by UpdateFileLock3 }
+  Temp18: TFields absolute Temp13;  { file used by UpdateFileLock3 }
 
 begin
   case GetFileLock(Arg10) of
@@ -174,6 +177,7 @@ begin
 end;
 
 
+{ Dispatch on FileArea49 and call OpenWindow, ProcessWindows. }
 procedure UpdateFileLock2;
 
 begin

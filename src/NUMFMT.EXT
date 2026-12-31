@@ -3,8 +3,8 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..1] of byte; f: byte end;
-  TFields2 = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..1] of byte; f: byte end;  { view starts at +0x02, TFields member f }
+  TFields2 = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields2 member f }
   TByteArray3 = array[0..2] of byte;
   TByteArray4 = array[0..3] of byte;
   TByteArray1 = array[0..0] of byte;
@@ -13,31 +13,34 @@ type
   TStr26 = string[26];
   TByteArray2 = array[0..1] of byte;
   TByteArray12 = array[0..11] of byte;
-  TFields3 = record Filler: array[0..13] of byte; f: longint end;
-  TFields4 = record Filler: array[0..2] of byte; f: word end;
-  TFields5 = record Filler: array[0..0] of byte; f: longint end;
+  TFields3 = record Filler: array[0..13] of byte; f: longint end;  { view starts at +0x0E, TFields3 member f }
+  TFields4 = record Filler: array[0..2] of byte; f: word end;  { view starts at +0x03, TFields4 member f }
+  TFields5 = record Filler: array[0..0] of byte; f: longint end;  { view starts at +0x01, TFields5 member f }
   TByteArray10 = array[0..9] of byte;
   TByteArray20 = array[0..19] of byte;
   TByteArray5 = array[0..4] of byte;
   TByteArray7 = array[0..6] of byte;
-  TFields6 = record Filler: array[0..0] of byte; f: TByteArray10 end;
+  TFields6 = record Filler: array[0..0] of byte; f: TByteArray10 end;  { view starts at +0x01, TFields6 member f }
   TStr11 = string[11];
   TStr10 = string[10];
-  TFields7 = record Filler: array[0..4] of byte; f: word end;
-  TFields8 = record Filler: array[0..0] of byte; f: word end;
+  TFields7 = record Filler: array[0..4] of byte; f: word end;  { view starts at +0x05, TFields7 member f }
+  TFields8 = record Filler: array[0..0] of byte; f: word end;  { view starts at +0x01, TFields8 member f }
   TByteArray8 = array[0..7] of byte;
-var CdPlArea2: word;
-var CdPlArea: byte;
-var NumFArea: byte;
-var NumFArea2: longint;
+var CdPlArea2: word;  { imported word in NUMFMT }
+var CdPlArea: byte;  { imported byte in NUMFMT }
+var NumFArea: byte;  { imported byte in NUMFMT }
+var NumFArea2: longint;  { imported longint in NUMFMT }
 function ZeroPad(Number: longint; Width: byte): string;
 procedure Intr(Arg3: byte; var Arg2);
 function GetStrUtil16(Arg2: byte): byte;
 implementation
+{ Link stub for ZeroPad; the defining unit supplies the code. }
 function ZeroPad(Number: longint; Width: byte): string;
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg3: byte; var Arg2);
 begin end;
+{ Link stub for GetStrUtil16; the defining unit supplies the code. }
 function GetStrUtil16(Arg2: byte): byte;
 begin end;
 end.

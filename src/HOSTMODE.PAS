@@ -14,11 +14,12 @@ procedure HostModeUpdateSize2;
 function ReportHostModePassword2: boolean;
 implementation
 
+{ Dispatch on HostArea83 and call OpenWindow, RunWindows4. }
 procedure UpdateStatus;
 var
-  Temp: TByteArray1;
-  Temp2: TStr80;
-  Letter: char;
+  Temp: TByteArray1;  { temp }
+  Temp2: TStr80;  { DeviDialGetError result }
+  Letter: char;  { letter }
   Value: byte absolute Temp2;
 
 begin
@@ -113,9 +114,10 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure HostModeSetReset;
 var
-  Temp: byte;
+  Temp: byte;  { LeadingNumber result }
 
 begin
   with PView2(HostArea15)^ do begin
@@ -215,9 +217,10 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure ReadFile;
 var
-  Temp3: word;
+  Temp3: word;  { LeadingNumber result }
 
 begin
   with PView3(PPointer(HostArea15)^)^ do begin
@@ -534,18 +537,19 @@ begin
 end;
 
 
+{ Associate a path with Temp10. }
 procedure HostModeWriteWrite4(Arg11: TStr50; Arg10: byte);
 var
-  Temp4: TByteArray1;
-  Temp5: TStr50;
-  Temp6: word;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr50;  { StrUtilGetStrUtil42 result }
+  Temp6: word;  { argument to MenuFmtGetMenuFmt10 }
   Num: word;
-  Temp7: TByteArray128;
+  Temp7: TByteArray128;  { temp7 }
   Value2: byte;
-  Temp8: TByteArray1;
+  Temp8: TByteArray1;  { temp8 }
   Num2: word;
-  Temp9: TByteArray4;
-  Temp10: TFields25 absolute Temp7;
+  Temp9: TByteArray4;  { argument to DaysToDate }
+  Temp10: TFields25 absolute Temp7;  { file used by HostModeWriteWrite4 }
   Temp11: TFields26 absolute Temp7;
 
 begin
@@ -595,14 +599,15 @@ begin
 end;
 
 
+{ Dispatch on FieldValue7 and call RunTermEng3, RunExternalProgram. }
 procedure HostModeUpdateError(Arg10: byte);
 var
-  Temp: byte;
-  Temp3: byte;
+  Temp: byte;  { temp }
+  Temp3: byte;  { temp3 }
   Value3: byte;
-  Temp12: byte;
-  Flag: boolean;
-  Temp13: TStr80;
+  Temp12: byte;  { temp12 }
+  Flag: boolean;  { boolean for HostModeUpdateError }
+  Temp13: TStr80;  { UpdateApmiApmo4 result }
 
 begin
   with PView4(@PFields28(HostArea15)^.f[Arg10].a)^ do begin
@@ -667,16 +672,17 @@ begin
 end;
 
 
+{ Associate a path with Temp18. }
 procedure HostModeSetFile2;
 var
-  Temp: TByteArray1;
-  Temp14: TStr50;
-  Temp15: string;
-  Flag2: boolean;
-  Temp16: TByteArray257;
-  Temp17: TStr1;
+  Temp: TByteArray1;  { temp }
+  Temp14: TStr50;  { HostUserGetKeyboard result }
+  Temp15: string;  { argument to ApAbsPclSetStatus4 }
+  Flag2: boolean;  { ConfirmChoice result }
+  Temp16: TByteArray257;  { temp16 }
+  Temp17: TStr1;  { argument to writeln }
   Value4: byte absolute Temp14;
-  Temp18: text absolute Temp16;
+  Temp18: text absolute Temp16;  { file used by HostModeSetFile2 }
   Value5: byte absolute Temp17;
 
 begin
@@ -764,15 +770,17 @@ begin
 end;
 
 
+{ Dispatch on HostArea91 and call TermKeysUpdateTermKeys19, OpenWindow. }
 procedure HostModeUpdateHostMode12;
 var
-  Temp3: word;
-  Temp12: word;
+  Temp3: word;  { temp3 }
+  Temp12: word;  { temp12 }
   Idx: integer;
-  Temp6: TByteArray100;
+  Temp6: TByteArray100;  { temp6 }
   Value6: byte absolute Temp3;
   Temp19: TByteArray99 absolute Temp6;
 
+  { Dispatch on Arg18. }
   function GetRun(Arg18: byte): TStr30;
 
   begin
@@ -793,10 +801,11 @@ var
   end;
 
 
+  { Call WriteColourAt. }
   procedure HostModeUpdateHostMode10(Arg18: byte);
   var
-    Temp20: TByteArray1;
-    Temp21: TStr80;
+    Temp20: TByteArray1;  { temp20 }
+    Temp21: TStr80;  { GetRun result }
 
   begin
     with PView5(@PFields28(HostArea15)^.f[Arg18].a)^ do begin
@@ -820,6 +829,7 @@ var
   end;
 
 
+  { Dispatch on FieldValue23. }
   procedure HostModeUpdateHostMode11(Arg18: byte);
   var
     Num3: word;
@@ -855,6 +865,7 @@ var
   end;
 
 
+  { Dispatch on HostArea91 and call HostModeUpdateHostMode11, WindowsUpdateWindows43. }
   procedure CreateEvent(Arg18: byte);
 
   begin
@@ -1175,10 +1186,11 @@ begin
 end;
 
 
+{ Update CallArea5, CallArea6, FidoArea18 and call UpdateHostMail. }
 procedure HostModeUpdateSize2;
 var
-  Temp12: TStr3;
-  Temp22: TByteArray24;
+  Temp12: TStr3;  { temp12 }
+  Temp22: TByteArray24;  { temp22 }
   Value7: TItems4 absolute Temp22;
   Value8: byte absolute Temp12;
   Temp23: TFields42 absolute Temp12;
@@ -1267,10 +1279,11 @@ begin
 end;
 
 
+{ Write "No security wait, calling back at once" and other text. }
 function ReportHostModePassword2: boolean;
 var
-  Temp3: TByteArray1;
-  Temp22: TStr25;
+  Temp3: TByteArray1;  { temp3 }
+  Temp22: TStr25;  { PFields44 result }
   Value7: byte absolute Temp22;
 
 begin

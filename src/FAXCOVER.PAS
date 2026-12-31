@@ -9,27 +9,28 @@ procedure RunFaxCover;
 procedure ShowFaxCoverFile;
 implementation
 
+{ Associate a path with Temp13. }
 procedure FaxCoverAssignFile;
 var
-  Temp: TStr79;
-  Temp2: TByteArray256;
-  Temp3: TByteArray256;
+  Temp: TStr79;  { argument to RunFaxConv }
+  Temp2: TByteArray256;  { temp2 }
+  Temp3: TByteArray256;  { temp3 }
   Value: byte;
   Value2: byte;
-  Temp4: TByteArray1;
-  Temp5: TStr128;
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TStr128;  { argument to readln }
   Value3: byte;
-  Temp6: TStr12;
-  Temp7: TByteArray1;
-  Temp8: TStr40;
-  Temp9: TByteArray1;
-  Temp10: TStr40;
-  Temp11: TByteArray1;
-  Temp12: TStr40;
+  Temp6: TStr12;  { WordAt result }
+  Temp7: TByteArray1;  { temp7 }
+  Temp8: TStr40;  { StrUtilCopyText6 result }
+  Temp9: TByteArray1;  { temp9 }
+  Temp10: TStr40;  { StrUtilCopyText6 result }
+  Temp11: TByteArray1;  { temp11 }
+  Temp12: TStr40;  { StrUtilCopyText6 result }
   Value4: byte absolute Temp10;
   Value5: byte absolute Temp12;
-  Temp13: text absolute Temp2;
-  Temp14: text absolute Temp3;
+  Temp13: text absolute Temp2;  { file used by FaxCoverAssignFile }
+  Temp14: text absolute Temp3;  { file used by FaxCoverAssignFile }
   Value6: byte absolute Temp5;
   Temp15: TFields absolute Temp5;
   Temp16: TFields2 absolute Temp5;
@@ -107,14 +108,15 @@ begin
 end;
 
 
+{ Associate a path with Temp23. }
 procedure FaxCoverAssignFileError(Arg: string);
 var
-  Temp19: TByteArray256;
-  Temp20: TByteArray256;
-  Temp21: TByteArray1;
-  Temp22: TStr128;
-  Temp23: text absolute Temp19;
-  Temp24: text absolute Temp20;
+  Temp19: TByteArray256;  { temp19 }
+  Temp20: TByteArray256;  { temp20 }
+  Temp21: TByteArray1;  { temp21 }
+  Temp22: TStr128;  { argument to readln }
+  Temp23: text absolute Temp19;  { file used by FaxCoverAssignFileError }
+  Temp24: text absolute Temp20;  { file used by FaxCoverAssignFileError }
   Value7: byte absolute Temp22;
   Temp25: TFields absolute Temp22;
   Temp26: TFields2 absolute Temp22;
@@ -149,22 +151,24 @@ begin
 end;
 
 
+{ Associate a path with Temp35. }
 procedure RunFaxCover;
 var
-  Temp29: TByteArray256;
-  Temp30: TByteArray1;
-  Temp31: TStr128;
-  Temp32: TByteArray1;
-  Temp33: TStr128;
+  Temp29: TByteArray256;  { temp29 }
+  Temp30: TByteArray1;  { temp30 }
+  Temp31: TStr128;  { temp31 }
+  Temp32: TByteArray1;  { temp32 }
+  Temp33: TStr128;  { temp33 }
   Value8: byte;
-  Temp34: TByteArray1;
-  Total: longint;
-  Total2: longint;
+  Temp34: TByteArray1;  { temp34 }
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   Temp35: text absolute Temp29;
   Value9: byte absolute Temp31;
   Temp36: TFields absolute Temp31;
   Temp37: TFields2 absolute Temp31;
 
+  { Associate a path with Temp35. }
   procedure FaxCoverAssignFileError2;
 
   begin
@@ -218,6 +222,7 @@ begin
 end;
 
 
+{ Dispatch on FaxCArea29 and call OpenWindow, ProcessWindows. }
 procedure ShowFaxCoverFile;
 
 begin

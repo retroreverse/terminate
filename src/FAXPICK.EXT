@@ -11,25 +11,25 @@ type
   TStr46 = string[46];
   TStr57 = string[57];
   TStr16 = string[16];
-var EngArea8: pointer;
-var FaxRArea7: pointer;
-var FaxVArea3: byte;
-var FaxRArea: byte;
-var HostArea103: byte;
-var ModeArea6: longint;
-var LastKey: word;
-var FaxRArea23: byte;
-var PortResult: word;
-var FaxRArea34: boolean;
-var FaxRArea26: TStr46;
-var FaxRArea21: byte;
-var FidoArea18: boolean;
-var HostArea38: TStr57;
-var HostArea102: byte;
-var HostArea102Text: string;
-var StdOutput: text;
-var FaxRArea22: TStr16;
-var HostArea37: byte;
+var EngArea8: pointer;  { imported pointer in FAXPICK }
+var FaxRArea7: pointer;  { imported pointer in FAXPICK }
+var FaxVArea3: byte;  { imported byte in FAXPICK }
+var FaxRArea: byte;  { imported byte in FAXPICK }
+var HostArea103: byte;  { imported byte in FAXPICK }
+var ModeArea6: longint;  { imported longint in FAXPICK }
+var LastKey: word;  { imported word in FAXPICK }
+var FaxRArea23: byte;  { imported byte in FAXPICK }
+var PortResult: word;  { imported word in FAXPICK }
+var FaxRArea34: boolean;  { imported boolean in FAXPICK }
+var FaxRArea26: TStr46;  { imported TStr46 in FAXPICK }
+var FaxRArea21: byte;  { imported byte in FAXPICK }
+var FidoArea18: boolean;  { imported boolean in FAXPICK }
+var HostArea38: TStr57;  { imported TStr57 in FAXPICK }
+var HostArea102: byte;  { imported byte in FAXPICK }
+var HostArea102Text: string;  { imported string in FAXPICK }
+var StdOutput: text;  { imported text in FAXPICK }
+var FaxRArea22: TStr16;  { imported TStr16 in FAXPICK }
+var HostArea37: byte;  { imported byte in FAXPICK }
 function GetScreSave: boolean;
 function ScreSaveGetScreSave: word;
 procedure ShowFaxDialPage(Arg: byte);
@@ -66,74 +66,109 @@ procedure FaxClassSetStatus9(var Arg4; Arg2: TStr20; Arg: longint);
 procedure TermKeysUpdateTermKeys19(Arg3: string; Arg: byte);
 procedure FreeFaxClass3(var Arg);
 implementation
+{ Link stub for GetScreSave; the defining unit supplies the code. }
 function GetScreSave: boolean;
 begin end;
+{ Link stub for ScreSaveGetScreSave; the defining unit supplies the code. }
 function ScreSaveGetScreSave: word;
 begin end;
+{ Link stub for ShowFaxDialPage; the defining unit supplies the code. }
 procedure ShowFaxDialPage(Arg: byte);
 begin end;
+{ Link stub for SetApCom6; the defining unit supplies the code. }
 procedure SetApCom6(Arg2: pointer; Arg: pointer);
 begin end;
+{ Link stub for SetApCom3; the defining unit supplies the code. }
 procedure SetApCom3(Arg2: pointer; Arg: pointer);
 begin end;
+{ Link stub for FaxRecvUpdateFaxRecv16; the defining unit supplies the code. }
 procedure FaxRecvUpdateFaxRecv16;
 begin end;
+{ Link stub for SetFaxClass12; the defining unit supplies the code. }
 procedure SetFaxClass12(Arg3: pointer; Arg: byte);
 begin end;
+{ Link stub for GetFaxClass; the defining unit supplies the code. }
 function GetFaxClass(Arg3: pointer; Arg: byte): byte;
 begin end;
+{ Link stub for FaxClassUpdateFaxClass60; the defining unit supplies the code. }
 procedure FaxClassUpdateFaxClass60(Arg: pointer);
 begin end;
+{ Link stub for FaxClassSetStatus12; the defining unit supplies the code. }
 procedure FaxClassSetStatus12(Arg: pointer);
 begin end;
+{ Link stub for StartClock; the defining unit supplies the code. }
 procedure StartClock(Clock: byte);
 begin end;
+{ Link stub for WaitTicks; the defining unit supplies the code. }
 procedure WaitTicks(Ticks: longint);
 begin end;
+{ Link stub for ChangeBaud; the defining unit supplies the code. }
 procedure ChangeBaud(Arg2: pointer; Arg: longint);
 begin end;
+{ Link stub for RunFaxClass12; the defining unit supplies the code. }
 function RunFaxClass12(Arg: pointer): byte;
 begin end;
+{ Link stub for GetFaxData4; the defining unit supplies the code. }
 function GetFaxData4(Arg: pointer): TStr79;
 begin end;
+{ Link stub for ElapsedSecs; the defining unit supplies the code. }
 function ElapsedSecs(Clock: byte): longint;
 begin end;
+{ Link stub for CloseWindow; the defining unit supplies the code. }
 procedure CloseWindow;
 begin end;
+{ Link stub for FaxRecvReadBlockPrint; the defining unit supplies the code. }
 procedure FaxRecvReadBlockPrint(Arg2: TStr79; Arg3: byte; Arg: byte);
 begin end;
+{ Link stub for ApmiApmoGetApmiApmo6; the defining unit supplies the code. }
 function ApmiApmoGetApmiApmo6(Arg: string): string;
 begin end;
+{ Link stub for PortStatus; the defining unit supplies the code. }
 function PortStatus: word;
 begin end;
+{ Link stub for TermKeysUpdateTransfer; the defining unit supplies the code. }
 procedure TermKeysUpdateTransfer(Arg: byte);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys20; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys20(Arg2: string; Arg3: word; Arg: byte);
 begin end;
+{ Link stub for RunApMisc; the defining unit supplies the code. }
 function RunApMisc(Arg: word): string;
 begin end;
+{ Link stub for GetFaxClass3; the defining unit supplies the code. }
 function GetFaxClass3(Arg: pointer): TStr20;
 begin end;
+{ Link stub for SetFaxClass11; the defining unit supplies the code. }
 procedure SetFaxClass11(Arg3: pointer; Arg: byte);
 begin end;
+{ Link stub for FlushInBuffer; the defining unit supplies the code. }
 procedure FlushInBuffer(Arg: longint);
 begin end;
+{ Link stub for TermEngWriteWrite10; the defining unit supplies the code. }
 procedure TermEngWriteWrite10(Arg3: string; Arg: byte);
 begin end;
+{ Link stub for HostMessWriteWrite; the defining unit supplies the code. }
 procedure HostMessWriteWrite(Arg: string);
 begin end;
+{ Link stub for SetHelpTopic; the defining unit supplies the code. }
 procedure SetHelpTopic(HelpFile: string; Topic: string);
 begin end;
+{ Link stub for GetFaxClass6; the defining unit supplies the code. }
 function GetFaxClass6(Arg: pointer): boolean;
 begin end;
+{ Link stub for FaxClassSetStatus4; the defining unit supplies the code. }
 function FaxClassSetStatus4(Arg2: pointer; Arg: string): boolean;
 begin end;
+{ Link stub for OpenInit; the defining unit supplies the code. }
 procedure OpenInit;
 begin end;
+{ Link stub for FaxClassSetStatus9; the defining unit supplies the code. }
 procedure FaxClassSetStatus9(var Arg4; Arg2: TStr20; Arg: longint);
 begin end;
+{ Link stub for TermKeysUpdateTermKeys19; the defining unit supplies the code. }
 procedure TermKeysUpdateTermKeys19(Arg3: string; Arg: byte);
 begin end;
+{ Link stub for FreeFaxClass3; the defining unit supplies the code. }
 procedure FreeFaxClass3(var Arg);
 begin end;
 end.

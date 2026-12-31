@@ -3,22 +3,22 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TCallBack = procedure;
   TStr19 = string[19];
   TWordArray2 = array[0..1] of word;
-var ScreArea2: byte;
-var ScreArea2View: TWordArray2;
-var DgroArea253: byte;
-var StarArea35: TCallBack;
-var ScrArea15: TCallBack;
-var ScreArea: word;
-var SessArea: byte;
-var ScreAreaValue: byte;
-var DgroArea250: byte;
-var FileArea10: byte;
-var StarArea36: TCallBack;
-var DgroArea252: byte;
+var ScreArea2: byte;  { imported byte in SCRESAVE }
+var ScreArea2View: TWordArray2;  { imported TWordArray2 in SCRESAVE }
+var DgroArea253: byte;  { imported byte in SCRESAVE }
+var StarArea35: TCallBack;  { imported callback for SCRESAVE }
+var ScrArea15: TCallBack;  { imported callback for SCRESAVE }
+var ScreArea: word;  { imported word in SCRESAVE }
+var SessArea: byte;  { imported byte in SCRESAVE }
+var ScreAreaValue: byte;  { imported byte in SCRESAVE }
+var DgroArea250: byte;  { imported byte in SCRESAVE }
+var FileArea10: byte;  { imported byte in SCRESAVE }
+var StarArea36: TCallBack;  { imported callback for SCRESAVE }
+var DgroArea252: byte;  { imported byte in SCRESAVE }
 function UpdateOpCrt: boolean;
 procedure Intr(Arg: byte; var Arg2);
 function GetMouseDrv: boolean;
@@ -32,28 +32,40 @@ procedure UpdateOpCrt12(Arg2: word);
 procedure UpdateOpCrt11(Arg2: word);
 procedure UpdateOpCrt13;
 implementation
+{ Link stub for UpdateOpCrt; the defining unit supplies the code. }
 function UpdateOpCrt: boolean;
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg: byte; var Arg2);
 begin end;
+{ Link stub for GetMouseDrv; the defining unit supplies the code. }
 function GetMouseDrv: boolean;
 begin end;
+{ Link stub for TaskEnvUpdateTaskEnv5; the defining unit supplies the code. }
 procedure TaskEnvUpdateTaskEnv5;
 begin end;
+{ Link stub for GetMouseDrv2; the defining unit supplies the code. }
 function GetMouseDrv2: word;
 begin end;
+{ Link stub for ExtendedKeyboard; the defining unit supplies the code. }
 function ExtendedKeyboard: boolean;
 begin end;
+{ Link stub for UpdateOpCrt2; the defining unit supplies the code. }
 function UpdateOpCrt2: word;
 begin end;
+{ Link stub for RunWinPick3; the defining unit supplies the code. }
 procedure RunWinPick3;
 begin end;
+{ Link stub for GetWinPick4; the defining unit supplies the code. }
 function GetWinPick4: boolean;
 begin end;
+{ Link stub for UpdateOpCrt12; the defining unit supplies the code. }
 procedure UpdateOpCrt12(Arg2: word);
 begin end;
+{ Link stub for UpdateOpCrt11; the defining unit supplies the code. }
 procedure UpdateOpCrt11(Arg2: word);
 begin end;
+{ Link stub for UpdateOpCrt13; the defining unit supplies the code. }
 procedure UpdateOpCrt13;
 begin end;
 end.

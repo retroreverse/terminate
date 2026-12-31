@@ -5,63 +5,70 @@ interface
 type
   TByteArray4 = array[0..3] of byte;
   TByteArray6 = array[0..5] of byte;
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray1 = array[0..0] of byte;
   TByteArray2 = array[0..1] of byte;
   TByteArray16 = array[0..15] of byte;
   TByteArray14 = array[0..13] of byte;
   TItems = array[1..2] of byte;
   PItems = ^TItems;
+  { view starts at +0x16, field value, view starts at +0x0F }
   TView = record case byte of 0: (Filler2: array[0..21] of byte; FieldValue: byte); 1: (Filler3: array[0..14] of byte;
-  FieldValue2: byte);
+  FieldValue2: byte);  { field value2 }
+    { view starts at +0x17, field value3, view starts at +0x0F, field word }
     2: (Filler4: array[0..22] of byte; FieldValue3: byte); 3: (Filler5: array[0..14] of byte; FieldWord: word); 4: (
-  FieldValue4: byte); 5: (Filler6:
+  FieldValue4: byte); 5: (Filler6:  { field value4 }
+    { field value5, view starts at +0x0D, field word2 }
     array[0..7] of byte; FieldValue5: byte); 6: (Filler7: array[0..12] of byte; FieldWord2: word) end;
   PView = ^TView;
   TByteArray3 = array[0..2] of byte;
   TStr79 = string[79];
-  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TFields2 = record Filler: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields2 member f }
   TCallBack = procedure(Arg: byte; Arg2: word);
   TStr127 = string[127];
+  { view starts at +0x01, field value6, view starts at +0x10 }
   TView2 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue6: byte); 1: (Filler3: array[0..15] of byte;
-  FieldWord3: word);
+  FieldWord3: word);  { field word3 }
+    { view starts at +0x02, field word4, view starts at +0x12, field value7 }
     2: (Filler4: array[0..1] of byte; FieldWord4: word); 3: (Filler5: array[0..17] of byte; FieldValue7: byte) end;
   PView2 = ^TView2;
   PByte = ^byte;
+  { view starts at +0x01, field value8, view starts at +0x0E }
   TView3 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue8: byte); 1: (Filler3: array[0..13] of byte;
-  FieldWord5: word); 2: (
-    Filler4: array[0..5] of byte; FieldWord6: word) end;
+  FieldWord5: word); 2: (  { field word5 }
+    Filler4: array[0..5] of byte; FieldWord6: word) end;  { view starts at +0x06, field word6 }
   PView3 = ^TView3;
+  { view starts at +0x01, field value9, view starts at +0x10 }
   TView4 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue9: byte); 1: (Filler3: array[0..15] of byte;
-  FieldWord7: word);
-    2: (Filler4: array[0..1] of byte; FieldWord8: word) end;
+  FieldWord7: word);  { field word7 }
+    2: (Filler4: array[0..1] of byte; FieldWord8: word) end;  { view starts at +0x02, field word8 }
   PView4 = ^TView4;
   TByteArray8 = array[0..7] of byte;
   TByteArray20 = array[0..19] of byte;
   TStr80 = string[80];
-var ExecArea29: byte;
-var SwapToEms: byte;
-var ExecArea25: word;
-var SwapToXms: byte;
-var SwapToDisk: boolean;
-var ExecArea27: word;
-var MainArea2: byte;
-var MainArea4: byte;
-var XmsDArea: pointer;
-var SwapSize: longint;
-var MainArea: byte;
-var ExecArea26: word;
-var ExecArea: byte;
-var MainArea3: byte;
-var ExecArea28: TStr80;
-var ExecArea2: byte;
-var ExecArea21: longint;
-var ExecArea22: longint;
-var DosStatus: integer;
-var ExecArea23: word;
-var ExecArea3: word;
-var ExitAddress: longint;
-var ExecArea30: longint;
+var ExecArea29: byte;  { imported byte in EXECSWAP }
+var SwapToEms: byte;  { imported byte in EXECSWAP }
+var ExecArea25: word;  { imported word in EXECSWAP }
+var SwapToXms: byte;  { imported byte in EXECSWAP }
+var SwapToDisk: boolean;  { imported boolean in EXECSWAP }
+var ExecArea27: word;  { imported word in EXECSWAP }
+var MainArea2: byte;  { imported byte in EXECSWAP }
+var MainArea4: byte;  { imported byte in EXECSWAP }
+var XmsDArea: pointer;  { imported pointer in EXECSWAP }
+var SwapSize: longint;  { imported longint in EXECSWAP }
+var MainArea: byte;  { imported byte in EXECSWAP }
+var ExecArea26: word;  { imported word in EXECSWAP }
+var ExecArea: byte;  { imported byte in EXECSWAP }
+var MainArea3: byte;  { imported byte in EXECSWAP }
+var ExecArea28: TStr80;  { imported TStr80 in EXECSWAP }
+var ExecArea2: byte;  { imported byte in EXECSWAP }
+var ExecArea21: longint;  { imported longint in EXECSWAP }
+var ExecArea22: longint;  { imported longint in EXECSWAP }
+var DosStatus: integer;  { imported integer in EXECSWAP }
+var ExecArea23: word;  { imported word in EXECSWAP }
+var ExecArea3: word;  { imported word in EXECSWAP }
+var ExitAddress: longint;  { imported longint in EXECSWAP }
+var ExecArea30: longint;  { imported longint in EXECSWAP }
 procedure MsDos(var Arg3);
 function GetXmsDrv4(Arg3: word): boolean;
 procedure Intr(Arg4: byte; var Arg3);
@@ -73,24 +80,34 @@ function GetEnv(const Arg3: string): string;
 procedure SwapVectors;
 procedure Exec(var Arg4; var Arg3);
 implementation
+{ Link stub for MsDos; the defining unit supplies the code. }
 procedure MsDos(var Arg3);
 begin end;
+{ Link stub for GetXmsDrv4; the defining unit supplies the code. }
 function GetXmsDrv4(Arg3: word): boolean;
 begin end;
+{ Link stub for Intr; the defining unit supplies the code. }
 procedure Intr(Arg4: byte; var Arg3);
 begin end;
+{ Link stub for GetXmsDrv2; the defining unit supplies the code. }
 function GetXmsDrv2(var Arg4; var Arg3): boolean;
 begin end;
+{ Link stub for GetXmsDrv; the defining unit supplies the code. }
 function GetXmsDrv: boolean;
 begin end;
+{ Link stub for GetXmsDrv3; the defining unit supplies the code. }
 function GetXmsDrv3(Arg4: word; var Arg3): boolean;
 begin end;
+{ Link stub for DiskFree; the defining unit supplies the code. }
 function DiskFree(Arg3: byte): longint;
 begin end;
+{ Link stub for GetEnv; the defining unit supplies the code. }
 function GetEnv(const Arg3: string): string;
 begin end;
+{ Link stub for SwapVectors; the defining unit supplies the code. }
 procedure SwapVectors;
 begin end;
+{ Link stub for Exec; the defining unit supplies the code. }
 procedure Exec(var Arg4; var Arg3);
 begin end;
 end.

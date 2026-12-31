@@ -6,29 +6,30 @@ uses Imports;
 procedure InfoTextUpdateInfoText14;
 implementation
 
+{ Dispatch on Value4 and call OpenWindow, ProcessWindows. }
 procedure InfoTextUpdateInfoText14;
 var
-  Temp: TByteArray1;
-  Temp2: TByteArray9;
-  Temp3: TByteArray220;
-  Temp4: TByteArray102;
-  Temp5: TByteArray582;
+  Temp: TByteArray1;  { temp }
+  Temp2: TByteArray9;  { temp2 }
+  Temp3: TByteArray220;  { temp3 }
+  Temp4: TByteArray102;  { temp4 }
+  Temp5: TByteArray582;  { temp5 }
   Value: byte;
   Value2: byte;
-  Temp6: TByteArray6;
-  Temp7: TByteArray80;
-  Temp8: TByteArray128;
-  Temp9: TByteArray1;
-  Temp10: TStr20;
-  Temp11: TByteArray6;
-  Temp12: TStr51;
-  Temp13: TStr45;
-  Temp14: TStr5;
-  Temp15: TByteArray1;
-  Temp16: TStr2;
-  Temp17: TStr79;
+  Temp6: TByteArray6;  { temp6 }
+  Temp7: TByteArray80;  { temp7 }
+  Temp8: TByteArray128;  { temp8 }
+  Temp9: TByteArray1;  { temp9 }
+  Temp10: TStr20;  { temp10 }
+  Temp11: TByteArray6;  { temp11 }
+  Temp12: TStr51;  { temp12 }
+  Temp13: TStr45;  { temp13 }
+  Temp14: TStr5;  { temp14 }
+  Temp15: TByteArray1;  { temp15 }
+  Temp16: TStr2;  { temp16 }
+  Temp17: TStr79;  { temp17 }
   Value3: byte;
-  Flag: boolean;
+  Flag: boolean;  { boolean for InfoTextUpdateInfoText14 }
   Value4: byte;
   Temp18: TStr2 absolute Temp11;
   Temp19: TFields8 absolute Temp11;
@@ -63,22 +64,23 @@ var
   Value10: byte absolute Temp3;
   Temp43: TByteArray1001 absolute Temp7;
 
+  { Write "Receiving PROFESSIONAL keyfile" and other text. }
   procedure InfoTextWriteWrite2;
   label Branch, Branch2, Branch3;
   var
-    Addr: pointer;
+    Addr: pointer;  { argument to getmem }
     Value11: byte;
-    Temp44: TByteArray131;
-    Total: longint;
-    Total2: longint;
+    Temp44: TByteArray131;  { temp44 }
+    Total: longint;  { UpdateCrc32 result }
+    Total2: longint;  { total2 }
     Num: word;
-    Total3: longint;
-    Total4: longint;
-    Temp45: TByteArray516;
+    Total3: longint;  { total3 }
+    Total4: longint;  { argument to fillchar }
+    Temp45: TByteArray516;  { argument to fillchar }
     Num2: word;
     Num3: word;
     Num4: word;
-    Total5: longint;
+    Total5: longint;  { argument to move }
     Value12: byte absolute Temp44;
     Temp46: TFields absolute Temp44;
     Temp47: TFields2 absolute Num2;
@@ -219,12 +221,13 @@ Branch3:
   end;
 
 
+  { Write "Insert a blank formatted floppy for backup purposes". }
   procedure InfoTextSetKey;
   var
-    Addr: pointer;
-    Temp49: TByteArray128;
+    Addr: pointer;  { argument to getmem }
+    Temp49: TByteArray128;  { temp49 }
     Num5: word;
-    Temp50: TFields3 absolute Temp49;
+    Temp50: TFields3 absolute Temp49;  { file used by InfoTextSetKey }
 
   begin
     getmem(Addr, 8192);                                               { Allocate the work area. }
@@ -264,15 +267,16 @@ Branch3:
   end;
 
 
+  { Associate a path with Temp55. }
   procedure InfoTextSetReset2;
   var
-    Temp51: TByteArray256;
+    Temp51: TByteArray256;  { temp51 }
     Num6: word;
-    Temp52: TStr13;
-    Temp53: TByteArray30;
-    Temp54: string;
+    Temp52: TStr13;  { argument to assign }
+    Temp53: TByteArray30;  { temp53 }
+    Temp54: string;  { argument to readln }
     Value13: byte;
-    Temp55: text absolute Temp51;
+    Temp55: text absolute Temp51;  { file used by InfoTextSetReset2 }
     Value14: byte absolute Temp54;
     Temp56: TByteArray256 absolute Temp54;
 
@@ -310,6 +314,7 @@ Branch3:
   end;
 
 
+  { Write "Sending information" and other text. }
   procedure InfoTextWriteWrite3(Arg14: TByteArray1001);
   label Branch4, Branch5, Branch6, Branch7;
   var
@@ -512,11 +517,12 @@ Branch7:
   end;
 
 
+  { Write "An error occured, try later". }
   procedure InfoTextWriteWrite4(Arg14: word);
   var
-    Temp51: TByteArray256;
+    Temp51: TByteArray256;  { temp51 }
     Value15: byte;
-    Temp55: text absolute Temp51;
+    Temp55: text absolute Temp51;  { file used by InfoTextWriteWrite4 }
     Temp57: TFields3 absolute Temp51;
 
   begin
@@ -584,15 +590,16 @@ Branch7:
   end;
 
 
+  { Write "Select dial prefix" and other text. }
   procedure InfoTextWriteDial(Arg15: TByteArray1001; Arg16: word; Arg14: byte);
   var
     Value16: byte;
-    Temp58: TByteArray1;
+    Temp58: TByteArray1;  { temp58 }
     Num7: word;
-    Letter: char;
-    Temp59: TByteArray1;
-    Temp60: TByteArray122;
-    Temp61: TByteArray122;
+    Letter: char;  { letter }
+    Temp59: TByteArray1;  { temp59 }
+    Temp60: TByteArray122;  { temp60 }
+    Temp61: TByteArray122;  { temp61 }
     Temp62: TStr60 absolute Temp60;
     Temp63: TStr60 absolute Temp61;
     Temp64: TFields31 absolute Temp61;
@@ -820,16 +827,18 @@ Branch7:
   end;
 
 
+  { Write a block to ImpoArea12. }
   procedure InfoTextUpdateInfoText11;
   var
-    Flag2: byte;
+    Flag2: byte;  { byte for InfoTextUpdateInfoText11 }
     Value17: byte;
-    Temp67: TByteArray6;
-    Temp68: TByteArray2;
+    Temp67: TByteArray6;  { temp67 }
+    Temp68: TByteArray2;  { temp68 }
     Num8: word;
     Num9: word;
-    Temp69: TByteArray8;
+    Temp69: TByteArray8;  { temp69 }
 
+    { Call TermKeysUpdateTermKeys20. }
     procedure InfoTextUpdateNumber;
 
     begin
@@ -838,11 +847,12 @@ Branch7:
     end;
 
 
+    { Write a block to ImpoArea12. }
     procedure InfoTextClearClose;
     var
       Num10: word;
-      Temp70: TByteArray1;
-      Temp71: TStr2;
+      Temp70: TByteArray1;  { temp70 }
+      Temp71: TStr2;  { argument to LeadingNumber }
 
     begin
       if (Value6=0) or (Temp20.f=0) then begin
@@ -1111,6 +1121,7 @@ Branch7:
   end;
 
 
+  { Update UserArea76, LastKey and call OpenWindow. }
   procedure InfoTextUpdateLine;
 
   begin
@@ -1152,6 +1163,7 @@ Branch7:
   end;
 
 
+  { Call TermKeysUpdateTermKeys19. }
   procedure InfoTextUpdateInfoText12;
 
   begin
@@ -1159,6 +1171,7 @@ Branch7:
   end;
 
 
+  { Update UserArea76, LastKey and call OpenWindow. }
   procedure InfoTextUpdateInfoText13;
 
   begin
@@ -1173,10 +1186,11 @@ Branch7:
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure SetSelect;
   var
-    Flag2: boolean;
-    Temp72: TByteArray12;
+    Flag2: boolean;  { boolean for SetSelect }
+    Temp72: TByteArray12;  { temp72 }
 
   begin
     { Save the screen for the dialogue. }

@@ -29,6 +29,7 @@ function RunApXmodem2(Arg4: pointer): byte;
 procedure ApXmodemCheckStatus2(Arg4: pointer);
 implementation
 
+{ Call ApXmodemSetStatus8. }
 procedure RunApXmodem(var Arg9; Arg7: longint; Arg6: boolean; Arg4: boolean);
 var
   ArgView: byte absolute Arg6;
@@ -39,6 +40,7 @@ begin
 end;
 
 
+{ Update FieldValue4, FieldValue5, FieldValue6 and call ApMiscUpdateApMisc. }
 procedure ApXmodemSetStatus8(var Arg8; Arg5: longint; Arg7: byte; Arg6: byte; Arg4: word);
 var
   Num: longint;
@@ -81,6 +83,7 @@ begin
 end;
 
 
+{ Call FreeApAbsPcl4 and UpdateSmalHel3. }
 procedure FreeApXmodem3(var Arg4);
 
 begin
@@ -90,6 +93,7 @@ begin
 end;
 
 
+{ Dispatch on FieldValue9. }
 procedure Set1KMode(Arg6: pointer; Arg4: byte);
 var
   Value: shortint;
@@ -123,6 +127,7 @@ begin
 end;
 
 
+{ Call PFields2. }
 procedure ApXmodemUpdateApXmodem21(Arg6: pointer; Arg4: byte);
 
 begin
@@ -130,6 +135,7 @@ begin
 end;
 
 
+{ Set the result to 71 or 67. }
 function GetHandshakeChar(Arg4: pointer): byte;
 
 begin
@@ -147,11 +153,12 @@ begin
 end;
 
 
+{ Call FlushOutBuffer and FaxCArea30. }
 procedure ApXmodemSetStatus(Arg4: pointer);
 var
   Value2: TByteArray8;
-  Temp: word;
-  Temp2: TByteArray1;
+  Temp: word;  { argument to NewTimer }
+  Temp2: TByteArray1;  { argument to CompArea4 }
   Num2: word;
   Temp3: TByteArray8 absolute Value2;
 
@@ -184,6 +191,7 @@ begin
 end;
 
 
+{ Call ApXmodemSetStatus and CompArea6. }
 procedure ApXmodemSetStatus9(Arg4: pointer);
 var
   Value3: word;
@@ -199,9 +207,10 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and ApXmodemSetStatus9 and compute the return value. }
 function ApXmodemSetStatus2(Arg4: pointer): boolean;
 var
-  Temp: TByteArray9;
+  Temp: TByteArray9;  { temp }
 
 begin
   if PFields3(PLongint(PPointer(Arg4)^)^)^.f<>0 then begin
@@ -214,6 +223,7 @@ begin
 end;
 
 
+{ Dispatch on Value3 and call CompArea4, CompArea6. }
 function ApXmodemSetStatus10(Arg4: pointer): boolean;
 var
   Value3: byte;
@@ -255,6 +265,7 @@ begin
 end;
 
 
+{ Dispatch on Value3 and call ApMiscUpdateApMisc, CompArea4. }
 function ApXmodemSetStatus3(Arg4: pointer): boolean;
 var
   Value3: byte;
@@ -320,11 +331,12 @@ begin
 end;
 
 
+{ Update FieldWord16, FieldValue26, FieldWord15 and call ApXmodemSetStatus. }
 procedure ProcessApXmodem(Arg9: pointer; var Arg7; Arg6: word; Arg4: byte);
 var
   Value3: integer;
-  Temp4: byte;
-  Temp5: TByteArray2;
+  Temp4: byte;  { argument to FaxCArea30 }
+  Temp5: TByteArray2;  { temp5 }
 
 begin
   with PView13(Arg9)^ do begin
@@ -368,6 +380,7 @@ begin
 end;
 
 
+{ Update FieldWord19, FieldValue27 and call ApMiscUpdateApMisc. }
 procedure ApXmodemSetStatus11(Arg6: pointer; Arg4: byte);
 
 begin
@@ -385,6 +398,7 @@ begin
 end;
 
 
+{ Dispatch on Value3 and call CompArea4, ApMiscUpdateApMisc. }
 function ApXmodemSetStatus12(Arg4: pointer): boolean;
 var
   Value3: byte;
@@ -426,6 +440,7 @@ begin
 end;
 
 
+{ Call FaxCArea30. }
 procedure SendHandshakeChar(Arg6: pointer; Arg4: byte);
 
 begin
@@ -439,6 +454,7 @@ begin
 end;
 
 
+{ Update FieldWord23, FieldValue30, FieldValue31 and call ApMiscUpdateApMisc. }
 function ApXmodemSetStatus13(Arg7: pointer; var Arg4): boolean;
 
 begin
@@ -467,6 +483,7 @@ begin
 end;
 
 
+{ Update FieldCount15, FieldWord24, FieldCount17 and call ApMiscUpdateApMisc. }
 procedure ApXmodemSetStatus4(Arg10: pointer; var Arg9; var Arg7; var Arg4);
 var
   Value: byte;
@@ -475,7 +492,7 @@ var
   Num3: word;
   Num4: byte;
   Value2: byte;
-  Temp6: TByteArray4;
+  Temp6: TByteArray4;  { temp6 }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -547,6 +564,7 @@ begin
 end;
 
 
+{ Call NewTimer and CompArea6 and compute the return value. }
 function ApXmodemStartTimer(Arg4: pointer): boolean;
 
 begin
@@ -565,6 +583,7 @@ begin
 end;
 
 
+{ Update FieldValue37, FieldWord32, FieldValue38 and call PFields6. }
 procedure ApXmodemSetStatus5(Arg4: pointer);
 
 begin
@@ -589,10 +608,11 @@ begin
 end;
 
 
+{ Dispatch on FieldValue45 and call NewTimer, ApAbsPclSetStatus5. }
 function ApXmodemSetStatus6(Arg4: pointer): byte;
 label Branch;
 var
-  Temp4: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
 
 begin
   with PView28(Arg4)^ do begin
@@ -783,6 +803,7 @@ Branch:
 end;
 
 
+{ Call ApXmodemSetStatus5 and FieldData11. }
 procedure ApXmodemCheckStatus(Arg4: pointer);
 var
   Value: byte;
@@ -806,6 +827,7 @@ begin
 end;
 
 
+{ Update FieldValue54, FieldValue56, FieldValue55 and call PFields6. }
 procedure ApXmodemSetStatus14(Arg4: pointer);
 
 begin
@@ -822,14 +844,16 @@ begin
 end;
 
 
+{ Dispatch on FieldValue66 and call ApMiscUpdateApMisc, ShowFirstStatus. }
 function RunApXmodem2(Arg4: pointer): byte;
 label Branch2;
 var
   Value3: byte;
   Num: word;
-  Temp5: byte;
+  Temp5: byte;  { temp5 }
   Num4: word;
 
+  { Update FieldValue57 and call ShowLastStatus. }
   procedure SetApXmodem6(Arg11: byte);
 
   begin
@@ -843,6 +867,7 @@ var
   end;
 
 
+  { Dispatch on FieldValue66 and call CompArea6, ApMiscUpdateApMisc. }
   function ApXmodemSetStatus7: boolean;
 
   begin
@@ -1080,10 +1105,11 @@ Branch2:
 end;
 
 
+{ Call ApXmodemSetStatus14 and FieldData20. }
 procedure ApXmodemCheckStatus2(Arg4: pointer);
 var
   Value: byte;
-  Temp5: TByteArray4;
+  Temp5: TByteArray4;  { temp5 }
 
 begin
   with PView39(PPointer(Arg4)^)^ do begin

@@ -5,18 +5,18 @@ interface
 uses Imports;
 type
   TObjectView3 = object
-    Fields: record case byte of
-      255: (x: array[0..7] of byte);
-      0: (DataCount: longint);
-      1: (DataView: TFields);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..7] of byte);  { raw bytes of TObjectView3 }
+      0: (DataCount: longint);  { data count }
+      1: (DataView: TFields);  { data view }
     end;
     constructor InitScriLabe;
   end;
   TObjectView4 = object
-    Fields: record case byte of
-      255: (x: array[0..7] of byte);
-      0: (DataView2: TFields2);
-      1: (DataPtr: pointer);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..7] of byte);  { raw bytes of TObjectView4 }
+      0: (DataView2: TFields2);  { data view2 }
+      1: (DataPtr: pointer);  { data ptr }
     end;
     destructor UpdateScriLabe2;
   end;
@@ -25,6 +25,7 @@ function ScriLabeWriteLine(var Arg; var Arg2): longint;
 procedure UpdateScriLabe(Arg3: TStr30; Arg: longint; var Arg2);
 implementation
 
+{ Initialize the TObjectView3 instance. }
 constructor TObjectView3.InitScriLabe;
 
 begin
@@ -33,6 +34,7 @@ begin
 end;
 
 
+{ Run cleanup for the TObjectView4 instance. }
 destructor TObjectView4.UpdateScriLabe2;
 
 begin
@@ -41,11 +43,12 @@ begin
 end;
 
 
+{ Fill the buffer at Value. }
 function ClearScriLabe(Arg4: string; Arg3: longint; Arg: longint; var Arg2): longint;
 var
-  Temp: TByteArray22;
+  Temp: TByteArray22;  { temp }
   Num: word;
-  Total: longint;
+  Total: longint;  { ListBaseGetListBase2 result }
   Value: byte absolute Temp;
   Temp2: TFields3 absolute Temp;
   Temp3: TFields4 absolute Temp;
@@ -68,13 +71,14 @@ begin
 end;
 
 
+{ Write "Unknown label in line". }
 function ScriLabeWriteLine(var Arg; var Arg2): longint;
 var
-  Total2: longint;
-  Total3: longint;
-  Total4: longint;
-  Temp6: TByteArray1;
-  Temp7: TStr20;
+  Total2: longint;  { total2 }
+  Total3: longint;  { argument to move }
+  Total4: longint;  { ListBaseGetListBase2 result }
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TStr20;  { GetStriList result }
   Num2: word;
   Temp8: TFields3 absolute Temp7;
   Temp9: TFields4 absolute Temp7;
@@ -103,6 +107,7 @@ begin
 end;
 
 
+{ Call GetListBase. }
 procedure UpdateScriLabe(Arg3: TStr30; Arg: longint; var Arg2);
 
 begin

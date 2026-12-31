@@ -4,9 +4,11 @@ unit CpuProb3;
 interface
 uses Imports;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure ProcessCpuProbe(Arg: word); near;
 begin end;
 
+{ Transfer control to ProcessCpuProbe in assembly. }
 function RunCpuProbe3: word; near; assembler;
 
   asm

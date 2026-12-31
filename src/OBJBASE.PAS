@@ -5,11 +5,11 @@ interface
 uses Imports;
 type
   TObjectView = object
-    Fields: record case byte of
-      255: (x: array[0..23] of byte);
-      0: (DataValue: byte);
-      1: (DataView: TFields);
-      2: (DataView2: TFields2);
+    Fields: record case byte of  { fields }
+      255: (x: array[0..23] of byte);  { raw bytes of TObjectView }
+      0: (DataValue: byte);  { data value }
+      1: (DataView: TFields);  { data view }
+      2: (DataView2: TFields2);  { data view2 }
     end;
     constructor InitObjBase;
   end;
@@ -18,9 +18,10 @@ function ObjBaseGetObjBase(Arg: byte; var Arg2): byte;
 function ObjBaseGetObjBase2(var Arg2): byte;
 implementation
 
+{ Initialize the TObjectView instance. }
 constructor TObjectView.InitObjBase;
 var
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
 
 begin
   Fields.DataValue := 0;
@@ -29,9 +30,10 @@ begin
 end;
 
 
+{ Call TFields3 and TFields4 and compute the return value. }
 function GetObjBase(Arg: char; var Arg2): boolean;
 var
-  Temp: TByteArray1;
+  Temp: TByteArray1;  { temp }
   Idx: integer;
   Num: word;
   Value: byte absolute Idx;
@@ -68,6 +70,7 @@ begin
 end;
 
 
+{ Set the result to TFields5(Arg2).f[Arg-1] or 0. }
 function ObjBaseGetObjBase(Arg: byte; var Arg2): byte;
 
 begin
@@ -79,6 +82,7 @@ begin
 end;
 
 
+{ Return byte(Arg2). }
 function ObjBaseGetObjBase2(var Arg2): byte;
 
 begin

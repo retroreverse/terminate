@@ -3,31 +3,36 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray1 = array[0..0] of byte;
   TStr160 = string[160];
   TStr32 = string[32];
   TStr62 = string[62];
-var CentreCol: byte;
-var ScreenCols: char;
-var OpCrArea13: boolean;
-var VideoSeg: word;
-var ErrTArea: boolean;
-var UserArea76: char;
+var CentreCol: byte;  { imported byte in TFAX }
+var ScreenCols: char;  { imported char in TFAX }
+var OpCrArea13: boolean;  { imported boolean in TFAX }
+var VideoSeg: word;  { imported word in TFAX }
+var ErrTArea: boolean;  { imported boolean in TFAX }
+var UserArea76: char;  { imported char in TFAX }
 procedure WaitRetrace;
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 function RepeatChar(Code: byte; Width: byte): string;
 procedure WriteAt(Col: byte; Row: byte; S: string);
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 implementation
+{ Link stub for WaitRetrace; the defining unit supplies the code. }
 procedure WaitRetrace;
 begin end;
+{ Link stub for ColourRect; the defining unit supplies the code. }
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 begin end;
+{ Link stub for RepeatChar; the defining unit supplies the code. }
 function RepeatChar(Code: byte; Width: byte): string;
 begin end;
+{ Link stub for WriteAt; the defining unit supplies the code. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 begin end;
+{ Link stub for WriteColourAt; the defining unit supplies the code. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 begin end;
 end.

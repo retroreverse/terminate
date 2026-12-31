@@ -32,9 +32,10 @@ procedure SetHost;
 procedure HostMailUpdateHostMail15;
 implementation
 
+{ Call TermEngClearBuffer and FaxPickUpdateFaxPick and compute the return value. }
 function GetReceive(Arg3: byte): boolean;
 var
-  Temp: TStr20;
+  Temp: TStr20;  { argument to HostModeWriteWrite4 }
   Value: byte absolute Temp;
 
 begin
@@ -67,6 +68,7 @@ begin
 end;
 
 
+{ Return GetScreSave or (CompArea5(EngArea8)<>0). }
 function GetHostMail: boolean;
 
 begin
@@ -74,10 +76,11 @@ begin
 end;
 
 
+{ Write "Keyboard locked". }
 function GetKeyboard: word;
 var
-  Temp2: TByteArray1;
-  Temp3: TStr8;
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr8;  { ShowDialogsPassword result }
   Num: word;
 
 begin
@@ -99,6 +102,7 @@ begin
 end;
 
 
+{ Call PutString and UpdateOpCrt10. }
 procedure UpdateHostMail;
 
 begin
@@ -116,6 +120,7 @@ begin
 end;
 
 
+{ Call WinPickUpdateWinPick20 and TermEngClearBuffer. }
 procedure HostMailUpdateHostMail;
 
 begin
@@ -128,9 +133,10 @@ begin
 end;
 
 
+{ Update Temp4. }
 function HostMailGetHostMail(Arg3: string): string;
 var
-  Temp4: TStr79;
+  Temp4: TStr79;  { temp4 }
   Value2: byte absolute Temp4;
 
 begin
@@ -160,9 +166,10 @@ begin
 end;
 
 
+{ Call PFields5 and PFields6 and compute the return value. }
 function HostMailGetHostMail2: longint;
 var
-  Total: longint;
+  Total: longint;  { PFields7 result }
 
 begin
   if MenuFmtGetMenuFmt7<PFields5(HostArea15)^.f then begin
@@ -181,9 +188,10 @@ begin
 end;
 
 
+{ Update Letter, WinPArea18, UserArea76 and call WriteColourAt. }
 procedure HostMailUpdateHangup;
 var
-  Letter: char;
+  Letter: char;  { letter }
 
 begin
   Letter := UserArea76;
@@ -197,6 +205,7 @@ begin
 end;
 
 
+{ Call EngArea49 and PutString. }
 procedure HostMailUpdateHostMail2(Arg3: string);
 var
   Value3: byte;
@@ -222,11 +231,12 @@ begin
 end;
 
 
+{ Dispatch on HostArea12 and call NewTimerSecs, TermKeysUpdateTransfer. }
 function HostMailWriteWrite(Arg3: byte): word;
 var
-  Temp2: byte;
-  Temp3: TByteArray9;
-  Flag: boolean;
+  Temp2: byte;  { temp2 }
+  Temp3: TByteArray9;  { argument to NewTimerSecs }
+  Flag: boolean;  { pos result }
   Temp5: TByteArray8 absolute Temp3;
 
 begin
@@ -360,9 +370,10 @@ begin
 end;
 
 
+{ Update Arg6, LastKey, Arg2 and call HostMailUpdateHostMail2. }
 function HostMailGetHostMail3(var Arg2: openstring; Arg6: byte; Arg3: byte): word;
 var
-  Temp2: TByteArray1;
+  Temp2: TByteArray1;  { temp2 }
   Num2: char;
   Value4: byte;
 
@@ -441,6 +452,7 @@ begin
 end;
 
 
+{ Call PFields4 and HostMailUpdateHostMail2. }
 procedure HostMailUpdateHostMail3;
 
 begin
@@ -457,15 +469,16 @@ begin
 end;
 
 
+{ Update LastKey, FidoArea18 and call PFields4. }
 procedure HostMailUpdateHostMail4;
 var
   Value5: TByteArray2;
   Num2: word;
-  Temp6: TStr71;
+  Temp6: TStr71;  { argument to WordAt }
   Value6: TStr13;
-  Temp7: TByteArray30;
+  Temp7: TByteArray30;  { argument to FindNext }
   Value7: byte;
-  Temp8: TByteArray1;
+  Temp8: TByteArray1;  { temp8 }
   Num3: word;
   Value8: byte;
   Value9: byte absolute Temp6;
@@ -573,21 +586,23 @@ begin
 end;
 
 
+{ Associate a path with Temp14. }
 procedure HostMailUpdateHostMail5(Arg6: string; Arg3: byte);
 var
-  Temp10: TByteArray128;
+  Temp10: TByteArray128;  { temp10 }
   Value10: byte;
-  Temp11: TByteArray1;
+  Temp11: TByteArray1;  { temp11 }
   Num4: word;
   Num5: word;
-  Temp12: TByteArray512;
-  Letter2: char;
+  Temp12: TByteArray512;  { temp12 }
+  Letter2: char;  { letter2 }
   Value11: byte;
-  Temp13: string;
+  Temp13: string;  { temp13 }
   Temp14: TFields12 absolute Temp10;
   Temp15: TCharArray1 absolute Letter2;
   Value12: byte absolute Temp13;
 
+  { Read a block from Temp14. }
   function HostMailReadMenu: boolean;
 
   begin
@@ -692,6 +707,7 @@ begin
 end;
 
 
+{ Call HostMailUpdateHostMail2 and HostMailGetHostMail3. }
 procedure HostMailUpdateHostMail6(Arg4: TStr80; var Arg2; Arg5: byte; Arg6: byte; Arg3: byte);
 
 begin
@@ -709,6 +725,7 @@ begin
 end;
 
 
+{ Call HostMailUpdateHostMail2 and HostMailUpdateHostMail5. }
 procedure HostMailUpdateUser;
 
 begin
@@ -737,9 +754,10 @@ begin
 end;
 
 
+{ Return (Value13<>0) and ((Value14<>0) and (Value13>=Value14)). }
 function HostMailGetHostMail4(Arg3: char): boolean;
 var
-  Temp: TStr20;
+  Temp: TStr20;  { argument to pos }
   Value13: byte;
   Value14: byte;
 
@@ -751,9 +769,10 @@ begin
 end;
 
 
+{ Call HostMailUpdateHostMail6 and HostMailUpdateHostMail2. }
 procedure HostMailUpdateHostMail7;
 var
-  Temp16: TStr25;
+  Temp16: TStr25;  { argument to UpdateApmiApmo4 }
   Value15: byte absolute Temp16;
 
 begin
@@ -781,6 +800,7 @@ begin
 end;
 
 
+{ Call HostMailUpdateHostMail2 and HostMailUpdateHostMail6. }
 procedure HostMailUpdateHostMail8;
 
 begin
@@ -815,9 +835,10 @@ begin
 end;
 
 
+{ Update Letter. }
 procedure HostMailUpdateHostMail9(var Arg3);
 var
-  Letter: byte;
+  Letter: byte;  { pos result }
   Value5: char;
 
 begin
@@ -836,6 +857,7 @@ begin
 end;
 
 
+{ Call UpdateHostMail and HostMailUpdateHostMail2. }
 procedure HostMailUpdateHostMail10;
 
 begin
@@ -863,24 +885,26 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure HostMailUpdateHostMail12;
 var
   Num2: longint;
-  Total: longint;
+  Total: longint;  { total }
   Value16: byte;
-  Temp17: TByteArray1;
+  Temp17: TByteArray1;  { temp17 }
   Value17: byte;
-  Temp18: TStr50;
-  Temp19: TByteArray1;
-  Temp20: TStr24;
+  Temp18: TStr50;  { temp18 }
+  Temp19: TByteArray1;  { temp19 }
+  Temp20: TStr24;  { temp20 }
   Value18: byte;
   Value6: byte;
-  Temp21: TStr21;
+  Temp21: TStr21;  { temp21 }
   Value19: byte;
   Value20: byte;
   Value21: byte absolute Temp18;
   Value22: byte absolute Temp20;
 
+  { Call PFields6 and SeekWrite. }
   procedure HostMailUpdateError(Arg13: byte);
 
   begin
@@ -903,6 +927,7 @@ var
   end;
 
 
+  { Call HostMailUpdateHostMail2. }
   procedure HostMailUpdateHostMail11;
 
   begin
@@ -913,6 +938,7 @@ var
   end;
 
 
+  { Associate a path with PbFiArea18. }
   procedure HostMailSetFile(Arg13: TStr79);
   var
     ArgView3: TFields65 absolute Arg13;
@@ -2139,6 +2165,7 @@ begin
 end;
 
 
+{ Call UpdateHostMess. }
 procedure HostMailUpdateCarrier;
 
 begin
@@ -2150,6 +2177,7 @@ begin
 end;
 
 
+{ Update FieldValue, FieldValue2, Letter. }
 procedure HostMailUpdateHostMail13;
 var
   Letter: byte;
@@ -2184,6 +2212,7 @@ begin
 end;
 
 
+{ Call WriteColourAt. }
 procedure HostMailUpdateHostMail14;
 
 begin
@@ -2193,9 +2222,10 @@ begin
 end;
 
 
+{ Associate a path with ImpoArea12. }
 procedure SetHost;
 var
-  Letter: byte;
+  Letter: byte;  { letter }
 
 begin
   if maxavail<33338 then begin
@@ -2619,9 +2649,10 @@ begin
 end;
 
 
+{ Update MailFlags, FidoArea8, Letter and call PFields145. }
 procedure HostMailUpdateHostMail15;
 var
-  Letter: char;
+  Letter: char;  { letter }
   Value5: byte;
 
 begin

@@ -47,6 +47,7 @@ procedure SetApFossil10;
 procedure ApFossilUpdateApFossil54;
 implementation
 
+{ Call Intr. }
 procedure ApFossilUpdateApFossil42(var Arg4);
 
 begin
@@ -54,6 +55,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea12, FieldValue and call ApFossilUpdateApFossil42. }
 procedure SetApFossil(Arg4: pointer);
 
 begin
@@ -67,6 +69,7 @@ begin
 end;
 
 
+{ Update FossArea14, FossArea13, FossArea7 and call fillchar. }
 procedure ApFossilClearBuffer(Arg3: pointer; var Arg4);
 
 begin
@@ -80,6 +83,7 @@ begin
 end;
 
 
+{ Fill the buffer at FossArea6. }
 procedure AllocateApFossil(var Arg6; Arg3: shortint; Arg4: longint);
 var
   Value: byte;
@@ -169,6 +173,7 @@ begin
 end;
 
 
+{ Update PortResult, TimeArea3View, FieldWord7 and call AllocateApFossil. }
 procedure fInitPort(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11: byte; Arg6: byte; Arg5: longint; Arg4:
     word);
 
@@ -189,6 +194,7 @@ begin
 end;
 
 
+{ Fill the buffer at FossArea6. }
 procedure ApFossilClearApFossil3(Arg4: pointer);
 
 begin
@@ -199,6 +205,7 @@ begin
 end;
 
 
+{ Update PortResult, Idx, FossArea7 and call ApFossilUpdateApFossil42. }
 procedure ApFossilUpdateApFossil43(var Arg4);
 var
   Idx: word;
@@ -228,6 +235,7 @@ begin
 end;
 
 
+{ Update PortResult. }
 procedure ApFossilUpdateApFossil44(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
@@ -235,6 +243,7 @@ begin
 end;
 
 
+{ Set the result to true or false. }
 function GetApFossil(Arg3: longint; var Arg4): boolean;
 
 begin
@@ -271,13 +280,14 @@ begin
 end;
 
 
+{ Fill the buffer at FossArea6. }
 procedure ApFossilClearApFossil4(Arg10: pointer; Arg6: pointer; Arg3: byte; Arg5: shortint; Arg4: shortint);
 var
   Value: byte;
   Idx: byte;
   Value2: byte;
-  Addr: byte;
-  Temp: word;
+  Addr: byte;  { addr }
+  Temp: word;  { temp }
   ArgView: longint absolute Arg6;
 
 begin
@@ -380,11 +390,12 @@ begin
 end;
 
 
+{ Call ApFossilClearBuffer. }
 procedure DispatchApFossil(Arg7: pointer; var Arg12; var Arg10; var Arg6; var Arg5; Arg4: byte);
 var
   Idx: TByteArray2;
   Value2: byte;
-  Temp2: TByteArray18;
+  Temp2: TByteArray18;  { argument to ApFossilClearBuffer }
 
 begin
   with PView6(Arg7)^ do begin
@@ -432,6 +443,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea6, FossArea12 and call ApFossilUpdateApFossil42. }
 procedure SetApFossil12(Arg3: pointer; Arg5: byte; Arg4: byte);
 
 begin
@@ -454,6 +466,7 @@ begin
 end;
 
 
+{ Call SetApFossil6 and PByte. }
 procedure ApFossilUpdateApFossil45(Arg11: longint; Arg3: pointer; Arg4: pointer);
 
 begin
@@ -463,6 +476,7 @@ begin
 end;
 
 
+{ Return odd(FossArea7). }
 function fCharReady(Arg4: pointer): boolean;
 
 begin
@@ -477,10 +491,12 @@ begin
 end;
 
 
+{ Call ApFossilUpdateApFossil30. }
 procedure ApFossilUpdateApFossil31(Arg4: pointer);
 var
   Idx: integer;
 
+  { Update FossArea7, FossArea14, FossArea13 and call ApFossilUpdateApFossil42. }
   procedure ApFossilUpdateApFossil30;
 
   begin
@@ -523,6 +539,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea12, FieldValue35 and call ApFossilUpdateApFossil42. }
 procedure fGetChar(Arg3: pointer; var Arg4);
 
 begin
@@ -545,6 +562,7 @@ begin
 end;
 
 
+{ Call ApFossilUpdateApFossil31 and SetApFossil6. }
 procedure ApFossilUpdateApFossil32(Arg3: pointer; var Arg4);
 
 begin
@@ -566,6 +584,7 @@ begin
 end;
 
 
+{ Update PortResult and call ApFossilUpdateApFossil32. }
 procedure ApFossilUpdateApFossil33(Arg3: pointer; Arg4: pointer);
 
 begin
@@ -578,6 +597,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea12, PortResult and call SetApFossil6. }
 procedure ApFossilUpdateApFossil46(Arg6: pointer; var Arg5; Arg4: word);
 
 begin
@@ -601,10 +621,11 @@ begin
 end;
 
 
+{ Update PortResult, Temp, Addr and call ApFossilUpdateApFossil31. }
 procedure ApFossilUpdateApFossil47(Arg6: pointer; var Arg5; Arg4: word);
 var
-  Addr: pointer;
-  Temp: word;
+  Addr: pointer;  { argument to PByte }
+  Temp: word;  { temp }
   Num: word absolute Addr;
 
 begin
@@ -629,6 +650,7 @@ begin
 end;
 
 
+{ Call ApFossilUpdateApFossil47 and ApFossilUpdateApFossil46. }
 procedure ApFossilUpdateApFossil48(Arg6: pointer; Arg5: pointer; Arg4: word);
 
 begin
@@ -641,6 +663,7 @@ begin
 end;
 
 
+{ Update PortResult, FossArea6, FossArea7 and call ApFossilUpdateApFossil42. }
 procedure fPutChar(Arg5: pointer; Arg4: byte);
 
 begin
@@ -664,6 +687,7 @@ begin
 end;
 
 
+{ Set the result to fCharReady(Arg4) or true. }
 function ApFossilGetApFossil5(Arg4: pointer): boolean;
 
 begin
@@ -677,6 +701,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea12, FieldValue39 and call ApFossilUpdateApFossil42. }
 function fTransReady(Arg4: pointer): boolean;
 
 begin
@@ -691,6 +716,7 @@ begin
 end;
 
 
+{ Call SetApFossil6. }
 procedure RunApFossil(Arg4: longint);
 
 begin
@@ -698,30 +724,35 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApFossilUpdateApFossil49(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApFossilUpdateApFossil50(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApFossilUpdateApFossil51(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApFossilUpdateApFossil52(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Call FieldData12. }
 procedure SetApFossil6(Arg5: pointer; Arg4: word);
 
 begin
@@ -737,6 +768,7 @@ begin
 end;
 
 
+{ Call SetApFossil and compute the return value. }
 function GetApFossil2(Arg4: pointer): byte;
 
 begin
@@ -745,6 +777,7 @@ begin
 end;
 
 
+{ Call SetApFossil and compute the return value. }
 function GetApFossil3(Arg4: pointer): byte;
 
 begin
@@ -753,8 +786,10 @@ begin
 end;
 
 
+{ Update PortResult, FossArea7, FossArea6 and call SetApFossil6. }
 procedure RunApFossil11(Arg11: pointer; Arg6: byte; Arg3: word; Arg5: word; Arg4: word);
 
+  { Update PortResult, FossArea7, FossArea6 and call SetApFossil6. }
   procedure SetApFossil13(var Arg13);
 
   begin
@@ -795,9 +830,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function GetApFossil4(Arg4: pointer): byte;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
 
 begin
   if PFields8(Arg4)^.f=1 then begin
@@ -808,6 +844,7 @@ begin
 end;
 
 
+{ Update PortResult, FossArea6, FossArea7 and call ApFossilUpdateApFossil42. }
 procedure SetApFossil8(Arg11: pointer; Arg6: byte; Arg3: word; Arg5: word; Arg4: word);
 var
   ArgView2: byte absolute Arg4;
@@ -845,9 +882,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function GetApFossil5(Arg4: pointer): byte;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
 
 begin
   if PFields9(Arg4)^.f<>0 then begin
@@ -858,6 +896,7 @@ begin
 end;
 
 
+{ Call SetApFossil6. }
 procedure RunApFossil6(Arg6: longint; Arg3: word; Arg5: word; Arg4: word);
 
 begin
@@ -865,17 +904,18 @@ begin
 end;
 
 
+{ Call ApFossilClearBuffer and PWord. }
 procedure SetApFossil9(Arg8: pointer; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
 var
-  Temp3: TByteArray5;
+  Temp3: TByteArray5;  { temp3 }
   Num2: word;
   Num3: word;
   Num4: word;
   Num5: word;
-  Temp2: TByteArray8;
+  Temp2: TByteArray8;  { argument to ApFossilClearBuffer }
   Num6: word;
   Num7: word;
-  Temp4: TByteArray2;
+  Temp4: TByteArray2;  { temp4 }
   Num8: word;
 
 begin
@@ -910,6 +950,7 @@ begin
 end;
 
 
+{ Update FossArea7, FossArea12, FieldCount28 and call ApFossilUpdateApFossil42. }
 procedure ApFossilUpdateApFossil53(Arg3: pointer; Arg5: byte; Arg4: byte);
 
 begin
@@ -932,6 +973,7 @@ begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure SetApFossil10;
 
 begin
@@ -966,6 +1008,7 @@ begin
 end;
 
 
+{ Update UartArea53. }
 procedure ApFossilUpdateApFossil54;
 
 begin

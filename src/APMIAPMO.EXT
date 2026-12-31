@@ -3,19 +3,19 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TFields = record Filler: array[0..0] of byte; f: byte end;  { view starts at +0x01, TFields member f }
   TByteArray256 = array[0..255] of byte;
   TStr4 = string[4];
   TByteArray2 = array[0..1] of byte;
-  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TFields2 = record Filler: array[0..0] of byte; f: char end;  { view starts at +0x01, TFields2 member f }
   TByteArray38 = array[0..37] of byte;
   TCallBack = function: word;
   TCharSet = set of 0..255;
-var miApArea2: TCharSet;
-var miApArea3: TByteArray38;
-var DosUpper: TByteArray38;
-var miApArea4: TCallBack;
-var miApArea4Ptr: pointer;
-var FaxCArea30View4: TByteArray2;
+var miApArea2: TCharSet;  { imported TCharSet in APMIAPMO }
+var miApArea3: TByteArray38;  { imported TByteArray38 in APMIAPMO }
+var DosUpper: TByteArray38;  { imported TByteArray38 in APMIAPMO }
+var miApArea4: TCallBack;  { imported callback for APMIAPMO }
+var miApArea4Ptr: pointer;  { imported pointer in APMIAPMO }
+var FaxCArea30View4: TByteArray2;  { imported TByteArray2 in APMIAPMO }
 implementation
 end.

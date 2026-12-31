@@ -2,44 +2,44 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var OpCrArea22: word;
-var OpCrArea36: word;
-var OpCrArea33: word;
-var OpCrArea18: word;
-var OpCrArea4: byte;
-var OpCrArea23: byte;
-var OpCrArea24: byte;
-var BiosSeg: word;
-var OpCrArea21: byte;
-var OpCrArea43: byte;
-var OpCrArea5: byte;
-var OpCrArea19: byte;
-var OpCrArea12: byte;
-var OpCrArea30: byte;
-var OpCrArea20: byte;
-var DirectVideo: byte;
-var UserArea76: byte;
-var OpCrArea27: byte;
-var OpCrArea35: byte;
-var OpCrArea26: byte;
-var OpCrArea8: byte;
-var OpCrArea2: byte;
-var OpCrArea10: word;
-var OpCrArea9: word;
-var OpCrArea28: word;
-var OpCrArea34: word;
-var OpCrArea14: byte;
-var OpCrArea16: byte;
-var OpCrArea15: byte;
-var OpCrArea17: byte;
-var OpCrArea3: byte;
-var OpCrArea6: byte;
-var OpCrArea13: byte;
-var OpCrArea29: word;
-var CheckSnow: byte;
-var OpCrArea25: byte;
-var OpCrArea40: byte;
-var OpCrArea31: word;
-var OpCrArea44: byte;
+var OpCrArea22: word;  { imported word in DOSUTI41 }
+var OpCrArea36: word;  { imported word in DOSUTI41 }
+var OpCrArea33: word;  { imported word in DOSUTI41 }
+var OpCrArea18: word;  { imported word in DOSUTI41 }
+var OpCrArea4: byte;  { imported byte in DOSUTI41 }
+var OpCrArea23: byte;  { imported byte in DOSUTI41 }
+var OpCrArea24: byte;  { imported byte in DOSUTI41 }
+var BiosSeg: word;  { imported word in DOSUTI41 }
+var OpCrArea21: byte;  { imported byte in DOSUTI41 }
+var OpCrArea43: byte;  { imported byte in DOSUTI41 }
+var OpCrArea5: byte;  { imported byte in DOSUTI41 }
+var OpCrArea19: byte;  { imported byte in DOSUTI41 }
+var OpCrArea12: byte;  { imported byte in DOSUTI41 }
+var OpCrArea30: byte;  { imported byte in DOSUTI41 }
+var OpCrArea20: byte;  { imported byte in DOSUTI41 }
+var DirectVideo: byte;  { imported byte in DOSUTI41 }
+var UserArea76: byte;  { imported byte in DOSUTI41 }
+var OpCrArea27: byte;  { imported byte in DOSUTI41 }
+var OpCrArea35: byte;  { imported byte in DOSUTI41 }
+var OpCrArea26: byte;  { imported byte in DOSUTI41 }
+var OpCrArea8: byte;  { imported byte in DOSUTI41 }
+var OpCrArea2: byte;  { imported byte in DOSUTI41 }
+var OpCrArea10: word;  { imported word in DOSUTI41 }
+var OpCrArea9: word;  { imported word in DOSUTI41 }
+var OpCrArea28: word;  { imported word in DOSUTI41 }
+var OpCrArea34: word;  { imported word in DOSUTI41 }
+var OpCrArea14: byte;  { imported byte in DOSUTI41 }
+var OpCrArea16: byte;  { imported byte in DOSUTI41 }
+var OpCrArea15: byte;  { imported byte in DOSUTI41 }
+var OpCrArea17: byte;  { imported byte in DOSUTI41 }
+var OpCrArea3: byte;  { imported byte in DOSUTI41 }
+var OpCrArea6: byte;  { imported byte in DOSUTI41 }
+var OpCrArea13: byte;  { imported byte in DOSUTI41 }
+var OpCrArea29: word;  { imported word in DOSUTI41 }
+var CheckSnow: byte;  { imported byte in DOSUTI41 }
+var OpCrArea25: byte;  { imported byte in DOSUTI41 }
+var OpCrArea40: byte;  { imported byte in DOSUTI41 }
+var OpCrArea31: word;  { imported word in DOSUTI41 }
+var OpCrArea44: byte;  { imported byte in DOSUTI41 }
 implementation
 end.

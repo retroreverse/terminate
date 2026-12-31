@@ -9,6 +9,7 @@ procedure LongShr;
 procedure LongShl;
 implementation
 {$F-}
+{ Leave state unchanged; this entry has an empty body. }
 procedure HaltError;
 begin
 end;

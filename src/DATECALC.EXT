@@ -3,25 +3,26 @@
 unit Imports;
 interface
 type
-  TFields = record Filler: array[0..1] of byte; f: word end;
-  TFields2 = record Filler: array[0..3] of byte; f: integer end;
-  TFields3 = record Filler: array[0..1] of byte; f: integer end;
+  TFields = record Filler: array[0..1] of byte; f: word end;  { view starts at +0x02, TFields member f }
+  TFields2 = record Filler: array[0..3] of byte; f: integer end;  { view starts at +0x04, TFields2 member f }
+  TFields3 = record Filler: array[0..1] of byte; f: integer end;  { view starts at +0x02, TFields3 member f }
   TByteArray8 = array[0..7] of byte;
-  TFields4 = record Filler: array[0..3] of byte; f: longint end;
-  TFields5 = record Filler: array[0..3] of byte; f: word end;
-  TFields6 = record Filler: array[0..5] of byte; f: byte end;
-  TFields7 = record Filler: array[0..7] of byte; f: byte end;
-  TFields8 = record Filler: array[0..9] of byte; f: byte end;
-  TFields9 = record Filler: array[0..5] of byte; f: word end;
-  TFields10 = record Filler: array[0..7] of byte; f: word end;
-  TFields11 = record Filler: array[0..9] of byte; f: word end;
+  TFields4 = record Filler: array[0..3] of byte; f: longint end;  { view starts at +0x04, TFields4 member f }
+  TFields5 = record Filler: array[0..3] of byte; f: word end;  { view starts at +0x04, TFields5 member f }
+  TFields6 = record Filler: array[0..5] of byte; f: byte end;  { view starts at +0x06, TFields6 member f }
+  TFields7 = record Filler: array[0..7] of byte; f: byte end;  { view starts at +0x08, TFields7 member f }
+  TFields8 = record Filler: array[0..9] of byte; f: byte end;  { view starts at +0x0A, TFields8 member f }
+  TFields9 = record Filler: array[0..5] of byte; f: word end;  { view starts at +0x06, TFields9 member f }
+  TFields10 = record Filler: array[0..7] of byte; f: word end;  { view starts at +0x08, TFields10 member f }
+  TFields11 = record Filler: array[0..9] of byte; f: word end;  { view starts at +0x0A, TFields11 member f }
   TByteArray1 = array[0..0] of byte;
   TByteArray2 = array[0..1] of byte;
-var DateArea: integer;
-var DateArea2: byte;
-var DateArea3: byte;
+var DateArea: integer;  { imported integer in DATECALC }
+var DateArea2: byte;  { imported byte in DATECALC }
+var DateArea3: byte;  { imported byte in DATECALC }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 implementation
+{ Link stub for GetDate; the defining unit supplies the code. }
 procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
 begin end;
 end.

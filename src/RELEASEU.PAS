@@ -46,6 +46,7 @@ begin
 end;
 
 
+{ Call InitReleaseTables. }
 procedure LoadReleaseInfo;
 
 begin

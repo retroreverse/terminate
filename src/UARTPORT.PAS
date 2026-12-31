@@ -47,6 +47,7 @@ procedure UartPortUpdateUartPort27;
 procedure UartPortUpdateUartPort41;
 implementation
 
+{ Call Intr. }
 procedure UartPortUpdateUartPort29(var Arg4);
 
 begin
@@ -54,6 +55,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, FieldValue and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort(Arg4: pointer);
 
 begin
@@ -67,11 +69,12 @@ begin
 end;
 
 
+{ Update PortResult, UartArea8, UartArea7 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort2(var Arg6; Arg3: shortint; Arg4: longint);
 var
   Value: byte;
-  Temp: byte;
-  Addr: TByteArray2;
+  Temp: byte;  { temp }
+  Addr: TByteArray2;  { addr }
 
 begin
   PortResult := 0;
@@ -181,6 +184,7 @@ begin
 end;
 
 
+{ Update PortResult, TimeArea3View, FieldWord7 and call UartPortUpdateUartPort2. }
 procedure UartPortUpdateUartPort3(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11: byte; Arg6: byte; Arg5:
   longint; Arg4:
     word);
@@ -207,9 +211,10 @@ begin
 end;
 
 
+{ Update PortResult, Temp, TimeArea3View and call UpdateSmalHel3. }
 procedure UartPortUpdateUartPort30(var Arg4);
 var
-  Temp: word;
+  Temp: word;  { PFields result }
 
 begin
   PortResult := 0;
@@ -225,12 +230,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartPortUpdateUartPort31(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Set the result to true or false. }
 function GetUartPort(Arg3: longint; var Arg4): boolean;
 
 begin
@@ -297,6 +304,7 @@ begin
 end;
 
 
+{ Dispatch on Arg3 and call UartPortUpdateUartPort21, UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort6(Arg10: pointer; Arg6: pointer; Arg3: byte; Arg5: shortint; Arg4: shortint);
 
 begin
@@ -345,6 +353,7 @@ begin
 end;
 
 
+{ Dispatch on UartArea10 and call UartPortUpdateUartPort29, UartPortUpdateUartPort21. }
 procedure UartPortUpdateUartPort7(Arg7: pointer; Arg12: pointer; Arg10: pointer; Arg6: pointer; Arg5: pointer; Arg4:
   byte);
 
@@ -412,6 +421,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, UartArea7 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort8(Arg3: pointer; Arg5: byte; Arg4: byte);
 
 begin
@@ -436,6 +446,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, UartArea7 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort9(Arg11: pointer; Arg3: pointer; Arg4: pointer);
 
 begin
@@ -452,6 +463,7 @@ begin
 end;
 
 
+{ Return odd(UartArea8). }
 function UartPortGetUartPort(Arg4: pointer): boolean;
 
 begin
@@ -466,10 +478,12 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort10. }
 procedure UartPortUpdateUartPort11(Arg4: pointer);
 var
-  Temp: integer;
+  Temp: integer;  { temp }
 
+  { Update UartArea8, UartArea15, UartArea9 and call UartPortUpdateUartPort29. }
   procedure UartPortUpdateUartPort10;
 
   begin
@@ -512,6 +526,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, FieldValue37 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort12(Arg3: pointer; var Arg4);
 
 begin
@@ -543,9 +558,10 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort11 and UartPortUpdateUartPort21. }
 procedure UartPortUpdateUartPort13(Arg3: pointer; var Arg4);
 var
-  Temp: TByteArray2;
+  Temp: TByteArray2;  { temp }
 
 begin
   with PView13(Arg3)^ do begin
@@ -566,6 +582,7 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort13 and UartPortUpdateUartPort12. }
 procedure UartPortUpdateUartPort14(Arg3: pointer; Arg4: pointer);
 
 begin
@@ -578,6 +595,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, PortResult and call UartPortUpdateUartPort21. }
 procedure UartPortUpdateUartPort32(Arg6: pointer; var Arg5; Arg4: word);
 
 begin
@@ -600,10 +618,11 @@ begin
 end;
 
 
+{ Update PortResult, Temp2, Addr and call UartPortUpdateUartPort11. }
 procedure UartPortUpdateUartPort33(Arg6: pointer; var Arg5; Arg4: word);
 var
-  Addr: pointer;
-  Temp2: word;
+  Addr: pointer;  { argument to PByte }
+  Temp2: word;  { temp2 }
   Num: word absolute Addr;
 
 begin
@@ -628,6 +647,7 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort33 and UartPortUpdateUartPort32. }
 procedure UartPortUpdateUartPort34(Arg6: pointer; Arg5: pointer; Arg4: word);
 
 begin
@@ -640,6 +660,7 @@ begin
 end;
 
 
+{ Update PortResult, UartArea8, UartArea13 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort15(Arg5: pointer; Arg4: byte);
 
 begin
@@ -661,6 +682,7 @@ begin
 end;
 
 
+{ Set the result to UartPortGetUartPort(Arg4) or true. }
 function UartPortGetUartPort2(Arg4: pointer): boolean;
 
 begin
@@ -674,6 +696,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, FieldValue42 and call UartPortUpdateUartPort29. }
 function UartPortGetUartPort3(Arg4: pointer): boolean;
 
 begin
@@ -688,6 +711,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, UartArea7 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort35(Arg4: pointer);
 
 begin
@@ -700,30 +724,35 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartPortUpdateUartPort36(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartPortUpdateUartPort37(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartPortUpdateUartPort38(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure UartPortUpdateUartPort39(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Call FieldData16. }
 procedure UartPortUpdateUartPort21(Arg5: pointer; Arg4: word);
 
 begin
@@ -739,6 +768,7 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort and compute the return value. }
 function UartPortGetUartPort8(Arg4: pointer): byte;
 
 begin
@@ -747,6 +777,7 @@ begin
 end;
 
 
+{ Call UartPortUpdateUartPort and compute the return value. }
 function UartPortGetUartPort9(Arg4: pointer): byte;
 
 begin
@@ -755,6 +786,7 @@ begin
 end;
 
 
+{ Update PortResult, UartArea8, UartArea13 and call UartPortUpdateUartPort21. }
 procedure UartPortUpdateUartPort22(Arg11: pointer; Arg6: byte; Arg3: word; Arg5: word; Arg4: word);
 var
   Value: byte;
@@ -821,9 +853,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function UartPortGetUartPort10(Arg4: pointer): byte;
 var
-  Temp2: TByteArray5;
+  Temp2: TByteArray5;  { temp2 }
 
 begin
   if PFields7(Arg4)^.f=1 then begin
@@ -834,6 +867,7 @@ begin
 end;
 
 
+{ Update PortResult, UartArea8, UartArea13 and call UartPortUpdateUartPort21. }
 procedure UartPortUpdateUartPort23(Arg11: pointer; Arg6: byte; Arg3: word; Arg5: word; Arg4: word);
 var
   ArgView: byte absolute Arg4;
@@ -888,9 +922,10 @@ begin
 end;
 
 
+{ Set the result to 1 or 0. }
 function UartPortGetUartPort11(Arg4: pointer): byte;
 var
-  Temp2: TByteArray5;
+  Temp2: TByteArray5;  { temp2 }
 
 begin
   if PFields8(Arg4)^.f<>0 then begin
@@ -901,6 +936,7 @@ begin
 end;
 
 
+{ Update PortResult, UartArea8, UartArea13 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort24(Arg6: pointer; Arg3: byte; Arg5: byte; Arg4: byte);
 
 begin
@@ -927,6 +963,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, FieldWord25 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort25(Arg8: pointer; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
 
 begin
@@ -965,6 +1002,7 @@ begin
 end;
 
 
+{ Update UartArea8, UartArea13, FieldCount27 and call UartPortUpdateUartPort29. }
 procedure UartPortUpdateUartPort40(Arg3: pointer; Arg5: byte; Arg4: byte);
 
 begin
@@ -993,6 +1031,7 @@ begin
 end;
 
 
+{ Update UartArea35, UartArea36, UartArea37. }
 procedure UartPortUpdateUartPort27;
 
 begin
@@ -1027,6 +1066,7 @@ begin
 end;
 
 
+{ Update UartArea53. }
 procedure UartPortUpdateUartPort41;
 
 begin

@@ -61,6 +61,7 @@ function ApAbsPclGetApAbsPcl9: longint;
 procedure ApAbsPclUpdateApAbsPcl24;
 implementation
 
+{ Update FieldPtr, FieldCount, FieldCount2 and call ApMiscUpdateApMisc. }
 procedure ApAbsPclSetStatus(var Arg6; Arg5: pointer; Arg4: word);
 
 begin
@@ -114,6 +115,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure FreeApAbsPcl4(var Arg4);
 
 begin
@@ -122,6 +124,7 @@ begin
 end;
 
 
+{ Call PFields3. }
 procedure SetShowStatusProc(Arg7: pointer; Arg4: pointer);
 var
   ArgView: longint absolute Arg4;
@@ -131,6 +134,7 @@ begin
 end;
 
 
+{ Call PFields4. }
 procedure SetNextFileFunc(Arg7: pointer; Arg4: pointer);
 var
   ArgView: longint absolute Arg4;
@@ -140,6 +144,7 @@ begin
 end;
 
 
+{ Call PFields5. }
 procedure SetFileMask(Arg7: pointer; Arg4: TStr79);
 
 begin
@@ -147,6 +152,7 @@ begin
 end;
 
 
+{ Call PFields6. }
 procedure SetFileList(Arg7: pointer; Arg4: longint);
 
 begin
@@ -154,6 +160,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and fillchar. }
 procedure ApAbsPclSetStatus2(Arg6: pointer; var Arg5; Arg4: word);
 
 begin
@@ -167,6 +174,7 @@ begin
 end;
 
 
+{ Call UpdateSmalHel3. }
 procedure ApAbsPclUpdateApAbsPcl18(Arg6: longint; var Arg5; Arg4: word);
 
 begin
@@ -174,6 +182,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and PByteArray2. }
 procedure ApAbsPclSetStatus3(Arg9: pointer; Arg7: pointer; Arg4: TStr79);
 var
   Temp: word;
@@ -204,6 +213,7 @@ begin
 end;
 
 
+{ Call PFields9. }
 procedure SetDestinationDirectory(Arg7: pointer; Arg4: TStr67);
 
 begin
@@ -211,6 +221,7 @@ begin
 end;
 
 
+{ Update FieldData. }
 procedure SetApAbsPcl5(Arg7: pointer; Arg4: TStr79);
 var
   Num: TByteArray4;
@@ -226,6 +237,7 @@ begin
 end;
 
 
+{ Call PFields10. }
 procedure SetLogFileProc(Arg7: pointer; Arg4: pointer);
 var
   ArgView: longint absolute Arg4;
@@ -235,6 +247,7 @@ begin
 end;
 
 
+{ Call PFields11. }
 procedure SetAcceptFileFunc(Arg7: pointer; Arg4: pointer);
 var
   ArgView: longint absolute Arg4;
@@ -244,6 +257,7 @@ begin
 end;
 
 
+{ Call PFields12. }
 procedure SetBackgroundProc(Arg7: pointer; Arg4: pointer);
 var
   ArgView: longint absolute Arg4;
@@ -253,6 +267,7 @@ begin
 end;
 
 
+{ Update FieldWord9, FieldWord10. }
 procedure SetHandshakeWait(Arg7: pointer; Arg5: word; Arg4: word);
 
 begin
@@ -267,6 +282,7 @@ begin
 end;
 
 
+{ Call PFields13. }
 procedure ApAbsPclUpdateApAbsPcl19(Arg5: pointer; Arg4: byte);
 
 begin
@@ -274,6 +290,7 @@ begin
 end;
 
 
+{ Call PFields14. }
 procedure ApAbsPclUpdateApAbsPcl20(Arg7: pointer; Arg4: longint);
 
 begin
@@ -281,6 +298,7 @@ begin
 end;
 
 
+{ Return ApmiApmoGetApmiApmo6(FieldText2). }
 function GetFilename(Arg4: pointer): TStr79;
 
 begin
@@ -290,6 +308,7 @@ begin
 end;
 
 
+{ Compute the result using PFields15. }
 function GetPathname(Arg4: pointer): TStr79;
 var
   Num2: TByteArray4;
@@ -299,18 +318,20 @@ begin
 end;
 
 
+{ Compute the result using PFields16. }
 function GetFileSize(Arg4: pointer): longint;
 var
-  Total: TByteArray4;
+  Total: TByteArray4;  { total }
 
 begin
   GetFileSize := PFields16(PPointer(Arg4)^)^.f;
 end;
 
 
+{ Update Total. }
 function GetBytesRemaining(Arg4: pointer): longint;
 var
-  Total: longint;
+  Total: longint;  { total }
 
 begin
   with PView6(PPointer(Arg4)^)^ do begin
@@ -323,11 +344,12 @@ begin
 end;
 
 
+{ Update Total, Temp2. }
 function GetApAbsPcl(Arg4: pointer): longint;
 var
   Num3: word;
-  Total: word;
-  Temp2: longint;
+  Total: word;  { OutBuffUsed result }
+  Temp2: longint;  { temp2 }
 
 begin
   with PView7(PPointer(Arg4)^)^ do begin
@@ -351,15 +373,17 @@ begin
 end;
 
 
+{ Compute the result using PFields17. }
 function GetElapsedTics(Arg4: pointer): longint;
 var
-  Total: TByteArray4;
+  Total: TByteArray4;  { total }
 
 begin
   GetElapsedTics := PFields17(PPointer(Arg4)^)^.f;
 end;
 
 
+{ Compute the result using PFields18. }
 function GetTotalErrors(Arg4: pointer): word;
 var
   Num3: TByteArray4;
@@ -369,6 +393,7 @@ begin
 end;
 
 
+{ Compute the result using PFields19. }
 function GetProtocol(Arg4: pointer): byte;
 var
   Num3: TByteArray5;
@@ -378,6 +403,7 @@ begin
 end;
 
 
+{ Compute the result using PFields20. }
 function GetBlockSize(Arg4: pointer): word;
 var
   Num3: TByteArray4;
@@ -387,6 +413,7 @@ begin
 end;
 
 
+{ Compute the result using GetApAbsPcl. }
 function GetBlockNum(Arg4: pointer): word;
 var
   Num3: TByteArray4;
@@ -396,6 +423,7 @@ begin
 end;
 
 
+{ Compute the result using boolean. }
 function SupportsBatch(Arg4: pointer): boolean;
 var
   Num3: TByteArray5;
@@ -405,6 +433,7 @@ begin
 end;
 
 
+{ Compute the result using PFields22. }
 function GetCheckType(Arg4: pointer): byte;
 var
   Num3: TByteArray5;
@@ -414,19 +443,21 @@ begin
 end;
 
 
+{ Compute the result using PFields23. }
 function GetInitialFilePos(Arg4: pointer): longint;
 var
-  Total: TByteArray4;
+  Total: TByteArray4;  { total }
 
 begin
   GetInitialFilePos := PFields23(PPointer(Arg4)^)^.f;
 end;
 
 
+{ Update Total, Temp2. }
 function ApAbsPclGetApAbsPcl7(Arg7: pointer; Arg4: pointer): longint;
 var
-  Total: longint;
-  Temp2: longint;
+  Total: longint;  { total }
+  Temp2: longint;  { temp2 }
   ArgView: longint absolute Arg4;
 
 begin
@@ -446,6 +477,7 @@ begin
 end;
 
 
+{ Call ApAbsPclSetStatus5. }
 procedure ShowFirstStatus(Arg4: pointer);
 
 begin
@@ -456,6 +488,7 @@ begin
 end;
 
 
+{ Call ApAbsPclSetStatus5. }
 procedure ShowLastStatus(Arg4: pointer);
 
 begin
@@ -468,6 +501,7 @@ begin
 end;
 
 
+{ Update FieldCount22, FieldCount23, FieldCount24. }
 procedure ResetStatus(Arg4: pointer);
 
 begin
@@ -485,18 +519,19 @@ begin
 end;
 
 
+{ Read a block from Temp4. }
 function ApAbsPclReadBlock(Arg9: pointer; Arg7: TStr79; Arg4: pointer): longint;
 var
   Num4: word;
   Num5: word;
   Num6: word;
-  Temp3: TByteArray128;
-  Addr: pointer;
-  Total2: longint;
-  Total3: longint;
-  Letter: char;
+  Temp3: TByteArray128;  { temp3 }
+  Addr: pointer;  { argument to GetSmalHel3 }
+  Total2: longint;  { total2 }
+  Total3: longint;  { UpdateCrc32 result }
+  Letter: char;  { letter }
   ArgView: longint absolute Arg4;
-  Temp4: TFields24 absolute Temp3;
+  Temp4: TFields24 absolute Temp3;  { file used by ApAbsPclReadBlock }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -542,18 +577,21 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApAbsPclUpdateApAbsPcl21(Arg6: word; Arg7: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApAbsPclUpdateApAbsPcl22(Arg7: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Set the result to 1. }
 function ApAbsPclGetApAbsPcl8(Arg5: word; Arg4: word): byte;
 
 begin
@@ -561,12 +599,14 @@ begin
 end;
 
 
+{ Leave state unchanged; this entry has an empty body. }
 procedure ApAbsPclUpdateApAbsPcl23(Arg5: word; Arg4: word);
 
 begin
 end;
 
 
+{ Dispatch on DosStatus and call ApMiscUpdateApMisc, CompArea6View8. }
 function ApAbsPclFindFile(Arg7: pointer; Arg4: pointer): byte;
 
 begin
@@ -607,11 +647,12 @@ begin
 end;
 
 
+{ Update Temp5, Temp6 and call ApMiscUpdateApMisc. }
 function ApAbsPclSetStatus4(Arg7: pointer; var Arg4): boolean;
 var
   Num7: word;
   Temp5: word;
-  Temp6: word;
+  Temp6: word;  { temp6 }
   Value: byte absolute Temp6;
 
 begin
@@ -648,6 +689,7 @@ begin
 end;
 
 
+{ Associate a path with FieldData2. }
 procedure ApAbsPclAssignFile4(Arg4: pointer);
 var
   Num8: word;
@@ -686,6 +728,7 @@ begin
 end;
 
 
+{ Call close. }
 procedure ApAbsPclCloseFile(Arg4: pointer);
 
 begin
@@ -700,12 +743,13 @@ begin
 end;
 
 
+{ Read a block from FieldData4. }
 function ApAbsPclReadBlock2(Arg9: pointer; var Arg7; var Arg4): byte;
 var
   Num7: word;
-  Temp5: word;
-  Temp6: word;
-  Temp7: word;
+  Temp5: word;  { temp5 }
+  Temp6: word;  { temp6 }
+  Temp7: word;  { argument to CompArea6View8 }
 
 begin
   ApMiscUpdateApMisc(0);
@@ -756,16 +800,17 @@ begin
 end;
 
 
+{ Associate a path with Temp13. }
 function ApAbsPclAssignFile2(var Arg4): boolean;
 var
-  Temp8: TStr67;
-  Temp9: TStr8;
-  Temp10: TStr4;
+  Temp8: TStr67;  { temp8 }
+  Temp9: TStr8;  { temp9 }
+  Temp10: TStr4;  { temp10 }
   Num9: word;
-  Temp11: TByteArray128;
+  Temp11: TByteArray128;  { temp11 }
   Value2: byte absolute Temp10;
   Temp12: TByteArray5 absolute Temp10;
-  Temp13: TFields24 absolute Temp11;
+  Temp13: TFields24 absolute Temp11;  { file used by ApAbsPclAssignFile2 }
 
 begin
   FSplit(TStr79(Arg4), Temp8, Temp9, Value2);                         { Separate the drive, path, name and extension. }
@@ -797,11 +842,12 @@ begin
 end;
 
 
+{ Associate a path with FieldData5. }
 procedure ApAbsPclAssignFile5(Arg4: pointer);
 var
-  Temp14: TStr67;
-  Temp15: TStr8;
-  Temp: TStr4;
+  Temp14: TStr67;  { argument to FSplit }
+  Temp15: TStr8;  { argument to FSplit }
+  Temp: TStr4;  { argument to FSplit }
   Num: word;
   Temp16: TFields8 absolute Temp15;
 
@@ -850,6 +896,7 @@ begin
 end;
 
 
+{ Write a block to FieldData7. }
 procedure ApAbsPclWriteBlock(Arg4: pointer);
 var
   Num8: word;
@@ -877,19 +924,21 @@ begin
 end;
 
 
+{ Position the file cursor in FieldData9. }
 function RunApAbsPcl4(Arg6: pointer; var Arg5; Arg4: word): byte;
 var
   Num7: word;
-  Temp5: word;
-  Temp6: word;
+  Temp5: word;  { temp5 }
+  Temp6: word;  { temp6 }
 
+  { Write a block to FieldData8. }
   procedure ApAbsPclWriteBlock3;
   var
     Value3: byte;
-    Temp17: TByteArray1;
-    Flag: boolean;
-    Flag2: boolean;
-    Temp18: TByteArray4;
+    Temp17: TByteArray1;  { argument to UartArea39 }
+    Flag: boolean;  { argument to UartArea39 }
+    Flag2: boolean;  { boolean for ApAbsPclWriteBlock3 }
+    Temp18: TByteArray4;  { temp18 }
 
   begin
     with PView19(PPointer(Arg6)^)^ do begin
@@ -976,6 +1025,7 @@ begin
 end;
 
 
+{ Call ApMiscUpdateApMisc and FieldData10. }
 procedure ApAbsPclSetStatus5(Arg7: pointer; Arg5: boolean; Arg4: boolean);
 var
   Num8: word;
@@ -994,6 +1044,7 @@ begin
 end;
 
 
+{ Call delete and compute the return value. }
 function TrimZeros(Arg4: string): string;
 var
   Num10: word;
@@ -1016,6 +1067,7 @@ begin
 end;
 
 
+{ Update Arg4. }
 function OctalStr(Arg4: longint): string;
 type
   digits = array[0..15] of char;
@@ -1031,12 +1083,13 @@ begin
 end;
 
 
+{ Update Arg4, Total5, Idx. }
 function OctalStr2Long(Arg4: string): longint;
 var
   Idx: integer;
   Num11: word;
-  Total4: longint;
-  Total5: longint;
+  Total4: longint;  { argument to val }
+  Total5: longint;  { total5 }
   Num12: word;
   ArgView: byte absolute Arg4;
   ArgView2: TCharArray256 absolute Arg4;
@@ -1060,18 +1113,19 @@ begin
 end;
 
 
+{ Update Temp23, Temp22 and call UnpackTime. }
 function ApAbsPclUnpackDate(Arg4: longint): longint;
 var
-  Temp5: TByteArray1;
+  Temp5: TByteArray1;  { temp5 }
   Num3: byte;
-  Temp6: TByteArray1;
-  Total: byte;
-  Temp7: TByteArray1;
-  Temp19: byte;
-  Temp20: longint;
-  Temp21: word;
-  Temp22: longint;
-  Temp23: longint;
+  Temp6: TByteArray1;  { temp6 }
+  Total: byte;  { argument to SecondsSinceMidnight }
+  Temp7: TByteArray1;  { temp7 }
+  Temp19: byte;  { argument to SecondsSinceMidnight }
+  Temp20: longint;  { temp20 }
+  Temp21: word;  { argument to UnpackTime }
+  Temp22: longint;  { SecondsSinceMidnight result }
+  Temp23: longint;  { DayNumber result }
   Num13: word;
   Value4: longint;
   Temp24: TFields27 absolute Temp20;
@@ -1088,17 +1142,18 @@ begin
 end;
 
 
+{ Return pointer(Total6). }
 function ApAbsPclPackDate(Arg4: longint): pointer;
 var
   Num3: word;
-  Total: word;
-  Temp19: word;
-  Temp2: TByteArray2;
-  Temp20: TByteArray2;
-  Temp21: TByteArray2;
-  Temp22: longint;
-  Temp23: longint;
-  Total6: longint;
+  Total: word;  { total }
+  Temp19: word;  { temp19 }
+  Temp2: TByteArray2;  { argument to SetDateCalc }
+  Temp20: TByteArray2;  { argument to SetDateCalc }
+  Temp21: TByteArray2;  { argument to SetDateCalc }
+  Temp22: longint;  { argument to SetDateCalc2 }
+  Temp23: longint;  { argument to SetDateCalc4 }
+  Total6: longint;  { argument to PackTime }
   Value5: byte;
   Value4: byte;
   Value6: byte;
@@ -1116,17 +1171,18 @@ begin
 end;
 
 
+{ Return ApAbsPclUnpackDate(Total). }
 function ApAbsPclGetApAbsPcl9: longint;
 var
-  Total: longint;
-  Temp19: TByteArray2;
-  Temp2: TByteArray2;
-  Temp20: TByteArray2;
-  Temp21: TByteArray2;
-  Temp26: TByteArray2;
-  Temp22: TByteArray2;
-  Temp27: TByteArray2;
-  Temp23: TByteArray2;
+  Total: longint;  { total }
+  Temp19: TByteArray2;  { argument to GetTime }
+  Temp2: TByteArray2;  { argument to GetTime }
+  Temp20: TByteArray2;  { argument to GetTime }
+  Temp21: TByteArray2;  { argument to GetDate }
+  Temp26: TByteArray2;  { argument to GetDate }
+  Temp22: TByteArray2;  { argument to GetDate }
+  Temp27: TByteArray2;  { argument to GetTime }
+  Temp23: TByteArray2;  { argument to GetDate }
 
 begin
   GetTime(Temp20, Temp2, Temp19, Temp27);                             { Read the system clock. }
@@ -1136,6 +1192,7 @@ begin
 end;
 
 
+{ Update AbsPArea5, AbsPArea4Count. }
 procedure ApAbsPclUpdateApAbsPcl24;
 
 begin

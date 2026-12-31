@@ -11,6 +11,7 @@ function GetMemory(Arg: byte): boolean;
 procedure FaxPickUpdateFaxPick2(Arg: byte);
 implementation
 
+{ Call PWord. }
 procedure UpdateFaxPick(Arg5: word; Arg2: word; Arg: pointer);
 
 begin
@@ -19,6 +20,7 @@ begin
 end;
 
 
+{ Set the result to 0 or 1. }
 function GetFaxPick: byte;
 
 begin
@@ -29,12 +31,13 @@ begin
 end;
 
 
+{ Update FaxRArea, Temp3, LastKey and call ShowFaxDialPage. }
 procedure FaxPickUpdateFaxPick(var Arg);
 var
-  Temp: TByteArray770;
+  Temp: TByteArray770;  { temp }
   Value: byte;
-  Temp2: TByteArray1;
-  Temp3: TStr79;
+  Temp2: TByteArray1;  { temp2 }
+  Temp3: TStr79;  { GetFaxData4 result }
   Value2: byte absolute Temp3;
 
 begin
@@ -78,6 +81,7 @@ begin
 end;
 
 
+{ Write "Not a faxmodem". }
 procedure WriteReceive(Arg3: byte; Arg: byte);
 
 begin
@@ -127,6 +131,7 @@ begin
 end;
 
 
+{ Call OpenInit and FaxClassSetStatus9 and compute the return value. }
 function GetMemory(Arg: byte): boolean;
 
 begin
@@ -149,6 +154,7 @@ begin
 end;
 
 
+{ Call FreeFaxClass3. }
 procedure FaxPickUpdateFaxPick2(Arg: byte);
 
 begin

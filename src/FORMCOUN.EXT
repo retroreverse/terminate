@@ -2,9 +2,10 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var DgroArea47: byte;
+var DgroArea47: byte;  { imported byte in FORMCOUN }
 function LongStr(Number: longint): string;
 implementation
+{ Link stub for LongStr; the defining unit supplies the code. }
 function LongStr(Number: longint): string;
 begin end;
 end.

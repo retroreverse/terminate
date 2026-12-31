@@ -8,15 +8,19 @@ procedure BitCrcUpdateBitCrc4;
 procedure UpdateBitCrc(Arg: byte; Arg2: pointer);
 procedure BitCrcUpdateBitCrc;
 implementation
+{ Leave state unchanged; this entry has an empty body. }
 procedure BitCrcUpdateBitCrc3;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure BitCrcUpdateBitCrc4;
 begin end;
+{ Leave state unchanged; this entry has an empty body. }
 procedure BitCrcUpdateBitCrc2; near;
 begin end;
 function GetBitCrc: pointer; near; forward;
 function BitCrcGetBitCrc: byte; near; forward;
 
+{ Update ErrTArea2, BitCArea9 and call move. }
 procedure UpdateBitCrc(Arg: byte; Arg2: pointer);
 var
   ArgView: longint absolute Arg2;
@@ -37,6 +41,7 @@ begin
 end;
 
 
+{ Call runerror and compute the return value. }
 function GetBitCrc: pointer;
 label
   l;
@@ -57,9 +62,10 @@ l:
 end;
 
 
+{ Copy data from Temp2.f to BitCArea15. }
 function BitCrcGetBitCrc: byte;
 var
-  Temp: TByteArray5;
+  Temp: TByteArray5;  { temp }
   Temp2: TFields absolute Temp;
 
 begin
@@ -78,6 +84,7 @@ begin
 end;
 
 
+{ Update BitCArea16, BitCArea18, BitCArea17 and call UpdateBitCrc. }
 procedure BitCrcUpdateBitCrc;
 
 begin

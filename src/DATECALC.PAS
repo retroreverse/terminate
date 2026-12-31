@@ -55,6 +55,7 @@ begin
 end;
 
 
+{ Dispatch on ArgView3.f. }
 function IsValidDate(Arg4: real): boolean;
 var
   ArgView: integer absolute Arg4;
@@ -83,6 +84,7 @@ begin
 end;
 
 
+{ Set the result to -1 or Arg3-1. }
 function DayNumber(Arg3: integer; Arg5: integer; Arg4: integer): longint;
 var
   ArgView: real absolute Arg4;
@@ -115,9 +117,10 @@ begin
 end;
 
 
+{ Update Temp. }
 procedure SetDateCalc(Arg: longint; var Arg2; var Arg3; var Arg4);
 var
-  Temp: longint;
+  Temp: longint;  { temp }
   Value: longint;
 
 begin
@@ -152,6 +155,7 @@ begin
 end;
 
 
+{ Apply dec to Arg. }
 procedure SetDateCalc2(Arg: longint; var Arg2; var Arg3; var Arg4);
 var
   ArgView5: byte absolute Arg;
@@ -171,6 +175,7 @@ begin
 end;
 
 
+{ Return Value mod 86400. }
 function SecondsSinceMidnight(Arg3: byte; Arg5: byte; Arg4: byte): longint;
 var
   Value: longint;
@@ -182,6 +187,7 @@ begin
 end;
 
 
+{ Copy words from the source to the destination buffer. }
 procedure SetDateCalc3(Arg: TByteArray8; Arg2: TByteArray8; var Arg3; var Arg4);
 var
   ArgView5: longint absolute Arg;
@@ -235,6 +241,7 @@ begin
 end;
 
 
+{ Call TByteArray8 and TFields4. }
 procedure SetDateCalc4(var Arg6; var Arg7; Arg3: integer; Arg4: longint);
 
 begin
@@ -257,6 +264,7 @@ begin
 end;
 
 
+{ Call TFields4. }
 procedure DosUtil4UpdateDosUtil44(var Arg3; var Arg4);
 
 begin
@@ -265,11 +273,12 @@ begin
 end;
 
 
+{ Call fillchar and SetDateCalc. }
 procedure ClearDosUtil4(var Arg3; var Arg4);
 var
   Value2: word;
-  Temp: word;
-  Temp2: word;
+  Temp: word;  { temp }
+  Temp2: word;  { temp2 }
   Value3: byte;
   Value: byte;
   Value4: byte;
@@ -287,12 +296,13 @@ begin
 end;
 
 
+{ Update DateArea3 and call GetDate. }
 procedure DateCalcReadDate;
 var
-  Temp3: TByteArray1;
+  Temp3: TByteArray1;  { temp3 }
   Value2: byte;
-  Temp: TByteArray2;
-  Temp2: TByteArray2;
+  Temp: TByteArray2;  { argument to GetDate }
+  Temp2: TByteArray2;  { argument to GetDate }
 
 begin
   GetDate(DateArea2, Value2, Temp, Temp2);                            { Read the system date. }
@@ -300,6 +310,7 @@ begin
 end;
 
 
+{ Call DateCalcReadDate. }
 procedure DosUtil4UpdateDosUtil45;
 
 begin

@@ -7,31 +7,32 @@ procedure ImportPBReadBlockPassword;
 procedure ShowImportPB2;
 implementation
 
+{ Write "% Imported from Frontdoor". }
 procedure ImportPBReadBlockPassword;
 var
-  Temp: TByteArray10;
+  Temp: TByteArray10;  { temp }
   Num: word;
   Num2: word;
   Num3: word;
   Num4: word;
-  Temp2: TByteArray128;
-  Temp3: TByteArray34;
-  Temp4: TByteArray1;
-  Temp5: TByteArray23;
-  Temp6: TByteArray1;
-  Temp7: TByteArray127;
+  Temp2: TByteArray128;  { temp2 }
+  Temp3: TByteArray34;  { temp3 }
+  Temp4: TByteArray1;  { temp4 }
+  Temp5: TByteArray23;  { temp5 }
+  Temp6: TByteArray1;  { temp6 }
+  Temp7: TByteArray127;  { temp7 }
   Num5: word;
-  Total: longint;
+  Total: longint;  { LeadingNumber result }
   Value: byte;
-  Letter: char;
-  Letter2: char;
-  Flag: boolean;
-  Flag2: boolean;
-  Temp8: TFields12 absolute Temp2;
+  Letter: char;  { letter }
+  Letter2: char;  { letter2 }
+  Flag: boolean;  { boolean for ImportPBReadBlockPassword }
+  Flag2: boolean;  { boolean for ImportPBReadBlockPassword }
+  Temp8: TFields12 absolute Temp2;  { file used by ImportPBReadBlockPassword }
   Temp9: TFields13 absolute Temp2;
   Temp10: TFields3 absolute Num;
   Temp11: TItems absolute Temp;
-  Temp12: TFields12 absolute Temp7;
+  Temp12: TFields12 absolute Temp7;  { file used by ImportPBReadBlockPassword }
   Temp13: TByteArray23 absolute Temp5;
   Temp14: TFields14 absolute Temp7;
   Temp15: TItems2 absolute Temp5;
@@ -544,6 +545,7 @@ begin
 end;
 
 
+{ Dispatch on CallArea4 and call OpenWindow, WriteAt. }
 procedure ShowImportPB2;
 
 begin

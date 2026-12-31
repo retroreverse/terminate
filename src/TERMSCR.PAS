@@ -19,6 +19,7 @@ procedure TermScrUpdateTermScr16;
 procedure TermScrUpdateTermScr9;
 implementation
 
+{ Write "Fatal:". }
 procedure WriteTermScr(Arg8: string; Arg7: byte);
 
 begin
@@ -36,10 +37,11 @@ begin
 end;
 
 
+{ Write a block to ImpoArea12. }
 procedure TermScrWriteClose(var Arg7);
 var
   Value: TByteArray1;
-  Temp: TStr54;
+  Temp: TStr54;  { temp }
   Value2: byte absolute Temp;
 
 begin
@@ -68,12 +70,14 @@ begin
 end;
 
 
+{ Write "Terminate scrollback buffer saved". }
 procedure UpdateTermScr;
 var
-  Addr: longint;
+  Addr: longint;  { addr }
   Value3: word;
   Num: word absolute Addr;
 
+  { Update UserArea76 and call WriteAt. }
   procedure TermScrUpdateBuffer;
 
   begin
@@ -83,9 +87,10 @@ var
   end;
 
 
+  { Write "Terminate scrollback buffer saved". }
   procedure WriteBuffer;
   var
-    Temp2: word;
+    Temp2: word;  { temp2 }
 
   begin
     UserArea76 := EngArea50;
@@ -291,15 +296,17 @@ begin
 end;
 
 
+{ Write "Save picture to" and other text. }
 procedure TermScrUpdateTermScr10(Arg8: byte; Arg7: byte);
 var
   Value: char;
 
+  { Write "Save picture to" and other text. }
   procedure TermScrWriteWrite(Arg17: byte; Arg18: byte; Arg19: byte; Arg20: byte);
   var
     Value4: char;
     Temp2: byte;
-    Temp3: char;
+    Temp3: char;  { ReadCellAttr result }
     Num2: char;
     Num3: word;
 
@@ -377,22 +384,24 @@ begin
 end;
 
 
+{ Write "Change internal processor cache". }
 procedure TermScrUpdateTermScr12;
 var
-  Addr: longint;
-  Temp4: longint;
+  Addr: longint;  { addr }
+  Temp4: longint;  { temp4 }
   Num4: longint;
-  Total: longint;
-  Total2: longint;
+  Total: longint;  { total }
+  Total2: longint;  { total2 }
   Num5: word;
   Num6: word;
 
+  { Update DialArea75, ScrArea31, ScrArea30 and call Intr. }
   procedure TermScrUpdateTermScr11;
   var
-    Temp5: TByteArray250;
+    Temp5: TByteArray250;  { temp5 }
     Value5: byte;
     Value6: byte;
-    Temp6: TByteArray4;
+    Temp6: TByteArray4;  { argument to ofs }
     Temp7: TItems absolute Temp6;
 
   begin
@@ -407,14 +416,15 @@ var
   end;
 
 
+  { Update Total3, Temp10, Temp8 and call OpenWindow. }
   function TermScrGetTermScr2: longint;
   var
-    Temp8: TStr15;
-    Temp9: TByteArray1;
-    Temp10: byte;
+    Temp8: TStr15;  { copy result }
+    Temp9: TByteArray1;  { temp9 }
+    Temp10: byte;  { argument to copy }
     Value7: byte;
-    Temp11: TByteArray1;
-    Total3: longint;
+    Temp11: TByteArray1;  { temp11 }
+    Total3: longint;  { total3 }
     Value8: byte absolute Temp8;
 
   begin
@@ -452,6 +462,7 @@ var
   end;
 
 
+  { Update Arg20 and call RunSoundQ3. }
   procedure TermScrUpdateTermScr3(Arg19: byte; Arg20: byte);
   var
     Value4: byte;
@@ -467,15 +478,16 @@ var
   end;
 
 
+  { Write "Change internal processor cache". }
   procedure UpdateSound;
   var
-    Temp2: integer;
-    Temp3: TByteArray1;
-    Temp11: TStr20;
-    Temp12: TByteArray1;
-    Temp13: TStr20;
+    Temp2: integer;  { argument to NumberField }
+    Temp3: TByteArray1;  { temp3 }
+    Temp11: TStr20;  { argument to pos }
+    Temp12: TByteArray1;  { temp12 }
+    Temp13: TStr20;  { argument to pos }
     Value9: byte;
-    Temp14: byte;
+    Temp14: byte;  { argument to TermScrUpdateTermScr3 }
 
   begin
     SoundQUpdateSoundQ20;
@@ -743,6 +755,7 @@ begin
 end;
 
 
+{ Call TermKeysUpdateTermKeys19 and FindFirst and compute the return value. }
 function TermScrFindDirectory(Arg7: TStr128): boolean;
 var
   ArgView: byte absolute Arg7;
@@ -772,24 +785,26 @@ begin
 end;
 
 
+{ Associate a path with ImpoArea12. }
 function TermScrGetTermScr3(var Arg5; Arg6: byte; Arg8: byte; Arg7: byte): boolean;
 var
-  Temp15: TStr128;
-  Addr2: pointer;
-  Temp16: TByteArray1;
-  Temp17: TStr12;
+  Temp15: TStr128;  { temp15 }
+  Addr2: pointer;  { addr2 }
+  Temp16: TByteArray1;  { temp16 }
+  Temp17: TStr12;  { temp17 }
   Value10: byte;
   Value11: byte absolute Temp15;
   Temp18: TFields absolute Temp15;
   Temp19: TFields2 absolute Temp15;
   Temp20: TByteArray129 absolute Temp15;
 
+  { Associate a path with ImpoArea12. }
   procedure TermScrFindFile(Arg20: TStr128);
   var
-    Temp21: TStr13;
-    Temp22: TByteArray8;
+    Temp21: TStr13;  { argument to TermScrFindFile }
+    Temp22: TByteArray8;  { temp22 }
     Value12: byte;
-    Temp23: TByteArray21;
+    Temp23: TByteArray21;  { argument to FindFirst }
 
   begin
     { Display the text with its screen attribute. }
@@ -936,6 +951,7 @@ begin
 end;
 
 
+{ Write "Lock keyboard" and other text. }
 procedure TermScrUpdateKeyboard;
 
 begin
@@ -967,16 +983,18 @@ begin
 end;
 
 
+{ Dispatch on ScrArea24 and call OpenWindow, WriteColourAt. }
 procedure TermScrUpdateTermScr14;
 
+  { Write "Select speed". }
   procedure SetData;
   var
-    Temp2: word;
+    Temp2: word;  { temp2 }
     Num2: word;
-    Temp24: TByteArray130;
-    Temp25: TByteArray256;
+    Temp24: TByteArray130;  { temp24 }
+    Temp25: TByteArray256;  { argument to blockread }
     Num7: word;
-    Temp26: TFields4 absolute Temp24;
+    Temp26: TFields4 absolute Temp24;  { file used by SetData }
     Temp27: TFields3 absolute Num7;
 
   begin
@@ -1015,12 +1033,14 @@ procedure TermScrUpdateTermScr14;
   end;
 
 
+  { Update UserArea76, Temp2, LastKey and call WinPickUpdateWinPick17. }
   procedure TermScrUpdateTermScr13;
   var
-    Temp2: word;
-    Temp28: TByteArray14;
+    Temp2: word;  { temp2 }
+    Temp28: TByteArray14;  { temp28 }
     Value13: byte absolute Temp2;
 
+    { Update PbFiArea2Ch, ImpoArea3Value, FidoArea18 and call TermEngWriteWrite10. }
     function GetWait(Arg21: byte; var Arg22): boolean;
 
     begin
@@ -1141,10 +1161,11 @@ procedure TermScrUpdateTermScr14;
   end;
 
 
+  { Write "Next call will be answered on ring". }
   procedure TermScrWritePhone;
   var
     Value4: byte;
-    Temp2: byte;
+    Temp2: byte;  { temp2 }
     Num2: word;
     Value14: byte;
 
@@ -1210,23 +1231,24 @@ procedure TermScrUpdateTermScr14;
   end;
 
 
+  { Dispatch on ScrArea24 and call DaysToDate, SetHelpTopic. }
   procedure TermScrReadSend;
   var
     Value4: byte;
-    Temp2: TByteArray1;
+    Temp2: TByteArray1;  { temp2 }
     Num2: word;
     Num3: word;
     Num8: word;
-    Temp29: TByteArray1;
-    Temp10: TStr12;
-    Temp14: TByteArray26;
-    Temp30: TByteArray26;
-    Temp31: TByteArray26;
-    Temp32: TStr12 absolute Temp31;
+    Temp29: TByteArray1;  { temp29 }
+    Temp10: TStr12;  { ZeroPad result }
+    Temp14: TByteArray26;  { temp14 }
+    Temp30: TByteArray26;  { temp30 }
+    Temp31: TByteArray26;  { temp31 }
+    Temp32: TStr12 absolute Temp31;  { ZeroPad result }
     Temp33: TFields5 absolute Temp31;
-    Temp34: TStr12 absolute Temp30;
+    Temp34: TStr12 absolute Temp30;  { ZeroPad result }
     Temp35: TFields5 absolute Temp30;
-    Temp36: TStr12 absolute Temp14;
+    Temp36: TStr12 absolute Temp14;  { ZeroPad result }
     Temp37: TFields5 absolute Temp14;
     Temp38: TItems3 absolute Temp31;
 
@@ -1428,11 +1450,12 @@ begin
 end;
 
 
+{ Associate a path with PbFiArea18. }
 procedure SetHistory;
 var
   Value: byte;
-  Temp39: TByteArray1;
-  Temp40: TStr79;
+  Temp39: TByteArray1;  { temp39 }
+  Temp40: TStr79;  { temp40 }
 
 begin
   { Save the screen for the dialogue. }
@@ -1597,6 +1620,7 @@ begin
 end;
 
 
+{ Update SessArea7, OpCrArea12, StarArea29 and call TermEngClearBuffer. }
 procedure TermScrUpdateAbort(Arg7: byte);
 
 begin
@@ -1659,18 +1683,20 @@ begin
 end;
 
 
+{ Allocate storage for Addr. }
 procedure TermScrUpdateTermScr15(Arg6: byte; Arg8: byte; Arg7: byte);
 var
-  Addr: pointer;
+  Addr: pointer;  { addr }
   Value15: byte;
   Value3: byte;
   Value16: byte;
-  Temp4: TByteArray1;
+  Temp4: TByteArray1;  { temp4 }
   Idx: integer;
   Num4: word;
-  Temp41: TByteArray2;
+  Temp41: TByteArray2;  { temp41 }
   Value17: byte;
 
+  { Allocate storage for Addr. }
   procedure ClearTermScr;
 
   begin
@@ -1832,6 +1858,7 @@ begin
 end;
 
 
+{ Call OpenWindow and RunWindows4. }
 procedure TermScrUpdateTermScr16;
 
 begin
@@ -1854,6 +1881,7 @@ begin
 end;
 
 
+{ Update PbFiArea2Ch and call ModemEdUpdateModemEd21. }
 procedure TermScrUpdateTermScr9;
 
 begin
