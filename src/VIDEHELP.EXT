@@ -1,0 +1,14 @@
+{ Declarations for VideHelp. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..2] of byte; f: byte end;
+  TFields2 = record Filler: array[0..1] of byte; f: byte end;
+  TFields3 = record Filler: array[0..0] of byte; f: byte end;
+  TCharArray256 = array[0..255] of char;
+  TByteArray1 = array[0..0] of byte;
+  TStr32 = string[32];
+  TByteArray256 = array[0..255] of byte;
+implementation
+end.

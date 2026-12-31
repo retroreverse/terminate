@@ -1,9 +1,0 @@
-{ DosUti27 interface. }
-{$F+,O+}
-unit DosUti27;
-interface
-uses TTypes;
-function GetDosUti27: Word;
-implementation
-function GetDosUti27: Word; begin end;
-end.

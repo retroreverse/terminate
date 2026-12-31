@@ -1,9 +1,0 @@
-{ Link the Run routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, Run;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @RunGetRun;
-p := @WriteRun;
-end;
-begin Q end.

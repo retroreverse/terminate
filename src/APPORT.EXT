@@ -1,0 +1,59 @@
+{ Declarations for ApPort. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  PByte = ^byte;
+  TFields = record Filler: array[0..1] of byte; f: word end;
+  TView = record case byte of 0: (Filler2: array[0..2] of byte; FieldValue: byte); 1: (Filler3: array[0..1] of byte;
+  FieldValue2: byte) end;
+  PView = ^TView;
+  TByteArray1 = array[0..0] of byte;
+  TByteArray12 = array[0..11] of byte;
+  TStr3 = string[3];
+  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TCharArray256 = array[0..255] of char;
+  TCallBack = procedure(var Arg);
+  TFields3 = record Filler: array[0..108] of byte; f: TCallBack end;
+  PFields3 = ^TFields3;
+  TItems = array[0..1] of pointer;
+var OpCrArea10: word;
+var PortResult: word;
+var UartArea34: longint;
+var UartArea35: longint;
+var UartArea36: longint;
+var ComArea2: longint;
+var UartArea37: longint;
+var FaxCArea34: longint;
+var UartArea38: longint;
+var CompArea3: longint;
+var UartArea39: longint;
+var FaxCArea35: longint;
+var ComArea3: longint;
+var CompArea4: longint;
+var UartArea40: longint;
+var UartArea41: longint;
+var ComArea4: longint;
+var UartArea42: longint;
+var UartArea43: longint;
+var UartArea44: longint;
+var UartArea45: longint;
+var UartArea46: longint;
+var UartArea47: longint;
+var UartArea48: longint;
+var ComArea5: longint;
+var UartArea49: longint;
+var UartArea50: longint;
+var ComArea6: longint;
+var ComArea7: longint;
+var UartArea51: longint;
+var ExitAddress: longint;
+var PortArea5: longint;
+var TimeArea3View: TItems;
+var PortArea6: word;
+var UartArea52: longint;
+procedure Intr(Arg2: byte; var Arg3);
+implementation
+procedure Intr(Arg2: byte; var Arg3);
+begin end;
+end.

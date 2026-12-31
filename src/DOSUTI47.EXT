@@ -1,0 +1,14 @@
+{ Declarations for DosUti47. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var UartArea26: pointer;
+var UartArea27: pointer;
+var UartArea28: pointer;
+var UartArea29: pointer;
+var UartArea30: pointer;
+var UartArea31: pointer;
+var UartArea32: pointer;
+var UartArea33: pointer;
+implementation
+end.

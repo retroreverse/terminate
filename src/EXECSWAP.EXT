@@ -1,0 +1,96 @@
+{ Declarations for ExecSwap. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O-,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray4 = array[0..3] of byte;
+  TByteArray6 = array[0..5] of byte;
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TByteArray1 = array[0..0] of byte;
+  TByteArray2 = array[0..1] of byte;
+  TByteArray16 = array[0..15] of byte;
+  TByteArray14 = array[0..13] of byte;
+  TItems = array[1..2] of byte;
+  PItems = ^TItems;
+  TView = record case byte of 0: (Filler2: array[0..21] of byte; FieldValue: byte); 1: (Filler3: array[0..14] of byte;
+  FieldValue2: byte);
+    2: (Filler4: array[0..22] of byte; FieldValue3: byte); 3: (Filler5: array[0..14] of byte; FieldWord: word); 4: (
+  FieldValue4: byte); 5: (Filler6:
+    array[0..7] of byte; FieldValue5: byte); 6: (Filler7: array[0..12] of byte; FieldWord2: word) end;
+  PView = ^TView;
+  TByteArray3 = array[0..2] of byte;
+  TStr79 = string[79];
+  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TCallBack = procedure(Arg: byte; Arg2: word);
+  TStr127 = string[127];
+  TView2 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue6: byte); 1: (Filler3: array[0..15] of byte;
+  FieldWord3: word);
+    2: (Filler4: array[0..1] of byte; FieldWord4: word); 3: (Filler5: array[0..17] of byte; FieldValue7: byte) end;
+  PView2 = ^TView2;
+  PByte = ^byte;
+  TView3 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue8: byte); 1: (Filler3: array[0..13] of byte;
+  FieldWord5: word); 2: (
+    Filler4: array[0..5] of byte; FieldWord6: word) end;
+  PView3 = ^TView3;
+  TView4 = record case byte of 0: (Filler2: array[0..0] of byte; FieldValue9: byte); 1: (Filler3: array[0..15] of byte;
+  FieldWord7: word);
+    2: (Filler4: array[0..1] of byte; FieldWord8: word) end;
+  PView4 = ^TView4;
+  TByteArray8 = array[0..7] of byte;
+  TByteArray20 = array[0..19] of byte;
+  TStr80 = string[80];
+var ExecArea29: byte;
+var SwapToEms: byte;
+var ExecArea25: word;
+var SwapToXms: byte;
+var SwapToDisk: boolean;
+var ExecArea27: word;
+var MainArea2: byte;
+var MainArea4: byte;
+var XmsDArea: pointer;
+var SwapSize: longint;
+var MainArea: byte;
+var ExecArea26: word;
+var ExecArea: byte;
+var MainArea3: byte;
+var ExecArea28: TStr80;
+var ExecArea2: byte;
+var ExecArea21: longint;
+var ExecArea22: longint;
+var DosStatus: integer;
+var ExecArea23: word;
+var ExecArea3: word;
+var ExitAddress: longint;
+var ExecArea30: longint;
+procedure MsDos(var Arg3);
+function GetXmsDrv4(Arg3: word): boolean;
+procedure Intr(Arg4: byte; var Arg3);
+function GetXmsDrv2(var Arg4; var Arg3): boolean;
+function GetXmsDrv: boolean;
+function GetXmsDrv3(Arg4: word; var Arg3): boolean;
+function DiskFree(Arg3: byte): longint;
+function GetEnv(const Arg3: string): string;
+procedure SwapVectors;
+procedure Exec(var Arg4; var Arg3);
+implementation
+procedure MsDos(var Arg3);
+begin end;
+function GetXmsDrv4(Arg3: word): boolean;
+begin end;
+procedure Intr(Arg4: byte; var Arg3);
+begin end;
+function GetXmsDrv2(var Arg4; var Arg3): boolean;
+begin end;
+function GetXmsDrv: boolean;
+begin end;
+function GetXmsDrv3(Arg4: word; var Arg3): boolean;
+begin end;
+function DiskFree(Arg3: byte): longint;
+begin end;
+function GetEnv(const Arg3: string): string;
+begin end;
+procedure SwapVectors;
+begin end;
+procedure Exec(var Arg4; var Arg3);
+begin end;
+end.

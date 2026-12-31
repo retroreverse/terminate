@@ -42,29 +42,12 @@ def check_package(version, work):
     if version == "5.00":
         for alt in ("t5/500ter.exe", "t5/Terminate 5.0 (3.5)/disk1.img"):
             assert extract(ROOT / alt, member) == installer
-        # The 5.00 self-extractor treats its first argument as a directory.
-        conf = work / "dosbox.conf"
-        conf.write_text(f"""[dosbox]
-startup_verbosity=quiet
-[cpu]
-cpu_cycles=max
-[mixer]
-nosound=true
-[autoexec]
-mount c "{work}"
-c:
-SETUP.EXE OUT
-exit
-""")
-        subprocess.run(
-            ["dosbox-staging", "--noprimaryconf", "--nolocalconf", "-conf", str(conf)],
-            env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
-            check=True,
-            timeout=90,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        target.write_bytes((work / "OUT/TERMINAT._XE").read_bytes())
+        import sys
+
+        sys.path.insert(0, str(HERE.parent / "tools"))
+        from release import extract500
+
+        target.write_bytes(extract500(installer, work))
     else:
         target.write_bytes(extract(sfx, "TERMINAT._XE"))
     return target, ROOT / installed / "TERMINAT.EXE"

@@ -10,3 +10,7 @@ src/*.DRV -text diff whitespace=cr-at-eol
 src/*.EXT -text diff whitespace=cr-at-eol
 *.BAT -text diff whitespace=cr-at-eol
 DOS/*.PAS -text diff whitespace=cr-at-eol
+# Preserve raw CP437 / 8-bit DOS source bytes verbatim
+*.pas -text
+*.inc -text
+*.INC -text

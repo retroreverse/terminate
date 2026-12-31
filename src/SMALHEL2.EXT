@@ -1,0 +1,20 @@
+{ Declarations for SmalHel2. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray2 = array[0..1] of byte;
+procedure UnpackTime(Arg: longint; var Arg2);
+function VideHelpGetVideHelp(Arg2: longint): string;
+function UppercaseVideHelp(Arg2: string): longint;
+procedure PackTime(var Arg; var Arg2);
+implementation
+procedure UnpackTime(Arg: longint; var Arg2);
+begin end;
+function VideHelpGetVideHelp(Arg2: longint): string;
+begin end;
+function UppercaseVideHelp(Arg2: string): longint;
+begin end;
+procedure PackTime(var Arg; var Arg2);
+begin end;
+end.

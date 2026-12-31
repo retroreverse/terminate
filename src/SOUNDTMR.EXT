@@ -1,0 +1,23 @@
+{ Declarations for SoundTmr. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  PLongint = ^longint;
+var EmulArea66: longint;
+var EmulArea67: longint;
+var EmulArea68: longint;
+var EmulArea69: longint;
+var EmulArea70: longint;
+var EmulArea71: longint;
+var EmulArea72: longint;
+var EmulArea73: longint;
+var EmulArea74: longint;
+var EmulArea75: longint;
+var EmulArea76: longint;
+var SounArea14: word;
+procedure TaskEnvUpdateTaskEnv5;
+implementation
+procedure TaskEnvUpdateTaskEnv5;
+begin end;
+end.

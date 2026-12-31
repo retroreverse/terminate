@@ -1,0 +1,624 @@
+{ Communications port services. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit ApCom;
+interface
+uses Imports;
+function ApComCheckTimer(Arg7: longint; Arg6: TByteArray8): boolean;
+procedure ChangeBaud(Arg7: pointer; Arg6: longint);
+procedure ChangeParity(Arg8: pointer; Arg6: byte);
+procedure ChangeDataBits(Arg8: pointer; Arg6: byte);
+procedure ChangeStopBits(Arg8: pointer; Arg6: byte);
+procedure ChangeBufferSizes(Arg7: pointer; Arg8: word; Arg6: word);
+procedure ApComStartTimer(Arg10: longint; var Arg8; Arg6: word);
+procedure PutString(Arg7: pointer; Arg6: string);
+procedure ApComUpdateApCom11(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
+procedure ApComUpdateApCom12(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
+procedure FlushInBuffer(Arg6: longint);
+procedure FlushOutBuffer(Arg6: longint);
+function InBuffUsed(Arg6: longint): word;
+function OutBuffUsed(Arg6: longint): word;
+function OutBuffFree(Arg6: longint): word;
+procedure ApComUpdateApCom13(Arg8: pointer; Arg6: word);
+procedure SWFlowEnable(Arg7: longint; Arg8: word; Arg6: word);
+procedure SWFlowEnableOpt(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
+procedure RunApCom(Arg6: longint);
+function GetApCom(Arg6: longint): byte;
+procedure HWFlowEnable(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
+procedure RunApCom2(Arg6: longint);
+function GetApCom2(Arg6: longint): byte;
+procedure SetDTR(Arg8: pointer; Arg6: byte);
+procedure SetRTS(Arg8: pointer; Arg6: boolean);
+function ApComGetApCom4(Arg8: pointer; Arg6: byte): byte;
+function CheckCTS(Arg6: longint): boolean;
+function CheckDSR(Arg6: longint): boolean;
+function GetApCom3(Arg6: longint): boolean;
+function CheckDeltaRI(Arg6: longint): boolean;
+function GetBaseAddr(Arg6: pointer): word;
+procedure SetApCom3(Arg7: pointer; Arg6: pointer);
+procedure SetApCom6(Arg7: pointer; Arg6: pointer);
+function ProtocolInProgress(Arg6: pointer): boolean;
+procedure UpdateApCom(Arg7: word; Arg8: word; Arg6: word);
+procedure UpdateApCom2;
+implementation
+
+function ApComCheckTimer(Arg7: longint; Arg6: TByteArray8): boolean;
+var
+  ArgView: TByteArray8 absolute Arg6;
+
+begin
+  ApComCheckTimer := true;
+  if TimerExpired(ArgView) then begin                                 { Test for timeout. }
+    PortResult := 2923;
+  end else if PFields(Arg7)^.f<>0 then begin
+    PortResult := 2926;
+  end else begin
+    ApComCheckTimer := false;
+  end;
+end;
+
+
+procedure ChangeBaud(Arg7: pointer; Arg6: longint);
+
+begin
+  with PView(Arg7)^ do begin
+    ComArea2(Arg7, Arg6, FieldValue, FieldValue2, FieldValue3);
+  end;
+end;
+
+
+procedure ChangeParity(Arg8: pointer; Arg6: byte);
+
+begin
+  with PView2(Arg8)^ do begin
+    ComArea2(Arg8, 0, Arg6, FieldValue4, FieldValue5);
+  end;
+end;
+
+
+procedure ChangeDataBits(Arg8: pointer; Arg6: byte);
+
+begin
+  with PView3(Arg8)^ do begin
+    ComArea2(Arg8, 0, FieldValue6, Arg6, FieldValue7);
+  end;
+end;
+
+
+procedure ChangeStopBits(Arg8: pointer; Arg6: byte);
+
+begin
+  with PView4(Arg8)^ do begin
+    ComArea2(Arg8, 0, FieldValue8, FieldValue9, Arg6);
+  end;
+end;
+
+
+procedure ChangeBufferSizes(Arg7: pointer; Arg8: word; Arg6: word);
+label Branch, Branch2, Branch3;
+var
+  Num: word;
+
+  procedure SetApCom(Arg11: word);
+
+  begin
+    with PView5(Arg7)^ do begin
+      FieldWord := Arg11;
+      FieldWord2 := 0;
+      FieldCount := FieldCount2;
+      FieldCount3 := FieldCount2;
+      FieldCount4 := FieldCount2;
+      inc(FieldWord3, FieldWord);
+    end;
+  end;
+
+
+  procedure SetApCom2(Arg11: word);
+
+  begin
+    with PView6(Arg7)^ do begin
+      FieldWord4 := Arg11;
+      FieldWord5 := 0;
+      FieldCount5 := FieldCount6;
+      FieldCount7 := FieldCount6;
+      FieldCount8 := FieldCount6;
+      inc(FieldWord6, FieldWord4);
+    end;
+  end;
+
+
+  procedure AllocateApCom;
+
+  begin
+    with PView7(Arg7)^ do begin
+      FieldCount9 := FieldCount10;
+      FieldCount11 := FieldCount10;
+      FieldCount12 := FieldCount10;
+      inc(FieldWord7, FieldWord8);
+    end;
+  end;
+
+
+begin
+  PortResult := 0;
+  if (PFields2(Arg7)^.f<>5) and ((Arg8<>0) or (Arg6<>0)) then begin
+    if (Arg8<>0) and not CheckRange(Arg8, 10, 65521) then begin
+      CompArea5(Arg7, 18904);
+    end else if (Arg6<>0) and not CheckRange(Arg6, 10, 65521) then begin
+      CompArea5(Arg7, 18904);
+    end else begin
+      with PView8(Arg7)^ do begin
+        if FieldValue10=0 then begin
+          CompArea5(Arg7, 18910);
+        end else begin
+          ComArea4(Arg7, 0);
+          Num := FieldWord9;
+          if Arg8<>0 then begin
+            UpdateSmalHel3(FieldValue11, FieldWord9);
+            if not GetSmalHel3(FieldValue11, Arg8) then begin
+              if GetSmalHel3(FieldValue11, FieldWord9) then begin
+              end;
+              SetApCom(FieldWord9);
+              goto Branch3;
+            end;
+            if FieldValue12<>0 then begin
+              UpdateSmalHel3(FieldValue13, FieldWord9);
+              if not GetSmalHel3(FieldValue13, Arg8) then begin
+                if GetSmalHel3(FieldValue13, FieldWord9) then begin
+                end;
+                FieldWord9 := Num;
+                AllocateApCom;
+                goto Branch2;
+              end;
+            end;
+          end;
+          if Arg6<>0 then begin
+            UpdateSmalHel3(FieldValue14, FieldWord10);
+            if not GetSmalHel3(FieldValue14, Arg6) then begin
+              if GetSmalHel3(FieldValue14, FieldWord10) then begin
+              end;
+              SetApCom2(FieldWord10);
+              goto Branch;
+            end;
+          end;
+          if Arg8<>0 then begin
+            SetApCom(Arg8);
+            if FieldValue12<>0 then begin
+              AllocateApCom;
+            end;
+          end;
+          if Arg6<>0 then begin
+            SetApCom2(Arg6);
+          end;
+          ComArea4(Arg7, 0);
+          exit;
+Branch:
+          if (Arg8<>0) and (FieldValue12<>0) then begin
+            UpdateSmalHel3(FieldValue13, Arg8);
+            if GetSmalHel3(FieldValue13, FieldWord9) then begin
+            end;
+            AllocateApCom;
+          end;
+Branch2:
+          if Arg8<>0 then begin
+            UpdateSmalHel3(FieldValue11, Arg8);
+            if GetSmalHel3(FieldValue11, FieldWord9) then begin
+            end;
+            SetApCom(FieldWord9);
+          end;
+Branch3:
+          ComArea4(Arg7, 0);
+          CompArea5(Arg7, 10008);
+        end;
+      end;
+    end;
+  end;
+end;
+
+
+procedure ApComStartTimer(Arg10: longint; var Arg8; Arg6: word);
+var
+  Temp: TByteArray8;
+  Temp2: TByteArray8 absolute Temp;
+
+begin
+  PortResult := 0;
+  byte(Arg8) := 255;
+  if CompArea4(Arg10)<>0 then begin
+    CompArea3(Arg10, byte(Arg8));
+  end else begin
+    NewTimer(Temp, Arg6);                                             { Start the timeout. }
+    repeat
+    until (CompArea4(Arg10)<>0) or ApComCheckTimer(Arg10, Temp2);
+    if (PortResult=2923) or (PortResult=2926) then begin
+      CompArea5View9(Arg10, PortResult+10000);
+    end else begin
+      CompArea3(Arg10, byte(Arg8));
+    end;
+  end;
+end;
+
+
+procedure PutString(Arg7: pointer; Arg6: string);
+var
+  Idx: integer;
+  ArgView: byte absolute Arg6;
+  ArgView2: TByteArray256 absolute Arg6;
+
+begin
+  PortResult := 0;
+  { Test the selected bits. }
+  if not FlagIsSet(PFields3(Arg7)^.f, 4) and (ArgView>OutBuffFree(longint(Arg7))) then begin
+    CompArea5(Arg7, 12921);
+  end else begin
+    for Idx := 1 to ArgView do begin
+      FaxCArea35(Arg7, ArgView2[Idx]);
+      if PortResult<>0 then begin
+        exit;
+      end;
+    end;
+  end;
+end;
+
+
+procedure ApComUpdateApCom11(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
+var
+  Num: word;
+  Temp3: word;
+  Temp4: TByteArray10;
+  Temp5: TByteArray8 absolute Temp4;
+
+begin
+  PortResult := 0;
+  word(Arg6) := 0;
+  if Arg7=0 then begin
+    CompArea5(Arg9, 18904);
+  end else if not FlagIsSet(PFields3(Arg9)^.f, 4) and (OutBuffFree(longint(Arg9))<Arg7) then begin
+    CompArea5(Arg9, 12921);
+  end else if PFields2(Arg9)^.f=5 then begin
+    NewTimerSecs(Temp4, 15);
+    Num := 0;
+    Temp3 := Arg7;
+    repeat
+      ApDigi14UpdateApDigi1457(Arg9, TByteArray2(Arg10)[Num], Temp3, word(Arg6));
+      inc(Num, word(Arg6));
+      dec(Temp3, word(Arg6));
+    until (Num>=Arg7) or TimerExpired(Temp5);                         { Test for timeout. }
+    word(Arg6) := Arg7;
+  end else begin
+    Num := 0;
+    repeat
+      FaxCArea35(Arg9, TByteArray2(Arg10)[Num]);
+      if PortResult=0 then begin
+        inc(Num);
+      end;
+    until (PortResult<>0) or (Num=Arg7);
+    word(Arg6) := Num;
+  end;
+end;
+
+
+procedure ApComUpdateApCom12(Arg9: pointer; var Arg10; Arg7: word; var Arg6);
+var
+  Num: word;
+  Temp3: word;
+  Num2: word;
+  Temp: word;
+  Temp6: word;
+  Num3: word;
+  Temp7: TByteArray8;
+  Temp8: TByteArray8 absolute Temp7;
+
+begin
+  PortResult := 0;
+  word(Arg6) := 0;
+  if Arg7=0 then begin
+    CompArea5(Arg9, 18904);
+  end else if EngArea3<>0 then begin
+    NewTimerSecs(Temp7, 15);
+    Temp3 := 0;
+    Temp6 := Arg7;
+    repeat
+      Temp := PFields4(Arg9)^.f;
+      IntOff;
+      asm
+        les di,dword ptr Arg10
+        add di,word ptr Temp3
+        mov ah,$19
+        mov cx,word ptr Temp6
+        mov dx,word ptr Temp
+        int $14
+        mov word ptr Num3,ax
+      end;
+      IntOn;
+      word(Arg6) := Num3;
+      inc(Temp3, Num3);
+      dec(Temp6, Num3);
+    until (Temp3>=Arg7) or TimerExpired(Temp8);                       { Test for timeout. }
+    word(Arg6) := Arg7;
+  end else if PFields5(Arg9)^.f=0 then begin
+    ApComUpdateApCom11(Arg9, byte(Arg10), Arg7, word(Arg6));
+  end else begin
+    Num2 := OutBuffFree(longint(Arg9));
+    if not FlagIsSet(PFields3(Arg9)^.f, 4) and (Num2<Arg7) then begin
+      CompArea5(Arg9, 12921);
+    end else begin
+      if Arg7>Num2 then begin
+        Arg7 := Num2;
+      end;
+      with PView9(Arg9)^ do begin
+        IntOff;
+        if FieldWord11>=FieldWord12 then begin
+          Num := FieldWord13-FieldWord11;
+          if Num>=Arg7 then begin
+            move(byte(Arg10), PByte(FieldPtr)^, Arg7);                { Copy the data to the destination. }
+            inc(FieldWord11, Arg7);
+          end else begin
+            move(byte(Arg10), PByte(FieldPtr)^, Num);
+            move(TByteArray2(Arg10)[Num], PByte(FieldPtr2)^, Arg7-Num);
+            FieldPtr := FieldPtr2;
+            inc(FieldWord11, Arg7-Num);
+          end;
+        end else begin
+          move(byte(Arg10), PByte(FieldPtr)^, Arg7);
+          inc(FieldWord11, Arg7);
+        end;
+        inc(FieldWord14, Arg7);
+        if longint(FieldPtr)=FieldCount13 then begin
+          FieldPtr := FieldPtr2;
+        end;
+      end;
+      ComArea3(Arg9);
+      IntOn;
+      word(Arg6) := Arg7;
+    end;
+  end;
+end;
+
+
+procedure FlushInBuffer(Arg6: longint);
+
+begin
+  ComArea7(Arg6, 1, 0);
+end;
+
+
+procedure FlushOutBuffer(Arg6: longint);
+
+begin
+  ComArea7(Arg6, 0, 1);
+end;
+
+
+function InBuffUsed(Arg6: longint): word;
+var
+  Temp3: TByteArray2;
+  Num2: TByteArray2;
+  Temp: word;
+  Temp6: TByteArray2;
+
+begin
+  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  InBuffUsed := Temp;
+end;
+
+
+function OutBuffUsed(Arg6: longint): word;
+var
+  Temp3: TByteArray2;
+  Num2: TByteArray2;
+  Temp: TByteArray2;
+  Temp6: word;
+
+begin
+  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  OutBuffUsed := Temp6;
+end;
+
+
+function OutBuffFree(Arg6: longint): word;
+var
+  Temp3: TByteArray2;
+  Num2: word;
+  Temp: TByteArray2;
+  Temp6: TByteArray2;
+
+begin
+  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  OutBuffFree := Num2;
+end;
+
+
+procedure ApComUpdateApCom13(Arg8: pointer; Arg6: word);
+var
+  Temp: TByteArray8;
+  Temp2: TByteArray8 absolute Temp;
+
+begin
+  PortResult := 0;
+  NewTimer(Temp, Arg6);                                               { Start the timeout. }
+  if PFields2(Arg8)^.f=5 then begin
+    while (PortResult=0) and ((PFields6(Arg8)^.f<>0) and not ApComCheckTimer(longint(Arg8), Temp2)) do begin
+      if ApDigi14GetApDigi1412(Arg8) then begin
+      end;
+    end;
+  end else begin
+    while (PortResult=0) and ((PFields7(Arg8)^.f<>0) and not ApComCheckTimer(longint(Arg8), Temp2)) do begin
+    end;
+  end;
+  if (PortResult mod 10000=2923) or (PortResult mod 10000=2926) then begin
+    CompArea5(Arg8, PortResult mod 10000+10000);
+  end;
+end;
+
+
+procedure SWFlowEnable(Arg7: longint; Arg8: word; Arg6: word);
+var
+  ArgView: longint absolute Arg6;
+
+begin
+  ComArea5(Arg7, 1, ArgView, 3);
+end;
+
+
+procedure SWFlowEnableOpt(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
+var
+  ArgView3: longint absolute Arg8;
+  ArgView2: byte absolute Arg6;
+
+begin
+  ComArea5(Arg10, 1, ArgView3, ArgView2);
+end;
+
+
+procedure RunApCom(Arg6: longint);
+
+begin
+  ComArea5View(Arg6, 0, 0, 0, 0);
+end;
+
+
+function GetApCom(Arg6: longint): byte;
+
+begin
+  GetApCom := lo(UartArea49(Arg6));
+end;
+
+
+procedure HWFlowEnable(Arg10: longint; Arg7: word; Arg8: word; Arg6: word);
+var
+  ArgView3: longint absolute Arg8;
+
+begin
+  UartArea47(Arg10, 1, ArgView3, Arg6);
+end;
+
+
+procedure RunApCom2(Arg6: longint);
+
+begin
+  UartArea47View(Arg6, 0, 0, 0, 0);
+end;
+
+
+function GetApCom2(Arg6: longint): byte;
+
+begin
+  GetApCom2 := lo(UartArea48(Arg6));
+end;
+
+
+procedure SetDTR(Arg8: pointer; Arg6: byte);
+
+begin
+  with PView10(Arg8)^ do begin
+    FaxCArea34(Arg8, Arg6, ord(FieldValue15 and 2=2));
+  end;
+end;
+
+
+procedure SetRTS(Arg8: pointer; Arg6: boolean);
+var
+  ArgView: byte absolute Arg6;
+
+begin
+  with PView11(Arg8)^ do begin
+    FaxCArea34(Arg8, ord(FieldValue16 and 1=1), ArgView);
+  end;
+end;
+
+
+function ApComGetApCom4(Arg8: pointer; Arg6: byte): byte;
+
+begin
+  if Arg8=nil then begin
+    ApComGetApCom4 := 0;
+  end else begin
+    with PView12(Arg8)^ do begin
+      IntOff;
+      PFields8(Arg8)^.f := lo(UartArea46(Arg8));
+      IntOn;
+      ApComGetApCom4 := FieldValue17;
+      IntOff;
+      FieldValue17 := FieldValue17 and Arg6;
+    end;
+    IntOn;
+  end;
+end;
+
+
+function CheckCTS(Arg6: longint): boolean;
+
+begin
+  CheckCTS := ApComGetApCom4(pointer(Arg6), 255) and 16=16;
+end;
+
+
+function CheckDSR(Arg6: longint): boolean;
+
+begin
+  CheckDSR := ApComGetApCom4(pointer(Arg6), 255) and 32=32;
+end;
+
+
+function GetApCom3(Arg6: longint): boolean;
+
+begin
+  GetApCom3 := ApComGetApCom4(pointer(Arg6), 255) and PortMask=PortMask;
+end;
+
+
+function CheckDeltaRI(Arg6: longint): boolean;
+
+begin
+  CheckDeltaRI := ApComGetApCom4(pointer(Arg6), 251) and 4=4;
+end;
+
+
+function GetBaseAddr(Arg6: pointer): word;
+
+begin
+  GetBaseAddr := PWord(Arg6)^;
+end;
+
+
+procedure SetApCom3(Arg7: pointer; Arg6: pointer);
+var
+  ArgView: longint absolute Arg6;
+
+begin
+  with PView13(Arg7)^ do begin
+    FieldCount14 := ArgView;
+    FieldPtr3 := Arg7;
+  end;
+end;
+
+
+procedure SetApCom6(Arg7: pointer; Arg6: pointer);
+var
+  ArgView: longint absolute Arg6;
+
+begin
+  PFields9(Arg7)^.f := ArgView;
+end;
+
+
+function ProtocolInProgress(Arg6: pointer): boolean;
+
+begin
+  ProtocolInProgress := boolean(PFields10(Arg6)^.f);
+end;
+
+
+procedure UpdateApCom(Arg7: word; Arg8: word; Arg6: word);
+
+begin
+end;
+
+
+procedure UpdateApCom2;
+
+begin
+  ComArea := longint(@UpdateApCom);
+end;
+
+end.

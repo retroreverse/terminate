@@ -1,0 +1,157 @@
+{ Declarations for ApInt14. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TView = record case byte of 0: (Filler: array[0..73] of byte; FieldData: shortint); 1: (Filler2: array[0..79] of byte;
+  FieldValue:
+    byte); 2: (Filler3: array[0..81] of byte; FieldValue2: byte) end;
+  PView = ^TView;
+  TView2 = record case byte of 0: (Filler: array[0..77] of byte; FieldValue3: byte); 1: (Filler2: array[0..73] of byte;
+  FieldData2:
+    shortint); 2: (Filler3: array[0..80] of byte; FieldValue4: byte); 3: (Filler4: array[0..83] of byte; FieldValue5:
+  byte); 4: (Filler5:
+    array[0..84] of byte; FieldValue6: byte); 5: (Filler6: array[0..85] of byte; FieldValue7: byte); 6: (Filler7:
+  array[0..86] of byte;
+    FieldValue8: byte); 7: (Filler8: array[0..87] of byte; FieldValue9: byte); 8: (Filler9: array[0..101] of byte;
+  FieldValue10: byte); 9: (Filler10:
+    array[0..103] of byte; FieldValue11: byte); 10: (Filler11: array[0..104] of byte; FieldValue12: byte); 11: (Filler12:
+  array[0..99] of
+    byte; FieldValue13: byte); 12: (Filler13: array[0..1] of byte; FieldWord: word); 13: (Filler14: array[0..92] of byte;
+  FieldValue14:
+    byte); 14: (Filler15: array[0..88] of byte; FieldValue15: byte); 15: (Filler16: array[0..89] of byte; FieldValue16:
+  byte); 16: (Filler17:
+    array[0..90] of byte; FieldValue17: byte); 17: (Filler18: array[0..81] of byte; FieldValue18: byte); 18: (Filler19:
+  array[0..108] of
+    byte; FieldCount: longint); 19: (Filler20: array[0..112] of byte; FieldCount2: longint); 20: (Filler21: array[0..116]
+  of byte;
+    FieldCount3: longint); 21: (Filler22: array[0..120] of byte; FieldCount4: longint); 22: (Filler23: array[0..106] of
+  byte; FieldValue19:
+    byte); 23: (Filler24: array[0..107] of byte; FieldValue20: byte); 24: (Filler25: array[0..105] of byte; FieldValue21:
+  byte); 25: (Filler26:
+    array[0..25] of byte; FieldCount5: longint); 26: (Filler27: array[0..29] of byte; FieldCount6: longint); 27: (
+  Filler28:
+    array[0..37] of byte; FieldCount7: longint); 28: (Filler29: array[0..3] of byte; FieldWord2: word); 29: (Filler30:
+  array[0..5] of
+    byte; FieldWord3: word); 30: (Filler31: array[0..41] of byte; FieldCount8: longint); 31: (Filler32: array[0..45] of
+  byte; FieldCount9:
+    longint); 32: (Filler33: array[0..53] of byte; FieldCount10: longint); 33: (Filler34: array[0..7] of byte;
+  FieldWord4: word); 34: (
+    Filler35: array[0..9] of byte; FieldWord5: word); 35: (Filler36: array[0..93] of byte; FieldValue22: byte); 36: (
+  Filler37: array[0..57]
+    of byte; FieldCount11: longint); 37: (Filler38: array[0..61] of byte; FieldCount12: longint); 38: (Filler39:
+  array[0..65] of byte;
+    FieldCount13: longint) end;
+  PView2 = ^TView2;
+  PPointer = ^pointer;
+  TView3 = record case byte of 0: (Filler: array[0..77] of byte; FieldValue23: byte) end;
+  PView3 = ^TView3;
+  TFields = record Filler40: array[0..77] of byte; f: byte end;
+  PFields = ^TFields;
+  TFields2 = record Filler40: array[0..73] of byte; f: byte end;
+  PFields2 = ^TFields2;
+  TView4 = record case byte of 0: (Filler: array[0..81] of byte; FieldValue24: byte); 1: (Filler2: array[0..79] of byte;
+  FieldValue25: byte);
+    2: (Filler3: array[0..82] of byte; FieldValue26: byte); 3: (Filler4: array[0..80] of byte; FieldValue27: byte); 4: (
+  Filler5: array[0..21] of
+    byte; FieldCount14: longint); 5: (Filler6: array[0..95] of byte; FieldValue28: byte); 6: (Filler7: array[0..96] of
+  byte; FieldData3:
+    shortint); 7: (Filler8: array[0..97] of byte; FieldData4: shortint) end;
+  PView4 = ^TView4;
+  PLongint = ^longint;
+  PByte = ^byte;
+  TView5 = record case byte of 0: (Filler: array[0..21] of byte; FieldCount15: longint); 1: (Filler2: array[0..95] of
+  byte; FieldValue29:
+    byte); 2: (Filler3: array[0..96] of byte; FieldValue30: byte); 3: (Filler4: array[0..97] of byte; FieldValue31: byte)
+  end;
+  PView5 = ^TView5;
+  TView6 = record case byte of 0: (Filler: array[0..105] of byte; FieldValue32: byte); 1: (Filler2: array[0..98] of byte;
+  FieldValue33: byte);
+    2: (Filler3: array[0..73] of byte; FieldData5: shortint); 3: (Filler4: array[0..81] of byte; FieldValue34: byte) end;
+  PView6 = ^TView6;
+  TView7 = record case byte of 0: (Filler: array[0..105] of byte; FieldValue35: byte); 1: (Filler2: array[0..98] of byte;
+  FieldValue36: byte)
+    end;
+  PView7 = ^TView7;
+  TView8 = record case byte of 0: (Filler: array[0..73] of byte; FieldData6: shortint); 1: (Filler2: array[0..81] of byte;
+  FieldValue37:
+    byte) end;
+  PView8 = ^TView8;
+  TFields3 = record Filler40: array[0..0] of byte; f: byte end;
+  TView9 = record case byte of 0: (Filler: array[0..73] of byte; FieldData7: shortint); 1: (Filler2: array[0..79] of byte;
+  FieldValue38:
+    byte); 2: (Filler3: array[0..81] of byte; FieldValue39: byte) end;
+  PView9 = ^TView9;
+  TByteArray12 = array[0..11] of byte;
+  TStr5 = string[5];
+  TView10 = record case byte of 0: (Filler: array[0..73] of byte; FieldData8: shortint); 1: (Filler2: array[0..79] of
+  byte; FieldValue40:
+    byte); 2: (Filler3: array[0..81] of byte; FieldValue41: byte) end;
+  PView10 = ^TView10;
+  TCallBack = procedure(Arg: longint; var Arg2);
+  TView11 = record case byte of 0: (Filler: array[0..112] of byte; FieldCount16: longint); 1: (Filler2: array[0..116] of
+  byte; FieldCount17:
+    longint); 2: (Filler3: array[0..112] of byte; FieldData9: TCallBack); 3: (Filler4: array[0..106] of byte;
+  FieldValue42: byte) end;
+  PView11 = ^TView11;
+  TFields4 = record Filler40: array[0..81] of byte; f: byte end;
+  PFields4 = ^TFields4;
+  TFields5 = record Filler40: array[0..79] of byte; f: byte end;
+  PFields5 = ^TFields5;
+  PWord = ^word;
+  TItems = array[0..1] of pointer;
+var Int1Area2: byte;
+var Int1Area3: word;
+var Int1Area: byte;
+var PortResult: word;
+var TimeArea3View: TItems;
+var DgroArea200: byte;
+var DgroArea201: byte;
+var EngArea46: word;
+var Int1AreaWord: word;
+var UartArea34: longint;
+var UartArea35: longint;
+var UartArea36: longint;
+var ComArea2: longint;
+var UartArea37: longint;
+var FaxCArea34: longint;
+var UartArea38: longint;
+var UartArea39: longint;
+var CompArea3: longint;
+var FaxCArea35: longint;
+var CompArea4: longint;
+var UartArea40: longint;
+var UartArea41: longint;
+var ComArea4: longint;
+var UartArea42: longint;
+var UartArea43: longint;
+var UartArea44: longint;
+var CompArea5: longint;
+var UartArea45: longint;
+var UartArea46: longint;
+var UartArea47: longint;
+var UartArea48: longint;
+var ComArea5: longint;
+var UartArea49: longint;
+var UartArea50: longint;
+var ComArea6: longint;
+var ComArea7: longint;
+var UartArea51: longint;
+var UartArea52: longint;
+procedure Intr(Arg3: byte; var Arg4);
+function GetSmalHel3(var Arg5; Arg4: word): boolean;
+procedure UpdateSmalHel3(var Arg5; Arg4: word);
+procedure UpdateApPort(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+function GetApPort7: byte;
+implementation
+procedure Intr(Arg3: byte; var Arg4);
+begin end;
+function GetSmalHel3(var Arg5; Arg4: word): boolean;
+begin end;
+procedure UpdateSmalHel3(var Arg5; Arg4: word);
+begin end;
+procedure UpdateApPort(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+begin end;
+function GetApPort7: byte;
+begin end;
+end.

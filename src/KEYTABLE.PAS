@@ -1,909 +1,589 @@
 { Table operations. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit KeyTables;
 interface
-uses TTypes, TermVars, Dos, TermCnst, SetupIntl, Dialogs, TermKeys, ConnStar, DosUti26, ColoSele, DosUti28, WritRese,
-  DosUti27, StriMess, StriHelp, OpCrt;
-type
-  TFields = record x: array[1..14] of Byte; v: TStr7 end;
-  TFields2 = record x: array[1..22] of Byte; v: Word end;
-  TFields3 = record x: array[1..24] of Byte; v: Word end;
-  TFields4 = record x: array[1..26] of Byte; v: Longint end;
-  TView = record case Byte of 0: (FieldText: String);
-    1: (Filler: array[1..14] of Byte; FieldText2: String);
-    2: (Filler2: array[1..22] of Byte; FieldWord: Word);
-    3: (Filler3: array[1..24] of Byte; FieldWord2: Word);
-    4: (Filler4: array[1..26] of Byte; FieldCount: Longint) end;
-  TItems = array[1..822] of TStr78;
-  PFields = ^TItems;
-  TItem = record v: Byte; x: array[1..78] of Byte end;
-  TItems2 = array[1..821] of TItem;
-  TFields5 = record x: array[1..78] of Byte; v: TItems2 end;
-  PFields2 = ^TFields5;
-  PByte = ^Byte;
-  TItems3 = array[0..4999] of TStr12;
-  TItem2 = record v: TStr77; x: array[1..1] of Byte end;
-  TItems4 = array[1..822] of TItem2;
-  PFields3 = ^TItems4;
-  TItems5 = array[1..822] of TItem;
-  PFields4 = ^TItems5;
-  TFields6 = record x: array[1..1] of Byte; v: TItems5 end;
-  PFields5 = ^TFields6;
-  TItems6 = array[1..822] of TByteArray79;
-  PFields6 = ^TItems6;
-  TFields7 = record x: array[1..1] of Byte; v: Byte end;
-  TItems7 = array[0..64999] of Byte;
-var
-  DownArea23Text: String absolute DownArea23;
-  KeysArea30Text: String absolute KeysArea30;
-  LogCArea2Text: String absolute LogCArea2;
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  AllCharsView: TSet32 absolute AllChars;
-  SetuArea9Value: Byte absolute SetuArea9;
-  HostArea37Count: Longint absolute HostArea37;
-  HostArea38Count: Longint absolute HostArea38;
-  HostArea40Word: Word absolute HostArea40;
-  KeyTAreaValue: Byte absolute KeyTArea;
-  ConfigCharsView: TSet32 absolute ConfigChars;
-  WritArea41Value: Byte absolute WritArea41;
-  WritArea39Word: Word absolute WritArea39;
-  HostArea29View: TItems3 absolute HostArea29;
-procedure UpdateKeyTables(var Arg);
-procedure UpdateKeyTables11(Arg: Byte);
+uses Imports;
+procedure UpdateKeyTables;
+procedure UpdateKeyTables2(Arg3: word);
+procedure UpdateKeyTables3;
+function GetKeyTables(Arg5: byte; Arg3: byte): string;
+function GetKeyTables2: byte;
+procedure UpdateKeyTables4(Arg3: byte);
 implementation
 
-{$F+}
-procedure UpdateKeyTables(var Arg);
+procedure UpdateKeyTables;
 var
-  Value: Byte;
-begin
-  Rewrite(Text(Arg));                                                 { Start a new file. }
-  KeysArea22 := IOResult;
-  if KeysArea22 = 0 then
+  Temp: TByteArray258;
+  Addr: pointer;
+  Total: longint;
+  Total2: longint;
+  Num: word;
+  Temp2: real;
+  Temp3: real;
+  Temp4: real;
+  Temp5: real;
+  Total3: longint;
+  Value: byte;
+  Temp6: TFields24 absolute Temp;
+  Temp7: TFields42 absolute Temp;
+  Total4: longint absolute Temp3;
+  Temp8: TFields18 absolute Temp3;
+  Total5: longint absolute Temp2;
+  Temp9: TFields18 absolute Temp2;
+  Temp10: TFields21 absolute Temp;
+  Temp11: TFields22 absolute Temp4;
+  Num2: word absolute Temp4;
+  Temp12: TFields22 absolute Temp3;
+  Num3: word absolute Temp3;
+  Temp13: TFields22 absolute Temp5;
+  Num4: word absolute Temp5;
+  Temp14: TFields25 absolute Temp;
+  Temp15: TFields37 absolute Temp;
+  Temp16: TFields39 absolute Temp;
+
+  procedure UpdateKeyTables5;
+  var
+    Flag: boolean;
+
   begin
-    {$I+}WriteLn(Text(Arg), '%');
-    WriteLn(Text(Arg), '% New costfile created '+ReadDateDosUti28+' '+DosUti28ReadTimeDosUti282);
-    WriteLn(Text(Arg), '%');
-    WriteLn(Text(Arg), '% Keywords:');
-    WriteLn(Text(Arg), '%');
-    for Value := 1 to 10 do
-    begin
-      WriteLn(Text(Arg), '% '+GetConnect(Value));                     { Finish the output line. }
+    Flag := false;
+    ReleaseMessage := StarArea14+GetStrUtil14('öz=', 31169, -1161941639);
+    KeyTArea2 := 1;
+    FindFirst(ReleaseMessage, 32, PbSeArea409);                       { Start the directory search. }
+    if DosStatus=0 then begin
+      KeysArea := NodeArea13;
     end;
-    WriteLn(Text(Arg), '%');
-    WriteLn(Text(Arg), '%             Days/DT Time-period Units/');
-    WriteLn(Text(Arg), '%   Number    MTWTFSS Start-Stop  seconds');
-    WriteLn(Text(Arg), '%-----------| |-----| |---------| |------|');
-    WriteLn(Text(Arg), '4362          xxxxxxx 00:00-24:00       32');
-    WriteLn(Text(Arg), 'ALL           xxxxxxx 00:00-24:00       75');
-    {$I-}Close(Text(Arg));
-    KeysArea22 := IOResult;
-  end
-  else
+    assign(Temp6, ReleaseMessage);
+    SetFAttr(Temp, 32);
+    NodeArea7 := ioresult;
+    reset(Temp6, 354);
+    NodeArea7 := ioresult;
+    if NodeArea7=0 then begin
+      getmem(Addr, 354);                                              { Allocate the work area. }
+      Total := -1;
+      Total3 := 0;
+      for SetuArea12 := 1 to 11 do begin
+        fillchar(PByte(Addr)^, 354, 0);
+        read(Temp7, PByteArray2(Addr)^);
+        PbFiArea := ioresult;
+        for CallArea4 := ofs(PByte(Addr)^) to ofs(PFields(Addr)^.f) do begin
+          Total := UpdateCrc32(mem[seg(PByte(Addr)^): CallArea4], Total);
+        end;
+        if SetuArea12=1 then begin
+          if (mem[seg(PByte(Addr)^): ofs(PFields2(Addr)^.f)]=70) and ((mem[seg(PByte(Addr)^): ofs(PFields3(Addr)^.f)]=47)
+  and (
+    mem[seg(PByte(Addr)^): ofs(PFields4(Addr)^.f)]=46)) then begin
+            TermKeysSetClose4;
+          end;
+        end else if SetuArea12=2 then begin
+          FileArea14 := char(mem[seg(PByte(Addr)^): ofs(PByte(Addr)^)]);
+          if (mem[seg(PByte(Addr)^): ofs(PFields5(Addr)^.f)]=ord(FileArea14)) and ((mem[seg(PByte(Addr)^): ofs(PFields6(
+  Addr)^.f)]=ord(
+    FileArea14)) and ((mem[seg(PByte(Addr)^): ofs(PFields7(Addr)^.f)]=ord(FileArea14)) and (mem[seg(PByte(Addr)^): ofs(
+  PFields8(
+    Addr)^.f)]=ord(FileArea14)))) then begin
+            inc(Total, 809);
+          end;
+        end else if SetuArea12=5 then begin
+          Temp2 := PFields9(Addr)^.f;
+          if Temp2<0.0 then begin
+            Temp2 := Temp2*-1.0;
+          end;
+          Temp4 := Temp2;
+        end else if SetuArea12=11 then begin
+          FileArea14 := char(mem[seg(PByte(Addr)^): ofs(PFields10(Addr)^.f)]);
+          if (mem[seg(PByte(Addr)^): ofs(PFields11(Addr)^.f)]=ord(FileArea14)) and ((mem[seg(PByte(Addr)^): ofs(PFields12(
+  Addr)^.f)]=ord(
+    FileArea14)) and ((mem[seg(PByte(Addr)^): ofs(PFields13(Addr)^.f)]=ord(FileArea14)) and (mem[seg(PByte(Addr)^): ofs(
+  PFields14(
+    Addr)^.f)]=ord(FileArea14)))) then begin
+            inc(Total, 402);
+          end;
+          if (mem[seg(PByte(Addr)^): ofs(PFields15(Addr)^.f)]=220) and ((mem[seg(PByte(Addr)^): ofs(PFields16(Addr)^.f)]=
+  100) and ((
+    mem[seg(PByte(Addr)^): ofs(PFields17(Addr)^.f)]=217) and (mem[seg(PByte(Addr)^): ofs(PFields(Addr)^.f)]=233))) then
   begin
-    TermKeysUpdateTermKeys8(FormatDialogsError(KeysArea22), 1);
+            TermKeysSetClose4;
+          end;
+          Total4 := 987842704;
+          Temp8.f := 24776;
+        end;
+      end;
+      if (Total<>PFields9(Addr)^.f) or (PbFiArea<>0) then begin
+        exit;
+      end;
+      {$I+}close(Temp6); {$I-}
+      {$I+}reset(Temp6, 354); {$I-}
+      for CallArea4 := 1 to 4 do begin
+        {$I+}read(Temp7, PByteArray2(Addr)^); {$I-}
+      end;
+      {$I+}close(Temp6); {$I-}
+      for CallArea4 := ofs(PFields19(Addr)^.f) to ofs(PFields20(Addr)^.f) do begin
+        mem[seg(PByte(Addr)^): CallArea4] := mem[seg(PByte(Addr)^): CallArea4] xor 255;
+      end;
+      StrUArea2 := 7;
+      for CallArea4 := ofs(PFields19(Addr)^.f) to ofs(PFields20(Addr)^.f) do begin
+        mem[seg(PByte(Addr)^): CallArea4] := mem[seg(PByte(Addr)^): CallArea4] xor RunStrUtil(256);
+      end;
+      StrUArea2 := 12892;
+      for CallArea4 := ofs(PFields19(Addr)^.f) to ofs(PFields20(Addr)^.f) do begin
+        mem[seg(PByte(Addr)^): CallArea4] := mem[seg(PByte(Addr)^): CallArea4] xor RunStrUtil(256);
+      end;
+      StrUArea2 := 871237892;
+      for CallArea4 := ofs(PFields19(Addr)^.f) to ofs(PFields20(Addr)^.f) do begin
+        mem[seg(PByte(Addr)^): CallArea4] := mem[seg(PByte(Addr)^): CallArea4] xor RunStrUtil(256);
+      end;
+      Total := -1;
+      for CallArea4 := ofs(PFields19(Addr)^.f) to ofs(PFields(Addr)^.f) do begin
+        Total := UpdateCrc32(mem[seg(PByte(Addr)^): CallArea4], Total);
+      end;
+      if PFields9(Addr)^.f<>Total then begin
+        exit;
+      end else begin
+        Temp2 := Total;
+        if Temp2<0.0 then begin
+          Temp2 := Temp2*-1.0;
+        end;
+        Temp5 := Temp2;
+      end;
+      Num := 12417;
+      Total5 := -343597170;
+      Temp9.f := 6524;
+      Temp2 := Temp2*10.232099999993807;
+      if (Temp5+10.0=Temp4) or (Temp5-10.0=Temp4) then begin
+        Total5 := -1030792053;
+        Temp9.f := 6701;
+        Temp2 := Temp2*14.124100000000908;
+      end else begin
+        Temp3 := Temp3*9823.230000004172;
+      end;
+      TermKeysSetReset(Temp10.f, Temp11.f, Num2, Temp12.f, Num3, Temp13.f, Num4);
+      if FileArea14<>#0 then begin
+        exit;
+      end;
+      Value := 0;
+      if PFields23(Addr)^.f=GetStrUtil13('˝æzoΩÕ|qÒ*J€N', ptr(0, 10001)) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil13('Êj·D'#2'@Ö‹'#14'á]»ÃÍbœ\/', ptr(0, 7777)) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('’'#27'K\Ä}¶Ÿ.¥', 57975, -1161950315) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('~Ù'#6, 80993, -1161941218) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('ŸôNWéï°¯üH#'#25'ë'#25'ë', 30229, -1161950732) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('ßAæ∑QÏ'#21#28, 21372, -1161938061) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('•]ß'#6'}'#14'%Êv÷'#20'ã'#6'Û'#0'¿¥', 14127, -1161948239) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('MLZ'#31'üF∆z]ßçC'#5'ó', 30574, -1161951443) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('ﬂo'#30' o≥ôÇ-'#24'V'#29'”ï', 38467, -1161952997) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('≤I<ûª-ã1'#7'0ÚyÚt÷1'#16, 97097, -1161951880) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('1!Û°+EjÒ', 98916, -1161938252) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('« /L=õÿø—ˇÓ&®*', 42193, -1161950065) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('Z⁄'#20'.2V §S'#0'àº∏Aﬂ≠', 55526, -1161947136) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('-L§ÔY\◊|ÌZåyi'#21'Wjú∏'#16, 74839, -1161945335) then begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('&ƒŒ+ñr.'#12'‡∑&•e“¸S'#24'Úg~.s‡Ã>yó“'#29'K'#0'Ëø', 38132, -1161934598) then
+  begin
+        Value := 1;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('Qæ^'#22'/áˇ{|ß´Q'#2'Ÿ9∞', 73836, -1161946808) then begin
+        Value := 1;
+      end;
+      if Value<>0 then begin
+        {$I+}close(Temp14.f); {$I-}
+        freemem(Addr, 354);                                           { Return the work area to the heap. }
+        UpdateOpCrt12(2827);
+        exit;
+      end;
+      if (PFields26(Addr)^.f=GetStrUtil14(#1'˛Õ'#10'ï†∫2Î'#16'“V@Ék/;ò=Ó', 28748, -1161948132)) or (PFields23(Addr)^.f=
+  GetStrUtil14(
+    'ök^Z!Ê‘.÷¶£ˆ¶€'#1'∫S]…'#3'π'#8'$ò', 82279, -1161928078)) then begin
+        UpdateOpCrt10;
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    '∑L\/'#19'E'#30'∂ŒS'''#30'Ô‘5èã'#27'àN'#8'À∫wY∑;R„D„=®r€ÃÒ:'#10'‰6s'#3'wÇoﬁ'#28#28'‡{Â', 90694, -1161916782)); {$I-}
+        RunWindows3;
+        halt;
+        exit;
+      end;
+      if PFields27(Addr)^.f=(-90696963) then begin
+        if PFields28(Addr)^.f and 1=1 then begin
+          {$I+}writeln(StdOutput, GetStrUtil14(
+    #0'üıçî¬àı{Ã(hPî'#22'ßŸˆ:=˘>°´ü'#22'q'#10'¿∫XëÒÎlÀéTº'#5'o'#21'xP}$˚ƒÁË'#9'CB)‡pr', 1002, -1161913241)); {$I-}
+          RunWindows3;
+          halt;
+        end;
+        Flag := PFields29(Addr)^.f=1178084241;
+        if Num-11410=PFields30(Addr)^.f then begin
+          DgroArea2 := 1997159825;
+          DgroArea3 := 18429;
+        end;
+      end;
+      if (PFields30(Addr)^.f=(-26222702)) or ((PFields30(Addr)^.f=(-952062311)) or (PFields30(Addr)^.f=(-952062362)))
+  then begin
+        PositionWindows2;
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    'q1Nwã ‚jøu'#16'ãéı"''˘0üá≥ê“êñ'#13'˙;~◊ß1óã'#20'ö‘°P„ÄWΩ'#9'nàKô(µn|¥8ÑÄ'#12'w'#30, 78046, -1161912714)+#10); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14('!¢ñwá'#25'è#m≈Ä~“ÙÕ“üv¶`@~Ï'#4'3•ö=¡◊$o''ïvP∂?Ù¿%ﬁÙ‚<ç¶⁄ß≈', 27430,
+    -1161907557)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14(#15#31'(Y'#9'I∂&ˆá'#3'Ú—'#14'Îájz‹fFJP7ò Z1Ò'#9'»0ÒSã1‡'#16'm'#5'AÒ˘a',
+  60189,
+    -1161931708)+#10); {$I-}
+        RunWindows3;
+        halt;
+      end;
+      if PFields23(Addr)^.f=GetStrUtil14('ú—uù“áµÒí*]'#16'÷©'#22'"'#127' F'#0'“≥¥-£öﬁx&N', 17160, -1161923548) then begin
+        PositionWindows2;
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    #17'π'#29'≠/†'#17'-[+;'#15#24'T(ÖŸπYÚzq.AÖiEÉ‡“yÑQ¨Rîy™'#26'à ¥ïq'#127'â0øºÛä®ÄU‚é'#20, 14288, -1161920015)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    ' jÍkü"û}∏ûŸmP|±'#28'ûeÅàπVJ≤†Ìm'#10'#Ûñ∫Ôô[3◊!ûG˛Ö''˘ÚY'#23'Ò’ +sîO('#16'tøWıÃ∫∫äH¬ó6f', 70000, -1161895865)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    'Ãöì≤£'#5'obÂiQ'#10'∂'#14'ÿ∂å'#19'÷pæ°“$ÉÀ’'#31'ç\'#3#0'ü‚J0¯'#19']$ì´~RkÛKº˛¸è≠O©·ˆmÊú–á§D'#2'h', 68413,
+    -1161914442)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    'i&"vŒyÿÚRÛªÈt'#127'¸ŸV'#2#127'GlœÏ¶vR≈˛'#127'∫«'#18'4¸~"'#6'˝„4æY/∂Ã‡⁄))≤T¡¬%≤$,''qa≥üπÆriÈ\fl¥', 68305,
+    -1161893142)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14('ÒU'#4'≤™ö(IΩ^∆€“È ¶v=y|'#29'˙o1.•\<SÑ¨n”DÛ≤CÄ“üv≠)¡Ù$˘Ñ≠1`π≈AW÷‡', 91046,
+    -1161914340)); {$I-}
+        {$I+}writeln(StdOutput, GetStrUtil14(
+    '„'#6'aô≥>z¬W≤\k0ıaHn<≥UAZ L'#2'zﬁ,¢{'#3'´∆6x˝Í'#3'…'#9'v&Ë”jB¨Ü“›'#23'bd\W=ÂÇ‡ãÍ$7…¬Z', 91469, -1161893522)); {$I-}
+        halt;
+      end;
+      PFields23(Addr)^.f := StrUtilGetStrUtil53(PadRight(PFields23(Addr)^.f, 50), 3434.1730000004172, 8684.942000001669,
+  1);
+      PFields31(Addr)^.f := StrUtilGetStrUtil53(PadRight(PFields31(Addr)^.f, 50), 8791.323200002313, 9913.972000002861,
+  1);
+      PFields26(Addr)^.f := StrUtilGetStrUtil53(PadRight(PFields26(Addr)^.f, 50), 1963.1870000008494, 4949.946999996901,
+  1);
+      PFields32(Addr)^.f := StrUtilGetStrUtil53(PadRight(PFields32(Addr)^.f, 50), 1985.0122999995947, 9696.129299998283,
+  1);
+      randomize;
+      Total2 := random(25000)+1;
+      StrUArea2 := Total2;
+      for CallArea4 := 1 to 50 do begin
+        PFields33(Addr)^.f[CallArea4] := PFields33(Addr)^.f[CallArea4] xor RunStrUtil(256);
+      end;
+      for CallArea4 := 1 to 50 do begin
+        PFields34(Addr)^.f[CallArea4] := PFields34(Addr)^.f[CallArea4] xor RunStrUtil(256);
+      end;
+      for CallArea4 := 1 to 50 do begin
+        PFields35(Addr)^.f[CallArea4] := PFields35(Addr)^.f[CallArea4] xor RunStrUtil(256);
+      end;
+      for CallArea4 := 1 to 50 do begin
+        PFields36(Addr)^.f[CallArea4] := PFields36(Addr)^.f[CallArea4] xor RunStrUtil(256);
+      end;
+      Total2 := Total2 xor (-649986049);
+      Temp5 := Total*232091.11999988556;
+      Total := -1;
+      for CallArea4 := 0 to 50 do begin
+        Total := UpdateCrc32(PFields33(Addr)^.f[CallArea4], Total);
+        Total := UpdateCrc32(PFields34(Addr)^.f[CallArea4], Total);
+        Total := UpdateCrc32(PFields35(Addr)^.f[CallArea4], Total);
+        Total := UpdateCrc32(PFields36(Addr)^.f[CallArea4], Total);
+      end;
+      Total := Total xor 318715135;
+      {$I+}seek(Temp14.f, CallArea5+6); {$I-}
+      Temp15.f := StrUtilGetStrUtil43(GetStrUtil14('Ó', 91497, -1161942327));
+      {$I+}write(Temp16.f, Temp15.f); {$I-}
+      for CallArea4 := 0 to 50 do begin
+        Temp15.f := PFields33(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      for CallArea4 := 0 to 50 do begin
+        Temp15.f := PFields34(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      for CallArea4 := 0 to 50 do begin
+        Temp15.f := PFields35(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      for CallArea4 := 0 to 50 do begin
+        Temp15.f := PFields36(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      PFields23(Addr)^.f := VideHelpGetVideHelp(Total);
+      for CallArea4 := 0 to 8 do begin
+        Temp15.f := PFields33(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      PFields23(Addr)^.f := VideHelpGetVideHelp(Total2);
+      for CallArea4 := 0 to 8 do begin
+        Temp15.f := PFields33(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      Temp15.f := 1;
+      {$I+}write(Temp16.f, Temp15.f); {$I-}
+      if Flag then begin
+        Temp15.f := 121;
+      end else begin
+        Temp15.f := 132;
+      end;
+      {$I+}write(Temp16.f, Temp15.f); {$I-}
+      Temp15.f := 1;
+      {$I+}write(Temp16.f, Temp15.f); {$I-}
+      if DgroArea2Rate>68044.54999995232 then begin
+        Temp15.f := 219;
+      end else begin
+        Temp15.f := 187;
+      end;
+      {$I+}write(Temp16.f, Temp15.f); {$I-}
+      PFields40(Addr)^.f := 0;
+      for CallArea4 := 1 to 9 do begin
+        PFields23(Addr)^.f := PFields23(Addr)^.f+char(mem[61440: CallArea4+65525]);
+      end;
+      for CallArea4 := 0 to 9 do begin
+        Temp15.f := PFields33(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      PFields23(Addr)^.f := VideHelpGetVideHelp(PFields41(Addr)^.f xor (-1));
+      for CallArea4 := 0 to 8 do begin
+        Temp15.f := PFields33(Addr)^.f[CallArea4];
+        {$I+}write(Temp16.f, Temp15.f); {$I-}
+      end;
+      {$I+}close(Temp14.f); {$I-}
+      WindowsUpdateWindows45;
+      UpdateKeyTables4(1);
+      freemem(Addr, 354);                                             { Return the work area to the heap. }
+      TermScrUpdateTermScr16;
+      RunWindows3;
+      halt;
+    end else begin
+      KeyTArea := 0;
+    end;
+  end;
+
+
+begin
+  if DgroArea4=0 then begin
+    if ReleaseInfo=GetStrUtil14('•U#-'#7'-', 45996, -1161943599) then begin
+      Total := -1;
+      for CallArea4 := 0 to 50 do begin
+        Total := UpdateCrc32(ReleaseLineOneView[CallArea4], Total);
+        Total := UpdateCrc32(ReleaseLineTwoView[CallArea4], Total);
+        Total := UpdateCrc32(ReleaseLineThreeView[CallArea4], Total);
+        Total := UpdateCrc32(ReleaseLineFourView[CallArea4], Total);
+      end;
+      Total := Total xor 318715135;
+      if VideHelpGetVideHelp(Total)=ReleaseId then begin
+        if ReleaseCode<>0 then begin
+          Total := UppercaseVideHelp(ReleaseCodeView);
+          Total := Total xor (-649986049);
+          StrUArea2 := Total;
+          for CallArea4 := 1 to 50 do begin
+            ReleaseLineOneView[CallArea4] := ReleaseLineOneView[CallArea4] xor RunStrUtil(256);
+          end;
+          for CallArea4 := 1 to 50 do begin
+            ReleaseLineTwoView[CallArea4] := ReleaseLineTwoView[CallArea4] xor RunStrUtil(256);
+          end;
+          for CallArea4 := 1 to 50 do begin
+            ReleaseLineThreeView[CallArea4] := ReleaseLineThreeView[CallArea4] xor RunStrUtil(256);
+          end;
+          for CallArea4 := 1 to 50 do begin
+            ReleaseLineFourView[CallArea4] := ReleaseLineFourView[CallArea4] xor RunStrUtil(256);
+          end;
+          ReleaseCode := 0;
+        end;
+        SetuArea10 := 187;
+        getmem(StarArea, 3905);                                       { Allocate the work area. }
+        fillchar(PByte(StarArea)^, 3905, 0);
+        if UserArea23<>#4 then begin
+          PbFiArea2 := TrimRight(GetStrUtil13(ReleaseMessage, ptr(0, 12345)));
+          FaxTablGetFaxTabl(PbFiArea2);
+          FindFirst(PbFiArea2, 32, PbSeArea409);
+          if DosStatus<>0 then begin
+            StartupWriteLine;
+          end;
+        end else begin
+          PbFiArea2 := StarArea14+GetStrUtil13('Iõâ', ptr(0, 1928));
+        end;
+        FindFirst(PbFiArea2, 32, PbSeArea409);                        { Start the directory search. }
+        if DosStatus=0 then begin
+          KeysArea := NodeArea13;
+        end;
+        assign(ImpoArea12, PbFiArea2);
+        reset(ImpoArea12, 1);
+        if ioresult=0 then begin
+          blockread(ImpoArea12, PByte(StarArea)^, 3905);
+          close(ImpoArea12);
+          NodeArea7 := ioresult;
+        end else begin
+          UserArea95 := StarArea7;
+          PositionWindows2;
+          WriteAt(1, ord(ScreenRows), PadRight('', 80));
+          UpdateOpCrt5(1, 1);
+          UserArea95 := chr(140);
+          {$I+}writeln(StdOutput, GetStrUtil13(
+    #27'ÅtΩHKàq∑'#20'ÿ'#3'@†2'#127#4#14'ÇˆD_'#0'È'#6' ¬æ!'#19'≈ﬁGz1"Ú''ñö'#24#28'u¥KÉéÈbË÷J\', pointer(786945))); {$I-}
+          {$I+}writeln(StdOutput, GetStrUtil13('∑≈b ¸å+“'#10'˙π2∑ö÷∞&Ík‹W±y…?', pointer(234423))); {$I-}
+          WaitTicks(2000);
+          RunWindows3;
+          StartupUpdateStartup8;
+          halt;
+        end;
+      end else begin
+        SetuArea10 := 139;
+      end;
+      KeyTArea := 0;
+    end else if KeyTArea2=0 then begin
+      UpdateKeyTables5;
+    end;
   end;
 end;
 
-{$F+}
-procedure UpdateKeyTables11(Arg: Byte);
-var
-  Addr: Pointer;
-  Total: Longint;
-  Num: Word;
-  Num2: Word;
-  Dispatch4: TStr7;
-  Temp: TStr13;
-  Addr2: Pointer;
-  Dispatch9: Word;
-  Num3: Word;
-  Temp2: TStr7;
-  Dispatch15: TStr13;
-  Num4: Word;
-  Dispatch16: Word;
-  Value2: Byte;
-  Dispatch17: TByteArray3;
-  Value3: Byte;
-  Idx: Integer absolute Dispatch16;
-  Num5: Word absolute Dispatch17;
-  Total2: Longint absolute Dispatch16;
-  Value4: Byte absolute Temp;
-  Total3: Longint absolute Addr2;
-  Idx2: Integer absolute Num4;
-  Value5: Byte absolute Dispatch15;
-  Temp3: TFields7 absolute Temp2;
-  Temp4: TItems7 absolute Temp2;
-  Value6: Byte absolute Addr2;
-  Temp5: TView absolute Dispatch15;
-  {$F+}
-  procedure UpdateKeyTables2(InnerArg: String; var InnerArg2);
-  begin
-    TStr13(InnerArg2) := StriMessGetStriMess13(StriMessGetStriMess29(InnerArg, 1), [95], 32);
-    TFields(InnerArg2).v := StriMessGetStriMess13(StriMessGetStriMess13(StriHelpGetStriHelp12(StriMessGetStriMess29(
-  InnerArg, 2)), [46], 32), [88], 120);
-    DownArea23Text := StriMessGetStriMess12(StriMessGetStriMess29(InnerArg, 3), [58]);
-    { Extract the required part of the string. }
-    TFields2(InnerArg2).v := Word(StriMessGetStriMess5(Copy(DownArea23Text, 1, 2)) * 60 + StriMessGetStriMess5(Copy(
-  DownArea23Text, 3, 2)));
-    TFields3(InnerArg2).v := Word(StriMessGetStriMess5(Copy(DownArea23Text, 6, 2)) * 60 + StriMessGetStriMess5(Copy(
-  DownArea23Text, 8, 2)));
-    TFields4(InnerArg2).v := StriMessGetStriMess5(StriMessGetStriMess29(InnerArg, 4));
-  end;
 
-  {$F+}
-  procedure UpdateKeyTables3(var InnerArg2: OpenString);
-  begin
-    with Temp5 do
-    begin
-      InnerArg2 := StriMessClearStriMess(StriMessGetStriMess13(FieldText, [32], 95), 13)+' '+StriMessGetStriMess13(
-  StriMessGetStriMess13(FieldText2, [32], 46), [254], 120)+
-' '+StriMessGetStriMess3(FieldWord div 60, 2)+':'+StriMessGetStriMess3(FieldWord mod 60, 2)+'-'+StriMessGetStriMess3(
-  FieldWord2 div 60, 2)+':'+
-StriMessGetStriMess3(FieldWord2 mod 60, 2)+' '+StriMessGetStriMess(FieldCount, 8);
-    end;
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables4;
-  var
-    Temp6: Boolean;
-    Temp7: TByteArray3;
-    Num6: Word absolute Temp7;
-    Value7: Byte absolute Temp6;
-  begin
-    Temp6 := PbSeArea371 <> 0;
-    for Num6 := 1 to Num5 do
-    begin
-      if StriHelpGetStriHelp12(StriMessGetStriMess29(PFields(Addr)^[Num6], 1))='@PAYBYPERIOD' then
-      begin
-        Temp6 := StriMessGetStriMess5(StriMessGetStriMess29(PFields(Addr)^[Num6], 2))<>0;
-      end;
-      PFields2(Addr)^.v[Num6].v := Value7;
-    end;
-  end;
-
-  {$F+}
-  function GetKeyTables: Byte;
-  var
-    Temp8: TByteArray257;
-    Temp9: Text absolute Temp8;
-    Value8: Byte absolute Temp8;
-  begin
-    GetKeyTables := 0;
-    Value3 := 1;
-    FillChar(PByte(Addr)^, 63200, 0);                                 { Initialise the work area. }
-    Assign(Temp9, KeysArea30Text+HostArea29View[Arg]);
-    Reset(Temp9);
-    KeysArea22 := IOResult;
-    if KeysArea22 <> 0 then
-    begin
-      if DialogsGetDialogs11('File not found, create new ?', 0, 1) <> 0 then
-      begin
-        UpdateKeyTables(Value8);
-        Reset(Temp9);
-        KeysArea22 := IOResult;                                       { Check the file operation. }
-      end
-      else
-      begin
-        Exit;
-      end;
-    end;
-    if KeysArea22 = 0 then
-    begin
-      Num5 := 0;
-      {$I+}while (Byte(Eof(Temp9)) = 0) and (Num5 < 800) do
-      begin
-        ReadLn(Temp9, LogCArea2Text);                                 { Read through the end of the line. }
-        if (LogCArea2 <> 0) and (CostArea8 = 64) then
-        begin
-          LogCArea2Text := StriMessGetStriMess16(StriMessClearStriMess(StriMessGetStriMess29(LogCArea2Text, 1), 13)+' '+
-  StriMessGetStriMess16(StriMessGetStriMess30(LogCArea2Text, 1)));
-        end;
-        Inc(Num5);
-        PFields3(Addr)^[Num5].v := Copy(LogCArea2Text, 1, 78);
-      end;
-      {$I-}Close(Temp9);
-      KeysArea22 := IOResult;
-      GetKeyTables := 1;
-    end;
-    UpdateKeyTables4;
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables5;
-  var
-    Temp10: Text;
-    Temp11: Text;
-    Temp12: TFile absolute Temp11;
-    Temp13: TFile absolute Temp10;
-  begin
-    Assign(Temp10, KeysArea30Text+'TERMINAT.TMP');                    { Associate the file with its DOS name. }
-    Rewrite(Temp10);
-    if IOResult = 0 then
-    begin
-      Assign(Temp11, KeysArea30Text+HostArea29View[Arg]);
-      for WritArea38 := 1 to Num5 do
-      begin
-        if (PFields4(Addr)^[WritArea38].v <> 0) and not (PFields5(Addr)^.v[WritArea38].v in [37, 59,
-64]) then
-        begin
-          UpdateKeyTables2(PFields(Addr)^[WritArea38], Value5);
-          UpdateKeyTables3(PFields3(Addr)^[WritArea38].v);
-        end;
-        {$I+}WriteLn(Temp10, PFields(Addr)^[WritArea38]);
-      end;
-      {$I-}Close(Temp10);
-      KeysArea22 := IOResult;                                         { Check the file operation. }
-      Erase(Temp12);
-      Rename(Temp13, KeysArea30Text+HostArea29View[Arg]);
-      KeysArea22 := IOResult;
-      Value3 := 1;
-    end;
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables6(InnerArg3: Word; InnerArg2: Word);
-  var
-    Temp14: TStr81;
-    Temp15: TStr80 absolute Temp14;
-  begin
-    if (PFields4(Addr)^[InnerArg2].v = 0) or (PFields5(Addr)^.v[InnerArg2].v in [37, 59, 64]) then
-    begin
-      LogCArea2Text := PFields(Addr)^[InnerArg2];
-      if (LogCArea2 <> 0) and (CostArea8 = 64) then
-      begin
-        Temp15 := StriMessGetStriMess29(StriHelpGetStriHelp12(LogCArea2Text), 1);
-        if (Temp14=GetConnect(2)) or (Temp14=GetConnect(3)) or (Temp14=GetConnect(4)) or (Temp14=GetConnect(5)) then
-        begin
-          LogCArea2Text := StriMessClearStriMess(Temp14, 13)+' '+StriMessGetStriMess43(StriMessGetStriMess5(
-  StriMessGetStriMess29(LogCArea2Text, 2)));
-        end;
-      end;
-    end
-    else
-    begin
-      UpdateKeyTables2(PFields(Addr)^[InnerArg2], Value5);
-      with Temp5 do
-      begin
-        LogCArea2Text := ' '+StriMessClearStriMess(StriMessGetStriMess13(FieldText, [32], 95), 13)+' '+
-  StriMessGetStriMess13(FieldText2, [120], 254)+'  '+
-StriMessGetStriMess3(FieldWord div 60, 2)+':'+StriMessGetStriMess3(FieldWord mod 60, 2)+'-'+StriMessGetStriMess3(
-  FieldWord2 div 60, 2)+':'+
-StriMessGetStriMess3(FieldWord2 mod 60, 2);
-        if PFields2(Addr)^.v[InnerArg2].v = 0 then
-        begin
-          LogCArea2Text := LogCArea2Text+'               '+StriMessGetStriMess43(FieldCount);
-        end
-        else
-        begin
-          LogCArea2Text := LogCArea2Text+'               '+StriMessGetStriMess(FieldCount, 8);
-        end;
-      end;
-    end;
-    if (LogCArea2 = 0) or (CostArea8 in [37, 59]) then
-    begin
-      CostArea99 := CostArea21;
-    end
-    else if CostArea8 = 64 then
-    begin
-      CostArea99 := ModeArea44;
-      LogCArea2Text := ' '+LogCArea2Text;
-    end
-    else
-    begin
-      CostArea99 := CostArea22;
-    end;
-    ColoSeleUpdateColoSele14(2, InnerArg3 + 3, StriMessClearStriMess(LogCArea2Text, 78));
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables7;
-  begin
-    ColoSeleUpdateColoSele10(2, Num4 + 3, 79, Num4 + 3, CostArea23);
-    ColoSeleUpdateColoSele16(68, ScreenRows - 2, HostArea15, StriMessGetStriMess(Idx, 4)+'/'+StriMessClearStriMess(
-  StriMessGetStriMess2(Num5), 4));
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables8;
-  begin
-    if Value2 >= Num5 then
-    begin
-      for WritArea38 := 1 to Num5 do
-      begin
-        UpdateKeyTables6(WritArea38, WritArea38);
-      end;
-      for WritArea38 := Num5 + 1 to Value2 do
-      begin
-        ColoSeleUpdateColoSele12(2, WritArea38 + 3, 79, WritArea38 + 3, CostArea22, 32);
-      end;
-    end
-    else
-    begin
-      for WritArea38 := 1 to Value2 do
-      begin
-        if Num5>=Longint(Idx - Idx2) + WritArea38 then
-        begin
-          UpdateKeyTables6(WritArea38, Word(Longint(Idx - Idx2) + WritArea38));
-        end
-        else
-        begin
-          ColoSeleUpdateColoSele12(2, WritArea38 + 3, 79, WritArea38 + 3, CostArea22, 32);
-        end;
-      end;
-    end;
-    UpdateKeyTables7;
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables9;
-  begin
-    if Idx2 > 1 then
-    begin
-      UpdateKeyTables6(Num4, Dispatch16);
-      Dec(Num4);
-      Dec(Dispatch16);
-      UpdateKeyTables7;
-    end
-    else if Idx > 1 then
-    begin
-      UpdateKeyTables6(Num4, Dispatch16);
-      ColoSeleUpdateColoSele33(2, 2, 4, 79, ScreenRows - 3, 1, CostArea21);
-      Dec(Dispatch16);
-      UpdateKeyTables6(Num4, Dispatch16);
-      UpdateKeyTables7;
-    end;
-  end;
-
-  {$F+}
-  procedure UpdateKeyTables10;
-  begin
-    if Longint(Idx)<Num5 then
-    begin
-      if Value2 > Idx2 then
-      begin
-        UpdateKeyTables6(Num4, Dispatch16);
-        Inc(Num4);
-        Inc(Dispatch16);
-        UpdateKeyTables7;
-      end
-      else
-      begin
-        UpdateKeyTables6(Num4, Dispatch16);
-        ColoSeleUpdateColoSele33(1, 2, 4, 79, ScreenRows - 3, 1, CostArea21);
-        Inc(Dispatch16);
-        UpdateKeyTables6(Num4, Dispatch16);
-        UpdateKeyTables7;
-      end;
-    end;
-  end;
+procedure UpdateKeyTables2(Arg3: word);
 
 begin
-  if MaxAvail<67296 then                                              { Check the largest free heap block. }
-  begin
-    TermKeysUpdateTermKeys8('Need more memory', 1);
-  end
-  else
-  begin
-    WriteMemory(CentreCol - 39, 1, CentreCol + 40, ScreenRows, CostArea20, CostArea21, 0, 0, HostArea15, '');
-    ColoSeleUpdateColoSele26(1, 1, 80, ScreenRows - 2, CostArea20, 3, 1);
-    CostArea99 := HostArea15;
-    ColoSeleUpdateColoSele14(65, 1, Chr(ModeArea6)+' Cost editor '+Chr(ModeArea5));
-    ColoSeleUpdateColoSele9(65, 1, CostArea20);
-    ColoSeleUpdateColoSele9(79, 1, CostArea20);
-    ColoSeleUpdateColoSele16(1, 3, CostArea20, #195+ClearStriMess(InfoArea, 78)+#180);
-    ColoSeleUpdateColoSele16(66, ScreenRows - 2, CostArea20, Chr(ModeArea6)+'           '+Chr(ModeArea5));
-    ColoSeleUpdateColoSele10(67, ScreenRows - 2, 77, ScreenRows - 2, HostArea15);
-    LogCArea2Text := 'Units/minute or Period-seconds';
-    ColoSeleUpdateColoSele16(3, 2, CostArea21, 'Phone #   Days:MTWTFSS  Hours        '+LogCArea2Text);
-    LogCArea2Text := '^'+StriMessGetStriMess3(CostArea21, 3);
-    DownArea23Text := '^'+StriMessGetStriMess3(ModeArea44, 3);
-    ColoSeleUpdateColoSele17(2, ScreenRows - 1, DownArea23Text+'Enter'+LogCArea2Text+'=Edit Days:'+DownArea23Text+
-  '1234567'+LogCArea2Text+' '+DownArea23Text+'D'+
-LogCArea2Text+'=DT '+DownArea23Text+'A'+LogCArea2Text+'=Add '+DownArea23Text+'K'+LogCArea2Text+'=Keyword '+DownArea23Text+
-  'C'+LogCArea2Text+'=Comment '+
-DownArea23Text+'Ins'+LogCArea2Text+'/'+DownArea23Text+'Del'+LogCArea2Text+' '+DownArea23Text+'L'+LogCArea2Text+'=Reload '+
-  DownArea23Text+'S'+LogCArea2Text+
-'=Save');
-    GetMem(Addr, 63200);                                              { Allocate the work area. }
-    Num4 := 1;
-    Dispatch16 := 1;
-    Value2 := ScreenRows - 6;
-    if GetKeyTables <> 0 then
-    begin
-      UpdateKeyTables8;
-      repeat
-        MoveCursor(2, Num4 + 3);
-        LastKey := DosUti26GetDosUti2619(GetDosUti27);
-        DosUti26UpdateDosUti2611('COSTMANA.HLP', '^hCost editor^n');
-        if LastKey <> 27 then                                         { Check the keyboard input. }
-        begin
-          case LastKey of
-            315:
-              begin
-                SetupIntlUpdateSetupIntl9;
-              end;
-            328:
-              begin
-                UpdateKeyTables9;
-              end;
-            336:
-              begin
-                UpdateKeyTables10;
-              end;
-            329:
-              begin
-                if Idx > 1 then
-                begin
-                  Dec(Dispatch16, Value2);
-                  if Idx < 1 then
-                  begin
-                    Dispatch16 := 1;
-                  end;
-                  Num4 := 1;
-                  UpdateKeyTables8;
-                end;
-              end;
-            337:
-              begin
-                if Longint(Idx)<Num5 then
-                begin
-                  Inc(Dispatch16, Value2);
-                  if Longint(Idx)>Num5 then
-                  begin
-                    Dispatch16 := Num5;
-                  end;
-                  if Value2 < Num5 then
-                  begin
-                    Num4 := Value2;
-                  end
-                  else
-                  begin
-                    Num4 := Num5;
-                  end;
-                  UpdateKeyTables8;
-                end;
-              end;
-            327:
-              begin
-                if Idx > 1 then
-                begin
-                  Total2 := 65537;
-                  UpdateKeyTables8;
-                end;
-              end;
-            335:
-              begin
-                if Longint(Idx)<Num5 then
-                begin
-                  if Value2 < Num5 then
-                  begin
-                    Num4 := Value2;
-                  end
-                  else
-                  begin
-                    Num4 := Num5;
-                  end;
-                  Dispatch16 := Num5;
-                  UpdateKeyTables8;
-                end;
-              end;
-            67:
-              begin
-                if Num5 < 800 then
-                begin
-                  WritArea38 := 2;
-                  if Longint(Num5)=Idx then
-                  begin
-                    WritArea38 := DialogsGetDialogs12('Comment line', 'Add at buttom', 'Insert', 0, 1);
-                  end;
-                  if WritArea38 = 2 then
-                  begin
-                    for WritArea38 := Num5 downto Dispatch16 do
-                    begin
-                      PFields6(Addr)^[WritArea38 + 1] := PFields6(Addr)^[WritArea38];
-                    end;
-                    WritArea38 := Dispatch16;
-                  end
-                  else if WritArea38 = 1 then
-                  begin
-                    WritArea38 := Num5 + 1;
-                  end;
-                  if WritArea38 > 0 then
-                  begin
-                    Value3 := 0;
-                    PFields3(Addr)^[WritArea38].v := '% ';
-                    LogCArea2 := 0;
-                    TermKeysGetTermKeys17(LogCArea2, 'Comment text', 74, AllCharsView);
-                    PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+LogCArea2Text;
-                    Inc(Num5);
-                    UpdateKeyTables4;
-                    UpdateKeyTables8;
-                  end;
-                end;
-              end;
-            75:
-              begin
-                if Num5 < 800 then
-                begin
-                  SetuArea9 := DialogsGetDialogs18('Select keyword', GetConnect(1), GetConnect(2), GetConnect(3),
-  GetConnect(4),
-GetConnect(5), GetConnect(6), GetConnect(7), GetConnect(8), GetConnect(9), GetConnect(10), 0, 1);
-                  if SetuArea9 > 0 then
-                  begin
-                    WritArea38 := 2;
-                    if Longint(Num5)=Idx then
-                    begin
-                      WritArea38 := DialogsGetDialogs12('New keyword', 'Add at buttom', 'Insert', 0, 1);
-                    end;
-                    if WritArea38 = 2 then
-                    begin
-                      for WritArea38 := Num5 downto Dispatch16 do
-                      begin
-                        PFields6(Addr)^[WritArea38 + 1] := PFields6(Addr)^[WritArea38];
-                      end;
-                      WritArea38 := Dispatch16;
-                    end
-                    else if WritArea38 = 1 then
-                    begin
-                      WritArea38 := Num5 + 1;
-                    end;
-                    if WritArea38 > 0 then
-                    begin
-                      Value3 := 0;
-                      PFields3(Addr)^[WritArea38].v := StriMessClearStriMess(GetConnect(SetuArea9Value), 13)+' ';
-                      case SetuArea9 of
-                        1:
-                          begin
-                            LogCArea2 := 0;
-                            TermKeysGetTermKeys17(LogCArea2, 'Information text', 50, AllCharsView);
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+LogCArea2Text;
-                          end;
-                        2:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(HostArea36);
-                          end;
-                        3:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(
-  HostArea37Count);
-                          end;
-                        4:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(
-  HostArea38Count);
-                          end;
-                        5:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(ConnArea28);
-                          end;
-                        6:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(HostArea39);
-                          end;
-                        7:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(
-  HostArea40Word);
-                          end;
-                        8:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriHelpGetStriHelp12(
-StriMessGetStriMess27(HostArea41));
-                          end;
-                        9:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(PbSeArea371);
-                          end;
-                        10:
-                          begin
-                            PFields3(Addr)^[WritArea38].v := PFields(Addr)^[WritArea38]+StriMessGetStriMess2(HostArea42);
-                          end;
-                      end;
-                      Inc(Num5);
-                      UpdateKeyTables4;
-                      UpdateKeyTables8;
-                    end;
-                  end;
-                end;
-              end;
-            65, 97, 338:
-              begin
-                if Num5 < 800 then
-                begin
-                  Value3 := 0;
-                  Inc(Num5);
-                  if LastKey = 338 then                               { Check the keyboard input. }
-                  begin
-                    for WritArea38 := Num5 - 1 downto Dispatch16 do
-                    begin
-                      PFields6(Addr)^[WritArea38 + 1] := PFields6(Addr)^[WritArea38];
-                    end;
-                    WritArea38 := Dispatch16;
-                  end
-                  else
-                  begin
-                    WritArea38 := Num5;
-                  end;
-                  if WritArea38 > 1 then
-                  begin
-                    SetuArea9 := WritArea38;
-                    Dec(SetuArea9);
-                    while (SetuArea9 > 0) and ((PFields4(Addr)^[SetuArea9].v = 0) or (PFields5(
-Addr)^.v[SetuArea9].v in [37, 59, 64])) do
-                    begin
-                      Dec(SetuArea9);
-                    end;
-                    if SetuArea9 > 0 then
-                    begin
-                      UpdateKeyTables2(PFields(Addr)^[SetuArea9], Value4);
-                      Dispatch15 := Temp;
-                      Temp2 := Dispatch4;
-                      Num3 := Num2;
-                      Dispatch9 := Num;
-                      Total3 := Total;
-                      UpdateKeyTables3(PFields3(Addr)^[WritArea38].v);
-                      WritArea38 := 10000;
-                    end
-                    else
-                    begin
-                      Dispatch15 := '_';
-                      Temp2 := 'xxxxxxx';
-                      Num3 := 0;
-                      Dispatch9 := 1440;
-                      Addr2 := nil;
-                      UpdateKeyTables3(PFields3(Addr)^[WritArea38].v);
-                      WritArea38 := 10000;
-                    end;
-                  end;
-                  if WritArea38 <= 1 then
-                  begin
-                    Dispatch15 := '_';
-                    Temp2 := 'xxxxxxx';
-                    Num3 := 0;
-                    Dispatch9 := 1440;
-                    Addr2 := nil;
-                    UpdateKeyTables3(PFields3(Addr)^[WritArea38].v);
-                  end;
-                  UpdateKeyTables4;
-                  UpdateKeyTables8;
-                end
-                else
-                begin
-                  TermKeysUpdateTermKeys8('Maximum entries ('+StriMessGetStriMess2(800)+') has been reached', 1);
-                end;
-              end;
-            339:
-              begin
-                if Num5 > 1 then
-                begin
-                  Value3 := 0;
-                  for WritArea38 := Dispatch16 to Num5 do
-                  begin
-                    PFields6(Addr)^[WritArea38] := PFields6(Addr)^[WritArea38 + 1];
-                  end;
-                  Dec(Num5);
-                  if Longint(Idx)>Num5 then
-                  begin
-                    Dispatch16 := Num5;
-                  end;
-                  if Longint(Idx2)>Num5 then
-                  begin
-                    Num4 := Num5;
-                  end;
-                  if Num4 = 0 then
-                  begin
-                    Num4 := 1;
-                  end;
-                  if Dispatch16 = 0 then
-                  begin
-                    Dispatch16 := 1;
-                  end;
-                  UpdateKeyTables8;
-                end;
-              end;
-            49..55:
-              begin
-                if (PFields4(Addr)^[Dispatch16].v <> 0) and not (PFields5(Addr)^.v[Dispatch16].v in [37,
-59, 64]) then
-                begin
-                  Value3 := 0;
-                  UpdateKeyTables2(PFields(Addr)^[Dispatch16], Value5);
-                  if Temp3.v <> 68 then
-                  begin
-                    if Temp4[LastKey - 48] = 32 then                  { Check the keyboard input. }
-                    begin
-                      Temp4[LastKey - 48] := 120;
-                    end
-                    else if Temp4[LastKey - 48] = 120 then
-                    begin
-                      Temp4[LastKey - 48] := 32;
-                    end;
-                  end;
-                  UpdateKeyTables3(PFields3(Addr)^[Dispatch16].v);
-                  UpdateKeyTables6(Num4, Dispatch16);
-                  UpdateKeyTables7;
-                end;
-              end;
-            68, 100:
-              begin
-                if (PFields4(Addr)^[Dispatch16].v <> 0) and not (PFields5(Addr)^.v[Dispatch16].v in [37,
-59, 64]) then
-                begin
-                  Value3 := 0;
-                  UpdateKeyTables2(PFields(Addr)^[Dispatch16], Value5);
-                  if Copy(Temp2, 1, 3)<>'DT:' then                    { Extract the required part of the string. }
-                  begin
-                    Temp2 := 'DT:';
-                  end;
-                  KeyTAreaValue := 0;
-                  CostArea := 1;
-                  WritReseGetWritRese2(17, Num4 + 3, 7, Temp2);
-                  CostArea := 0;
-                  Temp2 := StriMessGetStriMess13(StriMessClearStriMess(Temp2, 7), [32], 46);
-                  UpdateKeyTables3(PFields3(Addr)^[Dispatch16].v);
-                  UpdateKeyTables6(Num4, Dispatch16);
-                  UpdateKeyTables7;
-                end;
-              end;
-            13, 32:
-              begin
-                Value3 := 0;
-                UpdateKeyTables6(Num4, Dispatch16);
-                if (PFields4(Addr)^[Dispatch16].v <> 0) and not (PFields5(Addr)^.v[Dispatch16].v in [37,
-59, 64]) then
-                begin
-                  UpdateKeyTables2(PFields(Addr)^[Dispatch16], Value5);
-                  SetuArea9 := WritReseGetWritRese2(3, Num4 + 3, 13, Dispatch15);
-                  Dispatch15 := StriMessGetStriMess13(Dispatch15, [32], 95);
-                  if Value5 = 0 then
-                  begin
-                    Dispatch15 := '_';
-                  end;
-                  if SetuArea9 <> 27 then
-                  begin
-                    LogCArea2Text := StriMessGetStriMess3(Num3 div 60, 2)+':'+StriMessGetStriMess3(Num3 mod 60, 2);
-                    SetuArea9 := DosUti26GetDosUti2611(26, Num4 + 3, CostArea22, SetuArea17, 5, LogCArea2Text,
-  ConfigCharsView+[58]);
-                    LogCArea2Text := StriMessGetStriMess12(LogCArea2Text, [58]);
-                    { Extract the required part of the string. }
-                    Num3 := Word(StriMessGetStriMess5(Copy(LogCArea2Text, 1, 2)) * 60 + StriMessGetStriMess5(Copy(
-  LogCArea2Text, 3, 2)));
-                  end;
-                  if SetuArea9 <> 27 then
-                  begin
-                    LogCArea2Text := StriMessGetStriMess3(Dispatch9 div 60, 2)+':'+StriMessGetStriMess3(Dispatch9 mod 60,
-  2);
-                    SetuArea9 := DosUti26GetDosUti2611(32, Num4 + 3, CostArea22, SetuArea17, 5, LogCArea2Text,
-  ConfigCharsView+[58]);
-                    LogCArea2Text := StriMessGetStriMess12(LogCArea2Text, [58]);
-                    Dispatch9 := Word(StriMessGetStriMess5(Copy(LogCArea2Text, 1, 2)) * 60 + StriMessGetStriMess5(Copy(
-  LogCArea2Text, 3, 2)));
-                  end;
-                  if PFields2(Addr)^.v[Dispatch16].v = 0 then
-                  begin
-                    if SetuArea9 <> 27 then
-                    begin
-                      SetuArea9 := DosUti26GetDosUti2617(50, Num4 + 3, CostArea22, SetuArea17, 10, 999999999, Value6);
-                    end;
-                  end
-                  else
-                  begin
-                    SetuArea9 := DosUti26GetDosUti2616(50, Num4 + 3, CostArea22, SetuArea17, 10, 999999999, Value6);
-                  end;
-                  UpdateKeyTables3(PFields3(Addr)^[Dispatch16].v);
-                end
-                else if PFields5(Addr)^.v[Dispatch16].v = 64 then
-                begin
-                  LogCArea2Text := StriMessGetStriMess16(StriMessGetStriMess30(PFields(Addr)^[Dispatch16], 1));
-                  DownArea23Text := StriMessGetStriMess29(PFields(Addr)^[Dispatch16], 1);
-                  if (DownArea23Text=GetConnect(2)) or (DownArea23Text=GetConnect(3)) or (DownArea23Text=GetConnect(4))
-  or (
-DownArea23Text=GetConnect(5)) then
-                  begin
-                    WritArea41 := StriMessGetStriMess5(LogCArea2Text);
-                    SetuArea9 := DosUti26GetDosUti2617(17, Num4 + 3, CostArea22, SetuArea17, 10, 999999999,
-  WritArea41Value);
-                    if SetuArea9 = 13 then
-                    begin
-                      PFields3(Addr)^[Dispatch16].v := StriMessClearStriMess(DownArea23Text, 13)+' '+StriMessGetStriMess2(
-  WritArea41);
-                    end;
-                  end
-                  else if DownArea23Text=GetConnect(8) then
-                  begin
-                    if LogCArea2Text='ON' then
-                    begin
-                      LogCArea2Text := 'OFF';
-                    end
-                    else
-                    begin
-                      LogCArea2Text := 'ON';
-                    end;
-                    PFields3(Addr)^[Dispatch16].v := StriMessClearStriMess(DownArea23Text, 13)+' '+LogCArea2Text;
-                  end
-                  else if (DownArea23Text=GetConnect(6)) or (DownArea23Text=GetConnect(10)) then
-                  begin
-                    ClosArea71 := Word(StriMessGetStriMess5(LogCArea2Text));
-                    SetuArea9 := DosUti26GetDosUti2612(17, Num4 + 3, CostArea22, SetuArea17, 3, 255, ClosArea71);
-                    if SetuArea9 = 13 then
-                    begin
-                      PFields3(Addr)^[Dispatch16].v := StriMessClearStriMess(DownArea23Text, 13)+' '+StriMessGetStriMess2(
-  ClosArea71);
-                    end;
-                  end
-                  else if (DownArea23Text=GetConnect(7)) or (DownArea23Text=GetConnect(9)) then
-                  begin
-                    WritArea39Word := Word(StriMessGetStriMess5(LogCArea2Text));
-                    SetuArea9 := DosUti26GetDosUti2614(17, Num4 + 3, CostArea22, SetuArea17, 5, 65535, WritArea39);
-                    if SetuArea9 = 13 then
-                    begin
-                      PFields3(Addr)^[Dispatch16].v := StriMessClearStriMess(DownArea23Text, 13)+' '+StriMessGetStriMess2(
-  WritArea39Word);
-                    end;
-                  end
-                  else
-                  begin
-                    SetuArea9 := WritReseGetWritRese2(17, Num4 + 3, 50, LogCArea2Text);
-                    if SetuArea9 = 13 then
-                    begin
-                      PFields3(Addr)^[Dispatch16].v := StriMessClearStriMess(DownArea23Text, 13)+' '+LogCArea2Text;
-                    end;
-                  end;
-                end
-                else
-                begin
-                  SetuArea9 := WritReseGetWritRese2(2, Num4 + 3, 76, PFields3(Addr)^[Dispatch16].v);
-                  if (PFields4(Addr)^[Dispatch16].v <> 0) and not (PFields5(Addr)^.v[Dispatch16].v in [37,
-64]) then
-                  begin
-                    PFields3(Addr)^[Dispatch16].v := '%'+PFields(Addr)^[Dispatch16];
-                  end;
-                  if PFields4(Addr)^[Dispatch16].v = 0 then
-                  begin
-                    PFields3(Addr)^[Dispatch16].v := '%';
-                  end;
-                end;
-                UpdateKeyTables4;
-                UpdateKeyTables8;
-                UpdateKeyTables7;
-              end;
-            76, 108:
-              begin
-                if GetKeyTables <> 0 then
-                begin
-                  UpdateKeyTables8;
-                end
-                else
-                begin
-                  TermKeysUpdateTermKeys8('Could not open file', 1);
-                  LastKey := 65535;                                   { Check the keyboard input. }
-                end;
-              end;
-            83, 115:
-              begin
-                UpdateKeyTables5;
-                TermKeysUpdateTermKeys8('Cost file has been saved', 1);
-              end;
-          end;
-          if LastKey <> 65535 then
-          begin
-            LastKey := 0;                                             { Check the keyboard input. }
-          end;
-        end;
-      until (LastKey = 27) or (LastKey = 301);
-      if (Value3 = 0) and (DialogsGetDialogs11('Save changes', 1, 1) <> 0) then
-      begin
-        UpdateKeyTables5;
+  for CallArea4 := 1 to 100 do begin
+    TaskEnvUpdateTaskEnv5;
+  end;
+  WaitTicks(476);
+  ReadTimeTermKeys;
+end;
+
+
+procedure UpdateKeyTables3;
+var
+  Temp17: TByteArray128;
+  Addr2: pointer;
+  Total6: longint;
+  Temp18: TFields24 absolute Temp17;
+  Temp19: TFields42 absolute Temp17;
+
+begin
+  assign(Temp18, StarArea14+GetStrUtil13('Iõâ', ptr(0, 1928)));       { Associate the file with its DOS name. }
+  SetFAttr(Temp17, 32);
+  reset(Temp18, 354);
+  if ioresult=0 then begin
+    getmem(Addr2, 354);
+    Total6 := -1;
+    for SetuArea12 := 1 to 9 do begin
+      read(Temp19, PByteArray2(Addr2)^);
+      PbFiArea := ioresult;
+      if (SetuArea12=7) and (PFields9(Addr2)^.f xor 255<>Total6) then begin
+        randomize;
+        UpdateKeyTables2(RunStrUtil(40)+10);
       end;
-    end
-    else
-    begin
-      TermKeysUpdateTermKeys8('Could not open file', 1);
+      for CallArea4 := ofs(PByte(Addr2)^) to ofs(PFields(Addr2)^.f) do begin
+        Total6 := UpdateCrc32(mem[seg(PByte(Addr2)^): CallArea4], Total6);
+      end;
     end;
-    FreeMem(Addr, 63200);                                             { Return the work area to the heap. }
-    ColoSeleUpdateColoSele28;
-    LastKey := 0;
+    {$I+}close(Temp18); {$I-}
+    freemem(Addr2, 354);                                              { Return the work area to the heap. }
+  end else begin
+    UserArea95 := StarArea7;
+    PositionWindows2;
+    WriteAt(1, ord(ScreenRows), PadRight('', 80));
+    UpdateOpCrt5(1, 1);
+    UserArea95 := chr(140);
+    {$I+}writeln(StdOutput, GetStrUtil13(
+    #27'ÅtΩHKàq∑'#20'ÿ'#3'@†2'#127#4#14'ÇˆD_'#0'È'#6' ¬æ!'#19'≈ﬁGz1"Ú''ñö'#24#28'u¥KÉéÈbË÷J\', pointer(786945))); {$I-}
+    {$I+}writeln(StdOutput, GetStrUtil13('∑≈b ¸å+“'#10'˙π2∑ö÷∞&Ík‹W±y…?', pointer(234423))); {$I-}
+    WaitTicks(1000);
+    RunWindows3;
+    halt;
+  end;
+end;
+
+
+function GetKeyTables(Arg5: byte; Arg3: byte): string;
+var
+  Value2: TByteArray1;
+  Temp20: TStr50;
+
+begin
+  case Arg5 of
+    1: begin
+      Temp20 := StrUtilGetStrUtil53(ReleaseLineOne, 3434.1730000004172, 8684.942000001669, 0);
+    end;
+    2: begin
+      Temp20 := StrUtilGetStrUtil53(ReleaseLineTwo, 8791.323200002313, 9913.972000002861, 0);
+    end;
+    3: begin
+      Temp20 := StrUtilGetStrUtil53(ReleaseLineThree, 1963.1870000008494, 4949.946999996901, 0);
+    end;
+    4: begin
+      Temp20 := StrUtilGetStrUtil53(ReleaseLineFour, 1985.0122999995947, 9696.129299998283, 0);
+    end;
+  end;
+  if Arg3<>0 then begin
+    if length(TrimChars(Temp20, [32, 128..255]))>1 then begin
+      GetKeyTables := Temp20;
+    end else begin
+      GetKeyTables := GetStrUtil14('ˇa'#16'='#20'˛'#17'Ä'#14'é'#2'±', 35615, -1161952696);
+    end;
+  end else begin
+    GetKeyTables := Temp20;
+  end;
+end;
+
+
+function GetKeyTables2: byte;
+
+begin
+  GetKeyTables2 := 0;
+end;
+
+
+procedure UpdateKeyTables4(Arg3: byte);
+var
+  Value2: byte;
+
+begin
+  randomize;
+  if RunStrUtil(25)=3 then begin
+    { Associate the file with its DOS name. }
+    assign(ImpoArea12, StarArea14+GetStrUtil13('X'#6#24, ptr(0, 1929)));
+    reset(ImpoArea12, 1);
+    if ioresult=0 then begin
+      blockread(ImpoArea12, PbFiArea19, 1001);
+    end else begin
+      PositionWindows2;
+      {$I+}writeln(StdOutput, GetStrUtil13('∫ MqQï'#22'Î[+n'#11'+%¡ìûN2"0‡ÏÊÈ'#9'!0dò™Ro®'#20'§_ñû', ptr(0, 3425)));
+  {$I-}
+      RunWindows3;
+      halt;
+    end;
+    if ioresult=0 then begin                                          { Check the file operation. }
+      {$I+}close(ImpoArea12); {$I-}
+    end;
+    if (RunStrUtil(5)=0) or (Arg3<>0) then begin
+      if KeyTArea3=0 then begin
+        Value2 := 1;
+      end else begin
+        Value2 := 0;
+      end;
+      rewrite(ImpoArea12, 1);
+      for CallArea4 := 1 to 1024 do begin
+        CnstArea89View[CallArea4] := char(lo(RunStrUtil(256)));
+      end;
+      blockwrite(ImpoArea12, PbFiArea19, 1001);                       { Write the buffered data. }
+      if ioresult=0 then begin
+        {$I+}close(ImpoArea12); {$I-}
+      end;
+    end;
   end;
 end;
 

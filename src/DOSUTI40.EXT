@@ -1,0 +1,16 @@
+{ Declarations for DosUti40. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var CpuPArea23: byte;
+var CpuPArea26: byte;
+var CpuPArea20: pointer;
+var CpuPArea21: pointer;
+var CpuPArea22: pointer;
+var CpuPArea29: byte;
+var CpuPArea27: byte;
+var CpuPArea25: byte;
+var CpuPArea24: byte;
+var CpuPArea28: pointer;
+implementation
+end.

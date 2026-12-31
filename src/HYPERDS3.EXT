@@ -1,0 +1,7 @@
+{ Declarations for HyperDs3. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var HypeArea: byte;
+implementation
+end.

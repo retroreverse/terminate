@@ -1,0 +1,53 @@
+{ Declarations for HostNews. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TByteArray256 = array[0..255] of byte;
+  TFields = file;
+  TByteArray1 = array[0..0] of byte;
+  TByteArray128 = array[0..127] of byte;
+  TStr128 = string[128];
+  TStr46 = string[46];
+var HostArea27: TStr46;
+var PbSeArea409: byte;
+var HostArea52: longint;
+var NodeArea7: integer;
+function LeadingNumber(S: string): longint;
+function FormCounGetFormCoun(Arg: byte): string;
+procedure StartClock(Clock: byte);
+procedure TermKeysUpdateTermKeys18(Arg: string);
+function PadRight(S: string; Width: byte): string;
+function RepeatChar(Code: byte; Width: byte): string;
+procedure FindFirst(const Arg3: string; Arg4: word; var Arg);
+procedure SetFTime(var Arg4; Arg: longint);
+function ElapsedSecs(Clock: byte): longint;
+procedure CloseWindow;
+procedure GetFTime(var Arg4; var Arg);
+function GetFaxTabl(Arg: TStr128): boolean;
+implementation
+function LeadingNumber(S: string): longint;
+begin end;
+function FormCounGetFormCoun(Arg: byte): string;
+begin end;
+procedure StartClock(Clock: byte);
+begin end;
+procedure TermKeysUpdateTermKeys18(Arg: string);
+begin end;
+function PadRight(S: string; Width: byte): string;
+begin end;
+function RepeatChar(Code: byte; Width: byte): string;
+begin end;
+procedure FindFirst(const Arg3: string; Arg4: word; var Arg);
+begin end;
+procedure SetFTime(var Arg4; Arg: longint);
+begin end;
+function ElapsedSecs(Clock: byte): longint;
+begin end;
+procedure CloseWindow;
+begin end;
+procedure GetFTime(var Arg4; var Arg);
+begin end;
+function GetFaxTabl(Arg: TStr128): boolean;
+begin end;
+end.

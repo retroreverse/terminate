@@ -1,0 +1,12 @@
+{ Declarations for HostUse3. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr50 = string[50];
+  PByte = ^byte;
+  TStr79 = string[79];
+  TStr46 = string[46];
+var HostArea27: TStr46;
+implementation
+end.

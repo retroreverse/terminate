@@ -1,0 +1,100 @@
+{ String list object. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit StriList;
+interface
+uses Imports;
+type
+  TObjectView = object
+    Fields: record case byte of
+      255: (x: array[0..11] of byte);
+      0: (DataCount: longint);
+      1: (DataView: TFields);
+    end;
+    constructor InitStriList;
+  end;
+  TObjectView2 = object
+    Fields: record case byte of
+      255: (x: array[0..11] of byte);
+      0: (DataPtr: pointer);
+    end;
+    destructor UpdateStriList2;
+  end;
+procedure UpdateStriList(Arg: string; var Arg2);
+function GetStriList(var Arg2): string;
+function StriListGetStriList(var Arg2): string;
+implementation
+
+constructor TObjectView.InitStriList;
+
+begin
+  Fields.DataCount := 0;
+  Fields.DataView.f := 0;
+end;
+
+
+destructor TObjectView2.UpdateStriList2;
+var
+  Addr: pointer;
+
+begin
+  while Fields.DataPtr<>nil do begin
+    Addr := Fields.DataPtr;
+    Fields.DataPtr := PFields2(Fields.DataPtr)^.f;
+    if @PFields3(Addr)^.f<>PPointer(Addr)^ then begin
+      freemem(PPointer(Addr)^, PByte(PPointer(Addr)^)^+1);            { Return the work area to the heap. }
+    end;
+    freemem(Addr, 29);
+  end;
+end;
+
+
+procedure UpdateStriList(Arg: string; var Arg2);
+var
+  Addr2: pointer;
+  ArgView: byte absolute Arg;
+
+begin
+  getmem(Addr2, 29);                                                  { Allocate the work area. }
+  if ArgView<21 then begin
+    PPointer(Addr2)^ := @PFields3(Addr2)^.f;
+  end else begin
+    getmem(PPointer(Addr2)^, ArgView+1);
+  end;
+  if pointer(Arg2)=nil then begin
+    pointer(Arg2) := Addr2;
+    TFields2(Arg2).f := Addr2;
+    PString(PLongint(pointer(Arg2))^)^ := Arg;
+    PFields(pointer(Arg2))^.f := 0;
+  end else begin
+    PFields2(TFields2(Arg2).f)^.f := Addr2;
+    TFields2(Arg2).f := Addr2;
+    PString(PPointer(Addr2)^)^ := Arg;
+    PFields(Addr2)^.f := 0;
+  end;
+end;
+
+
+function GetStriList(var Arg2): string;
+
+begin
+  TFields4(Arg2).f := pointer(Arg2);
+  if TFields4(Arg2).f<>nil then begin
+    GetStriList := PString(PLongint(TFields4(Arg2).f)^)^;
+  end else begin
+    GetStriList := #0#0#0#0#0'###LISTEMPTY###';
+  end;
+end;
+
+
+function StriListGetStriList(var Arg2): string;
+
+begin
+  TFields4(Arg2).f := PFields2(TFields4(Arg2).f)^.f;
+  if TFields4(Arg2).f<>nil then begin
+    StriListGetStriList := PString(PLongint(TFields4(Arg2).f)^)^;
+  end else begin
+    StriListGetStriList := #0#0#0#0#0'###LISTEMPTY###';
+  end;
+end;
+
+end.

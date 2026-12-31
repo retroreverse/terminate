@@ -1,9 +1,0 @@
-{ ProtoCfg interface. }
-{$F+,O+}
-unit ProtoCfg;
-interface
-uses TTypes;
-procedure ProtoCfgUpdateProtoCfg7;
-implementation
-procedure ProtoCfgUpdateProtoCfg7; begin end;
-end.

@@ -1,0 +1,11 @@
+{ Declarations for DosUti45. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var miApArea4: word;
+var miApArea3: word;
+var miApArea2: byte;
+var DosLower: byte;
+var OpCrArea7: byte;
+implementation
+end.

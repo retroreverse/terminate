@@ -1,8 +1,0 @@
-{ Link the DosUti19 routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, DosUti19;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @DosUti19GetDosUti19;
-end;
-begin Q end.

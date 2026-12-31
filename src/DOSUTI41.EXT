@@ -1,0 +1,45 @@
+{ Declarations for DosUti41. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+var OpCrArea21: word;
+var OpCrArea35: word;
+var OpCrArea32: word;
+var OpCrArea17: word;
+var OpCrArea3: byte;
+var OpCrArea22: byte;
+var OpCrArea23: byte;
+var BiosSeg: word;
+var OpCrArea20: byte;
+var OpCrArea42: byte;
+var OpCrArea4: byte;
+var OpCrArea18: byte;
+var OpCrArea11: byte;
+var OpCrArea29: byte;
+var OpCrArea19: byte;
+var DirectVideo: byte;
+var UserArea95: byte;
+var OpCrArea26: byte;
+var OpCrArea34: byte;
+var OpCrArea25: byte;
+var OpCrArea7: byte;
+var OpCrArea: byte;
+var OpCrArea9: word;
+var OpCrArea8: word;
+var OpCrArea27: word;
+var OpCrArea33: word;
+var OpCrArea13: byte;
+var OpCrArea15: byte;
+var OpCrArea14: byte;
+var OpCrArea16: byte;
+var OpCrArea2: byte;
+var OpCrArea5: byte;
+var OpCrArea12: byte;
+var OpCrArea28: word;
+var CheckSnow: byte;
+var OpCrArea24: byte;
+var OpCrArea39: byte;
+var OpCrArea30: word;
+var OpCrArea43: byte;
+implementation
+end.

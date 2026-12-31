@@ -1,0 +1,18 @@
+{ Declarations for Calendar. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..1] of byte; f: word end;
+  TByteArray6 = array[0..5] of byte;
+  TFields2 = record Filler: array[0..3] of byte; f: word end;
+  TView = record case byte of 0: (Filler2: array[0..3] of byte; FieldWord: word); 1: (Filler3: array[0..1] of byte;
+  FieldWord2: word); 2: (
+    FieldWord3: word) end;
+  PView = ^TView;
+  TByteArray2 = array[0..1] of byte;
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+implementation
+procedure GetDate(var Arg; var Arg2; var Arg3; var Arg4);
+begin end;
+end.

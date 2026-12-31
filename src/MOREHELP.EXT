@@ -1,0 +1,50 @@
+{ Declarations for MoreHelp. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record a: byte; z: array[0..219] of byte end;
+  TFields2 = record Filler: array[0..106] of byte; f: byte end;
+  PFields2 = ^TFields2;
+  TStr24 = string[24];
+  TFields3 = record a: TStr24; z: array[0..195] of byte end;
+  TStr30 = string[30];
+  TStr80 = string[80];
+  TItems = array[0..1] of pointer;
+  TItems2 = array[0..1] of TFields;
+  TItems3 = array[0..1] of TFields3;
+var HelpArea: TStr80;
+var HelpArea2: TStr80;
+var HelpArea3: TStr80;
+var HelpArea4: TStr80;
+var UserArea24: integer;
+var DialArea27View: TItems;
+var CnstArea74View: TItems2;
+var CnstArea74View2: TItems3;
+var HelpArea5: TStr80;
+var HelpArea6: TStr80;
+var HelpArea7: TStr80;
+var HelpArea8: TStr80;
+var HelpArea9: TStr80;
+var HelpArea10: TStr80;
+var HelpArea11: TStr80;
+var HelpArea12: TStr80;
+var HelpArea13: TStr80;
+var HelpArea14: TStr80;
+var HelpArea15: TStr80;
+var HelpArea16: TStr80;
+var SetuArea67: boolean;
+var HelpArea17: TStr80;
+var HelpArea18: TStr80;
+var HelpArea19: TStr80;
+var HelpArea20: TStr80;
+var HelpArea21: TStr80;
+var HelpArea22: TStr80;
+function TermKeysGetTermKeys28(Arg: TStr30): TStr30;
+function OnOff(Enabled: boolean): string;
+implementation
+function TermKeysGetTermKeys28(Arg: TStr30): TStr30;
+begin end;
+function OnOff(Enabled: boolean): string;
+begin end;
+end.

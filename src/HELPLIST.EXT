@@ -1,0 +1,51 @@
+{ Declarations for HelpList. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr80 = string[80];
+  TItems = array[0..1] of string[80];
+  TStr1 = string[1];
+var HelpArea: TStr80;
+var HelpArea2: TStr80;
+var HelpArea3: TStr80;
+var HelpArea4: TStr80;
+var HelpArea5: TStr80;
+var HelpArea6: TStr80;
+var HelpArea7: TStr80;
+var HelpArea8: TStr80;
+var HelpArea9: TStr80;
+var HelpArea10: TStr80;
+var HelpArea11: TStr80;
+var HelpArea12: TStr80;
+var HelpArea13: TStr80;
+var HelpArea14: TStr80;
+var HelpArea15: TStr80;
+var HelpArea16: TStr80;
+var HelpArea17: TStr80;
+var HelpArea18: TStr80;
+var HelpArea19: TStr80;
+var HelpArea20: TStr80;
+var CnstArea27View: TItems;
+var FileArea22: char;
+var HelpArea21: TStr80;
+var SetuArea28: byte;
+var PbSeArea57: TStr1;
+var ScrArea15: TStr1;
+var DialArea41: TStr1;
+var ProtArea22: TStr1;
+var CallArea16: char;
+var HelpArea22: TStr80;
+var ModeArea39: char;
+var UserArea32: char;
+function LongStr(Number: longint): string;
+function RepeatChar(Code: byte; Width: byte): string;
+procedure SetMoreHelpSystem;
+implementation
+function LongStr(Number: longint): string;
+begin end;
+function RepeatChar(Code: byte; Width: byte): string;
+begin end;
+procedure SetMoreHelpSystem;
+begin end;
+end.

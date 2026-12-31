@@ -1,0 +1,159 @@
+{ Declarations for PktView. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TItems = array[1..8] of char;
+  TView = record case byte of 0: (Filler: array[0..33] of byte; FieldIndex: integer); 1: (Filler2: array[0..19] of byte;
+  FieldIndex2:
+    integer); 2: (FieldIndex3: integer); 3: (Filler3: array[0..49] of byte; FieldWord: word); 4: (Filler4: array[0..35]
+  of byte; FieldIndex4:
+    integer); 5: (Filler5: array[0..21] of byte; FieldIndex5: integer); 6: (Filler6: array[0..1] of byte; FieldIndex6:
+  integer); 7: (Filler7:
+    array[0..51] of byte; FieldWord2: word); 8: (Filler8: array[0..15] of byte; FieldWord3: word); 9: (Filler9:
+  array[0..25] of byte;
+    FieldData: TItems) end;
+  PView = ^TView;
+  PByte = ^byte;
+  TItems2 = array[1..2] of char;
+  PItems2 = ^TItems2;
+  TByteArray1024 = array[0..1023] of byte;
+  TItems3 = array[1..2] of byte;
+  TByteArray1 = array[0..0] of byte;
+  TStr80 = string[80];
+  TItems4 = array[1..20] of char;
+  TView2 = record case byte of 0: (Filler: array[0..33] of byte; FieldText: string); 1: (Filler2: array[0..13] of byte;
+  FieldData2: TItems4);
+    2: (Filler10: array[0..69] of byte; FieldText2: string); 3: (Filler3: array[0..105] of byte; FieldText3: string); 4: (
+  Filler4: array[0..5]
+    of byte; FieldWord4: word); 5: (Filler5: array[0..1] of byte; FieldWord5: word); 6: (Filler6: array[0..7] of byte;
+  FieldWord6: word); 7: (
+    Filler7: array[0..3] of byte; FieldWord7: word) end;
+  PView2 = ^TView2;
+  TFields = record a: boolean; z: array[0..3] of byte end;
+  TItems5 = array[1..2] of TFields;
+  TFields2 = record Filler11: array[0..3] of byte; f: TItems5 end;
+  PFields2 = ^TFields2;
+  TFields3 = record a: longint; z: array[0..0] of byte end;
+  TItems6 = array[1..2] of TFields3;
+  PItems6 = ^TItems6;
+  TByteArray14 = array[0..13] of byte;
+  TByteArray26 = array[0..25] of byte;
+  TByteArray128 = array[0..127] of byte;
+  TByteArray20 = array[0..19] of byte;
+  TByteArray34 = array[0..33] of byte;
+  TStr71 = string[71];
+  TStr35 = string[35];
+  TByteArray32 = array[0..31] of byte;
+  TStr3 = string[3];
+  TFields4 = file;
+  TItems7 = array[0..1] of string[3];
+var UserArea95: char;
+var ProtArea11: char;
+var ScreenCols: char;
+var MonthAbbrevView: TItems7;
+var ProtArea12: char;
+var ScreenRows: char;
+var ScrArea13: char;
+var UserArea32: char;
+var UserArea33: char;
+var ModeArea39: char;
+var LastKey: word;
+var StdOutput: text;
+procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
+function RepeatChar(Code: byte; Width: byte): string;
+procedure WriteAt(Col: byte; Row: byte; S: string);
+function LongStr(Number: longint): string;
+function ZeroPad(Number: longint; Width: byte): string;
+function NumberField(Number: longint; Width: byte): string;
+procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
+function PadRight(S: string; Width: byte): string;
+procedure WindowsUpdateWindows43(Arg6: char; Arg: char; Arg2: char; Arg3: char; Arg5: char; Arg4: byte);
+function VideHelpGetVideHelp(Arg4: longint): string;
+function VideHelpGetVideHelp3(Arg4: byte): string;
+function UpdateApmiApmo4(const Arg4: string): string;
+function LeadingNumber(S: string): longint;
+function WordAt(S: string; Which: byte): TStr80;
+function GetWinPick10(Arg4: word): word;
+function ScreSaveGetScreSave: word;
+procedure TermKeysUpdateTermKeys19(Arg5: string; Arg4: byte);
+procedure GetFTime(var Arg3; var Arg4);
+procedure UnpackTime(Arg3: longint; var Arg4);
+procedure OpenWindow(Arg7: byte; Arg8: byte; Arg9: char; Arg10: char; Arg11: char; Arg6: char; Arg: byte; Arg2: byte;
+    Arg3: char; Arg4: string);
+procedure RunWindows4;
+procedure FindFirst(const Arg2: string; Arg3: word; var Arg4);
+procedure UpdateOpCrt10;
+procedure RunWindows3;
+function UpdateOpCrt: boolean;
+function UpdateOpCrt3: word;
+function ConfirmChoice(Arg3: TStr80; Arg5: byte; Arg4: byte): boolean;
+function ApmiApmoGetApmiApmo8(Arg4: string): string;
+function ApmiApmoGetApmiApmo9(Arg4: string): string;
+procedure WaitTicks(Ticks: longint);
+procedure CloseWindow;
+implementation
+procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
+begin end;
+function RepeatChar(Code: byte; Width: byte): string;
+begin end;
+procedure WriteAt(Col: byte; Row: byte; S: string);
+begin end;
+function LongStr(Number: longint): string;
+begin end;
+function ZeroPad(Number: longint; Width: byte): string;
+begin end;
+function NumberField(Number: longint; Width: byte): string;
+begin end;
+procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
+begin end;
+function PadRight(S: string; Width: byte): string;
+begin end;
+procedure WindowsUpdateWindows43(Arg6: char; Arg: char; Arg2: char; Arg3: char; Arg5: char; Arg4: byte);
+begin end;
+function VideHelpGetVideHelp(Arg4: longint): string;
+begin end;
+function VideHelpGetVideHelp3(Arg4: byte): string;
+begin end;
+function UpdateApmiApmo4(const Arg4: string): string;
+begin end;
+function LeadingNumber(S: string): longint;
+begin end;
+function WordAt(S: string; Which: byte): TStr80;
+begin end;
+function GetWinPick10(Arg4: word): word;
+begin end;
+function ScreSaveGetScreSave: word;
+begin end;
+procedure TermKeysUpdateTermKeys19(Arg5: string; Arg4: byte);
+begin end;
+procedure GetFTime(var Arg3; var Arg4);
+begin end;
+procedure UnpackTime(Arg3: longint; var Arg4);
+begin end;
+procedure OpenWindow(Arg7: byte; Arg8: byte; Arg9: char; Arg10: char; Arg11: char; Arg6: char; Arg: byte; Arg2: byte;
+    Arg3: char; Arg4: string);
+begin end;
+procedure RunWindows4;
+begin end;
+procedure FindFirst(const Arg2: string; Arg3: word; var Arg4);
+begin end;
+procedure UpdateOpCrt10;
+begin end;
+procedure RunWindows3;
+begin end;
+function UpdateOpCrt: boolean;
+begin end;
+function UpdateOpCrt3: word;
+begin end;
+function ConfirmChoice(Arg3: TStr80; Arg5: byte; Arg4: byte): boolean;
+begin end;
+function ApmiApmoGetApmiApmo8(Arg4: string): string;
+begin end;
+function ApmiApmoGetApmiApmo9(Arg4: string): string;
+begin end;
+procedure WaitTicks(Ticks: longint);
+begin end;
+procedure CloseWindow;
+begin end;
+end.

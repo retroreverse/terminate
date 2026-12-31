@@ -1,9 +1,0 @@
-{ HeapErro interface. }
-{$F+,O+}
-unit HeapErro;
-interface
-uses TTypes;
-function GetHeapErro(Arg: Word): Word;
-implementation
-function GetHeapErro(Arg: Word): Word; begin end;
-end.

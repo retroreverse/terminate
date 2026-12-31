@@ -1,9 +1,0 @@
-{ Terminat interface. }
-{$F+,O+}
-unit Terminat;
-interface
-uses TTypes;
-procedure TItem;
-implementation
-procedure TItem; begin end;
-end.

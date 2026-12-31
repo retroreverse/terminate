@@ -1,9 +1,0 @@
-{ Link the SortMenu routines. }
-program M;
-uses TTypes, TermVars, Dos, TermCnst, SortMenu;
-procedure Q; var p: pointer;
-begin WriteLn; p := @SwapBytes; p := @DiskArea15; p := @DosError; p := @Exec; p := @MainArea;
-p := @SortMenuUpdateSortMenu;
-p := @SortMenuUpdateSort;
-end;
-begin Q end.

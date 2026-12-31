@@ -22,7 +22,8 @@ class ReleaseTest(unittest.TestCase):
         for version, (_, _, digest) in release.ARCHIVES.items():
             self.assertEqual(digest, targets[version]["release_sha256"])
             self.assertEqual(
-                digest == targets[version]["installed_sha256"], version in ("1.51", "3.00", "4.00")
+                digest == targets[version]["installed_sha256"],
+                version in ("1.51", "3.00", "4.00"),
             )
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "TERMINAT.EXE"
@@ -43,20 +44,14 @@ class ReleaseTest(unittest.TestCase):
         self.assertCountEqual(objects, [p.stem for p in src.glob("*.ASM")])
         calls = re.findall(r"(?m)^CALL .*?UNIT\.BAT (\w+)", text)
         layout = json.loads((src / "manifest.json").read_text())
-        self.assertCountEqual(calls, [n[:8].upper() for n in layout["units"]])
-        for name, profile in layout["profiles"].items():
-            self.assertIn(f"UNIT.BAT {name[:8]} /D{profile}".upper(), text)
-        self.assertCountEqual(
-            re.findall(r"(?m)^STAGE .*?\\(\w+)\.INT ", text),
-            [p.stem for p in src.glob("*.INT")],
-        )
+        self.assertCountEqual(calls, [n[:8].upper() for n in layout])
 
     def test_vt_tables(self):
         sets = ("LineDraw DecSuppl Uk Dutch Finnish French Canadian German "
                 "Italian Nordic Spanish Swedish Swiss").split()
         names = [f"Vt{name}{page}" for page in ("", 850, 857, 860, 863, 865)
                  for name in sets]
-        asm = (ROOT / "src/CHARTRAN.ASM").read_text("cp437")
+        asm = (ROOT / "src/CHARSETS.ASM").read_text("cp437")
         self.assertEqual(re.findall(r"(?im)^\s*public\s+(\w+)", asm), names)
         with (ROOT / "RECON/SYMBOLS.TSV").open() as stream:
             ids = {r["pascal"]: r["old"] for r in csv.DictReader(stream, delimiter="\t")}
@@ -107,6 +102,15 @@ class ReleaseTest(unittest.TestCase):
         source = (
             "  asm\n    jz @01AB\n    jmp @0A50\n  @01AB: inc ax\n  @0A50:\n  end;\n"
         )
+        from late import branches
+
+        for prefix in ("@", "@@"):
+            example = (
+                f"  jne {prefix}AB12\n{prefix}AB12: inc ax\n  mov dx,'{prefix}AB12'\n"
+            )
+            renamed = branches(example)
+            self.assertEqual(renamed.count(prefix + "Branch1"), 2)
+            self.assertIn("'" + prefix + "AB12'", renamed)
         result = style.inline_labels(source)
         self.assertNotRegex(result, r"@[0-9]")
         labels = re.findall(r"@(\w+)", result)
@@ -120,7 +124,7 @@ class ReleaseTest(unittest.TestCase):
             }
         with (ROOT / "RECON/GLOBAL_MAP.TSV").open() as f:
             for row in csv.DictReader(f, delimiter="\t"):
-                old = row["3.00"]
+                old = row["4.00"]
                 if old:
                     self.assertEqual(names[old], row["pascal"], old)
 
@@ -128,21 +132,34 @@ class ReleaseTest(unittest.TestCase):
         layout = json.loads((ROOT / "src/manifest.json").read_text())
         with (ROOT / "RECON/PROC_MATCH.TSV").open() as f:
             names = list(csv.DictReader(f, delimiter="\t"))
-        version = "3.00"
-        named = {
-            name: (unit, rec[0])
-            for unit, d in layout["units"].items()
-            for name, rec in d["routines"].items()
-        }
-        self.assertEqual(len(named), 2448)
-        named.update({name: tuple(pair) for name, pair in layout["imports"].items()})
+        link = json.loads((ROOT / "src/link.json").read_text())
+        named = link["routines"]
+        self.assertEqual(sum(map(len, named.values())), 2698)
         for row in names:
-            if row[version]:
+            if row["4.00"]:
                 self.assertEqual(
-                    named[row["pascal"]], (row["unit"], int(row[version][-4:], 16)), row
+                    named[row["unit"]][row["pascal"]], int(row["4.00"][-4:], 16), row
                 )
-        for u, entries in layout["link"]["entries"].items():
-            self.assertLessEqual(set(entries), layout["units"][u]["routines"].keys())
+        for unit, entries in link["exports"].items():
+            self.assertLessEqual(set(entries), named[unit].keys())
+        for name, d in layout.items():
+            text = (
+                (ROOT / "src" / (name.upper()[:8] + ".EXT"))
+                .read_bytes()
+                .decode("cp437")
+            )
+            declarations = re.findall(r"(?im)^var (\w+)\s*:", text)
+            self.assertLessEqual(set(d["gnames"]), set(declarations), name)
+
+    def test_distribution_strings(self):
+        from four import STRINGS
+
+        source = (ROOT / "src/RELEASEU.PAS").read_bytes().decode("cp437")
+        for _, key, length in STRINGS:
+            text = re.search(r"\b" + key + r"\s*:=([^;]*);", source)[1]
+            self.assertRegex(text, r"^[#+0-9\s]+$")
+            value = bytes(map(int, re.findall(r"#(\d+)", text)))
+            self.assertEqual(len(value), length, key)
 
 
 if __name__ == "__main__":

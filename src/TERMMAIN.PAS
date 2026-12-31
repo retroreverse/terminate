@@ -1,476 +1,356 @@
 { The terminal session and the DOS shell. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit TermMain;
 interface
-uses TTypes, TermVars, Dos, TermCnst, ModemEd, Dialogs, TermKeys, SeleDire, CpuProbe, ClosRe10, DosUti26, ColoSele,
-  DosUti28, ExecSwap, DownAsci, WritRese, SoundQ, DosUti27, MousAsse, StriMess, StriHelp, OpCrt;
-type
-  TItem = record v: Byte; x: array[1..55] of Byte end;
-  TItems = array[0..1159] of TItem;
-var
-  SwapSize: Longint absolute SwapBytes;                           { Amount to swap }
-  SwapToXms: Byte absolute ExecArea21;                            { Use extended memory }
-  DosStatus: Word absolute DosError;                              { DOS result code }
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  AllCharsView: TSet32 absolute AllChars;
-  MainArea6Value: Byte absolute MainArea6;
-  SetuArea10Ptr: Pointer absolute SetuArea10;
-  MainArea8Word: Word absolute MainArea8;
-  BaudRatesPtr: Pointer absolute BaudRates;
-  MainArea14View: TCallBack absolute MainArea14;
-  MainArea13View: TCallBack2 absolute MainArea13;
-  ExitAddress: Longint absolute ExitProc;                         { Previous termination routine }
-  PhonArea18Text: String absolute PhonArea18;
-  ShellDirectory: TStr60 absolute ClosArea127;                    { Working directory for DOS }
-  ClosArea127Text: String absolute ClosArea127;
-  MainArea15View: TCallBack3 absolute MainArea15;
-  MainArea12View: TCallBack4 absolute MainArea12;
-  PhonArea17Value: Byte absolute PhonArea17;
-  MainArea7View: TItems absolute MainArea7;
-procedure ReportSwapProgress(Action: Byte; Count: Word);
-function RunExternalProgram(Command: String; Arguments: String; SwapOut: Byte; WaitForReturn: Word; RestoreDir: Byte):
-  Byte;
+uses Imports;
+procedure ReportSwapProgress(Action: byte; Count: word);
+function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
+  boolean;
 procedure RunTerminate;
-procedure LinkTermMain;
 implementation
-{$F-} function GetTermMain(var Arg2; Arg6: Word): Byte; forward;
+function GetTermMain(var Arg3; Arg14: word): byte; near; forward;
 
-{$F+}
 { Show where the program will wait while DOS is active. }
-procedure ReportSwapProgress(Action: Byte; Count: Word);
+procedure ReportSwapProgress(Action: byte; Count: word);
+
 begin
   case Action of
-    0:
-      begin
-        Write('Swapping ', SwapSize div 1024, 'kb to ');
-        if SwapToEms <> 0 then
-        begin
-          WriteLn('EMS');
-        end
-        else if SwapToXms <> 0 then
-        begin
-          WriteLn('XMS');                                             { Finish the output line. }
-        end
-        else if SwapToDisk <> 0 then
-        begin
-          WriteLn('Disk');
-        end;
+    0: begin
+      write(StdOutput, 'Swapping ', SwapSize div 1024, 'kb to ');
+      if SwapToEms<>0 then begin
+        writeln(StdOutput, 'EMS');
+      end else if SwapToXms<>0 then begin
+        writeln(StdOutput, 'XMS');
+      end else if SwapToDisk then begin
+        writeln(StdOutput, 'Disk');                                   { Finish the output line. }
       end;
-    1:
-      begin
-      end;
-    2:
-      begin
-      end;
-    3:
-      begin
-      end;
+    end;
+    1: begin
+    end;
+    2: begin
+    end;
+    3: begin
+    end;
   end;
 end;
 
-{$F-}
-function GetTermMain(var Arg2; Arg6: Word): Byte;
+
+function GetTermMain(var Arg3; Arg14: word): byte;
 var
-  Value: Byte;
+  Value: byte;
+
 begin
   GetTermMain := 0;
-  Value := Pos('!25', String(Arg2));                                  { Locate the text in the string. }
-  if Value <> 0 then
-  begin
-    Delete(String(Arg2), Value, 3);
-    ColoSeleUpdateColoSele4;
+  Value := pos('!25', string(Arg3));                                  { Locate the text in the string. }
+  if Value<>0 then begin
+    delete(string(Arg3), Value, 3);
+    WindowsUpdateWindows41;
     GetTermMain := 1;
   end;
-  Value := Pos('!30', String(Arg2));
-  if Value <> 0 then
-  begin
-    Delete(String(Arg2), Value, 3);                                   { Remove characters from the string. }
-    ColoSeleUpdateColoSele5;
+  Value := pos('!30', string(Arg3));
+  if Value<>0 then begin
+    delete(string(Arg3), Value, 3);
+    ProcessWindows4;
     GetTermMain := 1;
   end;
-  Value := Pos('!43', String(Arg2));
-  if Value = 0 then
-  begin
-    Value := Pos('!50', String(Arg2));
+  Value := pos('!43', string(Arg3));                                  { Locate the text in the string. }
+  if Value=0 then begin
+    Value := pos('!50', string(Arg3));
   end;
-  if Value <> 0 then
-  begin
-    Delete(String(Arg2), Value, 3);                                   { Remove characters from the string. }
-    ColoSeleUpdateColoSele6;
+  if Value<>0 then begin
+    delete(string(Arg3), Value, 3);
+    WindowsUpdateWindows42;
     GetTermMain := 1;
   end;
 end;
 
-{$F+}
+
 { Save the display and communications state around the DOS call. }
-function RunExternalProgram(Command: String; Arguments: String; SwapOut: Byte; WaitForReturn: Word; RestoreDir: Byte):
-  Byte;
+function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
+  boolean;
 var
-  Total: Longint;
-  Num: Word;
-  Value2: Byte;
-  Value3: Byte;
-  Value4: Byte;
-  Value5: Byte;
-  Value6: Byte;
-  Temp: TStr80;
-  Temp2: TByteArray12;
-  Temp3: TByteArray2;
-  Temp4: TStr51;
-  Value7: Byte absolute Temp4;
-  Value8: Byte absolute Temp3;
-  Value9: Byte absolute Temp2;
-  Temp5: TStr79 absolute Temp;
-  Idx: Integer absolute Num;
-  Value10: Byte absolute Arguments;
-  Value11: Byte absolute WaitForReturn;
-  Value12: Byte absolute Command;
+  Total: longint;
+  Idx: integer;
+  Value2: byte;
+  Letter: char;
+  Letter2: char;
+  Letter3: char;
+  Letter4: char;
+  Temp: TByteArray1;
+  Temp2: TStr79;
+  Temp3: TByteArray12;
+  Temp4: TByteArray1;
+  Value3: byte;
+  Temp5: TStr51;
+  Value4: byte absolute Temp5;
+  ArgView: byte absolute Command;
+  ArgView2: byte absolute Arguments;
+
 begin
-  if SetuArea74 <> 0 then
-  begin
-    CpuProbeUpdateCpuProbe15;
+  if HostArea44<>0 then begin
+    StartClock(6);                                                    { Mark the start of the interval. }
+    TermKeysUpdateTermKeys19('Contact your Administrator/Supervisor', 1);
+    exit;
+    RunExternalProgram := true;
   end;
-  RunExternalProgram := 0;
-  DosStatus := 0;                                                     { Check the DOS return code. }
-  Num := Pos('!Q', StriHelpGetStriHelp12(Arguments));
-  if Num = 0 then
-  begin
+  if SetuArea82<>0 then begin
+    CpuProbeUpdateCpuProbe19;
+  end;
+  RunExternalProgram := false;
+  DosStatus := 0;
+  Idx := pos('!Q', UpdateApmiApmo4(Arguments));                       { Locate the text in the string. }
+  if Idx=0 then begin
     Value2 := 0;
-  end
-  else
-  begin
-    Delete(Arguments, Num, 2);
-    Value7 := 0;
-    { Check the keyboard input. }
-    LastKey := TermKeysGetTermKeys17(Value7, 'Enter string', 50, AllCharsView);
-    Insert(Temp4, Arguments, Num);
-    if LastKey <> 13 then
-    begin
-      RunExternalProgram := 1;
-      Exit;
+  end else begin
+    delete(Arguments, Idx, 2);
+    Value4 := 0;
+    LastKey := TermKeysGetTermKeys30(Value4, 'Enter string', 50, SetuArea);
+    insert(Temp5, Arguments, Idx);
+    if LastKey<>13 then begin
+      RunExternalProgram := true;
+      exit;
     end;
   end;
-  Num := Pos('@SCRIPT', StriHelpGetStriHelp12(Command+' '+Arguments));
-  if Num <> 0 then
-  begin
+  Idx := pos('@SCRIPT', UpdateApmiApmo4(Command+' '+Arguments));      { Locate the text in the string. }
+  if Idx<>0 then begin
     Arguments := Command+' '+Arguments;
-    Delete(Arguments, Num, 7);                                        { Remove characters from the string. }
-    Arguments := StriMessGetStriMess16(StriMessGetStriMess17(StriMessGetStriMess38(TermKeysGetTermKeys13(Arguments))));
-    TermKeysUpdateTermKeys10(Value10, 255, SwapOut, Value11);
-    Value8 := GetTermMain(Value10, 255);
-    UpdateSeleDire(StriMessGetStriMess29(Arguments, 1), StriMessGetStriMess16(StriMessGetStriMess30(Arguments, 1)));
-  end
-  else
-  begin
-    MemL[Seg0040: 240] := -1413825858;
-    Value5 := ScreenRows;
-    Value6 := ScreenCols;                                             { Allow for the width of the current screen. }
-    WriteMemory(1, 1, ScreenCols, ScreenRows, 7, 7, 0, 0, 0, '');
-    if MousArea8 <> 0 then
-    begin
-      MousAsseUpdateMousAsse;
-      MousAsseUpdateMousAsse5;
+    delete(Arguments, Idx, 7);
+    Arguments := TrimLeft(TrimRight(ExpandEnv(TermKeysGetTermKeys27(Arguments))));
+    TermKeysUpdateTermKeys21(Arguments, 255, SwapOut, WaitForReturn);
+    Value3 := GetTermMain(Arguments, 255);
+    ScriptUIGetRun(WordAt(Arguments, 1), TrimLeft(SkipWord(Arguments, 1)));
+  end else begin
+    meml[64: $F0] := -1413825858;
+    Letter3 := ScreenRows;                                            { Allow for the current screen height. }
+    Letter4 := ScreenCols;
+    OpenWindow(1, 1, ScreenCols, ScreenRows, char(7), char(7), 0, 0, char(0), '');
+    if MousArea6<>0 then begin
+      UpdateMouseDrv2;
+      SetMouseDrv2;
     end;
     DialogsCallDos3;
-    CostArea99 := 7;
-    ColoSeleUpdateColoSele2;
-    ColoSeleUpdateColoSele21;
-    if MainArea6Value = 0 then
-    begin
+    UserArea95 := chr(7);
+    PositionWindows2;
+    RunWindows3;
+    if StarArea22=0 then begin
       TermKeysCloseClose;
-      if MainArea9 <> 0 then
-      begin
-        if MainArea10 <> 0 then
-        begin
+      if SetuArea36<>0 then begin
+        if SetuArea64<>0 then begin
           DialogsWriteBlock;
         end;
-        FreeMem(SetuArea10Ptr, MainArea8Word);                        { Return the work area to the heap. }
-        FreeMem(BaudRatesPtr, MainArea8Word);
+        freemem(ScrArea8, SetuArea22);                                { Return the work area to the heap. }
+        freemem(BaudRates, SetuArea22);
       end;
-      MainArea14View(WritArea15, Value9);
-      if MainArea7View[FileArea52].v <> 0 then
-      begin
-        WritReseUpdateWritRese21;
-      end
-      else
-      begin
-        MainArea13View(WritArea15, 0);
+      UartArea43(EngArea8, Temp3);
+      if CnstArea114View[ord(ExtPArea27)].a<>0 then begin
+        RunTermEng7;
+      end else begin
+        UartArea42(EngArea8, 0);
       end;
       SoundQSetVector2(0);
     end;
     Total := ExitAddress;
-    Num := Pos('!E', StriHelpGetStriHelp12(Arguments));               { Locate the text in the string. }
-    if Num <> 0 then
-    begin
-      Delete(Arguments, Num, 2);
+    Idx := pos('!E', UpdateApmiApmo4(Arguments));                     { Locate the text in the string. }
+    if Idx<>0 then begin
+      delete(Arguments, Idx, 2);
     end;
-    if (Value12 = 0) and (Num <> 0) then
-    begin
-      StriMessGetStriMess16(Arguments);
-      Command := FSearch(StriMessGetStriMess29(Arguments, 1), GetEnv('PATH'));
-      if Value12 = 0 then
-      begin
-        Command := FExpand(StriMessGetStriMess29(Arguments, 1));
+    if (ArgView=0) and (Idx<>0) then begin
+      TrimLeft(Arguments);
+      Command := FSearch(WordAt(Arguments, 1), GetEnv('PATH'));
+      if ArgView=0 then begin
+        Command := FExpand(WordAt(Arguments, 1));
       end;
-      Arguments := StriMessGetStriMess30(Arguments, 1);
+      Arguments := SkipWord(Arguments, 1);
     end;
-    Num := Pos('!CD', StriHelpGetStriHelp12(Arguments));              { Locate the text in the string. }
-    if Num = 0 then
-    begin
+    Idx := pos('!CD', UpdateApmiApmo4(Arguments));                    { Locate the text in the string. }
+    if Idx=0 then begin
       Value2 := 0;
-    end
-    else
-    begin
+    end else begin
       Value2 := 1;
-      Delete(Arguments, Num, 3);
-      if Value12 = 0 then
-      begin
-        ChangeClosRe10(ClosRe10GetClosRe102(StriMessGetStriMess29(Arguments, 1)));
-      end
-      else
-      begin
-        ChangeClosRe10(ClosRe10GetClosRe102(StriMessGetStriMess29(Command, 1)));
+      delete(Arguments, Idx, 3);
+      if ArgView=0 then begin
+        ChangeFaxTabl(FaxTablGetFaxTabl3(WordAt(Arguments, 1)));
+      end else begin
+        ChangeFaxTabl(FaxTablGetFaxTabl3(WordAt(Command, 1)));
       end;
     end;
-    if Value12 = 0 then
-    begin
+    if ArgView=0 then begin
       Command := GetEnv('COMSPEC');
-      if Value10 <> 0 then
-      begin
+      if ArgView2<>0 then begin
         Command := Command+' /C';
       end;
     end;
-    Value8 := GetTermMain(Value10, 255);
-    if MainArea11 <> 0 then
-    begin
-      ColoSeleUpdateColoSele26(1, 2, ScreenCols, 6, InfoArea8, 0, 1);
-      ColoSeleUpdateColoSele14(2, 2, 'Program     '#179' '+StriMessGetStriMess16(StriMessGetStriMess38(Command)));
-      ColoSeleUpdateColoSele14(2, 3, 'Parameters  '#179' '+StriMessGetStriMess16(StriMessGetStriMess45('!W',
-  StriMessGetStriMess45('!M', StriMessGetStriMess45('!w', StriMessGetStriMess45('!m',
-StriMessGetStriMess38(TermKeysGetTermKeys13(Arguments))))))));
+    Value3 := GetTermMain(Arguments, 255);
+    if SetuArea85<>0 then begin
+      DrawWindows(1, 2, ord(ScreenCols), 6, ProtArea12, 0, 1);
+      WriteAt(2, 2, 'Program     ³ '+TrimLeft(ExpandEnv(Command)));
+      WriteAt(2, 3, 'Parameters  ³ '+TrimLeft(StrUtilGetStrUtil54('!W', StrUtilGetStrUtil54('!M', StrUtilGetStrUtil54(
+  '!w', StrUtilGetStrUtil54('!m',
+    ExpandEnv(TermKeysGetTermKeys27(Arguments))))))));
     end;
-    Arguments := StriMessGetStriMess17(StriMessGetStriMess38(TermKeysGetTermKeys13(Command+' '+Arguments)));
-    TermKeysUpdateTermKeys10(Value10, 255, SwapOut, Value11);
-    Arguments := StriMessGetStriMess13(Arguments, [1], 33);
-    if MainArea11 <> 0 then
-    begin
-      ColoSeleUpdateColoSele14(2, 4, 'Swap memory '#179' '+StriMessGetStriMess28(SwapOut));
-      ColoSeleUpdateColoSele14(2, 5, 'Wait after  '#179' '+StriMessGetStriMess28(Value11));
-      ColoSeleUpdateColoSele14(2, 6, 'ChDir       '#179' '+StriMessGetStriMess28(Value2));
-      ColoSeleUpdateColoSele10(2, 2, 14, 6, InfoArea7);
-      CostArea99 := 7;
-      MoveCursor(1, 8);                                               { Position the cursor in the window. }
+    Arguments := TrimRight(ExpandEnv(TermKeysGetTermKeys27(Command+' '+Arguments)));
+    TermKeysUpdateTermKeys21(Arguments, 255, SwapOut, WaitForReturn);
+    Arguments := ReplaceChars(Arguments, [1], 33);
+    if SetuArea85<>0 then begin
+      WriteAt(2, 4, 'Swap memory ³ '+YesNo(boolean(SwapOut)));
+      WriteAt(2, 5, 'Wait after  ³ '+YesNo(boolean(WaitForReturn)));
+      WriteAt(2, 6, 'ChDir       ³ '+YesNo(boolean(Value2)));
+      ColourRect(2, 2, 14, 6, ord(ProtArea11));
+      UserArea95 := chr(7);
+      UpdateOpCrt5(1, 8);
     end;
     MainArea3 := 1;
     MainArea := 1;
     MainArea4 := 1;
-    case SetuArea18 of
-      0:
-        begin
-          MainArea4 := 0;
-        end;
-      1:
-        begin
-        end;
-      2:
-        begin
-          MainArea := 0;
-        end;
-      3:
-        begin
-          MainArea3 := 0;
-        end;
-      4:
-        begin
-          MainArea3 := 0;
-          MainArea := 0;
-        end;
-      5:
-        begin
-          SwapOut := 0;
-        end;
+    case SetuArea21 of
+      0: begin
+        MainArea4 := 0;
+      end;
+      1: begin
+      end;
+      2: begin
+        MainArea := 0;
+      end;
+      3: begin
+        MainArea3 := 0;
+      end;
+      4: begin
+        MainArea3 := 0;
+        MainArea := 0;
+      end;
+      5: begin
+        SwapOut := 0;
+      end;
     end;
     MainArea2 := 0;
     ExecArea := 0;
-    SetCBreak(Boolean(1));                                            { Set DOS break checking. }
+    SetCBreak(1);                                                     { Set DOS break checking. }
     DirectVideo := 1;
-    if SwapOut <> 0 then
-    begin
-      Temp5 := StriMessGetStriMess38(SetuArea86);
-      if StriMessGetStriMess15([58, 92], Temp) = 0 then
-      begin
-        Temp5 := PhonArea18Text+Temp;
+    if SwapOut<>0 then begin
+      Temp2 := ExpandEnv(SetuArea95);
+      if not GetStrUtil8([58, 92], Temp2) then begin
+        Temp2 := StarArea15+Temp2;
       end;
-      Num := ExecSwapCopyText(Arguments, 0, @ReportSwapProgress, Temp);
-      if HostArea27 <> 0 then
-      begin
-        ColoSeleUpdateColoSele39(1);
+      Idx := ExecSwapCopyText(Arguments, 0, @ReportSwapProgress, Temp2);
+      if HostArea24<>0 then begin
+        WindowsCallDos6(1);
       end;
-      SetCBreak(Boolean(0));                                          { Set DOS break checking. }
+      SetCBreak(0);                                                   { Set DOS break checking. }
       DirectVideo := 0;
-      if Num = 0 then
-      begin
-        RunExternalProgram := 1;
-      end
-      else
-      begin
-        case Num of
-          65535:
-            begin
-              TermKeysUpdateTermKeys8('Need more memory for swapper', 1);
-            end;
-          65531:
-            begin
-              TermKeysUpdateTermKeys8('Need more space', 1);
-            end;
+      if Idx=0 then begin
+        RunExternalProgram := true;
+      end else begin
+        case Idx of
+          -1: begin
+            TermKeysUpdateTermKeys19('Need more memory for swapper', 1);
+          end;
+          -5: begin
+            TermKeysUpdateTermKeys19('Need more space', 1);
+          end;
         else
-          TermKeysUpdateTermKeys8(FormatDialogsError(Num), 1);
-          TermKeysUpdateTermKeys9(Arguments, 30, 1);
+          TermKeysUpdateTermKeys19(FormatDialogsError(Idx), 1);
+          TermKeysUpdateTermKeys20(Arguments, 30, 1);
         end;
       end;
-    end
-    else
-    begin
+    end else begin
       MainArea3 := 0;
       MainArea := 0;
-      Num := RunExecSwap2(Arguments, 0);
-      if HostArea27 <> 0 then
-      begin
-        ColoSeleUpdateColoSele39(1);
+      Idx := RunExecSwap2(Arguments, 0);
+      if HostArea24<>0 then begin
+        WindowsCallDos6(1);
       end;
-      SetCBreak(Boolean(0));                                          { Set DOS break checking. }
+      SetCBreak(0);                                                   { Set DOS break checking. }
       DirectVideo := 0;
-      if Num = 0 then
-      begin
-        RunExternalProgram := 1;
-      end
-      else
-      begin
-        TermKeysUpdateTermKeys8('Error calling external program '+StriMessGetStriMess2(Idx), 1);
-        TermKeysUpdateTermKeys9(Arguments, 30, 1);
+      if Idx=0 then begin
+        RunExternalProgram := true;
+      end else begin
+        TermKeysUpdateTermKeys19('Error calling external program '+LongStr(Idx), 1);
+        TermKeysUpdateTermKeys20(Arguments, 30, 1);
       end;
     end;
-    DosUti26UpdateDosUti2610;
-    DosUti28ReadTimeDosUti28(6);
-    if (DosStatus = 0) and (Num = 0) and (Value11 <> 0) then          { Check the DOS return code. }
-    begin
-      ColoSeleUpdateColoSele22;
-      ColoSeleUpdateColoSele16(1, ScreenRows, WritArea97, StriMessClearStriMess(StriMessGetStriMess9(
-  'Press any key to return to Terminate', ScreenCols shr 1), ScreenCols));
-      LastKey := GetDosUti27;
-      DosUti26UpdateDosUti2610;
+    WinPickUpdateWinPick20;
+    StartClock(6);                                                    { Mark the start of the interval. }
+    if (DosStatus=0) and ((Idx=0) and (WaitForReturn<>0)) then begin
+      RunWindows4;
+      WriteColourAt(1, ord(ScreenRows), EngArea48, PadRight(CentreText('Press any key to return to Terminate', ord(
+  ScreenCols) shr 1),
+    ord(ScreenCols)));
+      LastKey := ScreSaveGetScreSave;
+      WinPickUpdateWinPick20;
     end;
     ExitAddress := Total;
-    if MainArea6Value <> 0 then
-    begin
-      GetDir(0, ShellDirectory);                                      { Save the current directory. }
-      ShellDirectory := StriHelpGetStriHelp8(ClosArea127Text);
-    end
-    else
-    begin
+    if StarArea22<>0 then begin
+      getdir(0, ShellDirectory);                                      { Save the current directory. }
+      ShellDirectory := ApmiApmoGetApmiApmo9(ShellDirectory);
+    end else begin
       SoundQSetVector2(1);
-      MainArea15View(WritArea15, Value9);
-      if MainArea7View[FileArea52].v <> 0 then
-      begin
-        WritReseUpdateOpen(1);
-      end
-      else
-      begin
-        MainArea12View(WritArea15, 0);
+      UartArea44(EngArea8, Temp3);
+      if CnstArea114View[ord(ExtPArea27)].a<>0 then begin
+        ReportTermEngAddress(1);
+      end else begin
+        ComArea4(EngArea8, 0);
       end;
-      if RestoreDir <> 0 then
-      begin
-        ChDir(Copy(PhonArea17, 1, PhonArea17Value - 10));             { Change working directory. }
-        KeysArea22 := IOResult;
+      if RestoreDir<>0 then begin
+        chdir(copy(StarArea14, 1, StarArea14Value-10));               { Change working directory. }
+        NodeArea7 := ioresult;
       end;
       LastKey := 0;
-      if MainArea9 <> 0 then
-      begin
-        ModemEdUpdateMemory;
-        if MainArea10 <> 0 then
-        begin
+      if SetuArea36<>0 then begin
+        ModemEdUpdateMemory2;
+        if SetuArea64<>0 then begin
           DialogsReadBlock2;
         end;
       end;
       TermKeysUpdateError;
     end;
-    Value3 := ScreenRows;                                             { Allow for the current screen height. }
-    Value4 := ScreenCols;
-    ColoSeleUpdateColoSele3;
-    if (Value3 <> ScreenRows) or (Value4 <> ScreenCols) or (Value5 <> ScreenRows) or (Value6 <> ScreenCols) then
-    begin
-      if HostArea25 = 0 then
-      begin
-        if Value3 <> ScreenRows then
-        begin
-          if Value3 = 25 then
-          begin
-            ColoSeleUpdateColoSele4;
-          end
-          else if Value3 = 30 then
-          begin
-            ColoSeleUpdateColoSele5;
-          end
-          else
-          begin
-            case Value3 of
-              43, 50:
-                begin
-                  ColoSeleUpdateColoSele6;
-                end;
-            end;
+    Letter := ScreenRows;                                             { Allow for the current screen height. }
+    Letter2 := ScreenCols;
+    WindowsCallDos;
+    if (Letter<>ScreenRows) or ((Letter2<>ScreenCols) or ((Letter3<>ScreenRows) or (Letter4<>ScreenCols))) then begin
+      if HostArea22=0 then begin
+        if Letter<>ScreenRows then begin
+          if Letter=#25 then begin
+            WindowsUpdateWindows41;
+          end else if Letter=#30 then begin
+            ProcessWindows4;
+          end else if Letter in ['+', '2'] then begin
+            WindowsUpdateWindows42;
           end;
-        end
-        else if Value8 <> 0 then
-        begin
-          if Value5 = 25 then
-          begin
-            ColoSeleUpdateColoSele4;
-          end
-          else if Value5 = 30 then
-          begin
-            ColoSeleUpdateColoSele5;
-          end
-          else
-          begin
-            case Value5 of
-              43, 50:
-                begin
-                  ColoSeleUpdateColoSele6;
-                end;
-            end;
+        end else if Value3<>0 then begin
+          if Letter3=#25 then begin
+            WindowsUpdateWindows41;
+          end else if Letter3=#30 then begin
+            ProcessWindows4;
+          end else if Letter3 in ['+', '2'] then begin
+            WindowsUpdateWindows42;
           end;
         end;
       end;
       DialogsCallDos;
-    end
-    else if MousArea8 <> 0 then
-    begin
-      MousAsseUpdateMousAsse;
-      MousAsseUpdateMousAsse8;
-      MousAsseUpdateMousAsse4;
-      MousAsseUpdateMousAsse15(1, 1, ScreenCols, ScreenRows);
+    end else if MousArea6<>0 then begin
+      UpdateMouseDrv2;
+      ResetMouse;
+      SetMouseDrv;
+      SetMouseWindow(1, 1, ord(ScreenCols), ord(ScreenRows));
     end;
-    if HostArea27 <> 0 then
-    begin
-      ColoSeleUpdateColoSele39(1);
+    if HostArea24<>0 then begin
+      WindowsCallDos6(1);
     end;
-    Pointer(MemL[Seg0040: 240]) := nil;                               { Access the BIOS data area. }
-    ColoSeleUpdateColoSele28;
-    if (MainArea6Value = 0) and (ColoArea4 = 0) then
-    begin
+    meml[64: $F0] := 0;
+    CloseWindow;
+    if StarArea22=0 then begin
+      if WindArea3=0 then begin
+      end;
     end;
   end;
 end;
 
-{$F+}
+
 { Start Terminate. }
 procedure RunTerminate;
+
 begin
-  ExitDownAsci;
+  ExitTermSess;
 end;
 
-procedure LinkTermMain; begin
-ErrorAddr := @GetTermMain;
-end;
 end.

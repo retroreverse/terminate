@@ -1,0 +1,28 @@
+{ Declarations for ReleaseU. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr6 = string[6];
+  TStr50 = string[50];
+  TStr8 = string[8];
+  TStr1 = string[1];
+  TStr9 = string[9];
+  TStr69 = string[69];
+var ReleaseInfo: TStr6;
+var ReleaseLineOne: TStr50;
+var ReleaseLineTwo: TStr50;
+var ReleaseLineThree: TStr50;
+var ReleaseLineFour: TStr50;
+var ReleaseId: TStr8;
+var ReleaseCode: TStr8;
+var ReleaseFlag: TStr1;
+var ReleaseMode: TStr1;
+var ReleaseDate: TStr9;
+var ReleaseCheck: TStr8;
+var ReleaseOrder: TStr6;
+var ReleaseText: TStr69;
+var ReleaseMessage: TStr69;
+var ReleaseBuffer: TStr69;
+implementation
+end.

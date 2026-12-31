@@ -1,0 +1,15 @@
+{ Declarations for ObjBase. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..16] of byte; f: byte end;
+  TFields2 = record Filler: array[0..22] of byte; f: byte end;
+  TByteArray2 = array[0..1] of byte;
+  TStr5 = string[5];
+  TFields3 = record Filler: array[0..16] of byte; f: TStr5 end;
+  TFields4 = record Filler: array[0..22] of byte; f: char end;
+  TFields5 = record Filler: array[0..0] of byte; f: TByteArray2 end;
+  TByteArray1 = array[0..0] of byte;
+implementation
+end.

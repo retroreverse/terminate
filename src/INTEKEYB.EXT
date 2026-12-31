@@ -1,0 +1,27 @@
+{ Declarations for InteKeyb. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  PByte = ^byte;
+var InteArea: word;
+var OpCrArea9: word;
+var OpCrArea8: word;
+var InteArea2: boolean;
+var InteArea12: byte;
+var BiosSeg: word;
+var InteArea8: byte;
+var InteArea7: byte;
+var InteArea3: word;
+var InteArea6: byte;
+var InteArea4: word;
+var InteArea7Word: word;
+var InteArea9: longint;
+var InteArea11: word;
+var InteArea10: byte;
+var InteArea5: word;
+procedure Intr(Arg: byte; var Arg2);
+implementation
+procedure Intr(Arg: byte; var Arg2);
+begin end;
+end.

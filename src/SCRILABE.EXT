@@ -1,0 +1,56 @@
+{ Declarations for ScriLabe. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..3] of byte; f: longint end;
+  TFields2 = record Filler: array[0..3] of byte; f: pointer end;
+  PByte = ^byte;
+  TFields3 = record Filler: array[0..0] of byte; f: byte end;
+  TFields4 = record Filler: array[0..2] of byte; f: byte end;
+  TFields5 = record Filler: array[0..6] of byte; f: byte end;
+  TByteArray22 = array[0..21] of byte;
+  TStr21 = string[21];
+  TFields6 = file;
+  TByteArray1 = array[0..0] of byte;
+  TStr20 = string[20];
+  TStr30 = string[30];
+  TObjectView = object x: array[0..9] of byte;
+    constructor InitListBase;
+  end;
+  PObjectView = ^TObjectView;
+  TObjectView2 = object x: array[0..11] of byte;
+    constructor InitStriList;
+  end;
+  PObjectView2 = ^TObjectView2;
+var StdOutput: text;
+procedure UpdateStriList2(Arg: byte; var Arg2);
+procedure UpdateListBase2(Arg: byte; var Arg2);
+function GetListBase(Arg3: TStr30; Arg: longint; var Arg2): word;
+function ListBaseGetListBase2(Arg: word; var Arg2): longint;
+procedure UpdateStriList(Arg: string; var Arg2);
+function GetStriList(var Arg2): string;
+procedure ListBaseUpdateListBase2(var Arg2);
+function StriListGetStriList(var Arg2): string;
+implementation
+constructor TObjectView.InitListBase;
+begin end;
+constructor TObjectView2.InitStriList;
+begin end;
+procedure UpdateStriList2(Arg: byte; var Arg2);
+begin end;
+procedure UpdateListBase2(Arg: byte; var Arg2);
+begin end;
+function GetListBase(Arg3: TStr30; Arg: longint; var Arg2): word;
+begin end;
+function ListBaseGetListBase2(Arg: word; var Arg2): longint;
+begin end;
+procedure UpdateStriList(Arg: string; var Arg2);
+begin end;
+function GetStriList(var Arg2): string;
+begin end;
+procedure ListBaseUpdateListBase2(var Arg2);
+begin end;
+function StriListGetStriList(var Arg2): string;
+begin end;
+end.

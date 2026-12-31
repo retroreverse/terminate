@@ -1,0 +1,57 @@
+{ Declarations for DeviDial. }
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TStr10 = string[10];
+  TByteArray1 = array[0..0] of byte;
+  TStr6 = string[6];
+  TFields = record Filler: array[0..1] of byte; f: string end;
+  PFields = ^TFields;
+  TFields2 = record Filler: array[0..32] of byte; f: string end;
+  PFields2 = ^TFields2;
+  TByteArray12 = array[0..11] of byte;
+  TStr20 = string[20];
+  TFields3 = record a: TStr20; z: array[0..34] of byte end;
+  TItems = array[0..1] of pointer;
+  TStr79 = string[79];
+  TItems2 = array[0..1] of TFields3;
+var SetuArea57: byte;
+var SessArea11: boolean;
+var SessArea15: boolean;
+var IemsArea: byte;
+var FidoArea11: byte;
+var SetuArea38: byte;
+var ExtPArea28: byte;
+var SetuArea40: byte;
+var ScrArea6: byte;
+var EngArea20: byte;
+var FileArea15: integer;
+var DialArea27View: TItems;
+var DialArea23: longint;
+var DialArea6: TStr79;
+var ProtArea46: byte;
+var DgroArea174: byte;
+var ProtArea4: byte;
+var ModeArea5: char;
+var CnstAreaView: TItems2;
+procedure SetWinPick2(Arg: byte);
+procedure RunTermEng3(Arg: string);
+function NumberField(Number: longint; Width: byte): string;
+procedure StartClock(Clock: byte);
+procedure Intr(Arg3: byte; var Arg);
+function PadRight(S: string; Width: byte): string;
+implementation
+procedure SetWinPick2(Arg: byte);
+begin end;
+procedure RunTermEng3(Arg: string);
+begin end;
+function NumberField(Number: longint; Width: byte): string;
+begin end;
+procedure StartClock(Clock: byte);
+begin end;
+procedure Intr(Arg3: byte; var Arg);
+begin end;
+function PadRight(S: string; Width: byte): string;
+begin end;
+end.

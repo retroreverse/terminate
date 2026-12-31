@@ -1,934 +1,655 @@
 { Import: Portal of Power. }
-{$G+,A+}
+{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit ImportPB;
 interface
-uses TTypes, TermVars, Dos, TermCnst, TermKeys, ColoSele, DosUti28, DosUti27, StriMess, StriHelp;
-type
-  TItem = record v: Word; x: array[1..219] of Byte end;
-  TItems = array[0..293] of TItem;
-  TItems2 = array[0..64999] of Byte;
-  TItem2 = record v: Longint; x: array[1..52] of Byte end;
-  TItems3 = array[0..1159] of TItem2;
-  TItem3 = record v: TStr6; x: array[1..2] of Byte end;
-  TItems4 = array[0..7221] of TItem3;
-  TItem4 = record v: Byte; x: array[1..3] of Byte end;
-  TItems5 = array[0..16249] of TItem4;
-  TView = record case Byte of 0: (FieldValue: Byte);
-    1: (Filler: array[1..1] of Byte; FieldData: TStr8);
-    2: (Filler2: array[1..10] of Byte; FieldData2: TStr40) end;
-  TItems6 = array[0..1273] of TView;
-  TItem5 = record v: Byte; x: array[1..220] of Byte end;
-  TItems7 = array[0..293] of TItem5;
-  TItem6 = record v: TStr50; x: array[1..170] of Byte end;
-  TItems8 = array[0..293] of TItem6;
-  TItem7 = record v: TStr45; x: array[1..1] of Byte end;
-  TItems9 = array[0..1381] of TItem7;
-  TItem8 = record v: Byte; x: array[1..55] of Byte end;
-  TItems10 = array[0..1159] of TItem8;
-  TItems11 = array[0..64872] of Byte;
-  TFields = record x: array[1..127] of Byte; v: TItems11 end;
-var
-  LogCArea2Text: String absolute LogCArea2;
-  ModeArea76View: TByteArray43 absolute ModeArea76;
-  DosStatus: Word absolute DosError;                              { DOS result code }
-  ClosArea114View: TStr45 absolute ClosArea114;
-  WritArea38Index: Integer absolute WritArea38;
-  PbSeArea351View: TStr50 absolute PbSeArea351;
-  PbSeArea348View: TStr40 absolute PbSeArea348;
-  PbSeArea21Value: Byte absolute PbSeArea21;
-  DownArea23Text: String absolute DownArea23;
-  CostArea50View: TStr40 absolute CostArea50;
-  SetuArea83View: TStr46 absolute SetuArea83;
-  ImpoArea5Count: Longint absolute ImpoArea5;
-  ClosArea111View: TStr25 absolute ClosArea111;
-  ImpoArea7View: TStr50 absolute ImpoArea7;
-  ImpoArea8Value: Byte absolute ImpoArea8;
-  ImpoArea7Text: String absolute ImpoArea7;
-  ImpoArea9View: TStr35 absolute ImpoArea9;
-  ImpoArea10Value: Byte absolute ImpoArea10;
-  ImpoArea9Text: String absolute ImpoArea9;
-  DownArea21Word: Word absolute DownArea21;
-  DownArea51Value: Byte absolute DownArea51;
-  ClosArea146View: TStr79 absolute ClosArea146;
-  ImpoArea20Value: Byte absolute ImpoArea20;
-  ModeArea59View: TStr30 absolute ModeArea59;
-  PbSeArea106View: TStr20 absolute PbSeArea106;
-  PbSeArea107View: TStr20 absolute PbSeArea107;
-  ImpoArea6Value: Byte absolute ImpoArea6;
-  ClosArea72Flag: Boolean absolute ClosArea72;
-  LastKey: Word absolute DosUArea15;                              { Most recent keystroke }
-  ModeArea71View3: TItems absolute ModeArea71;
-  LogCArea2View: TItems2 absolute LogCArea2;
-  ImpoArea11View: TItems absolute ImpoArea11;
-  ImpoArea12View: TItems absolute ImpoArea12;
-  ImpoArea13View: TItems absolute ImpoArea13;
-  PbSeArea21View: TItems3 absolute PbSeArea21;
-  CostArea74View: TItems4 absolute CostArea74;
-  HostArea28View: TItems5 absolute HostArea28;
-  ImpoArea16View: TItems6 absolute ImpoArea16;
-  ModeArea71View2: TItems7 absolute ModeArea71;
-  CostArea46View4: TItems8 absolute CostArea46;
-  ModeArea73View2: TItems9 absolute ModeArea73;
-  ModeArea47View: TItems10 absolute ModeArea47;
-  ModeArea49View: TItems10 absolute ModeArea49;
-  ModeArea48View: TItems10 absolute ModeArea48;
-  PbSeArea25View: TItems10 absolute PbSeArea25;
-  PbSeArea24View: TItems10 absolute PbSeArea24;
+uses Imports;
 procedure ImportPBReadBlockPassword;
-procedure ImportPBUpdateFind;
+procedure ShowImportPB2;
 implementation
 
-{$F+}
 procedure ImportPBReadBlockPassword;
 var
   Temp: TByteArray10;
-  Temp2: TByteArray1;
-  Temp3: TByteArray1;
-  Num: Word;
-  Dispatch3: Word;
-  Num2: Word;
-  Temp4: TFile;
-  Temp5: TByteArray34;
+  Num: word;
+  Num2: word;
+  Num3: word;
+  Num4: word;
+  Temp2: TByteArray128;
+  Temp3: TByteArray34;
+  Temp4: TByteArray1;
+  Temp5: TByteArray23;
   Temp6: TByteArray1;
-  Temp7: TByteArray23;
-  Temp8: TFile;
-  Num3: Word;
-  Total: Longint;
-  Value: Byte;
-  Value2: Byte;
-  Value3: Byte;
-  Value4: Byte;
-  Value5: Byte;
-  Temp9: TFileB absolute Temp4;
-  Value6: Byte absolute Num2;
-  Temp10: TItems2 absolute Temp2;
-  Temp11: TCharArray9 absolute Temp;
-  vCw: Word absolute Temp3;
-  Temp12: TFileB absolute Temp8;
-  vCCb: Byte absolute Temp7;
-  Temp13: TFields absolute Temp8;
-  Temp14: TCharArray24 absolute Temp7;
-  Temp15: TItems2 absolute Temp6;
-  Temp16: TCharArray32 absolute Temp5;
-  Addr: Pointer absolute Total;
-  Temp17: Boolean absolute Value4;
-  Temp18: Boolean absolute Value5;
+  Temp7: TByteArray127;
+  Num5: word;
+  Total: longint;
+  Value: byte;
+  Letter: char;
+  Letter2: char;
+  Flag: boolean;
+  Flag2: boolean;
+  Temp8: TFields12 absolute Temp2;
+  Temp9: TFields13 absolute Temp2;
+  Temp10: TFields3 absolute Num;
+  Temp11: TItems absolute Temp;
+  Temp12: TFields12 absolute Temp7;
+  Temp13: TByteArray23 absolute Temp5;
+  Temp14: TFields14 absolute Temp7;
+  Temp15: TItems2 absolute Temp5;
+  Temp16: TItems3 absolute Temp3;
+
 begin
-  ImpoArea := 0;
-  LogCArea2Text := 'PORTAL.CFG';
-  FindFirst(LogCArea2Text, 32, SearchRec(ModeArea76View));            { Start the directory search. }
-  if (DosStatus = 0) and (FileArea101=10240) then
-  begin
-    ClosArea71 := FileMode;
-    FileMode := 192;
-    Assign(ImpoArea17, LogCArea2Text);
-    Reset(ImpoArea17, 1);
-    FileMode := ClosArea71;
-    if IOResult = 0 then
-    begin
-      TermKeysUpdateTermKeys8('Importing from Portal of Power', 1);
-      {$I+}Seek(ImpoArea17, 162);
-      BlockRead(ImpoArea17, LogCArea2, 45);                           { Read the next block. }
-      ClosArea114View := StriHelpGetStriHelp8(LogCArea2Text);
-      Seek(ImpoArea17, 564);
-      BlockRead(ImpoArea17, LogCArea2, 41);
-      ImpoArea15 := StriHelpGetStriHelp8(LogCArea2Text)+'NODELIST.*';
-      Seek(ImpoArea17, 646);
-      BlockRead(ImpoArea17, LogCArea2, 80);
-      for WritArea38Index := 0 to 9 do
-      begin
-        ModeArea71View3[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 0] +
-LogCArea2View[WritArea38 shl 3 + 1] shl 8;
-        ImpoArea11View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 2] +
-LogCArea2View[WritArea38 shl 3 + 3] shl 8;
-        ImpoArea12View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 4] +
-LogCArea2View[WritArea38 shl 3 + 5] shl 8;
-        ImpoArea13View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 6] +
-LogCArea2View[WritArea38 shl 3 + 7] shl 8;
+  ImpoArea := false;
+  PbFiArea2 := 'PORTAL.CFG';
+  FindFirst(PbFiArea2, 32, PbSeArea409);                              { Start the directory search. }
+  if (DosStatus=0) and (NodeArea13=10240) then begin
+    FileArea14 := FaxArea8;
+    FaxArea8 := chr(192);
+    assign(ImpoArea12, PbFiArea2);
+    reset(ImpoArea12, 1);
+    FaxArea8 := FileArea14;
+    if ioresult=0 then begin
+      TermKeysUpdateTermKeys19('Importing from Portal of Power', 1);
+      {$I+}seek(ImpoArea12, 162); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 45); {$I-}
+      NodeArea10 := ApmiApmoGetApmiApmo9(PbFiArea2);
+      {$I+}seek(ImpoArea12, 564); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 41); {$I-}
+      ImpoArea11 := ApmiApmoGetApmiApmo9(PbFiArea2)+'NODELIST.*';
+      {$I+}seek(ImpoArea12, 646); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 80); {$I-}
+      for CallArea4 := 0 to 9 do begin
+        CnstArea19View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+0])+ord(PbFiArea2View[CallArea4*8+1])*256;
+        CnstArea21View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+1+1])+ord(PbFiArea2View[CallArea4*8+3])*256;
+        CnstArea22View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+4])+ord(PbFiArea2View[CallArea4*8+5])*256;
+        CnstArea55View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+6])+ord(PbFiArea2View[CallArea4*8+7])*256;
       end;
-      Seek(ImpoArea17, 777);                                          { Position the file before the next transfer. }
-      BlockRead(ImpoArea17, LogCArea2, 36);
-      PbSeArea351View := LogCArea2Text;
-      Seek(ImpoArea17, 798);
-      BlockRead(ImpoArea17, LogCArea2, 41);
-      PbSeArea348View := LogCArea2Text;
-      Seek(ImpoArea17, 1149);
-      BlockRead(ImpoArea17, LogCArea2, 45);
-      CostArea68 := StriHelpGetStriHelp8(LogCArea2Text);
-      Seek(ImpoArea17, 3465);
-      BlockRead(ImpoArea17, LogCArea2, 3);                            { Read the next block. }
-      if LogCArea2 <> 0 then
-      begin
-        PbSeArea21Value := LogCArea2;
+      {$I+}seek(ImpoArea12, 777); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 36); {$I-}
+      ImpoArea9 := PbFiArea2;
+      {$I+}seek(ImpoArea12, 798); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 41); {$I-}
+      PbSeArea353 := PbFiArea2;
+      {$I+}seek(ImpoArea12, 1149); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 45); {$I-}
+      UserArea63 := ApmiApmoGetApmiApmo9(PbFiArea2);
+      {$I+}seek(ImpoArea12, 3465); {$I-}
+      {$I+}blockread(ImpoArea12, PbFiArea2, 3); {$I-}
+      if PbFiArea2Ch<>#0 then begin
+        ImpoArea4 := PbFiArea2Ch;
       end;
-      WritArea41 := ImpoArea2;
-      WritArea41 := WritArea41 * 256;
-      PbSeArea21View[PbSeArea21Value].v := CostArea8 + WritArea41;
-      ImpoArea := 1;
-      Close(ImpoArea17);
+      CallArea5 := word(ord(ImpoArea2));
+      CallArea5 := CallArea5*256;
+      ImpoArea4View[ord(ImpoArea4)].a := word(ord(UserArea16))+CallArea5;
+      ImpoArea := true;
+      {$I+}close(ImpoArea12); {$I-}
     end;
   end;
-  if Length(GetEnv('FD')) <> 0 then
-  begin
-    LogCArea2Text := StriHelpGetStriHelp8(GetEnv('FD'))+'SETUP.FD';
-    FindFirst(LogCArea2Text, 32, SearchRec(ModeArea76View));          { Start the directory search. }
-    if (DosStatus = 0) and (FileArea101=14699) then
-    begin
-      ClosArea71 := FileMode;
-      FileMode := 192;
-      Assign(ImpoArea17, LogCArea2Text);
-      {$I-}Reset(ImpoArea17, 1);
-      FileMode := ClosArea71;
-      if IOResult = 0 then
-      begin
-        TermKeysUpdateTermKeys8('Importing from Frontdoor', 1);
-        {$I+}Seek(ImpoArea17, 476);
-        BlockRead(ImpoArea17, LogCArea2, 3);                          { Read the next block. }
-        PbSeArea21Value := ImpoArea2;
-        case LogCArea2 of
-          24:
-            begin
-              PbSeArea21View[PbSeArea21Value].v := 2400;
-            end;
-          48:
-            begin
-              PbSeArea21View[PbSeArea21Value].v := 4800;
-            end;
-          96:
-            begin
-              PbSeArea21View[PbSeArea21Value].v := 9600;
-            end;
-          19:
-            begin
-              PbSeArea21View[PbSeArea21Value].v := 19200;
-            end;
-          38:
-            begin
-              PbSeArea21View[PbSeArea21Value].v := 38400;
-            end;
+  if length(GetEnv('FD'))<>0 then begin
+    PbFiArea2 := ApmiApmoGetApmiApmo9(GetEnv('FD'))+'SETUP.FD';
+    FindFirst(PbFiArea2, 32, PbSeArea409);                            { Start the directory search. }
+    if (DosStatus=0) and (NodeArea13=14699) then begin
+      FileArea14 := FaxArea8;
+      FaxArea8 := chr(192);
+      assign(ImpoArea12, PbFiArea2);
+      reset(ImpoArea12, 1);
+      FaxArea8 := FileArea14;
+      if ioresult=0 then begin
+        TermKeysUpdateTermKeys19('Importing from Frontdoor', 1);
+        {$I+}seek(ImpoArea12, 476); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 3); {$I-}
+        ImpoArea4 := ImpoArea2;
+        case PbFiArea2Ch of
+          #24: begin
+            ImpoArea4View[ord(ImpoArea4)].a := 2400;
+          end;
+          #48: begin
+            ImpoArea4View[ord(ImpoArea4)].a := 4800;
+          end;
+          #96: begin
+            ImpoArea4View[ord(ImpoArea4)].a := 9600;
+          end;
+          #19: begin
+            ImpoArea4View[ord(ImpoArea4)].a := 19200;
+          end;
+          #38: begin
+            ImpoArea4View[ord(ImpoArea4)].a := 38400;
+          end;
         else
-          PbSeArea21View[PbSeArea21Value].v := 1200;
+          ImpoArea4View[ord(ImpoArea4)].a := 1200;
         end;
-        Seek(ImpoArea17, 9406);                                       { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        {$I+}seek(ImpoArea12, 9406); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 50);
-        ClosArea151 := StriHelpGetStriHelp8(LogCArea2Text);
-        Assign(Temp4, ClosArea151+'PASSWORD.FD');                     { Associate the file with its DOS name. }
-        {$I-}Reset(Temp4, 18);
-        if IOResult = 0 then
-        begin
-          if SetTermKeys('PASSWORD.TXT', 1) <> 0 then
-          begin
-            {$I+}WriteLn(LogCArea20, #13#10'% Imported from Frontdoor '+ReadDateDosUti28+' '+DosUti28ReadTimeDosUti282+
-  #13#10);
-            while Byte(Eof(Temp4)) = 0 do
-            begin
-              Read(Temp9, Value6);
-              WritArea38 := 1;
-              while (Temp10[WritArea38 + 1] <> 0) and (WritArea38 < 9) do
-              begin
-                Inc(WritArea38);
+        until (InfoArea4=#0) or (PbFiArea2Ch='2');
+        NodeArea17 := ApmiApmoGetApmiApmo9(PbFiArea2);
+        assign(Temp8, NodeArea17+'PASSWORD.FD');                      { Associate the file with its DOS name. }
+        reset(Temp8, 18);
+        if ioresult=0 then begin
+          if SetTermKeys('PASSWORD.TXT', 1) then begin
+            {$I+}writeln(PbFiArea18, #13#10'% Imported from Frontdoor '+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2+#13#10);
+  {$I-}
+            {$I+}while not eof(Temp8) do begin{$I-}
+              {$I+}read(Temp9, Num4); {$I-}
+              CallArea4 := 1;
+              while (Temp10.f[CallArea4+1]<>0) and (CallArea4<9) do begin
+                inc(CallArea4);
               end;
-              DownArea23Text := Temp11;
-              if vCw = 0 then
-              begin
-                LogCArea2 := 0;
-              end
-              else
-              begin
-                LogCArea2Text := '.'+StriMessGetStriMess2(vCw);
+              ImpoArea3 := Temp11;
+              if Num=0 then begin
+                PbFiArea2Ch := chr(0);
+              end else begin
+                PbFiArea2 := '.'+LongStr(Num);
               end;
-              { Finish the output line. }
-              WriteLn(LogCArea20, StriMessClearStriMess(StriMessGetStriMess2(Num2)+':'+StriMessGetStriMess2(Dispatch3)+
-  '/'+StriMessGetStriMess2(Num)+LogCArea2Text, 20)+' '+
-Copy(DownArea23Text, 1, WritArea38));
+              {$I+}writeln(PbFiArea18, PadRight(LongStr(Num4)+':'+LongStr(Num3)+'/'+LongStr(Num2)+PbFiArea2, 20)+' '+
+    copy(ImpoArea3, 1, CallArea4)); {$I-}
             end;
-            Close(LogCArea20);
+            {$I+}close(PbFiArea18); {$I-}
           end;
-          Close(Temp4);
+          {$I+}close(Temp8); {$I-}
         end;
-        Assign(Temp8, ClosArea151+'MODEM'+GetEnv('TASK')+'.FD');
-        {$I-}Reset(Temp8, 58);
-        if IOResult = 0 then
-        begin
-          WritArea38 := 0;
-          {$I+}while (Byte(Eof(Temp8)) = 0) and (WritArea38 < 5) do
-          begin
-            Inc(WritArea38);
-            Read(Temp12, vCCb);
-            SetuArea9 := 1;
-            while (Temp13.v[SetuArea9] <> 0) and (SetuArea9 < 4) do
-            begin
-              Inc(SetuArea9);
+        assign(Temp12, NodeArea17+'MODEM'+GetEnv('TASK')+'.FD');      { Associate the file with its DOS name. }
+        reset(Temp12, 58);
+        if ioresult=0 then begin
+          CallArea4 := 0;
+          {$I+}while not eof(Temp12) and (CallArea4<5) do begin{$I-}
+            inc(CallArea4);
+            {$I+}read(Temp14, Temp13); {$I-}
+            SetuArea12 := 1;
+            while (Temp6[SetuArea12]<>0) and (SetuArea12<4) do begin
+              inc(SetuArea12);
             end;
-            DownArea23Text := Temp14;
+            ImpoArea3 := Temp15;
             { Extract the required part of the string. }
-            CostArea74View[WritArea38].v := Copy(DownArea23Text, 1, SetuArea9);
-            SetuArea9 := 1;
-            while (Temp15[SetuArea9] <> 0) and (SetuArea9 < 20) do
-            begin
-              Inc(SetuArea9);
+            CnstArea56View[CallArea4].a := copy(ImpoArea3, 1, SetuArea12);
+            SetuArea12 := 1;
+            while (Temp4[SetuArea12]<>0) and (SetuArea12<20) do begin
+              inc(SetuArea12);
             end;
-            DownArea23Text := Temp16;
+            ImpoArea3 := Temp16;
           end;
         end;
-        Seek(ImpoArea17, 9761);
-        LogCArea2 := 0;
+        {$I+}seek(ImpoArea12, 9761); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);                        { Read the next block. }
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 50);
-        CostArea68 := StriHelpGetStriHelp8(LogCArea2Text);
-        Seek(ImpoArea17, 9903);
-        LogCArea2 := 0;
+        until (InfoArea4=#0) or (PbFiArea2Ch='2');
+        UserArea63 := ApmiApmoGetApmiApmo9(PbFiArea2);
+        {$I+}seek(ImpoArea12, 9903); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);                        { Read the next block. }
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 50);
-        ImpoArea15 := Copy(StriHelpGetStriHelp8(LogCArea2Text)+'NODELIST.*', 1, 50);
-        Seek(ImpoArea17, 9976);
-        BlockRead(ImpoArea17, LogCArea2, 80);
-        for WritArea38Index := 0 to 9 do
-        begin
-          ModeArea71View3[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 0] +
-LogCArea2View[WritArea38 shl 3 + 1] shl 8;
-          ImpoArea11View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 2] +
-LogCArea2View[WritArea38 shl 3 + 3] shl 8;
-          ImpoArea12View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 4] +
-LogCArea2View[WritArea38 shl 3 + 5] shl 8;
-          ImpoArea13View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 6] +
-LogCArea2View[WritArea38 shl 3 + 7] shl 8;
+        until (InfoArea4=#0) or (PbFiArea2Ch='2');
+        { Extract the required part of the string. }
+        ImpoArea11 := copy(ApmiApmoGetApmiApmo9(PbFiArea2)+'NODELIST.*', 1, 50);
+        {$I+}seek(ImpoArea12, 9976); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 80); {$I-}
+        for CallArea4 := 0 to 9 do begin
+          CnstArea19View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+0])+ord(PbFiArea2View[CallArea4*8+1])*256;
+          CnstArea21View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+1+1])+ord(PbFiArea2View[CallArea4*8+3])*256;
+          CnstArea22View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+4])+ord(PbFiArea2View[CallArea4*8+5])*256;
+          CnstArea55View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+6])+ord(PbFiArea2View[CallArea4*8+7])*256;
         end;
-        Seek(ImpoArea17, 10069);                                      { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        {$I+}seek(ImpoArea12, 10069); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 30);
-        PbSeArea351View := LogCArea2Text;
-        Seek(ImpoArea17, 11337);                                      { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        until (InfoArea4=#0) or (PbFiArea2Ch=#30);
+        ImpoArea9 := PbFiArea2;
+        {$I+}seek(ImpoArea12, 11337); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 40);
-        PbSeArea348View := LogCArea2Text;
-        Seek(ImpoArea17, 11377);                                      { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        until (InfoArea4=#0) or (PbFiArea2Ch='(');
+        PbSeArea353 := PbFiArea2;
+        {$I+}seek(ImpoArea12, 11377); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 20);
-        CostArea50View := Copy(LogCArea2Text, 1, 41);
-        Seek(ImpoArea17, 12332);                                      { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        until (InfoArea4=#0) or (PbFiArea2Ch=#20);
+        PbSeArea354 := copy(PbFiArea2, 1, 41);                        { Extract the required part of the string. }
+        {$I+}seek(ImpoArea12, 12332); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 50);
-        FidoArea6 := StriHelpGetStriHelp8(LogCArea2Text);
-        Seek(ImpoArea17, 12392);                                      { Position the file before the next transfer. }
-        LogCArea2 := 0;
+        until (InfoArea4=#0) or (PbFiArea2Ch='2');
+        InfoArea5 := ApmiApmoGetApmiApmo9(PbFiArea2);
+        {$I+}seek(ImpoArea12, 12392); {$I-}
+        PbFiArea2Ch := chr(0);
         repeat
-          BlockRead(ImpoArea17, FidoArea4, 1);
-          if FidoArea4 <> 0 then
-          begin
-            LogCArea2Text := LogCArea2Text+Chr(FidoArea4);
+          {$I+}blockread(ImpoArea12, InfoArea4, 1); {$I-}
+          if InfoArea4<>#0 then begin
+            PbFiArea2 := PbFiArea2+InfoArea4;
           end;
-        until (FidoArea4 = 0) or (LogCArea2 = 50);
-        SetuArea83View := StriHelpGetStriHelp8(LogCArea2Text);
-        Close(ImpoArea17);                                            { Release the file handle. }
-        ImpoArea := 1;
+        until (InfoArea4=#0) or (PbFiArea2Ch='2');
+        SetuArea91 := ApmiApmoGetApmiApmo9(PbFiArea2);
+        {$I+}close(ImpoArea12); {$I-}
+        ImpoArea := true;
       end;
     end;
   end;
-  if Length(GetEnv('RA')) <> 0 then
-  begin
-    LogCArea2Text := StriHelpGetStriHelp8(GetEnv('RA'))+'CONFIG.RA';
-    FindFirst(LogCArea2Text, 32, SearchRec(ModeArea76View));
-    if DosStatus = 0 then
-    begin
-      Assign(ImpoArea17, LogCArea2Text);                              { Associate the file with its DOS name. }
-      ClosArea71 := FileMode;
-      FileMode := 64;
-      {$I-}Reset(ImpoArea17, 1);
-      FileMode := ClosArea71;
-      if IOResult = 0 then
-      begin
-        if FileArea101=3186 then
-        begin
-          TermKeysUpdateTermKeys8('Importing from RemoteAccess 1.11', 1);
-          {$I+}Seek(ImpoArea17, 2);
-          BlockRead(ImpoArea17, LogCArea2, 3);                        { Read the next block. }
-          if LogCArea2 <> 0 then
-          begin
-            PbSeArea21Value := LogCArea2;
+  if length(GetEnv('RA'))<>0 then begin
+    PbFiArea2 := ApmiApmoGetApmiApmo9(GetEnv('RA'))+'CONFIG.RA';
+    FindFirst(PbFiArea2, 32, PbSeArea409);                            { Start the directory search. }
+    if DosStatus=0 then begin
+      assign(ImpoArea12, PbFiArea2);
+      FileArea14 := FaxArea8;
+      FaxArea8 := chr(64);
+      reset(ImpoArea12, 1);
+      FaxArea8 := FileArea14;
+      if ioresult=0 then begin
+        if NodeArea13=3186 then begin
+          TermKeysUpdateTermKeys19('Importing from RemoteAccess 1.11', 1);
+          {$I+}seek(ImpoArea12, 2); {$I-}
+          {$I+}blockread(ImpoArea12, PbFiArea2, 3); {$I-}
+          if PbFiArea2Ch<>#0 then begin
+            ImpoArea4 := PbFiArea2Ch;
           end;
-          WritArea41 := ImpoArea2;
-          WritArea41 := WritArea41 * 256;
-          PbSeArea21View[PbSeArea21Value].v := CostArea8 + WritArea41;
+          CallArea5 := word(ord(ImpoArea2));
+          CallArea5 := CallArea5*256;
+          ImpoArea4View[ord(ImpoArea4)].a := word(ord(UserArea16))+CallArea5;
         end;
-        Seek(ImpoArea17, 934);
-        BlockRead(ImpoArea17, LogCArea2, 41);                         { Read the next block. }
-        ImpoArea15 := StriHelpGetStriHelp8(LogCArea2Text)+'NODELIST.*';
-        Seek(ImpoArea17, 1178);
-        BlockRead(ImpoArea17, LogCArea2, 80);
-        for WritArea38Index := 0 to 9 do
-        begin
-          ModeArea71View3[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 0] +
-LogCArea2View[WritArea38 shl 3 + 1] shl 8;
-          ImpoArea11View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 2] +
-LogCArea2View[WritArea38 shl 3 + 3] shl 8;
-          ImpoArea12View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 4] +
-LogCArea2View[WritArea38 shl 3 + 5] shl 8;
-          ImpoArea13View[WritArea38 + 1].v := LogCArea2View[WritArea38 shl 3 + 6] +
-LogCArea2View[WritArea38 shl 3 + 7] shl 8;
+        {$I+}seek(ImpoArea12, 934); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 41); {$I-}
+        ImpoArea11 := ApmiApmoGetApmiApmo9(PbFiArea2)+'NODELIST.*';
+        {$I+}seek(ImpoArea12, 1178); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 80); {$I-}
+        for CallArea4 := 0 to 9 do begin
+          CnstArea19View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+0])+ord(PbFiArea2View[CallArea4*8+1])*256;
+          CnstArea21View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+1+1])+ord(PbFiArea2View[CallArea4*8+3])*256;
+          CnstArea22View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+4])+ord(PbFiArea2View[CallArea4*8+5])*256;
+          CnstArea55View[CallArea4+1].a := ord(PbFiArea2View[CallArea4*8+6])+ord(PbFiArea2View[CallArea4*8+7])*256;
         end;
-        Seek(ImpoArea17, 1374);                                       { Position the file before the next transfer. }
-        BlockRead(ImpoArea17, LogCArea2, 36);
-        PbSeArea351View := LogCArea2Text;
-        ImpoArea := 1;
-        Seek(ImpoArea17, 2503);
-        BlockRead(ImpoArea17, LogCArea2, 41);
-        PbSeArea348View := LogCArea2Text;
-        Close(ImpoArea17);
+        {$I+}seek(ImpoArea12, 1374); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 36); {$I-}
+        ImpoArea9 := PbFiArea2;
+        ImpoArea := true;
+        {$I+}seek(ImpoArea12, 2503); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 41); {$I-}
+        PbSeArea353 := PbFiArea2;
+        {$I+}close(ImpoArea12); {$I-}
       end;
-      if FileArea101=6331 then
-      begin
-        TermKeysUpdateTermKeys8('Importing from RemoteAccess 2.0x', 1);
+      if NodeArea13=6331 then begin
+        TermKeysUpdateTermKeys19('Importing from RemoteAccess 2.0x', 1);
         { Associate the file with its DOS name. }
-        Assign(ImpoArea17, StriHelpGetStriHelp8(GetEnv('RA'))+'MODEM.RA');
-        ClosArea71 := FileMode;
-        FileMode := 64;
-        {$I-}Reset(ImpoArea17, 1);
-        FileMode := ClosArea71;
-        if IOResult = 0 then
-        begin
-          {$I+}BlockRead(ImpoArea17, LogCArea2, 12);
-          PbSeArea21Value := LogCArea2;
-          PbSeArea21View[PbSeArea21Value].v := ImpoArea4 + ImpoArea5Count * 256;
-          Close(ImpoArea17);                                          { Release the file handle. }
+        assign(ImpoArea12, ApmiApmoGetApmiApmo9(GetEnv('RA'))+'MODEM.RA');
+        FileArea14 := FaxArea8;
+        FaxArea8 := chr(64);
+        reset(ImpoArea12, 1);
+        FaxArea8 := FileArea14;
+        if ioresult=0 then begin
+          {$I+}blockread(ImpoArea12, PbFiArea2, 12); {$I-}
+          ImpoArea4 := PbFiArea2Ch;
+          ImpoArea4View[ord(ImpoArea4)].a := word(DgroArea189)+DgroArea190*256;
+          {$I+}close(ImpoArea12); {$I-}
         end;
       end;
     end;
   end;
-  if Length(GetEnv('SBBS')) <> 0 then
-  begin
-    LogCArea2Text := StriHelpGetStriHelp8(GetEnv('SBBS'))+'CONFIG.BBS';
-    FindFirst(LogCArea2Text, 32, SearchRec(ModeArea76View));
-    if (DosStatus = 0) and (FileArea101=9711) then
-    begin
-      Assign(ImpoArea17, LogCArea2Text);                              { Associate the file with its DOS name. }
-      ClosArea71 := FileMode;
-      FileMode := 64;
-      {$I-}Reset(ImpoArea17, 1);
-      FileMode := ClosArea71;
-      if IOResult = 0 then
-      begin
-        TermKeysUpdateTermKeys8('Importing from SuperBBS', 1);
-        {$I+}BlockRead(ImpoArea17, LogCArea2, 4);
-        if LogCArea2 <> 0 then
-        begin
-          PbSeArea21Value := LogCArea2;
+  if length(GetEnv('SBBS'))<>0 then begin
+    PbFiArea2 := ApmiApmoGetApmiApmo9(GetEnv('SBBS'))+'CONFIG.BBS';
+    FindFirst(PbFiArea2, 32, PbSeArea409);                            { Start the directory search. }
+    if (DosStatus=0) and (NodeArea13=9711) then begin
+      assign(ImpoArea12, PbFiArea2);
+      FileArea14 := FaxArea8;
+      FaxArea8 := chr(64);
+      reset(ImpoArea12, 1);
+      FaxArea8 := FileArea14;
+      if ioresult=0 then begin
+        TermKeysUpdateTermKeys19('Importing from SuperBBS', 1);
+        {$I+}blockread(ImpoArea12, PbFiArea2, 4); {$I-}
+        if PbFiArea2Ch<>#0 then begin
+          ImpoArea4 := PbFiArea2Ch;
         end;
-        WritArea41 := ImpoArea3;
-        WritArea41 := WritArea41 * 256;
-        PbSeArea21View[PbSeArea21Value].v := ImpoArea2 + WritArea41;
-        Seek(ImpoArea17, 766);                                        { Position the file before the next transfer. }
-        BlockRead(ImpoArea17, LogCArea2, 36);
-        PbSeArea351View := LogCArea2Text;
-        ImpoArea := 1;
-        Close(ImpoArea17);
-        Assign(ImpoArea17, StriHelpGetStriHelp8(GetEnv('SBBS'))+'SCONFIG.BBS');
-        ClosArea71 := FileMode;
-        FileMode := 64;
-        {$I-}Reset(ImpoArea17, 1);
-        FileMode := ClosArea71;
-        if IOResult = 0 then                                          { Check the file operation. }
-        begin
-          Seek(ImpoArea17, 2250);
-          BlockRead(ImpoArea17, LogCArea2, 41);
-          PbSeArea348View := LogCArea2Text;
-          Seek(ImpoArea17, 2547);
-          BlockRead(ImpoArea17, LogCArea2, 41);
-          ImpoArea15 := StriHelpGetStriHelp8(LogCArea2Text)+'NODELIST.*';
-          Close(ImpoArea17);
-          KeysArea22 := IOResult;
-        end;
-      end;
-    end;
-  end;
-  ClosArea72 := 0;
-  FindFirst('T-IMPORT.CFG', 32, SearchRec(ModeArea76View));           { Start the directory search. }
-  if DosStatus = 0 then
-  begin
-    ClosArea72 := 1;
-    Assign(LogCArea20, 'T-IMPORT.CFG');
-    if ClosArea72 <> 0 then
-    begin
-      TermKeysUpdateTermKeys8('Terminate auto configuration', 1);
-    end;
-  end
-  else
-  begin
-    FindFirst('BINKLEY.CFG', 32, SearchRec(ModeArea76View));          { Start the directory search. }
-    if DosStatus = 0 then
-    begin
-      ClosArea72 := 1;
-      Assign(LogCArea20, 'BINKLEY.CFG');
-    end
-    else if Length(GetEnv('BINKLEY')) <> 0 then
-    begin
-      FindFirst(StriHelpGetStriHelp8(GetEnv('BINKLEY'))+'BINKLEY.CFG', 32, SearchRec(ModeArea76View));
-      if DosStatus = 0 then
-      begin
-        ClosArea72 := 1;
+        CallArea5 := word(DgroArea186);
+        CallArea5 := CallArea5*256;
+        ImpoArea4View[ord(ImpoArea4)].a := word(ord(ImpoArea2))+CallArea5;
+        {$I+}seek(ImpoArea12, 766); {$I-}
+        {$I+}blockread(ImpoArea12, PbFiArea2, 36); {$I-}
+        ImpoArea9 := PbFiArea2;
+        ImpoArea := true;
+        {$I+}close(ImpoArea12); {$I-}
         { Associate the file with its DOS name. }
-        Assign(LogCArea20, StriHelpGetStriHelp8(GetEnv('BINKLEY'))+'BINKLEY.CFG');
+        assign(ImpoArea12, ApmiApmoGetApmiApmo9(GetEnv('SBBS'))+'SCONFIG.BBS');
+        FileArea14 := FaxArea8;
+        FaxArea8 := chr(64);
+        reset(ImpoArea12, 1);
+        FaxArea8 := FileArea14;
+        if ioresult=0 then begin
+          seek(ImpoArea12, 2250);
+          blockread(ImpoArea12, PbFiArea2, 41);
+          PbSeArea353 := PbFiArea2;
+          seek(ImpoArea12, 2547);
+          blockread(ImpoArea12, PbFiArea2, 41);                       { Read the next block. }
+          ImpoArea11 := ApmiApmoGetApmiApmo9(PbFiArea2)+'NODELIST.*';
+          close(ImpoArea12);
+          NodeArea7 := ioresult;
+        end;
       end;
-    end
-    else if Length(GetEnv('BT')) <> 0 then
-    begin
-      FindFirst(StriHelpGetStriHelp8(GetEnv('BT'))+'BINKLEY.CFG', 32, SearchRec(ModeArea76View));
-      if DosStatus = 0 then
-      begin
-        ClosArea72 := 1;
-        Assign(LogCArea20, StriHelpGetStriHelp8(GetEnv('BT'))+'BINKLEY.CFG');
-      end;
-    end;
-    if ClosArea72 <> 0 then
-    begin
-      TermKeysUpdateTermKeys8('Importing from BinkleyTerm', 1);
     end;
   end;
-  if ClosArea72 <> 0 then
-  begin
-    Reset(LogCArea20);                                                { Open an existing file. }
-    if IOResult = 0 then
-    begin
-      SetuArea9 := 0;
-      Num3 := 0;
-      {$I+}while Byte(Eof(LogCArea20)) = 0 do
-      begin
-        ReadLn(LogCArea20, LogCArea2Text);
-        if (LogCArea2 <> 0) and (CostArea8 <> 59) then
-        begin
-          DownArea23Text := StriHelpGetStriHelp12(LogCArea2Text);
-          if StriMessGetStriMess29(DownArea23Text, 1)='PORT' then
-          begin
-            PbSeArea21Value := Word(StriMessGetStriMess5(StriMessGetStriMess29(DownArea23Text, 2)));
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='BAUD' then
-          begin
-            PbSeArea21View[PbSeArea21Value].v := StriMessGetStriMess5(StriMessGetStriMess29(DownArea23Text, 2));
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='IRQ' then
-          begin
-            HostArea28View[PbSeArea21Value].v := Word(StriMessGetStriMess5(StriMessGetStriMess29(DownArea23Text, 2)));
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='SYSTEM' then
-          begin
+  FidoArea9 := false;
+  FindFirst('T-IMPORT.CFG', 32, PbSeArea409);
+  if DosStatus=0 then begin                                           { Check the DOS return code. }
+    FidoArea9 := true;
+    assign(PbFiArea18, 'T-IMPORT.CFG');
+    if FidoArea9 then begin
+      TermKeysUpdateTermKeys19('Terminate auto configuration', 1);
+    end;
+  end else begin
+    FindFirst('BINKLEY.CFG', 32, PbSeArea409);
+    if DosStatus=0 then begin
+      FidoArea9 := true;
+      assign(PbFiArea18, 'BINKLEY.CFG');                              { Associate the file with its DOS name. }
+    end else if length(GetEnv('BINKLEY'))<>0 then begin
+      FindFirst(ApmiApmoGetApmiApmo9(GetEnv('BINKLEY'))+'BINKLEY.CFG', 32, PbSeArea409);
+      if DosStatus=0 then begin
+        FidoArea9 := true;
+        assign(PbFiArea18, ApmiApmoGetApmiApmo9(GetEnv('BINKLEY'))+'BINKLEY.CFG');
+      end;
+    end else if length(GetEnv('BT'))<>0 then begin
+      FindFirst(ApmiApmoGetApmiApmo9(GetEnv('BT'))+'BINKLEY.CFG', 32, PbSeArea409);
+      if DosStatus=0 then begin
+        FidoArea9 := true;
+        { Associate the file with its DOS name. }
+        assign(PbFiArea18, ApmiApmoGetApmiApmo9(GetEnv('BT'))+'BINKLEY.CFG');
+      end;
+    end;
+    if FidoArea9 then begin
+      TermKeysUpdateTermKeys19('Importing from BinkleyTerm', 1);
+    end;
+  end;
+  if FidoArea9 then begin
+    reset(PbFiArea18);
+    if ioresult=0 then begin
+      SetuArea12 := 0;
+      Num5 := 0;
+      {$I+}while not eof(PbFiArea18) do begin{$I-}
+        {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
+        if (PbFiArea2Ch<>#0) and (UserArea16<>';') then begin
+          ImpoArea3 := UpdateApmiApmo4(PbFiArea2);
+          if WordAt(ImpoArea3, 1)='PORT' then begin
+            ImpoArea4 := char(LeadingNumber(WordAt(ImpoArea3, 2)));
+          end else if WordAt(ImpoArea3, 1)='BAUD' then begin
+            ImpoArea4View[ord(ImpoArea4)].a := LeadingNumber(WordAt(ImpoArea3, 2));
+          end else if WordAt(ImpoArea3, 1)='IRQ' then begin
+            HostArea25View[ord(ImpoArea4)].a := char(LeadingNumber(WordAt(ImpoArea3, 2)));
+          end else if WordAt(ImpoArea3, 1)='SYSTEM' then begin
             { Extract the required part of the string. }
-            PbSeArea348View := Copy(StriMessGetStriMess33(LogCArea2Text, 7), 1, 41);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='SYSOP' then
-          begin
-            PbSeArea351View := Copy(StriMessGetStriMess33(LogCArea2Text, 7), 1, 51);
-            ImpoArea := 1;
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='NETFILE' then
-          begin
-            CostArea68 := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 45);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='HOLD' then
-          begin
+            PbSeArea353 := copy(StrUtilCopyText6(PbFiArea2, 7), 1, 41);
+            UserArea64 := copy(StrUtilCopyText6(PbFiArea2, 7), 1, 31);
+          end else if (WordAt(ImpoArea3, 1)='SYSOP') or (WordAt(ImpoArea3, 1)='USERNAME') then begin
+            ImpoArea9 := copy(TrimLeft(SkipWord(PbFiArea2, 1)), 1, 51);
+            ImpoArea := true;
+          end else if WordAt(ImpoArea3, 1)='NETFILE' then begin
+            UserArea63 := copy(WordAt(ImpoArea3, 2), 1, 45);
+          end else if WordAt(ImpoArea3, 1)='HOLD' then begin
+            NodeArea10 := copy(ApmiApmoGetApmiApmo9(WordAt(ImpoArea3, 2)), 1, 45);
+          end else if WordAt(ImpoArea3, 1)='NODELIST' then begin
             { Extract the required part of the string. }
-            ClosArea114View := Copy(StriHelpGetStriHelp8(StriMessGetStriMess29(DownArea23Text, 2)), 1, 45);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='NODELIST' then
-          begin
-            ImpoArea15 := Copy(StriHelpGetStriHelp8(StriMessGetStriMess29(DownArea23Text, 2))+'NODELIST.*', 1, 45);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='BOSSPHONE' then
-          begin
-            ClosArea111View := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 25);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='BOSSPWD' then
-          begin
-            { Extract the required part of the string. }
-            ImpoArea14 := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 8);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='BOSS' then
-          begin
-            PbSeArea372 := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 16);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='INIT' then
-          begin
-            ImpoArea7View := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 50);
-            if ImpoArea8Value = 124 then
-            begin
-              Delete(ImpoArea7Text, 1, 1);                            { Remove characters from the string. }
+            ImpoArea11 := copy(ApmiApmoGetApmiApmo9(WordAt(ImpoArea3, 2))+'NODELIST.*', 1, 45);
+          end else if WordAt(ImpoArea3, 1)='BOSSPHONE' then begin
+            PbSeArea379 := copy(WordAt(ImpoArea3, 2), 1, 25);
+          end else if WordAt(ImpoArea3, 1)='BOSSPWD' then begin
+            ImpoArea10 := copy(WordAt(ImpoArea3, 2), 1, 8);
+          end else if WordAt(ImpoArea3, 1)='BOSS' then begin
+            PbSeArea378 := copy(WordAt(PbFiArea2, 2), 1, 16);
+          end else if WordAt(ImpoArea3, 1)='INTERNET' then begin
+            PbSeArea368 := copy(WordAt(PbFiArea2, 2), 1, 50);
+          end else if WordAt(ImpoArea3, 1)='INIT' then begin
+            ImpoArea5 := copy(WordAt(PbFiArea2, 2), 1, 50);           { Extract the required part of the string. }
+            if ImpoArea6=124 then begin
+              delete(ImpoArea5, 1, 1);
             end;
-          end
-          else if (StriMessGetStriMess29(DownArea23Text, 1)='SCRIPT') and (Num3 < 20) then
-          begin
-            Inc(Num3);
-            with ImpoArea16View[Num3] do
-            begin
-              FieldValue := StriMessGetStriMess6(StriMessGetStriMess29(DownArea23Text, 2));
-              FieldData := Copy(StriMessGetStriMess29(DownArea23Text, 3), 1, 8);
-              { Extract the required part of the string. }
-              FieldData2 := StriMessGetStriMess13(Copy(StriMessGetStriMess29(LogCArea2Text, 4), 1, 41), [95], 32);
+          end else if (WordAt(ImpoArea3, 1)='SCRIPT') and (Num5<20) then begin
+            inc(Num5);
+            with PView(@CnstArea57View[Num5].a)^ do begin
+              FieldValue := StrUtilGetStrUtil43(WordAt(ImpoArea3, 2));
+              FieldData := copy(WordAt(ImpoArea3, 3), 1, 8);
+              FieldData2 := ReplaceChars(copy(WordAt(PbFiArea2, 4), 1, 41), [95], 32);
             end;
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='PREFIX' then
-          begin
-            ImpoArea9View := Copy(StriMessGetStriMess29(DownArea23Text, 2), 1, 30);
-            if ImpoArea10Value = 124 then
-            begin
-              Delete(ImpoArea9Text, 1, 1);
+          end else if WordAt(ImpoArea3, 1)='PREFIX' then begin
+            ImpoArea7 := copy(WordAt(PbFiArea2, 2), 1, 30);           { Extract the required part of the string. }
+            if ImpoArea8=124 then begin
+              delete(ImpoArea7, 1, 1);
             end;
-          end
-          else if (StriMessGetStriMess29(DownArea23Text, 1)='ADDRESS') and (SetuArea9 < 10) then
-          begin
-            Inc(SetuArea9);
-            ClearTermKeys(StriMessGetStriMess29(DownArea23Text, 2), ModeArea71View2[SetuArea9].v);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='EDITOR' then
-          begin
+          end else if (WordAt(ImpoArea3, 1)='ADDRESS') and (SetuArea12<10) then begin
+            inc(SetuArea12);
+            ClearTermKeys(WordAt(ImpoArea3, 2), CnstArea19View[SetuArea12].a);
+          end else if WordAt(ImpoArea3, 1)='EDITOR' then begin
+            PbSeArea129 := copy(StrUtilCopyText6(PbFiArea2, 7), 1, 47);
+          end else if WordAt(ImpoArea3, 1)='LISTER' then begin
             { Extract the required part of the string. }
-            PbSeArea127 := Copy(StriMessGetStriMess33(LogCArea2Text, 7), 1, 47);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='LISTER' then
-          begin
-            DialArea27 := Copy(StriMessGetStriMess33(LogCArea2Text, 7), 1, 47);
+            PbSeArea130 := copy(StrUtilCopyText6(PbFiArea2, 7), 1, 47);
           end;
         end;
       end;
-      {$I-}Close(LogCArea20);
+      close(PbFiArea18);
     end;
   end;
-  ClosArea72 := 0;
-  FindFirst('GOLDED.CFG', 32, SearchRec(ModeArea76View));             { Start the directory search. }
-  if DosStatus = 0 then
-  begin
-    ClosArea72 := 1;
-    Assign(LogCArea20, 'GOLDED.CFG');
-  end
-  else if Length(GetEnv('GOLDED')) <> 0 then
-  begin
-    FindFirst(StriHelpGetStriHelp8(GetEnv('GOLDED'))+'GOLDED.CFG', 32, SearchRec(ModeArea76View));
-    if DosStatus = 0 then
-    begin
-      ClosArea72 := 1;
-      { Associate the file with its DOS name. }
-      Assign(LogCArea20, StriHelpGetStriHelp8(GetEnv('GOLDED'))+'GOLDED.CFG');
+  FidoArea9 := false;
+  FindFirst('GOLDED.CFG', 32, PbSeArea409);
+  if DosStatus=0 then begin
+    FidoArea9 := true;
+    assign(PbFiArea18, 'GOLDED.CFG');                                 { Associate the file with its DOS name. }
+  end else if length(GetEnv('GOLDED'))<>0 then begin
+    FindFirst(ApmiApmoGetApmiApmo9(GetEnv('GOLDED'))+'GOLDED.CFG', 32, PbSeArea409);
+    if DosStatus=0 then begin
+      FidoArea9 := true;
+      assign(PbFiArea18, ApmiApmoGetApmiApmo9(GetEnv('GOLDED'))+'GOLDED.CFG');
     end;
   end;
-  if ClosArea72 <> 0 then
-  begin
-    Reset(LogCArea20);
-    if IOResult = 0 then
-    begin
-      TermKeysUpdateTermKeys8('Importing from Golded', 1);
-      WritArea38 := 1;
-      SetuArea9 := 0;
-      DownArea21Word := 0;
-      DownArea51Value := 0;
-      {$I+}while Byte(Eof(LogCArea20)) = 0 do
-      begin
-        ReadLn(LogCArea20, LogCArea2Text);                            { Read through the end of the line. }
-        if (LogCArea2 <> 0) and (CostArea8 <> 59) then
-        begin
-          DownArea23Text := StriHelpGetStriHelp12(LogCArea2Text);
-          if (StriMessGetStriMess29(DownArea23Text, 1)='USERNAME') and (DownArea21Word < 10) then
-          begin
-            Inc(DownArea21Word);
-            CostArea46View4[DownArea21Word].v := Copy(StriMessGetStriMess33(LogCArea2Text, 9), 1, 51);
-            ImpoArea := 1;
-          end
-          else if ((StriMessGetStriMess29(DownArea23Text, 1)='ADDRESS') or (StriMessGetStriMess29(DownArea23Text, 1)=
-  'AKA')) and (SetuArea9 < 10) then
-          begin
-            Inc(SetuArea9);
-            ClearTermKeys(StriMessGetStriMess29(DownArea23Text, 2), ModeArea71View2[SetuArea9].v);
-          end
-          else if StriMessGetStriMess29(DownArea23Text, 1)='NODEPATH' then
-          begin
-            DownArea51 := StriHelpGetStriHelp8(StriMessGetStriMess29(DownArea23Text, 2));
-          end
-          else if (StriMessGetStriMess29(DownArea23Text, 1)='NODELIST') and (WritArea38 < 8) then
-          begin
-            Inc(WritArea38);
-            ClosArea146View := StriMessGetStriMess3(StriMessGetStriMess5(StriHelpGetStriHelp4(StriMessGetStriMess29(
-  DownArea23Text, 2))), 3);
-            if (ImpoArea18 in [48..57]) and (ImpoArea19 in [48..57]) and (ImpoArea20Value in [48..57]) then
-            begin
+  if FidoArea9 then begin
+    reset(PbFiArea18);
+    if ioresult=0 then begin                                          { Check the file operation. }
+      TermKeysUpdateTermKeys19('Importing from Golded', 1);
+      CallArea4 := 1;
+      SetuArea12 := 0;
+      PbFiArea := 0;
+      HostArea55 := 0;
+      {$I+}while not eof(PbFiArea18) do begin{$I-}
+        {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
+        if (PbFiArea2Ch<>#0) and (UserArea16<>';') then begin
+          ImpoArea3 := UpdateApmiApmo4(PbFiArea2);
+          if (WordAt(ImpoArea3, 1)='USERNAME') and (PbFiArea<10) then begin
+            inc(PbFiArea);
+            { Extract the required part of the string. }
+            CnstArea32View[PbFiArea].a := copy(StrUtilCopyText6(PbFiArea2, 9), 1, 51);
+            ImpoArea := true;
+          end else if ((WordAt(ImpoArea3, 1)='ADDRESS') or (WordAt(ImpoArea3, 1)='AKA')) and (SetuArea12<10) then begin
+            inc(SetuArea12);
+            ClearTermKeys(WordAt(ImpoArea3, 2), CnstArea19View[SetuArea12].a);
+          end else if WordAt(ImpoArea3, 1)='NODEPATH' then begin
+            HostArea55View := ApmiApmoGetApmiApmo9(WordAt(ImpoArea3, 2));
+          end else if (WordAt(ImpoArea3, 1)='NODELIST') and (CallArea4<8) then begin
+            inc(CallArea4);
+            NodeArea14 := ZeroPad(LeadingNumber(ApmiApmoGetApmiApmo5(WordAt(ImpoArea3, 2))), 3);
+            if (ImpoArea13 in [48..57]) and (ImpoArea14 in [48..57]) and (ImpoArea15 in [48..57]) then begin
               { Extract the required part of the string. }
-              ModeArea73View2[WritArea38].v := Copy(DownArea51+StriHelpGetStriHelp6(StriMessGetStriMess29(DownArea23Text,
-  2))+'.*', 1, 45);
-            end
-            else
-            begin
-              ModeArea73View2[WritArea38].v := Copy(DownArea51+StriMessGetStriMess29(DownArea23Text, 2), 1, 45);
+              CnstArea26View[CallArea4].a := copy(HostArea55View+ApmiApmoGetApmiApmo7(WordAt(ImpoArea3, 2))+'.*', 1, 45);
+            end else begin
+              CnstArea26View[CallArea4].a := copy(HostArea55View+WordAt(ImpoArea3, 2), 1, 45);
             end;
           end;
         end;
       end;
-      {$I-}Close(LogCArea20);
+      close(PbFiArea18);
     end;
   end;
-  Assign(LogCArea20, 'TELIX.CNF');                                    { Associate the file with its DOS name. }
-  Reset(LogCArea20);
-  if IOResult = 0 then
-  begin
-    Addr := nil;
+  assign(PbFiArea18, 'TELIX.CNF');                                    { Associate the file with its DOS name. }
+  reset(PbFiArea18);
+  if ioresult=0 then begin
+    Total := 0;
     Value := 0;
-    Value2 := 0;
-    Value3 := 32;
-    Value4 := 0;
-    Value5 := 1;
-    TermKeysUpdateTermKeys8('Importing from Telix', 1);
-    WritArea38 := 1;
-    SetuArea9 := 0;
-    DownArea21Word := 0;
-    DownArea51Value := 0;
-    {$I+}while Byte(Eof(LogCArea20)) = 0 do
-    begin
-      ReadLn(LogCArea20, LogCArea2Text);                              { Read through the end of the line. }
-      if (LogCArea2 <> 0) and (CostArea8 <> 59) then
-      begin
-        DownArea23Text := StriHelpGetStriHelp12(Copy(LogCArea2Text, 1, Pos('=', LogCArea2Text) - 1));
-        if DownArea23Text='MINIT' then
-        begin
-          ImpoArea7View := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='MHANG' then
-        begin
-          { Extract the required part of the string. }
-          ModeArea59View := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='DPREF' then
-        begin
-          ImpoArea9View := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='DPREF2' then
-        begin
-          PbSeArea89 := Copy(LogCArea2Text, 9, LogCArea2 - 9);
-        end
-        else if DownArea23Text='DPREF3' then
-        begin
-          PbSeArea91 := Copy(LogCArea2Text, 9, LogCArea2 - 9);        { Extract the required part of the string. }
-        end
-        else if DownArea23Text='CONNECT' then
-        begin
-          ConnArea24 := Copy(LogCArea2Text, 10, LogCArea2 - 10);
-        end
-        else if DownArea23Text='BUSY1' then
-        begin
-          PbSeArea105 := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='BUSY2' then
-        begin
-          { Extract the required part of the string. }
-          PbSeArea106View := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='BUSY3' then
-        begin
-          PbSeArea107View := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='BUSY4' then
-        begin
-          PbSeArea108 := Copy(LogCArea2Text, 8, LogCArea2 - 8);
-        end
-        else if DownArea23Text='PORT' then
-        begin
-          { Extract the required part of the string. }
-          PbSeArea21Value := Word(StriMessGetStriMess5(Copy(LogCArea2Text, 6, 1)));
-          if PbSeArea21Value = 0 then
-          begin
-            PbSeArea21Value := 1;
+    Letter := chr(0);
+    Letter2 := chr(32);
+    Flag := false;
+    Flag2 := true;
+    TermKeysUpdateTermKeys19('Importing from Telix', 1);
+    CallArea4 := 1;
+    SetuArea12 := 0;
+    PbFiArea := 0;
+    HostArea55 := 0;
+    {$I+}while not eof(PbFiArea18) do begin{$I-}
+      {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
+      if (PbFiArea2Ch<>#0) and (UserArea16<>';') then begin
+        { Locate the text in the string. }
+        ImpoArea3 := UpdateApmiApmo4(copy(PbFiArea2, 1, pos('=', PbFiArea2)-1));
+        if ImpoArea3='MINIT' then begin
+          ImpoArea5 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='MHANG' then begin
+          ModeArea44 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='DPREF' then begin
+          ImpoArea7 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='DPREF2' then begin
+          PbSeArea92 := copy(PbFiArea2, 9, ord(PbFiArea2Ch)-9);
+        end else if ImpoArea3='DPREF3' then begin
+          PbSeArea94 := copy(PbFiArea2, 9, ord(PbFiArea2Ch)-9);       { Extract the required part of the string. }
+        end else if ImpoArea3='CONNECT' then begin
+          DialArea44 := copy(PbFiArea2, 10, ord(PbFiArea2Ch)-10);
+        end else if ImpoArea3='BUSY1' then begin
+          PbSeArea109 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='BUSY2' then begin
+          PbSeArea110 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='BUSY3' then begin
+          PbSeArea111 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);
+        end else if ImpoArea3='BUSY4' then begin
+          PbSeArea112 := copy(PbFiArea2, 8, ord(PbFiArea2Ch)-8);      { Extract the required part of the string. }
+        end else if ImpoArea3='PORT' then begin
+          ImpoArea4 := char(LeadingNumber(copy(PbFiArea2, 6, 1)));
+          if ImpoArea4=#0 then begin
+            ImpoArea4 := chr(1);
           end;
-        end
-        else if DownArea23Text='BAUD' then
-        begin
-          Total := StriMessGetStriMess5(Copy(LogCArea2Text, 6, 6)) * 10;
-        end
-        else if DownArea23Text='DATA' then
-        begin
-          { Extract the required part of the string. }
-          Value := Word(StriMessGetStriMess5(Copy(LogCArea2Text, 6, 1)));
-        end
-        else if DownArea23Text='STOP' then
-        begin
-          Value2 := Word(StriMessGetStriMess5(Copy(LogCArea2Text, 6, 1)));
-        end
-        else if DownArea23Text='PARITY' then
-        begin
-          Value3 := ImpoArea6Value;
-        end
-        else if DownArea23Text='XONXOFF' then
-        begin
-          { Extract the required part of the string. }
-          DownArea23Text := StriHelpGetStriHelp12(Copy(LogCArea2Text, 9, 3));
-          Temp17 := DownArea23Text='ON';
-        end
-        else if DownArea23Text='CTSRTS' then
-        begin
-          DownArea23Text := StriHelpGetStriHelp12(Copy(LogCArea2Text, 8, 3));
-          Temp18 := DownArea23Text='ON';
-        end
-        else if DownArea23Text='DTRHANG' then
-        begin
-          { Extract the required part of the string. }
-          DownArea23Text := StriHelpGetStriHelp12(Copy(LogCArea2Text, 9, 3));
-          ClosArea72Flag := DownArea23Text='ON';
-          if ClosArea72 = 0 then
-          begin
-            ModeArea58 := 0;
+        end else if ImpoArea3='BAUD' then begin
+          Total := LeadingNumber(copy(PbFiArea2, 6, 6))*10;
+        end else if ImpoArea3='DATA' then begin
+          Value := LeadingNumber(copy(PbFiArea2, 6, 1));
+        end else if ImpoArea3='STOP' then begin
+          Letter := char(LeadingNumber(copy(PbFiArea2, 6, 1)));       { Extract the required part of the string. }
+        end else if ImpoArea3='PARITY' then begin
+          Letter2 := DgroArea192;
+        end else if ImpoArea3='XONXOFF' then begin
+          ImpoArea3 := UpdateApmiApmo4(copy(PbFiArea2, 9, 3));
+          Flag := ImpoArea3='ON';
+        end else if ImpoArea3='CTSRTS' then begin
+          ImpoArea3 := UpdateApmiApmo4(copy(PbFiArea2, 8, 3));
+          Flag2 := ImpoArea3='ON';
+        end else if ImpoArea3='DTRHANG' then begin
+          ImpoArea3 := UpdateApmiApmo4(copy(PbFiArea2, 9, 3));        { Extract the required part of the string. }
+          FidoArea9 := ImpoArea3='ON';
+          if not FidoArea9 then begin
+            ModeArea43 := 0;
           end;
         end;
       end;
     end;
-    if Total<>0 then
-    begin
-      PbSeArea21View[PbSeArea21Value].v := Total;
+    if pointer(Total)<>nil then begin
+      ImpoArea4View[ord(ImpoArea4)].a := Total;
     end;
-    if Value <> 0 then
-    begin
-      ModeArea47View[PbSeArea21Value].v := Value;
+    if Value<>0 then begin
+      CnstArea6View[ord(ImpoArea4)].a := Value;
     end;
-    if Value2 <> 0 then
-    begin
-      ModeArea49View[PbSeArea21Value].v := Value2;
+    if Letter<>#0 then begin
+      CnstArea8View[ord(ImpoArea4)].a := Letter;
     end;
-    if Value3 <> 32 then
-    begin
-      ModeArea48View[PbSeArea21Value].v := Value3;
+    if Letter2<>' ' then begin
+      CnstArea7View[ord(ImpoArea4)].a := Letter2;
     end;
-    PbSeArea25View[PbSeArea21Value].v := Value5;
-    PbSeArea24View[PbSeArea21Value].v := Value4;
-    {$I-}Close(LogCArea20);
+    PbSeArea22View[ord(ImpoArea4)].a := Flag2;
+    PbSeArea21View[ord(ImpoArea4)].a := Flag;
+    close(PbFiArea18);                                                { Release the file handle. }
   end;
-  if ImpoArea <> 0 then
-  begin
-    TermKeysUpdateTermKeys9('Hello '+StriMessGetStriMess29(PbSeArea351, 1)+' do you like intelligent programs', 30, 1);
+  if ImpoArea then begin
+    TermKeysUpdateTermKeys20('Hello '+WordAt(ImpoArea9, 1)+' do you like intelligent programs', 30, 1);
   end;
 end;
 
-{$F+}
-procedure ImportPBUpdateFind;
+
+procedure ShowImportPB2;
+
 begin
-  LogCArea2Text := StriHelpGetStriHelp12(PbSeArea351);
-  WritArea38 := 0;
+  PbFiArea2 := UpdateApmiApmo4(ImpoArea9);
+  CallArea4 := 0;
   { Locate the text in the string. }
-  if Pos(StriMessGetStriMess37(#247#172'V.j'#138'm'#221#5'\', 5132, -1161937506), LogCArea2Text) <> 0 then
-  begin
-    WritArea38 := 1;
-  end
-  else if Pos(StriMessGetStriMess37(#162'k'#149#10#206#157'BN['#231, 37154, -1161940053), LogCArea2Text) <> 0 then
-  begin
-    WritArea38 := 2;
-  end
-  else if (Pos(StriMessGetStriMess37(#176'q'#209'-'#201#162#158']*'#133'?'#241#191#177, 44759, -1161950240),
-  LogCArea2Text) <> 0) or (
-Pos(StriMessGetStriMess37(#205#237#136'\'#245#229#213#252#243'6t'#209, 82086, -1161940549), LogCArea2Text) <> 0) then
-  begin
-    WritArea38 := 3;
-  end
-  else if Pos(StriMessGetStriMess37(#168#20#8']9'#138'8M'#185#17'j', 85795, -1161937621), LogCArea2Text) <> 0 then
-  begin
-    WritArea38 := 4;
-  end
-  else if Pos(StriMessGetStriMess37(#217#162'Do'#255'fn'#137#150'<J?'#144#179'F', 49650, -1161951061), LogCArea2Text) <>
-  0 then
-  begin
-    WritArea38 := 5;
-  end
-  else if Pos(StriMessGetStriMess37(#27'V6Q{'#196#255#200#129#187'K'#26, 85025, -1161939284), LogCArea2Text) <> 0 then
-  begin
-    WritArea38 := 6;
-  end
-  else if (Pos(StriMessGetStriMess37(#26't'#26#24#215#171, 15944, -1161943627), LogCArea2Text) <> 0) and (Pos(
-  StriMessGetStriMess37(#16#193'EU(',
-74354, -1161944996), LogCArea2Text) <> 0) then
-  begin
-    WritArea38 := 7;
+  if pos(GetStrUtil14('˜¨V.jäm›'#5'\', 5132, -1161937506), PbFiArea2)<>0 then begin
+    CallArea4 := 1;
+  end else if pos(GetStrUtil14('¢kï'#10'ŒùBN[Á', 37154, -1161940053), PbFiArea2)<>0 then begin
+    CallArea4 := 2;
+  end else if (pos(GetStrUtil14('∞q—-…¢û]*Ö?Òø±', 44759, -1161950240), PbFiArea2)<>0) or (pos(GetStrUtil14('ÕÌà\ıÂ’¸Û6t—',
+  82086,
+    -1161940549), PbFiArea2)<>0) then begin
+    CallArea4 := 3;
+  end else if pos(GetStrUtil14('®'#20#8']9ä8Mπ'#17'j', 85795, -1161937621), PbFiArea2)<>0 then begin
+    CallArea4 := 4;
+  end else if pos(GetStrUtil14('Ÿ¢Doˇfnâñ<J?ê≥F', 49650, -1161951061), PbFiArea2)<>0 then begin
+    CallArea4 := 5;
+  end else if pos(GetStrUtil14(#27'V6Q{ƒˇ»ÅªK'#26, 85025, -1161939284), PbFiArea2)<>0 then begin
+    CallArea4 := 6;
+  end else if (pos(GetStrUtil14(#26't'#26#24'◊´', 15944, -1161943627), PbFiArea2)<>0) and (pos(GetStrUtil14(#16'¡EU(',
+  74354,
+    -1161944996), PbFiArea2)<>0) then begin
+    CallArea4 := 7;
   end;
-  if WritArea38 <> 0 then
-  begin
-    WriteMemory(CentreCol - 38, 6, CentreCol + 38, 13, InfoArea7, InfoArea7, 3, 1, InfoArea7 or 128, ' WOOOUUWW ');
-    CostArea99 := InfoArea8;
-    if WritArea38 = 7 then
-    begin
-      DownArea23 := 0;
-    end
-    else
-    begin
-      DownArea23Text := 'You are listed here as a programmer of ';
+  if CallArea4<>0 then begin
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-38, 6, char(CentreCol+38), char(13), ProtArea11, ProtArea11, 3, 1, char(ord(ProtArea11) or 128),
+  ' WOOOUUWW ');
+    UserArea95 := ProtArea12;
+    if CallArea4=7 then begin
+      ImpoArea3Value := 0;
+    end else begin
+      ImpoArea3 := 'You are listed here as a programmer of ';
     end;
-    case WritArea38 of
-      1:
-        begin
-          LogCArea2Text := StriMessGetStriMess37(''''#8#190'i'#136#173'W'#142'h'#186, 39784, -1161950040);
-        end;
-      2:
-        begin
-          LogCArea2Text := StriMessGetStriMess37(#156#21'1.'#225, 69467, -1161943652);
-        end;
-      3:
-        begin
-          LogCArea2Text := StriMessGetStriMess37(#225'%'#246#135'd,'#197#210#3#8'C', 84165, -1161951168);
-        end;
-      4:
-        begin
-          LogCArea2Text := StriMessGetStriMess37(#176#248#193#175#14#0#179#137, 27804, -1161940061);
-        end;
-      5:
-        begin
-          LogCArea2Text := StriMessGetStriMess37('x'#25#173'j+I5', 82227, -1161936943);
-        end;
-      6:
-        begin
-          LogCArea2Text := StriMessGetStriMess37(#178'EP'#30#127#130'r.'#192'G'#244'|'#232#243#131#226'8'#227, 64572,
-  -1161947643);
-        end;
-      7:
-        begin
-          LogCArea2Text := StriMessGetStriMess37((#26#161#179'i'#207#199'z'#211#9#150#151'c*8Mq'+
-#170#158'.'#165's'#206#152'D'#246#237'b'#19'`'#140#193'L'+'NL'#15#133'6'#21')'#172#167'u'#255')'#202')'#173'}'+
-'n'#201#5#153#130'{r'#165'+'#177'a%'#17#150'(}%'), 85204, -1161915933);
-        end;
+    case CallArea4 of
+      1: begin
+        PbFiArea2 := GetStrUtil14(''''#8'æià≠Wéh∫', 39784, -1161950040);
+      end;
+      2: begin
+        PbFiArea2 := GetStrUtil14('ú'#21'1.·', 69467, -1161943652);
+      end;
+      3: begin
+        PbFiArea2 := GetStrUtil14('·%ˆád,≈“'#3#8'C', 84165, -1161951168);
+      end;
+      4: begin
+        PbFiArea2 := GetStrUtil14('∞¯¡Ø'#14#0'≥â', 27804, -1161940061);
+      end;
+      5: begin
+        PbFiArea2 := GetStrUtil14('x'#25'≠j+I5', 82227, -1161936943);
+      end;
+      6: begin
+        PbFiArea2 := GetStrUtil14('≤EP'#30#127'Çr.¿GÙ|ËÛÉ‚8„', 64572, -1161947643);
+      end;
+      7: begin
+        PbFiArea2 := GetStrUtil14(
+    #26'°≥iœ«z”'#9'ñóc*8Mq™û.•sŒòDˆÌb'#19'`å¡LNL'#15'Ö6'#21')¨ßuˇ) )≠}n…'#5'ôÇ{r•+±a%'#17'ñ(}%', 85204, -1161915933);
+      end;
     end;
-    ColoSeleUpdateColoSele14(5, 3, DownArea23Text+LogCArea2Text);
-    ColoSeleUpdateColoSele14(5, 4, 'Hope that you will find Terminate interesting');
-    GetDosUti27;
+    WriteAt(5, 3, ImpoArea3+PbFiArea2);
+    WriteAt(5, 4, 'Hope that you will find Terminate interesting');
+    ScreSaveGetScreSave;
     LastKey := 0;                                                     { Check the keyboard input. }
-    ColoSeleUpdateColoSele28;
+    CloseWindow;
   end;
 end;
 

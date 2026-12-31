@@ -1,0 +1,16 @@
+{ Declarations for ApTimer. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  PLongint = ^longint;
+  TView = record case byte of 0: (FieldCount: longint); 1: (Filler: array[0..3] of byte; FieldCount2: longint) end;
+  PView = ^TView;
+  TByteArray8 = array[0..7] of byte;
+  TFields = record Filler2: array[0..3] of byte; f: longint end;
+var TimeArea2: pointer;
+var BiosSeg: word;
+var TimeArea: word;
+var TimeArea3: pointer;
+implementation
+end.

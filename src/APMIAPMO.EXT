@@ -1,0 +1,21 @@
+{ Declarations for ApmiApmo. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O-,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TFields = record Filler: array[0..0] of byte; f: byte end;
+  TByteArray256 = array[0..255] of byte;
+  TStr4 = string[4];
+  TByteArray2 = array[0..1] of byte;
+  TFields2 = record Filler: array[0..0] of byte; f: char end;
+  TByteArray38 = array[0..37] of byte;
+  TCallBack = function: word;
+  TCharSet = set of 0..255;
+var miApArea: TCharSet;
+var miApArea2: TByteArray38;
+var DosUpper: TByteArray38;
+var miApArea3: TCallBack;
+var miApArea3Ptr: pointer;
+var FaxCArea35View4: TByteArray2;
+implementation
+end.

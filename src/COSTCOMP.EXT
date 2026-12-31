@@ -1,0 +1,59 @@
+{ Declarations for CostComp. }
+{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
+unit Imports;
+interface
+type
+  TView = record case byte of 0: (FieldWord: word); 1: (Filler: array[0..1] of byte; FieldWord2: word) end;
+  PView = ^TView;
+  TFields = record Filler2: array[0..1] of byte; f: word end;
+  PByte = ^byte;
+  TView2 = record case byte of 0: (Filler3: array[0..3] of byte; FieldPtr: pointer); 1: (FieldWord3: word); 2: (Filler4:
+  array[0..5] of byte;
+    FieldWord4: word); 3: (Filler5: array[0..3] of byte; FieldWord5: word); 4: (Filler6: array[0..1] of byte; FieldWord6:
+  word) end;
+  PView2 = ^TView2;
+  TFields2 = record Filler2: array[0..3] of byte; f: pointer end;
+  TByteArray4 = array[0..3] of byte;
+  TByteArray8 = array[0..7] of byte;
+  TByteArray2 = array[0..1] of byte;
+  PByteArray2 = ^TByteArray2;
+  TFields3 = record Filler2: array[0..0] of byte; f: byte end;
+  TView3 = record case byte of 0: (Filler3: array[0..1] of byte; FieldWord7: word); 1: (FieldWord8: word) end;
+  PView3 = ^TView3;
+  TView4 = record case byte of 0: (Filler3: array[0..1] of byte; FieldWord9: word); 1: (FieldWord10: word); 2: (Filler4:
+  array[0..7] of byte;
+    FieldWord11: word); 3: (Filler5: array[0..9] of byte; FieldWord12: word) end;
+  PView4 = ^TView4;
+  TFields4 = record Filler2: array[0..1] of byte; f: byte end;
+  TByteArray256 = array[0..255] of byte;
+  TFields5 = record Filler2: array[0..0] of byte; f: char end;
+  TStr79 = string[79];
+  TByteArray128 = array[0..127] of byte;
+  TFields6 = file;
+  TByteArray20 = array[0..19] of byte;
+var ExecArea23: word;
+var CostArea: TByteArray20;
+var CostAreaWord: word;
+var CostArea2: word;
+var CostArea3: word;
+var CostArea4: word;
+var CostArea6: byte;
+var CostArea5: word;
+var DosStatus: integer;
+function UpdateApmiApmo4(const Arg: string): string;
+procedure MsDos(var Arg);
+function UpdateApmiApmo2(Arg: byte): char;
+procedure GetFAttr(var Arg2; var Arg);
+procedure SetFAttr(var Arg3; Arg: word);
+implementation
+function UpdateApmiApmo4(const Arg: string): string;
+begin end;
+procedure MsDos(var Arg);
+begin end;
+function UpdateApmiApmo2(Arg: byte): char;
+begin end;
+procedure GetFAttr(var Arg2; var Arg);
+begin end;
+procedure SetFAttr(var Arg3; Arg: word);
+begin end;
+end.
