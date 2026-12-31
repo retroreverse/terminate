@@ -9,10 +9,10 @@ type
   TByteArray128 = array[0..127] of byte;
   TStr128 = string[128];
   TStr46 = string[46];
-var HostArea27: TStr46;
-var PbSeArea409: byte;
-var HostArea52: longint;
-var NodeArea7: integer;
+var HostArea29: TStr46;
+var PbSeArea408: byte;
+var HostArea104: longint;
+var NodeArea8: integer;
 function LeadingNumber(S: string): longint;
 function FormCounGetFormCoun(Arg: byte): string;
 procedure StartClock(Clock: byte);

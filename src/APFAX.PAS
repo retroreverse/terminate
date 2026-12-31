@@ -115,7 +115,7 @@ procedure ApFaxAssignFile3(Arg7: pointer; Arg8: TStr79; Arg5: TStr79);
 procedure RunApFax13(var Arg5);
 procedure RunApFax14(var Arg5);
 procedure ApFaxWriteBlock8(Arg7: pointer; Arg8: TStr79; Arg5: TStr79);
-procedure UpdateApFax;
+procedure ApFaxUpdateApFax95;
 implementation
 procedure ApFaxUpdateApFax89; near;
 begin end;
@@ -244,7 +244,7 @@ end;
 function GetApFax2(var Arg5): boolean;
 
 begin
-  GetApFax2 := TItems(Arg5)=FaxCArea10;
+  GetApFax2 := TItems(Arg5)=FaxCArea11;
 end;
 
 
@@ -277,7 +277,7 @@ procedure ApFaxSetStatus(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 1046) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView2(pointer(Arg5))^ do begin
       FieldCount := 0;
@@ -294,7 +294,7 @@ begin
         FieldData := ClearApmiApmo(' ', 32, 20);
         FieldCount4 := 0;
         ApFaxUpdateApFax85(FieldValue4, 64);
-        move(FaxCArea10Value, FieldValue4, 6);                        { Copy the data to the destination. }
+        move(FaxCArea11Value, FieldValue4, 6);                        { Copy the data to the destination. }
         FieldCount5 := 64;
         ApFaxUpdateApFax85(FieldValue5, 16);
         FieldCount6 := 0;
@@ -302,12 +302,12 @@ begin
         FieldWord4 := 0;
         FieldValue6 := 0;
         FieldValue7 := 0;
-        FieldWord5 := DgroArea45;
+        FieldWord5 := DgroArea88;
         FieldWord6 := 1728;
         FieldValue8 := 0;
-        FieldWord7 := DgroArea42;
-        FieldWord8 := DgroArea43;
-        UpdateApMisc(0);
+        FieldWord7 := DgroArea85;
+        FieldWord8 := DgroArea86;
+        ApMiscUpdateApMisc(0);
       end;
     end;
   end;
@@ -333,15 +333,15 @@ procedure ApFaxSetStatus2(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 4) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView4(pointer(Arg5))^ do begin
       ApFaxSetStatus(FieldPtr2);
       if FieldPtr2=nil then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         UpdateSmalHel3(pointer(Arg5), 4);
       end else begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
   end;
@@ -449,30 +449,30 @@ var
 begin
   with PView12(PPointer(Arg8)^)^ do begin
     ApFaxReadBlock := false;
-    FieldCh := FaxArea8;
-    FaxArea8 := chr(64);
-    assign(Temp4, FaxCArea11);                                        { Associate the file with its DOS name. }
+    FieldCh := FaxArea12;
+    FaxArea12 := chr(64);
+    assign(Temp4, FaxCArea12);                                        { Associate the file with its DOS name. }
     reset(Temp4, 1);
-    FaxArea8 := FieldCh;
-    UpdateApMisc(ioresult);
+    FaxArea12 := FieldCh;
+    ApMiscUpdateApMisc(ioresult);
     if PortStatus=0 then begin
       ApFaxUpdateApFax85(PByte(FieldPtr4)^, FaxArea2);
       case Arg9 of
         16: begin
-          FieldCount9 := DgroArea46;
+          FieldCount9 := DgroArea91;
         end;
         48: begin
           FieldCount9 := FaxArea3;
           seek(Temp4, 4096);                                          { Position the file before the next transfer. }
         end;
       end;
-      UpdateApMisc(ioresult);
+      ApMiscUpdateApMisc(ioresult);
       if PortStatus=0 then begin
         Num8 := FieldValue15*256;
         blockread(Temp4, PByte(FieldPtr4)^, Num8, Num9);
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if Num9<>Num8 then begin
-          UpdateApMisc(161);
+          ApMiscUpdateApMisc(161);
         end;
         if PortStatus=0 then begin
           if (ArgView2<>0) and (PortStatus=0) then begin
@@ -790,22 +790,22 @@ begin
   with PView29(PPointer(Arg10)^)^ do begin
     RunApFax6 := false;
     FieldData12 := Arg5;
-    FieldCh2 := FaxArea8;
-    FaxArea8 := chr(64);
+    FieldCh2 := FaxArea12;
+    FaxArea12 := chr(64);
     assign(FieldData13, Arg9);                                        { Associate the file with its DOS name. }
     reset(FieldData13, 1);
-    FaxArea8 := FieldCh2;
+    FaxArea12 := FieldCh2;
     Num7 := ioresult;
     if Num7<>0 then begin
-      UpdateApMisc(Num7);
+      ApMiscUpdateApMisc(Num7);
     end else begin
       FieldPtr10 := nil;
       FieldCount10 := 0;
       if not GetSmalHel3(FieldPtr10, 1024) or not GetSmalHel3(FieldCount10, 2048) then begin
         ApFaxReadBlock6;
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
       end else begin
-        UpdateApMisc(9971);
+        ApMiscUpdateApMisc(9971);
         if not ApFaxReadBlock3(Arg10) then begin
           ApFaxReadBlock6;
         end else begin
@@ -861,13 +861,13 @@ begin
                     end;
                     if Num7<>0 then begin
                       ApFaxReadBlock6;
-                      UpdateApMisc(Num7);
+                      ApMiscUpdateApMisc(Num7);
                       exit;
                     end;
-                    UpdateApMisc(9972);
+                    ApMiscUpdateApMisc(9972);
                     if GetApFax5(Arg10, 0, 0)<>0 then begin
                       ApFaxReadBlock6;
-                      UpdateApMisc(2926);
+                      ApMiscUpdateApMisc(2926);
                       exit;
                     end;
                     RunApFax5(Arg10, FieldValue29);
@@ -876,7 +876,7 @@ begin
                 end;
               until eof(FieldData13);                                 { Check for the end of the file. }
               ApFaxReadBlock6;
-              UpdateApMisc(0);
+              ApMiscUpdateApMisc(0);
               RunApFax6 := true;
               FieldValue32 := 1;
               FieldCount11 := FaxArea3;
@@ -922,7 +922,7 @@ var
 begin
   with PView32(PPointer(Arg5)^)^ do begin
     ApFaxUpdateApFax85(FieldValue36, 64);
-    move(FaxCArea10Value, FieldValue36, 6);                           { Copy the data to the destination. }
+    move(FaxCArea11Value, FieldValue36, 6);                           { Copy the data to the destination. }
     FieldCount12 := 64;
     ApFaxUpdateApFax85(FieldValue37, 16);
   end;
@@ -940,10 +940,10 @@ begin
     if FieldValue38=0 then begin
       Arg5 := UpdateApmiApmo4(Arg5);
       FieldData16 := ApmiApmoGetApmiApmo9(ApmiApmoGetApmiApmo8(Arg5))+ApmiApmoGetApmiApmo4(ApmiApmoGetApmiApmo6(Arg5),
-  FaxRArea9);
+  FaxRArea10);
     end else begin
       Arg5 := ApmiApmoGetApmiApmo6(Arg5);
-      FieldData16 := ApmiApmoGetApmiApmo9(FieldText)+ApmiApmoGetApmiApmo4(UpdateApmiApmo4(Arg5), FaxRArea9);
+      FieldData16 := ApmiApmoGetApmiApmo9(FieldText)+ApmiApmoGetApmiApmo4(UpdateApmiApmo4(Arg5), FaxRArea10);
     end;
     assign(FieldData17, FieldData16);                                 { Associate the file with its DOS name. }
     rewrite(FieldData17, 1);
@@ -1124,11 +1124,11 @@ begin
     shr bx,1
     shr bx,1
     dec bx
-    mov si,$63E
+    mov si,$658
     call ApFaxUpdateApFax89
     mov bx,word ptr Arg9
     and bx,$3F
-    mov si,$53E
+    mov si,$558
     jmp @Branch6
   @Branch5:
     shr bx,1
@@ -1138,19 +1138,19 @@ begin
     shr bx,1
     shr bx,1
     dec bx
-    mov si,$7DE
+    mov si,$7F8
     call ApFaxUpdateApFax89
     mov bx,word ptr Arg9
     and bx,$3F
-    mov si,$6DE
+    mov si,$6F8
     jmp @Branch6
   @Branch4:
     or al,al
     je @Branch7
-    mov si,$53E
+    mov si,$558
     jmp @Branch6
   @Branch7:
-    mov si,$6DE
+    mov si,$6F8
   @Branch6:
   end;
   ApFaxUpdateApFax89;
@@ -1303,9 +1303,9 @@ procedure RunApFax8(var Arg8; var Arg5); assembler;
 
   asm
     les di,dword ptr Arg5
-    add di,word ptr FaxArea9
-    mov cx,word ptr FaxArea10
-    mov dx,word ptr FaxArea11
+    add di,word ptr FaxArea13
+    mov cx,word ptr FaxArea14
+    mov dx,word ptr FaxArea15
     cld
     push ds
     lds si,dword ptr Arg8
@@ -1336,8 +1336,8 @@ procedure RunApFax8(var Arg8; var Arg5); assembler;
     pop ds
     mov si,word ptr Arg5
     sub di,si
-    mov word ptr FaxArea9,di
-    mov word ptr FaxArea10,cx
+    mov word ptr FaxArea13,di
+    mov word ptr FaxArea14,cx
   end;
 
 
@@ -1370,7 +1370,7 @@ var
       if ArgView7[Num24]=9 then begin
         repeat
           inc(Value6);
-        until Value6 mod DgroArea44=1;
+        until Value6 mod DgroArea87=1;
       end else begin
         Temp39[Value6] := ArgView7[Num24];
         inc(Value6);
@@ -1390,7 +1390,7 @@ begin
       Idx8 := FieldValue42;
       Num22 := FieldValue43;
       Num23 := FieldValue44;
-      FaxArea11 := FieldValue45;
+      FaxArea15 := FieldValue45;
     end;
     if Arg9<=Idx8 then begin
       ArgView6 := ArgView6;
@@ -1399,15 +1399,15 @@ begin
         ApFaxClearBuffer4(Arg7, FieldValue48);
       end else begin
         ApFaxCopyData3;
-        Idx7 := FieldWord28 div FaxArea11;
-        Idx6 := FieldWord29 div FaxArea11-Idx7;
+        Idx7 := FieldWord28 div FaxArea15;
+        Idx6 := FieldWord29 div FaxArea15-Idx7;
         if ArgView6>Idx6 then begin
           ArgView6 := Value5;
         end;
         Num21 := word(Arg9-1)*Num22;
         ApFaxUpdateApFax85(FieldValue48, 256);
-        FaxArea9 := 0;
-        FaxArea10 := 0;
+        FaxArea13 := 0;
+        FaxArea14 := 0;
         for Temp35 := 1 to ArgView6 do begin
           RunApFax8(PByteArray2(FieldCount15)^[ArgView7[Temp35]*Num23+Num21], FieldValue48);
         end;
@@ -1517,19 +1517,19 @@ procedure ApFaxSetStatus3(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 264) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView50(pointer(Arg5))^ do begin
       FieldCount17 := 0;
       ApFaxSetStatus(FieldPtr19);
       if FieldPtr19=nil then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeApFax3(pointer(Arg5));
       end else if not GetSmalHel3(FieldCount17, 8192) then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeApFax3(pointer(Arg5));
       end else begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
   end;
@@ -1581,18 +1581,18 @@ begin
       FieldWord36 := 0;
       FieldData23 := UpdateApmiApmo4(Arg5);
       if (FieldValue52=0) and not ApFaxReadBlock(Arg8, 48, boolean(FieldValue53)) then begin
-        UpdateApMisc(9803);
+        ApMiscUpdateApMisc(9803);
       end else begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         if GetApFax5(Arg8, 1, 0)<>0 then begin
-          UpdateApMisc(2926);
+          ApMiscUpdateApMisc(2926);
         end else begin
-          UpdateApMisc(ApFaxAssignFile(Arg8));
+          ApMiscUpdateApMisc(ApFaxAssignFile(Arg8));
           if PortStatus<>0 then begin
             if GetApFax5(Arg8, 0, 1)<>0 then begin
             end;
           end else begin
-            UpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
+            ApMiscUpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
             if PortStatus=0 then begin
               Num18 := 0;
               repeat
@@ -1609,13 +1609,13 @@ begin
                   end;
                 end;
                 if not ApFaxWriteBlock4(Arg8, FieldValue54, 16, 0) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   break;
                 end;
                 Value7 := 0;
                 Num25 := 0;
                 if (FieldWord38<>0) and not ApFaxCopyData5(Arg8, FieldWord38) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   break;
                 end;
                 while not eof(FieldFile2) and (Value7=0) do begin     { Check for the end of the file. }
@@ -1624,7 +1624,7 @@ begin
                   end;
                   Num18 := 0;
                   if ioresult<>0 then begin
-                    UpdateApMisc(161);
+                    ApMiscUpdateApMisc(161);
                     goto Branch;
                   end;
                   if (Value8<>0) and (Temp41.f=12) then begin
@@ -1635,7 +1635,7 @@ begin
                     for Num7 := 1 to FieldValue55 do begin
                       ApFaxUpdateApFax90(Arg8, Temp40, Value9, 0);
                       if not GetApFax7(Arg8, PByte(FieldPtr22)^, FieldWord39) then begin
-                        UpdateApMisc(160);
+                        ApMiscUpdateApMisc(160);
                         goto Branch;
                       end;
                     end;
@@ -1645,7 +1645,7 @@ begin
                       Value7 := 1;
                     end;
                     if GetApFax5(Arg8, 0, 0)<>0 then begin
-                      UpdateApMisc(2926);
+                      ApMiscUpdateApMisc(2926);
                       goto Branch;
                     end;
                   end;
@@ -1654,28 +1654,28 @@ begin
                 if (eof(FieldFile2) or (Value7<>0)) and ((FieldIndex14>0) and (Num25<FieldIndex14)) then begin
                   for Num7 := Num25 to FieldIndex14-1 do begin
                     if not ApFaxCopyData5(Arg8, FieldValue55) then begin
-                      UpdateApMisc(160);
+                      ApMiscUpdateApMisc(160);
                       goto Branch;
                     end;
                   end;
                 end;
                 ApFaxCopyData4(Arg8, PByte(FieldPtr23)^, Num19);
                 if not GetApFax7(Arg8, PByte(FieldPtr23)^, Num19) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   break;
                 end;
                 if GetApFax5(Arg8, 0, 0)<>0 then begin
-                  UpdateApMisc(2926);
+                  ApMiscUpdateApMisc(2926);
                   break;
                 end;
                 inc(FieldWord40);
                 if ApFaxWriteBlock3(Arg8, FieldWord40, FieldValue54)<>0 then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   break;
                 end;
                 if eof(FieldFile2) then begin                         { Check for the end of the file. }
                   if ApFaxWriteBlock2(Arg8)<>0 then begin
-                    UpdateApMisc(160);
+                    ApMiscUpdateApMisc(160);
                     break;
                   end;
                   close(FieldData24);
@@ -1684,7 +1684,7 @@ begin
                   close(FieldFile2);
                   if ioresult=0 then begin
                   end;
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   if GetApFax5(Arg8, 0, 1)<>0 then begin
                   end;
                   exit;
@@ -1713,7 +1713,7 @@ procedure ApFaxSetStatus4(var Arg5);
 begin
   pointer(Arg5) := nil;
   if not GetSmalHel3(pointer(Arg5), 270) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView57(pointer(Arg5))^ do begin
       FieldCount19 := 0;
@@ -1721,7 +1721,7 @@ begin
         FreeApFax4(pointer(Arg5));
       end else begin
         ApFaxUpdateApFax85(FieldValue56, 128);
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
   end;
@@ -1775,14 +1775,14 @@ begin
   with PView64(Arg8)^ do begin
     with PView63(FieldPtr28)^ do begin
       with PView62(FieldPtr29)^ do begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         Value11 := 0;
         Num := 0;
         while (FieldCount20>0) and (Num<FieldWord44) do begin
           if FieldWord45>=FieldWord46 then begin
             { Read the next block. }
             blockread(FieldData25, PByte(FieldPtr27)^, 8192, FieldWord46);
-            UpdateApMisc(ioresult);
+            ApMiscUpdateApMisc(ioresult);
             if PortStatus<>0 then begin
               exit;
             end;
@@ -1836,7 +1836,7 @@ begin
     with PView68(FieldPtr32)^ do begin
       with PView67(FieldPtr33)^ do begin
         if not GetApFax8(Arg5) then begin
-          UpdateApMisc(9973);
+          ApMiscUpdateApMisc(9973);
         end else begin
           with PView65(@FieldValue62)^ do begin
             Num6 := FieldWord49-FieldWord50+1;
@@ -1863,9 +1863,9 @@ begin
             end;
           end;
           if not ApFaxWriteBlock4(Arg5, FieldValue64, 16, 0) then begin
-            UpdateApMisc(160);
+            ApMiscUpdateApMisc(160);
           end else if (FieldWord56<>0) and not ApFaxCopyData5(Arg5, FieldWord56) then begin
-            UpdateApMisc(160);
+            ApMiscUpdateApMisc(160);
           end else begin
             Num := 0;
             FieldCount21 := -65535;
@@ -1881,7 +1881,7 @@ begin
                 end;
                 ApFaxClearBuffer4(Arg5, PByte(FieldPtr30)^);
                 if not GetApFax7(Arg5, PByte(FieldPtr31)^, FieldWord57) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   exit;
                 end;
                 inc(Num);
@@ -1889,7 +1889,7 @@ begin
                   inc(FieldCount23, 1);
                   Num := 0;
                   if GetApFax5(Arg5, 0, 0)<>0 then begin
-                    UpdateApMisc(2926);
+                    ApMiscUpdateApMisc(2926);
                     exit;
                   end;
                 end;
@@ -1915,7 +1915,7 @@ procedure ApFaxSetStatus6(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 8) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView70(pointer(Arg5))^ do begin
       FieldCount24 := 0;
@@ -1927,9 +1927,9 @@ begin
         ApFaxSetStatus(FieldPtr34);
         if FieldPtr34=nil then begin
           FreeApFax5(pointer(Arg5));
-          UpdateApMisc(8);
+          ApMiscUpdateApMisc(8);
         end else begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end;
       end;
     end;
@@ -1960,32 +1960,32 @@ begin
         FieldWord58 := 1;
         FieldData27 := UpdateApmiApmo4(Arg5);
         FieldData27 := ApmiApmoGetApmiApmo3(FieldData27, 'PCX');
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         if GetApFax5(Arg8, 1, 0)<>0 then begin
-          UpdateApMisc(2926);
+          ApMiscUpdateApMisc(2926);
         end else begin
-          UpdateApMisc(ApFaxReadBlock9(Arg8));
+          ApMiscUpdateApMisc(ApFaxReadBlock9(Arg8));
           if PortStatus<>0 then begin
             if GetApFax5(Arg8, 0, 1)<>0 then begin
             end;
           end else begin
-            UpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
+            ApMiscUpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
             if PortStatus=0 then begin
               ApFaxSetStatus5(Arg8);
               if PortStatus=0 then begin
                 ApFaxCopyData4(Arg8, PByte(FieldPtr35)^, Num25);
                 if not GetApFax7(Arg8, PByte(FieldPtr35)^, Num25) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                 end else begin
                   inc(FieldWord59);
                   if ApFaxWriteBlock3(Arg8, FieldWord59, FieldValue67)<>0 then begin
-                    UpdateApMisc(160);
+                    ApMiscUpdateApMisc(160);
                   end else if ApFaxWriteBlock2(Arg8)<>0 then begin
-                    UpdateApMisc(160);
+                    ApMiscUpdateApMisc(160);
                   end else if GetApFax5(Arg8, 0, 0)<>0 then begin
-                    UpdateApMisc(2926);
+                    ApMiscUpdateApMisc(2926);
                   end else begin
-                    UpdateApMisc(0);
+                    ApMiscUpdateApMisc(0);
                     close(FieldData26);                               { Release the file handle. }
                     if ioresult=0 then begin
                     end;
@@ -2020,7 +2020,7 @@ procedure ApFaxSetStatus7(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 8206) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView75(pointer(Arg5))^ do begin
       FieldCount25 := 0;
@@ -2032,9 +2032,9 @@ begin
         ApFaxSetStatus(FieldPtr38);
         if FieldPtr38=nil then begin
           FreeApFax5(pointer(Arg5));
-          UpdateApMisc(8);
+          ApMiscUpdateApMisc(8);
         end else begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end;
       end;
     end;
@@ -2068,11 +2068,11 @@ begin
   with PView79(Arg5)^ do begin
     with PView78(FieldPtr39)^ do begin
       with PView77(FieldPtr40)^ do begin
-        FieldCh3 := FaxArea8;
-        FaxArea8 := chr(64);
+        FieldCh3 := FaxArea12;
+        FaxArea12 := chr(64);
         assign(FieldData29, FieldText4);                              { Associate the file with its DOS name. }
         reset(FieldData29, 1);
-        FaxArea8 := FieldCh3;
+        FaxArea12 := FieldCh3;
         Num6 := ioresult;
         if Num6=0 then begin
           blockread(FieldData29, FieldValue71, 4100, Temp);
@@ -2127,30 +2127,30 @@ begin
         ApFaxUpdateApFax88(Arg8);
         FieldData33 := UpdateApmiApmo4(Arg5);
         FieldData33 := ApmiApmoGetApmiApmo3(FieldData33, 'DCX');
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         if GetApFax5(Arg8, 1, 0)<>0 then begin
-          UpdateApMisc(2926);
+          ApMiscUpdateApMisc(2926);
         end else begin
-          UpdateApMisc(ApFaxReadBlock10(Arg8));
+          ApMiscUpdateApMisc(ApFaxReadBlock10(Arg8));
           if PortStatus<>0 then begin
             if GetApFax5(Arg8, 0, 1)<>0 then begin
             end;
           end else if FieldCount30<>987654321 then begin
-            UpdateApMisc(9973);
+            ApMiscUpdateApMisc(9973);
           end else begin
-            UpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
+            ApMiscUpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
             if PortStatus=0 then begin
               FieldWord61 := 1;
               while FieldData35[FieldWord61]<>nil do begin
                 FieldCount29 := 1;
                 if GetApFax5(Arg8, 0, 0)<>0 then begin
-                  UpdateApMisc(2926);
+                  ApMiscUpdateApMisc(2926);
                   goto Branch3;
                 end;
                 { Position the file before the next transfer. }
                 seek(FieldData32, longint(FieldData35[FieldWord61]));
                 blockread(FieldData32, FieldValue72, 128);
-                UpdateApMisc(ioresult);
+                ApMiscUpdateApMisc(ioresult);
                 if PortStatus<>0 then begin
                   goto Branch3;
                 end;
@@ -2161,18 +2161,18 @@ begin
                 end;
                 ApFaxCopyData4(Arg8, PByte(FieldPtr41)^, Num25);
                 if not GetApFax7(Arg8, PByte(FieldPtr41)^, Num25) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   goto Branch3;
                 end;
                 inc(FieldWord62);
                 if ApFaxWriteBlock3(Arg8, FieldWord62, FieldValue73)<>0 then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                   goto Branch3;
                 end;
                 inc(FieldWord61);
               end;
               dec(FieldWord61);
-              UpdateApMisc(ApFaxWriteBlock2(Arg8));
+              ApMiscUpdateApMisc(ApFaxWriteBlock2(Arg8));
               if PortStatus<>0 then begin
                 goto Branch3;
               end;
@@ -2182,7 +2182,7 @@ begin
               close(FieldData34);
               if ioresult=0 then begin
               end;
-              UpdateApMisc(0);
+              ApMiscUpdateApMisc(0);
               FieldValue74 := 0;
               if GetApFax5(Arg8, 0, 1)<>0 then begin
               end;
@@ -2213,16 +2213,16 @@ procedure ApFaxSetStatus8(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 180) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView83(pointer(Arg5))^ do begin
       FieldCount31 := 0;
       ApFaxSetStatus(FieldPtr44);
       if FieldPtr44=nil then begin
         FreeApFax7(pointer(Arg5));
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
       end else if not GetSmalHel3(FieldCount31, 8192) then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeApFax7(pointer(Arg5));
       end else begin
         FieldWord63 := 0;
@@ -2235,7 +2235,7 @@ begin
         FieldCount33 := 0;
         FieldCount34 := 0;
         FieldCount35 := 0;
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
   end;
@@ -2262,11 +2262,11 @@ begin
     with PView85(FieldPtr45)^ do begin
       FieldWord69 := 0;
       FieldWord70 := 65535;
-      FieldCh4 := FaxArea8;
-      FaxArea8 := chr(64);
+      FieldCh4 := FaxArea12;
+      FaxArea12 := chr(64);
       assign(FieldData37, FieldText5);                                { Associate the file with its DOS name. }
       reset(FieldData37, 1);
-      FaxArea8 := FieldCh4;
+      FaxArea12 := FieldCh4;
     end;
   end;
   Num6 := ioresult;
@@ -2281,7 +2281,7 @@ begin
     with PView87(FieldPtr46)^ do begin
     end;
     seek(FieldData38, Arg5);                                          { Position the file before the next transfer. }
-    UpdateApMisc(ioresult);
+    ApMiscUpdateApMisc(ioresult);
     ApFaxSeekFile := PortStatus=0;
     FieldWord71 := 0;
     FieldWord72 := 999;
@@ -2295,11 +2295,11 @@ begin
   with PView90(Arg5)^ do begin
     with PView89(FieldPtr47)^ do begin
     end;
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     if FieldWord73>=FieldWord74 then begin
       { Read the next block. }
       blockread(FieldData39, PByte(FieldPtr48)^, 8192, FieldWord74);
-      UpdateApMisc(ioresult);
+      ApMiscUpdateApMisc(ioresult);
       FieldWord73 := 0;
     end;
     ApFaxReadBlock12 := PByteArray2(FieldPtr48)^[FieldWord73];
@@ -2465,7 +2465,7 @@ begin
         259: begin
           FieldWord80 := Num26;
           if (FieldWord80<>1) and (FieldWord80<>32773) then begin
-            UpdateApMisc(9973);
+            ApMiscUpdateApMisc(9973);
           end;
         end;
         262: begin
@@ -2473,7 +2473,7 @@ begin
         end;
         258: begin
           if Total2<>1 then begin
-            UpdateApMisc(9973);
+            ApMiscUpdateApMisc(9973);
           end;
         end;
         279: begin
@@ -2574,7 +2574,7 @@ begin
     end;
     Num := FieldCount40*8;
     if not GetSmalHel3(FieldPtr57, Num) then begin
-      UpdateApMisc(8);
+      ApMiscUpdateApMisc(8);
     end else if ApFaxSeekFile(Arg5, FieldCount41) then begin
       Num6 := 1;
       while (Num6<=FieldCount40) and (PortStatus=0) do begin
@@ -2629,7 +2629,7 @@ var
           end;
           ApFaxClearBuffer4(Arg8, PByte(FieldPtr58)^);
           if not GetApFax7(Arg8, PByte(FieldPtr59)^, FieldWord87) then begin
-            UpdateApMisc(160);
+            ApMiscUpdateApMisc(160);
             exit;
           end;
           inc(Num25);
@@ -2637,7 +2637,7 @@ var
             inc(FieldCount43, 1);
             Num25 := 0;
             if GetApFax5(Arg8, 0, 0)<>0 then begin
-              UpdateApMisc(2926);
+              ApMiscUpdateApMisc(2926);
               exit;
             end;
           end;
@@ -2654,17 +2654,17 @@ begin
       FieldWord91 := 1;
       FieldData40 := UpdateApmiApmo4(Arg5);
       FieldData40 := ApmiApmoGetApmiApmo3(FieldData40, 'TIF');
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       if GetApFax5(Arg8, 1, 0)<>0 then begin
-        UpdateApMisc(2926);
+        ApMiscUpdateApMisc(2926);
       end else begin
-        UpdateApMisc(ApFaxSetReset9(Arg8));
+        ApMiscUpdateApMisc(ApFaxSetReset9(Arg8));
         if PortStatus<>0 then begin
           if GetApFax5(Arg8, 0, 1)<>0 then begin
           end;
         end else begin
           if not GetApFax11(Arg8) or not ApFaxCheckStatus(Arg8) then begin
-            UpdateApMisc(9973);
+            ApMiscUpdateApMisc(9973);
           end else begin
             if FieldCount44>1 then begin
               ApFaxSetStatus10(Arg8);
@@ -2672,7 +2672,7 @@ begin
                 goto Branch4;
               end;
             end;
-            UpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
+            ApMiscUpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
             if PortStatus=0 then begin
               ApFaxUpdateApFax85(FieldValue82, 16);
               with PView108(@FieldValue82)^ do begin
@@ -2685,9 +2685,9 @@ begin
                 end;
               end;
               if not ApFaxWriteBlock4(Arg8, FieldValue82, 16, 0) then begin
-                UpdateApMisc(160);
+                ApMiscUpdateApMisc(160);
               end else if (FieldWord93<>0) and not ApFaxCopyData5(Arg8, FieldWord93) then begin
-                UpdateApMisc(160);
+                ApMiscUpdateApMisc(160);
               end else begin
                 if FlagIsSet(FieldWord94, 1) then begin               { Test the selected bits. }
                   FieldFlag2 := (FieldValue83=0) and (FieldWord97 shl 1<=FieldWord92-FieldWord95);
@@ -2728,17 +2728,17 @@ begin
                 end;
                 ApFaxCopyData4(Arg8, PByte(FieldPtr61)^, Num18);
                 if not GetApFax7(Arg8, PByte(FieldPtr61)^, Num18) then begin
-                  UpdateApMisc(160);
+                  ApMiscUpdateApMisc(160);
                 end else begin
                   inc(FieldWord96);
                   if ApFaxWriteBlock3(Arg8, FieldWord96, FieldValue82)<>0 then begin
-                    UpdateApMisc(160);
+                    ApMiscUpdateApMisc(160);
                   end else if ApFaxWriteBlock2(Arg8)<>0 then begin
-                    UpdateApMisc(160);
+                    ApMiscUpdateApMisc(160);
                   end else if GetApFax5(Arg8, 0, 0)<>0 then begin
-                    UpdateApMisc(2926);
+                    ApMiscUpdateApMisc(2926);
                   end else begin
-                    UpdateApMisc(0);
+                    ApMiscUpdateApMisc(0);
                   end;
                 end;
               end;
@@ -2768,13 +2768,13 @@ procedure ApFaxClearApFax18(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 194) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView111(pointer(Arg5))^ do begin
       ApFaxSetStatus(FieldPtr64);
       if FieldPtr64=nil then begin
         ApFaxUpdateApFax92(pointer(Arg5));
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
       end else begin
         FieldWord100 := 0;
         FieldWord101 := 0;
@@ -2808,16 +2808,16 @@ begin
       ApFaxUpdateApFax88(Arg8);
       FieldWord103 := 1;
       FieldData43 := ApmiApmoGetApmiApmo3(UpdateApmiApmo4(Arg5), 'BMP');
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       if GetApFax5(Arg8, 1, 0)<>0 then begin
-        UpdateApMisc(2926);
+        ApMiscUpdateApMisc(2926);
       end else begin
-        UpdateApMisc(ApFaxGetApFax34(Arg8));
+        ApMiscUpdateApMisc(ApFaxGetApFax34(Arg8));
         if PortStatus<>0 then begin
           if GetApFax5(Arg8, 0, 1)<>0 then begin
           end;
         end else begin
-          UpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
+          ApMiscUpdateApMisc(ApFaxWriteBlock(Arg8, Arg5));
           if PortStatus=0 then begin
             ApFaxUpdateApFax85(FieldValue86, 16);
             with PView112(@FieldValue86)^ do begin
@@ -2830,11 +2830,11 @@ begin
               end;
             end;
             if not ApFaxWriteBlock4(Arg8, FieldValue86, 16, 0) then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
             if (FieldWord105<>0) and not ApFaxCopyData5(Arg8, FieldWord105) then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
             if FlagIsSet(FieldWord106, 1) then begin                  { Test the selected bits. }
@@ -2862,7 +2862,7 @@ begin
               end;
               ApFaxClearBuffer4(Arg8, PByte(FieldPtr65)^);
               if not GetApFax7(Arg8, PByte(FieldPtr66)^, FieldWord108) then begin
-                UpdateApMisc(160);
+                ApMiscUpdateApMisc(160);
                 goto Branch5;
               end;
               inc(Num18);
@@ -2870,35 +2870,35 @@ begin
                 inc(FieldCount48, 1);
                 Num18 := 0;
                 if GetApFax5(Arg8, 0, 0)<>0 then begin
-                  UpdateApMisc(2926);
+                  ApMiscUpdateApMisc(2926);
                   exit;
                 end;
               end;
             end;
             ApFaxCopyData4(Arg8, PByte(FieldPtr65)^, Num7);
             if not GetApFax7(Arg8, PByte(FieldPtr65)^, Num7) then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
             inc(FieldWord109);
             if ApFaxWriteBlock3(Arg8, FieldWord109, FieldValue86)<>0 then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
             if ApFaxWriteBlock2(Arg8)<>0 then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
             if GetApFax5(Arg8, 0, 0)<>0 then begin
-              UpdateApMisc(2926);
+              ApMiscUpdateApMisc(2926);
               goto Branch5;
             end;
             close(FieldData44);                                       { Release the file handle. }
             if ioresult<>0 then begin
-              UpdateApMisc(160);
+              ApMiscUpdateApMisc(160);
               goto Branch5;
             end;
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             close(FieldData45);
             if ioresult=0 then begin
             end;
@@ -3002,7 +3002,7 @@ begin
     seek(FieldData47, FieldCount56);                                  { Position the file before the next transfer. }
     blockread(FieldData47, byte(Arg5), FieldWord115);
     if ioresult<>0 then begin
-      UpdateApMisc(160);
+      ApMiscUpdateApMisc(160);
     end else begin
       dec(FieldCount56, FieldWord116);
       ApFaxUpdateApFax93(byte(Arg5), FieldWord116);
@@ -3133,9 +3133,9 @@ begin
       FieldWord132 := 0;
       FieldWord133 := 0;
       FieldWord134 := 0;
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
     end else begin
-      UpdateApMisc(8);
+      ApMiscUpdateApMisc(8);
     end;
   end;
 end;
@@ -3175,7 +3175,7 @@ procedure ApFaxSetStatus12(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 127) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView128(pointer(Arg5))^ do begin
       FieldCount57 := 0;
@@ -3190,7 +3190,7 @@ begin
           FreeApFax9(pointer(Arg5));
         end else begin
           FieldCount61 := 0;
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           FieldWord135 := FaxState;
         end;
       end;
@@ -3227,22 +3227,22 @@ var
 
 begin
   with PView131(Arg7)^ do begin
-    UpdateApMisc(0);
-    FieldCh5 := FaxArea8;
-    FaxArea8 := chr(64);
+    ApMiscUpdateApMisc(0);
+    FieldCh5 := FaxArea12;
+    FaxArea12 := chr(64);
     assign(Temp43, Arg8);                                             { Associate the file with its DOS name. }
     reset(Temp43, 1);
-    FaxArea8 := FieldCh5;
+    FaxArea12 := FieldCh5;
   end;
-  UpdateApMisc(ioresult);
+  ApMiscUpdateApMisc(ioresult);
   if PortStatus<>0 then begin
     exit;
   end;
   blockread(Temp43, byte(Arg5), 64);
-  UpdateApMisc(ioresult);
+  ApMiscUpdateApMisc(ioresult);
   if PortStatus<>0 then begin
   end else if not GetApFax2(byte(Arg5)) then begin
-    UpdateApMisc(9970);
+    ApMiscUpdateApMisc(9970);
   end;
   close(Temp43);                                                      { Release the file handle. }
   if ioresult<>0 then begin
@@ -3377,7 +3377,7 @@ function ApFaxSetStatus13(Arg5: pointer): byte;
 
 begin
   with PView134(Arg5)^ do begin
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     if FieldPtr71<>nil then begin
       ApFaxSetStatus13 := lo(FieldData48(Arg5, FieldCount63, FieldWord137, FieldValue95));
     end else begin
@@ -3438,41 +3438,41 @@ begin
   with PView136(Arg10)^ do begin
     FieldWord138 := 0;
     Value14 := 1;
-    FieldCh6 := FaxArea8;
-    FaxArea8 := chr(64);
+    FieldCh6 := FaxArea12;
+    FaxArea12 := chr(64);
     assign(Temp53, Arg9);                                             { Associate the file with its DOS name. }
     reset(Temp53, 1);
-    FaxArea8 := FieldCh6;
-    UpdateApMisc(ioresult);
+    FaxArea12 := FieldCh6;
+    ApMiscUpdateApMisc(ioresult);
     if PortStatus=0 then begin
       FieldWord139 := Arg5;
       blockread(Temp53, FieldValue96, 64);
-      UpdateApMisc(ioresult);
+      ApMiscUpdateApMisc(ioresult);
       if PortStatus=0 then begin
         if not GetApFax2(FieldValue96) then begin
-          UpdateApMisc(9970);
+          ApMiscUpdateApMisc(9970);
         end else if Arg5>FieldWord140 then begin
-          UpdateApMisc(9970);
+          ApMiscUpdateApMisc(9970);
         end else begin
           seek(Temp53, FieldCount64);                                 { Position the file before the next transfer. }
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus=0 then begin
             blockread(Temp53, FieldCount65, 16);
             Value15 := byte(FlagIsSet(FieldWord141, 4));
-            UpdateApMisc(ioresult);
+            ApMiscUpdateApMisc(ioresult);
             if PortStatus=0 then begin
               Total3 := filepos(Temp53);
               if Arg5>1 then begin
                 for Num29 := 1 to Arg5-1 do begin
                   inc(Total3, FieldCount65);
                   seek(Temp53, Total3);                               { Position the file before the next transfer. }
-                  UpdateApMisc(ioresult);
+                  ApMiscUpdateApMisc(ioresult);
                   if PortStatus<>0 then begin
                     goto Branch7;
                   end;
                   blockread(Temp53, FieldCount65, 16);
                   Value15 := byte(FlagIsSet(FieldWord141, 4));
-                  UpdateApMisc(ioresult);
+                  ApMiscUpdateApMisc(ioresult);
                   if PortStatus<>0 then begin
                     goto Branch7;
                   end;
@@ -3495,7 +3495,7 @@ begin
                   if Value15<>0 then begin
                     Num30 := ApFaxReadBlock14;
                     if Num30<>0 then begin
-                      UpdateApMisc(Num30);
+                      ApMiscUpdateApMisc(Num30);
                       break;
                     end;
                   end else begin
@@ -3505,12 +3505,12 @@ Branch6:
                     end;
                     { Read the next block. }
                     blockread(Temp53, PByte(FieldPtr75)^, 2048, Num18);
-                    UpdateApMisc(ioresult);
+                    ApMiscUpdateApMisc(ioresult);
                     if PortStatus<>0 then begin
                       break;
                     end;
                     if Num18=0 then begin
-                      UpdateApMisc(9970);
+                      ApMiscUpdateApMisc(9970);
                       break;
                     end;
                   end;
@@ -3556,7 +3556,7 @@ Branch6:
                     -2: begin
                       if (FieldWord142>0) or (FieldWord143>0) then begin
                         if GetApFax13(Arg10, FieldWord142) and (ApFaxSetStatus13(Arg10)<>0) then begin
-                          UpdateApMisc(2926);
+                          ApMiscUpdateApMisc(2926);
                           goto Branch7;
                         end;
                         ApFaxUpdateApFax85(PByte(FieldPtr73)^, FieldWord142);
@@ -3598,15 +3598,15 @@ var
 
 begin
   with PView137(Arg8)^ do begin
-    FieldCh7 := FaxArea8;
-    FaxArea8 := chr(64);
+    FieldCh7 := FaxArea12;
+    FaxArea12 := chr(64);
     assign(Temp55, Arg5);                                             { Associate the file with its DOS name. }
     reset(Temp55, 1);
-    FaxArea8 := FieldCh7;
-    UpdateApMisc(ioresult);
+    FaxArea12 := FieldCh7;
+    ApMiscUpdateApMisc(ioresult);
     if PortStatus=0 then begin
       blockread(Temp55, FieldValue98, 64);
-      UpdateApMisc(ioresult);
+      ApMiscUpdateApMisc(ioresult);
       if PortStatus<>0 then begin
         close(Temp55);
         if ioresult<>0 then begin
@@ -3632,7 +3632,7 @@ procedure ApFaxSetStatus14(var Arg5);
 
 begin
   if not GetSmalHel3(byte(Arg5), 728) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
     exit;
   end;
 end;
@@ -3649,7 +3649,7 @@ procedure ApFaxSetStatus15(var Arg5);
 
 begin
   if not GetSmalHel3(pointer(Arg5), 12) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView138(pointer(Arg5))^ do begin
       FieldCount66 := 0;
@@ -3661,7 +3661,7 @@ begin
         ApFaxSetStatus12(FieldPtr77);
         if PortStatus<>0 then begin
           FreeApFax11(pointer(Arg5));
-          UpdateApMisc(8);
+          ApMiscUpdateApMisc(8);
         end else begin
           PFields21(FieldPtr77)^.f := pointer(Arg5);
         end;
@@ -3701,12 +3701,12 @@ begin
     ApFaxUpdateApFax85(Temp56, 128);
     with Temp56 do begin
       id := 10; version := 2; encoding := 1; bits := 1;
-      Filler26 := words(DgroArea47)[Flag3]; Filler4 := 0;
-      planes := 1; line := words(DgroArea48)[Flag3]; kind := 0;
+      Filler26 := words(DgroArea94)[Flag3]; Filler4 := 0;
+      planes := 1; line := words(DgroArea95)[Flag3]; kind := 0;
     end;
     blockwrite(f, Temp56, 128);
   end;
-  UpdateApMisc(ioresult);
+  ApMiscUpdateApMisc(ioresult);
 end;
 
 
@@ -3738,7 +3738,7 @@ begin
       end;
       if (Arg5<>0) or (FieldWord147>500) then begin
         blockwrite(FieldData50, FieldValue99, FieldWord147);          { Write the buffered data. }
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         FieldWord147 := 0;
       end;
     end;
@@ -3801,13 +3801,13 @@ begin
   with PView150(Arg7)^ do begin
     with PView149(FieldPtr86)^ do begin
       with PView148(FieldPtr87)^ do begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldCount70 := FieldCount69;
         FieldCount69 := longint(@GetApFax14);
         FieldData53 := Arg5;
         assign(FieldData54, FieldData53);                             { Associate the file with its DOS name. }
         rewrite(FieldData54, 1);
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if PortStatus=0 then begin
           FieldCount68 := 0;
           ApFaxWriteBlock5(Arg7);
@@ -3827,7 +3827,7 @@ begin
               ApFaxWriteBlock7(Arg7, 1);
               ApFaxWriteBlock6(Arg7);
               close(FieldData54);
-              UpdateApMisc(ioresult);
+              ApMiscUpdateApMisc(ioresult);
             end;
           end;
         end;
@@ -3863,18 +3863,18 @@ begin
   with PView153(Arg7)^ do begin
     with PView152(FieldPtr88)^ do begin
       with PView151(FieldPtr89)^ do begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldCount73 := FieldCount72;
         FieldCount72 := longint(@GetApFax14);
         FieldData55 := Arg5;
         assign(FieldData56, FieldData55);                             { Associate the file with its DOS name. }
         rewrite(FieldData56, 1);
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if PortStatus=0 then begin
           ApFaxUpdateApFax85(Total5, 4100);
           Total5 := 987654321;
           blockwrite(FieldData56, Total5, 4100);
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus=0 then begin
             ApFaxReadBlock13(FieldPtr88, Arg8, FieldValue101);
             if PortStatus<>0 then begin
@@ -3899,7 +3899,7 @@ begin
             end;
             seek(FieldData56, 0);                                     { Position the file before the next transfer. }
             blockwrite(FieldData56, Total5, 4100);
-            UpdateApMisc(ioresult);
+            ApMiscUpdateApMisc(ioresult);
             if PortStatus<>0 then begin
               goto Branch8;
             end;
@@ -3920,7 +3920,7 @@ Branch8:
 end;
 
 
-procedure UpdateApFax;
+procedure ApFaxUpdateApFax95;
 
 begin
   RunApFax2;

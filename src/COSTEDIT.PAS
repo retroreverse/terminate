@@ -13,8 +13,8 @@ var
 
 begin
   rewrite(text(Arg));                                                 { Start a new file. }
-  NodeArea7 := ioresult;
-  if NodeArea7=0 then begin
+  NodeArea8 := ioresult;
+  if NodeArea8=0 then begin
     {$I+}writeln(text(Arg), chr(37)); {$I-}
     {$I+}writeln(text(Arg), '% New costfile created '+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2); {$I-}
     {$I+}writeln(text(Arg), chr(37)); {$I-}
@@ -30,9 +30,9 @@ begin
     {$I+}writeln(text(Arg), '4362          xxxxxxx 00:00-24:00       32'); {$I-}
     {$I+}writeln(text(Arg), 'ALL           xxxxxxx 00:00-24:00       75'); {$I-}
     close(text(Arg));                                                 { Release the file handle. }
-    NodeArea7 := ioresult;
+    NodeArea8 := ioresult;
   end else begin
-    TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea7), 1);
+    TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
   end;
 end;
 
@@ -112,30 +112,30 @@ var
     CostEditOpenReset := false;
     Value3 := 1;
     fillchar(PByte(Addr)^, 63200, 0);                                 { Initialise the work area. }
-    assign(Temp12, SetuArea96+CnstArea67View[Arg]);
+    assign(Temp12, SetuArea94+CnstArea82View[Arg]);
     reset(Temp12);
-    NodeArea7 := ioresult;
-    if NodeArea7<>0 then begin
+    NodeArea8 := ioresult;
+    if NodeArea8<>0 then begin
       if ConfirmChoice('File not found, create new ?', 0, 1) then begin
         CostEditWriteTime(Temp11);
         reset(Temp12);
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
       end else begin
         exit;
       end;
     end;
-    if NodeArea7=0 then begin
+    if NodeArea8=0 then begin
       Num5 := 0;
       {$I+}while not eof(Temp12) and (Num5<800) do begin{$I-}
         {$I+}readln(Temp12, PbFiArea2); {$I-}
-        if (PbFiArea2Ch<>#0) and (UserArea16='@') then begin
+        if (PbFiArea2Ch<>#0) and (HostArea11='@') then begin
           PbFiArea2 := TrimLeft(PadRight(WordAt(PbFiArea2, 1), 13)+' '+TrimLeft(SkipWord(PbFiArea2, 1)));
         end;
         inc(Num5);
         PItems(Addr)^[Num5].a := copy(PbFiArea2, 1, 78);              { Extract the required part of the string. }
       end;
       close(Temp12);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       CostEditOpenReset := true;
     end;
     CostEditUpdateCostEdit16;
@@ -152,10 +152,10 @@ var
     Temp18: TFields10 absolute Temp13;
 
   begin
-    assign(Temp15, SetuArea96+'TERMINAT.TMP');                        { Associate the file with its DOS name. }
+    assign(Temp15, SetuArea94+'TERMINAT.TMP');                        { Associate the file with its DOS name. }
     rewrite(Temp15);
     if ioresult=0 then begin
-      assign(Temp16, SetuArea96+CnstArea67View[Arg]);
+      assign(Temp16, SetuArea94+CnstArea82View[Arg]);
       for CallArea4 := 1 to Num5 do begin
         if (PItems3(Addr)^[CallArea4].a<>0) and not (PFields9(Addr)^.f[CallArea4].a in [37, 59, 64]) then begin
           CostEditUpdateCostEdit14(PItems(Addr)^[CallArea4].a, Temp4);
@@ -164,10 +164,10 @@ var
         {$I+}writeln(Temp15, PItems(Addr)^[CallArea4].a); {$I-}
       end;
       close(Temp15);                                                  { Release the file handle. }
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       erase(Temp17);
-      rename(Temp18, SetuArea96+CnstArea67View[Arg]);
-      NodeArea7 := ioresult;
+      rename(Temp18, SetuArea94+CnstArea82View[Arg]);
+      NodeArea8 := ioresult;
       Value3 := 1;
     end;
   end;
@@ -181,7 +181,7 @@ var
   begin
     if (PItems3(Addr)^[Arg19].a=0) or (PFields9(Addr)^.f[Arg19].a in [37, 59, 64]) then begin
       PbFiArea2 := PItems(Addr)^[Arg19].a;
-      if (PbFiArea2Ch<>#0) and (UserArea16='@') then begin
+      if (PbFiArea2Ch<>#0) and (HostArea11='@') then begin
         Temp19 := WordAt(UpdateApmiApmo4(PbFiArea2), 1);
         if (Temp19=DialerGetConnect(2)) or ((Temp19=DialerGetConnect(3)) or ((Temp19=DialerGetConnect(4)) or (Temp19=
   DialerGetConnect(5)))) then begin
@@ -203,13 +203,13 @@ var
         end;
       end;
     end;
-    if (PbFiArea2Ch=#0) or (UserArea16 in ['%', ';']) then begin
-      UserArea95 := UserArea32;
-    end else if UserArea16='@' then begin
-      UserArea95 := ModeArea39;
+    if (PbFiArea2Ch=#0) or (HostArea11 in ['%', ';']) then begin
+      UserArea76 := UserArea28;
+    end else if HostArea11='@' then begin
+      UserArea76 := ModeArea37;
       PbFiArea2 := ' '+PbFiArea2;
     end else begin
-      UserArea95 := UserArea33;
+      UserArea76 := SetuArea17;
     end;
     WriteAt(2, Arg20+3, PadRight(PbFiArea2, 78));
   end;
@@ -218,9 +218,9 @@ var
   procedure CostEditUpdateCostEdit18;
 
   begin
-    ColourRect(2, Temp6.f+3, 79, Temp6.f+3, ord(UserArea34));
+    ColourRect(2, Temp6.f+3, 79, Temp6.f+3, ord(ModeArea38));
     { Display the text with its screen attribute. }
-    WriteColourAt(68, ord(ScreenRows)-1-1, HostArea11, NumberField(Idx, 4)+'/'+PadRight(LongStr(Num5), 4));
+    WriteColourAt(68, ord(ScreenRows)-1-1, UserArea27, NumberField(Idx, 4)+'/'+PadRight(LongStr(Num5), 4));
   end;
 
 
@@ -232,14 +232,14 @@ var
         CostEditUpdateCostEdit17(CallArea4, CallArea4);
       end;
       for CallArea4 := Num5+1 to Value2 do begin
-        WindowsUpdateWindows43(char(2), char(CallArea4+3), char(79), char(CallArea4+3), UserArea33, 32);
+        WindowsUpdateWindows43(char(2), char(CallArea4+3), char(79), char(CallArea4+3), SetuArea17, 32);
       end;
     end else begin
       for CallArea4 := 1 to Value2 do begin
         if Num5>=Idx-Temp6.f+CallArea4 then begin
           CostEditUpdateCostEdit17(CallArea4, Idx-Temp6.f+CallArea4);
         end else begin
-          WindowsUpdateWindows43(char(2), char(CallArea4+3), char(79), char(CallArea4+3), UserArea33, 32);
+          WindowsUpdateWindows43(char(2), char(CallArea4+3), char(79), char(CallArea4+3), SetuArea17, 32);
         end;
       end;
     end;
@@ -257,7 +257,7 @@ var
       CostEditUpdateCostEdit18;
     end else if Idx>1 then begin
       CostEditUpdateCostEdit17(Temp6.f, Idx);
-      DispatchWindows(2, 2, 4, 79, ord(ScreenRows)-3, 1, ord(UserArea32));
+      DispatchWindows(2, 2, 4, 79, ord(ScreenRows)-3, 1, ord(UserArea28));
       dec(Idx);
       CostEditUpdateCostEdit17(Temp6.f, Idx);
       CostEditUpdateCostEdit18;
@@ -276,7 +276,7 @@ var
         CostEditUpdateCostEdit18;
       end else begin
         CostEditUpdateCostEdit17(Temp6.f, Idx);
-        DispatchWindows(1, 2, 4, 79, ord(ScreenRows)-3, 1, ord(UserArea32));
+        DispatchWindows(1, 2, 4, 79, ord(ScreenRows)-3, 1, ord(UserArea28));
         inc(Idx);
         CostEditUpdateCostEdit17(Temp6.f, Idx);
         CostEditUpdateCostEdit18;
@@ -289,20 +289,20 @@ begin
   if maxavail<67296 then begin                                        { Check the largest free heap block. }
     TermKeysUpdateTermKeys19('Need more memory', 1);
   end else begin
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea31, UserArea32, 0, 0, HostArea11, '');
-    DrawWindows(1, 1, 80, ord(ScreenRows)-1-1, UserArea31, 3, 1);
-    UserArea95 := HostArea11;
-    WriteAt(65, 1, ModeArea3+' Cost editor '+ModeArea2);
-    PutCellAttr(65, 1, UserArea31);
-    PutCellAttr(79, 1, UserArea31);
-    WriteColourAt(1, 3, UserArea31, 'Ã'+RepeatChar(ord(ProtArea), 78)+'´');
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea26, UserArea28, 0, 0, UserArea27, '');
+    DrawWindows(1, 1, 80, ord(ScreenRows)-1-1, UserArea26, 3, 1);
+    UserArea76 := UserArea27;
+    WriteAt(65, 1, HostArea4+' Cost editor '+HostArea3);
+    PutCellAttr(65, 1, UserArea26);
+    PutCellAttr(79, 1, UserArea26);
+    WriteColourAt(1, 3, UserArea26, 'Ã'+RepeatChar(ord(UserArea10), 78)+'´');
     { Display the text with its screen attribute. }
-    WriteColourAt(66, ord(ScreenRows)-1-1, UserArea31, ModeArea3+'           '+ModeArea2);
-    ColourRect(67, ord(ScreenRows)-1-1, 77, ord(ScreenRows)-1-1, ord(HostArea11));
+    WriteColourAt(66, ord(ScreenRows)-1-1, UserArea26, HostArea4+'           '+HostArea3);
+    ColourRect(67, ord(ScreenRows)-1-1, 77, ord(ScreenRows)-1-1, ord(UserArea27));
     PbFiArea2 := 'Units/minute or Period-seconds';
-    WriteColourAt(3, 2, UserArea32, 'Phone #   Days:MTWTFSS  Hours        '+PbFiArea2);
-    PbFiArea2 := '^'+ZeroPad(word(ord(UserArea32)), 3);
-    ImpoArea3 := '^'+ZeroPad(word(ord(ModeArea39)), 3);
+    WriteColourAt(3, 2, UserArea28, 'Phone #   Days:MTWTFSS  Hours        '+PbFiArea2);
+    PbFiArea2 := '^'+ZeroPad(word(ord(UserArea28)), 3);
+    ImpoArea3 := '^'+ZeroPad(word(ord(ModeArea37)), 3);
     WindowsCopyText(2, ord(ScreenRows)-1, ImpoArea3+'Enter'+PbFiArea2+'=Edit Days:'+ImpoArea3+'1234567'+PbFiArea2+' '+
   ImpoArea3+'D'+PbFiArea2+
     '=DT '+ImpoArea3+'A'+PbFiArea2+'=Add '+ImpoArea3+'K'+PbFiArea2+'=Keyword '+ImpoArea3+'C'+PbFiArea2+'=Comment '+
@@ -398,10 +398,10 @@ begin
             end;
             75: begin
               if Num5<800 then begin
-                SetuArea12 := DialogsGetDialogs27('Select keyword', DialerGetConnect(1), DialerGetConnect(2),
+                UserArea12 := DialogsGetDialogs27('Select keyword', DialerGetConnect(1), DialerGetConnect(2),
   DialerGetConnect(3), DialerGetConnect(4), DialerGetConnect(5),
     DialerGetConnect(6), DialerGetConnect(7), DialerGetConnect(8), DialerGetConnect(9), DialerGetConnect(10), 0, 1);
-                if SetuArea12>0 then begin
+                if UserArea12>0 then begin
                   CallArea4 := 2;
                   if Num5=Idx then begin
                     CallArea4 := ShowDialogs('New keyword', 'Add at bottom', 'Insert', 0, 1);
@@ -416,39 +416,39 @@ begin
                   end;
                   if CallArea4>0 then begin
                     Value3 := 0;
-                    PItems(Addr)^[CallArea4].a := PadRight(DialerGetConnect(SetuArea12Value), 13)+' ';
-                    case SetuArea12 of
+                    PItems(Addr)^[CallArea4].a := PadRight(DialerGetConnect(ord(UserArea12Ch)), 13)+' ';
+                    case UserArea12 of
                       1: begin
                         PbFiArea2Ch := chr(0);
                         TermKeysGetTermKeys30(PbFiArea2, 'Information text', 50, SetuArea);
                         PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+PbFiArea2;
                       end;
                       2: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(HostArea38);
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(UserArea56);
                       end;
                       3: begin
                         PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(PbSeArea376);
                       end;
                       4: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(HostArea39);
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(UserArea57);
                       end;
                       5: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(DialArea49);
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(DialArea46);
                       end;
                       6: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(word(HostArea40));
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(word(UserArea58));
                       end;
                       7: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(HostArea41);
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(UserArea59);
                       end;
                       8: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+UpdateApmiApmo4(OnOff(HostArea42));
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+UpdateApmiApmo4(OnOff(UserArea60));
                       end;
                       9: begin
                         PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(PbSeArea377);
                       end;
                       10: begin
-                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(word(HostArea43));
+                        PItems(Addr)^[CallArea4].a := PItems(Addr)^[CallArea4].a+LongStr(word(UserArea61));
                       end;
                     end;
                     inc(Num5);
@@ -471,14 +471,14 @@ begin
                   CallArea4 := Num5;
                 end;
                 if CallArea4>1 then begin
-                  SetuArea12 := CallArea4;
-                  dec(SetuArea12);
-                  while (SetuArea12>0) and ((PItems3(Addr)^[SetuArea12].a=0) or (PFields9(Addr)^.f[SetuArea12].a in [37,
+                  UserArea12 := CallArea4;
+                  dec(UserArea12);
+                  while (UserArea12>0) and ((PItems3(Addr)^[UserArea12].a=0) or (PFields9(Addr)^.f[UserArea12].a in [37,
   59, 64])) do begin
-                    dec(SetuArea12);
+                    dec(UserArea12);
                   end;
-                  if SetuArea12>0 then begin
-                    CostEditUpdateCostEdit14(PItems(Addr)^[SetuArea12].a, Temp2);
+                  if UserArea12>0 then begin
+                    CostEditUpdateCostEdit14(PItems(Addr)^[UserArea12].a, Temp2);
                     Temp4 := Temp2;
                     Temp3 := Temp;
                     Num4 := Num2;
@@ -555,10 +555,10 @@ begin
                 if copy(Temp3, 1, 3)<>'DT:' then begin                { Extract the required part of the string. }
                   Temp3 := 'DT:';
                 end;
-                WinPArea8 := 0;
-                UserArea6 := 1;
+                WinPArea11 := 0;
+                SetuArea8 := 1;
                 GetTermEng3(17, Temp6.f+3, 7, Temp3);
-                UserArea6 := 0;
+                SetuArea8 := 0;
                 Temp3 := ReplaceChars(PadRight(Temp3, 7), [32], 46);
                 CostEditUpdateCostEdit15(PItems(Addr)^[Idx].a);
                 CostEditUpdateCostEdit17(Temp6.f, Idx);
@@ -570,33 +570,33 @@ begin
               CostEditUpdateCostEdit17(Temp6.f, Idx);
               if (PItems3(Addr)^[Idx].a<>0) and not (PFields9(Addr)^.f[Idx].a in [37, 59, 64]) then begin
                 CostEditUpdateCostEdit14(PItems(Addr)^[Idx].a, Temp4);
-                SetuArea12 := GetTermEng3(3, Temp6.f+3, 13, Temp4);
+                UserArea12 := GetTermEng3(3, Temp6.f+3, 13, Temp4);
                 Temp4 := ReplaceChars(Temp4, [32], 95);
                 if Value4=0 then begin
                   Temp4 := '_';
                 end;
-                if SetuArea12<>27 then begin
+                if UserArea12<>27 then begin
                   PbFiArea2 := ZeroPad(Num4 div 60, 2)+':'+ZeroPad(Num4 mod 60, 2);
-                  SetuArea12 := WinPickGetWinPick22(26, Temp6.f+3, UserArea33, char(SetuArea20), 5, PbFiArea2, WinPArea+
+                  UserArea12 := WinPickGetWinPick22(26, Temp6.f+3, SetuArea17, char(SetuArea18), 5, PbFiArea2, WinPArea+
   [58]);
                   PbFiArea2 := TrimChars(PbFiArea2, [58]);
                   { Extract the required part of the string. }
                   Num4 := LeadingNumber(copy(PbFiArea2, 1, 2))*60+LeadingNumber(copy(PbFiArea2, 3, 2));
                 end;
-                if SetuArea12<>27 then begin
+                if UserArea12<>27 then begin
                   PbFiArea2 := ZeroPad(Num3 div 60, 2)+':'+ZeroPad(Num3 mod 60, 2);
-                  SetuArea12 := WinPickGetWinPick22(32, Temp6.f+3, UserArea33, char(SetuArea20), 5, PbFiArea2, WinPArea+
+                  UserArea12 := WinPickGetWinPick22(32, Temp6.f+3, SetuArea17, char(SetuArea18), 5, PbFiArea2, WinPArea+
   [58]);
                   PbFiArea2 := TrimChars(PbFiArea2, [58]);
                   Num3 := LeadingNumber(copy(PbFiArea2, 1, 2))*60+LeadingNumber(copy(PbFiArea2, 3, 2));
                 end;
                 if not PFields7(Addr)^.f[Idx].a then begin
-                  if SetuArea12<>27 then begin
-                    SetuArea12 := DrawWinPick7(50, Temp6.f+3, ord(UserArea33), SetuArea20, 10, pointer(999999999),
+                  if UserArea12<>27 then begin
+                    UserArea12 := DrawWinPick7(50, Temp6.f+3, ord(SetuArea17), SetuArea18, 10, pointer(999999999),
   Total2);
                   end;
                 end else begin
-                  SetuArea12 := DrawWinPick6(50, Temp6.f+3, ord(UserArea33), SetuArea20, 10, pointer(999999999), Total2);
+                  UserArea12 := DrawWinPick6(50, Temp6.f+3, ord(SetuArea17), SetuArea18, 10, pointer(999999999), Total2);
                 end;
                 CostEditUpdateCostEdit15(PItems(Addr)^[Idx].a);
               end else if PFields9(Addr)^.f[Idx].a=64 then begin
@@ -606,9 +606,9 @@ begin
   4)) or (ImpoArea3=DialerGetConnect(
     5)))) then begin
                   CallArea5 := LeadingNumber(PbFiArea2);
-                  SetuArea12 := DrawWinPick7(17, Temp6.f+3, ord(UserArea33), SetuArea20, 10, pointer(999999999),
+                  UserArea12 := DrawWinPick7(17, Temp6.f+3, ord(SetuArea17), SetuArea18, 10, pointer(999999999),
   CallArea5);
-                  if SetuArea12=13 then begin
+                  if UserArea12=13 then begin
                     PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+LongStr(CallArea5);
                   end;
                 end else if ImpoArea3=DialerGetConnect(8) then begin
@@ -619,25 +619,25 @@ begin
                   end;
                   PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+PbFiArea2;
                 end else if (ImpoArea3=DialerGetConnect(6)) or (ImpoArea3=DialerGetConnect(10)) then begin
-                  FileArea14 := char(LeadingNumber(PbFiArea2));
-                  SetuArea12 := DrawWinPick3(17, Temp6.f+3, ord(UserArea33), SetuArea20, 3, 255, FileArea14);
-                  if SetuArea12=13 then begin
-                    PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+LongStr(word(ord(FileArea14)));
+                  FileArea19 := char(LeadingNumber(PbFiArea2));
+                  UserArea12 := DrawWinPick3(17, Temp6.f+3, ord(SetuArea17), SetuArea18, 3, 255, FileArea19);
+                  if UserArea12=13 then begin
+                    PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+LongStr(word(ord(FileArea19)));
                   end;
                 end else if (ImpoArea3=DialerGetConnect(7)) or (ImpoArea3=DialerGetConnect(9)) then begin
                   IemsArea2 := LeadingNumber(PbFiArea2);
-                  SetuArea12 := DrawWinPick4(17, Temp6.f+3, ord(UserArea33), SetuArea20, 5, 65535, IemsArea2);
-                  if SetuArea12=13 then begin
+                  UserArea12 := DrawWinPick4(17, Temp6.f+3, ord(SetuArea17), SetuArea18, 5, 65535, IemsArea2);
+                  if UserArea12=13 then begin
                     PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+LongStr(IemsArea2);
                   end;
                 end else begin
-                  SetuArea12 := GetTermEng3(17, Temp6.f+3, 50, PbFiArea2);
-                  if SetuArea12=13 then begin
+                  UserArea12 := GetTermEng3(17, Temp6.f+3, 50, PbFiArea2);
+                  if UserArea12=13 then begin
                     PItems(Addr)^[Idx].a := PadRight(ImpoArea3, 13)+' '+PbFiArea2;
                   end;
                 end;
               end else begin
-                SetuArea12 := GetTermEng3(2, Temp6.f+3, 76, PItems(Addr)^[Idx].a);
+                UserArea12 := GetTermEng3(2, Temp6.f+3, 76, PItems(Addr)^[Idx].a);
                 if (PItems3(Addr)^[Idx].a<>0) and not (PFields9(Addr)^.f[Idx].a in [37, 64]) then begin
                   PItems(Addr)^[Idx].a := '%'+PItems(Addr)^[Idx].a;
                 end;

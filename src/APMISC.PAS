@@ -9,9 +9,9 @@ function UpdateCrc(Arg2: byte; Arg: word): word;
 function UpdateCrcKermit(Arg2: byte; Arg: word): word;
 function CheckRange(Arg3: word; Arg2: word; Arg: word): boolean;
 function PortStatus: word;
-procedure UpdateApMisc(Arg: word);
+procedure ApMiscUpdateApMisc(Arg: word);
 function ApMiscGetApMisc3: char;
-procedure UpdateApMisc2;
+procedure ApMiscUpdateApMisc2;
 implementation
 
 function RunApMisc(Arg: word): string;
@@ -464,7 +464,7 @@ end;
 function UpdateCrc(Arg2: byte; Arg: word): word;
 
 begin
-  UpdateCrc := CnstArea116View[Arg shr 8 and 255] xor Arg shl 8 xor Arg2;
+  UpdateCrc := CnstArea118View[Arg shr 8 and 255] xor Arg shl 8 xor Arg2;
 end;
 
 
@@ -506,7 +506,7 @@ begin
 end;
 
 
-procedure UpdateApMisc(Arg: word);
+procedure ApMiscUpdateApMisc(Arg: word);
 
 begin
   PortResult := Arg;
@@ -516,11 +516,11 @@ end;
 function ApMiscGetApMisc3: char;
 
 begin
-  ApMiscGetApMisc3 := char(DgroArea202);
+  ApMiscGetApMisc3 := char(DgroArea335);
 end;
 
 
-procedure UpdateApMisc2;
+procedure ApMiscUpdateApMisc2;
 
 begin
   MiscArea := ofs(Crc32Table);

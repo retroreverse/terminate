@@ -10,10 +10,10 @@ type
   TStr62 = string[62];
 var CentreCol: byte;
 var ScreenCols: char;
-var OpCrArea12: boolean;
+var OpCrArea13: boolean;
 var VideoSeg: word;
 var ErrTArea: boolean;
-var UserArea95: char;
+var UserArea76: char;
 procedure WaitRetrace;
 procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byte);
 function RepeatChar(Code: byte; Width: byte): string;

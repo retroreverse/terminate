@@ -14,10 +14,10 @@ type
   TItems2 = array[0..1] of string[3];
 var StopTimes: TItems;
 var StartTimes: TItems;
-var MenuArea3: TStr1;
+var MenuArea2: TStr1;
 var MenuArea: boolean;
-var MenuArea2: byte;
-var NodeArea6: TStr1;
+var FidoArea14: byte;
+var NodeArea7: TStr1;
 var MonthAbbrevView: TItems2;
 procedure GetTime(var Arg; var Arg2; var Arg3; var Arg4);
 function ZeroPad(Number: longint; Width: byte): string;

@@ -19,7 +19,7 @@ procedure DrawFaxDial(Arg4: string);
 
 begin
   { Display the text with its screen attribute. }
-  WriteColourAt(13, 23, UserArea33, PadRight(copy(Arg4, 1, 60), 60));
+  WriteColourAt(13, 23, SetuArea17, PadRight(copy(Arg4, 1, 60), 60));
   UpdateOpCrt5(13, 23);
 end;
 
@@ -49,14 +49,14 @@ end;
 procedure DrawFaxDial2;
 
 begin
-  UserArea95 := UserArea33;
-  WriteAt(16, 1, DeviDialGetError(ord(ExtPArea27)));
-  WriteAt(16, 3, GetFaxDial(FaxRArea20));
-  WriteAt(16, 6, FaxRArea21);
-  if FaxRArea7<>nil then begin
-    WriteAt(16, 2, copy(PFields(FaxRArea7)^.f, 1, 39));
-    WriteAt(16, 4, copy(PFields2(FaxRArea7)^.f, 1, 39));
-    WriteAt(16, 5, copy(PFields3(FaxRArea7)^.f, 1, 39));
+  UserArea76 := SetuArea17;
+  WriteAt(16, 1, DeviDialGetError(ord(ExtPArea30)));
+  WriteAt(16, 3, GetFaxDial(FaxRArea21));
+  WriteAt(16, 6, FaxRArea22);
+  if FaxRArea8<>nil then begin
+    WriteAt(16, 2, copy(PFields(FaxRArea8)^.f, 1, 39));
+    WriteAt(16, 4, copy(PFields2(FaxRArea8)^.f, 1, 39));
+    WriteAt(16, 5, copy(PFields3(FaxRArea8)^.f, 1, 39));
   end;
 end;
 
@@ -73,18 +73,18 @@ begin
     Value := ' Fax receive ';
   end;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea31, UserArea32, 3, 0, HostArea11, Value);
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, UserArea27, Value);
   RunWindows4;
-  UserArea95 := UserArea31;
+  UserArea76 := UserArea26;
   WriteAt(0, 7, '√'+RepeatChar(196, 78)+'¥');
   WriteAt(0, 14, '√'+RepeatChar(196, 78)+'¥');
   WriteAt(0, 18, '√'+RepeatChar(196, 78)+'¥');
   WriteAt(0, 22, '√'+RepeatChar(196, 78)+'¥');
   ProcessWindows(14, 1, 14, 6, 179);
-  WriteAt(14, 0, UserArea8);
+  WriteAt(14, 0, ModeArea2);
   WriteAt(14, 7, '¡');
   ProcessWindows(56, 1, 56, 6, 179);
-  WriteAt(56, 0, UserArea8);
+  WriteAt(56, 0, ModeArea2);
   WriteAt(56, 7, '¡');
   ProcessWindows(19, 8, 19, 13, 179);
   WriteAt(19, 7, '¬');
@@ -103,8 +103,8 @@ begin
   WriteAt(11, 18, '≈');
   ProcessWindows(11, 19, 11, 23, 179);
   WriteAt(11, 22, '≈');
-  WriteAt(11, 24, UserArea9);
-  UserArea95 := UserArea32;
+  WriteAt(11, 24, ModeArea3);
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Device');
   WriteAt(2, 2, 'Chip');
   WriteAt(2, 3, 'Class');
@@ -126,7 +126,7 @@ begin
   WriteAt(50, 10, 'CPS rate');
   WriteAt(50, 11, 'Online');
   if Arg4<>0 then begin
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     WriteAt(58, 5, '∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞');
     WriteAt(58, 6, '0%      50%     100%');
     WriteAt(50, 12, 'Progress');
@@ -143,7 +143,7 @@ begin
     WriteAt(56, 15, 'To print');
     WriteAt(56, 16, 'Printing');
     WriteAt(56, 17, 'Page     of');
-    WindowsCopyText(13, 21, '^'+LongStr(word(ord(ModeArea39)))+'T^'+LongStr(word(ord(UserArea32)))+'oggle printing');
+    WindowsCopyText(13, 21, '^'+LongStr(word(ord(ModeArea37)))+'T^'+LongStr(word(ord(UserArea28)))+'oggle printing');
   end;
   WriteAt(2, 23, 'Status');
 end;
@@ -166,7 +166,7 @@ begin
       FaxDialGetFaxDial3 := 1;
     end;
   end;
-  if (FaxPArea6>0) and (word(FaxPArea6)<ElapsedSecs(8)) then begin
+  if (FaxRArea23>0) and (word(FaxRArea23)<ElapsedSecs(8)) then begin
     FaxDialGetFaxDial3 := 1;
     TermKeysUpdateTermKeys19('Forced timeout, aborting', 1);
     LastKey := 61442;
@@ -190,9 +190,9 @@ var
 
 begin
   if PortStatus=0 then begin
-    if FaxDArea2+PFields4(PPointer(Arg3)^)^.f<>FaxRArea8 then begin
+    if FaxDArea2+PFields4(PPointer(Arg3)^)^.f<>FaxRArea9 then begin
       StartClock(8);                                                  { Mark the start of the interval. }
-      FaxRArea8 := FaxDArea2+PFields4(PPointer(Arg3)^)^.f;
+      FaxRArea9 := FaxDArea2+PFields4(PPointer(Arg3)^)^.f;
     end;
     Num3 := FaxDataGetFaxData15(Arg3);
     if Num3<>FaxDArea4 then begin
@@ -226,25 +226,25 @@ begin
         end;
         2: begin
           { Display the text with its screen attribute. }
-          WriteColourAt(21, 13, UserArea33, PadRight(ApmiApmoGetApmiApmo6(GetFaxData4(Arg3)), 12));
-          DrawFaxDial('Dialing/waiting for connection: '+PFields6(PFields5(FaxRArea6)^.f)^.f+FaxRArea36);
+          WriteColourAt(21, 13, SetuArea17, PadRight(ApmiApmoGetApmiApmo6(GetFaxData4(Arg3)), 12));
+          DrawFaxDial('Dialing/waiting for connection: '+PFields6(PFields5(FaxRArea7)^.f)^.f+FaxRArea38);
         end;
         41: begin
           DrawFaxDial('Got called-station ID');
-          WriteColourAt(21, 9, UserArea33, PadRight(copy(TrimLeft(GetFaxClass3(Arg3)), 1, 26), 26));
+          WriteColourAt(21, 9, SetuArea17, PadRight(copy(TrimLeft(GetFaxClass3(Arg3)), 1, 26), 26));
           RunTermEng3('Station ID: '+TrimLeft(GetFaxClass3(Arg3)));
           StartClock(1);
           StartClock(6);
         end;
         40: begin
           SetFaxClass6(Arg3, Total3, Value2, Value);
-          WriteColourAt(21, 8, UserArea33, LongStr(Total3)+'  ');     { Display the text with its screen attribute. }
+          WriteColourAt(21, 8, SetuArea17, LongStr(Total3)+'  ');     { Display the text with its screen attribute. }
           WriteAt(21, 10, OnOff(boolean(Value)));
           WriteAt(21, 11, OnOff(boolean(Value2)));
         end;
         4: begin
           EngArea20 := 1;
-          if FaxRArea20=5 then begin
+          if FaxRArea21=5 then begin
             SetFaxQueue2(Arg3, Num, Num2, Total2, Temp2);
           end else begin
             SetFaxClass5(Arg3, Num, Num2, Total2, Temp2);
@@ -253,10 +253,10 @@ begin
             WriteAt(69, 10, NumberField(Total2 div ElapsedSecs(6), 9));
           end;
           if Num2=0 then begin
-            WriteColourAt(69, 8, UserArea33, 'Coverpage');            { Display the text with its screen attribute. }
+            WriteColourAt(69, 8, SetuArea17, 'Coverpage');            { Display the text with its screen attribute. }
           end else begin
             Total2 := FaxDArea2+PFields4(PPointer(Arg3)^)^.f;
-            WriteColourAt(69, 8, UserArea33, NumberField(Num2, 9));
+            WriteColourAt(69, 8, SetuArea17, NumberField(Num2, 9));
             if pointer(FaxDArea)<>nil then begin
               Total := trunc(Total2*1.0/FaxDArea*100.0);
             end else begin
@@ -279,7 +279,7 @@ begin
           WriteAt(70, 13, StrUtilDeleteText4(TermEngGetTermEng10(pointer(ElapsedSecs(1)))));
         end;
         5: begin
-          if FaxRArea20=5 then begin
+          if FaxRArea21=5 then begin
             SetFaxQueue2(Arg3, Num, Num2, Total2, Temp2);
           end else begin
             SetFaxClass5(Arg3, Num, Num2, Total2, Temp2);
@@ -351,16 +351,16 @@ var
 
     begin
       StartClock(8);                                                  { Mark the start of the interval. }
-      if FaxDArea5<>0 then begin
+      if FaxDArea8<>0 then begin
         StartClock(6);
         repeat
-          WriteColourAt(74, 23, ModeArea39, NumberField(FaxDArea5-ElapsedSecs(6), 3));
+          WriteColourAt(74, 23, ModeArea37, NumberField(FaxDArea8-ElapsedSecs(6), 3));
           ScanMenuFmt(100);
-        until (FaxDArea5<=ElapsedSecs(6)) or GetScreSave;
+        until (FaxDArea8<=ElapsedSecs(6)) or GetScreSave;
         if GetScreSave then begin
           LastKey := ScreSaveGetScreSave;
           if LastKey=27 then begin
-            UpdateApMisc(2926);
+            ApMiscUpdateApMisc(2926);
           end else begin
             dec(Value4);
           end;
@@ -371,19 +371,19 @@ var
 
 
   begin
-    FaxRArea8 := -1;
+    FaxRArea9 := -1;
     StartClock(8);
     Value4 := 0;
     if ArgView<>0 then begin
-      Temp5 := FaxCArea32+Arg5;
+      Temp5 := FaxCArea28+Arg5;
     end else begin
       Value10 := 0;
     end;
-    if (SetuArea10=139) and (StarArea11=0) then begin
-      Temp5 := FaxCArea32+GetStrUtil14('2ú∂>çt#Î©ΩH¥', 21298, -1161939267);
+    if (SetuArea10=139) and (StarArea12=0) then begin
+      Temp5 := FaxCArea28+GetStrUtil14('2ú∂>çt#Î©ΩH¥', 21298, -1161939267);
       assign(Temp8, Temp5);                                           { Associate the file with its DOS name. }
       SetFAttr(Temp6, 32);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       rewrite(Temp8);
       if ioresult=0 then begin
         {$I+}writeln(Temp8); {$I-}
@@ -414,21 +414,21 @@ var
         {$I+}close(Temp8); {$I-}
       end;
     end;
-    FaxDataSetStatus2(FaxRArea6, Arg7, Arg13, Temp5);
-    if FaxRArea20=5 then begin
-      PollFaxQueue(longint(FaxRArea6));
+    FaxDataSetStatus2(FaxRArea7, Arg7, Arg13, Temp5);
+    if FaxRArea21=5 then begin
+      PollFaxQueue(longint(FaxRArea7));
     end else begin
       repeat
         inc(Value4);
-        FaxClassSetStatus8(FaxRArea6);
+        FaxClassSetStatus8(FaxRArea7);
         repeat
-          Value5 := RunFaxClass10(FaxRArea6);
+          Value5 := RunFaxClass10(FaxRArea7);
         until Value5=3;
         if PortStatus=9802 then begin
           if Value4<Arg4 then begin
             DrawFaxDial('Busy, waiting to redial ESC=abort, SPACE=dial');
             FaxDialWriteAbort;
-            WriteColourAt(74, 23, UserArea32, '   ');                 { Display the text with its screen attribute. }
+            WriteColourAt(74, 23, UserArea28, '   ');                 { Display the text with its screen attribute. }
           end else begin
             Value4 := 255;
           end;
@@ -441,20 +441,20 @@ var
   procedure ReportFaxDialStatus;
 
   begin
-    FaxQueueSetStatus(FaxRArea6, FaxRArea21);
+    FaxQueueSetStatus(FaxRArea7, FaxRArea22);
     if PortStatus<>0 then begin
       TermKeysUpdateTermKeys19('Could not initialize CAS fax record, status = '+LongStr(PortStatus), 1);
     end else begin
-      SetFaxQueue(FaxRArea6, @FaxDialGetFaxDial3);
-      SetFaxData2(FaxRArea6, @DrawFaxDialPage);
-      SetFaxData7(FaxRArea6, @FaxDialCheckStatus);
-      SetFaxData5(FaxRArea6, Arg9);
-      SetFaxData4(FaxRArea6, Arg11);
+      SetFaxQueue(FaxRArea7, @FaxDialGetFaxDial3);
+      SetFaxData2(FaxRArea7, @DrawFaxDialPage);
+      SetFaxData7(FaxRArea7, @FaxDialCheckStatus);
+      SetFaxData5(FaxRArea7, Arg9);
+      SetFaxData4(FaxRArea7, Arg11);
       FaxDialUpdateFaxDial4;
       if PortStatus=0 then begin
         RunFaxDial2 := 0;
       end;
-      FreeFaxQueue(FaxRArea6);
+      FreeFaxQueue(FaxRArea7);
     end;
   end;
 
@@ -467,42 +467,42 @@ var
     Value13: byte absolute Temp9;
 
   begin
-    FaxClassSetStatus7(FaxRArea6, FaxRArea21, longint(EngArea8));
-    if FaxRArea6=nil then begin
+    FaxClassSetStatus7(FaxRArea7, FaxRArea22, longint(EngArea8));
+    if FaxRArea7=nil then begin
       TermKeysUpdateTermKeys19('Could not start fax, status = '+LongStr(PortStatus), 1);
       Num4 := 6;
     end else begin
-      FaxCArea11 := FaxCArea32+PbSeArea402;
+      FaxCArea12 := FaxCArea28+PbSeArea401;
       SetApCom6(EngArea8, @FaxDialGetFaxDial3);
       SetApCom3(EngArea8, @RunFaxDialError);
-      SetFaxData2(FaxRArea6, @DrawFaxDialPage);
+      SetFaxData2(FaxRArea7, @DrawFaxDialPage);
       Temp9 := FaxVArea10;
       CallArea4 := pos('$V', Temp9);                                  { Locate the text in the string. }
       if (Value13<76) and (CallArea4<>0) then begin
         delete(Temp9, CallArea4, 2);
-        insert(KeysArea5, Temp9, CallArea4);
+        insert(FidoArea15, Temp9, CallArea4);
       end;
-      SetFaxClass8(FaxRArea6, Temp9);
-      SetFaxData3(FaxRArea6, Arg2);
-      SetFaxData5(FaxRArea6, FaxRArea34);
-      SetFaxData4(FaxRArea6, FaxRArea35);
-      SetFaxClass(FaxRArea6, '');
-      SetFaxClass9(FaxRArea6, Arg14);
-      SetFaxData7(FaxRArea6, @FaxDialCheckStatus);
-      FaxDataUpdateFaxData26(FaxRArea6, 1);
-      FaxDataUpdateFaxData26(FaxRArea6, 4);
+      SetFaxClass8(FaxRArea7, Temp9);
+      SetFaxData3(FaxRArea7, Arg2);
+      SetFaxData5(FaxRArea7, FaxRArea36);
+      SetFaxData4(FaxRArea7, FaxRArea37);
+      SetFaxClass(FaxRArea7, '');
+      SetFaxClass9(FaxRArea7, Arg14);
+      SetFaxData7(FaxRArea7, @FaxDialCheckStatus);
+      FaxDataUpdateFaxData26(FaxRArea7, 1);
+      FaxDataUpdateFaxData26(FaxRArea7, 4);
       TermEngWriteWrite10(FaxVArea7, 0);
       WaitTicks(100);
       FlushInBuffer(longint(EngArea8));
-      FaxRArea20 := FaxVArea4;
-      if PByte(FaxRArea7)^=0 then begin
+      FaxRArea21 := FaxVArea4;
+      if PByte(FaxRArea8)^=0 then begin
         DrawFaxDial('Retrieving modem information...');
-        if FaxClassCopyText2(FaxRArea6, PFields7(FaxRArea7)^.f, PFields8(FaxRArea7)^.f, PFields9(FaxRArea7)^.f, PFields10(
-  FaxRArea7)^.f, 1) then begin
-          PByte(FaxRArea7)^ := 1;
-          FaxClassGetFaxClass22(FaxRArea6, PFields11(FaxRArea7)^.f, PFields12(FaxRArea7)^.f, PFields13(FaxRArea7)^.f, 0);
+        if FaxClassCopyText2(FaxRArea7, PFields7(FaxRArea8)^.f, PFields8(FaxRArea8)^.f, PFields9(FaxRArea8)^.f, PFields10(
+  FaxRArea8)^.f, 1) then begin
+          PByte(FaxRArea8)^ := 1;
+          FaxClassGetFaxClass22(FaxRArea7, PFields11(FaxRArea8)^.f, PFields12(FaxRArea8)^.f, PFields13(FaxRArea8)^.f, 0);
         end else begin
-          FreeFaxClass2(FaxRArea6);
+          FreeFaxClass2(FaxRArea7);
           if PortResult<>2926 then begin
             TermKeysUpdateTermKeys19('Not a faxmodem', 1);
           end;
@@ -510,19 +510,19 @@ var
           exit;
         end;
       end;
-      if PFields7(FaxRArea7)^.f<>50 then begin
-        FaxRArea20 := 2;
+      if PFields7(FaxRArea8)^.f<>50 then begin
+        FaxRArea21 := 2;
       end;
-      FaxRArea20 := GetFaxClass(FaxRArea6, FaxVArea4);
+      FaxRArea21 := GetFaxClass(FaxRArea7, FaxVArea4);
       DrawFaxDial2;
       WriteAt(13, 15, copy(FaxVArea18, 1, 40));
-      if FaxRArea20=3 then begin
+      if FaxRArea21=3 then begin
         DrawFaxDial('Testing modem features...');
-        DispatchFaxClass(FaxRArea6, Total5, Value12);
+        DispatchFaxClass(FaxRArea7, Total5, Value12);
         DrawFaxDial('Max bits/second: '+LongStr(Total5)+'  Error checking: '+OnOff(Value12=49));
-        FaxClassUpdateFaxClass59(FaxRArea6, FaxVArea5, Value12);
+        FaxClassUpdateFaxClass59(FaxRArea7, FaxVArea5, Value12);
       end;
-      FaxClassUpdateFaxClass59(FaxRArea6, FaxVArea5, FaxVArea8);
+      FaxClassUpdateFaxClass59(FaxRArea7, FaxVArea5, FaxVArea8);
       FaxDialUpdateFaxDial4;
       case PortStatus of
         0: begin
@@ -536,7 +536,7 @@ var
         end;
         9807: begin
           DrawFaxDial('Error during session');
-          DrawFaxDial('Hangup result was '+LongStr(FaxClassGetFaxClass27(FaxRArea6)));
+          DrawFaxDial('Hangup result was '+LongStr(FaxClassGetFaxClass27(FaxRArea7)));
           Num4 := 6;
         end;
       else
@@ -545,7 +545,7 @@ var
       case PortStatus of
         0: begin
           Num4 := 0;
-          FaxCArea31 := ElapsedSecs(1);
+          FaxCArea27 := ElapsedSecs(1);
         end;
         2923: begin
           Num4 := 1;
@@ -569,26 +569,26 @@ var
       else
         Num4 := 6;
       end;
-      FreeFaxClass2(FaxRArea6);
+      FreeFaxClass2(FaxRArea7);
     end;
   end;
 
 
 begin
-  DgroArea31 := Secs2Tics(FaxVArea15);
+  DgroArea74 := Secs2Tics(FaxVArea15);
   FaxDArea2 := 0;
   FaxDArea := FaxTablSetReset(Arg13);
   if EngArea24=#1 then begin
     RunTermEng7;
     Num5 := EngArea25;
-    Num6 := FidoArea10;
+    Num6 := FidoArea22;
     EngArea25Count := 536872960;
-    Value7 := FaxCArea14;
-    FaxCArea14 := 1;
-    Value8 := FaxCArea15;
-    FaxCArea15 := 0;
-    Value9 := FaxCArea16;
-    FaxCArea16 := 0;
+    Value7 := FaxDArea5;
+    FaxDArea5 := 1;
+    Value8 := FaxDArea6;
+    FaxDArea6 := 0;
+    Value9 := FaxDArea7;
+    FaxDArea7 := 0;
     ReportTermEngAddress(1);
   end;
   if ModeArea6>19200 then begin
@@ -600,30 +600,30 @@ begin
   end else begin
     ShowFaxDialPage(1);
     RunTermEng3('Fax started ');
-    FaxRArea36 := Arg7;
-    FaxRArea35 := Arg11;
-    WriteColourAt(13, 19, UserArea33, Arg9);                          { Display the text with its screen attribute. }
+    FaxRArea38 := Arg7;
+    FaxRArea37 := Arg11;
+    WriteColourAt(13, 19, SetuArea17, Arg9);                          { Display the text with its screen attribute. }
     WriteAt(13, 20, Arg11);
     WriteAt(45, 20, Arg7);
     WriteAt(13, 21, Arg2);
-    Value6 := FaxCArea26;
-    FaxCArea26 := 0;
-    DialerReadDateFile(Arg7, HostArea34);
-    FaxCArea26 := Value6;
+    Value6 := FaxCArea22;
+    FaxCArea22 := 0;
+    DialerReadDateFile(Arg7, UserArea52);
+    FaxCArea22 := Value6;
     StartClock(1);
     StartClock(8);
-    if FaxRArea20=5 then begin
+    if FaxRArea21=5 then begin
       ReportFaxDialStatus;
     end else begin
       DrawFaxDialModem;
     end;
     RunTermEng3('Fax ended');
     ReportDialogsCarrier2(1);
-    if ExtPArea23<>0 then begin
+    if ExtPArea26<>0 then begin
       TermKeysUpdateTransfer(2);
     end;
-    if (Num4=0) and ((FileArea15<>(-1)) and (ElapsedSecs(1)>15)) then begin
-      inc(PFields14(DialArea27View[FileArea15])^.f);
+    if (Num4=0) and ((FileArea20<>(-1)) and (ElapsedSecs(1)>15)) then begin
+      inc(PFields14(FidoArea32View[FileArea20])^.f);
       TermKeysUpdateTime(1, nil);
     end;
     CloseWindow;
@@ -632,10 +632,10 @@ begin
       ChangeBaud(EngArea8, ModeArea6);
       RunTermEng7;
       EngArea25 := Num5;
-      FidoArea10 := Num6;
-      FaxCArea14 := Value7;
-      FaxCArea15 := Value8;
-      FaxCArea16 := Value9;
+      FidoArea22 := Num6;
+      FaxDArea5 := Value7;
+      FaxDArea6 := Value8;
+      FaxDArea7 := Value9;
       ReportTermEngAddress(1);
     end;
   end;

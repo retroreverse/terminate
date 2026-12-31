@@ -6,7 +6,7 @@ uses Imports;
 type
   TObjectView = object
     Fields: record case byte of
-      255: (x: array[0..9] of byte);
+      255: (x: array[0..11] of byte);
       0: (DataView: TFields);
       1: (DataView2: TFields2);
     end;
@@ -14,7 +14,7 @@ type
   end;
   TObjectView2 = object
     Fields: record case byte of
-      255: (x: array[0..9] of byte);
+      255: (x: array[0..11] of byte);
       0: (DataView: TFields);
       1: (DataValue: byte);
       2: (DataView3: TFields3);
@@ -34,7 +34,7 @@ var
 begin
   Fields.DataView.f := Arg8;
   getmem(Fields.DataView2.f, (Arg8+1)*4);                             { Allocate the work area. }
-  for Temp := 0 to Arg8 do begin
+  for Temp := 0 to Arg8+1 do begin
     PItems(Fields.DataView2.f)^[Temp] := 0;
   end;
 end;
@@ -60,6 +60,7 @@ var
   Num2: word;
   Num3: word;
   Num4: word;
+  Value: byte;
 
 begin
   case Arg6 of
@@ -76,7 +77,7 @@ begin
       GetScriVari := LongStr(word(UpdateOpCrt7));
     end;
     60104: begin
-      GetScriVari := LongStr(word(ord(UserArea95)));
+      GetScriVari := LongStr(word(ord(UserArea76)));
     end;
     60105, 60106: begin
       GetScriVari := '0';
@@ -117,6 +118,10 @@ begin
       GetScriVari := LongStr(shortint(WinPickGetWinPick19));
     end;
     60500: begin
+      if EngArea24=#5 then begin
+        if CompArea5(EngArea8)<>0 then begin
+        end;
+      end;
       GetScriVari := LongStr(shortint(GetApCom3(longint(EngArea8))));
     end;
     60501: begin
@@ -143,17 +148,17 @@ begin
     60508: begin
       GetScriVari := '0';
       if EngArea8<>nil then begin
-        if (PFields4(EngArea8)^.f<>0) and (PFields5(EngArea8)^.f>0) then begin
-          GetScriVari := LongStr(PFields5(EngArea8)^.f);
-        end else if (PFields4(EngArea8)^.f=0) and (CompArea4(EngArea8)<>0) then begin
+        if (PFields4(EngArea8)^.f<>0) and (PFields(EngArea8)^.f>0) then begin
+          GetScriVari := LongStr(PFields(EngArea8)^.f);
+        end else if (PFields4(EngArea8)^.f=0) and (CompArea5(EngArea8)<>0) then begin
           GetScriVari := '1';
         end;
       end;
     end;
     60509: begin
-      CompArea3(EngArea8, Letter);
-      move(FaxBlankLine, DgroArea160, 254);                           { Copy the data to the destination. }
-      DgroArea161 := Letter;
+      CompArea4(EngArea8, Letter);
+      move(FaxBlankLine, DgroArea288, 254);                            { Copy the data to the destination. }
+      DgroArea290 := Letter;
       GetScriVari := Letter;
     end;
     60510: begin
@@ -163,21 +168,21 @@ begin
       GetScriVari := LongStr(DosStatus);
     end;
     60700: begin
-      FindNext(FaxCArea19);                                           { Continue the directory search. }
+      FindNext(FaxCArea15);                                           { Continue the directory search. }
       if DosStatus=0 then begin
-        GetScriVari := FaxCArea20;
+        GetScriVari := FaxCArea16;
       end else begin
         GetScriVari := '';
       end;
     end;
     60701: begin
-      GetScriVari := LongStr(ScriArea4);
+      GetScriVari := LongStr(ScriArea5);
     end;
     60702: begin
-      GetScriVari := LongStr(word(ScriArea2));
+      GetScriVari := LongStr(word(ScriArea3));
     end;
     60703: begin
-      GetScriVari := LongStr(ScriArea3);
+      GetScriVari := LongStr(ScriArea4);
     end;
     60800: begin
       GetScriVari := MenuFmtGetMenuFmt6;
@@ -187,20 +192,26 @@ begin
       GetScriVari := ZeroPad(Num, 4)+' '+ZeroPad(Num2, 2)+' '+ZeroPad(Num3, 2)+' '+ZeroPad(Num4, 2);
     end;
     60802: begin
-      GetScriVari := MenuFmtReadTime3;
+      Value := FidoArea14;
+      FidoArea14 := 1;
+      GetScriVari := copy(MenuFmtReadTime3, 1, 8);
+      FidoArea14 := Value;
     end;
     61200: begin
-      GetScriVari := CnstArea32View[ord(IemsArea11)].a;
+      GetScriVari := CnstArea32View[ord(IemsArea13)].a;
     end;
     61201: begin
-      if FileArea15<>(-1) then begin
-        GetScriVari := PFields7(DialArea27View[FileArea15])^.f;
+      if FileArea20<>(-1) then begin
+        GetScriVari := PFields6(FidoArea32View[FileArea20])^.f;
       end else begin
-        GetScriVari := CnstArea74View[ord(IemsArea11)].a;
+        GetScriVari := CnstArea72View[ord(IemsArea13)].a;
       end;
     end;
     61300: begin
       GetScriVari := LongStr(memavail);                               { Check available heap space. }
+    end;
+    61301: begin
+      GetScriVari := LongStr(sptr);
     end;
   else
     GetScriVari := '';
@@ -211,6 +222,7 @@ end;
 function ScriVariGetScriVari(Arg6: word; var Arg3): string;
 
 begin
+  TFields8(Arg3).f := Arg6;
   if Arg6>=59999 then begin
     ScriVariGetScriVari := GetScriVari(Arg6, byte(Arg3));
   end else if (PItems2(TFields2(Arg3).f)^[Arg6]=nil) or (Arg6>TFields(Arg3).f) then begin
@@ -239,10 +251,10 @@ begin
   end else begin
     case Arg5 of
       60104: begin
-        UserArea95 := char(LeadingNumber(Arg6));
+        UserArea76 := char(LeadingNumber(Arg6));
       end;
       60109: begin
-        WinPArea14 := ArgView2.f=49;
+        WinPArea18 := ArgView2.f=49;
       end;
       60201: begin
         LastKey := LeadingNumber(Arg6);                               { Check the keyboard input. }

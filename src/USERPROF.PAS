@@ -15,31 +15,31 @@ function UserProfGetUser(var Arg10): word;
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-32, 3, char(CentreCol+32), char(16), UserArea31, UserArea32, 3, 2, HostArea11,
+  OpenWindow(CentreCol-32, 3, char(CentreCol+32), char(16), UserArea26, UserArea28, 3, 2, UserArea27,
   ' Select user profile to use at login ');
-  WriteColourAt(54, 13, UserArea31, ModeArea3+' E Edit '+ModeArea2);
-  ColourRect(55, 13, 62, 13, ord(HostArea11));
-  UserArea95 := UserArea32;
+  WriteColourAt(54, 13, UserArea26, HostArea4+' E Edit '+HostArea3);
+  ColourRect(55, 13, 62, 13, ord(UserArea27));
+  UserArea76 := UserArea28;
   for CallArea4 := 1 to 12 do begin
     WriteAt(2, ord(CallArea4Ch), 'User '+NumberField(CallArea4, 2));
   end;
-  UserArea95 := UserArea33;
+  UserArea76 := SetuArea17;
   for CallArea4 := 1 to 12 do begin
     WriteAt(13, ord(CallArea4Ch), CnstArea32View[CallArea4].a);
   end;
-  FileArea14 := char(Arg10);
+  FileArea19 := char(Arg10);
   repeat
     ModeArea := 1;
-    ModeArea36 := 2097221;
+    ModeArea35 := 2097221;
     SetHelpTopic('USERSSET.HLP', '');                                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 12, FileArea14, ord(UserArea34), 1, 9, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 12, FileArea19, ord(ModeArea38), 1, 9, 0);
     if LastKey=13 then begin
-      char(Arg10) := FileArea14;
+      char(Arg10) := FileArea19;
     end else if (LastKey=69) or (LastKey=32) then begin
-      LastKey := WinPickGetWinPick22(13, ord(FileArea14), UserArea33, char(SetuArea20), 50, CnstArea32View[ord(
-  FileArea14)].a, SetuArea);
-      CnstArea32View[ord(FileArea14)].a := TrimRight(CnstArea32View[ord(FileArea14)].a);
+      LastKey := WinPickGetWinPick22(13, ord(FileArea19), SetuArea17, char(SetuArea18), 50, CnstArea32View[ord(
+  FileArea19)].a, SetuArea);
+      CnstArea32View[ord(FileArea19)].a := TrimRight(CnstArea32View[ord(FileArea19)].a);
       LastKey := 0;
     end;
   until (LastKey=27) or (LastKey=13);                                 { Check the keyboard input. }
@@ -56,8 +56,8 @@ var
 
 begin
   if PbFiArea3<500 then begin
-    if (FileArea15>0) and (Arg9<=FileArea15) then begin
-      inc(FileArea15);
+    if (FileArea20>0) and (Arg9<=FileArea20) then begin
+      inc(FileArea20);
     end;
     if Arg9>PbFiArea3+1 then begin
       Arg9 := PbFiArea3+1;
@@ -66,12 +66,12 @@ begin
       Arg9 := 1;
     end;
     inc(PbFiArea3);
-    getmem(DialArea27View[PbFiArea3], 249);                           { Allocate the work area. }
-    PWord(DialArea27View[PbFiArea3])^ := 0;
+    getmem(FidoArea32View[PbFiArea3], 249);                           { Allocate the work area. }
+    PWord(FidoArea32View[PbFiArea3])^ := 0;
     for Num := PbFiArea3-1 downto Arg9 do begin
-      PByteArray249(DialArea27View[Num+1])^ := PByteArray249(DialArea27View[Num])^;
+      PByteArray249(FidoArea32View[Num+1])^ := PByteArray249(FidoArea32View[Num])^;
     end;
-    PFields2(DialArea27View[Arg9])^.f := ArgView;
+    PFields2(FidoArea32View[Arg9])^.f := ArgView;
     inc(CallArea15);
   end;
 end;
@@ -83,9 +83,9 @@ var
 
 begin
   for Num2 := Arg10 to PbFiArea3-1 do begin
-    PByteArray249(DialArea27View[Num2])^ := PByteArray249(DialArea27View[Num2+1])^;
+    PByteArray249(FidoArea32View[Num2])^ := PByteArray249(FidoArea32View[Num2+1])^;
   end;
-  freemem(DialArea27View[PbFiArea3], 249);                            { Return the work area to the heap. }
+  freemem(FidoArea32View[PbFiArea3], 249);                            { Return the work area to the heap. }
   dec(PbFiArea3);
 end;
 
@@ -97,21 +97,21 @@ var
   procedure UserProfUpdateUserProf2(Arg12: byte);
 
   begin
-    UserArea95 := UserArea33;
+    UserArea76 := SetuArea17;
     case Arg12 of
       1: begin
-        ToggleOnOff(70, 15, PFields3(DialArea27View[Arg11])^.f);
+        ToggleOnOff(70, 15, PFields3(FidoArea32View[Arg11])^.f);
       end;
       2: begin
-        ToggleOnOff(70, 16, PFields4(DialArea27View[Arg11])^.f);
+        ToggleOnOff(70, 16, PFields4(FidoArea32View[Arg11])^.f);
       end;
       3: begin
-        ToggleOnOff(70, 17, PFields5(DialArea27View[Arg11])^.f);
+        ToggleOnOff(70, 17, PFields5(FidoArea32View[Arg11])^.f);
       end;
       4: begin
-        SetuArea12 := GetWindows3(53, 3, ord(UserArea31), UserArea32, ord(HostArea11), PFields6(
-  DialArea27View[Arg11])^.f);
-        PutCellAttr(70, 18, char(PFields6(DialArea27View[Arg11])^.f));
+        UserArea12 := WinPickGetWinPick24(53, 3, ord(UserArea26), UserArea28, ord(UserArea27), PFields6(
+  FidoArea32View[Arg11])^.f);
+        PutCellAttr(70, 18, char(PFields6(FidoArea32View[Arg11])^.f));
       end;
     end;
     LastKey := 0;                                                     { Check the keyboard input. }
@@ -124,32 +124,32 @@ var
     Temp: TByteArray4;
 
   begin
-    Flag := byte(DialogsGetDialogs20(char(PFields7(DialArea27View[Arg11])^.f)));
+    Flag := byte(DialogsGetDialogs20(char(PFields7(FidoArea32View[Arg11])^.f)));
     Total := 0;
-    move(PFields8(DialArea27View[Arg11])^.f, Total, 3);               { Copy the data to the destination. }
+    move(PFields8(FidoArea32View[Arg11])^.f, Total, 3);               { Copy the data to the destination. }
     with PView(@CnstArea39View[Flag].a)^ do begin
     end;
-    WriteColourAt(34, 19, UserArea33, LongStr(Total)+'     ');
-    WriteAt(64, 19, LongStr(PFields10(DialArea27View[Arg11])^.f)+'      ');
+    WriteColourAt(34, 19, SetuArea17, LongStr(Total)+'     ');
+    WriteAt(64, 19, LongStr(PFields10(FidoArea32View[Arg11])^.f)+'      ');
   end;
 
 
 begin
   if TermKeysGetTermKeys22(2) then begin
-    WinPArea9 := true;
+    WinPArea12 := true;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea31, UserArea32, 3, 0, HostArea11,
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea26, UserArea28, 3, 0, UserArea27,
   ' View/Edit phone entry ');
-    UserArea95 := UserArea31;
+    UserArea76 := UserArea26;
     WriteAt(0, ord(ScreenRows)-1-1, WindArea16+RepeatChar(WindArea13, 78)+WindArea17);
     if ScreenRows>#25 then begin
-      WriteAt(0, 23, ModeArea2+RepeatChar(WindArea13, 78)+ModeArea3);
+      WriteAt(0, 23, HostArea3+RepeatChar(WindArea13, 78)+HostArea4);
     end;
-    WriteAt(21, 0, UserArea8);
+    WriteAt(21, 0, ModeArea2);
     ProcessWindows(21, 1, 21, 22, 179);
-    WriteAt(21, 23, UserArea9);
+    WriteAt(21, 23, ModeArea3);
     WriteAt(0, ord(ScreenRows)-1, RepeatChar(32, 80));
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     TermKeysUpdateTermKeys16(2, 1, 'S', 'System name');
     TermKeysUpdateTermKeys16(2, 2, 'P', 'Phone number');
     TermKeysUpdateTermKeys16(2, 3, 'D', 'Device');
@@ -184,9 +184,9 @@ begin
     WriteAt(49, 16, '2 StripHigh');
     WriteAt(49, 17, '3 Erase backspace');
     WriteAt(49, 18, '4 Color');
-    ColourRect(49, 15, 49, 18, ord(ModeArea39));
-    UserArea95 := UserArea33;
-    with PView2(@PFields11(DialArea27View[Arg11])^.f)^ do begin
+    ColourRect(49, 15, 49, 18, ord(ModeArea37));
+    UserArea76 := SetuArea17;
+    with PView2(@PFields11(FidoArea32View[Arg11])^.f)^ do begin
       WriteAt(23, 1, FieldText);
       WriteAt(23, 2, TermKeysGetTermKeys29(FieldData));
       WriteAt(23, 3, DeviDialGetError(FieldValue2));
@@ -197,18 +197,18 @@ begin
       WriteAt(23, 7, copy(DialogsGetTerminal(CnstArea10View[FieldValue4].a, 0), 1, 12));
       WriteAt(23, 8, PadRight(CnstArea13View[FieldValue5], 17)+'('+TermKeysGetTermKeys29(CnstArea12View[FieldValue5].a)+
   ')');
-      WriteAt(23, 9, PadRight(CnstArea14View[FieldValue6], 17)+'('+TermKeysGetTermKeys29(PbSeArea104View[FieldValue6].a)+
+      WriteAt(23, 9, PadRight(CnstArea14View[FieldValue6], 17)+'('+TermKeysGetTermKeys29(PbSeArea106View[FieldValue6].a)+
   ')');
       if FieldWord3<>0 then begin
-        DaysToDate(FieldWord3, UserArea94);
-        WriteAt(23, 10, NumberField(PbFiArea21, 2)+'-'+MonthAbbrevView[PbFiArea20]+'-'+LongStr(UserArea94)+'  '+
+        DaysToDate(FieldWord3, UserArea75);
+        WriteAt(23, 10, NumberField(PbFiArea20, 2)+'-'+MonthAbbrevView[PbFiArea19]+'-'+LongStr(UserArea75)+'  '+
   MenuFmtGetMenuFmt10(FieldWord4)+
-    ' ('+LongStr(KeysArea25-FieldWord3)+' days ago)');
+    ' ('+LongStr(KeysArea23-FieldWord3)+' days ago)');
       end;
       if FieldValue7=0 then begin
         WriteAt(23, 11, 'Autologin disabled');
       end else begin
-        WriteAt(23, 11, CnstArea71View[FieldValue7]);
+        WriteAt(23, 11, CnstArea69View[FieldValue7]);
       end;
       WriteAt(23, 12, FieldText3);
       WriteAt(23, 13, FieldText4);
@@ -231,74 +231,74 @@ begin
       WriteColourAt(0, ord(ScreenRows)-1, char(7), '  ');
       repeat
         SetHelpTopic('PHONEBOO.HLP', '');
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        WinPArea11 := CentreCol-37;
-        WinPArea10 := 78;
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+        WinPArea14 := CentreCol-37;
+        WinPArea13 := 78;
         if UserArea2=1 then begin
           FormatHelpListFiles(35);
           ModeArea := 1;
           for CallArea4 := 1 to 4 do begin
             CnstArea4View[CallArea4] := CallArea4+48;
           end;
-          SetuArea18 := 21692755;
-          ModeArea38 := 19988813;
-          UserArea20 := 19267593;
-          UserArea21 := 271;
+          SetuArea16 := 21692755;
+          ModeArea36 := 19988813;
+          UserArea16 := 19267593;
+          UserArea17 := 271;
           PbFiArea2 := 'SPDUWOTXFRA'#0#0'LKBCNIMGE';
-          move(UserArea16, UserArea18, ord(PbFiArea2Ch));             { Copy the data to the destination. }
-          LastKey := PickItem(1, 22, UserArea3, ord(UserArea34), 1, 20, 1);
+          move(HostArea11, HostArea27, ord(PbFiArea2Ch));             { Copy the data to the destination. }
+          LastKey := PickItem(1, 22, UserArea3, ord(ModeArea38), 1, 20, 1);
           if (LastKey>=49) and (LastKey<=52) then begin
             UserProfUpdateUserProf2(LastKey-48);
           end else if (LastKey=331) or ((LastKey=333) or ((LastKey=9) or (LastKey=271))) then begin
             UserArea2 := 2;
           end else if LastKey=305 then begin
-            if StarArea11<>0 then begin
+            if StarArea12<>0 then begin
               ShowDialogsConfiguration;
             end else if FieldValue13=0 then begin
               TermKeysUpdateTermKeys19('No notefile defined', 1);
-            end else if ReportDialogsEditor(PhonArea17+FieldText7+'.NOT') then begin
+            end else if ReportDialogsEditor(PhonArea16+FieldText7+'.NOT') then begin
             end;
           end else if LastKey=294 then begin
             if FieldValue14=0 then begin
               TermKeysUpdateTermKeys19('No capturefile defined for this entry', 1);
-            end else if ReportDialogsEditor(SetuArea93+FieldData2+'.CAP') then begin
+            end else if ReportDialogsEditor(SetuArea91+FieldData2+'.CAP') then begin
             end;
           end else if (LastKey<>27) and (LastKey<>339) or ((UserArea3=15) or ((UserArea3=16) or (UserArea3=18))) and (
     LastKey=339) then begin
             case UserArea3 of
               1: begin
-                SetuArea12 := GetTermEng3(23, 1, 30, FieldData3);
+                UserArea12 := GetTermEng3(23, 1, 30, FieldData3);
               end;
               2: begin
                 if (FieldValue15=0) and ConfirmChoice('International number', 0, 0) then begin
-                  CallArea4 := PbSeArea56;
+                  CallArea4 := PbSeArea57;
                   ModemEdUpdateModemEd8(CallArea4);
-                  FieldData := GetCountry6(PbSeArea56);
+                  FieldData := GetCountry6(PbSeArea57);
                   if LastKey=13 then begin                            { Check the keyboard input. }
                     FieldData := FieldData+LongStr(CallArea4);
                   end;
-                  WinPArea8 := 0;
+                  WinPArea11 := 0;
                   LastKey := 0;
                 end;
-                SetuArea12 := GetTermEng3(23, 2, 24, FieldData);
-                WriteColourAt(23, 2, UserArea33, PadRight(TermKeysGetTermKeys29(FieldData), 24));
+                UserArea12 := GetTermEng3(23, 2, 24, FieldData);
+                WriteColourAt(23, 2, SetuArea17, PadRight(TermKeysGetTermKeys29(FieldData), 24));
               end;
               3: begin
                 ShowDialogsDevice(50, FieldValue2);
                 { Display the text with its screen attribute. }
-                WriteColourAt(23, 3, UserArea33, DeviDialGetError(FieldValue2));
+                WriteColourAt(23, 3, SetuArea17, DeviDialGetError(FieldValue2));
               end;
               4: begin
-                SetuArea12 := UserProfGetUser(FieldValue3);
-                WriteColourAt(23, 4, UserArea33, PadRight(CnstArea32View[FieldValue3].a, 50));
+                UserArea12 := UserProfGetUser(FieldValue3);
+                WriteColourAt(23, 4, SetuArea17, PadRight(CnstArea32View[FieldValue3].a, 50));
               end;
               5: begin
                 SetDialogsPassword(FieldValue16);
-                UserArea7 := 0;
+                UserArea6 := 0;
                 repeat
-                  SetuArea12 := WinPickGetWinPick22(23, 5, UserArea33, char(SetuArea20), 24, FieldData4, SetuArea);
-                until (SetuArea12=27) or DialogsAllocBufferPassword(FieldValue16, 24, 1);
-                UserArea7 := 1;
+                  UserArea12 := WinPickGetWinPick22(23, 5, SetuArea17, char(SetuArea18), 24, FieldData4, SetuArea);
+                until (UserArea12=27) or DialogsAllocBufferPassword(FieldValue16, 24, 1);
+                UserArea6 := 1;
                 if FieldValue16=0 then begin
                   fillchar(FieldValue16, 25, 0);                      { Initialise the work area. }
                 end;
@@ -306,69 +306,69 @@ begin
               end;
               6: begin
                 PbFiArea2 := ZeroPad(FieldWord div 60, 2)+':'+ZeroPad(FieldWord mod 60, 2);
-                SetuArea12 := WinPickGetWinPick22(23, 6, UserArea33, char(SetuArea20), 5, PbFiArea2, WinPArea+[58]);
+                UserArea12 := WinPickGetWinPick22(23, 6, SetuArea17, char(SetuArea18), 5, PbFiArea2, WinPArea+[58]);
                 TermEngUpdateTermEng29(PbFiArea2, FieldWord);
-                WriteColourAt(23, 6, UserArea33, ZeroPad(FieldWord div 60, 2)+':'+ZeroPad(FieldWord mod 60, 2));
-                if SetuArea12<>27 then begin
+                WriteColourAt(23, 6, SetuArea17, ZeroPad(FieldWord div 60, 2)+':'+ZeroPad(FieldWord mod 60, 2));
+                if UserArea12<>27 then begin
                   PbFiArea2 := ZeroPad(FieldWord2 div 60, 2)+':'+ZeroPad(FieldWord2 mod 60, 2);
-                  SetuArea12 := WinPickGetWinPick22(31, 6, UserArea33, char(SetuArea20), 5, PbFiArea2, WinPArea+[58]);
+                  UserArea12 := WinPickGetWinPick22(31, 6, SetuArea17, char(SetuArea18), 5, PbFiArea2, WinPArea+[58]);
                   TermEngUpdateTermEng29(PbFiArea2, FieldWord2);
                   { Display the text with its screen attribute. }
-                  WriteColourAt(31, 6, UserArea33, ZeroPad(FieldWord2 div 60, 2)+':'+ZeroPad(FieldWord2 mod 60, 2));
+                  WriteColourAt(31, 6, SetuArea17, ZeroPad(FieldWord2 div 60, 2)+':'+ZeroPad(FieldWord2 mod 60, 2));
                 end;
               end;
               7: begin
                 ModemEdUpdateTerminal2(FieldValue4);
-                WriteColourAt(23, 7, UserArea33, PadRight(copy(DialogsGetTerminal(CnstArea10View[FieldValue4].a, 0), 1,
+                WriteColourAt(23, 7, SetuArea17, PadRight(copy(DialogsGetTerminal(CnstArea10View[FieldValue4].a, 0), 1,
   12), 12));
               end;
               8: begin
                 ModemEdUpdateDial3(FieldValue5);
-                WriteColourAt(23, 8, UserArea33, PadRight(CnstArea13View[FieldValue5], 17)+'('+PadRight(
+                WriteColourAt(23, 8, SetuArea17, PadRight(CnstArea13View[FieldValue5], 17)+'('+PadRight(
   TermKeysGetTermKeys29(
     CnstArea12View[FieldValue5].a)+')', 36));
               end;
               9: begin
                 ModemEdUpdateDial4(FieldValue6);
                 { Display the text with its screen attribute. }
-                WriteColourAt(23, 9, UserArea33, PadRight(CnstArea14View[FieldValue6], 17)+'('+PadRight(
+                WriteColourAt(23, 9, SetuArea17, PadRight(CnstArea14View[FieldValue6], 17)+'('+PadRight(
   TermKeysGetTermKeys29(
-    PbSeArea104View[FieldValue6].a)+')', 36));
+    PbSeArea106View[FieldValue6].a)+')', 36));
               end;
               10: begin
                 FieldWord3 := 0;
                 FieldWord4 := 0;
-                UserArea95 := UserArea33;
+                UserArea76 := SetuArea17;
                 ProcessWindows3(23, 10, 32, 40);
               end;
               11: begin
                 UpdateSelect(FieldValue7);
-                UserArea95 := UserArea33;
+                UserArea76 := SetuArea17;
                 if FieldValue7=0 then begin
                   WriteAt(23, 11, PadRight('Autologin disabled', 40));
                 end else begin
-                  WriteAt(23, 11, PadRight(CnstArea71View[FieldValue7], 40));
+                  WriteAt(23, 11, PadRight(CnstArea69View[FieldValue7], 40));
                 end;
                 LastKey := 0;                                         { Check the keyboard input. }
               end;
               12: begin
-                SetuArea12 := GetTermEng3(23, 12, 40, FieldData5);
+                UserArea12 := GetTermEng3(23, 12, 40, FieldData5);
               end;
               13: begin
-                SetuArea12 := GetTermEng3(23, 13, 40, FieldData6);
+                UserArea12 := GetTermEng3(23, 13, 40, FieldData6);
               end;
               14: begin
                 ModemEdUpdateDownload2(FieldValue8);
                 { Display the text with its screen attribute. }
-                WriteColourAt(23, 14, UserArea33, PadRight(ModemEdGetModemEd2(FieldValue8), 47));
+                WriteColourAt(23, 14, SetuArea17, PadRight(ModemEdGetModemEd2(FieldValue8), 47));
               end;
               15: begin
                 if LastKey=339 then begin
                   FieldValue17 := 0;
                 end else begin
-                  ModemEdUpdateModemEd21('Keyboards', PhonArea17, 'KBD', 0, FieldValue17);
+                  ModemEdUpdateModemEd21('Keyboards', PhonArea16, 'KBD', 0, FieldValue17);
                 end;
-                WriteColourAt(23, 15, UserArea33, PadRight(FieldText5, 8));
+                WriteColourAt(23, 15, SetuArea17, PadRight(FieldText5, 8));
               end;
               16: begin
                 if LastKey=339 then begin                             { Check the keyboard input. }
@@ -376,55 +376,55 @@ begin
                 end else begin
                   TermScrWriteClose(FieldValue18);
                 end;
-                WriteColourAt(23, 16, UserArea33, PadRight(FieldText6, 8));
+                WriteColourAt(23, 16, SetuArea17, PadRight(FieldText6, 8));
               end;
               17: begin
                 if FieldValue14=0 then begin
                   FieldData2 := UpdateApmiApmo4(copy(TrimChars(FieldText, SetuArea-[48..57, 65..90, 97..122]), 1, 8));
                 end;
-                UserArea6 := 1;
-                SetuArea12 := WinPickGetWinPick22(23, 17, UserArea33, char(SetuArea20), 8, FieldData2,
-  SetuArea-DgroArea121);
-                UserArea6 := 0;
+                SetuArea8 := 1;
+                UserArea12 := WinPickGetWinPick22(23, 17, SetuArea17, char(SetuArea18), 8, FieldData2,
+  SetuArea-DgroArea247);
+                SetuArea8 := 0;
               end;
               18: begin
-                if StarArea11<>0 then begin
+                if StarArea12<>0 then begin
                   ShowDialogsConfiguration;
                 end else begin
                   if LastKey=339 then begin                           { Check the keyboard input. }
                     FieldValue13 := 0;
                   end else begin
-                    ModemEdUpdateModemEd21('Note files', PhonArea17, 'NOT', 0, FieldValue13);
+                    ModemEdUpdateModemEd21('Note files', PhonArea16, 'NOT', 0, FieldValue13);
                   end;
-                  WriteColourAt(23, 18, UserArea33, PadRight(FieldText7, 8));
+                  WriteColourAt(23, 18, SetuArea17, PadRight(FieldText7, 8));
                 end;
               end;
               19: begin
                 CallArea5 := 0;
                 move(FieldValue19, CallArea5, 3);                     { Copy the data to the destination. }
-                UpdateCallStat(34, CallArea5);
+                CallStatUpdateCallStat3(22, CallArea5);
                 move(CallArea5, FieldValue19, 3);
-                UpdateCallStat(64, FieldValue20);
+                CallStatUpdateCallStat3(25, FieldValue20);
                 UserProfClearPhone;
               end;
               20: begin
                 WriteAt(36, 20, RepeatChar(32, 9));
-                SetuArea12 := DrawWinPick6(36, 20, ord(UserArea33), SetuArea20, 8, pointer(99999999), FieldCount);
+                UserArea12 := DrawWinPick6(36, 20, ord(SetuArea17), SetuArea18, 8, pointer(99999999), FieldCount);
                 WriteAt(36, 20, PadTermEng(FieldCount));
-                if SetuArea12<>27 then begin
-                  SetuArea12 := DrawWinPick4(64, 20, ord(UserArea33), SetuArea20, 5, 65535, FieldWord5);
+                if UserArea12<>27 then begin
+                  UserArea12 := DrawWinPick4(64, 20, ord(SetuArea17), SetuArea18, 5, 65535, FieldWord5);
                 end;
               end;
               21: begin
-                SetuArea12 := DrawWinPick6(36, 21, ord(UserArea33), SetuArea20, 8, pointer(99999999), FieldCount2);
-                if SetuArea12<>27 then begin
-                  SetuArea12 := DrawWinPick6(64, 21, ord(UserArea33), SetuArea20, 8, pointer(99999999), FieldCount3);
+                UserArea12 := DrawWinPick6(36, 21, ord(SetuArea17), SetuArea18, 8, pointer(99999999), FieldCount2);
+                if UserArea12<>27 then begin
+                  UserArea12 := DrawWinPick6(64, 21, ord(SetuArea17), SetuArea18, 8, pointer(99999999), FieldCount3);
                 end;
               end;
               22: begin
-                SetuArea12 := DrawWinPick7(36, 22, ord(UserArea33), SetuArea20, 8, pointer(99999999), FieldCount4);
-                if SetuArea12<>27 then begin
-                  SetuArea12 := DrawWinPick7(64, 22, ord(UserArea33), SetuArea20, 8, pointer(99999999), FieldCount5);
+                UserArea12 := DrawWinPick7(36, 22, ord(SetuArea17), SetuArea18, 8, pointer(99999999), FieldCount4);
+                if UserArea12<>27 then begin
+                  UserArea12 := DrawWinPick7(64, 22, ord(SetuArea17), SetuArea18, 8, pointer(99999999), FieldCount5);
                 end;
               end;
             end;
@@ -435,11 +435,11 @@ begin
             CnstArea3View[CallArea4] := char(CallArea4+48);
           end;
           ModeArea := 1;
-          ModeArea36 := 21823819;
-          UserArea20 := 17760265;
+          ModeArea35 := 21823819;
+          UserArea16 := 17760265;
           FormatHelpListFiles(36);
           { Check the keyboard input. }
-          LastKey := PickItem(15, 4, UserArea4, ord(UserArea34), 51, 65, 1);
+          LastKey := PickItem(15, 4, UserArea4, ord(ModeArea38), 51, 65, 1);
           if (LastKey=331) or ((LastKey=333) or ((LastKey=9) or (LastKey=271))) then begin
             UserArea2 := 1;
           end else if LastKey<>27 then begin
@@ -462,14 +462,14 @@ var
 
 begin
   for Num3 := 1 to PbFiArea3 do begin
-    PWord(DialArea27View[Num3])^ := 0;
+    PWord(FidoArea32View[Num3])^ := 0;
   end;
   if (ArgView<>0) and GetStrUtil8(SetuArea-[32, 44, 48..57, 59], Arg10) then begin
     Arg10 := UpdateApmiApmo4(Arg10);
     for Num3 := 1 to PbFiArea3 do begin
       { Locate the text in the string. }
-      if pos(Arg10, UpdateApmiApmo4(PFields14(DialArea27View[Num3])^.f))<>0 then begin
-        PWord(DialArea27View[Num3])^ := 65535;
+      if pos(Arg10, UpdateApmiApmo4(PFields14(FidoArea32View[Num3])^.f))<>0 then begin
+        PWord(FidoArea32View[Num3])^ := 65535;
       end;
     end;
   end else begin
@@ -478,7 +478,7 @@ begin
     repeat
       ImpoArea3 := WordAt(Arg10, Value);
       if (LeadingNumber(ImpoArea3)>0) and (PbFiArea3>=LeadingNumber(ImpoArea3)) then begin
-        PWord(DialArea27View[LeadingNumber(ImpoArea3)])^ := 65535;
+        PWord(FidoArea32View[LeadingNumber(ImpoArea3)])^ := 65535;
       end;
       inc(Num3);
     until ImpoArea3Value=0;
@@ -507,33 +507,33 @@ var
 
     begin
       if Arg14>0 then begin
-        if PWord(DialArea27View[Arg14])^<>0 then begin
-          PbFiArea2 := FileArea22;
+        if PWord(FidoArea32View[Arg14])^<>0 then begin
+          PbFiArea2 := FileArea29;
         end else begin
           PbFiArea2 := ' ';
         end;
-        PbFiArea2 := PbFiArea2+NumberField(Arg14, 3)+'  '+PadRight(PFields14(DialArea27View[Arg14])^.f, 30)+' ';
-        case UserArea26 of
+        PbFiArea2 := PbFiArea2+NumberField(Arg14, 3)+'  '+PadRight(PFields14(FidoArea32View[Arg14])^.f, 30)+' ';
+        case UserArea21 of
           1: begin
-            PbFiArea2 := PbFiArea2+PadRight(TermKeysGetTermKeys29(PFields15(DialArea27View[Arg14])^.f), 25);
-            if PFields16(DialArea27View[Arg14])^.f<>0 then begin
-              Value3 := byte(DialogsGetDialogs20(char(PFields7(DialArea27View[Arg14])^.f)));
+            PbFiArea2 := PbFiArea2+PadRight(TermKeysGetTermKeys29(PFields15(FidoArea32View[Arg14])^.f), 25);
+            if PFields16(FidoArea32View[Arg14])^.f<>0 then begin
+              Value3 := byte(DialogsGetDialogs20(char(PFields7(FidoArea32View[Arg14])^.f)));
               with PView3(@CnstArea39View[Value3].a)^ do begin
-                PbFiArea2 := PbFiArea2+NumberField(PFields10(DialArea27View[Arg14])^.f, 7)+' '+LongStr(word(
+                PbFiArea2 := PbFiArea2+NumberField(PFields10(FidoArea32View[Arg14])^.f, 7)+' '+LongStr(word(
   FieldValue21))+'-'+FieldCh+'-'+
     LongStr(word(FieldValue22))+' ';
               end;
-              if PFields3(DialArea27View[Arg14])^.f<>0 then begin
+              if PFields3(FidoArea32View[Arg14])^.f<>0 then begin
                 PbFiArea2 := PbFiArea2+'E';
               end else begin
                 PbFiArea2 := PbFiArea2+' ';
               end;
-              if PFields4(DialArea27View[Arg14])^.f<>0 then begin
+              if PFields4(FidoArea32View[Arg14])^.f<>0 then begin
                 PbFiArea2 := PbFiArea2+'S';
               end else begin
                 PbFiArea2 := PbFiArea2+' ';
               end;
-              if PFields5(DialArea27View[Arg14])^.f<>0 then begin
+              if PFields5(FidoArea32View[Arg14])^.f<>0 then begin
                 PbFiArea2 := PbFiArea2+' ';
               end else begin
                 PbFiArea2 := PbFiArea2+'R';
@@ -541,46 +541,46 @@ var
             end;
           end;
           2: begin
-            PbFiArea2 := PbFiArea2+PFields17(DialArea27View[Arg14])^.f;
+            PbFiArea2 := PbFiArea2+PFields17(FidoArea32View[Arg14])^.f;
           end;
           3: begin
-            PbFiArea2 := PbFiArea2+PFields18(DialArea27View[Arg14])^.f;
+            PbFiArea2 := PbFiArea2+PFields18(FidoArea32View[Arg14])^.f;
           end;
           4: begin
-            PbFiArea2 := PbFiArea2+PadRight(TermKeysGetTermKeys28(PFields19(DialArea27View[Arg14])^.f), 28)+PadRight(
+            PbFiArea2 := PbFiArea2+PadRight(TermKeysGetTermKeys28(PFields19(FidoArea32View[Arg14])^.f), 28)+PadRight(
   ZeroPad(PFields20(
-    DialArea27View[Arg14])^.f div 60, 2)+ProtArea22+ZeroPad(PFields20(DialArea27View[Arg14])^.f mod 60, 2), 5)+' - '+
+    FidoArea32View[Arg14])^.f div 60, 2)+ProtArea20+ZeroPad(PFields20(FidoArea32View[Arg14])^.f mod 60, 2), 5)+' - '+
   PadRight(ZeroPad(
-    PFields21(DialArea27View[Arg14])^.f div 60, 2)+ProtArea22+ZeroPad(PFields21(DialArea27View[Arg14])^.f mod 60, 2), 5);
+    PFields21(FidoArea32View[Arg14])^.f div 60, 2)+ProtArea20+ZeroPad(PFields21(FidoArea32View[Arg14])^.f mod 60, 2), 5);
           end;
           5: begin
-            PbFiArea2 := PbFiArea2+PadRight(StrUtilGetStrUtil50(CnstArea32View[PFields22(DialArea27View[Arg14])^.f].a,
+            PbFiArea2 := PbFiArea2+PadRight(StrUtilGetStrUtil50(CnstArea32View[PFields22(FidoArea32View[Arg14])^.f].a,
   31), 32);
-            if PFields23(DialArea27View[Arg14])^.f<>0 then begin
-              PbFiArea2 := PbFiArea2+FileArea22;
+            if PFields23(FidoArea32View[Arg14])^.f<>0 then begin
+              PbFiArea2 := PbFiArea2+FileArea29;
             end else begin
               PbFiArea2 := PbFiArea2+' ';
             end;
             PbFiArea2 := PbFiArea2+'   ';
-            if PFields24(DialArea27View[Arg14])^.f<>0 then begin
-              PbFiArea2 := PbFiArea2+FileArea22;
+            if PFields24(FidoArea32View[Arg14])^.f<>0 then begin
+              PbFiArea2 := PbFiArea2+FileArea29;
             end;
           end;
           6: begin
             { Extract the required part of the string. }
             PbFiArea2 := PbFiArea2+PadRight(TermKeysGetTermKeys29(copy(CnstArea12View[PFields25(
-  DialArea27View[Arg14])^.f].a, 1, 30)), 31)+TermKeysGetTermKeys29(copy(
-    PbSeArea104View[PFields26(DialArea27View[Arg14])^.f].a, 1, 11));
+  FidoArea32View[Arg14])^.f].a, 1, 30)), 31)+TermKeysGetTermKeys29(copy(
+    PbSeArea106View[PFields26(FidoArea32View[Arg14])^.f].a, 1, 11));
           end;
           7: begin
-            if PFields27(DialArea27View[Arg14])^.f=0 then begin
+            if PFields27(FidoArea32View[Arg14])^.f=0 then begin
               PbFiArea2 := PbFiArea2+RepeatChar(32, 30);
             end else begin
-              DaysToDate(PFields27(DialArea27View[Arg14])^.f, UserArea94);
-              PbFiArea2 := PbFiArea2+NumberField(PbFiArea21, 2)+'-'+MonthAbbrevView[PbFiArea20]+'-'+NumberField(
-  UserArea94, 2)+'  '+MenuFmtGetMenuFmt10(PFields28(
-    DialArea27View[Arg14])^.f)+'  ';
-              case KeysArea25-PFields27(DialArea27View[Arg14])^.f of
+              DaysToDate(PFields27(FidoArea32View[Arg14])^.f, UserArea75);
+              PbFiArea2 := PbFiArea2+NumberField(PbFiArea20, 2)+'-'+MonthAbbrevView[PbFiArea19]+'-'+NumberField(
+  UserArea75, 2)+'  '+MenuFmtGetMenuFmt10(PFields28(
+    FidoArea32View[Arg14])^.f)+'  ';
+              case KeysArea23-PFields27(FidoArea32View[Arg14])^.f of
                 0: begin
                   PbFiArea2 := PbFiArea2+'      Today';
                 end;
@@ -588,50 +588,50 @@ var
                   PbFiArea2 := PbFiArea2+'  Yesterday';
                 end;
               else
-                PbFiArea2 := PbFiArea2+'       '+NumberField(KeysArea25-PFields27(DialArea27View[Arg14])^.f, 4);
+                PbFiArea2 := PbFiArea2+'       '+NumberField(KeysArea23-PFields27(FidoArea32View[Arg14])^.f, 4);
               end;
             end;
-            if PFields29(DialArea27View[Arg14])^.f>0 then begin
-              PbFiArea2 := PbFiArea2+'   '+NumberField(PFields29(DialArea27View[Arg14])^.f, 8);
+            if PFields29(FidoArea32View[Arg14])^.f>0 then begin
+              PbFiArea2 := PbFiArea2+'   '+NumberField(PFields29(FidoArea32View[Arg14])^.f, 8);
             end;
           end;
           8: begin
-            if PFields30(DialArea27View[Arg14])^.f<>nil then begin
-              PbFiArea2 := PbFiArea2+PadRight(PadTermEng(longint(PFields30(DialArea27View[Arg14])^.f)), 9);
+            if PFields30(FidoArea32View[Arg14])^.f<>nil then begin
+              PbFiArea2 := PbFiArea2+PadRight(PadTermEng(longint(PFields30(FidoArea32View[Arg14])^.f)), 9);
             end else begin
               PbFiArea2 := PbFiArea2+'         ';
             end;
             PbFiArea2 := PbFiArea2+'  ';
-            if PFields31(DialArea27View[Arg14])^.f<>nil then begin
-              PbFiArea2 := PbFiArea2+StrUtilDeleteText4(longint(PFields31(DialArea27View[Arg14])^.f));
+            if PFields31(FidoArea32View[Arg14])^.f<>nil then begin
+              PbFiArea2 := PbFiArea2+StrUtilDeleteText4(longint(PFields31(FidoArea32View[Arg14])^.f));
             end else begin
               PbFiArea2 := PbFiArea2+'        ';
             end;
             PbFiArea2 := PbFiArea2+'   ';
-            if PFields32(DialArea27View[Arg14])^.f<>nil then begin
-              PbFiArea2 := PbFiArea2+NumberField(longint(PFields32(DialArea27View[Arg14])^.f), 8);
+            if PFields32(FidoArea32View[Arg14])^.f<>nil then begin
+              PbFiArea2 := PbFiArea2+NumberField(longint(PFields32(FidoArea32View[Arg14])^.f), 8);
             end else begin
               PbFiArea2 := PbFiArea2+'        ';
             end;
             PbFiArea2 := PbFiArea2+'   ';
-            if PFields33(DialArea27View[Arg14])^.f<>nil then begin
-              PbFiArea2 := PbFiArea2+NumberField(longint(PFields33(DialArea27View[Arg14])^.f), 8);
+            if PFields33(FidoArea32View[Arg14])^.f<>nil then begin
+              PbFiArea2 := PbFiArea2+NumberField(longint(PFields33(FidoArea32View[Arg14])^.f), 8);
             end else begin
               PbFiArea2 := PbFiArea2+'        ';
             end;
           end;
           9: begin
             { Extract the required part of the string. }
-            PbFiArea2 := PbFiArea2+copy(DialogsGetTerminal(CnstArea10View[PFields34(DialArea27View[Arg14])^.f].a, 0), 1,
+            PbFiArea2 := PbFiArea2+copy(DialogsGetTerminal(CnstArea10View[PFields34(FidoArea32View[Arg14])^.f].a, 0), 1,
   12)+'   '+DeviDialGetError(PFields7(
-    DialArea27View[Arg14])^.f);
+    FidoArea32View[Arg14])^.f);
           end;
         end;
-        UserArea95 := PFields35(DialArea27View[Arg14])^.f;
-        if Flag and ((UserArea36<>0) and ((PFields27(DialArea27View[Arg14])^.f+UserArea36<KeysArea25) and (PFields27(
-  DialArea27View[Arg14])^.f<>0))) then
+        UserArea76 := PFields35(FidoArea32View[Arg14])^.f;
+        if Flag and ((UserArea44<>0) and ((PFields27(FidoArea32View[Arg14])^.f+UserArea44<KeysArea23) and (PFields27(
+  FidoArea32View[Arg14])^.f<>0))) then
     begin
-          UserArea95 := char(ord(UserArea95) or 128);
+          UserArea76 := char(ord(UserArea76) or 128);
         end;
         WriteAt(1, Arg13+3, PadRight(PbFiArea2, 80));
       end;
@@ -641,16 +641,16 @@ var
     procedure UserProfUpdateName;
 
     begin
-      UserArea95 := ProtArea15;
-      WriteAt(1, 1, UserArea10+RepeatChar(32, 78)+UserArea11);
-      PbFiArea2 := ' '+PhonArea2+' ';
+      UserArea76 := ProtArea13;
+      WriteAt(1, 1, UserArea8+RepeatChar(32, 78)+UserArea9);
+      PbFiArea2 := ' '+PhonArea3+' ';
       if CallArea10<>0 then begin
         PbFiArea2 := PbFiArea2+'( '+CallArea10View+' ) ';
       end;
       WriteAt((80-ord(PbFiArea2Ch)) shr 1, 1, PbFiArea2);
       PbFiArea2Ch := chr(0);
-      WriteAt(1, 2, UserArea10+'  #  Name ');
-      case UserArea26 of
+      WriteAt(1, 2, UserArea8+'  #  Name ');
+      case UserArea21 of
         1: begin
           PbFiArea2 := PbFiArea2+'Phone Number                Baud Comm.';
         end;
@@ -679,21 +679,21 @@ var
           PbFiArea2 := PbFiArea2+'Terminal       Device';
         end;
       end;
-      WriteAt(38, 2, PadRight(PbFiArea2, 42)+UserArea11);
+      WriteAt(38, 2, PadRight(PbFiArea2, 42)+UserArea9);
       WriteAt(28, 2, '°°°°°°°°° ');
-      UserArea95 := ProtArea16;
-      WriteAt(UserArea26+27, 2, #29);
+      UserArea76 := ProtArea14;
+      WriteAt(UserArea21+27, 2, #29);
     end;
 
 
     procedure UserProfUpdateUserProf6;
 
     begin
-      UserArea95 := ProtArea15;
+      UserArea76 := ProtArea13;
       WriteAt(12, 2, '°°°°°°°°°°°°°°° ');
       Idx := 1;
       if PbFiArea3>0 then begin
-        CallArea5 := UserArea24;
+        CallArea5 := UserArea19;
         CallArea6 := PbFiArea3;
         CallArea5 := CallArea5*100 div CallArea6;
         CallArea6 := CallArea5*15 div 100;
@@ -708,10 +708,10 @@ var
       if PbFiArea3=1 then begin
         Idx := 1;
       end;
-      if UserArea24=1 then begin
+      if UserArea19=1 then begin
         Idx := 1;
       end;
-      UserArea95 := ProtArea16;
+      UserArea76 := ProtArea14;
       WriteAt(Idx+11, 2, #18);
     end;
 
@@ -719,30 +719,30 @@ var
     procedure UserProfUpdateUserProf7;
 
     begin
-      ColourRect(1, UserArea25+3, 80, UserArea25+3, ProtArea17);
+      ColourRect(1, UserArea20+3, 80, UserArea20+3, ProtArea15);
     end;
 
 
     procedure UserProfUpdateUserProf8;
 
     begin
-      UserProfUpdateUserProf5(UserArea25, UserArea24);
+      UserProfUpdateUserProf5(UserArea20, UserArea19);
     end;
 
 
     procedure UserProfUpdateUserProf9;
 
     begin
-      if UserArea25>1 then begin
+      if UserArea20>1 then begin
         UserProfUpdateUserProf8;
-        dec(UserArea25);
-        dec(UserArea24);
+        dec(UserArea20);
+        dec(UserArea19);
         UserProfUpdateUserProf7;
-      end else if UserArea24>1 then begin
+      end else if UserArea19>1 then begin
         UserProfUpdateUserProf8;
-        DispatchWindows(2, 1, 4, 80, ord(ScreenRows)-3, 1, ord(ProtArea16));
-        dec(UserArea24);
-        UserProfUpdateUserProf5(UserArea25, UserArea24);
+        DispatchWindows(2, 1, 4, 80, ord(ScreenRows)-3, 1, ord(ProtArea14));
+        dec(UserArea19);
+        UserProfUpdateUserProf5(UserArea20, UserArea19);
         UserProfUpdateUserProf7;
       end;
     end;
@@ -751,17 +751,17 @@ var
     procedure UserProfUpdateUserProf10;
 
     begin
-      if UserArea24<PbFiArea3 then begin
-        if UserArea25<Temp6 then begin
+      if UserArea19<PbFiArea3 then begin
+        if UserArea20<Temp6 then begin
           UserProfUpdateUserProf8;
-          inc(UserArea25);
-          inc(UserArea24);
+          inc(UserArea20);
+          inc(UserArea19);
           UserProfUpdateUserProf7;
         end else begin
           UserProfUpdateUserProf8;
-          DispatchWindows(1, 1, 4, 80, ord(ScreenRows)-3, 1, ord(ProtArea16));
-          inc(UserArea24);
-          UserProfUpdateUserProf5(UserArea25, UserArea24);
+          DispatchWindows(1, 1, 4, 80, ord(ScreenRows)-3, 1, ord(ProtArea14));
+          inc(UserArea19);
+          UserProfUpdateUserProf5(UserArea20, UserArea19);
           UserProfUpdateUserProf7;
         end;
       end;
@@ -773,28 +773,28 @@ var
       Idx2: integer;
 
     begin
-      if UserArea24>PbFiArea3 then begin
-        UserArea24 := PbFiArea3;
+      if UserArea19>PbFiArea3 then begin
+        UserArea19 := PbFiArea3;
       end;
-      if UserArea24<1 then begin
-        UserArea24 := 1;
+      if UserArea19<1 then begin
+        UserArea19 := 1;
       end;
-      if UserArea25>UserArea24 then begin
-        UserArea25 := UserArea24View;
-      end else if UserArea25>Temp6 then begin
-        UserArea25 := Temp6;
+      if UserArea20>UserArea19 then begin
+        UserArea20 := UserArea19View;
+      end else if UserArea20>Temp6 then begin
+        UserArea20 := Temp6;
       end;
-      if UserArea25<1 then begin
-        UserArea25 := 1;
+      if UserArea20<1 then begin
+        UserArea20 := 1;
       end;
       if PbFiArea3=0 then begin
-        WindowsUpdateWindows43(char(1), char(4), char(80), char(Temp6+3), ProtArea16, 32);
+        WindowsUpdateWindows43(char(1), char(4), char(80), char(Temp6+3), ProtArea14, 32);
       end else begin
         for Idx2 := 1 to Temp6 do begin
-          if UserArea24-UserArea25+Idx2<=PbFiArea3 then begin
-            UserProfUpdateUserProf5(Idx2, UserArea24-UserArea25+Idx2);
+          if UserArea19-UserArea20+Idx2<=PbFiArea3 then begin
+            UserProfUpdateUserProf5(Idx2, UserArea19-UserArea20+Idx2);
           end else begin
-            WindowsUpdateWindows43(char(1), char(Idx2+3), char(80), char(Idx2+3), ProtArea16, 32);
+            WindowsUpdateWindows43(char(1), char(Idx2+3), char(80), char(Idx2+3), ProtArea14, 32);
           end;
         end;
       end;
@@ -806,13 +806,13 @@ var
     procedure UserProfUpdateUserProf12;
 
     begin
-      if UserArea24>1 then begin
-        if Temp6<UserArea24 then begin
-          dec(UserArea24, Temp6);
+      if UserArea19>1 then begin
+        if Temp6<UserArea19 then begin
+          dec(UserArea19, Temp6);
         end else begin
-          UserArea24 := 1;
+          UserArea19 := 1;
         end;
-        UserArea25 := 1;
+        UserArea20 := 1;
         UserProfUpdateUserProf11;
       end;
     end;
@@ -821,15 +821,15 @@ var
     procedure UserProfUpdateUserProf13;
 
     begin
-      if UserArea24<PbFiArea3 then begin
-        inc(UserArea24, Temp6);
-        if UserArea24>PbFiArea3 then begin
-          UserArea24 := PbFiArea3;
+      if UserArea19<PbFiArea3 then begin
+        inc(UserArea19, Temp6);
+        if UserArea19>PbFiArea3 then begin
+          UserArea19 := PbFiArea3;
         end;
         if Temp6<PbFiArea3 then begin
-          UserArea25 := Temp6;
+          UserArea20 := Temp6;
         end else begin
-          UserArea25 := PbFiArea3View;
+          UserArea20 := PbFiArea3View;
         end;
         UserProfUpdateUserProf11;
       end;
@@ -842,7 +842,7 @@ var
 
     begin
       UserProfGetDial := false;
-      WinPArea8 := 0;
+      WinPArea11 := 0;
       { Check the keyboard input. }
       LastKey := TermKeysGetTermKeys30(ArgView3, 'Quick dialing, enter numbers/keyword to dial', 60, SetuArea);
       if LastKey=27 then begin
@@ -850,10 +850,10 @@ var
       end;
       LastKey := 0;
       if ArgView3<>0 then begin
-        if (UserArea35<>0) and ((ScreenRows='+') or (ScreenRows='2')) then begin
+        if (UserArea40<>0) and ((ScreenRows='+') or (ScreenRows='2')) then begin
           WindowsUpdateWindows41;
           DialogsUpdateDialogs17;
-          TermEngGetTermEng11(DialArea20, DialArea21);
+          TermEngGetTermEng11(FidoArea20, FidoArea21);
         end;
         UserProfUpdateUserProf4(Arg14);
         if Arg15<>0 then begin
@@ -868,17 +868,17 @@ var
     procedure UserProfWriteEntry;
 
     begin
-      if (PbFiArea3>0) and (UserArea24<=PbFiArea3) then begin
-        FidoArea9 := true;
-        if (PFields11(DialArea27View[UserArea24])^.f<>0) or (PFields16(DialArea27View[UserArea24])^.f<>0) then begin
-          FidoArea9 := ConfirmChoice('Delete entry ?', 0, 1);
+      if (PbFiArea3>0) and (UserArea19<=PbFiArea3) then begin
+        FidoArea18 := true;
+        if (PFields11(FidoArea32View[UserArea19])^.f<>0) or (PFields16(FidoArea32View[UserArea19])^.f<>0) then begin
+          FidoArea18 := ConfirmChoice('Delete entry ?', 0, 1);
         end;
-        if FidoArea9 then begin
-          UserProfUpdateUserProf(UserArea24);
-          if UserArea24=FileArea15 then begin
-            FileArea15 := -1;
-          end else if (FileArea15>0) and (UserArea24<FileArea15) then begin
-            dec(FileArea15);
+        if FidoArea18 then begin
+          UserProfUpdateUserProf(UserArea19);
+          if UserArea19=FileArea20 then begin
+            FileArea20 := -1;
+          end else if (FileArea20>0) and (UserArea19<FileArea20) then begin
+            dec(FileArea20);
           end;
         end;
       end;
@@ -887,32 +887,32 @@ var
 
   begin
     inc(UserArea);
-    if (SetuArea55<>0) and UserProfGetDial(0, '') then begin
+    if (SetuArea53<>0) and UserProfGetDial(0, '') then begin
       exit;
     end;
     { Save the screen for the dialogue. }
-    OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea31, UserArea32, 0, 0, HostArea11, '');
-    if (UserArea35<>0) and (ScreenRows=#25) then begin
+    OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea26, UserArea28, 0, 0, UserArea27, '');
+    if (UserArea40<>0) and (ScreenRows=#25) then begin
       WindowsUpdateWindows42;
     end;
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, ProtArea16, ProtArea16, 0, 0, char(0), '');
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, ProtArea14, ProtArea14, 0, 0, char(0), '');
     RunWindows4;
-    WinPArea9 := true;
+    WinPArea12 := true;
     UserProfUpdateName;
     UserProfUpdateUserProf6;
-    UserArea95 := ProtArea15;
+    UserArea76 := ProtArea13;
     WriteAt(1, 3, 'Û'+RepeatChar(220, 78)+'Û');
     WriteAt(1, ord(ScreenRows)-1-1, 'Û'+RepeatChar(223, 78)+'Û');
-    FileArea14 := char(ord(ReadCellAttr(1, 1)) xor 8);
-    PbFiArea2 := '^'+LongStr(word(ord(FileArea14)));
-    ImpoArea3 := '^'+LongStr(word(ord(ProtArea15)));
-    WriteAt(1, ord(ScreenRows)-1, UserArea10+RepeatChar(32, 78)+UserArea11);
+    FileArea19 := char(ord(ReadCellAttr(1, 1)) xor 8);
+    PbFiArea2 := '^'+LongStr(word(ord(FileArea19)));
+    ImpoArea3 := '^'+LongStr(word(ord(ProtArea13)));
+    WriteAt(1, ord(ScreenRows)-1, UserArea8+RepeatChar(32, 78)+UserArea9);
     WindowsCopyText(3, ord(ScreenRows)-1, PbFiArea2+#24#25#27#26+ImpoArea3+'  '+PbFiArea2+'Ins'+ImpoArea3+'/'+PbFiArea2+
   'Del'+ImpoArea3+'  '+PbFiArea2+
     'A'+ImpoArea3+'dd  '+PbFiArea2+'E'+ImpoArea3+'dit/View  '+PbFiArea2+'D'+ImpoArea3+'ial  '+PbFiArea2+'M'+ImpoArea3+
   'anual  '+PbFiArea2+'F'+
     ImpoArea3+'ind    Tagging: '+PbFiArea2+'Space'+ImpoArea3+', '+PbFiArea2+'+-*'+ImpoArea3+' All');
-    WriteAt(1, ord(ScreenRows), UserArea10+RepeatChar(32, 78)+UserArea11);
+    WriteAt(1, ord(ScreenRows), UserArea8+RepeatChar(32, 78)+UserArea9);
     WindowsCopyText(3, ord(ScreenRows), PbFiArea2+'S'+ImpoArea3+'ort '+PbFiArea2+'I'+ImpoArea3+'mport '+PbFiArea2+'P'+
   ImpoArea3+'honebook '+PbFiArea2+
     'O'+ImpoArea3+'ther'+' '+PbFiArea2+'G'+ImpoArea3+'lobal Sa'+PbFiArea2+'v'+ImpoArea3+'e Voiceca'+PbFiArea2+'l'+
@@ -920,24 +920,24 @@ var
     'C'+ImpoArea3+'opy'+' Cap'+PbFiArea2+'t'+ImpoArea3+'ure '+PbFiArea2+'N'+ImpoArea3+'ote'+' '+PbFiArea2+'W'+ImpoArea3+
   'arndays');
     Temp6 := ord(ScreenRows)-6;                                       { Allow for the current screen height. }
-    if UserArea25>Temp6 then begin
-      UserArea25 := Temp6;
+    if UserArea20>Temp6 then begin
+      UserArea20 := Temp6;
     end;
     UserProfUpdateUserProf11;
     repeat
       SetHelpTopic('PHONEBOO.HLP', '');
       UserProfUpdateUserProf6;
-      UpdateOpCrt5(7, UserArea25+3);
+      UpdateOpCrt5(7, UserArea20+3);
       StartClock(6);
-      if DialArea2<>0 then begin
-        UpdateMouseDrv;
+      if WinPArea8<>0 then begin
+        MouseDrvUpdateMouseDrv16;
       end;
-      while not GetMouseDrv3 and ((HostArea4=0) and not GetScreSave) do begin
-        if (EngArea49>0) and (EngArea49<ElapsedSecs(6)) then begin
+      while not GetMouseDrv3 and ((HostArea6=0) and not GetScreSave) do begin
+        if (EngArea51>0) and (EngArea51<ElapsedSecs(6)) then begin
           TermScrUpdateTermScr15(1, 1, 1);
         end;
-        if (ScrArea14>0) and (ScrArea14<ElapsedSecs(6)) then begin
-          HostArea4 := 250;
+        if (ScrArea18>0) and (ScrArea18<ElapsedSecs(6)) then begin
+          HostArea6 := 250;
         end;
         TaskEnvUpdateTaskEnv5;
       end;
@@ -949,18 +949,18 @@ var
       if LastKey=60928 then begin
         LastKey := 27;
       end;
-      UpdateMouseDrv2;
+      MouseDrvUpdateMouseDrv17;
       case LastKey of
         315: begin
           SetupIntlUpdateSetupIntl15;
         end;
         61184: begin
-          if (UserArea22=#2) and ((ord(SetuArea19)>=CentreCol-12) and (ord(SetuArea19)<=CentreCol-4)) then begin
-            UserArea26 := ord(SetuArea19)-(CentreCol-13);
+          if (FileArea28=#2) and ((ord(FileArea27)>=CentreCol-12) and (ord(FileArea27)<=CentreCol-4)) then begin
+            UserArea21 := ord(FileArea27)-(CentreCol-13);
             UserProfUpdateName;
             UserProfUpdateUserProf11;
-          end else if (UserArea22=#2) and ((ord(SetuArea19)>=CentreCol-28) and (ord(SetuArea19)<=CentreCol-14)) then begin
-            CallArea4 := ord(SetuArea19)-(CentreCol-29);
+          end else if (FileArea28=#2) and ((ord(FileArea27)>=CentreCol-28) and (ord(FileArea27)<=CentreCol-14)) then begin
+            CallArea4 := ord(FileArea27)-(CentreCol-29);
             if CallArea4<>Idx then begin
               if CallArea4<=Idx then begin
                 UserProfUpdateUserProf12;
@@ -969,15 +969,15 @@ var
               end;
               UserProfUpdateUserProf11;
             end;
-          end else if UserArea22>#3 then begin
-            dec(UserArea22, 3);
-            if (ord(UserArea22)<=PbFiArea3) and (ord(UserArea22)<=Temp6) then begin
-              if ord(UserArea22)<UserArea25 then begin
-                dec(UserArea24, UserArea25-ord(UserArea22));
-                dec(UserArea25, UserArea25-ord(UserArea22));
-              end else if ord(UserArea22)>UserArea25 then begin
-                inc(UserArea24, ord(UserArea22)-UserArea25);
-                inc(UserArea25, ord(UserArea22)-UserArea25);
+          end else if FileArea28>#3 then begin
+            dec(FileArea28, 3);
+            if (ord(FileArea28)<=PbFiArea3) and (ord(FileArea28)<=Temp6) then begin
+              if ord(FileArea28)<UserArea20 then begin
+                dec(UserArea19, UserArea20-ord(FileArea28));
+                dec(UserArea20, UserArea20-ord(FileArea28));
+              end else if ord(FileArea28)>UserArea20 then begin
+                inc(UserArea19, ord(FileArea28)-UserArea20);
+                inc(UserArea20, ord(FileArea28)-UserArea20);
               end;
               LastKey := 13;                                          { Check the keyboard input. }
             end;
@@ -996,78 +996,78 @@ var
           UserProfUpdateUserProf13;
         end;
         331: begin
-          dec(UserArea26);
-          if UserArea26<1 then begin
-            UserArea26 := 9;
+          dec(UserArea21);
+          if UserArea21<1 then begin
+            UserArea21 := 9;
           end;
           UserProfUpdateName;
           UserProfUpdateUserProf11;
         end;
         333: begin
-          inc(UserArea26);
-          if UserArea26>9 then begin
-            UserArea26 := 1;
+          inc(UserArea21);
+          if UserArea21>9 then begin
+            UserArea21 := 1;
           end;
           UserProfUpdateName;
           UserProfUpdateUserProf11;
         end;
         327: begin
-          if UserArea24>1 then begin
-            UserArea24 := 1;
-            UserArea25 := 1;
+          if UserArea19>1 then begin
+            UserArea19 := 1;
+            UserArea20 := 1;
             UserProfUpdateUserProf11;
           end else begin
-            UserArea26 := 1;
+            UserArea21 := 1;
             UserProfUpdateName;
             UserProfUpdateUserProf11;
           end;
         end;
         335: begin
-          if UserArea24<PbFiArea3 then begin
+          if UserArea19<PbFiArea3 then begin
             if Temp6<PbFiArea3 then begin
-              UserArea25 := Temp6;
+              UserArea20 := Temp6;
             end else begin
-              UserArea25 := PbFiArea3View;
+              UserArea20 := PbFiArea3View;
             end;
-            UserArea24 := PbFiArea3;
+            UserArea19 := PbFiArea3;
             UserProfUpdateUserProf11;
           end else begin
-            UserArea26 := 9;
+            UserArea21 := 9;
             UserProfUpdateName;
             UserProfUpdateUserProf11;
           end;
         end;
         32: begin
           if PbFiArea3>0 then begin
-            PWord(DialArea27View[UserArea24])^ := not PWord(DialArea27View[UserArea24])^;
-            UserProfUpdateUserProf5(UserArea25, UserArea24);
+            PWord(FidoArea32View[UserArea19])^ := not PWord(FidoArea32View[UserArea19])^;
+            UserProfUpdateUserProf5(UserArea20, UserArea19);
             UserProfUpdateUserProf7;
-            if FileArea23<>0 then begin
+            if FileArea30<>0 then begin
               UserProfUpdateUserProf10;
             end;
           end;
         end;
         42: begin
           for CallArea4 := 1 to PbFiArea3 do begin
-            if PWord(DialArea27View[CallArea4])^=0 then begin
-              PWord(DialArea27View[CallArea4])^ := 65535;
+            if PWord(FidoArea32View[CallArea4])^=0 then begin
+              PWord(FidoArea32View[CallArea4])^ := 65535;
             end else begin
-              PWord(DialArea27View[CallArea4])^ := 0;
+              PWord(FidoArea32View[CallArea4])^ := 0;
             end;
           end;
           UserProfUpdateUserProf11;
         end;
         43: begin
           for CallArea4 := 1 to PbFiArea3 do begin
-            if PWord(DialArea27View[CallArea4])^=0 then begin
-              PWord(DialArea27View[CallArea4])^ := 65535;
+            if PWord(FidoArea32View[CallArea4])^=0 then begin
+              PWord(FidoArea32View[CallArea4])^ := 65535;
             end;
           end;
           UserProfUpdateUserProf11;
         end;
         45: begin
           for CallArea4 := 1 to PbFiArea3 do begin
-            PWord(DialArea27View[CallArea4])^ := 0;
+            PWord(FidoArea32View[CallArea4])^ := 0;
           end;
           UserProfUpdateUserProf11;
         end;
@@ -1079,11 +1079,11 @@ var
         65, 97: begin
           if TermKeysGetTermKeys22(2) and (PbFiArea3<500) then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PbFilesClearPbFiles(PFields36(DialArea27View[PbFiArea3])^.f);
-            PWord(DialArea27View[PbFiArea3])^ := 0;
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PbFilesClearPbFiles(PFields36(FidoArea32View[PbFiArea3])^.f);
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
             if PbFiArea3>1 then begin
-              PFields6(DialArea27View[PbFiArea3])^.f := PFields6(DialArea27View[PbFiArea3-1])^.f;
+              PFields6(FidoArea32View[PbFiArea3])^.f := PFields6(FidoArea32View[PbFiArea3-1])^.f;
             end;
             CallArea15 := PbFiArea3;
             UserProfUpdateUserProf11;
@@ -1092,11 +1092,11 @@ var
         338: begin
           if TermKeysGetTermKeys22(2) and (PbFiArea3<500) then begin
             PbFilesClearPbFiles(Temp2);
-            UpdateUserProf(UserArea24, Temp3);
-            if UserArea24>1 then begin
-              PFields6(DialArea27View[UserArea24])^.f := PFields6(DialArea27View[UserArea24-1])^.f;
+            UpdateUserProf(UserArea19, Temp3);
+            if UserArea19>1 then begin
+              PFields6(FidoArea32View[UserArea19])^.f := PFields6(FidoArea32View[UserArea19-1])^.f;
             end;
-            PWord(DialArea27View[UserArea24])^ := 0;
+            PWord(FidoArea32View[UserArea19])^ := 0;
             UserProfUpdateUserProf11;
           end;
         end;
@@ -1104,7 +1104,7 @@ var
           if TermKeysGetTermKeys22(2) and (PbFiArea3>0) then begin
             IemsArea2 := 0;
             for CallArea4 := 1 to PbFiArea3 do begin
-              if PWord(DialArea27View[CallArea4])^<>0 then begin
+              if PWord(FidoArea32View[CallArea4])^<>0 then begin
                 inc(IemsArea2);
               end;
             end;
@@ -1114,11 +1114,11 @@ var
               if CallArea4=1 then begin
                 if ConfirmChoice('Are you sure to delete ALL '+LongStr(IemsArea2)+' entries', 0, 0) then begin
                   for CallArea4 := PbFiArea3 downto 1 do begin
-                    if PWord(DialArea27View[CallArea4])^<>0 then begin
+                    if PWord(FidoArea32View[CallArea4])^<>0 then begin
                       UserProfUpdateUserProf(CallArea4);
                     end;
                   end;
-                  FileArea15 := -1;
+                  FileArea20 := -1;
                 end;
               end else if CallArea4=2 then begin
                 UserProfWriteEntry;
@@ -1161,7 +1161,7 @@ var
         end;
         69, 101: begin
           if PbFiArea3>0 then begin
-            UserProfUpdateUserProf3(UserArea24, 0);
+            UserProfUpdateUserProf3(UserArea19, 0);
             UserProfUpdateUserProf11;
           end;
         end;
@@ -1180,11 +1180,11 @@ var
             Value2 := 0;
             LastKey := 0;                                             { Check the keyboard input. }
             repeat
-              OpenWindow(CentreCol-12, 10, char(CentreCol+12), char(12), ProtArea11, ProtArea11, 3, 1, ScrArea13,
+              OpenWindow(CentreCol-12, 10, char(CentreCol+12), char(12), ProtArea10, ProtArea10, 3, 1, ScrArea17,
   ' Speed search ');
-              WriteColourAt(3, 2, ProtArea11, ' Ctrl-Enter = Next ');
+              WriteColourAt(3, 2, ProtArea10, ' Ctrl-Enter = Next ');
               RunWindows3;
-              UserArea95 := ProtArea12;
+              UserArea76 := NodeArea11;
               ProcessWindows3(2, 1, 32, 20);
               UpdateOpCrt5(2, 1);
               write(StdOutput, Temp5);
@@ -1203,28 +1203,28 @@ var
               CloseWindow;
               RunWindows4;
               if Value2<>0 then begin
-                FidoArea9 := false;
-                while (CallArea4<=PbFiArea3) and not FidoArea9 do begin
+                FidoArea18 := false;
+                while (CallArea4<=PbFiArea3) and not FidoArea18 do begin
                   { Locate the text in the string. }
-                  if (pos(Temp5, UpdateApmiApmo4(PFields36(DialArea27View[CallArea4])^.f))<>0) or ((pos(Temp5,
+                  if (pos(Temp5, UpdateApmiApmo4(PFields36(FidoArea32View[CallArea4])^.f))<>0) or ((pos(Temp5,
   UpdateApmiApmo4(PFields37(
-    DialArea27View[CallArea4])^.f))<>0) or ((pos(Temp5, UpdateApmiApmo4(PFields38(DialArea27View[CallArea4])^.f))<>0) or (
+    FidoArea32View[CallArea4])^.f))<>0) or ((pos(Temp5, UpdateApmiApmo4(PFields38(FidoArea32View[CallArea4])^.f))<>0) or (
   (pos(Temp5, UpdateApmiApmo4(
-    PFields39(DialArea27View[CallArea4])^.f))<>0) or (pos(Temp5, UpdateApmiApmo4(PFields40(
-  DialArea27View[CallArea4])^.f))<>0)))) then begin
-                    FidoArea9 := true;
+    PFields39(FidoArea32View[CallArea4])^.f))<>0) or (pos(Temp5, UpdateApmiApmo4(PFields40(
+  FidoArea32View[CallArea4])^.f))<>0)))) then begin
+                    FidoArea18 := true;
                   end else begin
                     inc(CallArea4);
                   end;
                 end;
-                if FidoArea9 then begin
-                  UserArea24 := CallArea4;
+                if FidoArea18 then begin
+                  UserArea19 := CallArea4;
                   if Temp6>=PbFiArea3 then begin
-                    UserArea25 := UserArea24View;
-                  end else if PbFiArea3-UserArea24>=Temp6 then begin
-                    UserArea25 := 1;
+                    UserArea20 := UserArea19View;
+                  end else if PbFiArea3-UserArea19>=Temp6 then begin
+                    UserArea20 := 1;
                   end else begin
-                    UserArea25 := Temp6-(PbFiArea3-UserArea24);
+                    UserArea20 := Temp6-(PbFiArea3-UserArea19);
                   end;
                   UserProfUpdateUserProf11;
                   UserProfUpdateUserProf6;
@@ -1245,37 +1245,37 @@ var
         end;
         80, 112: begin
           if TermKeysGetTermKeys22(2) then begin
-            FidoArea9 := false;
-            if FileArea15<>(-1) then begin
-              FidoArea9 := ConfirmChoice('You are still online a system in this phonebook, assume hangup ?', 0, 0);
-              if FidoArea9 then begin
+            FidoArea18 := false;
+            if FileArea20<>(-1) then begin
+              FidoArea18 := ConfirmChoice('You are still online a system in this phonebook, assume hangup ?', 0, 0);
+              if FidoArea18 then begin
                 ReportDialogsCarrier(nil);
-                FidoArea9 := true;
+                FidoArea18 := true;
               end;
             end else begin
-              FidoArea9 := true;
+              FidoArea18 := true;
             end;
-            if FidoArea9 then begin
+            if FidoArea18 then begin
               SetHelpTopic('PHONEBOO.HLP', '^hP^n');                  { Select help for this screen. }
-              UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-              PbFiArea2 := PhonArea2;
+              ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+              PbFiArea2 := PhonArea3;
               ModemEdUpdateModemEd9(PbFiArea2);
-              if PbFiArea2<>PhonArea2 then begin
-                if CnstArea91View[ord(ExtPArea27)].a<>PbFiArea2 then begin
-                  FidoArea9 := true;
-                  if SetuArea52<>0 then begin
-                    FidoArea9 := ConfirmChoice('Use as default book for '+CnstAreaView[ord(ExtPArea27)].a, 0, 0);
+              if PbFiArea2<>PhonArea3 then begin
+                if CnstArea91View[ord(ExtPArea30)].a<>PbFiArea2 then begin
+                  FidoArea18 := true;
+                  if SetuArea50<>0 then begin
+                    FidoArea18 := ConfirmChoice('Use as default book for '+CnstAreaView[ord(ExtPArea30)].a, 0, 0);
                   end;
-                  if FidoArea9 then begin
-                    CnstArea91View[ord(ExtPArea27)].a := PbFiArea2;
+                  if FidoArea18 then begin
+                    CnstArea91View[ord(ExtPArea30)].a := PbFiArea2;
                   end;
                 end;
-                if FidoArea8<>0 then begin
+                if FidoArea16<>0 then begin
                   PhoneUIClearSave(0);
                 end;
-                PhonArea2 := PbFiArea2;
+                PhonArea3 := PbFiArea2;
                 PhoneUISetSize;
-                if FidoArea8<>0 then begin
+                if FidoArea16<>0 then begin
                   UserProfUpdateName;
                   UserProfUpdateUserProf11;
                 end else begin
@@ -1287,10 +1287,10 @@ var
         end;
         84, 116, 294: begin
           if PbFiArea3>0 then begin
-            if PFields23(DialArea27View[UserArea24])^.f=0 then begin
+            if PFields23(FidoArea32View[UserArea19])^.f=0 then begin
               TermKeysUpdateTermKeys19('No capturefile defined for this entry', 1);
             end else begin
-              PbFiArea2 := SetuArea93+PFields43(DialArea27View[UserArea24])^.f+'.CAP';
+              PbFiArea2 := SetuArea91+PFields43(FidoArea32View[UserArea19])^.f+'.CAP';
               if ReportDialogsEditor(PbFiArea2) and ConfirmChoice('Delete '+FaxTablGetFaxTabl2(PbFiArea2), 0, 0) then
   begin
                 SetFaxTabl(PbFiArea2);
@@ -1299,23 +1299,23 @@ var
           end;
         end;
         78, 110, 305: begin
-          if StarArea11<>0 then begin
+          if StarArea12<>0 then begin
             ShowDialogsConfiguration;
           end else if PbFiArea3>0 then begin
-            if PFields24(DialArea27View[UserArea24])^.f=0 then begin
+            if PFields24(FidoArea32View[UserArea19])^.f=0 then begin
               TermKeysUpdateTermKeys19('No notefile defined for this entry', 1);
-            end else if ReportDialogsEditor(PhonArea17+PFields44(DialArea27View[UserArea24])^.f+'.NOT') then begin
+            end else if ReportDialogsEditor(PhonArea16+PFields44(FidoArea32View[UserArea19])^.f+'.NOT') then begin
             end;
           end;
         end;
         292: begin
-          TermKeysUpdateDirectory(SetuArea94, SwapMode);
+          TermKeysUpdateDirectory(SetuArea92, SwapMode);
         end;
         119, 87: begin
           Flag := not Flag;
           UserProfUpdateUserProf11;
-          if Flag and (UserArea36>0) then begin
-            TermKeysUpdateTermKeys20('Flashing entries has not been called in '+LongStr(UserArea36)+' days', 30, 1);
+          if Flag and (UserArea44>0) then begin
+            TermKeysUpdateTermKeys20('Flashing entries has not been called in '+LongStr(UserArea44)+' days', 30, 1);
           end;
         end;
         301: begin
@@ -1324,19 +1324,19 @@ var
       end;
     { Check the keyboard input. }
     until ((LastKeyCh in [#13, #27, 'D', 'L', 'd', 'l']) and (UserArea5=0) or ((LastKey=65520) or (LastKey=4096))) and (
-    PbFiArea3>0) or ((LastKey=27) and (PbFiArea3=0) or ((LastKey=65535) or (HostArea4<>0)));
+    PbFiArea3>0) or ((LastKey=27) and (PbFiArea3=0) or ((LastKey=65535) or (HostArea6<>0)));
     CloseWindow;
-    if (UserArea35<>0) and ((ScreenRows='+') or (ScreenRows='2')) then begin
+    if (UserArea40<>0) and ((ScreenRows='+') or (ScreenRows='2')) then begin
       WindowsUpdateWindows41;
       DialogsUpdateDialogs17;
-      TermEngGetTermEng11(DialArea20, DialArea21);
+      TermEngGetTermEng11(FidoArea20, FidoArea21);
     end;
     CloseWindow;
     if (ArgView2<>0) or (LastKey=4096) then begin
       if (LastKeyCh in [#13, 'D', 'd']) and ((UserArea5=0) and (PbFiArea3>0)) then begin
         DialerUpdateDialer5(1);
-      end else if (LastKey<>27) and (DialArea24 or GetApCom3(longint(EngArea8))) then begin
-        TermKeysUpdateTermKeys19('You are allready online, hangup first', 1);
+      end else if (LastKey<>27) and (DialArea22 or GetApCom3(longint(EngArea8))) then begin
+        TermKeysUpdateTermKeys19('You are already online, hangup first', 1);
       end else if LastKey=4096 then begin
         DialerFindFileNumber(ArgView2);
       end else if (LastKeyCh in ['L', 'l']) and ((UserArea5=0) and (PbFiArea3>0)) then begin
@@ -1349,10 +1349,10 @@ var
 
 
 begin
-  if FidoArea8=0 then begin
+  if FidoArea16=0 then begin
     PhoneUISetSize;
   end;
-  if FidoArea8<>0 then begin
+  if FidoArea16<>0 then begin
     if maxavail<16384 then begin                                      { Check the largest free heap block. }
       TermKeysUpdateTermKeys19('Not enough memory', 1);
     end else begin
@@ -1366,16 +1366,16 @@ begin
             end;
           end;
         until LastKey<>4095;                                          { Check the keyboard input. }
-        if (UserArea>189) and ((DgroArea8<>0) and (ElapsedSecs(1)>30)) then begin
+        if (UserArea>189) and ((DgroArea9<>0) and (ElapsedSecs(1)>30)) then begin
           TermKeysUpdateTermKeys14;
         end;
       end else if PbFiArea3>0 then begin
         if Arg10<=PbFiArea3 then begin
-          UserArea24 := Arg10;
+          UserArea19 := Arg10;
         end;
         DialerUpdateDialer5(1);
       end;
-      EngArea34 := 0;
+      EngArea36 := 0;
       StartClock(6);                                                  { Mark the start of the interval. }
     end;
   end;

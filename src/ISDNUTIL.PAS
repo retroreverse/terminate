@@ -110,7 +110,7 @@ begin
     IsdnUtilGetIsdnUtil4 := false;
   end else begin
     Addr2 := ptr(Num2, Temp3+9);
-    IsdnUtilGetIsdnUtil4 := PWord(Addr2)^=DgroArea116;
+    IsdnUtilGetIsdnUtil4 := PWord(Addr2)^=DgroArea155;
   end;
 end;
 

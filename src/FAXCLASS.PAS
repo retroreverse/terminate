@@ -96,25 +96,25 @@ procedure FaxClassSetStatus(var Arg9; Arg8: longint);
 
 begin
   if not GetSmalHel3(pointer(Arg9), 722) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView(pointer(Arg9))^ do begin
       if not GetSmalHel3(FieldValue, 4096) then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeFaxClass(pointer(Arg9));
       end else begin
         FieldCount := Arg8;
         FieldValue2 := 1;
         FieldValue3 := 0;
         FieldValue4 := 0;
-        FieldWord := DgroArea31;
+        FieldWord := DgroArea74;
         FieldWord2 := 9600;
         FieldValue5 := 48;
         FieldWord3 := 1;
         FieldWord4 := 0;
         FieldWord5 := FaxVArea;
-        FieldWord6 := DgroArea32;
-        FieldWord7 := DgroArea33;
+        FieldWord6 := DgroArea75;
+        FieldWord7 := DgroArea76;
         FieldValue6 := 0;
         FieldValue7 := 48;
         FieldCount2 := 0;
@@ -195,12 +195,12 @@ begin
       end;
       if Arg8<>0 then begin
         if (FieldPtr3<>nil) and (FieldValue18<>0) then begin
-          ApTimerUpdateApTimer2(FaxCArea8);
+          ApTimerUpdateApTimer2(FaxCArea9);
           ChangeBaud(pointer(FieldCount4), FieldCount5);
           FieldValue18 := 0;
         end;
       end else if (FieldPtr3<>nil) and (FieldValue18=0) then begin
-        ApTimerUpdateApTimer2(FaxCArea8);
+        ApTimerUpdateApTimer2(FaxCArea9);
         ChangeBaud(pointer(FieldCount4), longint(FieldPtr3));
         FieldValue18 := 1;
       end;
@@ -222,7 +222,7 @@ begin
       end;
       FieldCount6 := Arg9;
       if Arg8=nil then begin
-        UartArea37(FieldCount7, FieldPtr6, Value2, Temp2, Value, 0);
+        UartArea38(FieldCount7, FieldPtr6, Value2, Temp2, Value, 0);
       end else begin
         FieldPtr6 := Arg8;
       end;
@@ -240,7 +240,7 @@ begin
       with PView12(FieldPtr10)^ do begin
       end;
       if PFields3(FieldCount8)^.f<>0 then begin
-        CompArea5(FieldCount8, 2926);
+        CompArea6(FieldCount8, 2926);
         FaxClassGetFaxClass26 := true;
       end else begin
         FaxClassGetFaxClass26 := false;
@@ -388,9 +388,9 @@ begin
       with PView24(FieldPtr14)^ do begin
       end;
       FaxClassSetStatus3 := false;
-      UpdateApMisc(0);
-      while CompArea4(FieldCount10)<>0 do begin
-        CompArea3(FieldCount10, Temp2);
+      ApMiscUpdateApMisc(0);
+      while CompArea5(FieldCount10)<>0 do begin
+        CompArea4(FieldCount10, Temp2);
         if Temp2=13 then begin
           if byte(Arg7)<>0 then begin
             FaxClassSetStatus3 := true;
@@ -433,8 +433,8 @@ begin
     with PView31(FieldPtr17)^ do begin
       with PView30(FieldPtr18)^ do begin
         for Temp7 := 1 to ArgView do begin
-          ApTimerUpdateApTimer2(DgroArea39);
-          FaxCArea35(FieldCount11, ArgView2[Temp7]);
+          ApTimerUpdateApTimer2(DgroArea82);
+          FaxCArea30(FieldCount11, ArgView2[Temp7]);
         end;
       end;
     end;
@@ -450,7 +450,7 @@ begin
   with PView35(Arg9)^ do begin
     with PView34(FieldPtr19)^ do begin
       with PView33(FieldPtr20)^ do begin
-        ApTimerUpdateApTimer2(DgroArea37);
+        ApTimerUpdateApTimer2(DgroArea80);
         ProcessFaxClass(Arg9, Arg8+#13);
         FaxClassStartTimer(Arg9);
       end;
@@ -465,7 +465,7 @@ begin
   with PView38(Arg9)^ do begin
     with PView37(FieldPtr21)^ do begin
       with PView36(FieldPtr22)^ do begin
-        ApTimerUpdateApTimer2(FaxCArea6);
+        ApTimerUpdateApTimer2(FaxCArea7);
         ProcessFaxClass(Arg9, Arg8+#13);
         FaxClassStartTimer(Arg9);
       end;
@@ -480,7 +480,7 @@ begin
   with PView41(Arg8)^ do begin
     with PView40(FieldPtr23)^ do begin
       with PView39(FieldPtr24)^ do begin
-        ApTimerUpdateApTimer2(FaxCArea6);
+        ApTimerUpdateApTimer2(FaxCArea7);
         ProcessFaxClass(Arg8, 'AT+FRH=3'#13);
         FaxClassStartTimer(Arg8);
       end;
@@ -495,7 +495,7 @@ begin
   with PView44(Arg8)^ do begin
     with PView43(FieldPtr25)^ do begin
       with PView42(FieldPtr26)^ do begin
-        ApTimerUpdateApTimer2(FaxCArea6);
+        ApTimerUpdateApTimer2(FaxCArea7);
         ProcessFaxClass(Arg8, 'AT+FTH=3'#13);
         FaxClassStartTimer(Arg8);
       end;
@@ -541,7 +541,7 @@ begin
           FaxClassSetStatus4 := true;
         end else begin
           FaxClassSetStatus4 := false;
-          UpdateApMisc(9950);
+          ApMiscUpdateApMisc(9950);
         end;
       end;
     end;
@@ -558,12 +558,12 @@ begin
       end;
       FlushInBuffer(FieldCount13);
       FlushOutBuffer(FieldCount13);
-      FaxCArea34(FieldCount13, 0, 0);
-      ApTimerUpdateApTimer2(FaxCArea4);
-      FaxCArea34(FieldCount13, 1, 1);
+      ExtPArea39(FieldCount13, 0, 0);
+      ApTimerUpdateApTimer2(FaxCArea5);
+      ExtPArea39(FieldCount13, 1, 1);
     end;
   end;
-  ApTimerUpdateApTimer2(FaxCArea4);
+  ApTimerUpdateApTimer2(FaxCArea5);
 end;
 
 
@@ -685,7 +685,7 @@ begin
         ApFaxUpdateApFax86(FieldText11);
         Arg9 := FieldText11;
       end;
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       FaxClassCopyText2 := true;
     end;
   end;
@@ -743,7 +743,7 @@ begin
             byte(Arg8) := 49;
           end else begin
             byte(Arg8) := 48;
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
           end;
         end;
       end;
@@ -1070,7 +1070,7 @@ begin
             end;
           end;
           if PortStatus=2923 then begin
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             Value2 := true;
           end else begin
             NewTimer(FieldValue47, 36);                               { Start the timeout. }
@@ -1090,12 +1090,12 @@ begin
     with PView76(FieldPtr42)^ do begin
       with PView75(FieldPtr43)^ do begin
       end;
-      ApTimerUpdateApTimer2(DgroArea36);
-      FaxCArea35(FieldCount24, 255);
+      ApTimerUpdateApTimer2(DgroArea79);
+      FaxCArea30(FieldCount24, 255);
       if Arg8<>0 then begin
-        FaxCArea35(FieldCount24, 19);
+        FaxCArea30(FieldCount24, 19);
       end else begin
-        FaxCArea35(FieldCount24, 3);
+        FaxCArea30(FieldCount24, 3);
       end;
     end;
   end;
@@ -1109,8 +1109,8 @@ begin
     with PView79(FieldPtr44)^ do begin
       with PView78(FieldPtr45)^ do begin
       end;
-      FaxCArea35(FieldCount25, 16);
-      FaxCArea35(FieldCount25, 3);
+      FaxCArea30(FieldCount25, 16);
+      FaxCArea30(FieldCount25, 3);
     end;
   end;
 end;
@@ -1124,7 +1124,7 @@ begin
       with PView81(FieldPtr47)^ do begin
       end;
       RunFaxClass7(Arg7, 1);
-      FaxCArea35(FieldCount26, Arg8);
+      FaxCArea30(FieldCount26, Arg8);
     end;
   end;
   RunFaxClass8(Arg7);
@@ -1140,12 +1140,12 @@ begin
     with PView85(FieldPtr48)^ do begin
       with PView84(FieldPtr49)^ do begin
         RunFaxClass7(Arg8, 0);
-        FaxCArea35(FieldCount27, 67);
+        FaxCArea30(FieldCount27, 67);
         for Temp2 := 19 downto FieldValue49 do begin
-          FaxCArea35(FieldCount27, 32);
+          FaxCArea30(FieldCount27, 32);
         end;
         for Temp2 := FieldValue49 downto 1 do begin
-          FaxCArea35(FieldCount27, FieldData11[Temp2]);
+          FaxCArea30(FieldCount27, FieldData11[Temp2]);
         end;
       end;
     end;
@@ -1165,11 +1165,11 @@ begin
       end;
       RunFaxClass7(Arg7, 1);
       if Arg8<>0 then begin
-        FaxCArea35(FieldCount28, 128);
+        FaxCArea30(FieldCount28, 128);
       end else begin
-        FaxCArea35(FieldCount28, 131);
+        FaxCArea30(FieldCount28, 131);
       end;
-      FaxCArea35(FieldCount28, 0);
+      FaxCArea30(FieldCount28, 0);
       Value2 := 2;
       if (Arg8<>0) or (FieldValue50=49) then begin
         Value2 := Value2 or 64;
@@ -1215,7 +1215,7 @@ begin
           Value2 := Value2 or 4;
         end;
       end;
-      FaxCArea35(FieldCount28, Value2);
+      FaxCArea30(FieldCount28, Value2);
       if Arg8=0 then begin
         FieldData12 := FaxRateTextView[FieldWord20];
       end;
@@ -1227,8 +1227,8 @@ begin
       if (Arg8<>0) or (FieldWord21 and 2<>0) then begin
         Value2 := Value2 or 1;
       end;
-      FaxCArea35(FieldCount28, Value2);
-      FaxCArea35(FieldCount28, 0);
+      FaxCArea30(FieldCount28, Value2);
+      FaxCArea30(FieldCount28, 0);
     end;
   end;
   RunFaxClass8(Arg7);
@@ -1244,12 +1244,12 @@ begin
     with PView91(FieldPtr52)^ do begin
       with PView90(FieldPtr53)^ do begin
         RunFaxClass7(Arg8, 0);
-        FaxCArea35(FieldCount29, 64);
+        FaxCArea30(FieldCount29, 64);
         for Temp2 := 19 downto FieldValue52 do begin
-          FaxCArea35(FieldCount29, 32);
+          FaxCArea30(FieldCount29, 32);
         end;
         for Temp2 := FieldValue52 downto 1 do begin
-          FaxCArea35(FieldCount29, FieldData14[Temp2]);
+          FaxCArea30(FieldCount29, FieldData14[Temp2]);
         end;
       end;
     end;
@@ -1269,7 +1269,7 @@ begin
       with PView93(FieldPtr55)^ do begin
         Temp2 := FieldWord22 div 100*17;
         for Num := 1 to Temp2 do begin
-          FaxCArea35(FieldCount30, 0);
+          FaxCArea30(FieldCount30, 0);
         end;
         RunFaxClass8(Arg8);
       end;
@@ -1305,7 +1305,7 @@ begin
           128: begin
             FaxClassClearBuffer(Arg9, 1, FieldValue60, FieldValue61);
             if (FieldValue62=0) and (FieldWord24 and 1<>0) or (FieldValue63=0) and (FieldWord24 and 2<>0) then begin
-              UpdateApMisc(9810);
+              ApMiscUpdateApMisc(9810);
             end else begin
               FieldWord23 := 40;
               FieldValue59 := 1;
@@ -1326,7 +1326,7 @@ begin
             byte(Arg8) := 1;
           end;
           250: begin
-            UpdateApMisc(9902);
+            ApMiscUpdateApMisc(9902);
           end;
         end;
       end;
@@ -1340,13 +1340,13 @@ procedure FaxClassSetStatus7(var Arg10; Arg9: TStr20; Arg8: longint);
 
 begin
   if not GetSmalHel3(pointer(Arg10), 532) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView99(pointer(Arg10))^ do begin
       FieldPtr58 := nil;
       FaxClassSetStatus(FieldPtr59, Arg8);
       if FieldPtr59=nil then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeFaxClass2(pointer(Arg10));
         exit;
       end;
@@ -1362,7 +1362,7 @@ begin
         with PView100(FieldPtr62)^ do begin
           ApFaxSetStatus2(FieldPtr63);
           if FieldPtr63=nil then begin
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             FreeFaxClass2(pointer(Arg10));
           end else begin
             FieldValue66 := 0;
@@ -1371,7 +1371,7 @@ begin
             FieldValue67 := 0;
             FieldValue68 := 0;
             FieldValue69 := 0;
-            FieldWord26 := DgroArea30;
+            FieldWord26 := DgroArea73;
             FieldCount31 := 0;
             FieldCount32 := 0;
             FieldValue70 := 1;
@@ -1429,7 +1429,7 @@ begin
         for Temp2 := 1 to Arg8 do begin
           PutString(pointer(FieldCount33), #0'€²Y'#1#0);
           for Num := 6 to FieldWord27 do begin
-            FaxCArea35(FieldCount33, 0);
+            FaxCArea30(FieldCount33, 0);
           end;
         end;
       end;
@@ -1449,9 +1449,9 @@ begin
       with PView109(FieldPtr68)^ do begin
         for Temp2 := 1 to Arg8 do begin
           if TItems2(Arg7)[Temp2]=16 then begin
-            FaxCArea35(FieldCount34, 16);
+            FaxCArea30(FieldCount34, 16);
           end;
-          FaxCArea35(FieldCount34, TItems2(Arg7)[Temp2]);
+          FaxCArea30(FieldCount34, TItems2(Arg7)[Temp2]);
         end;
       end;
     end;
@@ -1476,13 +1476,13 @@ begin
           inc(Num, 2);
           for Temp2 := Num to Num+Value4-1 do begin
             if TItems2(Arg7)[Temp2]=16 then begin
-              FaxCArea35(FieldCount36, 16);
+              FaxCArea30(FieldCount36, 16);
             end;
-            FaxCArea35(FieldCount36, TItems2(Arg7)[Temp2]);
+            FaxCArea30(FieldCount36, TItems2(Arg7)[Temp2]);
           end;
           if Value4<FieldWord28 then begin
             for Temp2 := 1 to FieldWord28-Value4 do begin
-              FaxCArea35(FieldCount36, 0);
+              FaxCArea30(FieldCount36, 0);
             end;
             inc(FieldCount35, FieldWord28);
           end else begin
@@ -1507,12 +1507,12 @@ begin
   with PView117(Arg9)^ do begin
     with PView116(FieldPtr71)^ do begin
       with PView115(FieldPtr72)^ do begin
-        FieldData19 := ApmiApmoGetApmiApmo4(Arg8, FaxRArea9);
-        FieldCh := FaxArea8;
-        FaxArea8 := chr(64);
+        FieldData19 := ApmiApmoGetApmiApmo4(Arg8, FaxRArea10);
+        FieldCh := FaxArea12;
+        FaxArea12 := chr(64);
         assign(FieldData20, FieldData19);                             { Associate the file with its DOS name. }
         reset(FieldData20, 1);
-        FaxArea8 := FieldCh;
+        FaxArea12 := FieldCh;
         Num5 := ioresult;
         if Num5<>0 then begin
           FaxClassReadBlock2 := Num5;
@@ -1527,7 +1527,7 @@ begin
           end else begin
             move(FieldValue75, Temp11.f, 6);
             Value8 := 6;
-            if Temp10<>FaxCArea10 then begin
+            if Temp10<>FaxCArea11 then begin
               FaxClassReadBlock2 := 9970;
               close(FieldData20);
               if ioresult<>0 then begin                               { Check the file operation. }
@@ -1555,9 +1555,9 @@ begin
         if FieldValue76<>0 then begin
           if FieldValue78<>0 then begin
             close(FieldData21);                                       { Release the file handle. }
-            UpdateApMisc(FaxClassReadBlock2(Arg8, FieldText15));
+            ApMiscUpdateApMisc(FaxClassReadBlock2(Arg8, FieldText15));
             if PortStatus<>0 then begin
-              CompArea5(FieldCount38, PortStatus);
+              CompArea6(FieldCount38, PortStatus);
               exit;
             end;
           end else begin
@@ -1572,16 +1572,16 @@ begin
           inc(FieldWord29);
           FieldCount37 := 0;
         end;
-        UpdateApMisc(FaxClassReadBlock(Arg8, FieldWord29));
+        ApMiscUpdateApMisc(FaxClassReadBlock(Arg8, FieldWord29));
       end;
       if PortStatus<>0 then begin
-        CompArea5(FieldCount38, PortStatus);
+        CompArea6(FieldCount38, PortStatus);
       end else begin
         blockread(FieldData21, FieldValue79, 16);                     { Read the next block. }
         FieldValue80 := byte(FlagIsSet(FieldWord30, 4));
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if PortStatus<>0 then begin
-          CompArea5(FieldCount38, PortStatus);
+          CompArea6(FieldCount38, PortStatus);
         end else begin
           if FieldWord30 and 1<>0 then begin
             FieldValue81 := 49;
@@ -1607,37 +1607,37 @@ begin
           close(FieldData22);                                         { Release the file handle. }
           if ioresult<>0 then begin
           end;
-          UpdateApMisc(FaxClassReadBlock2(Arg8, FieldText16));
+          ApMiscUpdateApMisc(FaxClassReadBlock2(Arg8, FieldText16));
           if PortStatus<>0 then begin
-            CompArea5(FieldCount39, PortStatus);
+            CompArea6(FieldCount39, PortStatus);
             exit;
           end;
-          UpdateApMisc(FaxClassReadBlock(Arg8, 1));
+          ApMiscUpdateApMisc(FaxClassReadBlock(Arg8, 1));
           if PortStatus<>0 then begin
-            CompArea5(FieldCount39, PortStatus);
+            CompArea6(FieldCount39, PortStatus);
             exit;
           end;
           blockread(FieldData22, FieldValue84, 16);                   { Read the next block. }
           FieldValue85 := byte(FlagIsSet(FieldWord31, 4));
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus<>0 then begin
-            CompArea5(FieldCount39, PortStatus);
+            CompArea6(FieldCount39, PortStatus);
             exit;
           end;
         end else begin
-          FieldCh2 := FaxArea8;
-          FaxArea8 := chr(64);
+          FieldCh2 := FaxArea12;
+          FaxArea12 := chr(64);
           assign(FieldFile2, FieldText16);                            { Associate the file with its DOS name. }
           reset(FieldFile2);
-          FaxArea8 := FieldCh2;
-          UpdateApMisc(ioresult);
+          FaxArea12 := FieldCh2;
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus<>0 then begin
-            CompArea5(FieldCount39, PortStatus);
+            CompArea6(FieldCount39, PortStatus);
             exit;
           end else begin
             FieldValue87 := 1;
             if not ApFaxReadBlock(pointer(FieldCount40), 48, FieldValue86=49) then begin
-              CompArea5(FieldCount39, 9803);
+              CompArea6(FieldCount39, 9803);
               exit;
             end;
           end;
@@ -1673,8 +1673,8 @@ var
         with PView124(FieldPtr78)^ do begin
           Temp2 := 0;
           Value := 0;
-          while (CompArea4(FieldCount41)<>0) and (Temp2=0) do begin
-            CompArea3(FieldCount41, Letter);
+          while (CompArea5(FieldCount41)<>0) and (Temp2=0) do begin
+            CompArea4(FieldCount41, Letter);
             FieldText17 := FieldText17+Letter;
             if ApPortUpperChar(FieldValue88, Letter, #13#10, 0) then begin
               FieldText17 := ApmiApmoGetApmiApmo(FieldText17);
@@ -1686,11 +1686,11 @@ var
                     31, 32, 29: begin
                     end;
                   else
-                    CompArea5(FieldCount41, 9940);
+                    CompArea6(FieldCount41, 9940);
                     FieldValue92 := 43;
                   end;
                 end else if FaxClassFindText3(Arg8) and (FieldValue92<>38) then begin
-                  CompArea5(FieldCount41, 9807);
+                  CompArea6(FieldCount41, 9807);
                   FieldWord32 := FaxClassCopyText(Arg8);
                   FieldValue92 := 43;
                 end;
@@ -1698,7 +1698,7 @@ var
             end else if ApPortUpperChar(FieldValue90, Letter, #16#3, 0) then begin
               FieldValue91 := byte(FaxClassSetStatus6(Arg8, Num));
               if (PortStatus=9902) or (PortStatus=9810) then begin
-                CompArea5(FieldCount41, PortStatus);
+                CompArea6(FieldCount41, PortStatus);
                 FieldValue92 := 43;
                 Value := 1;
               end;
@@ -1707,7 +1707,7 @@ var
                   RunFaxClass5(Arg8);
                   FieldValue92 := 11;
                 end else begin
-                  CompArea5(FieldCount41, 9806);
+                  CompArea6(FieldCount41, 9806);
                   FieldValue92 := 43;
                 end;
               end;
@@ -1752,11 +1752,11 @@ var
       with PView131(FieldPtr82)^ do begin
         with PView130(FieldPtr83)^ do begin
           if GetApCom3(FieldCount43) then begin
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             PutString(pointer(FieldCount43), '+++');
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             RunFaxClass2(Arg8, 'ATH0');
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             FlushInBuffer(FieldCount43);
             if GetApCom3(FieldCount43) then begin
               RunFaxClass6(Arg8);
@@ -1774,14 +1774,14 @@ begin
   with PView135(Arg8)^ do begin
     with PView134(FieldPtr86)^ do begin
       with PView133(FieldPtr87)^ do begin
-        UpdateApMisc(FieldWord35);
+        ApMiscUpdateApMisc(FieldWord35);
         if (PortStatus<>2926) and FaxClassGetFaxClass26(Arg8) then begin
           FlushOutBuffer(longint(FieldPtr84));
           PutString(FieldPtr84, #16#3);
           if (FieldValue93=3) and ((FieldData29>17) and (FieldData29<41)) then begin
             PutString(FieldPtr84, 'AT+FK'#13);
           end;
-          UpdateApMisc(2926);
+          ApMiscUpdateApMisc(2926);
           FieldData29 := 43;
         end;
         { Test for timeout. }
@@ -1798,7 +1798,7 @@ begin
           if TimerExpired(FieldData27) then begin                     { Test for timeout. }
             case FieldData29 of
               32: begin
-                FaxCArea35View(FieldPtr84, 32);
+                FaxCArea30View(FieldPtr84, 32);
                 FieldData29 := 28;
               end;
               35: begin
@@ -1806,7 +1806,7 @@ begin
                 FieldData29 := 41;
               end;
             else
-              CompArea5View(FieldPtr84, 2923);
+              CompArea6View(FieldPtr84, 2923);
               FieldData29 := 43;
             end;
           end else if Value=0 then begin
@@ -1826,16 +1826,16 @@ begin
               FieldIndex3 := 0;
               FieldWord44 := 0;
               if FieldValue95<>0 then begin
-                UpdateApMisc(FaxClassReadBlock2(Arg8, FieldText19));
+                ApMiscUpdateApMisc(FaxClassReadBlock2(Arg8, FieldText19));
                 if PortStatus<>0 then begin
-                  CompArea5View(FieldPtr84, PortStatus);
+                  CompArea6View(FieldPtr84, PortStatus);
                   FieldData29 := 43;
                   goto Branch;
                 end;
                 move(FieldValue99, Temp13.f, 6);                      { Copy the data to the destination. }
                 Value9 := 6;
-                if Temp12<>FaxCArea10 then begin
-                  CompArea5View(FieldPtr84, 9970);
+                if Temp12<>FaxCArea11 then begin
+                  CompArea6View(FieldPtr84, 9970);
                   FieldData29 := 43;
                   goto Branch;
                 end;
@@ -1843,7 +1843,7 @@ begin
               end else if FieldValue96<>0 then begin
                 FieldWord37 := 0;
               end else begin
-                CompArea5View(FieldPtr84, 9917);
+                CompArea6View(FieldPtr84, 9917);
                 FieldData29 := 43;
                 goto Branch;
               end;
@@ -1861,20 +1861,20 @@ begin
             if FieldValue96<>0 then begin
               FieldWord38 := 1;
               FieldValue97 := 1;
-              FieldFlag11 := pos('.'+FaxRArea9, FieldText20)<>0;      { Locate the text in the string. }
+              FieldFlag11 := pos('.'+FaxRArea10, FieldText20)<>0;     { Locate the text in the string. }
             end;
             if FieldValue95<>0 then begin
-              UpdateApMisc(FaxClassReadBlock(Arg8, FieldIndex));
+              ApMiscUpdateApMisc(FaxClassReadBlock(Arg8, FieldIndex));
               if PortStatus<>0 then begin
-                CompArea5View(FieldPtr84, PortStatus);
+                CompArea6View(FieldPtr84, PortStatus);
                 FieldData29 := 43;
                 goto Branch;
               end;
               blockread(FieldData28, FieldCount46, 16);
               FieldValue100 := byte(FlagIsSet(FieldWord46, 4));       { Test the selected bits. }
-              UpdateApMisc(ioresult);
+              ApMiscUpdateApMisc(ioresult);
               if PortStatus<>0 then begin
-                CompArea5View(FieldPtr84, PortStatus);
+                CompArea6View(FieldPtr84, PortStatus);
                 FieldData29 := 43;
                 goto Branch;
               end;
@@ -1913,7 +1913,7 @@ begin
             if FaxClassFindText(Arg8) then begin
               FieldData29 := 7;
             end else begin
-              CompArea5View(FieldPtr84, 9805);
+              CompArea6View(FieldPtr84, 9805);
               FieldData29 := 43;
             end;
           end;
@@ -1922,7 +1922,7 @@ begin
               RunFaxClass2(Arg8, 'AT+FLID="'+FieldData25+'"');
               FieldData29 := 5;
             end else begin
-              CompArea5View(FieldPtr84, 9805);
+              CompArea6View(FieldPtr84, 9805);
               FieldData29 := 43;
             end;
           end;
@@ -1936,7 +1936,7 @@ begin
               RunFaxClass2(Arg8, 'AT+FDIS='+FieldCh3+','+GetFaxClass2(Arg8)+','+Value4+',2,0,'+FieldCh4+',0,0');
               FieldData29 := 6;
             end else begin
-              CompArea5View(FieldPtr84, 9805);
+              CompArea6View(FieldPtr84, 9805);
               FieldData29 := 43;
             end;
           end;
@@ -1944,7 +1944,7 @@ begin
             if FaxClassFindText(Arg8) then begin
               FieldData29 := 7;
             end else begin
-              CompArea5View(FieldPtr84, 9805);
+              CompArea6View(FieldPtr84, 9805);
               FieldData29 := 43;
             end;
           end;
@@ -1976,7 +1976,7 @@ begin
               FaxClassStartTimer(Arg8);
             end else if FaxClassFindText(Arg8) then begin
               if FieldValue103<>0 then begin
-                ApTimerUpdateApTimer2(FaxCArea7);
+                ApTimerUpdateApTimer2(FaxCArea8);
                 RunFaxClass5(Arg8);
                 FieldValue103 := 0;
                 FieldData29 := 10;
@@ -1993,27 +1993,27 @@ begin
               end else begin
                 RunFaxData(Arg8, 0, 0);
                 if FlagIsSet(FieldWord40, 1) then begin
-                  CompArea5View(FieldPtr84, 9802);
+                  CompArea6View(FieldPtr84, 9802);
                   FieldData29 := 43;
                 end else begin
                   close(FieldData28);
                   if ioresult=0 then begin
                   end;
-                  CompArea5View(FieldPtr84, 9802);
+                  CompArea6View(FieldPtr84, 9802);
                   RunFaxData2(Arg8, FieldText18, FieldText19, 2);
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   FieldWord39 := 1;
                   FieldData29 := 1;
                 end;
               end;
             end else if pos('VOICE', FieldText22)>0 then begin
-              CompArea5View(FieldPtr84, 9800);
+              CompArea6View(FieldPtr84, 9800);
               FieldData29 := 43;
             end else if pos('NO DIAL', FieldText22)>0 then begin
-              CompArea5View(FieldPtr84, 9944);
+              CompArea6View(FieldPtr84, 9944);
               FieldData29 := 43;
             end else if FaxClassFindTextCarrier(Arg8) then begin
-              CompArea5View(FieldPtr84, 9943);
+              CompArea6View(FieldPtr84, 9943);
               FieldData29 := 43;
             end else begin
               FaxClassStartTimer(Arg8);
@@ -2062,7 +2062,7 @@ begin
               if not FlagIsSet(FieldWord40, 16) then begin            { Test the selected bits. }
                 RunApCom(longint(FieldPtr84));
               end;
-              ApTimerUpdateApTimer2(FaxCArea7);
+              ApTimerUpdateApTimer2(FaxCArea8);
               RunFaxClass4(Arg8);
               FieldData29 := 15;
               FieldValue104 := 0;
@@ -2072,12 +2072,12 @@ begin
             if FaxClassFindText(Arg8) then begin
               if FieldValue103<>0 then begin
                 if FieldValue104<>0 then begin
-                  ApTimerUpdateApTimer2(FaxCArea7);
+                  ApTimerUpdateApTimer2(FaxCArea8);
                   RunFaxClass3(Arg8, 'AT+FTM='+FieldText23);
                   FieldValue103 := 0;
                   FieldData29 := 16;
                 end else begin
-                  ApTimerUpdateApTimer2(FaxCArea7);
+                  ApTimerUpdateApTimer2(FaxCArea8);
                   RunFaxClass5(Arg8);
                   FieldData29 := 11;
                 end;
@@ -2112,21 +2112,21 @@ begin
               end else begin
                 RunFaxData(Arg8, 0, 0);
                 if FlagIsSet(FieldWord40, 1) then begin
-                  CompArea5View(FieldPtr84, 9802);
+                  CompArea6View(FieldPtr84, 9802);
                   FieldValue98 := 1;
                   FieldData29 := 43;
                 end else begin
                   close(FieldData28);
                   if ioresult=0 then begin
                   end;
-                  CompArea5View(FieldPtr84, 9802);
+                  CompArea6View(FieldPtr84, 9802);
                   RunFaxData2(Arg8, FieldText18, FieldText19, 2);
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   FieldData29 := 1;
                 end;
               end;
             end else if pos('VOICE', FieldText22)>0 then begin
-              CompArea5View(FieldPtr84, 9800);
+              CompArea6View(FieldPtr84, 9800);
               FieldData29 := 43;
             end else begin
               FaxClassStartTimer(Arg8);
@@ -2137,7 +2137,7 @@ begin
               ApFaxUpdateApFax86(FieldText22);
               DispatchFaxClass2(Arg8, FieldText22);
               if (FieldWord46 and 2<>0) and (FieldValue106=0) or (FieldWord46 and 1<>0) and (FieldValue107=0) then begin
-                UpdateApMisc(9810);
+                ApMiscUpdateApMisc(9810);
                 FieldData29 := 43;
               end else begin
                 FieldWord39 := 40;
@@ -2166,8 +2166,8 @@ begin
             end;
           end;
           19: begin
-            if CompArea4View(FieldPtr84)<>0 then begin
-              CompArea3View(FieldPtr84, Letter);
+            if CompArea5View(FieldPtr84)<>0 then begin
+              CompArea4View(FieldPtr84, Letter);
             end else begin
               Letter := chr(0);
             end;
@@ -2185,13 +2185,13 @@ begin
             if OutBuffFree(longint(FieldPtr84))>=2048 then begin
               FieldData29 := 21;
             end else if TimerExpired(FieldData27) then begin
-              CompArea5View(FieldPtr84, 2923);
+              CompArea6View(FieldPtr84, 2923);
               FieldData29 := 43;
             end;
           end;
           21: begin
             if not ApFaxReadBlock(FieldPtr88, 16, FieldCh3='1') then begin
-              CompArea5View(FieldPtr84, 9803);
+              CompArea6View(FieldPtr84, 9803);
               FieldData29 := 43;
               goto Branch;
             end;
@@ -2200,7 +2200,7 @@ begin
               ProcessFaxClass5(Arg8, FaxCArea);
               Num6 := OutBuffUsed(longint(FieldPtr84));
               for Num2 := Num6 to FaxCArea3 do begin
-                FaxCArea35View(FieldPtr84, 0);
+                FaxCArea30View(FieldPtr84, 0);
               end;
               for Num2 := 1 to PFields11(PPointer(FieldPtr88)^)^.f do begin
                 ApFaxUpdateApFax91(FieldPtr88, Temp12, Value10, PByte(FieldPtr85)^, FieldWord49, 1);
@@ -2212,7 +2212,7 @@ begin
             end;
             Num6 := OutBuffUsed(longint(FieldPtr84));
             for Num2 := Num6 to FaxCArea3 do begin
-              FaxCArea35View(FieldPtr84, 0);
+              FaxCArea30View(FieldPtr84, 0);
             end;
             if FieldValue96=0 then begin
               FieldData29 := 24;
@@ -2237,9 +2237,9 @@ begin
             if OutBuffFree(longint(FieldPtr84))>=4096 then begin
               if not eof(FieldFile3) then begin
                 readln(FieldFile3, Temp12);
-                UpdateApMisc(ioresult);
+                ApMiscUpdateApMisc(ioresult);
                 if PortStatus<>0 then begin
-                  CompArea5View(FieldPtr84, PortStatus);
+                  CompArea6View(FieldPtr84, PortStatus);
                   FieldData29 := 43;
                   goto Branch;
                 end;
@@ -2252,7 +2252,7 @@ begin
                 ApFaxCopyData4(FieldPtr88, PByte(FieldPtr85)^, FieldWord49);
                 ProcessFaxClass6(Arg8, PByte(FieldPtr85)^, FieldWord49);
                 for Num2 := FieldWord49 to FieldWord50 do begin
-                  FaxCArea35View(FieldPtr84, 0);
+                  FaxCArea30View(FieldPtr84, 0);
                 end;
                 if FieldValue93=2 then begin
                   RunFaxClass8(Arg8);
@@ -2264,7 +2264,7 @@ begin
               FieldValue98 := 1;
               NewTimer(FieldValue102, FieldWord48);                   { Start the timeout. }
             end else if TimerExpired(FieldData27) then begin
-              CompArea5View(FieldPtr84, 2921);
+              CompArea6View(FieldPtr84, 2921);
               FieldValue98 := 1;
               FieldData29 := 43;
               goto Branch;
@@ -2285,15 +2285,15 @@ begin
                 inc(Num6);
                 if FieldCount44<FieldCount45 then begin
                   if FieldValue100<>0 then begin
-                    UpdateApMisc(FaxClassReadBlock4);
+                    ApMiscUpdateApMisc(FaxClassReadBlock4);
                   end else begin
                     { Read the next block. }
                     blockread(FieldData28, PByte(FieldPtr85)^, 4096, FieldWord49);
                     inc(FieldCount44, FieldWord49);
-                    UpdateApMisc(ioresult);
+                    ApMiscUpdateApMisc(ioresult);
                   end;
                   if PortStatus<>0 then begin
-                    CompArea5View(FieldPtr84, PortStatus);
+                    CompArea6View(FieldPtr84, PortStatus);
                     FieldData29 := 43;
                     goto Branch;
                   end;
@@ -2310,7 +2310,7 @@ begin
                 end;
               end;
             end else if TimerExpired(FieldData27) then begin
-              CompArea5View(FieldPtr84, 2921);
+              CompArea6View(FieldPtr84, 2921);
               FieldValue98 := 1;
               FieldData29 := 43;
               goto Branch;
@@ -2329,7 +2329,7 @@ begin
               FieldValue98 := 1;
               FieldWord39 := 4;
             end else if TimerExpired(FieldData27) then begin
-              CompArea5View(FieldPtr84, 2923);
+              CompArea6View(FieldPtr84, 2923);
               FieldValue98 := 1;
               FieldData29 := 43;
             end;
@@ -2346,11 +2346,11 @@ begin
           28: begin
             inc(FieldWord51);
             if FieldWord51>3 then begin
-              CompArea5View(FieldPtr84, 2923);
+              CompArea6View(FieldPtr84, 2923);
               FieldValue98 := 1;
               FieldData29 := 43;
             end else begin
-              ApTimerUpdateApTimer2(DgroArea38);
+              ApTimerUpdateApTimer2(DgroArea81);
               RunFaxClass5(Arg8);
               FieldData29 := 29;
             end;
@@ -2370,7 +2370,7 @@ begin
           end;
           30: begin
             if FaxClassFindText(Arg8) then begin
-              ApTimerUpdateApTimer2(FaxCArea7);
+              ApTimerUpdateApTimer2(FaxCArea8);
               RunFaxClass4(Arg8);
               FieldData29 := 32;
               NewTimer(FieldValue102, 54);                            { Start the timeout. }
@@ -2381,7 +2381,7 @@ begin
           end;
           31: begin
             if FaxClassFindText(Arg8) then begin
-              ApTimerUpdateApTimer2(FaxCArea7);
+              ApTimerUpdateApTimer2(FaxCArea8);
               RunFaxClass4(Arg8);
               FieldData29 := 32;
               NewTimer(FieldValue102, 54);                            { Start the timeout. }
@@ -2414,7 +2414,7 @@ begin
                     end;
                   end;
                   76: begin
-                    CompArea5View(FieldPtr84, 9807);
+                    CompArea6View(FieldPtr84, 9807);
                     FieldData29 := 43;
                   end;
                   140: begin
@@ -2464,8 +2464,8 @@ begin
             end;
           end;
           36: begin
-            FaxCArea35View(FieldPtr84, 16);
-            FaxCArea35View(FieldPtr84, 3);
+            FaxCArea30View(FieldPtr84, 16);
+            FaxCArea30View(FieldPtr84, 3);
             FieldData29 := 37;
             FieldValue105 := 0;
             NewTimer(FieldValue102, FieldWord48);                     { Start the timeout. }
@@ -2483,7 +2483,7 @@ begin
               FieldData29 := 38;
               NewTimer(FieldValue102, FieldWord47);                   { Start the timeout. }
             end else begin
-              CompArea5View(FieldPtr84, 9807);
+              CompArea6View(FieldPtr84, 9807);
               FieldData29 := 43;
             end;
           end;
@@ -2510,17 +2510,17 @@ begin
                   FaxClassStartTimer(Arg8);
                 end;
                 52, 53: begin
-                  CompArea5View(FieldPtr84, 9902);
+                  CompArea6View(FieldPtr84, 9902);
                   FieldValue98 := 1;
                   FieldData29 := 43;
                 end;
               else
-                CompArea5View(FieldPtr84, 9809);
+                CompArea6View(FieldPtr84, 9809);
                 FieldValue98 := 1;
                 FieldData29 := 43;
               end;
             end else begin
-              CompArea5View(FieldPtr84, 9809);
+              CompArea6View(FieldPtr84, 9809);
               FieldValue98 := 1;
               FieldData29 := 43;
             end;
@@ -2530,23 +2530,23 @@ begin
               inc(FieldIndex3);
               if FieldIndex3>FieldIndex4 then begin
                 PutString(FieldPtr84, 'AT+FK');
-                CompArea5View(FieldPtr84, 9807);
+                CompArea6View(FieldPtr84, 9807);
                 FieldValue98 := 1;
                 FieldData29 := 43;
               end else begin
                 RunFaxClass2(Arg8, 'AT+FDT');
                 if FieldValue95<>0 then begin
-                  UpdateApMisc(FaxClassReadBlock(Arg8, FieldIndex));
+                  ApMiscUpdateApMisc(FaxClassReadBlock(Arg8, FieldIndex));
                   if PortStatus<>0 then begin
-                    CompArea5View(FieldPtr84, PortStatus);
+                    CompArea6View(FieldPtr84, PortStatus);
                     FieldData29 := 43;
                     goto Branch;
                   end;
                   blockread(FieldData28, FieldCount46, 16);           { Read the next block. }
                   FieldValue100 := byte(FlagIsSet(FieldWord46, 4));
-                  UpdateApMisc(ioresult);
+                  ApMiscUpdateApMisc(ioresult);
                   if PortStatus<>0 then begin
-                    CompArea5View(FieldPtr84, PortStatus);
+                    CompArea6View(FieldPtr84, PortStatus);
                     FieldData29 := 43;
                     goto Branch;
                   end;
@@ -2558,7 +2558,7 @@ begin
                 end;
               end;
             end else begin
-              CompArea5View(FieldPtr84, 9807);
+              CompArea6View(FieldPtr84, 9807);
               FieldValue98 := 1;
               FieldData29 := 43;
             end;
@@ -2604,7 +2604,7 @@ begin
             FieldWord35 := PortStatus;
             RunFaxData2(Arg8, FieldText18, FieldText19, 2);
             FaxClassReadBlock5;
-            UpdateApMisc(FieldWord35);
+            ApMiscUpdateApMisc(FieldWord35);
             { Test the selected bits. }
             if FlagIsSet(FieldWord40, 4) or (FlagIsSet(FieldWord40, 1) or (PortStatus=2926)) then begin
               RunFaxData(Arg8, 0, 1);
@@ -2615,10 +2615,10 @@ begin
             end;
             FieldWord35 := PortStatus;
             SetFaxClass3(Arg8, 0);
-            UpdateApMisc(FieldWord35);
+            ApMiscUpdateApMisc(FieldWord35);
           end;
           42: begin
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             RunFaxData(Arg8, 0, 1);
             FieldData29 := 44;
             PFields12(FieldPtr84)^.f := 0;
@@ -2655,13 +2655,13 @@ begin
         PFields12(FieldPtr89)^.f := 1;
         fillchar(FieldValue115, 64, 0);                               { Initialise the work area. }
         RunFaxData(Arg8, 1, 0);
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldWord52 := 0;
         FieldValue118 := 1;
         FieldWord53 := 1;
         FieldCount47 := FieldCount48;
         if (FieldValue114=1) and (GetFaxClass(Arg8, 1)=0) then begin
-          UpdateApMisc(9940);
+          ApMiscUpdateApMisc(9940);
         end else begin
           if FieldValue116=0 then begin
             if (FieldValue117<>0) and not FaxClassSetStatus4(Arg8, FieldText25) then begin
@@ -2694,12 +2694,12 @@ procedure FaxClassSetStatus9(var Arg10; Arg9: TStr20; Arg8: longint);
 
 begin
   if not GetSmalHel3(pointer(Arg10), 14) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView139(pointer(Arg10))^ do begin
       FaxClassSetStatus(FieldPtr92, Arg8);
       if FieldPtr92=nil then begin
-        UpdateApMisc(8);
+        ApMiscUpdateApMisc(8);
         FreeFaxClass3(pointer(Arg10));
         exit;
       end;
@@ -2751,8 +2751,7 @@ begin
       with PView144(FieldPtr97)^ do begin
         GetFaxClass6 := false;
         RunFaxClass6(Arg8);
-        if ((FieldValue130=0) or FaxClassSetStatus4(Arg8, FieldText27)) and FaxClassSetStatus4(Arg8, FaxOptions) then
-  begin
+        if ((FieldValue130=0) or FaxClassSetStatus4(Arg8, FieldText27)) and FaxClassSetStatus4(Arg8, FaxOptions) then begin
           FieldValue131 := 1;
           if FieldValue129=1 then begin
             FieldValue129 := GetFaxClass(Arg8, FieldValue129);
@@ -2765,7 +2764,7 @@ begin
               Value3 := '2';
             end;
           else
-            CompArea5(FieldCount49, 9805);
+            CompArea6(FieldCount49, 9805);
             exit;
           end;
           if not FaxClassSetStatus4(Arg8, 'AT+FCLASS='+Value3) then begin
@@ -2805,7 +2804,7 @@ begin
         FieldValue135 := 1;
         FieldValue136 := 0;
         FieldValue137 := 1;
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldWord56 := 0;
         FieldCount50 := 0;
         FieldValue138 := 0;
@@ -2867,12 +2866,12 @@ begin
       end;
       { Write the buffered data. }
       blockwrite(FieldData30, PByte(FieldPtr100)^, FieldWord59, Temp2);
-      UpdateApMisc(ioresult);
+      ApMiscUpdateApMisc(ioresult);
       if Temp2<>FieldWord59 then begin
-        UpdateApMisc(160);
+        ApMiscUpdateApMisc(160);
       end;
       if PortStatus<>0 then begin
-        CompArea5(FieldCount51, PortStatus);
+        CompArea6(FieldCount51, PortStatus);
       end;
       FieldWord59 := 0;
     end;
@@ -2915,16 +2914,16 @@ begin
     with PView160(FieldPtr106)^ do begin
       with PView159(FieldPtr107)^ do begin
         RunFaxClass11 := false;
-        UpdateApMisc(0);
-        if CompArea4(FieldCount53)<>0 then begin
+        ApMiscUpdateApMisc(0);
+        if CompArea5(FieldCount53)<>0 then begin
           Num := 0;
-          while CompArea4(FieldCount53)<>0 do begin
+          while CompArea5(FieldCount53)<>0 do begin
             inc(Num);
-            if Num>DgroArea34 then begin
+            if Num>DgroArea77 then begin
               exit;
             end;
-            CompArea3(FieldCount53, Temp2);
-            UpdateApMisc(0);
+            CompArea4(FieldCount53, Temp2);
+            ApMiscUpdateApMisc(0);
             if (Temp2=3) and (FieldValue147=16) then begin
               FaxClassWriteBlock(Arg8);
               RunFaxClass11 := true;
@@ -2948,7 +2947,7 @@ begin
           end;
           NewTimer(FieldValue146, FieldWord61);                       { Start the timeout. }
         end else if TimerExpired(FieldData31) then begin
-          UpdateApMisc(2923);
+          ApMiscUpdateApMisc(2923);
           RunFaxClass11 := true;
         end;
       end;
@@ -3058,8 +3057,8 @@ var
         with PView169(FieldPtr113)^ do begin
           Value4 := 0;
           Value11 := 0;
-          while (CompArea4(FieldCount55)<>0) and (Value4=0) do begin
-            CompArea3(FieldCount55, Letter);
+          while (CompArea5(FieldCount55)<>0) and (Value4=0) do begin
+            CompArea4(FieldCount55, Letter);
             FieldText29 := FieldText29+Letter;
             if ApPortUpperChar(FieldValue149, Letter, #13#10, 0) then begin
               FieldText29 := ApmiApmoGetApmiApmo(FieldText29);
@@ -3067,10 +3066,10 @@ var
                 Value4 := 1;
                 Value11 := 1;
                 if FaxClassFindTextError(Arg8) then begin
-                  CompArea5(FieldCount55, 9940);
+                  CompArea6(FieldCount55, 9940);
                   FieldValue153 := 32;
                 end else if FaxClassFindText3(Arg8) and (FieldValue153<>30) then begin
-                  CompArea5(FieldCount55, 9807);
+                  CompArea6(FieldCount55, 9807);
                   FieldWord62 := FaxClassCopyText(Arg8);
                   FieldValue153 := 32;
                 end;
@@ -3079,15 +3078,15 @@ var
               FieldValue152 := byte(FaxClassSetStatus6(Arg8, Value3));
               if PortStatus=9902 then begin
                 if FieldValue153<>27 then begin
-                  CompArea5(FieldCount55, PortStatus);
+                  CompArea6(FieldCount55, PortStatus);
                   FieldValue153 := 32;
                   Value11 := 1;
                 end else begin
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                 end;
               end;
               if Value3<>0 then begin
-                ApTimerUpdateApTimer2(FaxCArea7);
+                ApTimerUpdateApTimer2(FaxCArea8);
                 RunFaxClass4(Arg8);
                 FieldValue153 := 10;
               end;
@@ -3108,7 +3107,7 @@ var
           FaxClassWriteBlock4 := false;
           FieldWord63 := 1;
           fillchar(FieldValue154, 64, 0);                             { Initialise the work area. }
-          move(FaxCArea10Value, FieldValue154, 6);
+          move(FaxCArea11Value, FieldValue154, 6);
           FieldCount56 := ApFaxReadDate;
           FieldData36 := ClearApmiApmo(FieldText30, 32, 20);
           FieldWord64 := 0;
@@ -3117,10 +3116,10 @@ var
           assign(FieldData37, FieldData35);
         end;
         rewrite(FieldData37, 1);
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if PortStatus=0 then begin
           blockwrite(FieldData37, FieldValue154, 64);                 { Write the buffered data. }
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus<>0 then begin
             exit;
           end;
@@ -3158,12 +3157,12 @@ begin
   with PView183(Arg8)^ do begin
     with PView182(FieldPtr119)^ do begin
       with PView181(FieldPtr120)^ do begin
-        UpdateApMisc(FieldWord70);
+        ApMiscUpdateApMisc(FieldWord70);
         if (PortStatus<>2926) and FaxClassGetFaxClass26(Arg8) then begin
           if (FieldValue155=3) and (FieldData42>7) then begin
             PutString(FieldPtr118, 'AT+FK'#13);
           end;
-          UpdateApMisc(2926);
+          ApMiscUpdateApMisc(2926);
           FieldData42 := 32;
         end;
         { Test for timeout. }
@@ -3181,14 +3180,14 @@ begin
             if TimerExpired(FieldData40) then begin                   { Test for timeout. }
               case FieldData42 of
                 10: begin
-                  if FieldWord71<DgroArea40 then begin
+                  if FieldWord71<DgroArea83 then begin
                     inc(FieldWord71);
-                    FaxCArea35View(FieldPtr118, 103);
-                    NewTimer(FieldValue161, FaxCArea9);
+                    FaxCArea30View(FieldPtr118, 103);
+                    NewTimer(FieldValue161, FaxCArea10);
                     FieldData42 := 13;
                     goto Branch2;
                   end else begin
-                    CompArea5View(FieldPtr118, 2923);
+                    CompArea6View(FieldPtr118, 2923);
                     FieldData42 := 32;
                   end;
                 end;
@@ -3196,7 +3195,7 @@ begin
                   FieldData42 := 31;
                 end;
               else
-                CompArea5View(FieldPtr118, 2923);
+                CompArea6View(FieldPtr118, 2923);
                 FieldData42 := 32;
               end;
             end else if Value11=0 then begin
@@ -3219,7 +3218,7 @@ begin
             FieldValue159 := 0;
             FieldWord71 := 0;
             FieldValue164 := 0;
-            FaxCArea34View(FieldPtr118, 1, 1);
+            ExtPArea39View(FieldPtr118, 1, 1);
             if FieldValue155=2 then begin
               FieldData42 := 2;
               RunFaxClass2(Arg8, 'AT+FCLASS=1');
@@ -3239,7 +3238,7 @@ begin
               FieldData42 := 6;
               FieldWord74 := 20;
             end else begin
-              CompArea5View(FieldPtr118, 9805);
+              CompArea6View(FieldPtr118, 9805);
               FieldData42 := 32;
             end;
           end;
@@ -3249,7 +3248,7 @@ begin
               RunFaxClass2(Arg8, 'AT+FDCC=1,'+GetFaxClass2(Arg8)+',1,2,0,'+FieldCh6+',0,0');
               FieldData42 := 5;
             end else begin
-              CompArea5View(FieldPtr118, 9805);
+              CompArea6View(FieldPtr118, 9805);
               FieldData42 := 32;
             end;
           end;
@@ -3258,7 +3257,7 @@ begin
               FieldData42 := 6;
               FieldWord74 := 20;
             end else begin
-              CompArea5View(FieldPtr118, 9805);
+              CompArea6View(FieldPtr118, 9805);
               FieldData42 := 32;
             end;
           end;
@@ -3276,10 +3275,10 @@ begin
               FieldWord74 := 21;
               FieldValue160 := 1;
             end else if FaxClassFindText2(Arg8) then begin
-              CompArea5View(FieldPtr118, 9801);
+              CompArea6View(FieldPtr118, 9801);
               FieldData42 := 32;
             end else if pos('VOICE', FieldText32)>0 then begin
-              CompArea5View(FieldPtr118, 9800);
+              CompArea6View(FieldPtr118, 9800);
               FieldData42 := 32;
             end else begin
               FaxClassStartTimer(Arg8);
@@ -3312,7 +3311,7 @@ begin
               FaxClassStartTimer(Arg8);
             end else if FaxClassFindText(Arg8) then begin
               RunFaxClass4(Arg8);
-              NewTimer(FieldValue161, FaxCArea9);                     { Start the timeout. }
+              NewTimer(FieldValue161, FaxCArea10);                    { Start the timeout. }
               FieldData42 := 10;
             end else begin
               FaxClassStartTimer(Arg8);
@@ -3358,20 +3357,20 @@ begin
             end;
           end;
           12: begin
-            if CompArea4View(FieldPtr118)<>0 then begin
+            if CompArea5View(FieldPtr118)<>0 then begin
               FieldWord70 := PortStatus;
-              while (CompArea4View(FieldPtr118)<>0) and (FieldData42=12) do begin
-                CompArea3View(FieldPtr118, Letter);
+              while (CompArea5View(FieldPtr118)<>0) and (FieldData42=12) do begin
+                CompArea4View(FieldPtr118, Letter);
                 inc(FieldCount60, 1);
                 if Letter<>#0 then begin
                   inc(FieldWord78);
                 end;
                 if Letter=#16 then begin
                   ApTimerUpdateApTimer2(10);
-                  CompArea3View(FieldPtr118, Letter);
+                  CompArea4View(FieldPtr118, Letter);
                   if Letter=#3 then begin
                     Num2 := longint(FieldWord78)*100 div FieldCount60;
-                    if Num2<DgroArea35 then begin
+                    if Num2<DgroArea78 then begin
                       FieldData42 := 15;
                       FaxClassStartTimer(Arg8);
                     end else begin
@@ -3381,7 +3380,7 @@ begin
                   end;
                 end;
               end;
-              UpdateApMisc(FieldWord70);
+              ApMiscUpdateApMisc(FieldWord70);
             end;
           end;
           14: begin
@@ -3390,7 +3389,7 @@ begin
               if FieldText33<>'24' then begin
                 FaxClassStartTimer(Arg8);
               end else begin
-                CompArea5View(FieldPtr118, 9806);
+                CompArea6View(FieldPtr118, 9806);
                 FieldData42 := 32;
               end;
             end else if FaxClassFindText(Arg8) then begin
@@ -3423,7 +3422,7 @@ begin
               FieldData42 := 17;
               FieldValue165 := 0;
               if GetFaxData3(Arg8, FieldData39)=0 then begin
-                CompArea5View(FieldPtr118, 19919);
+                CompArea6View(FieldPtr118, 19919);
                 FieldValue160 := 1;
                 RunFaxData2(Arg8, FieldData39, '', 5);
                 FieldData42 := 31;
@@ -3432,7 +3431,7 @@ begin
                 FieldValue174 := 2;
                 FieldWord72 := 0;
               end else begin
-                CompArea5View(FieldPtr118, PortStatus);
+                CompArea6View(FieldPtr118, PortStatus);
                 FieldData42 := 32;
                 goto Branch2;
               end;
@@ -3466,7 +3465,7 @@ begin
               FieldData39 := ApFaxGetApFax33(FieldText32);
               if GetFaxData3(Arg8, FieldData39)=0 then begin
                 PutString(FieldPtr118, 'AT+FKS'#13);
-                CompArea5View(FieldPtr118, 19919);
+                CompArea6View(FieldPtr118, 19919);
                 FieldValue160 := 1;
                 RunFaxData2(Arg8, FieldData39, '', 5);
                 FieldData42 := 31;
@@ -3478,7 +3477,7 @@ begin
                   FieldValue174 := 2;
                   FieldWord72 := 0;
                 end else begin
-                  CompArea5View(FieldPtr118, PortStatus);
+                  CompArea6View(FieldPtr118, PortStatus);
                   FieldData42 := 32;
                   goto Branch2;
                 end;
@@ -3529,9 +3528,9 @@ begin
                   FieldWord79 := FieldWord79 or 2;
                 end;
                 blockwrite(FieldData41, FieldValue167, 16);
-                UpdateApMisc(ioresult);
+                ApMiscUpdateApMisc(ioresult);
                 if PortStatus<>0 then begin
-                  CompArea5View(FieldPtr118, PortStatus);
+                  CompArea6View(FieldPtr118, PortStatus);
                   FieldData42 := 32;
                   goto Branch2;
                 end;
@@ -3550,14 +3549,14 @@ begin
                     FieldWord79 := FieldWord79 or 2;
                   end;
                   blockwrite(FieldData41, FieldValue167, 16);         { Write the buffered data. }
-                  UpdateApMisc(ioresult);
+                  ApMiscUpdateApMisc(ioresult);
                   if PortStatus<>0 then begin
-                    CompArea5View(FieldPtr118, PortStatus);
+                    CompArea6View(FieldPtr118, PortStatus);
                     FieldData42 := 32;
                     goto Branch2;
                   end;
                 end else begin
-                  CompArea5View(FieldPtr118, PortStatus);
+                  CompArea6View(FieldPtr118, PortStatus);
                   FieldData42 := 32;
                   goto Branch2;
                 end;
@@ -3568,7 +3567,7 @@ begin
             NewTimer(FieldValue161, FieldWord76);                     { Start the timeout. }
             FieldCount60 := 0;
             if FieldValue155=3 then begin
-              FaxCArea35View(FieldPtr118, 18);
+              FaxCArea30View(FieldPtr118, 18);
             end;
             FieldData42 := 22;
             FieldWord74 := 24;
@@ -3646,7 +3645,7 @@ begin
                 FieldValue174 := 2;
                 FieldData42 := 21;
               end else begin
-                ApTimerUpdateApTimer2(FaxCArea7);
+                ApTimerUpdateApTimer2(FaxCArea8);
                 RunFaxClass4(Arg8);
                 FieldData42 := 27;
                 close(FieldData41);                                   { Release the file handle. }
@@ -3691,9 +3690,9 @@ begin
               ApFaxUpdateApFax86(FieldText32);
               if FieldValue171 in [49, 51, 53] then begin
                 FieldValue164 := 1;
-                UpdateApMisc(FaxClassWriteBlock5);
+                ApMiscUpdateApMisc(FaxClassWriteBlock5);
                 if PortStatus<>0 then begin
-                  CompArea5View(FieldPtr118, PortStatus);
+                  CompArea6View(FieldPtr118, PortStatus);
                   FieldData42 := 32;
                   goto Branch2;
                 end;
@@ -3703,9 +3702,9 @@ begin
                   FieldData42 := 32;
                 end else begin
                   truncate(FieldData41);
-                  UpdateApMisc(ioresult);
+                  ApMiscUpdateApMisc(ioresult);
                   if PortStatus<>0 then begin
-                    CompArea5View(FieldPtr118, PortStatus);
+                    CompArea6View(FieldPtr118, PortStatus);
                     FieldData42 := 32;
                     goto Branch2;
                   end;
@@ -3777,16 +3776,16 @@ begin
               end;
               RunFaxData2(Arg8, FieldData39, FieldText31, 6);
             end;
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             PutString(FieldPtr118, '+++');
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             RunFaxClass2(Arg8, 'ATH');
-            ApTimerUpdateApTimer2(FaxCArea5);
+            ApTimerUpdateApTimer2(FaxCArea6);
             FlushInBuffer(longint(FieldPtr118));
             if GetApCom3(longint(FieldPtr118)) then begin
               RunFaxClass6(Arg8);
             end;
-            UpdateApMisc(FieldWord70);
+            ApMiscUpdateApMisc(FieldWord70);
             if FieldValue172<>0 then begin
               RunFaxData(Arg8, 0, 1);
               FieldValue172 := 0;
@@ -3805,7 +3804,7 @@ begin
             FieldValue172 := 0;
             if FieldValue175<>0 then begin
               FieldData42 := 33;
-              UpdateApMisc(0);
+              ApMiscUpdateApMisc(0);
               PFields12(FieldPtr118)^.f := 0;
             end else begin
               FieldData42 := 1;
@@ -3847,11 +3846,11 @@ begin
     with PView185(FieldPtr122)^ do begin
       with PView184(FieldPtr123)^ do begin
         FieldValue179 := FieldValue180;
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldWord81 := 0;
         PFields12(FieldPtr121)^.f := 1;
         if (FieldValue176=1) and (GetFaxClass(Arg8, 1)=0) then begin
-          UpdateApMisc(9940);
+          ApMiscUpdateApMisc(9940);
         end else begin
           if FieldValue177=0 then begin
             if (FieldValue178<>0) and not FaxClassSetStatus4(Arg8, FieldText35) then begin

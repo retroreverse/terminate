@@ -6,7 +6,7 @@ uses Imports;
 type
   TObjectView = object
     Fields: record case byte of
-      255: (x: array[0..530] of byte);
+      255: (x: array[0..531] of byte);
       0: (DataValue: byte);
       1: (DataView: TFields);
       2: (DataView2: TFields2);
@@ -157,22 +157,23 @@ var
   Value9: byte;
   Value10: byte;
   Value11: byte;
+  Temp8: TFields16 absolute Temp5;
   Value12: byte absolute Temp5;
-  Temp8: TByteArray41 absolute Temp5;
+  Temp9: TByteArray41 absolute Temp5;
   Letter3: char absolute Num3;
 
   function ClearAnswer(Arg3: word; Arg4: word): string;
   var
-    Temp9: TByteArray1;
-    Temp10: TStr20;
-    Value13: byte absolute Temp10;
+    Temp10: TByteArray1;
+    Temp11: TStr20;
+    Value13: byte absolute Temp11;
 
   begin
-    str(Arg3, Temp10);                                                { Convert the number to text. }
+    str(Arg3, Temp11);                                                { Convert the number to text. }
     while Value13<Arg4 do begin
-      Temp10 := '0'+Temp10;
+      Temp11 := '0'+Temp11;
     end;
-    ClearAnswer := Temp10;
+    ClearAnswer := Temp11;
   end;
 
 
@@ -206,6 +207,14 @@ begin
             exit;
           end;
         end;
+        #69: begin
+          Temp5 := ClearAnswer(GetCapiIsdn(Temp3, byte(Arg2)), 1);
+          if Temp8.f in ['0'..'9'] then begin
+            TFields17(Arg2).f := Temp8.f;
+          end else begin
+            exit;
+          end;
+        end;
         #76: begin
           Value12 := 0;
           for Value3 := Temp3 to TFields6(Arg2).f do begin
@@ -217,17 +226,17 @@ begin
           end;
           inc(Temp3, Value12);
           if Value12<>0 then begin
-            fillchar(TFields16(Arg2).f, 10, 0);                       { Initialise the work area. }
+            fillchar(TFields18(Arg2).f, 10, 0);                       { Initialise the work area. }
             for Value3 := 1 to Value12 do begin
-              if Temp8[Value3]=42 then begin
-                fillchar(TFields16(Arg2).f, 10, 1);
-              end else if Temp8[Value3]=45 then begin
-                fillchar(TFields16(Arg2).f, 10, 0);
+              if Temp9[Value3]=42 then begin
+                fillchar(TFields18(Arg2).f, 10, 1);
+              end else if Temp9[Value3]=45 then begin
+                fillchar(TFields18(Arg2).f, 10, 0);
               end else begin
-                TFields8(Arg2).f[Temp8[Value3]-48] := 1;
+                TFields8(Arg2).f[Temp9[Value3]-48] := 1;
               end;
             end;
-            TFields17(Arg2).f := 1;
+            TFields19(Arg2).f := 1;
           end;
         end;
         #70: begin
@@ -237,10 +246,10 @@ begin
         #84: begin
           case GetCapiIsdn(Temp3, byte(Arg2)) of
             0: begin
-              TFields18(Arg2).f := 0;
+              TFields20(Arg2).f := 0;
             end;
             1: begin
-              TFields18(Arg2).f := 1;
+              TFields20(Arg2).f := 1;
             end;
           else
             exit;
@@ -249,10 +258,10 @@ begin
         #85: begin
           case GetCapiIsdn(Temp3, byte(Arg2)) of
             0: begin
-              TFields19(Arg2).f := 0;
+              TFields21(Arg2).f := 0;
             end;
             1: begin
-              TFields19(Arg2).f := 1;
+              TFields21(Arg2).f := 1;
             end;
           else
             exit;
@@ -260,22 +269,21 @@ begin
         end;
         #86: begin
           if Value6=0 then begin
-            TFields13(Arg2).f := #12+TFields9(Arg2).f+TFields13(Arg2).f+TFields12(Arg2).f+TFields14(Arg2).f+
-    '- TERMINATE - CAPI settings - AT$=Help &W=Save -'+TFields12(Arg2).f+TFields14(Arg2).f+TFields14(Arg2).f+
-  'Protocol: B'+ClearAnswer(
-    shortint(TFields20(Arg2).f), 0)+TFields12(Arg2).f+TFields14(Arg2).f+'Sound   : M'+ClearAnswer(ord(TFields21(Arg2).f),
-  0)+TFields12(Arg2).f+TFields14(Arg2).f+
-    'EAZ     : &L'+CapiIsdnGetCapiIsdn(byte(Arg2))+TFields12(Arg2).f+TFields14(Arg2).f+'TimeSync: &T'+ClearAnswer(
-  TFields18(Arg2).f, 0)+TFields12(Arg2).f+TFields14(
-    Arg2).f+'Charges : &U'+ClearAnswer(TFields19(Arg2).f, 0)+TFields12(Arg2).f+TFields14(Arg2).f+'Answer  : S00='+
-  ClearAnswer(ord(TFields22(Arg2).f), 3)+
-    TFields12(Arg2).f+TFields14(Arg2).f+'DialTime: S07='+ClearAnswer(ord(TFields23(Arg2).f), 3)+TFields12(Arg2).f+
-  TFields14(Arg2).f+'Services: S14='+
-    ClearAnswer(TFields24(Arg2).f, 5)+TFields12(Arg2).f+TFields14(Arg2).f+'Inactive: S19='+ClearAnswer(TFields25(Arg2).f,
-  5)+TFields12(Arg2).f+TFields14(Arg2).f+
-    'TxWindow: S26='+ClearAnswer(ord(TFields26(Arg2).f), 3)+TFields12(Arg2).f+TFields14(Arg2).f+'RxWindow: S27='+
-  ClearAnswer(ord(TFields27(Arg2).f), 3)+
-    TFields12(Arg2).f+TFields14(Arg2).f+TFields14(Arg2).f;
+            TFields13(Arg2).f := #12'TERMINATE CAPI 1.1 AT$=Help &W=Save'+TFields12(Arg2).f+TFields14(Arg2).f+TFields14(
+  Arg2).f+'Protocol: B'+
+    ClearAnswer(shortint(TFields22(Arg2).f), 0)+TFields12(Arg2).f+TFields14(Arg2).f+'Sound   : M'+ClearAnswer(ord(
+  TFields23(Arg2).f), 0)+TFields12(Arg2).f+TFields14(
+    Arg2).f+'EAZ-out : &E'+TFields17(Arg2).f+TFields12(Arg2).f+TFields14(Arg2).f+'EAZ-in  : &L'+CapiIsdnGetCapiIsdn(byte(
+  Arg2))+TFields12(Arg2).f+TFields14(Arg2).f+
+    'TimeSync: &T'+ClearAnswer(TFields20(Arg2).f, 0)+TFields12(Arg2).f+TFields14(Arg2).f+'Charges : &U'+ClearAnswer(
+  TFields21(Arg2).f, 0)+TFields12(Arg2).f+
+    TFields14(Arg2).f+'Answer  : S00='+ClearAnswer(ord(TFields24(Arg2).f), 3)+TFields12(Arg2).f+TFields14(Arg2).f+
+  'DialTime: S07='+ClearAnswer(ord(TFields25(
+    Arg2).f), 3)+TFields12(Arg2).f+TFields14(Arg2).f+'Services: S14='+ClearAnswer(TFields26(Arg2).f, 5)+TFields12(Arg2).f+
+  TFields14(Arg2).f+'Inactive: S19='+
+    ClearAnswer(TFields27(Arg2).f, 5)+TFields12(Arg2).f+TFields14(Arg2).f+'TxWindow: S26='+ClearAnswer(ord(TFields28(
+  Arg2).f), 3)+TFields12(Arg2).f+TFields14(Arg2).f+
+    'RxWindow: S27='+ClearAnswer(ord(TFields29(Arg2).f), 3)+TFields12(Arg2).f+TFields14(Arg2).f+TFields14(Arg2).f;
           end;
           Value6 := 1;
         end;
@@ -289,39 +297,39 @@ begin
     end else begin
       case Letter of
         #65: begin
-          TFields22(Arg2).f := chr(1);
+          TFields24(Arg2).f := chr(1);
         end;
         #66: begin
           Num3 := GetCapiIsdn(Temp3, byte(Arg2));
           if Letter3 in [#0..#3] then begin
-            TFields20(Arg2).f := Letter3;
+            TFields22(Arg2).f := Letter3;
           end else begin
             exit;
           end;
         end;
         #68: begin
           { Extract the required part of the string. }
-          Temp5 := copy(TFields28(Arg2).f, Temp3, TFields6(Arg2).f);
+          Temp5 := copy(TFields30(Arg2).f, Temp3, TFields6(Arg2).f);
           for Value3 := 1 to Value12 do begin
-            if not (Temp8[Value3] in [48..57, 76]) then begin
+            if not (Temp9[Value3] in [48..57, 76]) then begin
               delete(Temp5, Value3, 1);
             end;
           end;
           if pos('L', Temp5)<>0 then begin
-            TFields30(Arg2).f := TFields29(Arg2).f;
+            TFields32(Arg2).f := TFields31(Arg2).f;
           end else begin
-            TFields30(Arg2).f := Temp5;
-            TFields29(Arg2).f := TFields30(Arg2).f;
+            TFields32(Arg2).f := Temp5;
+            TFields31(Arg2).f := TFields32(Arg2).f;
           end;
           break;
         end;
         #69: begin
           case GetCapiIsdn(Temp3, byte(Arg2)) of
             0: begin
-              TFields31(Arg2).f := 0;
+              TFields33(Arg2).f := 0;
             end;
             1: begin
-              TFields31(Arg2).f := 1;
+              TFields33(Arg2).f := 1;
             end;
           else
             exit;
@@ -344,8 +352,8 @@ begin
                 TFields13(Arg2).f := TFields13(Arg2).f+TFields12(Arg2).f+TFields14(Arg2).f+TFields12(Arg2).f+TFields14(
   Arg2).f+
     'TERMINATE -- ISDN CAPI 1.1 driver version '+'1.0'+TFields12(Arg2).f+TFields14(Arg2).f+
-    'Copyright (c) 1996 by Strathrory Systems Limited.'+TFields12(Arg2).f+TFields14(Arg2).f+TFields12(Arg2).f+TFields14(
-  Arg2).f+'CAPI by: '+
+    'Copyright (c) 1996,97 by Strathrory Systems Limited.'+TFields12(Arg2).f+TFields14(Arg2).f+TFields12(Arg2).f+
+  TFields14(Arg2).f+'CAPI by: '+
     GetIsdnUtil+TFields12(Arg2).f+TFields14(Arg2).f+'Version: '+IsdnUtilGetIsdnUtil3+TFields12(Arg2).f+TFields14(Arg2).f+
   '    S/N: '+IsdnUtilGetIsdnUtil2+TFields12(Arg2).f+TFields14(
     Arg2).f+TFields12(Arg2).f+TFields14(Arg2).f;
@@ -355,7 +363,7 @@ begin
             2: begin
               if Value9=0 then begin
                 TFields13(Arg2).f := TFields13(Arg2).f+TFields12(Arg2).f+TFields14(Arg2).f+TFields12(Arg2).f+TFields14(
-  Arg2).f+'Last dialed: '+TFields29(Arg2).f+TFields12(
+  Arg2).f+'Last dialed: '+TFields31(Arg2).f+TFields12(
     Arg2).f+TFields14(Arg2).f;
                 Value9 := 1;
               end;
@@ -367,7 +375,7 @@ begin
         #77: begin
           Num3 := GetCapiIsdn(Temp3, byte(Arg2));
           if Letter3 in [#0..#1] then begin
-            TFields21(Arg2).f := Letter3;
+            TFields23(Arg2).f := Letter3;
           end else begin
             exit;
           end;
@@ -381,7 +389,7 @@ begin
         #83: begin
           Num4 := GetCapiIsdn(Temp3, byte(Arg2));
           { Extract the required part of the string. }
-          if length(copy(TFields28(Arg2).f, Temp3, 1))<>0 then begin
+          if length(copy(TFields30(Arg2).f, Temp3, 1))<>0 then begin
             Letter2 := TFields7(Arg2).f[Temp3];
           end else begin
             Letter2 := chr(0);
@@ -395,13 +403,13 @@ begin
               Num3 := GetCapiIsdn(Temp3, byte(Arg2));
               case Num4 of
                 0: begin
-                  TFields22(Arg2).f := Letter3;
+                  TFields24(Arg2).f := Letter3;
                 end;
                 1: begin
-                  TFields32(Arg2).f := Letter3;
+                  TFields34(Arg2).f := Letter3;
                 end;
                 2: begin
-                  TFields33(Arg2).f := Letter3;
+                  TFields35(Arg2).f := Letter3;
                 end;
                 3: begin
                   TFields12(Arg2).f := Letter3;
@@ -413,33 +421,33 @@ begin
                   TFields9(Arg2).f := Letter3;
                 end;
                 7: begin
-                  TFields23(Arg2).f := Letter3;
+                  TFields25(Arg2).f := Letter3;
                 end;
                 14: begin
-                  TFields24(Arg2).f := Num3;
-                  TFields17(Arg2).f := 1;
+                  TFields26(Arg2).f := Num3;
+                  TFields19(Arg2).f := 1;
                 end;
                 19: begin
-                  TFields25(Arg2).f := Num3;
-                  DigiArea5 := TFields25(Arg2).f;
+                  TFields27(Arg2).f := Num3;
+                  DigiArea5 := TFields27(Arg2).f;
                   NewTimerSecs(DigiArea15, DigiArea5);
                 end;
                 26: begin
-                  TFields26(Arg2).f := Letter3;
-                  if TFields26(Arg2).f<#1 then begin
-                    TFields26(Arg2).f := chr(1);
+                  TFields28(Arg2).f := Letter3;
+                  if TFields28(Arg2).f<#1 then begin
+                    TFields28(Arg2).f := chr(1);
                   end;
-                  if TFields26(Arg2).f>#2 then begin
-                    TFields26(Arg2).f := chr(2);
+                  if TFields28(Arg2).f>#2 then begin
+                    TFields28(Arg2).f := chr(2);
                   end;
                 end;
                 27: begin
-                  TFields27(Arg2).f := Letter3;
-                  if TFields27(Arg2).f<#1 then begin
-                    TFields27(Arg2).f := chr(1);
+                  TFields29(Arg2).f := Letter3;
+                  if TFields29(Arg2).f<#1 then begin
+                    TFields29(Arg2).f := chr(1);
                   end;
-                  if TFields27(Arg2).f>#2 then begin
-                    TFields27(Arg2).f := chr(2);
+                  if TFields29(Arg2).f>#2 then begin
+                    TFields29(Arg2).f := chr(2);
                   end;
                 end;
               else
@@ -448,13 +456,13 @@ begin
             #63: begin
               case Num4 of
                 0: begin
-                  Num3 := ord(TFields22(Arg2).f);
+                  Num3 := ord(TFields24(Arg2).f);
                 end;
                 1: begin
-                  Num3 := ord(TFields32(Arg2).f);
+                  Num3 := ord(TFields34(Arg2).f);
                 end;
                 2: begin
-                  Num3 := ord(TFields33(Arg2).f);
+                  Num3 := ord(TFields35(Arg2).f);
                 end;
                 3: begin
                   Num3 := ord(TFields12(Arg2).f);
@@ -466,19 +474,19 @@ begin
                   Num3 := ord(TFields9(Arg2).f);
                 end;
                 7: begin
-                  Num3 := ord(TFields23(Arg2).f);
+                  Num3 := ord(TFields25(Arg2).f);
                 end;
                 14: begin
-                  Num3 := TFields24(Arg2).f;
+                  Num3 := TFields26(Arg2).f;
                 end;
                 19: begin
-                  Num3 := TFields25(Arg2).f;
+                  Num3 := TFields27(Arg2).f;
                 end;
                 26: begin
-                  Num3 := ord(TFields26(Arg2).f);
+                  Num3 := ord(TFields28(Arg2).f);
                 end;
                 27: begin
-                  Num3 := ord(TFields27(Arg2).f);
+                  Num3 := ord(TFields29(Arg2).f);
                 end;
               else
                 Num3 := 0;
@@ -502,7 +510,7 @@ begin
         #88: begin
           Num3 := GetCapiIsdn(Temp3, byte(Arg2));
           if Letter3 in [#0..#9] then begin
-            TFields34(Arg2).f := Letter3;
+            TFields36(Arg2).f := Letter3;
           end else begin
             exit;
           end;
@@ -543,74 +551,75 @@ var
 
 begin
   TFields6(Arg2).f := 0;
-  TFields35(Arg2).f := 0;
-  TFields31(Arg2).f := 1;
+  TFields37(Arg2).f := 0;
+  TFields33(Arg2).f := 1;
   TFields15(Arg2).f := 1;
-  TFields36(Arg2).f := 9;
-  TFields37(Arg2).f := 1;
-  TFields38(Arg2).f := 0;
-  TFields39(Arg2).f := 43;
-  TFields40(Arg2).f := 13;
-  TFields41(Arg2).f := 10;
-  TFields42(Arg2).f := 8;
-  TFields43(Arg2).f := 30;
-  TFields24(Arg2).f := 128;
-  TFields25(Arg2).f := 0;
-  TFields44(Arg2).f := 2;
-  TFields45(Arg2).f := 2;
-  TFields46(Arg2).f := 1;
-  TFields47(Arg2).f := 0;
-  TFields48(Arg2).f := 0;
+  TFields38(Arg2).f := 9;
+  TFields39(Arg2).f := 0;
+  TFields40(Arg2).f := 0;
+  TFields41(Arg2).f := 43;
+  TFields42(Arg2).f := 13;
+  TFields43(Arg2).f := 10;
+  TFields44(Arg2).f := 8;
+  TFields45(Arg2).f := 30;
+  TFields26(Arg2).f := 128;
+  TFields27(Arg2).f := 0;
+  TFields46(Arg2).f := 2;
+  TFields47(Arg2).f := 2;
+  TFields48(Arg2).f := 48;
   TFields49(Arg2).f := 1;
   TFields50(Arg2).f := 0;
+  TFields51(Arg2).f := 0;
+  TFields52(Arg2).f := 1;
+  TFields53(Arg2).f := 0;
   for Temp3 := 0 to 9 do begin
     TFields8(Arg2).f[Temp3] := 1;
   end;
-  TFields17(Arg2).f := 1;
+  TFields19(Arg2).f := 1;
 end;
 
 
 function CapiIsdnGetCapiIsdn2(var Arg2): string;
 var
   Temp3: TByteArray1;
-  Temp11: TStr128;
-  Value14: byte absolute Temp11;
+  Temp12: TStr128;
+  Value14: byte absolute Temp12;
 
 begin
-  Temp11 := copy(paramstr(0), 1, length(paramstr(0))-12);             { Extract the required part of the string. }
+  Temp12 := copy(paramstr(0), 1, length(paramstr(0))-12);             { Extract the required part of the string. }
   if Value14=0 then begin
-    Temp11 := FExpand('.\');
+    Temp12 := FExpand('.\');
   end;
-  Temp11 := Temp11+'CAPI.CFG';
-  CapiIsdnGetCapiIsdn2 := Temp11;
+  Temp12 := Temp12+'CAPI.CFG';
+  CapiIsdnGetCapiIsdn2 := Temp12;
 end;
 
 
 procedure CapiIsdnSetReset(var Arg2);
 var
-  Temp12: TByteArray256;
-  Temp13: string;
+  Temp13: TByteArray256;
+  Temp14: string;
   Value15: byte;
-  Temp14: text absolute Temp12;
-  Value16: byte absolute Temp13;
-  Temp15: TByteArray256 absolute Temp13;
+  Temp15: text absolute Temp13;
+  Value16: byte absolute Temp14;
+  Temp16: TByteArray256 absolute Temp14;
 
 begin
   CapiIsdnUpdateCapiIsdn(byte(Arg2));
-  assign(Temp14, CapiIsdnGetCapiIsdn2(byte(Arg2)));                   { Associate the file with its DOS name. }
-  reset(Temp14);
+  assign(Temp15, CapiIsdnGetCapiIsdn2(byte(Arg2)));                   { Associate the file with its DOS name. }
+  reset(Temp15);
   if ioresult=0 then begin
-    while not eof(Temp14) do begin
-      readln(Temp14, Temp13);
-      Temp13 := 'AT'+Temp13+#13;
+    while not eof(Temp15) do begin
+      readln(Temp15, Temp14);
+      Temp14 := 'AT'+Temp14+#13;
       for Value15 := 1 to Value16 do begin
-        if UppercaseError(char(Temp15[Value15]), byte(Arg2)) then begin
+        if UppercaseError(char(Temp16[Value15]), byte(Arg2)) then begin
         end;
       end;
     end;
     if ioresult=0 then begin                                          { Check the file operation. }
     end;
-    close(Temp14);
+    close(Temp15);
     if ioresult=0 then begin
     end;
     TFields(Arg2).f := 0;
@@ -620,35 +629,36 @@ end;
 
 function CapiIsdnWriteClose(var Arg2): boolean;
 var
-  Temp16: TByteArray257;
-  Temp17: text absolute Temp16;
+  Temp17: TByteArray257;
+  Temp18: text absolute Temp17;
 
 begin
-  assign(Temp17, CapiIsdnGetCapiIsdn2(byte(Arg2)));                   { Associate the file with its DOS name. }
-  rewrite(Temp17);
+  assign(Temp18, CapiIsdnGetCapiIsdn2(byte(Arg2)));                   { Associate the file with its DOS name. }
+  rewrite(Temp18);
   if ioresult=0 then begin
-    writeln(Temp17, chr(66), TFields51(Arg2).f);
-    writeln(Temp17, chr(77), word(TFields46(Arg2).f));
-    writeln(Temp17, chr(69), TFields52(Arg2).f);
-    writeln(Temp17, chr(88), word(TFields36(Arg2).f));
-    writeln(Temp17, '&C', TFields53(Arg2).f);
-    writeln(Temp17, '&L'+CapiIsdnGetCapiIsdn(byte(Arg2)));
-    writeln(Temp17, '&T', TFields18(Arg2).f);
-    writeln(Temp17, '&U', TFields19(Arg2).f);                         { Finish the output line. }
-    writeln(Temp17, 'S0=', word(TFields37(Arg2).f));
-    writeln(Temp17, 'S1=', word(TFields38(Arg2).f));
-    writeln(Temp17, 'S2=', word(TFields39(Arg2).f));
-    writeln(Temp17, 'S3=', word(TFields40(Arg2).f));
-    writeln(Temp17, 'S4=', word(TFields41(Arg2).f));
-    writeln(Temp17, 'S5=', word(TFields42(Arg2).f));
-    writeln(Temp17, 'S7=', word(TFields43(Arg2).f));
-    writeln(Temp17, 'S14=', TFields24(Arg2).f);
-    writeln(Temp17, 'S19=', TFields25(Arg2).f);
-    writeln(Temp17, 'S26=', word(TFields44(Arg2).f));                 { Finish the output line. }
-    writeln(Temp17, 'S27=', word(TFields45(Arg2).f));
+    writeln(Temp18, chr(66), TFields54(Arg2).f);
+    writeln(Temp18, chr(77), word(TFields49(Arg2).f));
+    writeln(Temp18, chr(69), TFields55(Arg2).f);
+    writeln(Temp18, chr(88), word(TFields38(Arg2).f));
+    writeln(Temp18, '&C', TFields56(Arg2).f);
+    writeln(Temp18, '&E'+TFields17(Arg2).f);
+    writeln(Temp18, '&L'+CapiIsdnGetCapiIsdn(byte(Arg2)));
+    writeln(Temp18, '&T', TFields20(Arg2).f);                         { Finish the output line. }
+    writeln(Temp18, '&U', TFields21(Arg2).f);
+    writeln(Temp18, 'S0=', word(TFields39(Arg2).f));
+    writeln(Temp18, 'S1=', word(TFields40(Arg2).f));
+    writeln(Temp18, 'S2=', word(TFields41(Arg2).f));
+    writeln(Temp18, 'S3=', word(TFields42(Arg2).f));
+    writeln(Temp18, 'S4=', word(TFields43(Arg2).f));
+    writeln(Temp18, 'S5=', word(TFields44(Arg2).f));
+    writeln(Temp18, 'S7=', word(TFields45(Arg2).f));
+    writeln(Temp18, 'S14=', TFields26(Arg2).f);
+    writeln(Temp18, 'S19=', TFields27(Arg2).f);                       { Finish the output line. }
+    writeln(Temp18, 'S26=', word(TFields46(Arg2).f));
+    writeln(Temp18, 'S27=', word(TFields47(Arg2).f));
     if ioresult=0 then begin
     end;
-    close(Temp17);
+    close(Temp18);
     CapiIsdnWriteClose := ioresult=0;
   end else begin
     CapiIsdnWriteClose := false;

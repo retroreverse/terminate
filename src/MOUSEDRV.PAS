@@ -11,8 +11,8 @@ procedure MouseDrvUpdateMouseDrv20;
 procedure ResetMouse;
 function GetMouseDrv: boolean;
 function GetMouseDrv2: word;
-procedure UpdateMouseDrv;
-procedure UpdateMouseDrv2;
+procedure MouseDrvUpdateMouseDrv16;
+procedure MouseDrvUpdateMouseDrv17;
 procedure RunMouseDrv3(Arg4: byte);
 procedure RunMouseDrv4;
 procedure SetMouseDrv;
@@ -85,8 +85,8 @@ begin
       cli
     end;
     GetMouseDrv2 := MouseKeysView[Temp];
-    SetuArea19 := SessArea3;
-    UserArea22 := MouseKeys;
+    FileArea27 := SessArea3;
+    FileArea28 := MouseKeys;
     asm
       sti
     end;
@@ -94,7 +94,7 @@ begin
 end;
 
 
-procedure UpdateMouseDrv;
+procedure MouseDrvUpdateMouseDrv16;
 
 begin
   if not MousArea8 then begin
@@ -103,7 +103,7 @@ begin
 end;
 
 
-procedure UpdateMouseDrv2;
+procedure MouseDrvUpdateMouseDrv17;
 
 begin
   if MousArea8 then begin
@@ -116,9 +116,9 @@ procedure RunMouseDrv3(Arg4: byte);
 
 begin
   if Arg4<>0 then begin
-    UpdateMouseDrv;
+    MouseDrvUpdateMouseDrv16;
   end else begin
-    UpdateMouseDrv2;
+    MouseDrvUpdateMouseDrv17;
   end;
 end;
 
@@ -126,7 +126,7 @@ end;
 procedure RunMouseDrv4;
 
 begin
-  SetMouseWindow(1, 1, OpCrArea20, OpCrArea21);
+  SetMouseWindow(1, 1, OpCrArea21, OpCrArea22);
 end;
 
 

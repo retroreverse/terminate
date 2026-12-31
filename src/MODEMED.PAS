@@ -49,7 +49,7 @@ var
   procedure ModemEdUpdateModemEd18;
 
   begin
-    ColourRect(1, Value4, 14, Value4, ord(UserArea34));
+    ColourRect(1, Value4, 14, Value4, ord(ModeArea38));
   end;
 
 
@@ -65,7 +65,7 @@ var
         if word(Value2)>=Temp5.f-Idx3+CallArea4 then begin
           WriteAt(1, ord(CallArea4Ch), ' '+PadRight(PItems(Addr)^[Temp5.f-Idx3+CallArea4].a, 13));
         end else begin
-          WindowsUpdateWindows43(char(1), CallArea4Ch, char(14), CallArea4Ch, UserArea33, 32);
+          WindowsUpdateWindows43(char(1), CallArea4Ch, char(14), CallArea4Ch, SetuArea17, 32);
         end;
       end;
     end;
@@ -80,7 +80,7 @@ var
       dec(Temp5.f);
       ModemEdUpdateModemEd18;
     end else if Temp5.f>1 then begin
-      DispatchWindows(2, 1, 1, 14, ord(ScreenRows)-5, 1, ord(UserArea32));
+      DispatchWindows(2, 1, 1, 14, ord(ScreenRows)-5, 1, ord(UserArea28));
       dec(Temp5.f);
       WriteAt(1, Value4, ' '+PadRight(PItems(Addr)^[Temp5.f].a, 13));
       ModemEdUpdateModemEd18;
@@ -101,7 +101,7 @@ var
         inc(Temp5.f);
         ModemEdUpdateModemEd18;
       end else begin
-        DispatchWindows(1, 1, 1, 14, ord(ScreenRows)-5, 1, ord(UserArea32));
+        DispatchWindows(1, 1, 1, 14, ord(ScreenRows)-5, 1, ord(UserArea28));
         inc(Temp5.f);
         WriteAt(1, Value4, ' '+PadRight(PItems(Addr)^[Temp5.f].a, 13));
         ModemEdUpdateModemEd18;
@@ -119,14 +119,14 @@ begin
   fillchar(PStr12(Addr)^, 1700, 0);
   PStr12(Addr)^ := '<-New-name->';
   Value2 := 1;
-  FindFirst(ExpandEnv(Arg9)+'*.'+Arg5, 32, PbSeArea409);
+  FindFirst(ExpandEnv(Arg9)+'*.'+Arg5, 32, PbSeArea408);
   while (DosStatus=0) and (Value2<100) do begin
     inc(Value2);
-    PItems(Addr)^[Value2].a := HostArea53;
-    PFields4(Addr)^.f[Value2].a := HostArea52;
-    FindNext(PbSeArea409);
+    PItems(Addr)^[Value2].a := FileArea51;
+    PFields4(Addr)^.f[Value2].a := HostArea104;
+    FindNext(PbSeArea408);
   end;
-  if SetuArea84<>0 then begin
+  if SetuArea82<>0 then begin
     for Idx := 3 to Value2 do begin
       for Idx2 := Value2 downto Idx do begin
         if PItems(Addr)^[Idx2-1].a>PItems(Addr)^[Idx2].a then begin
@@ -156,18 +156,18 @@ begin
   end else begin
     CallArea4 := 1;
   end;
-  if ExtPArea23<>0 then begin
+  if ExtPArea26<>0 then begin
     Value3 := 2;
   end else begin
     Value3 := ord(ScreenCols)-17;                                     { Allow for the width of the current screen. }
   end;
-  UpdateWindows;
-  OpenWindow(Value3, 2, char(Value3+15), char(Value+3), UserArea31, UserArea32, 1, ord(CallArea4Ch), HostArea11, ' '+
+  WinPickUpdateWinPick17;
+  OpenWindow(Value3, 2, char(Value3+15), char(Value+3), UserArea26, UserArea28, 1, ord(CallArea4Ch), UserArea27, ' '+
   Arg14+' ');
   RunWindows4;
-  WriteColourAt(10, Value+1, UserArea31, '´DELÃ');
-  ColourRect(11, Value+1, 13, Value+1, ord(HostArea11));
-  UserArea95 := UserArea32;
+  WriteColourAt(10, Value+1, UserArea26, '´DELÃ');
+  ColourRect(11, Value+1, 13, Value+1, ord(UserArea27));
+  UserArea76 := UserArea28;
   if Value2>1 then begin
     Temp5.f := 2;
   end else begin
@@ -178,11 +178,11 @@ begin
   repeat
     ModemEdUpdateModemEd18;
     UpdateOpCrt5(2, Value4);
-    if DialArea2<>0 then begin
-      UpdateMouseDrv;
+    if WinPArea8<>0 then begin
+      MouseDrvUpdateMouseDrv16;
     end;
     while not GetMouseDrv3 and not GetScreSave do begin
-      if (EngArea49>0) and (EngArea49<ElapsedSecs(6)) then begin
+      if (EngArea51>0) and (EngArea51<ElapsedSecs(6)) then begin
         TermScrUpdateTermScr15(1, 1, 1);
       end;
       TaskEnvUpdateTaskEnv5;
@@ -195,12 +195,12 @@ begin
     if LastKey=60928 then begin
       LastKey := 27;
     end;
-    UpdateMouseDrv2;
+    MouseDrvUpdateMouseDrv17;
     WriteAt(1, Value4, ' '+PadRight(PItems(Addr)^[Temp5.f].a, 13));
     if LastKey<>27 then begin
       case LastKey of                                                 { Check the keyboard input. }
         61184: begin
-          CallArea4 := ord(UserArea22)-1-1;
+          CallArea4 := ord(FileArea28)-1-1;
           if Value2>=CallArea4 then begin
             LastKey := 13;
             Temp5.f := CallArea4;
@@ -297,7 +297,7 @@ begin
     end;
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   freemem(Addr, 1700);
   LastKey := 0;
 end;
@@ -314,7 +314,7 @@ var
   procedure ModemEdUpdateModemEd22;
 
   begin
-    ColourRect(1, Value6, 48, Value6, ord(UserArea34));
+    ColourRect(1, Value6, 48, Value6, ord(ModeArea38));
   end;
 
 
@@ -324,15 +324,15 @@ var
 
   begin
     { Display the text with its screen attribute. }
-    WriteColourAt(1, ArgView, UserArea32, ' '+PadRight(NumberField(GetCountry10(Arg16), 3)+'  '+GetCountry9(Arg16), 48));
+    WriteColourAt(1, ArgView, UserArea28, ' '+PadRight(NumberField(GetCountry10(Arg16), 3)+'  '+GetCountry9(Arg16), 48));
   end;
 
 
   procedure ModemEdUpdateModemEd6;
 
   begin
-    if Temp7>80 then begin
-      Temp7 := 80;
+    if Temp7>81 then begin
+      Temp7 := 81;
     end;
     if Temp7<1 then begin
       Temp7 := 1;
@@ -346,10 +346,10 @@ var
       Idx4 := 1;
     end;
     for CallArea4 := 1 to Value5 do begin
-      if Temp7-Idx4+CallArea4<=80 then begin
+      if Temp7-Idx4+CallArea4<=81 then begin
         ModemEdUpdateModemEd23(CallArea4, Temp7-Idx4+CallArea4);
       end else begin
-        WindowsUpdateWindows43(char(1), CallArea4Ch, char(48), CallArea4Ch, UserArea32, 32);
+        WindowsUpdateWindows43(char(1), CallArea4Ch, char(48), CallArea4Ch, UserArea28, 32);
       end;
     end;
   end;
@@ -363,7 +363,7 @@ var
       dec(Temp7);
       ModemEdUpdateModemEd22;
     end else if Temp7>1 then begin
-      DispatchWindows(2, 1, 1, 48, Value7, 1, ord(UserArea32));
+      DispatchWindows(2, 1, 1, 48, Value7, 1, ord(UserArea28));
       dec(Temp7);
       ModemEdUpdateModemEd23(Idx4, Temp7);
       ModemEdUpdateModemEd22;
@@ -374,13 +374,13 @@ var
   procedure ModemEdUpdateSelect;
 
   begin
-    if Temp7<80 then begin
+    if Temp7<81 then begin
       if Idx4<Value5 then begin
         inc(Idx4);
         inc(Temp7);
         ModemEdUpdateModemEd22;
       end else begin
-        DispatchWindows(1, 1, 1, 48, Value7, 1, ord(UserArea32));
+        DispatchWindows(1, 1, 1, 48, Value7, 1, ord(UserArea28));
         inc(Temp7);
         ModemEdUpdateModemEd23(Idx4, Temp7);
         ModemEdUpdateModemEd22;
@@ -395,8 +395,8 @@ begin
   if Temp7<1 then begin
     Temp7 := 1;
   end;
-  UpdateWindows;
-  OpenWindow(ord(ScreenCols)-50, 1, ScreenCols, char(Value5+1+1), UserArea31, UserArea32, 1, 0, HostArea11,
+  WinPickUpdateWinPick17;
+  OpenWindow(ord(ScreenCols)-50, 1, ScreenCols, char(Value5+1+1), UserArea26, UserArea28, 1, 0, UserArea27,
   ' Select Country ');
   RunWindows4;
   Idx4 := Temp7;
@@ -425,15 +425,15 @@ begin
           end;
         end;
         337: begin
-          if Temp7<80 then begin
+          if Temp7<81 then begin
             inc(Temp7, Value5);
-            if Temp7>80 then begin
-              Temp7 := 80;
+            if Temp7>81 then begin
+              Temp7 := 81;
             end;
-            if Value5<80 then begin
+            if Value5<81 then begin
               Idx4 := Value5;
             end else begin
-              Idx4 := 80;
+              Idx4 := 81;
             end;
             ModemEdUpdateModemEd6;
           end;
@@ -446,13 +446,13 @@ begin
           end;
         end;
         335: begin
-          if Temp7<80 then begin
-            if Value5<80 then begin
+          if Temp7<81 then begin
+            if Value5<81 then begin
               Idx4 := Value5;
             end else begin
-              Idx4 := 80;
+              Idx4 := 81;
             end;
-            Temp7 := 80;
+            Temp7 := 81;
             ModemEdUpdateModemEd6;
           end;
         end;
@@ -463,14 +463,14 @@ begin
     word(Arg8) := GetCountry10(Temp7);
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
 procedure ModemEdUpdateModemEd9(var Arg8);
 
 begin
-  ModemEdUpdateModemEd21('Phonebooks', PhonArea17, 'FON', 0, byte(Arg8));
+  ModemEdUpdateModemEd21('Phonebooks', PhonArea16, 'FON', 0, byte(Arg8));
 end;
 
 
@@ -556,50 +556,50 @@ begin
   if Letter=0 then begin
     Letter := 1;
   end;
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg6, 7, char(Arg6+23), char(Letter+8), UserArea31, UserArea32, 3, 1, HostArea11, ' Device ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg6, 7, char(Arg6+23), char(Letter+8), UserArea26, UserArea28, 3, 1, UserArea27, ' Device ');
+  UserArea76 := UserArea28;
   for Arg6 := 1 to 10 do begin
     WriteAt(2, Arg6, CnstAreaView2[Arg6].a);
   end;
   Value5 := byte(Arg8);
   SetHelpTopic('COMMUNIC.HLP', '^hDevice setup^n');
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  if PickItem(1, Letter, Value5, ord(UserArea34), 1, 0, 0)=13 then begin
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  if PickItem(1, Letter, Value5, ord(ModeArea38), 1, 0, 0)=13 then begin
     byte(Arg8) := Value5;
   end else begin
     LastKey := 65535;                                                 { Check the keyboard input. }
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
 procedure ModemEdUpdateModemEd11(Arg6: byte; var Arg8);
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg6, 8, char(Arg6+12), char(17), UserArea31, UserArea32, 3, 1, HostArea11, ' COMport ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg6, 8, char(Arg6+12), char(17), UserArea26, UserArea28, 3, 1, UserArea27, ' COMport ');
+  UserArea76 := UserArea28;
   for Arg6 := 1 to 8 do begin
     WriteAt(4, Arg6, 'COM '+LongStr(word(Arg6)));
   end;
-  ColourRect(8, 1, 8, 8, ord(ModeArea39));
-  FileArea14 := char(Arg8);
+  ColourRect(8, 1, 8, 8, ord(ModeArea37));
+  FileArea19 := char(Arg8);
   for Arg6 := 1 to 8 do begin
     CnstArea3View[Arg6] := char(Arg6+48);
   end;
   SetHelpTopic('COMMUNIC.HLP', '');                                   { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  if PickItem(1, 8, FileArea14, ord(UserArea34), 1, 0, 0)=13 then begin
-    char(Arg8) := FileArea14;
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  if PickItem(1, 8, FileArea19, ord(ModeArea38), 1, 0, 0)=13 then begin
+    char(Arg8) := FileArea19;
   end else begin
     LastKey := 65535;
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -611,10 +611,10 @@ var
   Total3: longint;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg5, 2, char(Arg5+13), char(21), UserArea31, UserArea32, 3, 1, HostArea11, ' BaudRate ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg5, 2, char(Arg5+13), char(21), UserArea26, UserArea28, 3, 1, UserArea27, ' BaudRate ');
+  UserArea76 := UserArea28;
   WriteAt(4, 1, 'Define');
   Total2 := ModeArea10;
   Total3 := ModeArea11;
@@ -622,13 +622,13 @@ begin
   ModeArea11 := 115200;
   SetuArea9 := 0;
   if Arg8<>1 then begin
-    ModeArea12 := 0;
     ModeArea13 := 0;
+    HostArea22 := 0;
+    HostArea23 := 0;
+    HostArea24 := 0;
     ModeArea16 := 0;
     ModeArea17 := 0;
-    ModeArea18 := 0;
-    ModeArea19 := 0;
-    ModeArea22 := 0;
+    ModeArea20 := 0;
   end;
   case Arg8 of
     2: begin
@@ -639,15 +639,15 @@ begin
     3: begin
       ModeArea14 := 0;
       if not ModeArea4 and (FossArea<30) then begin
+        ModeArea19 := 0;
         ModeArea21 := 0;
-        ModeArea23 := 0;
-      end else if DgroArea174<>0 then begin
+      end else if DgroArea302<>0 then begin
         ModeArea10 := 64000;
         ModeArea11 := 128000;
       end;
     end;
     4: begin
-      ModeArea12 := 0;
+      ModeArea13 := 0;
       ModeArea14 := 0;
     end;
     5: begin
@@ -656,10 +656,10 @@ begin
       for Arg5 := 1 to 18 do begin
         CnstArea2View[Arg5] := false;
       end;
-      ModeArea20 := 1;
-      ProtArea10 := 1;
+      ModeArea18 := 1;
+      ProtArea9 := 1;
+      ModeArea19 := 1;
       ModeArea21 := 1;
-      ModeArea23 := 1;
     end;
   end;
   ModemEdUpdateModemEd25(Arg8, longint(Arg7));
@@ -672,38 +672,38 @@ begin
   for Arg5 := 2 to 18 do begin
     WriteAt(4, Arg5, NumberField(BaudRatesView[Arg5], 6));
   end;
-  UserArea18 := 68;
-  ModeArea25 := 51;
-  ModeArea27 := 50;
-  ModeArea29 := 52;
-  ModeArea31 := 54;
-  ModeArea32 := 57;
-  ModeArea33 := 56;
-  ModeArea34 := 48;
-  ModeArea34 := 55;
-  ModeArea35 := 53;
-  PutCellAttr(4, 1, ModeArea39);
-  PutCellAttr(7, 4, ModeArea39);
-  PutCellAttr(7, 6, ModeArea39);
-  PutCellAttr(7, 9, ModeArea39);
-  PutCellAttr(7, 13, ModeArea39);
-  PutCellAttr(6, 14, ModeArea39);
-  PutCellAttr(6, 15, ModeArea39);
-  PutCellAttr(6, 16, ModeArea39);
-  PutCellAttr(6, 18, ModeArea39);
+  HostArea27 := 68;
+  ModeArea24 := 51;
+  ModeArea26 := 50;
+  ModeArea28 := 52;
+  ModeArea30 := 54;
+  ModeArea31 := 57;
+  ModeArea32 := 56;
+  ModeArea33 := 48;
+  ModeArea33 := 55;
+  ModeArea34 := 53;
+  PutCellAttr(4, 1, ModeArea37);
+  PutCellAttr(7, 4, ModeArea37);
+  PutCellAttr(7, 6, ModeArea37);
+  PutCellAttr(7, 9, ModeArea37);
+  PutCellAttr(7, 13, ModeArea37);
+  PutCellAttr(6, 14, ModeArea37);
+  PutCellAttr(6, 15, ModeArea37);
+  PutCellAttr(6, 16, ModeArea37);
+  PutCellAttr(6, 18, ModeArea37);
   repeat
     SetHelpTopic('COMMUNIC.HLP', '^hBaudrate^n');                     { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 18, Letter, ord(UserArea34), 1, 0, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 18, Letter, ord(ModeArea38), 1, 0, 0);
     if LastKey=13 then begin
       if Letter<>1 then begin
         longint(Arg7) := BaudRatesView[Letter];
-        if (Arg8=1) and ((longint(Arg7)>=57600) and ((DgroArea165=0) and (ClassifyUart(HostArea23View[ord(ModeArea5)].a,
+        if (Arg8=1) and ((longint(Arg7)>=57600) and ((DgroArea295=0) and (ClassifyUart(UserArea41View[ord(ModeArea5)].a,
   1)<>4))) then
     begin
           TermKeysUpdateTermKeys20('WARNING! No FIFO buffer (16550A) detected and baudrate above 38400', 50, 1);
           SetHelpTopic('COMMUNIC.HLP', '^hWhen to use');
-          UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+          ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
           if ConfirmChoice('F1 for information. Select a lower baudrate ?', 1, 1) then begin
             LastKey := 0;                                             { Check the keyboard input. }
           end else begin
@@ -723,7 +723,7 @@ begin
     end;
   until (LastKey=13) or ((LastKey=65535) or (LastKey=27));
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   ModeArea10 := Total2;
   ModeArea11 := Total3;
 end;
@@ -732,58 +732,58 @@ end;
 procedure ModemEdUpdateModemEd12(Arg6: byte; var Arg8);
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg6, 5, char(Arg6+13), char(10), UserArea31, UserArea32, 3, 1, HostArea11, ' DataBits ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg6, 5, char(Arg6+13), char(10), UserArea26, UserArea28, 3, 1, UserArea27, ' DataBits ');
+  UserArea76 := UserArea28;
   for Arg6 := 1 to 4 do begin
     WriteAt(7, Arg6, LongStr(Arg6+4));
   end;
-  FileArea14 := char(byte(Arg8)-4);
+  FileArea19 := char(byte(Arg8)-4);
   for Arg6 := 1 to 4 do begin
-    PutCellAttr(7, Arg6, ModeArea39);
+    PutCellAttr(7, Arg6, ModeArea37);
   end;
-  UserArea18 := 53;
-  ModeArea24 := 54;
-  UserArea19 := 55;
-  ModeArea25 := 56;
+  HostArea27 := 53;
+  ModeArea22 := 54;
+  ModeArea23 := 55;
+  ModeArea24 := 56;
   SetHelpTopic('COMMUNIC.HLP', '^hDatabits^n');                       { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  if PickItem(1, 4, FileArea14, ord(UserArea34), 1, 0, 0)=13 then begin
-    byte(Arg8) := ord(FileArea14)+4;
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  if PickItem(1, 4, FileArea19, ord(ModeArea38), 1, 0, 0)=13 then begin
+    byte(Arg8) := ord(FileArea19)+4;
   end else begin
     LastKey := 65535;
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
 procedure ModemEdUpdateModemEd13(Arg6: byte; var Arg8);
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg6, 7, char(Arg6+13), char(10), UserArea31, UserArea32, 3, 1, HostArea11, ' StopBits ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg6, 7, char(Arg6+13), char(10), UserArea26, UserArea28, 3, 1, UserArea27, ' StopBits ');
+  UserArea76 := UserArea28;
   for Arg6 := 1 to 2 do begin
     WriteAt(7, Arg6, LongStr(word(Arg6)));
   end;
   for Arg6 := 1 to 2 do begin
-    PutCellAttr(7, Arg6, ModeArea39);
+    PutCellAttr(7, Arg6, ModeArea37);
   end;
-  FileArea14 := char(Arg8);
-  UserArea18 := 49;
-  ModeArea24 := 50;
+  FileArea19 := char(Arg8);
+  HostArea27 := 49;
+  ModeArea22 := 50;
   SetHelpTopic('COMMUNIC.HLP', '^hStopbits^n');                       { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  if PickItem(1, 2, FileArea14, ord(UserArea34), 1, 0, 0)=13 then begin
-    char(Arg8) := FileArea14;
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  if PickItem(1, 2, FileArea19, ord(ModeArea38), 1, 0, 0)=13 then begin
+    char(Arg8) := FileArea19;
   end else begin
     LastKey := 65535;
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -792,49 +792,49 @@ procedure ModemEdUpdateModemEd14(Arg5: byte; var Arg7; Arg8: byte);
 begin
   case byte(Arg7) of
     78: begin
-      FileArea14 := chr(1);
+      FileArea19 := chr(1);
     end;
     69: begin
-      FileArea14 := chr(2);
+      FileArea19 := chr(2);
     end;
     79: begin
-      FileArea14 := chr(3);
+      FileArea19 := chr(3);
     end;
     77: begin
-      FileArea14 := chr(4);
+      FileArea19 := chr(4);
     end;
     83: begin
-      FileArea14 := chr(5);
+      FileArea19 := chr(5);
     end;
   end;
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(Arg5, 6, char(Arg5+11), char(12), UserArea31, UserArea32, 3, 1, HostArea11, ' Parity ');
-  UserArea95 := UserArea32;
+  OpenWindow(Arg5, 6, char(Arg5+11), char(12), UserArea26, UserArea28, 3, 1, UserArea27, ' Parity ');
+  UserArea76 := UserArea28;
   WriteAt(4, 1, 'None');
   WriteAt(4, 2, 'Even');
   WriteAt(4, 3, 'Odd');
   WriteAt(4, 4, 'Mark');
   WriteAt(4, 5, 'Space');
-  ColourRect(4, 1, 4, 5, ord(ModeArea39));
+  ColourRect(4, 1, 4, 5, ord(ModeArea37));
   if Arg8<>1 then begin
-    if FileArea14>#3 then begin
-      FileArea14 := chr(1);
+    if FileArea19>#3 then begin
+      FileArea19 := chr(1);
       byte(Arg7) := 78;
     end;
     SetuArea9 := 0;
     ModeArea15 := 0;
-    ProtArea8 := 0;
+    ProtArea7 := 0;
   end;
-  UserArea18 := 78;
-  ModeArea24 := 69;
-  UserArea19 := 79;
-  ModeArea25 := 77;
-  ModeArea26 := 83;
+  HostArea27 := 78;
+  ModeArea22 := 69;
+  ModeArea23 := 79;
+  ModeArea24 := 77;
+  ModeArea25 := 83;
   SetHelpTopic('COMMUNIC.HLP', '^hParity^n');                         { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  if PickItem(1, 5, FileArea14, ord(UserArea34), 1, 0, 0)=13 then begin
-    case FileArea14 of
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  if PickItem(1, 5, FileArea19, ord(ModeArea38), 1, 0, 0)=13 then begin
+    case FileArea19 of
       #1: begin
         byte(Arg7) := 78;
       end;
@@ -855,7 +855,7 @@ begin
     LastKey := 65535;                                                 { Check the keyboard input. }
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -866,16 +866,16 @@ var
 
 begin
   if TermKeysGetTermKeys22(6) then begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(ord(ScreenCols)-35, 2, char(ord(ScreenCols)-1-1), char(22), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(ord(ScreenCols)-35, 2, char(ord(ScreenCols)-1-1), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Communication ');
     RunWindows4;
-    WriteColourAt(0, 3, UserArea31, UserArea13+RepeatChar(ord(ProtArea), 32)+UserArea14);
-    ProcessWindows(10, 1, 10, 2, ord(UserArea12));
-    WriteAt(10, 0, UserArea8);
+    WriteColourAt(0, 3, UserArea26, UserArea11+RepeatChar(ord(UserArea10), 32)+SmarArea3);
+    ProcessWindows(10, 1, 10, 2, ord(DialArea4));
+    WriteAt(10, 0, ModeArea2);
     WriteAt(10, 3, 'Á');
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     WriteAt(2, 1, 'Current');
     WriteAt(2, 2, 'Device');
     WriteAt(2, 4, 'Device');
@@ -893,21 +893,21 @@ begin
     WriteAt(2, 17, 'COM6             L   1200,7E1');
     WriteAt(2, 18, 'COM7');
     WriteAt(2, 19, 'COM8');
-    ColourRect(5, 12, 5, 19, ord(ModeArea39));
-    ColourRect(19, 5, 19, 10, ord(ModeArea39));
-    ColourRect(19, 12, 19, 17, ord(ModeArea39));
-    PutCellAttr(4, 10, ModeArea39);
-    WriteColourAt(16, 3, UserArea31, 'Â');                            { Display the text with its screen attribute. }
-    ProcessWindows(16, 4, 16, 19, ord(UserArea12));
-    WriteAt(16, 20, UserArea9);
-    WriteAt(0, 11, UserArea13+RepeatChar(ord(ProtArea), 15)+UserArea14);
+    ColourRect(5, 12, 5, 19, ord(ModeArea37));
+    ColourRect(19, 5, 19, 10, ord(ModeArea37));
+    ColourRect(19, 12, 19, 17, ord(ModeArea37));
+    PutCellAttr(4, 10, ModeArea37);
+    WriteColourAt(16, 3, UserArea26, 'Â');                            { Display the text with its screen attribute. }
+    ProcessWindows(16, 4, 16, 19, ord(DialArea4));
+    WriteAt(16, 20, ModeArea3);
+    WriteAt(0, 11, UserArea11+RepeatChar(ord(UserArea10), 15)+SmarArea3);
     Value5 := ModeArea5;
-    ProtArea3 := 3;
+    ProtArea2 := 3;
     repeat
-      WriteColourAt(12, 1, UserArea33, 'COM'+LongStr(word(ord(ModeArea5)))+','+NumberField(ModeArea6, 6)+','+LongStr(word(
+      WriteColourAt(12, 1, SetuArea17, 'COM'+LongStr(word(ord(ModeArea5)))+','+NumberField(ModeArea6, 6)+','+LongStr(word(
   ModeArea7))+
     ModeArea9+LongStr(word(ord(ModeArea8))));
-      WriteAt(12, 2, PadRight(CnstAreaView2[ord(ExtPArea27)].a, 20));
+      WriteAt(12, 2, PadRight(CnstAreaView2[ord(ExtPArea30)].a, 20));
       UpdateOpCrt5(12, 1);
       ModeArea := 1;
       for CallArea4 := 1 to 8 do begin
@@ -916,28 +916,28 @@ begin
       for CallArea4 := 9 to 20 do begin
         CnstArea4View[CallArea4] := CallArea4+65-9;
       end;
-      ModeArea28 := 86;
+      ModeArea27 := 86;
       SetHelpTopic('COMMUNIC.HLP', '');                               { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      LastKey := PickItem(4, 7, ProtArea3, ord(UserArea34), 1, 15, 0);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(4, 7, ProtArea2, ord(ModeArea38), 1, 15, 0);
       if LastKey<>27 then begin
         if LastKey=13 then begin
-          case ProtArea3 of
+          case ProtArea2 of
             1: begin
-              Letter := ExtPArea27;
-              ModemEdUpdateSetup(ord(ScreenCols)-31, ExtPArea27);
-              if (LastKey<>65535) and (Letter<>ExtPArea27) then begin
+              Letter := ExtPArea30;
+              ModemEdUpdateSetup(ord(ScreenCols)-31, ExtPArea30);
+              if (LastKey<>65535) and (Letter<>ExtPArea30) then begin
                 RunTermEng7;
-                TermEngUpdateTermEng30(ExtPArea27);
+                TermEngUpdateTermEng30(ExtPArea30);
               end;
-              DialArea23 := ModeArea6;
+              DialArea21 := ModeArea6;
             end;
             2: begin
               ModemEdUpdateModemEd11(ord(ScreenCols)-20, ModeArea5);
             end;
             3: begin
               ModemEdUpdateSelect4(ord(ScreenCols)-20, ModeArea6, ord(EngArea24));
-              DialArea23 := ModeArea6;
+              DialArea21 := ModeArea6;
             end;
             4: begin
               ModemEdUpdateModemEd12(ord(ScreenCols)-20, ModeArea7);
@@ -949,7 +949,7 @@ begin
               ModemEdUpdateModemEd13(ord(ScreenCols)-20, ModeArea8);
             end;
             7: begin
-              ImpoArea4 := ExtPArea27;
+              ImpoArea4 := ExtPArea30;
               CnstArea5View[ord(ImpoArea4)].a := ModeArea5;
               ImpoArea4View[ord(ImpoArea4)].a := ModeArea6;
               CnstArea6View[ord(ImpoArea4)].a := ModeArea7;
@@ -996,19 +996,19 @@ begin
                 end;
               end;
               ModemEdUpdateModemEd25(ord(EngArea24), ModeArea6);
-              DialArea23 := ModeArea6;
+              DialArea21 := ModeArea6;
             end;
           end;
         end;
       end;
     until LastKey=27;                                                 { Check the keyboard input. }
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
     if Value5<>ModeArea5 then begin
       RunTermEng7;
     end;
     ReportTermEngAddress(1);
-    FaxCArea34(EngArea8, 1, 1);
+    ExtPArea39(EngArea8, 1, 1);
     SetDTR(EngArea8, 1);
     SetRTS(EngArea8, true);
     LastKey := 0;                                                     { Check the keyboard input. }
@@ -1035,26 +1035,26 @@ begin
     TermKeysUpdateTermKeys19('You must enable at least one terminal', 1);
     byte(Arg8) := 1;
   end else begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(ord(ScreenCols)-66, 2, char(ord(ScreenCols)-1-1), char(Value5+3), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(ord(ScreenCols)-66, 2, char(ord(ScreenCols)-1-1), char(Value5+3), UserArea26, UserArea28, 3, 1, UserArea27,
   '');
-    WriteColourAt(24, 0, UserArea31, ModeArea3+' Select Terminal '+ModeArea2);
-    ColourRect(25, 0, 41, 0, ord(HostArea11));
+    WriteColourAt(24, 0, UserArea26, HostArea4+' Select Terminal '+HostArea3);
+    ColourRect(25, 0, 41, 0, ord(UserArea27));
     Value8 := 0;
     for Letter := chr(1) to chr(16) do begin
       if CnstArea9View[ord(Letter)].a then begin
         inc(Value8);
-        WriteColourAt(2, Value8, UserArea32, PadRight(DialogsGetTerminal(CnstArea10View[ord(Letter)].a, 0), 51)+
+        WriteColourAt(2, Value8, UserArea28, PadRight(DialogsGetTerminal(CnstArea10View[ord(Letter)].a, 0), 51)+
   CnstArea11View[ord(Letter)]);
-        if Letter=ModeArea52 then begin
-          WriteColourAt(1, Value8, ModeArea39, FileArea22);
+        if Letter=ModeArea51 then begin
+          WriteColourAt(1, Value8, ModeArea37, FileArea29);
         end;
       end;
     end;
-    WindowsUpdateWindows43(char(51), char(1), char(51), char(Value5), UserArea31, ord(UserArea12));
-    WriteAt(51, 0, UserArea8);
-    WriteAt(51, Value5+1, UserArea9);
+    WindowsUpdateWindows43(char(51), char(1), char(51), char(Value5), UserArea26, ord(DialArea4));
+    WriteAt(51, 0, ModeArea2);
+    WriteAt(51, Value5+1, ModeArea3);
     Value8 := 0;
     Value9 := byte(Arg8);
     for Letter := chr(1) to chr(16) do begin
@@ -1070,18 +1070,18 @@ begin
     if Value9>Value5 then begin
       Value9 := Value5;
     end;
-    UserArea95 := UserArea31;
-    WriteAt(14, 0, UserArea8);
-    WriteAt(14, Value5+1, UserArea9);
-    ColourRect(14, 1, 14, Value5, ord(UserArea31));
+    UserArea76 := UserArea26;
+    WriteAt(14, 0, ModeArea2);
+    WriteAt(14, Value5+1, ModeArea3);
+    ColourRect(14, 1, 14, Value5, ord(UserArea26));
     Temp7 := byte(Arg8);
     SetHelpTopic('EMULATIO.HLP', '^hDefault terminal^n');             { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36 := 32;
-    LastKey := PickItem(1, Value5, Value9, ord(UserArea34), 1, 13, 0);
+    ModeArea35 := 32;
+    LastKey := PickItem(1, Value5, Value9, ord(ModeArea38), 1, 13, 0);
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
     Value8 := 0;
     for Letter := chr(1) to chr(16) do begin
       inc(Value8);
@@ -1104,26 +1104,26 @@ end;
 procedure ModemEdUpdateModemEd26(var Arg8);
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(ord(ScreenCols)-66, 2, char(ord(ScreenCols)-1-1), char(17), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(ord(ScreenCols)-66, 2, char(ord(ScreenCols)-1-1), char(17), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Change Emulation ');
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea28;
   for CallArea4 := 1 to 14 do begin
     WriteAt(2, ord(CallArea4Ch), DialogsGetTerminal(ord(CallArea4Ch), 0));
   end;
-  UserArea95 := UserArea31;
-  WriteAt(14, 0, UserArea8);
-  WriteAt(14, 15, UserArea9);
-  ColourRect(14, 1, 14, 14, ord(UserArea31));
-  FileArea14 := char(Arg8);
+  UserArea76 := UserArea26;
+  WriteAt(14, 0, ModeArea2);
+  WriteAt(14, 15, ModeArea3);
+  ColourRect(14, 1, 14, 14, ord(UserArea26));
+  FileArea19 := char(Arg8);
   SetHelpTopic('EMULATIO.HLP', '');                                   { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  LastKey := PickItem(1, 14, FileArea14, ord(UserArea34), 1, 13, 0);
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  LastKey := PickItem(1, 14, FileArea19, ord(ModeArea38), 1, 13, 0);
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   if LastKey=13 then begin
-    char(Arg8) := FileArea14;
+    char(Arg8) := FileArea19;
   end;
 end;
 
@@ -1134,40 +1134,40 @@ var
 
 begin
   Letter := byte(Arg8);
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(17, 10, char(78), char(21), UserArea31, UserArea32, 3, 1, HostArea11, ' Dial prefix ');
+  OpenWindow(17, 10, char(78), char(21), UserArea26, UserArea28, 3, 1, UserArea27, ' Dial prefix ');
   for CallArea4 := 1 to 10 do begin
-    WriteColourAt(2, ord(CallArea4Ch), UserArea33, copy(NumberField(CallArea4, 2), 2, 1)+' '+UserArea12+' '+RepeatChar(32,
-  17)+UserArea12+' '+
+    WriteColourAt(2, ord(CallArea4Ch), SetuArea17, copy(NumberField(CallArea4, 2), 2, 1)+' '+DialArea4+' '+RepeatChar(32,
+  17)+DialArea4+' '+
     TermKeysGetTermKeys29(CnstArea12View[CallArea4].a));
-    WriteColourAt(6, ord(CallArea4Ch), UserArea32, CnstArea13View[CallArea4]);
+    WriteColourAt(6, ord(CallArea4Ch), UserArea28, CnstArea13View[CallArea4]);
   end;
-  WriteAt(4, 0, UserArea8);
-  WriteAt(4, 11, UserArea9);
-  ColourRect(4, 0, 4, 11, ord(UserArea31));
-  WriteAt(23, 0, UserArea8);
-  WriteAt(23, 11, UserArea9);
-  ColourRect(23, 0, 23, 11, ord(UserArea31));
-  ColourRect(2, 1, 2, 10, ord(ModeArea39));
+  WriteAt(4, 0, ModeArea2);
+  WriteAt(4, 11, ModeArea3);
+  ColourRect(4, 0, 4, 11, ord(UserArea26));
+  WriteAt(23, 0, ModeArea2);
+  WriteAt(23, 11, ModeArea3);
+  ColourRect(23, 0, 23, 11, ord(UserArea26));
+  ColourRect(2, 1, 2, 10, ord(ModeArea37));
   { Display the text with its screen attribute. }
-  WriteColourAt(51, 11, UserArea31, ModeArea3+' E Edit '+ModeArea2);
-  ColourRect(52, 11, 59, 11, ord(HostArea11));
+  WriteColourAt(51, 11, UserArea26, HostArea4+' E Edit '+HostArea3);
+  ColourRect(52, 11, 59, 11, ord(UserArea27));
   repeat
     for CallArea4 := 1 to 9 do begin
       CnstArea3View[CallArea4] := char(CallArea4+48);
     end;
-    ModeArea30 := 48;
+    ModeArea29 := 48;
     SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36Count := 2097221;
-    LastKey := PickItem(1, 10, Letter, ord(UserArea34), 1, 3, 0);     { Check the keyboard input. }
+    ModeArea35Count := 2097221;
+    LastKey := PickItem(1, 10, Letter, ord(ModeArea38), 1, 3, 0);     { Check the keyboard input. }
     if LastKey=27 then begin
       LastKey := 65535;
     end else if (LastKey=69) or (LastKey=32) then begin
-      SetuArea12 := WinPickGetWinPick22(6, Letter, UserArea32, char(SetuArea20), 15, CnstArea13View2[Letter].a, SetuArea);
-      if SetuArea12<>27 then begin
+      UserArea12 := WinPickGetWinPick22(6, Letter, UserArea28, char(SetuArea18), 15, CnstArea13View2[Letter].a, SetuArea);
+      if UserArea12<>27 then begin
         GetTermEng3(25, Letter, 35, CnstArea12View[Letter].a);
         WriteAt(25, Letter, TermKeysGetTermKeys29(CnstArea12View[Letter].a));
       end;
@@ -1178,60 +1178,60 @@ begin
     end;
   until (LastKey=13) or (LastKey=65535);
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
 procedure ModemEdUpdateDial4(var Arg8);
 
 begin
-  SessArea9 := char(Arg8);
-  UpdateWindows;
+  SessArea10 := char(Arg8);
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(17, 11, char(78), char(15), UserArea31, UserArea32, 3, 1, HostArea11, ' Dial suffix ');
-  UserArea95 := UserArea33;
+  OpenWindow(17, 11, char(78), char(15), UserArea26, UserArea28, 3, 1, UserArea27, ' Dial suffix ');
+  UserArea76 := SetuArea17;
   for CallArea4 := 1 to 3 do begin
-    WriteColourAt(2, ord(CallArea4Ch), UserArea33, LongStr(CallArea4)+' '+UserArea12+' '+RepeatChar(32, 17)+UserArea12+
-  ' '+TermKeysGetTermKeys29(
-    PbSeArea104View[CallArea4].a));
-    WriteColourAt(6, ord(CallArea4Ch), UserArea32, CnstArea14View[CallArea4]);
+    WriteColourAt(2, ord(CallArea4Ch), SetuArea17, LongStr(CallArea4)+' '+DialArea4+' '+RepeatChar(32, 17)+DialArea4+' '+
+  TermKeysGetTermKeys29(
+    PbSeArea106View[CallArea4].a));
+    WriteColourAt(6, ord(CallArea4Ch), UserArea28, CnstArea14View[CallArea4]);
   end;
-  WriteAt(4, 0, UserArea8);
-  WriteAt(4, 4, UserArea9);
-  ColourRect(4, 0, 4, 4, ord(UserArea31));
-  WriteAt(23, 0, UserArea8);
-  WriteAt(23, 4, UserArea9);
-  ColourRect(23, 0, 23, 4, ord(UserArea31));
-  ColourRect(2, 1, 2, 3, ord(ModeArea39));
+  WriteAt(4, 0, ModeArea2);
+  WriteAt(4, 4, ModeArea3);
+  ColourRect(4, 0, 4, 4, ord(UserArea26));
+  WriteAt(23, 0, ModeArea2);
+  WriteAt(23, 4, ModeArea3);
+  ColourRect(23, 0, 23, 4, ord(UserArea26));
+  ColourRect(2, 1, 2, 3, ord(ModeArea37));
   { Display the text with its screen attribute. }
-  WriteColourAt(51, 4, UserArea31, ModeArea3+' E Edit '+ModeArea2);
-  ColourRect(52, 4, 59, 4, ord(HostArea11));
+  WriteColourAt(51, 4, UserArea26, HostArea4+' E Edit '+HostArea3);
+  ColourRect(52, 4, 59, 4, ord(UserArea27));
   repeat
     for CallArea4 := 1 to 3 do begin
       CnstArea3View[CallArea4] := char(CallArea4+48);
     end;
     SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36Count := 2097221;
+    ModeArea35Count := 2097221;
     { Check the keyboard input. }
-    LastKey := PickItem(1, 3, SessArea9, ord(UserArea34), 1, 3, 0);
+    LastKey := PickItem(1, 3, SessArea10, ord(ModeArea38), 1, 3, 0);
     if LastKey=27 then begin
       LastKey := 65535;
     end else if (LastKey=69) or (LastKey=32) then begin
-      SetuArea12 := WinPickGetWinPick22(6, ord(SessArea9), UserArea32, char(SetuArea20), 15, CnstArea14View2[ord(
-  SessArea9)].a, SetuArea);
-      if SetuArea12<>27 then begin
-        GetTermEng3(25, ord(SessArea9), 35, PbSeArea104View[ord(SessArea9)].a);
-        WriteAt(25, ord(SessArea9), TermKeysGetTermKeys29(PbSeArea104View[ord(SessArea9)].a));
+      UserArea12 := WinPickGetWinPick22(6, ord(SessArea10), UserArea28, char(SetuArea18), 15, CnstArea14View2[ord(
+  SessArea10)].a, SetuArea);
+      if UserArea12<>27 then begin
+        GetTermEng3(25, ord(SessArea10), 35, PbSeArea106View[ord(SessArea10)].a);
+        WriteAt(25, ord(SessArea10), TermKeysGetTermKeys29(PbSeArea106View[ord(SessArea10)].a));
       end;
       LastKey := 0;
     end else begin
-      char(Arg8) := SessArea9;
+      char(Arg8) := SessArea10;
     end;
   until (LastKey=13) or (LastKey=65535);                              { Check the keyboard input. }
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -1254,12 +1254,12 @@ var
       Temp10 := StrUtilCopyText3(PFields17(Addr2)^.f[Arg16].a, 11);
     end;
     if PItems6(Addr2)^[Arg16].a then begin
-      Letter2 := FileArea22;
+      Letter2 := FileArea29;
     end else begin
       Letter2 := chr(32);
     end;
     { Display the text with its screen attribute. }
-    WriteColourAt(1, Arg16, UserArea32, Letter2+PadRight(PFields20(Addr2)^.f[Arg16].a, 65)+Temp10+' ');
+    WriteColourAt(1, Arg16, UserArea28, Letter2+PadRight(PFields20(Addr2)^.f[Arg16].a, 65)+Temp10+' ');
   end;
 
 
@@ -1273,14 +1273,14 @@ var
       inc(Total4, PFields17(Addr2)^.f[CallArea4].a);
     end;
     { Display the text with its screen attribute. }
-    WriteColourAt(65, 22, ModeArea39, StrUtilCopyText3(Total4, 13));
+    WriteColourAt(65, 22, ModeArea37, StrUtilCopyText3(Total4, 13));
     Total4 := 0;
     for CallArea4 := 1 to 20 do begin
       if PItems6(Addr2)^[CallArea4].a then begin
         inc(Total4, PFields17(Addr2)^.f[CallArea4].a);
       end;
     end;
-    WriteColourAt(65, 23, ModeArea39, StrUtilCopyText3(Total4, 13));
+    WriteColourAt(65, 23, ModeArea37, StrUtilCopyText3(Total4, 13));
   end;
 
 
@@ -1301,7 +1301,7 @@ begin
   if maxavail<8192 then begin
     TermKeysUpdateTermKeys19('Not enough memory', 1);
   end else begin
-    HostArea := 1600;
+    XferArea2 := 1600;
     getmem(Addr2, 1420);                                              { Allocate the work area. }
     fillchar(PByte(Addr2)^, 1420, 0);
     if TermKeysSetReset3('UPLOAD.TXT') then begin
@@ -1322,35 +1322,35 @@ begin
       {$I+}close(PbFiArea18); {$I-}
     end;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea31, UserArea32, 3, 0, HostArea11, ' Batch upload ');
-    WriteColourAt(0, 21, UserArea31, UserArea13+RepeatChar(ord(ProtArea), 78)+UserArea14);
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, UserArea27, ' Batch upload ');
+    WriteColourAt(0, 21, UserArea26, UserArea11+RepeatChar(ord(UserArea10), 78)+SmarArea3);
     WriteAt(57, 21, 'Â');
-    WriteAt(57, 24, UserArea9);
-    WriteColourAt(2, 22, UserArea32, 'Space=Tag/untag      E=Edit  Del/Ins   F=Filemanager   '+UserArea12+' Total');
-    WriteAt(2, 23, 'Return=Upload file   U=Upload tagged   A=Upload all    '+UserArea12+' Tagged');
-    ColourRect(2, 22, 6, 22, ord(UserArea33));
-    PutCellAttr(23, 22, UserArea33);
-    ColourRect(31, 22, 33, 22, ord(UserArea33));
-    ColourRect(35, 22, 37, 22, ord(UserArea33));
-    ColourRect(41, 22, 41, 23, ord(UserArea33));
-    ColourRect(57, 22, 57, 23, ord(UserArea31));
-    ColourRect(2, 23, 7, 23, ord(UserArea33));
-    PutCellAttr(23, 23, UserArea33);
+    WriteAt(57, 24, ModeArea3);
+    WriteColourAt(2, 22, UserArea28, 'Space=Tag/untag      E=Edit  Del/Ins   F=Filemanager   '+DialArea4+' Total');
+    WriteAt(2, 23, 'Return=Upload file   U=Upload tagged   A=Upload all    '+DialArea4+' Tagged');
+    ColourRect(2, 22, 6, 22, ord(SetuArea17));
+    PutCellAttr(23, 22, SetuArea17);
+    ColourRect(31, 22, 33, 22, ord(SetuArea17));
+    ColourRect(35, 22, 37, 22, ord(SetuArea17));
+    ColourRect(41, 22, 41, 23, ord(SetuArea17));
+    ColourRect(57, 22, 57, 23, ord(UserArea26));
+    ColourRect(2, 23, 7, 23, ord(SetuArea17));
+    PutCellAttr(23, 23, SetuArea17);
     ModemEdClearUpload;
     Value8 := 1;
     repeat
       SetHelpTopic('PROTOCOL.HLP', '^hBatch upload^n');               { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
       ModeArea := 1;
-      ModeArea36Count := 22216774;
-      SetuArea17 := 2097490;
-      SetuArea18 := 5570629;
-      ModeArea38 := 2752577;
-      UserArea20 := 2949163;
-      LastKey := PickItem(1, 20, Value8, ord(UserArea34), 1, 0, 0);
+      ModeArea35Count := 22216774;
+      SetuArea15 := 2097490;
+      SetuArea16 := 5570629;
+      ModeArea36 := 2752577;
+      UserArea16 := 2949163;
+      LastKey := PickItem(1, 20, Value8, ord(ModeArea38), 1, 0, 0);
       if LastKey=13 then begin
         if PFields15(Addr2)^.f[Value8].a<>0 then begin
-          ApAbsPclSetStatus2(ExtPArea, XferArea, HostArea);
+          ApAbsPclSetStatus2(ExtPArea, XferArea, XferArea2);
           ApAbsPclSetStatus3(ExtPArea, XferArea, PFields20(Addr2)^.f[Value8].a);
           LastKey := 13;                                              { Check the keyboard input. }
         end else begin
@@ -1378,42 +1378,42 @@ begin
         end;
         ModemEdClearUpload;
       end else if LastKey=85 then begin
-        FidoArea9 := false;
+        FidoArea18 := false;
         for CallArea4 := 1 to 20 do begin
           if PItems6(Addr2)^[CallArea4].a and (PFields15(Addr2)^.f[CallArea4].a<>0) then begin
-            if not FidoArea9 then begin
-              ApAbsPclSetStatus2(ExtPArea, XferArea, HostArea);
-              FidoArea9 := true;
+            if not FidoArea18 then begin
+              ApAbsPclSetStatus2(ExtPArea, XferArea, XferArea2);
+              FidoArea18 := true;
             end;
             ApAbsPclSetStatus3(ExtPArea, XferArea, PFields20(Addr2)^.f[CallArea4].a);
           end;
         end;
-        if not FidoArea9 then begin
+        if not FidoArea18 then begin
           TermKeysUpdateTermKeys19('No tagged files', 1);
         end else begin
           LastKey := 13;                                              { Check the keyboard input. }
         end;
       end else if LastKey=65 then begin
-        FidoArea9 := false;
+        FidoArea18 := false;
         for CallArea4 := 1 to 20 do begin
           if PFields15(Addr2)^.f[CallArea4].a<>0 then begin
-            if not FidoArea9 then begin
-              ApAbsPclSetStatus2(ExtPArea, XferArea, HostArea);
-              FidoArea9 := true;
+            if not FidoArea18 then begin
+              ApAbsPclSetStatus2(ExtPArea, XferArea, XferArea2);
+              FidoArea18 := true;
             end;
             ApAbsPclSetStatus3(ExtPArea, XferArea, PFields20(Addr2)^.f[CallArea4].a);
           end;
         end;
-        if not FidoArea9 then begin
+        if not FidoArea18 then begin
           TermKeysUpdateTermKeys19('No files', 1);
         end else begin
           LastKey := 13;                                              { Check the keyboard input. }
         end;
       end else if LastKey=69 then begin
-        UserArea6 := 1;
-        WinPickGetWinPick22(2, Value8, UserArea33, char(SetuArea20), 65, PFields20(Addr2)^.f[Value8].a,
+        SetuArea8 := 1;
+        WinPickGetWinPick22(2, Value8, SetuArea17, char(SetuArea18), 65, PFields20(Addr2)^.f[Value8].a,
   SetuArea-SetuArea2);
-        UserArea6 := 0;
+        SetuArea8 := 0;
         PFields17(Addr2)^.f[Value8].a := FaxTablSetReset(PFields20(Addr2)^.f[Value8].a);
         if PFields17(Addr2)^.f[Value8].a<0 then begin
           PFields17(Addr2)^.f[Value8].a := 0;
@@ -1454,7 +1454,7 @@ begin
           ModemEdUpdateModemEd27(Value8);
           ModemEdUpdateModemEd28;
         end;
-        if FileArea23<>0 then begin
+        if FileArea30<>0 then begin
           inc(Value8);
         end;
         if Value8>20 then begin
@@ -1463,7 +1463,7 @@ begin
       end;
     until (LastKey=27) or (LastKey=13);                               { Check the keyboard input. }
     ModemEdGetModemEd3 := LastKey;
-    assign(PbFiArea18, SetuArea96+'UPLOAD.TXT');
+    assign(PbFiArea18, SetuArea94+'UPLOAD.TXT');
     rewrite(PbFiArea18);
     if ioresult=0 then begin
       for CallArea4 := 1 to 20 do begin
@@ -1496,11 +1496,11 @@ var
     for CallArea4 := 1 to 22 do begin
       inc(PbFiArea);
       if CallArea4<=10 then begin
-        FidoArea9 := ProtArea43View[CallArea4].a;
+        FidoArea18 := ProtArea41View[CallArea4].a;
       end else begin
-        FidoArea9 := CnstArea15View[CallArea4].a;
+        FidoArea18 := CnstArea15View[CallArea4].a;
       end;
-      if FidoArea9 then begin
+      if FidoArea18 then begin
         dec(Temp11);
         if Temp11=0 then begin
           CallArea4 := 22;
@@ -1511,65 +1511,65 @@ var
 
 
 begin
-  if SessArea8<>0 then begin
+  if SessArea9<>0 then begin
     byte(Arg5) := 2;
   end;
-  SetuArea12 := 0;
+  UserArea12 := 0;
   for CallArea4 := 1 to 10 do begin
-    if ProtArea43View[CallArea4].a then begin
-      inc(SetuArea12);
+    if ProtArea41View[CallArea4].a then begin
+      inc(UserArea12);
     end;
   end;
   for CallArea4 := 11 to 22 do begin
     if CnstArea15View[CallArea4].a then begin
-      inc(SetuArea12);
+      inc(UserArea12);
     end;
   end;
-  if SetuArea12=0 then begin
+  if UserArea12=0 then begin
     TermKeysUpdateTermKeys19('You must enable at least one protocol', 1);
     ModemEdGetModemEd4 := 27;
   end else begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(ord(ScreenCols)-65, 1, char(ord(ScreenCols)-1), char(SetuArea12+1+1), UserArea31, UserArea32, 3, 1,
-  HostArea11, Arg7);
+    OpenWindow(ord(ScreenCols)-65, 1, char(ord(ScreenCols)-1), char(UserArea12+1+1), UserArea26, UserArea28, 3, 1,
+  UserArea27, Arg7);
     if Arg8<>0 then begin
-      WriteColourAt(1, 0, UserArea31, ModeArea3+' Alt-B Batch upload '+ModeArea2);
-      ColourRect(2, 0, 21, 0, ord(HostArea11));
+      WriteColourAt(1, 0, UserArea26, HostArea4+' Alt-B Batch upload '+HostArea3);
+      ColourRect(2, 0, 21, 0, ord(UserArea27));
     end;
     PbFiArea := 0;
     for CallArea4 := 1 to 10 do begin
-      if ProtArea43View[CallArea4].a then begin
+      if ProtArea41View[CallArea4].a then begin
         inc(PbFiArea);
-        WriteColourAt(2, PbFiAreaValue, UserArea33, XferArea7View[CallArea4].a);
+        WriteColourAt(2, PbFiAreaValue, SetuArea17, XferArea9View[CallArea4].a);
         { Display the text with its screen attribute. }
-        WriteColourAt(4, PbFiAreaValue, UserArea32, GetDialogsProtocol(ord(CallArea4Ch)));
-        CnstArea3View[PbFiArea] := XferArea7View[CallArea4].a;
+        WriteColourAt(4, PbFiAreaValue, UserArea28, GetDialogsProtocol(ord(CallArea4Ch)));
+        CnstArea3View[PbFiArea] := XferArea9View[CallArea4].a;
       end;
     end;
     for CallArea4 := 11 to 22 do begin
       if CnstArea15View[CallArea4].a then begin
         inc(PbFiArea);
-        WriteColourAt(2, PbFiAreaValue, UserArea33, CnstArea16View[CallArea4].a);
-        WriteColourAt(4, PbFiAreaValue, UserArea32, CnstArea17View[CallArea4].a);
+        WriteColourAt(2, PbFiAreaValue, SetuArea17, CnstArea16View[CallArea4].a);
+        WriteColourAt(4, PbFiAreaValue, UserArea28, CnstArea17View[CallArea4].a);
         WriteAt(25, PbFiAreaValue, CnstArea18View[CallArea4].a);
         CnstArea3View[PbFiArea] := CnstArea16View[CallArea4].a;
       end;
     end;
-    UserArea95 := UserArea31;
-    ProcessWindows(23, 1, 23, SetuArea12Value, ord(UserArea12));
-    PutCellChar(23, 0, UserArea8);
-    PutCellChar(23, SetuArea12+1, UserArea9);
+    UserArea76 := UserArea26;
+    ProcessWindows(23, 1, 23, ord(UserArea12Ch), ord(DialArea4));
+    PutCellChar(23, 0, ModeArea2);
+    PutCellChar(23, UserArea12+1, ModeArea3);
     PbFiArea := 0;
     Temp11 := byte(Arg5);
     for CallArea4 := 1 to 22 do begin
       dec(Temp11);
       if CallArea4<=10 then begin
-        FidoArea9 := ProtArea43View[CallArea4].a;
+        FidoArea18 := ProtArea41View[CallArea4].a;
       end else begin
-        FidoArea9 := CnstArea15View[CallArea4].a;
+        FidoArea18 := CnstArea15View[CallArea4].a;
       end;
-      if FidoArea9 then begin
+      if FidoArea18 then begin
         inc(PbFiArea);
       end;
       if Temp11=0 then begin
@@ -1577,33 +1577,33 @@ begin
       end;
     end;
     Temp11 := PbFiAreaValue;
-    if Temp11>SetuArea12 then begin
-      Temp11 := SetuArea12Value;
+    if Temp11>UserArea12 then begin
+      Temp11 := byte(UserArea12Ch);
     end;
     repeat
       SetHelpTopic('PROTOCOL.HLP', '');                               { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
       ModeArea := 1;
-      ModeArea36 := 304;
-      SetuArea12 := PickItem(1, SetuArea12Value, Temp11, ord(UserArea34), 1, 22, 0);
-      if SetuArea12=304 then begin
+      ModeArea35 := 304;
+      UserArea12 := PickItem(1, ord(UserArea12Ch), Temp11, ord(ModeArea38), 1, 22, 0);
+      if UserArea12=304 then begin
         Value10 := Temp11;
         ModemEdUpdateProtocol;
         Temp11 := Value10;
         if GetDialogs2(PbFiAreaValue) then begin
-          SetuArea12 := ModemEdGetModemEd3;
+          UserArea12 := ModemEdGetModemEd3;
         end else begin
           TermKeysUpdateTermKeys19('Not a batch protocol', 1);
         end;
       end;
-    until (SetuArea12=27) or (SetuArea12=13);
+    until (UserArea12=27) or (UserArea12=13);
     ModemEdUpdateProtocol;
-    if SetuArea12<>27 then begin
+    if UserArea12<>27 then begin
       byte(Arg5) := PbFiAreaValue;
     end;
-    ModemEdGetModemEd4 := SetuArea12;
+    ModemEdGetModemEd4 := UserArea12;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
   end;
 end;
 
@@ -1614,15 +1614,15 @@ begin
   if maxavail<24000 then begin                                        { Check the largest free heap block. }
     WriteTermScr('Not enough memory for scrollback buffer', 1);
   end;
-  if maxavail<longint(SetuArea22)*2+50000 then begin
-    SetuArea22 := 10000;
+  if maxavail<longint(SetuArea20)*2+50000 then begin
+    SetuArea20 := 10000;
   end;
-  getmem(ScrArea8, SetuArea22);
-  getmem(BaudRates, SetuArea22);
-  EngArea45 := 0;
-  for SetuArea12 := 0 to SetuArea22-1 do begin
-    PCharArray2(ScrArea8)^[SetuArea12] := chr(32);
-    PCharArray2(BaudRates)^[SetuArea12] := KeysArea11;
+  getmem(ScrArea11, SetuArea20);
+  getmem(BaudRates, SetuArea20);
+  EngArea47 := 0;
+  for UserArea12 := 0 to SetuArea20-1 do begin
+    PCharArray2(ScrArea11)^[UserArea12] := chr(32);
+    PCharArray2(BaudRates)^[UserArea12] := KeysArea9;
   end;
 end;
 
@@ -1639,59 +1639,59 @@ var
   Value13: byte absolute Temp12;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   if Arg8<>0 then begin
     Temp12 := 'Select';
   end else begin
     Temp12 := 'Change';
   end;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-38, 4, char(CentreCol+39), char(19), UserArea31, UserArea32, 3, 1, HostArea11, ' '+Temp12+
+  OpenWindow(CentreCol-38, 4, char(CentreCol+39), char(19), UserArea26, UserArea28, 3, 1, UserArea27, ' '+Temp12+
   ' address ');
-  UserArea95 := UserArea31;
+  UserArea76 := UserArea26;
   WriteAt(0, 13, 'Ã'+RepeatChar(196, 76)+'´');
-  WindowsUpdateWindows44(14, 0, UserArea8+RepeatChar(179, 12)+'Á');
-  WindowsUpdateWindows44(37, 0, UserArea8+RepeatChar(179, 12)+'Á');
-  WriteColourAt(2, 14, UserArea32, FileArea22+' = Main address (SPACE to select)');
+  WindowsUpdateWindows44(14, 0, ModeArea2+RepeatChar(179, 12)+'Á');
+  WindowsUpdateWindows44(37, 0, ModeArea2+RepeatChar(179, 12)+'Á');
+  WriteColourAt(2, 14, UserArea28, FileArea29+' = Main address (SPACE to select)');
   for Num := 1 to 12 do begin
-    WriteColourAt(2, Value12, UserArea32, 'Address '+NumberField(Num, 2));
-    WriteColourAt(16, Value12, UserArea33, TermKeysGetTermKeys9(CnstArea19View[Num].a));
+    WriteColourAt(2, Value12, UserArea28, 'Address '+NumberField(Num, 2));
+    WriteColourAt(16, Value12, SetuArea17, TermKeysGetTermKeys9(CnstArea19View[Num].a));
     WriteAt(39, Value12, CnstArea20View[Num]);
   end;
-  ColourRect(11, 1, 11, 10, ord(ModeArea39));
+  ColourRect(11, 1, 11, 10, ord(ModeArea37));
   if Arg8<>0 then begin
     { Display the text with its screen attribute. }
-    WriteColourAt(67, 13, UserArea31, ModeArea3+' E Edit '+ModeArea2);
-    ColourRect(68, 13, 75, 13, ord(HostArea11));
+    WriteColourAt(67, 13, UserArea26, HostArea4+' E Edit '+HostArea3);
+    ColourRect(68, 13, 75, 13, ord(UserArea27));
   end;
   Value11 := byte(Arg7);
   repeat
     for Num := 1 to 12 do begin
-      if FidoArea22=Num then begin
-        WriteColourAt(1, Value12, ModeArea39, FileArea22);
+      if FidoArea37=Num then begin
+        WriteColourAt(1, Value12, ModeArea37, FileArea29);
       end else begin
-        WriteColourAt(1, Value12, UserArea32, ' ');
+        WriteColourAt(1, Value12, UserArea28, ' ');
       end;
     end;
     SetHelpTopic('POINTSYS.HLP', '^hMain address^n');                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36Count := 2097221;
+    ModeArea35Count := 2097221;
     Temp12 := '1234567890';
-    move(Temp13.f, UserArea18, Value13);
-    LastKey := PickItem(1, 12, Value11, ord(UserArea34), 1, 13, 0);
+    move(Temp13.f, HostArea27, Value13);
+    LastKey := PickItem(1, 12, Value11, ord(ModeArea38), 1, 13, 0);
     if LastKey=32 then begin
       byte(Arg7) := Value11;
     end else if (Arg8=0) and (LastKey=13) or (Arg8<>0) and (LastKey=69) then begin
       Temp12 := TermKeysGetTermKeys9(CnstArea19View[Value11].a);
       { Check the keyboard input. }
-      LastKey := WinPickGetWinPick22(16, Value11, UserArea33, char(SetuArea20), 20, Temp12, WinPArea+[46..47, 58]);
+      LastKey := WinPickGetWinPick22(16, Value11, SetuArea17, char(SetuArea18), 20, Temp12, WinPArea+[46..47, 58]);
       if LastKey<>27 then begin
         ClearTermKeys(Temp12, CnstArea19View2[Value11].a);
-        WriteColourAt(16, Value11, UserArea33, PadRight(TermKeysGetTermKeys9(CnstArea19View[Value11].a), 20));
+        WriteColourAt(16, Value11, SetuArea17, PadRight(TermKeysGetTermKeys9(CnstArea19View[Value11].a), 20));
       end;
       if LastKey<>27 then begin
-        LastKey := WinPickGetWinPick22(39, Value11, UserArea33, char(SetuArea20), 35, CnstArea20View[Value11], SetuArea);
+        LastKey := WinPickGetWinPick22(39, Value11, SetuArea17, char(SetuArea18), 35, CnstArea20View[Value11], SetuArea);
       end;
       LastKey := 0;
     end;
@@ -1707,7 +1707,7 @@ begin
     end;
   until (LastKey=27) or (LastKey=13) and (Arg8<>0);
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   LastKey := 0;                                                       { Check the keyboard input. }
 end;
 
@@ -1726,57 +1726,57 @@ end;
 procedure ModemEdUpdateDownload2(var Arg8);
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(ord(ScreenCols)-58, 8, char(ord(ScreenCols)-1-1), char(18), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(ord(ScreenCols)-58, 8, char(ord(ScreenCols)-1-1), char(18), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Download paths ');
-  UserArea95 := UserArea31;
-  WriteAt(4, 0, UserArea8);
-  WriteAt(4, 10, UserArea9);
-  ProcessWindows(4, 1, 4, 9, ord(UserArea12));
-  WriteColourAt(46, 10, UserArea31, ModeArea3+' E Edit '+ModeArea2);
-  ColourRect(47, 10, 54, 10, ord(HostArea11));
-  UserArea95 := UserArea32;
-  WriteColourAt(2, 1, ModeArea39, 'W');
-  WriteColourAt(6, 1, UserArea33, 'Use wildcards');
+  UserArea76 := UserArea26;
+  WriteAt(4, 0, ModeArea2);
+  WriteAt(4, 10, ModeArea3);
+  ProcessWindows(4, 1, 4, 9, ord(DialArea4));
+  WriteColourAt(46, 10, UserArea26, HostArea4+' E Edit '+HostArea3);
+  ColourRect(47, 10, 54, 10, ord(UserArea27));
+  UserArea76 := UserArea28;
+  WriteColourAt(2, 1, ModeArea37, 'W');
+  WriteColourAt(6, 1, SetuArea17, 'Use wildcards');
   for CallArea4 := 1 to 8 do begin
     { Display the text with its screen attribute. }
-    WriteColourAt(2, CallArea4+1, ModeArea39, LongStr(CallArea4));
-    WriteColourAt(6, CallArea4+1, UserArea33, CnstArea23View[CallArea4]);
+    WriteColourAt(2, CallArea4+1, ModeArea37, LongStr(CallArea4));
+    WriteColourAt(6, CallArea4+1, SetuArea17, CnstArea23View[CallArea4]);
   end;
-  FileArea14 := char(byte(Arg8)+1);
+  FileArea19 := char(byte(Arg8)+1);
   repeat
-    UserArea18 := 87;
+    HostArea27 := 87;
     for CallArea4 := 1 to 8 do begin
       CnstArea3View[CallArea4+1] := char(CallArea4+48);
     end;
     SetHelpTopic('FILEPATH.HLP', '^hDownload manager^n');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36 := 69;
+    ModeArea35 := 69;
     { Check the keyboard input. }
-    LastKey := PickItem(1, 9, FileArea14, ord(UserArea34), 1, 3, 0);
+    LastKey := PickItem(1, 9, FileArea19, ord(ModeArea38), 1, 3, 0);
     if LastKey<>27 then begin
       if LastKey=69 then begin
-        if FileArea14>#1 then begin
+        if FileArea19>#1 then begin
           repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(6, ord(FileArea14), UserArea33, char(SetuArea20), 45, CnstArea23View[ord(
-  FileArea14)-1], SetuArea-SetuArea2);
-            UserArea6 := 0;
-            CnstArea23View[ord(FileArea14)-1] := AddBackslash(TrimChars(CnstArea23View[ord(FileArea14)-1], [32]));
-            WriteColourAt(6, ord(FileArea14), UserArea33, PadRight(CnstArea23View[ord(FileArea14)-1], 46));
-          until TermScrFindDirectory(CnstArea23View[ord(FileArea14)-1]);
+            SetuArea8 := 1;
+            UserArea12 := WinPickGetWinPick22(6, ord(FileArea19), SetuArea17, char(SetuArea18), 45, CnstArea23View[ord(
+  FileArea19)-1], SetuArea-SetuArea2);
+            SetuArea8 := 0;
+            CnstArea23View[ord(FileArea19)-1] := AddBackslash(TrimChars(CnstArea23View[ord(FileArea19)-1], [32]));
+            WriteColourAt(6, ord(FileArea19), SetuArea17, PadRight(CnstArea23View[ord(FileArea19)-1], 46));
+          until TermScrFindDirectory(CnstArea23View[ord(FileArea19)-1]);
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end else if LastKey=13 then begin
-        byte(Arg8) := ord(FileArea14)-1;
+        byte(Arg8) := ord(FileArea19)-1;
       end;
     end;
   until (LastKey=13) or (LastKey=27);
   LastKey := 0;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -1785,45 +1785,45 @@ var
   Value8: byte;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(6, 3, char(75), char(14), UserArea31, UserArea32, 3, 1, HostArea11, ' Select init string ');
-  UserArea95 := UserArea31;
-  ProcessWindows(15, 1, 15, 10, ord(UserArea12));
-  WriteAt(15, 0, UserArea8);
-  WriteAt(15, 11, UserArea9);
+  OpenWindow(6, 3, char(75), char(14), UserArea26, UserArea28, 3, 1, UserArea27, ' Select init string ');
+  UserArea76 := UserArea26;
+  ProcessWindows(15, 1, 15, 10, ord(DialArea4));
+  WriteAt(15, 0, ModeArea2);
+  WriteAt(15, 11, ModeArea3);
   if Arg8<>0 then begin
-    WriteColourAt(20, 11, UserArea31, ModeArea3+' S Send all strings   Press Space to edit '+ModeArea2);
-    ColourRect(21, 11, 62, 11, ord(HostArea11));
+    WriteColourAt(20, 11, UserArea26, HostArea4+' S Send all strings   Press Space to edit '+HostArea3);
+    ColourRect(21, 11, 62, 11, ord(UserArea27));
   end else begin
-    WriteColourAt(46, 11, UserArea31, ModeArea3+' Press Space to edit '+ModeArea2);
-    ColourRect(47, 11, 67, 11, ord(HostArea11));
+    WriteColourAt(46, 11, UserArea26, HostArea4+' Press Space to edit '+HostArea3);
+    ColourRect(47, 11, 67, 11, ord(UserArea27));
   end;
   for CallArea4 := 1 to 10 do begin
     { Display the text with its screen attribute. }
-    WriteColourAt(2, ord(CallArea4Ch), UserArea32, CnstArea24View[CallArea4].a);
-    WriteColourAt(17, ord(CallArea4Ch), UserArea33, StarArea42View[CallArea4]);
+    WriteColourAt(2, ord(CallArea4Ch), UserArea28, CnstArea24View[CallArea4].a);
+    WriteColourAt(17, ord(CallArea4Ch), SetuArea17, StarArea44View[CallArea4]);
   end;
   Value8 := byte(Arg7);
   repeat
     ModeArea := 1;
-    ModeArea36 := 32;
-    SetuArea17Word := 69;
+    ModeArea35 := 32;
+    SetuArea15Word := 69;
     if Arg8<>0 then begin
-      ModeArea37 := 83;
+      HypeArea2 := 83;
     end;
     SetHelpTopic('MODEMDIA.HLP', '^hInit strings^n');                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 10, Value8, ord(UserArea34), 1, 14, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 10, Value8, ord(ModeArea38), 1, 14, 0);
     if LastKey=13 then begin
       byte(Arg7) := Value8;
     end else if (LastKey=32) or (LastKey=69) then begin
-      LastKey := WinPickGetWinPick22(17, Value8, UserArea33, char(SetuArea20), 50, StarArea42View2[Value8].a, SetuArea);
+      LastKey := WinPickGetWinPick22(17, Value8, SetuArea17, char(SetuArea18), 50, StarArea44View2[Value8].a, SetuArea);
       LastKey := 0;
     end;
   until (LastKey=27) or ((LastKey=13) or (GetWinPick10(LastKey)=83));
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   ModemEdGetSend := LastKey;                                          { Check the keyboard input. }
   LastKey := 0;
 end;
@@ -1834,25 +1834,25 @@ var
   Letter: char;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(3, 3, char(76), char(14), UserArea31, UserArea32, 3, 1, HostArea11, ' Nodelist setup ');
-  UserArea95 := UserArea31;
-  ProcessWindows(18, 1, 18, 10, ord(UserArea12));
-  WriteAt(18, 0, UserArea8);
-  WriteAt(18, 11, UserArea9);
-  WriteColourAt(20, 10, UserArea32, FileArea22+' Nodelist in use, SPACE to enable/disable');
+  OpenWindow(3, 3, char(76), char(14), UserArea26, UserArea28, 3, 1, UserArea27, ' Nodelist setup ');
+  UserArea76 := UserArea26;
+  ProcessWindows(18, 1, 18, 10, ord(DialArea4));
+  WriteAt(18, 0, ModeArea2);
+  WriteAt(18, 11, ModeArea3);
+  WriteColourAt(20, 10, UserArea28, FileArea29+' Nodelist in use, SPACE to enable/disable');
   for CallArea4 := 1 to 8 do begin
     if CnstArea25View[CallArea4].a then begin
-      Letter := FileArea22;
+      Letter := FileArea29;
     end else begin
       Letter := chr(32);
     end;
-    WriteColourAt(2, ord(CallArea4Ch), ModeArea39, Letter);           { Display the text with its screen attribute. }
-    WriteColourAt(4, ord(CallArea4Ch), UserArea32, 'Nodelist '+LongStr(CallArea4));
-    WriteColourAt(20, ord(CallArea4Ch), UserArea33, CnstArea26View[CallArea4].a);
+    WriteColourAt(2, ord(CallArea4Ch), ModeArea37, Letter);           { Display the text with its screen attribute. }
+    WriteColourAt(4, ord(CallArea4Ch), UserArea28, 'Nodelist '+LongStr(CallArea4));
+    WriteColourAt(20, ord(CallArea4Ch), SetuArea17, CnstArea26View[CallArea4].a);
   end;
-  ColourRect(13, 1, 13, 8, ord(ModeArea39));
+  ColourRect(13, 1, 13, 8, ord(ModeArea37));
   repeat
     HelpArea := 'Raw nodelist/pointlist. If wildcards used, then latest (date) will be used. (*=nnn,eg:123)';
     HelpArea2 := 'Alternate nodelist - use this if you have a secondary nodelist, wildcards ok';
@@ -1860,27 +1860,27 @@ begin
       CnstArea27View[CallArea4] := 'Alternate nodelist';
     end;
     SetHelpTopic('POINTSYS.HLP', '');                                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36 := 32;
+    ModeArea35 := 32;
     PbFiArea2 := '12345678';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-    LastKey := PickItem(1, 8, ModeArea54, ord(UserArea34), 1, 17, 0);
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));
+    LastKey := PickItem(1, 8, ModeArea53, ord(ModeArea38), 1, 17, 0);
     if LastKey=32 then begin
-      CnstArea25View[ModeArea54].a := not CnstArea25View[ModeArea54].a;
-      if CnstArea25View[ModeArea54].a then begin
-        Letter := FileArea22;
+      CnstArea25View[ModeArea53].a := not CnstArea25View[ModeArea53].a;
+      if CnstArea25View[ModeArea53].a then begin
+        Letter := FileArea29;
       end else begin
         Letter := chr(32);
       end;
-      WriteColourAt(2, ModeArea54, ModeArea39, Letter);               { Display the text with its screen attribute. }
+      WriteColourAt(2, ModeArea53, ModeArea37, Letter);               { Display the text with its screen attribute. }
     end else if LastKey=13 then begin
-      UserArea6 := 1;
-      SetuArea12 := GetTermEng3(20, ModeArea54, 45, CnstArea26View[ModeArea54].a);
-      UserArea6 := 0;
+      SetuArea8 := 1;
+      UserArea12 := GetTermEng3(20, ModeArea53, 45, CnstArea26View[ModeArea53].a);
+      SetuArea8 := 0;
       LastKey := 0;
-      if CnstArea26View2[ModeArea54].a<>0 then begin
-        FindFirst(CnstArea26View[ModeArea54].a, 32, PbSeArea409);
+      if CnstArea26View2[ModeArea53].a<>0 then begin
+        FindFirst(CnstArea26View[ModeArea53].a, 32, PbSeArea408);
         if DosStatus<>0 then begin
           TermKeysUpdateTermKeys19('Nodelist not found', 1);
         end;
@@ -1888,7 +1888,7 @@ begin
     end;
   until LastKey=27;                                                   { Check the keyboard input. }
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   LastKey := 0;
 end;
 

@@ -127,22 +127,22 @@ end;
 procedure DeviDialUpdateConnect;
 
 begin
-  if SetuArea57<>0 then begin
+  if SetuArea55<>0 then begin
     SetWinPick2(1);
   end;
-  SessArea11 := SessArea15;
-  IemsArea := 0;
-  FidoArea11 := SetuArea38;
-  ExtPArea28 := SetuArea40;
-  ScrArea6 := 1;
+  SessArea12 := SessArea18;
+  HostArea9 := 0;
+  FidoArea23 := SetuArea36;
+  ExtPArea31 := SetuArea38;
+  ScrArea9 := 1;
   EngArea20 := 1;
-  if FileArea15>=0 then begin
-    if FileArea15=0 then begin
-      RunTermEng3('Manual   : '+PFields(DialArea27View[FileArea15])^.f+', '+PFields2(DialArea27View[FileArea15])^.f);
+  if FileArea20>=0 then begin
+    if FileArea20=0 then begin
+      RunTermEng3('Manual   : '+PFields(FidoArea32View[FileArea20])^.f+', '+PFields2(FidoArea32View[FileArea20])^.f);
     end else begin
-      RunTermEng3('Phonebook: '+PFields(DialArea27View[FileArea15])^.f+', '+PFields2(DialArea27View[FileArea15])^.f);
+      RunTermEng3('Phonebook: '+PFields(FidoArea32View[FileArea20])^.f+', '+PFields2(FidoArea32View[FileArea20])^.f);
     end;
-    RunTermEng3('Connect speed : '+NumberField(DialArea23, 6));
+    RunTermEng3('Connect speed : '+NumberField(DialArea21, 6));
     RunTermEng3('Connect string: '+DialArea6);
   end else begin
     RunTermEng3('Got carrier manually');
@@ -160,7 +160,7 @@ var
   Num4: word;
 
 begin
-  if (ProtArea46=0) or ((DgroArea174=0) or (ProtArea4<6)) then begin
+  if (ProtArea44=0) or ((DgroArea302=0) or (ProtArea3<6)) then begin
     exit;
   end;
   Num4 := 36870;

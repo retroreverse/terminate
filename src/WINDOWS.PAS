@@ -39,10 +39,6 @@ procedure OpenWindow(Arg8: byte; Arg9: byte; Arg10: char; Arg11: char; Arg7: cha
     Arg3: char; Arg2: string);
 procedure CloseWindow;
 procedure WindowsUpdateWindows45;
-procedure UpdateWindows;
-procedure UpdateWindows2;
-function GetWindows3(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: char; Arg3: byte; var Arg2): word;
-function GetWindows2(Arg10: byte; Arg11: byte; Arg7: byte; Arg6: char; Arg5: char; Arg4: byte; var Arg; Arg2: byte): word;
 procedure RunWindows7(Arg3: word; Arg: word; Arg2: word);
 procedure DispatchWindows(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: byte; Arg3: byte; Arg: byte; Arg2: byte);
 procedure RunWindows10(Arg: byte; Arg2: byte);
@@ -53,7 +49,7 @@ procedure WindowsUpdateWindows47(Arg2: word);
 procedure WindowsCallDos6(Arg2: byte);
 procedure WindowsUpdateWindows48;
 procedure WindowsClearWindows2;
-procedure UpdateWindows3;
+procedure WindowsUpdateWindows49;
 implementation
 
 procedure WindowsUpdateWindows40;
@@ -61,9 +57,9 @@ procedure WindowsUpdateWindows40;
 begin
   WindArea5 := UpdateOpCrt6;
   WindArea6 := UpdateOpCrt7;
-  WindArea7 := UserArea95;
-  WindArea8 := OpCrArea13;
-  WindArea9 := OpCrArea15;
+  WindArea7 := UserArea76;
+  WindArea8 := OpCrArea14;
+  WindArea9 := OpCrArea16;
 end;
 
 
@@ -71,16 +67,16 @@ procedure PositionWindows;
 
 begin
   UpdateOpCrt5(ord(WindArea5), WindArea6);
-  UserArea95 := WindArea7;
-  OpCrArea13 := WindArea8;
-  OpCrArea15 := WindArea9;
+  UserArea76 := WindArea7;
+  OpCrArea14 := WindArea8;
+  OpCrArea16 := WindArea9;
 end;
 
 
 procedure PositionWindows2;
 
 begin
-  WindowsUpdateWindows43(char(1), char(1), ScreenCols, ScreenRows, UserArea95, 32);
+  WindowsUpdateWindows43(char(1), char(1), ScreenCols, ScreenRows, UserArea76, 32);
   UpdateOpCrt5(1, 1);
 end;
 
@@ -96,15 +92,15 @@ var
 begin
   Num := 3840;
   Intr(16, Num);                                                      { Call the Video BIOS. }
-  if StarArea6>#0 then begin
-    ScreenCols := StarArea6;
+  if StarArea7>#0 then begin
+    ScreenCols := StarArea7;
   end else begin
     ScreenCols := Value2.f;
   end;
   CentreCol := ord(ScreenCols) shr 1;
-  DgroArea133 := Value;
-  if StarArea5>#0 then begin
-    ScreenRows := StarArea5;
+  DgroArea258 := Value;
+  if StarArea6>#0 then begin
+    ScreenRows := StarArea6;
   end else if WindArea<=1 then begin
     ScreenRows := chr(25);                                            { Allow for the current screen height. }
   end else begin
@@ -120,8 +116,8 @@ begin
   end else if ScreenCols>#200 then begin
     ScreenCols := chr(200);
   end;
-  OpCrArea13 := 0;
-  OpCrArea15 := ord(ScreenRows) shl 8+ord(ScreenCols)-1;
+  OpCrArea14 := 0;
+  OpCrArea16 := ord(ScreenRows) shl 8+ord(ScreenCols)-1;
   UpdateOpCrt4;
 end;
 
@@ -166,7 +162,7 @@ begin
     Num := Num or 196;
     asm
       mov al,byte ptr Num
-      mov dx,$3C2
+      mov dx,offset FaxCArea3
       out dx,al
       sti
       mov ah,$12
@@ -191,7 +187,7 @@ function WindowsGetWindows4(Arg: byte; Arg2: byte): word; assembler;
   asm
     mov dh,byte ptr Arg
     mov dl,byte ptr Arg2
-    cmp byte ptr WinPArea14,0
+    cmp byte ptr WinPArea18,0
     je @Branch1
     add dh,byte ptr WindArea10
     add dl,byte ptr WindArea11
@@ -232,11 +228,11 @@ var
   Num2: char;
 
 begin
-  if OpCrArea11<>0 then begin
+  if OpCrArea12<>0 then begin
     { Access display memory directly. }
     ReadCellChar := char(mem[VideoSeg: WindowsGetWindows4(Col, Row)]);
   end else begin
-    if WinPArea14Flag then begin
+    if WinPArea18Flag then begin
       inc(Col, WindArea10);
       inc(Row, WindArea11);
     end;
@@ -263,11 +259,11 @@ var
   Num2: char;
 
 begin
-  if OpCrArea11<>0 then begin
+  if OpCrArea12<>0 then begin
     { Access display memory directly. }
     ReadCellAttr := char(mem[VideoSeg: WindowsGetWindows4(Col, Row)+1]);
   end else begin
-    if WinPArea14Flag then begin
+    if WinPArea18Flag then begin
       inc(Col, WindArea10);
       inc(Row, WindArea11);
     end;
@@ -295,13 +291,13 @@ var
 
 begin
   if WindArea12<>0 then begin
-    if OpCrArea11<>0 then begin
-      if OpCrArea12 then begin
+    if OpCrArea12<>0 then begin
+      if OpCrArea13 then begin
         WaitRetrace;
       end;
       char(mem[VideoSeg: WindowsGetWindows4(Col, Row)]) := Ch;        { Access display memory directly. }
     end else begin
-      if WinPArea14Flag then begin
+      if WinPArea18Flag then begin
         inc(Col, WindArea10);
         inc(Row, WindArea11);
       end;
@@ -317,7 +313,7 @@ begin
         mov ah,9
         mov al,byte ptr Temp6
         mov bh,0
-        mov bl,byte ptr UserArea95
+        mov bl,byte ptr UserArea76
         mov cx,1
         int $10
       end;
@@ -332,15 +328,15 @@ var
 
 begin
   if WindArea12<>0 then begin
-    if OpCrArea11<>0 then begin
-      if OpCrArea12 then begin
+    if OpCrArea12<>0 then begin
+      if OpCrArea13 then begin
         WaitRetrace;
       end;
       { Access display memory directly. }
       char(mem[VideoSeg: WindowsGetWindows4(Col, Row)+1]) := Attr;
     end else begin
       Temp6 := ReadCellChar(Col, Row);
-      if WinPArea14Flag then begin
+      if WinPArea18Flag then begin
         inc(Col, WindArea10);
         inc(Row, WindArea11);
       end;
@@ -410,7 +406,7 @@ var
   Temp6: byte;
 
 begin
-  UserArea95 := Arg;
+  UserArea76 := Arg;
   if WindArea12<>0 then begin
     if Arg6>Arg4 then begin
       Arg6 := Arg4;
@@ -457,17 +453,17 @@ var
 
 begin
   if (WindArea12<>0) and (Arg2>0) then begin
-    if OpCrArea11<>0 then begin
+    if OpCrArea12<>0 then begin
       Temp3 := WindowsGetWindows4(Arg4, Arg3);
-      if OpCrArea12 then begin
+      if OpCrArea13 then begin
         WaitRetrace;
       end;
       for Temp6 := 0 to pred(Arg2) do begin
         { Access display memory directly. }
-        memw[VideoSeg: word(Temp6 shl 1)+Temp3] := Arg+swap(ord(UserArea95));
+        memw[VideoSeg: word(Temp6 shl 1)+Temp3] := Arg+swap(ord(UserArea76));
       end;
     end else begin
-      if WinPArea14Flag then begin
+      if WinPArea18Flag then begin
         inc(Arg4, WindArea10);
         inc(Arg3, WindArea11);
       end;
@@ -484,7 +480,7 @@ begin
         mov ah,9
         mov al,byte ptr Temp6
         mov bh,0
-        mov bl,byte ptr UserArea95
+        mov bl,byte ptr UserArea76
         mov cx,word ptr Temp3
         int $10
       end;
@@ -504,24 +500,24 @@ var
 
 begin
   if WindArea12<>0 then begin
-    if WinPArea14Flag then begin
-      if ArgView>ord(CnstArea123View[WindArea3].a)+1-Col then begin
+    if WinPArea18Flag then begin
+      if ArgView>ord(CnstArea125View[WindArea3].a)+1-Col then begin
         { Remove characters from the string. }
-        delete(S, ord(CnstArea123View[WindArea3].a)+1+1-Col, 255);
+        delete(S, ord(CnstArea125View[WindArea3].a)+1+1-Col, 255);
       end;
     end else if ArgView>ord(ScreenCols)+1-Col then begin
       delete(S, ord(ScreenCols)+1+1-Col, 255);
     end;
-    if OpCrArea11<>0 then begin
+    if OpCrArea12<>0 then begin
       Num3 := WindowsGetWindows4(Col, Row);
-      if OpCrArea12 then begin
+      if OpCrArea13 then begin
         WaitRetrace;
       end;
       inline(
         $A1/>VideoSeg/
         $8E/$C0/
         $8B/$BE/>Num3/
-        $A0/>UserArea95/
+        $A0/>UserArea76/
         $8A/$E0/
         $BE/$00/$00/
         $8A/$8E/>S/
@@ -534,7 +530,7 @@ begin
         $AB/
         $EB/$F3);
     end else begin
-      if WinPArea14Flag then begin
+      if WinPArea18Flag then begin
         inc(Col, WindArea10);
         inc(Row, WindArea11);
       end;
@@ -553,7 +549,7 @@ begin
           mov ah,9
           mov al,byte ptr Value5
           mov bh,0
-          mov bl,byte ptr UserArea95
+          mov bl,byte ptr UserArea76
           mov cx,1
           int $10
         end;
@@ -580,7 +576,7 @@ end;
 procedure WriteColourAt(Col: byte; Row: byte; Attr: char; S: string);
 
 begin
-  UserArea95 := Attr;
+  UserArea76 := Attr;
   WriteAt(Col, Row, S);
 end;
 
@@ -603,10 +599,10 @@ begin
           inc(Arg4);
         end;
         { Extract the required part of the string. }
-        UserArea95 := char(LeadingNumber(copy(Arg2, Num3+1, Arg4-Num3)));
+        UserArea76 := char(LeadingNumber(copy(Arg2, Num3+1, Arg4-Num3)));
         delete(Arg2, Num3, Arg4-Num3+1);
       end else begin
-        PutCellAttr(Value6, Arg3, UserArea95);
+        PutCellAttr(Value6, Arg3, UserArea76);
         PutCellChar(Value6, Arg3, char(ArgView2[Num3]));
         inc(Value6);
         inc(Num3);
@@ -669,7 +665,7 @@ end;
 procedure RunWindows4;
 
 begin
-  if DgroArea137=0 then begin
+  if DgroArea262=0 then begin
     if (WindArea18=0) and (WindArea=0) then begin
       SetCursorPos(14, 0);
     end else begin
@@ -713,32 +709,32 @@ var
   Value8: byte;
 
 begin
-  UserArea95 := Arg3;
-  Temp8 := CnstArea125View[Arg].a;
+  UserArea76 := Arg3;
+  Temp8 := CnstArea127View[Arg].a;
   for Value8 := Arg7 to Arg5-1-1 do begin
-    Temp8 := Temp8+CnstArea126View[Arg].a;
+    Temp8 := Temp8+CnstArea128View[Arg].a;
   end;
-  Temp8 := Temp8+CnstArea127View[Arg].a;
+  Temp8 := Temp8+CnstArea129View[Arg].a;
   WriteAt(Arg7, Arg6, Temp8);
   if Arg>7 then begin
     Arg := 0;
   end;
   if Arg2<>0 then begin
-    Temp8 := StrUtilGetStrUtil48(CnstArea128View[Arg].a, Arg5-Arg7-1)+CnstArea128View[Arg].a;
+    Temp8 := StrUtilGetStrUtil48(CnstArea130View[Arg].a, Arg5-Arg7-1)+CnstArea130View[Arg].a;
     for Value8 := Arg6+1 to Arg4 do begin
       WriteAt(Arg7, Value8, Temp8);
     end;
   end else begin
     for Value8 := Arg6+1 to Arg4 do begin
-      WriteAt(Arg7, Value8, CnstArea128View[Arg].a);
-      WriteAt(Arg5, Value8, CnstArea128View[Arg].a);
+      WriteAt(Arg7, Value8, CnstArea130View[Arg].a);
+      WriteAt(Arg5, Value8, CnstArea130View[Arg].a);
     end;
   end;
-  Temp8 := CnstArea129View[Arg].a;
+  Temp8 := CnstArea131View[Arg].a;
   for Value8 := Arg7 to Arg5-1-1 do begin
-    Temp8 := Temp8+CnstArea126View[Arg].a;
+    Temp8 := Temp8+CnstArea128View[Arg].a;
   end;
-  Temp8 := Temp8+CnstArea130View[Arg].a;
+  Temp8 := Temp8+CnstArea132View[Arg].a;
   WriteAt(Arg7, Arg4, Temp8);
 end;
 
@@ -785,7 +781,7 @@ begin
     if Arg4<Temp4 then begin
       Temp4 := Arg4;
     end;
-    UpdateOpCrt11(HostArea3*5);
+    UpdateOpCrt11(UserArea7*5);
   until (Arg7=Num2) and ((Arg6=Temp3) and ((Arg5=Num4) and (Arg4=Temp4)));
   DrawWindows(Value9, Value10, Value11, Value12, char(Arg3), Arg, Arg2);
 end;
@@ -806,41 +802,41 @@ begin
       inc(Arg11);
     end;
     inc(WindArea3);
-    StarArea34View[WindArea3].a := UpdateOpCrt6;
-    StarArea35View[WindArea3].a := UpdateOpCrt7;
-    CnstArea131View[WindArea3].a := UserArea95;
-    CnstArea124View[WindArea3].a := Arg8;
-    CnstArea132View[WindArea3].a := Arg9;
-    CnstArea123View[WindArea3].a := Arg10;
-    CnstArea133View[WindArea3].a := Arg11;
-    CnstArea134View[WindArea3].a := WindArea10;
-    CnstArea135View[WindArea3].a := WindArea11;
-    CnstArea136View[WindArea3].a := OpCrArea13;
-    ScrArea12View[WindArea3].a := OpCrArea15;
-    CnstArea137View[WindArea3].a := WinPArea14Flag;
-    WinPArea14Flag := false;
-    CnstArea138View[WindArea3].a := MousArea8;
-    WindowsCallDos2(CnstArea139View[WindArea3].a, CnstArea140View[WindArea3].a);
+    StarArea37View[WindArea3].a := UpdateOpCrt6;
+    StarArea38View[WindArea3].a := UpdateOpCrt7;
+    CnstArea133View[WindArea3].a := UserArea76;
+    CnstArea126View[WindArea3].a := Arg8;
+    CnstArea134View[WindArea3].a := Arg9;
+    CnstArea125View[WindArea3].a := Arg10;
+    CnstArea135View[WindArea3].a := Arg11;
+    CnstArea136View[WindArea3].a := WindArea10;
+    CnstArea137View[WindArea3].a := WindArea11;
+    CnstArea138View[WindArea3].a := OpCrArea14;
+    ScrArea16View[WindArea3].a := OpCrArea16;
+    CnstArea139View[WindArea3].a := WinPArea18Flag;
+    WinPArea18Flag := false;
+    CnstArea140View[WindArea3].a := MousArea8;
+    WindowsCallDos2(CnstArea141View[WindArea3].a, CnstArea142View[WindArea3].a);
     RunWindows4;
-    UpdateMouseDrv2;
+    MouseDrvUpdateMouseDrv17;
     { Check available heap space. }
     if (ord(Arg10)-Arg8+1) shl 1*(ord(Arg11)-Arg9+1)+2048>memavail then begin
       PositionWindows2;
       writeln(StdOutput, 'Not enough memory for window : ', word(WindArea3));
       halt(255);
     end;
-    getmem(CnstArea141View[WindArea3].a, (ord(Arg10)-Arg8+1) shl 1*(ord(Arg11)-Arg9+1));
+    getmem(CnstArea143View[WindArea3].a, (ord(Arg10)-Arg8+1) shl 1*(ord(Arg11)-Arg9+1));
     for Num3 := Arg9-1 to ord(Arg11)-1 do begin
       move(memw[VideoSeg: word((Arg8-1) shl 1)+ord(ScreenCols)*Num3 shl 1], PByteArray2(
-  CnstArea141View[WindArea3].a)^[word((ord(Arg10)-Arg8+
+  CnstArea143View[WindArea3].a)^[word((ord(Arg10)-Arg8+
     1) shl 1)*(Num3-word(Arg9-1))], (ord(Arg10)-Arg8+1) shl 1);
     end;
     if Arg4<>0 then begin
-      CnstArea122View[WindArea3].a := 1;
+      CnstArea124View[WindArea3].a := 1;
       dec(Arg10);
       dec(Arg11);
     end else begin
-      CnstArea122View[WindArea3].a := 0;
+      CnstArea124View[WindArea3].a := 0;
     end;
     if EngArea4 then begin
       Num3 := 800;
@@ -861,17 +857,17 @@ begin
     if Arg5>7 then begin
       Arg5 := 0;
     end;
-    if DialArea4 then begin
+    if DialArea3 then begin
       PollWindows(Arg8, Arg9, ord(Arg10), ord(Arg11), ord(Arg7), Arg5, 1);
     end else begin
       DrawWindows(Arg8, Arg9, ord(Arg10), ord(Arg11), Arg7, Arg5, 1);
     end;
     if ArgView<>0 then begin
       Arg2 := copy(Arg2, 1, ord(Arg10)-Arg8-3);                       { Extract the required part of the string. }
-      UserArea95 := Arg7;
-      WriteAt(ord(Arg10)-ArgView-1-1, Arg9, CnstArea142View[Arg5].a);
-      WriteAt(ord(Arg10)-1, Arg9, CnstArea143View[Arg5].a);
-      UserArea95 := Arg3;
+      UserArea76 := Arg7;
+      WriteAt(ord(Arg10)-ArgView-1-1, Arg9, CnstArea144View[Arg5].a);
+      WriteAt(ord(Arg10)-1, Arg9, CnstArea145View[Arg5].a);
+      UserArea76 := Arg3;
       WriteAt(ord(Arg10)-ArgView-1, Arg9, Arg2);
     end;
     if Arg4<>0 then begin
@@ -891,7 +887,7 @@ begin
       end;
     end;
     ColourRect(Arg8+1, Arg9+1, ord(Arg10)-1, ord(Arg11)-1, ord(Arg6));
-    UserArea95 := Arg6;
+    UserArea76 := Arg6;
     if Arg5=0 then begin
       UpdateOpCrt9(Arg8, Arg9, ord(Arg10), ord(Arg11));
       WindArea10 := Arg8-1;
@@ -906,8 +902,8 @@ begin
       WindArea11 := Arg9;
     end;
     UpdateOpCrt5(1, 1);
-    SetCursorPos(CnstArea139View[WindArea3].a, CnstArea140View[WindArea3].a);
-    WinPArea14Flag := true;
+    SetCursorPos(CnstArea141View[WindArea3].a, CnstArea142View[WindArea3].a);
+    WinPArea18Flag := true;
   end;
 end;
 
@@ -921,7 +917,7 @@ begin
   if (WindArea3=0) or (WindArea3<=WindArea4) then begin
     exit;
   end;
-  UpdateMouseDrv2;
+  MouseDrvUpdateMouseDrv17;
   if EngArea4 then begin
     Num2 := 1400;
     while Num2>800 do begin
@@ -938,25 +934,25 @@ begin
     end;
     UpdateOpCrt13;
   end;
-  for Num2 := CnstArea132View[WindArea3].a-1 to ord(CnstArea133View[WindArea3].a)-1 do begin
+  for Num2 := CnstArea134View[WindArea3].a-1 to ord(CnstArea135View[WindArea3].a)-1 do begin
     { Copy the data to the destination. }
-    move(PByteArray2(CnstArea141View[WindArea3].a)^[word((ord(CnstArea123View[WindArea3].a)-CnstArea124View[WindArea3].a+
+    move(PByteArray2(CnstArea143View[WindArea3].a)^[word((ord(CnstArea125View[WindArea3].a)-CnstArea126View[WindArea3].a+
   1) shl 1)*(Num2-word(
-    CnstArea132View[WindArea3].a-1))], memw[VideoSeg: word((CnstArea124View[WindArea3].a-1) shl 1)+ord(ScreenCols)*Num2
+    CnstArea134View[WindArea3].a-1))], memw[VideoSeg: word((CnstArea126View[WindArea3].a-1) shl 1)+ord(ScreenCols)*Num2
   shl 1], (ord(
-    CnstArea123View[WindArea3].a)-CnstArea124View[WindArea3].a+1) shl 1);
+    CnstArea125View[WindArea3].a)-CnstArea126View[WindArea3].a+1) shl 1);
   end;
-  freemem(CnstArea141View[WindArea3].a, (ord(CnstArea123View[WindArea3].a)-CnstArea124View[WindArea3].a+1) shl 1*(ord(
-    CnstArea133View[WindArea3].a)-CnstArea132View[WindArea3].a+1));
-  UserArea95 := CnstArea131View[WindArea3].a;
-  WindArea10 := CnstArea134View[WindArea3].a;
-  WindArea11 := CnstArea135View[WindArea3].a;
-  OpCrArea13 := CnstArea136View[WindArea3].a;
-  OpCrArea15 := ScrArea12View[WindArea3].a;
-  WinPArea14Flag := CnstArea137View[WindArea3].a;
-  UpdateOpCrt5(ord(StarArea34View[WindArea3].a), StarArea35View[WindArea3].a);
-  SetCursorPos(CnstArea139View[WindArea3].a, CnstArea140View[WindArea3].a);
-  RunMouseDrv3(ord(CnstArea138View[WindArea3].a));
+  freemem(CnstArea143View[WindArea3].a, (ord(CnstArea125View[WindArea3].a)-CnstArea126View[WindArea3].a+1) shl 1*(ord(
+    CnstArea135View[WindArea3].a)-CnstArea134View[WindArea3].a+1));
+  UserArea76 := CnstArea133View[WindArea3].a;
+  WindArea10 := CnstArea136View[WindArea3].a;
+  WindArea11 := CnstArea137View[WindArea3].a;
+  OpCrArea14 := CnstArea138View[WindArea3].a;
+  OpCrArea16 := ScrArea16View[WindArea3].a;
+  WinPArea18Flag := CnstArea139View[WindArea3].a;
+  UpdateOpCrt5(ord(StarArea37View[WindArea3].a), StarArea38View[WindArea3].a);
+  SetCursorPos(CnstArea141View[WindArea3].a, CnstArea142View[WindArea3].a);
+  RunMouseDrv3(ord(CnstArea140View[WindArea3].a));
   dec(WindArea3);
 end;
 
@@ -972,291 +968,6 @@ begin
     CloseWindow;
   end;
   WindArea4 := Temp6;
-end;
-
-
-procedure UpdateWindows;
-
-begin
-  if ExtPArea23<>0 then begin
-    { Save the screen for the dialogue. }
-    OpenWindow(1, 1, ScreenCols, ScreenRows, char(0), char(0), 0, 0, char(0), '');
-  end;
-end;
-
-
-procedure UpdateWindows2;
-
-begin
-  if ExtPArea23<>0 then begin
-    CloseWindow;
-  end;
-end;
-
-
-function GetWindows3(Arg7: byte; Arg6: byte; Arg5: byte; Arg4: char; Arg3: byte; var Arg2): word;
-var
-  Value14: byte;
-  Temp3: byte;
-  Value15: char;
-  Num4: byte;
-  Flag: boolean;
-
-  procedure UpdateWindows4;
-  var
-    Value16: byte;
-    Value17: byte;
-
-  begin
-    if Flag then begin
-      Num4 := 128;
-    end else begin
-      Num4 := 0;
-    end;
-    for Value17 := 0 to 7 do begin
-      for Value16 := 0 to 15 do begin
-        { Display the text with its screen attribute. }
-        WriteColourAt(Value16+3, Value17+4, char(Value17*16+Value16+Num4), 'þ');
-      end;
-    end;
-  end;
-
-
-begin
-  if byte(Arg2) and 128=128 then begin
-    Flag := true;
-  end else begin
-    Flag := false;
-  end;
-  byte(Arg2) := byte(Arg2) and 127;
-  { Save the screen for the dialogue. }
-  OpenWindow(Arg7, Arg6, char(Arg7+21), char(Arg6+16), char(Arg5), Arg4, 3, 1, char(30), ' Select color ');
-  RunWindows4;
-  WriteColourAt(1, 13, Arg4, ' B-Blink/Intensity ');
-  UpdateWindows4;
-  Value14 := byte(Arg2) mod 16;
-  Temp3 := byte(Arg2) div 16;
-  repeat
-    WriteColourAt(Value14+3, Temp3+4, char(Temp3*16+Value14+Num4), #15);
-    UserArea95 := char(Temp3*16+Value14+Num4);
-    WriteAt(1, 2, '    Sample color    ');
-    Value15 := UserArea95;
-    UserArea95 := Arg4;
-    WriteAt(3, 14, GetStrUtil11(ord(Value15))+','+VideHelpGetVideHelp3(ord(Value15))+'h,'+NumberField(word(ord(Value15)),
-  3));
-    WriteAt(3, 3, '                ');
-    WriteAt(Value14+3, 3, #25);
-    WriteAt(3, 12, '                ');
-    WriteAt(Value14+3, 12, #24);
-    for Value15 := chr(0) to chr(7) do begin
-      WriteAt(2, ord(Value15)+4, ' ');
-      WriteAt(19, ord(Value15)+4, ' ');
-    end;
-    WriteAt(2, Temp3+4, #26);
-    WriteAt(19, Temp3+4, #27);
-    UpdateOpCrt5(Value14+3, Temp3+4);
-    if DialArea2<>0 then begin
-      UpdateMouseDrv;
-      SetMouseWindow(Arg7+1, Arg6+1, Arg7+20, Arg6+15);
-    end;
-    while not GetMouseDrv3 and not GetScreSave do begin
-    end;
-    { Display the text with its screen attribute. }
-    WriteColourAt(Value14+3, Temp3+4, char(Temp3*16+Value14+Num4), 'þ');
-    if GetScreSave then begin
-      LastKey := ScreSaveGetScreSave;
-    end else if GetMouseDrv then begin
-      LastKey := GetMouseDrv2;
-      if LastKey=60928 then begin
-        LastKey := 27;
-      end else if (LastKey=61184) and ((SetuArea19>=#3) and ((UserArea22>=#4) and ((SetuArea19<=#18) and (UserArea22<=
-  #11)))) then begin
-        Value14 := ord(SetuArea19)-3;
-        Temp3 := ord(UserArea22)-4;
-        LastKey := 13;                                                { Check the keyboard input. }
-      end;
-    end;
-    if DialArea2<>0 then begin
-      UpdateMouseDrv2;
-      RunMouseDrv4;
-    end;
-    case LastKey of
-      327: begin
-        Temp3 := 0;
-        Value14 := 0;
-      end;
-      328: begin
-        if Temp3=0 then begin
-          Temp3 := 7;
-        end else begin
-          dec(Temp3);
-        end;
-      end;
-      336: begin
-        if Temp3=7 then begin
-          Temp3 := 0;
-        end else begin
-          inc(Temp3);
-        end;
-      end;
-      333: begin
-        if Value14=15 then begin
-          Value14 := 0;
-        end else begin
-          inc(Value14);
-        end;
-      end;
-      331: begin
-        if Value14=0 then begin
-          Value14 := 15;
-        end else begin
-          dec(Value14);
-        end;
-      end;
-      66, 98: begin
-        Flag := not Flag;
-        UpdateWindows4;
-      end;
-    end;
-  until (LastKey=13) or ((LastKey=27) or (LastKey=32));               { Check the keyboard input. }
-  if LastKey<>27 then begin
-    if Flag then begin
-      byte(Arg2) := Temp3*16+Value14 or 128;
-    end else begin
-      byte(Arg2) := Temp3*16+Value14;
-    end;
-  end;
-  GetWindows3 := LastKey;
-  LastKey := 0;
-  CloseWindow;
-end;
-
-
-function GetWindows2(Arg10: byte; Arg11: byte; Arg7: byte; Arg6: char; Arg5: char; Arg4: byte; var Arg; Arg2: byte): word;
-var
-  Value14: byte;
-  Temp3: byte;
-  Value15: byte;
-
-begin
-  if ExtPArea23<>0 then begin
-    { Save the screen for the dialogue. }
-    OpenWindow(1, 1, ScreenCols, ScreenRows, char(0), char(0), 0, 0, char(0), '');
-  end;
-  if Arg2<>0 then begin
-    OpenWindow(Arg10, Arg11, char(Arg10+37), char(Arg11+23), Arg6, Arg5, 3, 1, char(Arg4), ' Ascii chart ');
-  end else begin
-    OpenWindow(Arg10, Arg11, char(Arg10+38), char(Arg11+23), Arg6, Arg5, 3, 1, char(Arg4), ' Select character ');
-  end;
-  RunWindows4;
-  UserArea95 := Arg5;
-  for Temp3 := 0 to 15 do begin
-    for Value14 := 0 to 15 do begin
-      WriteAt(Value14 shl 1+4, Temp3+4, chr(Temp3*16+Value14));
-    end;
-  end;
-  if Arg2<>0 then begin
-    while not GetScreSave do begin
-    end;
-    LastKey := ScreSaveGetScreSave;                                   { Check the keyboard input. }
-  end else begin
-    WriteAt(6, 21, 'Alt-num keypad to position');
-    UserArea95 := Arg5;
-    WriteAt(3, 2, '   ASCII     HEX dd BIN ');
-    UserArea95 := Arg6;
-    Value14 := byte(Arg) mod 16;
-    Temp3 := byte(Arg) div 16;
-    repeat
-      PutCellAttr(Value14 shl 1+4, Temp3+4, char(Arg7));
-      WriteAt(4, 2, chr(Temp3*16+Value14));
-      WriteAt(12, 2, NumberField(word(lo(Temp3*16+Value14)), 3));
-      WriteAt(20, 2, VideHelpGetVideHelp3(Temp3*16+Value14));
-      WriteAt(27, 2, VideHelpGetVideHelp4(word(lo(Temp3*16+Value14)), 8));
-      WriteAt(3, 3, '                                ');
-      WriteAt(Value14 shl 1+4, 3, #25);
-      WriteAt(3, 20, '                                ');
-      WriteAt(Value14 shl 1+4, 20, #24);
-      for Value15 := 0 to 15 do begin
-        WriteAt(2, Value15+4, ' ');
-        WriteAt(35, Value15+4, ' ');
-      end;
-      WriteAt(2, Temp3+4, #26);
-      WriteAt(35, Temp3+4, #27);
-      UpdateOpCrt5(4, 2);
-      if DialArea2<>0 then begin
-        UpdateMouseDrv;
-        SetMouseWindow(Arg10+1, Arg11+1, Arg10+36, Arg11+21);
-      end;
-      while not GetMouseDrv3 and not GetScreSave do begin
-      end;
-      PutCellAttr(Value14 shl 1+4, Temp3+4, Arg5);
-      if GetScreSave then begin
-        LastKey := ScreSaveGetScreSave;                               { Check the keyboard input. }
-      end else if GetMouseDrv then begin
-        LastKey := GetMouseDrv2;
-        if LastKey=60928 then begin
-          LastKey := 27;
-        end else if (LastKey=61184) and ((SetuArea19>=#4) and ((UserArea22>=#4) and ((SetuArea19<='"') and (UserArea22<=
-  #19)))) then
-    begin
-          Value14 := (ord(SetuArea19)-4) shr 1;
-          Temp3 := ord(UserArea22)-4;
-          LastKey := 13;
-        end;
-      end;
-      if DialArea2<>0 then begin
-        UpdateMouseDrv2;
-        RunMouseDrv4;
-      end;
-      case LastKey of                                                 { Check the keyboard input. }
-        0..12, 14..26, 28..255: begin
-          Temp3 := LastKey div 16;
-          Value14 := LastKey mod 16;
-        end;
-        327: begin
-          Temp3 := 0;
-          Value14 := 0;
-        end;
-        328: begin
-          if Temp3=0 then begin
-            Temp3 := 15;
-          end else begin
-            dec(Temp3);
-          end;
-        end;
-        336: begin
-          if Temp3=15 then begin
-            Temp3 := 0;
-          end else begin
-            inc(Temp3);
-          end;
-        end;
-        333: begin
-          if Value14=15 then begin
-            Value14 := 0;
-          end else begin
-            inc(Value14);
-          end;
-        end;
-        331: begin
-          if Value14=0 then begin
-            Value14 := 15;
-          end else begin
-            dec(Value14);
-          end;
-        end;
-      end;
-    until (LastKey=13) or ((LastKey=27) or (LastKey=32));             { Check the keyboard input. }
-    if LastKey<>27 then begin
-      byte(Arg) := Temp3*16+Value14;
-    end;
-    GetWindows2 := LastKey;
-    LastKey := 0;
-  end;
-  CloseWindow;
-  if ExtPArea23<>0 then begin
-    CloseWindow;
-  end;
 end;
 
 
@@ -1305,12 +1016,12 @@ begin
         if Arg>Arg3-Arg5+1 then begin
           Arg := Arg3-Arg5+1;
         end;
-        if OpCrArea11<>0 then begin
+        if OpCrArea12<>0 then begin
           for Temp6 := Arg5+Arg to Arg3 do begin
             RunWindows7(WindowsGetWindows4(Arg6, Temp6), WindowsGetWindows4(Arg6, Temp6-Arg), Arg4-Arg6+1);
           end;
         end else begin
-          if WinPArea14Flag then begin
+          if WinPArea18Flag then begin
             inc(Arg6, WindArea10);
             inc(Arg5, WindArea11);
             inc(Arg4, WindArea10);
@@ -1319,7 +1030,7 @@ begin
           asm
             mov ah,6
             mov al,byte ptr Arg
-            mov bh,byte ptr UserArea95
+            mov bh,byte ptr UserArea76
             mov cl,byte ptr Arg6
             mov ch,byte ptr Arg5
             mov dl,byte ptr Arg4
@@ -1330,7 +1041,7 @@ begin
             dec dh
             int $10
           end;
-          if WinPArea14Flag then begin
+          if WinPArea18Flag then begin
             dec(Arg6, WindArea10);
             dec(Arg5, WindArea11);
             dec(Arg4, WindArea10);
@@ -1343,12 +1054,12 @@ begin
         if Arg>Arg3-Arg5+1 then begin
           Arg := Arg3-Arg5+1;
         end;
-        if OpCrArea11<>0 then begin
+        if OpCrArea12<>0 then begin
           for Temp6 := Arg3-Arg downto Arg5 do begin
             RunWindows7(WindowsGetWindows4(Arg6, Temp6), WindowsGetWindows4(Arg6, Temp6+Arg), Arg4-Arg6+1);
           end;
         end else begin
-          if WinPArea14Flag then begin
+          if WinPArea18Flag then begin
             inc(Arg6, WindArea10);
             inc(Arg5, WindArea11);
             inc(Arg4, WindArea10);
@@ -1357,7 +1068,7 @@ begin
           asm
             mov ah,7
             mov al,byte ptr Arg
-            mov bh,byte ptr UserArea95
+            mov bh,byte ptr UserArea76
             mov cl,byte ptr Arg6
             mov ch,byte ptr Arg5
             mov dl,byte ptr Arg4
@@ -1368,7 +1079,7 @@ begin
             dec dh
             int $10
           end;
-          if WinPArea14Flag then begin
+          if WinPArea18Flag then begin
             dec(Arg6, WindArea10);
             dec(Arg5, WindArea11);
             dec(Arg4, WindArea10);
@@ -1419,34 +1130,34 @@ var
   Temp: word;
   Num: longint;
   Value2: word absolute Num;
-  Value18: byte absolute Num;
-  Temp9: TFields8 absolute Num;
-  Temp10: TFields9 absolute Num;
+  Value14: byte absolute Num;
+  Temp10: TFields8 absolute Num;
+  Temp11: TFields9 absolute Num;
 
 begin
   WindArea := 4;
   Value2 := 7168;
   Temp := 65535;
   Intr(16, Value2);                                                   { Call the Video BIOS. }
-  if Value18<>28 then begin
+  if Value14<>28 then begin
     WindArea := 3;
     Value2 := 4608;
-    Temp9.f := 50;
+    Temp10.f := 50;
     Intr(16, Value2);
-    if Value18=18 then begin
+    if Value14=18 then begin
       exit;
     end;
     Value2 := 4609;
-    Temp9.f := 50;
+    Temp10.f := 50;
     Intr(16, Value2);                                                 { Call the Video BIOS. }
     WindArea := 2;
     Num := -15724032;
     Temp := 65535;
     Intr(16, Value2);
-    if (Temp<>65535) and (Temp10.f<=1) then begin
-      if (Temp10.f=0) and (WindArea2<>7) then begin
+    if (Temp<>65535) and (Temp11.f<=1) then begin
+      if (Temp11.f=0) and (WindArea2<>7) then begin
         exit;
-      end else if (Temp10.f=1) and (WindArea2=7) then begin
+      end else if (Temp11.f=1) and (WindArea2=7) then begin
         exit;
       end;
     end;
@@ -1473,12 +1184,12 @@ begin
     ErrTArea := VideoSeg=47104;
   end;
   WindowsCallDos;
-  StarArea8 := ScreenRows;
-  DgroArea135 := ScreenCols;
+  StarArea9 := ScreenRows;
+  DgroArea260 := ScreenCols;
   if WindArea=1 then begin
-    OpCrArea12 := true;
+    OpCrArea13 := true;
   end else begin
-    OpCrArea12 := false;
+    OpCrArea13 := false;
   end;
 end;
 
@@ -1494,7 +1205,7 @@ var
   Temp2: word;
   Value3: byte;
   Num: byte;
-  Temp11: TByteArray2;
+  Temp12: TByteArray2;
   Num6: word;
 
 begin
@@ -1513,87 +1224,87 @@ end;
 procedure WindowsUpdateWindows47(Arg2: word);
 var
   Temp6: TByteArray1;
-  Temp12: TStr72;
-  Temp13: TByteArray1;
-  Temp14: TStr72;
-  Temp15: TByteArray1;
-  Temp16: TStr72;
-  Value19: byte;
-  Value20: byte;
-  Temp17: TByteArray73 absolute Temp16;
-  Temp18: TByteArray73 absolute Temp12;
-  Temp19: TByteArray73 absolute Temp14;
+  Temp13: TStr72;
+  Temp14: TByteArray1;
+  Temp15: TStr72;
+  Temp16: TByteArray1;
+  Temp17: TStr72;
+  Value15: byte;
+  Value16: byte;
+  Temp18: TByteArray73 absolute Temp17;
+  Temp19: TByteArray73 absolute Temp13;
+  Temp20: TByteArray73 absolute Temp15;
 
 begin
-  Temp12 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÕ¸Ô¾Í³ÆµØÖ·Ó½ÄºÇ¶×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ ÆµØ';
-  Temp14 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÚ¿ÀÙÄ³Ã´ØÉ»È¼ÍºÌ¹×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ Ì¹Î';
-  Temp16 := '         ++++-|+++++++-|+++++++-|+++++++-|+++****-|||+----- +++===== +++';
+  Temp13 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÕ¸Ô¾Í³ÆµØÖ·Ó½ÄºÇ¶×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ ÆµØ';
+  Temp15 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÚ¿ÀÙÄ³Ã´ØÉ»È¼ÍºÌ¹×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ Ì¹Î';
+  Temp17 := '         ++++-|+++++++-|+++++++-|+++++++-|+++****-|||+----- +++===== +++';
   case Arg2 of
     100: begin
-      for Value19 := 0 to 7 do begin
-        for Value20 := 1 to 9 do begin
-          VtBlankRowView[Value19][Value20] := Temp17[Value19*9+Value20];
+      for Value15 := 0 to 7 do begin
+        for Value16 := 1 to 9 do begin
+          VtBlankRowView[Value15][Value16] := Temp18[Value15*9+Value16];
         end;
       end;
-      UserArea8 := chr(43);
-      UserArea9 := chr(43);
       ModeArea2 := chr(43);
       ModeArea3 := chr(43);
-      ScrArea4 := chr(43);
-      ScrArea5 := chr(43);
-      UserArea10 := chr(124);
-      UserArea11 := chr(124);
+      HostArea3 := chr(43);
+      HostArea4 := chr(43);
+      ScrArea6 := chr(43);
+      ScrArea7 := chr(43);
+      UserArea8 := chr(124);
+      UserArea9 := chr(124);
       WindArea13 := 61;
       WindArea14 := chr(43);
       WindArea15 := chr(43);
       WindArea16 := chr(43);
       WindArea17 := chr(43);
-      ProtArea := chr(45);
-      UserArea12 := chr(124);
+      UserArea10 := chr(45);
+      DialArea4 := chr(124);
     end;
     437, 865: begin
-      for Value19 := 0 to 7 do begin
-        for Value20 := 1 to 9 do begin
-          VtBlankRowView[Value19][Value20] := Temp18[Value19*9+Value20];
+      for Value15 := 0 to 7 do begin
+        for Value16 := 1 to 9 do begin
+          VtBlankRowView[Value15][Value16] := Temp19[Value15*9+Value16];
         end;
       end;
-      UserArea8 := chr(209);
-      UserArea9 := chr(207);
-      ModeArea2 := chr(198);
-      ModeArea3 := chr(181);
-      ScrArea4 := chr(198);
-      ScrArea5 := chr(181);
-      UserArea10 := chr(221);
-      UserArea11 := chr(222);
+      ModeArea2 := chr(209);
+      ModeArea3 := chr(207);
+      HostArea3 := chr(198);
+      HostArea4 := chr(181);
+      ScrArea6 := chr(198);
+      ScrArea7 := chr(181);
+      UserArea8 := chr(221);
+      UserArea9 := chr(222);
       WindArea13 := 205;
       WindArea14 := chr(213);
       WindArea15 := chr(184);
       WindArea16 := chr(212);
       WindArea17 := chr(190);
-      ProtArea := chr(196);
-      UserArea12 := chr(179);
+      UserArea10 := chr(196);
+      DialArea4 := chr(179);
     end;
   else
-    for Value19 := 0 to 7 do begin
-      for Value20 := 1 to 9 do begin
-        VtBlankRowView[Value19][Value20] := Temp19[Value19*9+Value20];
+    for Value15 := 0 to 7 do begin
+      for Value16 := 1 to 9 do begin
+        VtBlankRowView[Value15][Value16] := Temp20[Value15*9+Value16];
       end;
     end;
-    UserArea8 := chr(194);
-    UserArea9 := chr(193);
-    ModeArea2 := chr(195);
-    ModeArea3 := chr(180);
-    ScrArea4 := chr(204);
-    ScrArea5 := chr(185);
-    UserArea10 := chr(219);
-    UserArea11 := chr(219);
+    ModeArea2 := chr(194);
+    ModeArea3 := chr(193);
+    HostArea3 := chr(195);
+    HostArea4 := chr(180);
+    ScrArea6 := chr(204);
+    ScrArea7 := chr(185);
+    UserArea8 := chr(219);
+    UserArea9 := chr(219);
     WindArea13 := 196;
     WindArea14 := chr(218);
     WindArea15 := chr(191);
     WindArea16 := chr(192);
     WindArea17 := chr(217);
-    ProtArea := chr(196);
-    UserArea12 := chr(179);
+    UserArea10 := chr(196);
+    DialArea4 := chr(179);
   end;
 end;
 
@@ -1636,16 +1347,16 @@ var
 begin
   WindowsUpdateWindows46;
   WindowsUpdateWindows48;
-  fillchar(StarArea34, 1430, 0);                                      { Initialise the work area. }
-  CnstArea124View[WindArea3].a := 1;
-  CnstArea132View[WindArea3].a := 1;
-  CnstArea123View[WindArea3].a := char(OpCrArea15Value+1);
-  CnstArea133View[WindArea3].a := char(OpCrArea16+1);
-  CnstArea136View[WindArea3].a := OpCrArea13;
-  ScrArea12View[WindArea3].a := OpCrArea15;
-  StarArea34View[WindArea3].a := UpdateOpCrt6;
-  StarArea35View[WindArea3].a := UpdateOpCrt7;
-  StarArea7 := UserArea95;
+  fillchar(StarArea37, 1430, 0);                                      { Initialise the work area. }
+  CnstArea126View[WindArea3].a := 1;
+  CnstArea134View[WindArea3].a := 1;
+  CnstArea125View[WindArea3].a := char(OpCrArea16Value+1);
+  CnstArea135View[WindArea3].a := char(OpCrArea17+1);
+  CnstArea138View[WindArea3].a := OpCrArea14;
+  ScrArea16View[WindArea3].a := OpCrArea16;
+  StarArea37View[WindArea3].a := UpdateOpCrt6;
+  StarArea38View[WindArea3].a := UpdateOpCrt7;
+  StarArea8 := UserArea76;
   Num := 3840;
   Intr(16, Num);                                                      { Call the Video BIOS. }
   if Value2=7 then begin
@@ -1655,11 +1366,11 @@ begin
   end;
   WindArea2 := Value2;
   ErrTArea := VideoSeg=47104;
-  WindowsCallDos2(StarArea3, StarArea4);
+  WindowsCallDos2(StarArea4, StarArea5);
 end;
 
 
-procedure UpdateWindows3;
+procedure WindowsUpdateWindows49;
 
 begin
   WindowsClearWindows2;

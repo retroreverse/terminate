@@ -70,7 +70,7 @@ begin
     end;
     4: begin
       for Num := 1 to 10 do begin
-        CnstArea27View[Num] := 'Select device to change. SPACE to select default/startup ('+FileArea22+')';
+        CnstArea27View[Num] := 'Select device to change. SPACE to select default/startup ('+FileArea29+')';
       end;
       HelpArea12 := 'Change UART address, IRQ and vector';
       HelpArea13 := 'Test base address for which IRQ is in use';
@@ -123,14 +123,14 @@ begin
       HelpArea8 := 'Terminate will exit if below this value, 0 will never check diskspace';
       HelpArea9 := 'Which character to use when tagging anywhere';
       HelpArea10 := 'Which character to use in background when editing field';
-      HelpArea11 := 'After '+LongStr(word(SetuArea28))+' minutes online, you will be reminded, 0=Disable';
+      HelpArea11 := 'After '+LongStr(word(SetuArea26))+' minutes online, you will be reminded, 0=Disable';
       HelpArea12 := 'How long to keep certain windows on screen, 1/10 seconds';
       HelpArea13 := 'Halve logfile when bigger than X kilobytes, 0=disable adjustment';
       HelpArea14 := 'Exit Terminate if nothing happens in X seconds, 0=Don''t exit';
       HelpArea15 := 'Force sound ON/off within a certain period of time. Enable: 00:00 - 00:00';
       HelpArea16 := 'Generate passwords if empty field, 0=Off, 1-24=length of passwords';
-      HelpArea17 := 'Values: 1'+PbSeArea57+'999'+ScrArea15+'95, Date: 01'+DialArea41+'jan'+DialArea41+'1980, Time: 23'+
-  ProtArea22+'59'+ProtArea22+
+      HelpArea17 := 'Values: 1'+PbSeArea58+'999'+ScrArea19+'95, Date: 01'+DialArea38+'jan'+DialArea38+'1980, Time: 23'+
+  ProtArea20+'59'+ProtArea20+
     '59  Lines: '+RepeatChar(ord(CallArea16), 10);
       HelpArea18 := 'Disable drives in the filefinder, use this to turn off CD-ROM''s or slow HD''s';
       HelpArea19 := 'When starting the filemanager, scan these drives, turn slow drives off';
@@ -294,9 +294,9 @@ begin
     end;
     21: begin
       for Num := 1 to 12 do begin
-        CnstArea27View[Num] := 'External protocol  ^'+LongStr(word(ord(ModeArea39)))+'SPACE^'+LongStr(word(ord(
-  UserArea32)))+
-    ' to toggle use  ^'+LongStr(word(ord(ModeArea39)))+'ş^'+LongStr(word(ord(UserArea32)))+' = Enabled';
+        CnstArea27View[Num] := 'External protocol  ^'+LongStr(word(ord(ModeArea37)))+'SPACE^'+LongStr(word(ord(
+  UserArea28)))+
+    ' to toggle use  ^'+LongStr(word(ord(ModeArea37)))+'ş^'+LongStr(word(ord(UserArea28)))+' = Enabled';
       end;
     end;
     22: begin
@@ -357,31 +357,26 @@ begin
       HelpArea10 := 'Allow host to re-program function keys';
     end;
     28: begin
-      HelpArea := 'Where all host related files are to be found';
-      HelpArea2 := 'Init string to send when hostmode is started, ATS0=0H0^M is normally used';
-      HelpArea3 := 'If the system is open, anyone can log on - otherwise only defined users allowed';
-      HelpArea4 := 'Where normal users can download files from';
-      HelpArea5 := 'Where all uploads from users will be saved';
-      HelpArea6 := 'With this password, Supervisors can shut down Hostmode';
-      HelpArea7 := 'Allow sound in hostmode - does not overwrite global sound time';
-      HelpArea8 := 'How many ring before answering';
-      HelpArea9 := 'How long to wait before calling back, security wait';
-      HelpArea10 := 'Allow fax receive in hostmode';
-      HelpArea11 := 'Send this string to modem after the Host init string';
-      HelpArea12 := 'When this string detected, internal or external fax receive program starts';
-      HelpArea13 := 'Use the internal fax receive in Terminate or the external program on next line';
-      HelpArea14 := 'Command to start an EXTERNAL fax-receive program';
-      HelpArea15 := 'What should happend when the user''s subscription expire';
-      HelpArea16 := 'Settings for new users';
-      HelpArea17 := 'Program or batchfile to run whenever a user logs off';
-      HelpArea18 := 'External utilities to be run by users';
-      HelpArea19 := 'Show public menu at startup or force for normal users';
-      HelpArea20 := 'Which device to use for the host mode';
-      HelpArea21 := 'Create DOOR.SYS and DORINFO1.DEF when calling external programs';
+      HelpArea := 'Device settings for hostmode';
+      HelpArea2 := 'Where all host related files are to be found';
+      HelpArea3 := 'Default download directory available to everybody';
+      HelpArea4 := 'Where all uploads from users will be saved';
+      HelpArea5 := 'Settings for incoming mail-calls';
+      HelpArea6 := 'Fax settings for the hostmode';
+      HelpArea7 := 'Enable IEMSI logins (Faster automatic logins)';
+      HelpArea8 := 'How long to wait before calling back, security wait';
+      HelpArea9 := 'Allow sound in hostmode - does not overwrite global sound time';
+      HelpArea10 := 'With this password, Supervisors can shut down Hostmode';
+      HelpArea11 := 'Settings for new users';
+      HelpArea12 := 'Show public menu at startup or force for normal users';
+      HelpArea13 := 'What should happened when the user''s subscription expire';
+      HelpArea14 := 'External utilities to be run by users';
+      HelpArea15 := 'Allow enabled internal/external or all protocols';
+      HelpArea16 := 'Program or batchfile to run after a mailsession/user';
     end;
     29: begin
       HelpArea := 'User name asked at login';
-      HelpArea2 := 'Password used to access this record';
+      HelpArea2 := 'Password used to access this record. Use BLANK if guest.';
       HelpArea3 := 'Which security level for this record';
       HelpArea4 := 'Which organisation or company does user belong to';
       HelpArea5 := 'First address line';
@@ -421,8 +416,8 @@ begin
       HelpArea3 := 'You can define different costfiles to use for different devices';
       HelpArea4 := 'You should not need more than 3 costfiles';
       HelpArea5 := 'US,DM,Kr. used when showing costs';
-      HelpArea6 := 'When printing units: 0=1000, 1=100'+ScrArea15+'0, 2=10'+ScrArea15+'00, 3=1'+ScrArea15+'000 or 4=1'+
-  ScrArea15+'0000';
+      HelpArea6 := 'When printing units: 0=1000, 1=100'+ScrArea19+'0, 2=10'+ScrArea19+'00, 3=1'+ScrArea19+'000 or 4=1'+
+  ScrArea19+'0000';
       HelpArea7 := 'Edit the cost files, using the internal editor';
       HelpArea8 := 'Edit the cost files, using the external editor';
       HelpArea9 := 'Show costs at connect if costs > 0 units';

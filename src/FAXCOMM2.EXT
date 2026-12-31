@@ -14,10 +14,11 @@ type
   TItems2 = array[0..1] of TFields2;
   TItems3 = array[0..1] of TFields3;
   TItems4 = array[0..1] of TFields5;
-var CnstArea102View: TItems;
-var CnstArea103View: TItems2;
-var ExecArea23View: TItems3;
-var NodeArea7: integer;
-var CnstArea104View: TItems4;
+var StarArea28: byte;
+var CnstArea106View: TItems;
+var CnstArea107View: TItems2;
+var CnstArea108View: TItems3;
+var NodeArea8: integer;
+var CnstArea109View: TItems4;
 implementation
 end.

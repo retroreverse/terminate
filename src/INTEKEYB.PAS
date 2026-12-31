@@ -17,9 +17,9 @@ procedure UpdateInteKeyb;
 
 begin
   if InteKeybGetInteKeyb=7 then begin
-    InteArea := OpCrArea9;
+    InteArea := OpCrArea10;
   end else begin
-    InteArea := OpCrArea8;
+    InteArea := OpCrArea9;
   end;
   InteArea2 := GetInteKeyb=1;
 end;
@@ -47,9 +47,9 @@ begin
     end;
   end;
   if InteArea6=7 then begin
-    InteArea5 := OpCrArea9;
+    InteArea5 := OpCrArea10;
   end else begin
-    InteArea5 := OpCrArea8;
+    InteArea5 := OpCrArea9;
   end;
 end;
 

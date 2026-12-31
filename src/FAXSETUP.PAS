@@ -54,7 +54,7 @@ begin
       PItems3(Addr)^[Num].a := copy(PbFiArea2, 1, 70);
       {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
       if (PbFiArea2Ch<>#0) and (copy(PbFiArea2, 1, 4)='@DEF') then begin
-        PFields2(Addr)^.f[Num].a := LeadingNumber(DgroArea188);
+        PFields2(Addr)^.f[Num].a := LeadingNumber(DgroArea316);
         if not (PFields2(Addr)^.f[Num].a in [1..8]) then begin
           PFields2(Addr)^.f[Num].a := 1;
         end;
@@ -64,23 +64,23 @@ begin
       end;
     end;
     close(PbFiArea18);
-    NodeArea7 := ioresult;
-    OpenWindow(ord(ScreenCols)-70, 1, char(ord(ScreenCols)-1), char(22), UserArea31, UserArea32, 3, 0, HostArea11,
+    NodeArea8 := ioresult;
+    OpenWindow(ord(ScreenCols)-70, 1, char(ord(ScreenCols)-1), char(22), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Fax init strings ');
-    UserArea95 := UserArea31;
-    WriteAt(1, 0, ModeArea3+' Total faxmodems : '+NumberField(Num, 3)+' '+ModeArea2);
+    UserArea76 := UserArea26;
+    WriteAt(1, 0, HostArea4+' Total faxmodems : '+NumberField(Num, 3)+' '+HostArea3);
     Idx := 1;
     Idx2 := 1;
     repeat
       SetHelpTopic('FAXMANAG.HLP', '^hInitstring^n');                 { Select help for this screen. }
-      UserArea95 := UserArea32;
+      UserArea76 := UserArea28;
       for Num2 := 1 to 20 do begin
         WriteAt(1, Value, PadRight(copy(' '+PItems3(Addr)^[Idx-Idx2+Num2].a, 1, 68), 68));
       end;
-      WinPArea14 := false;
+      WinPArea18 := false;
       WriteColourAt(1, ord(ScreenRows), char(7), PadRight('Init: '+FaxSetupReadInit(Idx), ord(ScreenCols)));
-      WinPArea14 := true;
-      ColourRect(1, Value2, 68, Value2, ord(UserArea34));
+      WinPArea18 := true;
+      ColourRect(1, Value2, 68, Value2, ord(ModeArea38));
       UpdateOpCrt5(2, Value2);
       LastKey := ScreSaveGetScreSave;                                 { Check the keyboard input. }
       if LastKey<>27 then begin
@@ -151,7 +151,7 @@ begin
       end;
     end;
     freemem(Addr, 22800);                                             { Return the work area to the heap. }
-    NodeArea7 := ioresult;
+    NodeArea8 := ioresult;
   end else begin
     TermKeysUpdateTermKeys19('Could not open FAX\TERMINAT.FAX', 1);
   end;

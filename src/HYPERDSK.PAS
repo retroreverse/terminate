@@ -4,12 +4,12 @@ unit HyperDsk;
 interface
 uses Imports;
 function RunHyperDsk2: boolean;
-procedure UpdateHyperDsk2;
-procedure UpdateHyperDsk3(Arg: byte);
+procedure HyperDskUpdateHyperDsk12;
+procedure HyperDskUpdateHyperDsk13(Arg: byte);
 procedure HyperDskUpdateHyperDsk14;
 implementation
 procedure RunHyperDsk; near; forward;
-procedure UpdateHyperDsk; near; forward;
+procedure HyperDskUpdateHyperDsk11; near; forward;
 
 procedure RunHyperDsk;
 
@@ -41,39 +41,39 @@ function RunHyperDsk2: boolean; assembler;
   end;
 
 
-procedure UpdateHyperDsk;
+procedure HyperDskUpdateHyperDsk11;
 
 begin
 end;
 
 
-procedure UpdateHyperDsk2; assembler;
+procedure HyperDskUpdateHyperDsk12; assembler;
 
   asm
     mov al,1
-    call UpdateHyperDsk
+    call HyperDskUpdateHyperDsk11
     mov al,dl
   end;
 
 
-procedure UpdateHyperDsk3(Arg: byte); assembler;
+procedure HyperDskUpdateHyperDsk13(Arg: byte); assembler;
 
   asm
     mov dl,byte ptr Arg
     mov al,2
-    call UpdateHyperDsk
+    call HyperDskUpdateHyperDsk11
   end;
 
 
 procedure HyperDskUpdateHyperDsk14; assembler;
 
   asm
-    call UpdateHyperDsk2
+    call HyperDskUpdateHyperDsk12
     push ax
     xor al,3
     push ax
-    call UpdateHyperDsk3
-    call UpdateHyperDsk3
+    call HyperDskUpdateHyperDsk13
+    call HyperDskUpdateHyperDsk13
   end;
 
 end.

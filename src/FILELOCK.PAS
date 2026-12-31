@@ -57,13 +57,13 @@ begin
   case GetFileLock(Arg10) of
     0: begin
       { Save the screen for the dialogue. }
-      OpenWindow(CentreCol-20, ord(ScreenRows) shr 1-1, char(CentreCol+20), char(ord(ScreenRows) shr 1+1), UserArea31,
-  UserArea32, 3, 1, HostArea11,
+      OpenWindow(CentreCol-20, ord(ScreenRows) shr 1-1, char(CentreCol+20), char(ord(ScreenRows) shr 1+1), UserArea26,
+  UserArea28, 3, 1, UserArea27,
     ' Encrypting '+ApmiApmoGetApmiApmo6(Arg10)+' ');
       randomize;
       Value := random(256);
       Num := random(65535);
-      StrUArea2 := StartupGetStartup5(FileArea41);
+      StrUArea2 := StartupGetStartup5(FileArea48);
       Temp6 := 'TCODEþ';
       Total := StrUArea2-1234;
       assign(Temp9, Arg10);
@@ -93,11 +93,11 @@ begin
       erase(Temp9);
       rename(Temp10, Arg10);
       freemem(Addr, 2048);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       CloseWindow;
     end;
     1: begin
-      TermKeysUpdateTermKeys19('File was allready encrypted', 1);
+      TermKeysUpdateTermKeys19('File was already encrypted', 1);
     end;
     2: begin
       TermKeysUpdateTermKeys19('Could not open '+Arg10, 1);
@@ -131,14 +131,14 @@ begin
     end;
     1: begin
       { Save the screen for the dialogue. }
-      OpenWindow(CentreCol-20, ord(ScreenRows) shr 1-1, char(CentreCol+20), char(ord(ScreenRows) shr 1+1), UserArea31,
-  UserArea32, 3, 1, HostArea11,
+      OpenWindow(CentreCol-20, ord(ScreenRows) shr 1-1, char(CentreCol+20), char(ord(ScreenRows) shr 1+1), UserArea26,
+  UserArea28, 3, 1, UserArea27,
     ' Decrypting '+ApmiApmoGetApmiApmo6(Arg10)+' ');
       assign(Temp14, Arg10);
       reset(Temp14, 14);
       read(Temp16, Temp15);
       close(Temp14);
-      StrUArea2 := StartupGetStartup5(FileArea41);
+      StrUArea2 := StartupGetStartup5(FileArea48);
       if Total2+1234<>StrUArea2 then begin
         CloseWindow;
         TermKeysUpdateTermKeys19('Password did not match', 1);
@@ -164,7 +164,7 @@ begin
       erase(Temp17);
       rename(Temp18, Arg10);
       freemem(Addr2, 2048);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       CloseWindow;
     end;
     2: begin
@@ -178,45 +178,45 @@ procedure UpdateFileLock2;
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-37, 7, char(CentreCol+20), char(12), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(CentreCol-37, 7, char(CentreCol+20), char(12), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Encryption menu ');
-  UserArea95 := UserArea31;
-  ProcessWindows(21, 1, 21, 4, ord(UserArea12));
-  WriteAt(21, 0, UserArea8);
-  WriteAt(21, 5, UserArea9);
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea26;
+  ProcessWindows(21, 1, 21, 4, ord(DialArea4));
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 5, ModeArea3);
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Password');
   WriteAt(2, 2, 'Auto encrypt');
   WriteAt(2, 3, 'Encrypt any file');
   WriteAt(2, 4, 'Decrypt any file');
-  UserArea95 := UserArea33;
-  WriteAt(23, 1, TermKeysGetTermKeys28(GetStrUtil13(FileArea41, pointer(121314))));
-  WriteAt(23, 2, OnOff(boolean(FaxRArea23)));
+  UserArea76 := SetuArea17;
+  WriteAt(23, 1, TermKeysGetTermKeys28(GetStrUtil13(FileArea48, pointer(121314))));
+  WriteAt(23, 2, OnOff(boolean(FaxRArea25)));
   repeat
     HelpArea := 'Which password should be used for encryption';
     HelpArea2 := 'Encrypt all incoming faxes at once';
     HelpArea3 := 'Hide any file on your system';
     HelpArea4 := 'Decrypt any file on your system';
-    UserArea6 := 1;
+    SetuArea8 := 1;
     SetHelpTopic('FAXMANAG.HLP', '');                                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 4, FileArea42, ord(UserArea34), 1, 20, 1);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 4, FileArea49, ord(ModeArea38), 1, 20, 1);
     if (LastKey=13) and (SetuArea10=139) then begin
       ShowDialogsConfiguration;
     end else if LastKey=13 then begin
-      case FileArea42 of
+      case FileArea49 of
         1: begin
-          UserArea7 := 0;
-          FileArea41 := GetStrUtil13(FileArea41, pointer(121314));
+          UserArea6 := 0;
+          FileArea48 := GetStrUtil13(FileArea48, pointer(121314));
           repeat
-            SetuArea12 := GetTermEng3(23, 1, 12, FileArea41);
-          until (SetuArea12=27) or DialogsAllocBufferPassword(FileArea41Value, 12, 1);
-          WriteAt(23, 1, PadRight(TermKeysGetTermKeys28(FileArea41), 12));
-          FileArea41 := GetStrUtil13(FileArea41, pointer(121314));
-          UserArea7 := 1;
+            UserArea12 := GetTermEng3(23, 1, 12, FileArea48);
+          until (UserArea12=27) or DialogsAllocBufferPassword(FileArea48Value, 12, 1);
+          WriteAt(23, 1, PadRight(TermKeysGetTermKeys28(FileArea48), 12));
+          FileArea48 := GetStrUtil13(FileArea48, pointer(121314));
+          UserArea6 := 1;
         end;
         2: begin
-          ToggleOnOff(23, 2, FaxRArea23);
+          ToggleOnOff(23, 2, FaxRArea25);
         end;
         3: begin
           ChangeFileMgr(2);

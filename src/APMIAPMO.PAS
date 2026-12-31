@@ -16,7 +16,7 @@ function ApmiApmoGetApmiApmo8(Arg3: string): string;
 function ApmiApmoGetApmiApmo9(Arg3: string): string;
 procedure UpdateApmiApmo;
 procedure ApmiApmoUpdateApmiApmo;
-procedure UpdateApmiApmo5;
+procedure ApmiApmoUpdateApmiApmo2;
 implementation
 procedure ApmiApmoUpdateApmiApmo4(var Arg; var Arg2; Arg3: word);
 begin end;
@@ -153,7 +153,7 @@ begin
   Num := ArgView3+1;
   repeat
     dec(Num);
-  until (ArgView4[Num] in miApArea) or (Num=0);
+  until (ArgView4[Num] in miApArea2) or (Num=0);
   ApmiApmoGetApmiApmo6 := copy(Arg3, Num+1, 64);                      { Extract the required part of the string. }
 end;
 
@@ -183,7 +183,7 @@ begin
   Num := ArgView3+1;
   repeat
     dec(Num);
-  until (ArgView4[Num] in miApArea) or (Num=0);
+  until (ArgView4[Num] in miApArea2) or (Num=0);
   if Num=0 then begin
     ApmiApmoGetApmiApmo8 := '';
   end else if Num=1 then begin
@@ -206,7 +206,7 @@ var
   ArgView4: TByteArray256 absolute Arg3;
 
 begin
-  if ArgView4[ArgView3] in miApArea then begin
+  if ArgView4[ArgView3] in miApArea2 then begin
     ApmiApmoGetApmiApmo9 := Arg3;
   end else begin
     ApmiApmoGetApmiApmo9 := Arg3+'\';
@@ -217,7 +217,7 @@ end;
 procedure UpdateApmiApmo;
 
 begin
-  miApArea2 := DosUpper;
+  miApArea3 := DosUpper;
 end;
 
 
@@ -227,7 +227,7 @@ begin
   asm
     mov al,byte ptr Arg5
   end;
-  ApmiApmoGetApmiApmo10 := lo(miApArea3);
+  ApmiApmoGetApmiApmo10 := lo(miApArea4);
 end;
 
 
@@ -237,17 +237,17 @@ var
 
 begin
   UpdateApmiApmo;
-  miApArea3Ptr := nil;
+  miApArea4Ptr := nil;
   ApmiApmoUpdateApmiApmo3;
-  if miApArea3Ptr<>nil then begin
+  if miApArea4Ptr<>nil then begin
     for Value3 := 128 to 165 do begin
-      FaxCArea35View4[Value3] := ApmiApmoGetApmiApmo10(Value3);
+      FaxCArea30View4[Value3] := ApmiApmoGetApmiApmo10(Value3);
     end;
   end;
 end;
 
 
-procedure UpdateApmiApmo5;
+procedure ApmiApmoUpdateApmiApmo2;
 
 begin
   ApmiApmoUpdateApmiApmo;

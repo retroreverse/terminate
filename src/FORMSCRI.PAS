@@ -105,7 +105,7 @@ begin
   end;
   Value := 1;
   while Value<ArgView do begin
-    if DgroArea15View[pos(ArgView2[Value], '#()+-A ')][pos(ArgView2[Value+1], '#()+-A ')]=0 then begin
+    if FormulaFlagsView[pos(ArgView2[Value], '#()+-A ')][pos(ArgView2[Value+1], '#()+-A ')]=0 then begin
       writeln(StdOutput, 'Syntax error 1, ', word(Value), ' : ', Arg);
       TFields(Arg2).f := 10;
       exit;
@@ -154,11 +154,13 @@ begin
         inc(Value4);
         if Arg6='""'#0 then begin
           UpdateScriQueu('"', PByte(Arg)^);
+        end else if ArgView4[Value4]='"' then begin
+          UpdateScriQueu('"', PByte(Arg)^);
         end else begin
           repeat
             Temp2 := Temp2+ArgView4[Value4];
             inc(Value4);
-          until ArgView4[Value4]='"';
+          until (ArgView4[Value4]='"') or (Value4>ArgView3);
           UpdateScriQueu('"'+Temp2, PByte(Arg)^);
         end;
         Value5 := 0;
@@ -216,7 +218,7 @@ begin
       Addr2 := ScriQueuGetScriQueu(PByte(Arg6)^);
       Letter2 := Temp4.f;
       { Locate the text in the string. }
-      case FormulaRankView[pos(Letter, FormArea)][pos(Letter2, FormArea)] of
+      case FormulaRankView[pos(Letter, FormulaTokens)][pos(Letter2, FormulaTokens)] of
         1: begin
           UpdateScriStac(GetScriQueu(PByte(Arg6)^), PByte(Addr)^);
         end;
@@ -382,7 +384,9 @@ begin
             end;
           end;
           71: begin
-            if Temp7='FGETATTRXY{2}' then begin
+            if Temp7='FGETARRAY{2}' then begin
+              Num := 20330;
+            end else if Temp7='FGETATTRXY{2}' then begin
               Num := 20101;
             end else if Temp7='FGETCHARTIMEOUT{1}' then begin
               Num := 20500;
@@ -470,6 +474,15 @@ begin
               Num := 20801;
             end else if Temp7='FTIMEREXPIRED{1}' then begin
               Num := 20800;
+            end;
+          end;
+          86: begin
+            if Temp7='FVARNUM{1}' then begin
+              Num := 21303;
+            end else if Temp7='FVARSEG{1}' then begin
+              Num := 21304;
+            end else if Temp7='FVAROFS{1}' then begin
+              Num := 21305;
             end;
           end;
           87: begin

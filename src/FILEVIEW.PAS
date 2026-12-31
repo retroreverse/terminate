@@ -79,12 +79,12 @@ var
         Temp14 := Temp14+VideHelpGetVideHelp3(ArgView2[Value5])+' ';
       end;
       Temp14 := Temp14+'    '+Arg12;
-      WriteColourAt(1, Arg13, UserArea32, Temp14);
-      ColourRect(1, Arg13, 6, Arg13, ord(UserArea33));
-      ColourRect(64, Arg13, 80, Arg13, ord(ModeArea39));
+      WriteColourAt(1, Arg13, UserArea28, Temp14);
+      ColourRect(1, Arg13, 6, Arg13, ord(SetuArea17));
+      ColourRect(64, Arg13, 80, Arg13, ord(ModeArea37));
     end else begin
       { Display the text with its screen attribute. }
-      WriteColourAt(1, Arg13, UserArea32, PadRight(copy(Arg12, Num2, ord(ScreenCols)), ord(ScreenCols)));
+      WriteColourAt(1, Arg13, UserArea28, PadRight(copy(Arg12, Num2, ord(ScreenCols)), ord(ScreenCols)));
     end;
   end;
 
@@ -141,7 +141,7 @@ var
         end;
       end else begin
         readln(Temp9, Arg14);
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
       end;
       while pos(#9, Arg14)<>0 do begin
         Value6 := pos(#9, Arg14);
@@ -282,11 +282,11 @@ var
         if Num=3 then begin
           Num3 := 0;
         end;
-        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea48, GetFileView(Value3));
+        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea50, GetFileView(Value3));
       end;
     end;
     { Display the text with its screen attribute. }
-    WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea48, ' ');
+    WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea50, ' ');
     {$I+}Flag3 := eof(Temp9); {$I-}
     if Value7<>0 then begin
       FileViewClearBuffer2;
@@ -295,16 +295,16 @@ var
       CostCompGetCostComp5(Temp, Total7);
       FileViewClearBuffer3(0);
     end else begin
-      WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), char(ord(EngArea48) or 128), '?');
+      WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), char(ord(EngArea50) or 128), '?');
     end;
     CostCompGetCostComp5(Temp, Total7);
     readln(Temp9, Temp4);                                             { Read through the end of the line. }
     Total7 := CostCompGetCostComp7(Temp);
-    NodeArea7 := ioresult;
+    NodeArea8 := ioresult;
     CostCompGetCostComp5(Temp, Total2);
     FileViewClearBuffer3(0);
     if Value7<>0 then begin
-      ColourRect(1, 1, ord(ScreenCols), 1, ord(UserArea34));
+      ColourRect(1, 1, ord(ScreenCols), 1, ord(ModeArea38));
     end;
     WinPickUpdateWinPick20;
   end;
@@ -322,7 +322,7 @@ var
       FileViewClearBuffer2;
       if CostCompGetCostComp7(Temp)=0 then begin
         { Display the text with its screen attribute. }
-        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), char(ord(EngArea48) or 128), '?');
+        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), char(ord(EngArea50) or 128), '?');
         break;
       end;
       FileViewClearBuffer(Temp4);
@@ -336,17 +336,17 @@ var
           Num3 := 0;
         end;
         { Display the text with its screen attribute. }
-        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea48, GetFileView(Value3));
+        WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea50, GetFileView(Value3));
       end;
     end;
-    WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea48, ' ');
+    WriteColourAt(ord(ScreenCols)-13, ord(ScreenRows), EngArea50, ' ');
     if Value7<>0 then begin
       FileViewClearBuffer2;
       Total2 := CostCompGetCostComp7(Temp);
       Total7 := Total2;
       CostCompGetCostComp5(Temp, Total7);
       FileViewClearBuffer3(0);
-      ColourRect(1, 1, ord(ScreenCols), 1, ord(UserArea34));
+      ColourRect(1, 1, ord(ScreenCols), 1, ord(ModeArea38));
     end;
     CostCompGetCostComp5(Temp, Total7);
     FileViewClearBuffer(Temp4);
@@ -359,10 +359,10 @@ var
 
   begin
     if Flag2 then begin
-      WriteColourAt(42, ord(ScreenRows), EngArea48, 'Txt');           { Display the text with its screen attribute. }
+      WriteColourAt(42, ord(ScreenRows), EngArea50, 'Txt');           { Display the text with its screen attribute. }
       WriteAt(ord(ScreenCols)-10, ord(ScreenRows), '    ');
     end else begin
-      WriteColourAt(42, ord(ScreenRows), EngArea48, 'Hex');
+      WriteColourAt(42, ord(ScreenRows), EngArea50, 'Hex');
     end;
   end;
 
@@ -424,8 +424,8 @@ begin
   TermKeysCloseClose;
   FileViewGetFileView3 := 0;
   if ArgView<>0 then begin
-    Letter := FaxArea8;
-    FaxArea8 := chr(192);
+    Letter := FaxArea12;
+    FaxArea12 := chr(192);
     Flag := not FileViewReadBlockList(Arg2);
     Flag2 := Arg4;
     assign(Temp9, Arg2);                                              { Associate the file with its DOS name. }
@@ -434,14 +434,14 @@ begin
       TermKeysUpdateError;
     end else begin
       FileViewGetFileView3 := 1;
-      OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea32, UserArea32, 0, 0, char(0), '');
+      OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea28, UserArea28, 0, 0, char(0), '');
       RunWindows4;
-      WinPArea14 := true;
-      WriteColourAt(1, ord(ScreenRows), EngArea48, PadRight(' T-List '+UserArea12+' F=Find F3=Next F9=Prev T=Tag H=Hex '+
-  UserArea12, ord(
+      WinPArea18 := true;
+      WriteColourAt(1, ord(ScreenRows), EngArea50, PadRight(' T-List '+DialArea4+' F=Find F3=Next F9=Prev T=Tag H=Hex '+
+  DialArea4, ord(
     ScreenCols)));
       { Display the text with its screen attribute. }
-      WriteColourAt(48, ord(ScreenRows), char(ProtArea13), ApmiApmoGetApmiApmo6(Arg2));
+      WriteColourAt(48, ord(ScreenRows), char(ProtArea11), ApmiApmoGetApmiApmo6(Arg2));
       Value2 := ord(ScreenRows)-1;
       if Value2>60 then begin
         Value2 := 60;
@@ -480,12 +480,43 @@ begin
         end else begin
           Total3 := CostCompGetCostComp7(Temp)*100 div Total6;
         end;
-        WriteColourAt(ord(ScreenCols)-4, ord(ScreenRows), EngArea48, NumberField(Total3, 3)+'%');
+        WriteColourAt(ord(ScreenCols)-4, ord(ScreenRows), EngArea50, NumberField(Total3, 3)+'%');
         if not Flag2 then begin
           WriteAt(ord(ScreenCols)-10, ord(ScreenRows), '+'+ZeroPad(Num2-1, 3));
         end;
-        LastKey := GetWinPick10(ScreSaveGetScreSave);                 { Check the keyboard input. }
-        StartClock(6);
+        if WinPArea8<>0 then begin
+          MouseDrvUpdateMouseDrv16;
+        end;
+        while not GetMouseDrv3 and not GetScreSave do begin
+          ScrArea15;
+          TaskEnvUpdateTaskEnv5;
+        end;
+        if GetScreSave then begin
+          LastKey := GetWinPick10(ScreSaveGetScreSave);               { Check the keyboard input. }
+        end else if GetMouseDrv then begin
+          LastKey := GetMouseDrv2;
+        end;
+        if LastKey=60928 then begin
+          LastKey := 27;
+        end else if LastKey=61184 then begin
+          if ord(FileArea28)<=ord(ScreenRows) shr 1 then begin
+            LastKey := 329;
+          end else if FileArea28<ScreenRows then begin
+            LastKey := 337;                                           { Check the keyboard input. }
+          end else if FileArea27<=#17 then begin
+            LastKey := 70;
+          end else if FileArea27<=#25 then begin
+            LastKey := 317;
+          end else if FileArea27<='"' then begin
+            LastKey := 323;
+          end else if FileArea27<='-' then begin
+            LastKey := 72;
+          end;
+        end;
+        if WinPArea8<>0 then begin
+          MouseDrvUpdateMouseDrv17;
+        end;
+        StartClock(6);                                                { Mark the start of the interval. }
         case LastKey of
           315: begin
             SetupIntlUpdateSetupIntl15;
@@ -500,10 +531,10 @@ begin
             FileViewClearBuffer3(0);
           end;
           47, 92, 70: begin
-            UserArea6 := 1;
+            SetuArea8 := 1;
             { Allow for the current screen height. }
-            LastKey := WinPickGetWinPick22(48, ord(ScreenRows), EngArea48, char(ProtArea13), 20, Temp12, SetuArea);
-            UserArea6 := 0;
+            LastKey := WinPickGetWinPick22(48, ord(ScreenRows), EngArea50, char(ProtArea11), 20, Temp12, SetuArea);
+            SetuArea8 := 0;
             if LastKey=13 then begin
               Total7 := Total;
               DrawFileView2;
@@ -549,7 +580,7 @@ begin
               FileViewClearBuffer(Temp4);
               Temp11.f[Value2] := CostCompGetCostComp7(Temp);
               FileViewClearBuffer(Temp4);
-              DispatchWindows(1, 1, 1, ord(ScreenCols), ord(ScreenRows)-1, 1, ord(UserArea32));
+              DispatchWindows(1, 1, 1, ord(ScreenCols), ord(ScreenRows)-1, 1, ord(UserArea28));
               DrawFileView(Value2, Temp4);
               {$I+}Flag3 := eof(Temp9); {$I-}                         { Check for the end of the file. }
             end;
@@ -566,7 +597,7 @@ begin
               FileViewClearBuffer2;
               Total2 := CostCompGetCostComp7(Temp);
               FileViewClearBuffer(Temp4);
-              DispatchWindows(2, 1, 1, ord(ScreenCols), ord(ScreenRows)-1, 1, ord(UserArea32));
+              DispatchWindows(2, 1, 1, ord(ScreenCols), ord(ScreenRows)-1, 1, ord(UserArea28));
               DrawFileView(1, Temp4);
             end;
           end;
@@ -592,9 +623,9 @@ begin
         end;
       until (LastKey=27) or (LastKey=301);                            { Check the keyboard input. }
       close(Temp9);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       CloseWindow;
-      FaxArea8 := Letter;
+      FaxArea12 := Letter;
       LastKey := 0;
       TermKeysUpdateError;
     end;

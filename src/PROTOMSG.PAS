@@ -102,7 +102,7 @@ var
   Temp: byte;
 
 begin
-  case PbSeArea56 of
+  case PbSeArea57 of
     44, 353: begin
       Temp := 2;
     end;
@@ -203,15 +203,15 @@ procedure ProtoMsgUpdateProtoMsg25;
 
 begin
   CallArea4 := 131074;
-  if OpCrArea11<>0 then begin
+  if OpCrArea12<>0 then begin
     while CallArea4Word<40 do begin
-      WindowsUpdateWindows43(char(CentreCol-CallArea4Word), char(word((ord(ScreenRows)-1) shr 1)-SetuArea12), char(
+      WindowsUpdateWindows43(char(CentreCol-CallArea4Word), char(word((ord(ScreenRows)-1) shr 1)-UserArea12), char(
   CentreCol+CallArea4Word), char(word((
-    ord(ScreenRows)-1) shr 1)+SetuArea12+1), char(random(16)), 219);
+    ord(ScreenRows)-1) shr 1)+UserArea12+1), char(random(16)), 219);
       inc(CallArea4Word, 2);
-      inc(SetuArea12);
-      if word((ord(ScreenRows)-1) shr 1)<SetuArea12 then begin        { Allow for the current screen height. }
-        SetuArea12 := (ord(ScreenRows)-1) shr 1;
+      inc(UserArea12);
+      if word((ord(ScreenRows)-1) shr 1)<UserArea12 then begin        { Allow for the current screen height. }
+        UserArea12 := (ord(ScreenRows)-1) shr 1;
       end;
       UpdateOpCrt11(1);
     end;
@@ -235,15 +235,15 @@ begin
   Temp := 46;
   RunWindows4;
   ProtoMsgUpdateProtoMsg25;
-  UserArea95 := chr(14);
+  UserArea76 := chr(14);
   PositionWindows2;
   StrUArea2 := 100;
   for Num := 1 to (ord(ScreenRows)-1)*8 do begin                      { Allow for the current screen height. }
     Temp2 := RunStrUtil(3);
     if Temp2<2 then begin
-      UserArea95 := chr(7);
+      UserArea76 := chr(7);
     end else begin
-      UserArea95 := chr(15);
+      UserArea76 := chr(15);
     end;
     WriteAt(RunStrUtil(ord(ScreenCols))+1, RunStrUtil(ord(ScreenRows))+1, Temp3[RunStrUtil(3)]);
   end;
@@ -251,18 +251,18 @@ begin
   if WindArea=0 then begin
     ColourRect(1, 1, ord(ScreenCols), ord(ScreenRows), 7);
   end;
-  DrawWindows(CentreCol-20, 4, CentreCol+19, 12, ProtArea11, 3, 1);
-  UserArea95 := ProtArea12;
+  DrawWindows(CentreCol-20, 4, CentreCol+19, 12, ProtArea10, 3, 1);
+  UserArea76 := NodeArea11;
   WriteAt(CentreCol-13, 6, GetStrUtil14('oVí◊¯7@√ü£wπ'#9'”~[em;⁄ò!óÄz', 98190, -1161921180));
   WriteAt(CentreCol-4, 8, GetStrUtil14('üWÇîö*F', 85010, -1161940970));
   WriteAt(CentreCol-15, 10, GetStrUtil14('€ˆƒÓe'#11'!H∞q>ﬁ±õ^Ñ='#0'@ Gyˆ'#6'G $ùÿµ', 42705, -1161922881));
   if SetuArea10=187 then begin
-    ScanMenuFmt(50);
+    ScanMenuFmt(25);
   end else begin
-    ScanMenuFmt(80);
+    ScanMenuFmt(50);
   end;
   WinPickUpdateWinPick20;
-  UserArea95 := chr(7);
+  UserArea76 := chr(7);
   PositionWindows2;
 end;
 
@@ -343,52 +343,52 @@ var
 
 
 begin
-  if ProtArea14=#1 then begin
-    FileArea14 := chr(113);
+  if ProtArea12=#1 then begin
+    FileArea19 := chr(113);
   end else begin
-    FileArea14 := chr(112);
+    FileArea19 := chr(112);
   end;
-  UserArea95 := chr(7);
+  UserArea76 := chr(7);
   PositionWindows2;
-  WindowsUpdateWindows43(char(1), char(5), ScreenCols, char(ord(ScreenRows)-1-1), char(7), ord(ProtArea23));
-  if (Arg2<>0) and ((ExtPArea23=0) and (SetuArea10=187)) then begin
+  WindowsUpdateWindows43(char(1), char(5), ScreenCols, char(ord(ScreenRows)-1-1), char(7), ord(ProtArea21));
+  if (Arg2<>0) and ((ExtPArea26=0) and (SetuArea10=187)) then begin
     CallArea4Word := ord(ScreenCols)-48;                              { Allow for the width of the current screen. }
-    DrawWindows(ord(CallArea4Ch), 6, ord(ScreenCols)-1, 11, UserArea31, 3, 1);
+    DrawWindows(ord(CallArea4Ch), 6, ord(ScreenCols)-1, 11, UserArea26, 3, 1);
     if ReleaseFlag<>'y' then begin
-      WriteColourAt(CallArea4Word+31, 6, HostArea11, ModeArea3+GetStrUtil14(#9']É≤ó]+'#25'«'#29'YÕ%/', 13623,
-  -1161949350)+ModeArea2);
-      PutCellAttr(CallArea4Word+31, 6, UserArea31);
-      PutCellAttr(CallArea4Word+46, 6, UserArea31);
+      WriteColourAt(CallArea4Word+31, 6, UserArea27, HostArea4+GetStrUtil14(#9']É≤ó]+'#25'«'#29'YÕ%/', 13623,
+  -1161949350)+HostArea3);
+      PutCellAttr(CallArea4Word+31, 6, UserArea26);
+      PutCellAttr(CallArea4Word+46, 6, UserArea26);
     end else begin
-      WriteColourAt(CallArea4Word+25, 6, HostArea11, ModeArea3+GetStrUtil14('ÎáΩë¥˜Ø'#25'á›æ~Ao∆Q3¡n', 33453,
-  -1161946011)+ModeArea2);
-      PutCellAttr(CallArea4Word+25, 6, UserArea31);
-      PutCellAttr(CallArea4Word+46, 6, UserArea31);
+      WriteColourAt(CallArea4Word+25, 6, UserArea27, HostArea4+GetStrUtil14('ÎáΩë¥˜Ø'#25'á›æ~Ao∆Q3¡n', 33453,
+  -1161946011)+HostArea3);
+      PutCellAttr(CallArea4Word+25, 6, UserArea26);
+      PutCellAttr(CallArea4Word+46, 6, UserArea26);
     end;
-    if SetuArea83<>0 then begin
-      UserArea95 := UserArea32;
+    if SetuArea81<>0 then begin
+      UserArea76 := UserArea28;
     end else begin
-      UserArea95 := chr(8);
+      UserArea76 := chr(8);
     end;
     WriteAt(CallArea4Word+1, 7, ' '+PadRight(CentreText(TrimRight(copy(GetKeyTables(1, 0), 1, 44)), 22), 45));
     WriteAt(CallArea4Word+1, 8, ' '+PadRight(CentreText(TrimRight(copy(GetKeyTables(2, 0), 1, 44)), 22), 45));
     WriteAt(CallArea4Word+1, 9, ' '+PadRight(CentreText(TrimRight(copy(GetKeyTables(3, 0), 1, 44)), 22), 45));
     WriteAt(CallArea4Word+1, 10, ' '+PadRight(CentreText(TrimRight(copy(GetKeyTables(4, 0), 1, 44)), 22), 45));
   end;
-  UserArea95 := chr(7);
-  if StarArea11=0 then begin
-    HostArea55 := '€  €∞';
-    NodeArea14 := '€  €∞';
+  UserArea76 := chr(7);
+  if StarArea12=0 then begin
+    PbSeArea417 := '€€€€∞';
+    NodeArea17 := '€∞   ';
     PbSeArea418 := '€€€€∞';
-    ProtArea53 := '   €∞';
-    FidoArea29 := '   €∞';
+    FidoArea44 := '   €∞';
+    PbSeArea419 := '€€€€∞';
     CallArea5 := 99;
-    for SetuArea12 := 1 to 5 do begin
-      for CallArea4Word := 1 to CnstArea54View[SetuArea12].a do begin
-        CallArea5 := word(CnstArea54View2[SetuArea12][CallArea4Word])+CallArea5;
+    for UserArea12 := 1 to 5 do begin
+      for CallArea4Word := 1 to CnstArea54View[UserArea12].a do begin
+        CallArea5 := word(CnstArea54View2[UserArea12][CallArea4Word])+CallArea5;
       end;
     end;
-    if CallArea5<>3489 then begin
+    if CallArea5<>4237 then begin
       ReadTimeTermKeys;
     end;
     if SetuArea10=187 then begin
@@ -399,18 +399,18 @@ begin
     for CallArea4Word := 1 to 5 do begin
       WriteAt(PbFiAreaValue, word(ord(ScreenRows)-8)+CallArea4Word, ReplaceChars(CnstArea54View3[CallArea4Word], [32],
   ord(
-    ProtArea23)));
+    ProtArea21)));
     end;
     if SetuArea10=187 then begin
-      HostArea55 := '€€€€∞';
-      NodeArea14 := '€∞ €∞';
+      PbSeArea417 := '€€€€∞';
+      NodeArea17 := '€∞ €∞';
       PbSeArea418 := '€€€€∞';
-      ProtArea53 := '€∞';
-      FidoArea29 := '€∞';
+      FidoArea44 := '€∞';
+      PbSeArea419 := '€∞';
       CallArea5 := 1265;
-      for SetuArea12 := 1 to 5 do begin
-        for CallArea4Word := 1 to CnstArea54View[SetuArea12].a do begin
-          CallArea5 := word(CnstArea54View2[SetuArea12][CallArea4Word])+CallArea5;
+      for UserArea12 := 1 to 5 do begin
+        for CallArea4Word := 1 to CnstArea54View[UserArea12].a do begin
+          CallArea5 := word(CnstArea54View2[UserArea12][CallArea4Word])+CallArea5;
         end;
       end;
       if CallArea5<>4981 then begin
@@ -419,11 +419,11 @@ begin
       for CallArea4Word := 1 to 5 do begin
         WriteAt(ord(ScreenCols)-5, word(ord(ScreenRows)-8)+CallArea4Word, ReplaceChars(CnstArea54View3[CallArea4Word],
   [32], ord(
-    ProtArea23)));
+    ProtArea21)));
       end;
-    end else if (Arg2<>0) and (ExtPArea23=0) then begin
+    end else if (Arg2<>0) and (ExtPArea26=0) then begin
       { Associate the file with its DOS name. }
-      assign(Temp28, StarArea14+GetStrUtil14('∂Ÿæ', 15300, -1161944563));
+      assign(Temp28, StarArea18+GetStrUtil14('∂Ÿæ', 15300, -1161944563));
       reset(Temp28, 1001);
       read(Temp30, Temp29);
       close(Temp28);
@@ -437,12 +437,12 @@ begin
       end;
       { Check the file operation. }
       if (ioresult=0) and ((Value8=0) and ((Value5=0) and (Total2=Temp33.f))) then begin
-        assign(Temp34, StarArea14+GetStrUtil14('‹j'#31, 21005, -1161944160));
+        assign(Temp34, StarArea18+GetStrUtil14('‹j'#31, 21005, -1161944160));
         reset(Temp34, 256);
         read(Temp36, Temp35);
         close(Temp34);
-        NodeArea7 := ioresult;
-        if NodeArea7=0 then begin
+        NodeArea8 := ioresult;
+        if NodeArea8=0 then begin
           StrUArea2 := Total3;
           for CallArea4Word := ofs(Temp37.f) to ofs(Temp38.f) do begin
             char(mem[sseg: CallArea4Word]) := char(ord(char(mem[sseg: CallArea4Word])) xor random(256));
@@ -452,13 +452,13 @@ begin
             Total2 := UpdateCrc32(ord(char(mem[sseg: CallArea4Word])), Total2);
           end;
           { Locate the text in the string. }
-          if (Total2<>Total4) or (pos(TrimRight(Temp39.f), KeysArea5)=0) then begin
-            NodeArea7 := 1;
+          if (Total2<>Total4) or (pos(TrimRight(Temp39.f), FidoArea15)=0) then begin
+            NodeArea8 := 1;
           end;
         end;
-        if NodeArea7=0 then begin
+        if NodeArea8=0 then begin
           WindowsUpdateWindows43(char(2), char(ord(ScreenRows)-19), char(25), char(ord(ScreenRows)-3), char(112), 32);
-          PbFiArea2 := RepeatChar(ord(ProtArea), 22);
+          PbFiArea2 := RepeatChar(ord(UserArea10), 22);
           WriteAt(3, ord(ScreenRows)-19, PbFiArea2);
           WriteAt(3, ord(ScreenRows)-13, PbFiArea2);
           WriteAt(7, ord(ScreenRows)-17, GetStrUtil14('·íï'#27'ä)Yøì'#21#19#23'z'#13, 92250, -1161951712));
@@ -501,16 +501,16 @@ begin
         WriteAt(3, ord(ScreenRows)-3, ProtoMsgSetReset(Temp27));
       end;
     end;
-  end else if StarArea11=1 then begin
-    HostArea55 := '€€∞   €€∞ €€€€€€∞ €€€€∞';
-    NodeArea14 := '€€∞   €€∞   €€∞   €€∞';
+  end else if StarArea12=1 then begin
+    PbSeArea417 := '€€∞   €€∞ €€€€€€∞ €€€€∞';
+    NodeArea17 := '€€∞   €€∞   €€∞   €€∞';
     PbSeArea418 := '€€∞   €€∞   €€∞   €€€∞';
-    ProtArea53 := '€€∞   €€∞   €€∞   €€∞';
-    FidoArea29 := '€€€€∞ €€∞   €€∞   €€€€∞';
+    FidoArea44 := '€€∞   €€∞   €€∞   €€∞';
+    PbSeArea419 := '€€€€∞ €€∞   €€∞   €€€€∞';
     CallArea5 := 9494;
-    for SetuArea12 := 1 to 5 do begin
-      for CallArea4Word := 1 to CnstArea54View[SetuArea12].a do begin
-        CallArea5 := word(CnstArea54View2[SetuArea12][CallArea4Word])+CallArea5;
+    for UserArea12 := 1 to 5 do begin
+      for CallArea4Word := 1 to CnstArea54View[UserArea12].a do begin
+        CallArea5 := word(CnstArea54View2[UserArea12][CallArea4Word])+CallArea5;
       end;
     end;
     if CallArea5<>25431 then begin
@@ -519,20 +519,20 @@ begin
     for CallArea4Word := 1 to 5 do begin
       WriteAt(ord(ScreenCols)-23, word(ord(ScreenRows)-8)+CallArea4Word, ReplaceChars(CnstArea54View3[CallArea4Word],
   [32], ord(
-    ProtArea23)));
+    ProtArea21)));
     end;
     WindowsUpdateWindows43(char(2), char(ord(ScreenRows)-11), char(25), char(ord(ScreenRows)-3), char(112), 32);
     WriteAt(7, ord(ScreenRows)-11, GetStrUtil14('ú'#12'·Í'#127'≠â„ßôÌ!2A', 32703, -1161951712));
     { Associate the file with its DOS name. }
-    assign(Temp45, StarArea14+GetStrUtil14('ÿ{Y', 41383, -1161942008));
+    assign(Temp45, StarArea18+GetStrUtil14('ÿ{Y', 41383, -1161942008));
     reset(Temp45, 352);
-    NodeArea7 := ioresult;
-    if NodeArea7=0 then begin
+    NodeArea8 := ioresult;
+    if NodeArea8=0 then begin
       read(Temp47, Temp46);
       read(Temp47, Temp46);
       close(Temp45);
-      NodeArea7 := ioresult;
-      if NodeArea7=0 then begin
+      NodeArea8 := ioresult;
+      if NodeArea8=0 then begin
         StrUArea2 := Total;
         for CallArea4Word := ofs(Temp48.f) to ofs(Temp49.f) do begin
           char(mem[sseg: CallArea4Word]) := char(ord(char(mem[sseg: CallArea4Word])) xor RunStrUtil(256));
@@ -541,8 +541,8 @@ begin
         for CallArea4Word := ofs(Temp48.f) to ofs(Temp4) do begin
           Total2 := UpdateCrc32(ord(char(mem[sseg: CallArea4Word])), Total2);
         end;
-        if (Total2<>Temp2) or (StarArea12<>Num2) then begin
-          NodeArea7 := 1;
+        if (Total2<>Temp2) or (StarArea13<>Num2) then begin
+          NodeArea8 := 1;
         end else begin
           for CallArea4Word := 1 to 7 do begin
             WriteAt(11-(Temp50[CallArea4Word].a+1) shr 1+3, word(ord(ScreenRows)-10)+CallArea4Word,
@@ -551,25 +551,25 @@ begin
         end;
       end;
     end;
-    if NodeArea7<>0 then begin
-      UserArea95 := chr(7);
+    if NodeArea8<>0 then begin
+      UserArea76 := chr(7);
       UpdateOpCrt10;
       {$I+}writeln(StdOutput, GetStrUtil14(
     'ÖÙA'#28'}'#24'Ktﬂ\–^°<4VÅ'#0'‡Ç'#9'ú+˚Ût÷=]'#1'¡HiÔıbò-‚5Mgã∫\π“/'#15'øÚF≠8¯'#3'Nà$≈', 92674, -1161913349)); {$I-}
       RunWindows3;
       halt;
     end;
-    UserArea95 := chr(7);
-  end else if StarArea11=2 then begin
-    HostArea55 := '€€€€∞ €∞  €∞€∞ €€€∞';
-    NodeArea14 := '€€∞€∞ €∞  €∞€∞ €∞  ';
+    UserArea76 := chr(7);
+  end else if StarArea12=2 then begin
+    PbSeArea417 := '€€€€∞ €∞  €∞€∞ €€€∞';
+    NodeArea17 := '€€∞€∞ €∞  €∞€∞ €∞  ';
     PbSeArea418 := '€€€€∞ €∞  €∞€∞ €€€∞';
-    ProtArea53 := '€€∞   €∞  €∞€∞   €∞';
-    FidoArea29 := '€€∞   €€∞ €€€∞ €€€∞';
+    FidoArea44 := '€€∞   €∞  €∞€∞   €∞';
+    PbSeArea419 := '€€∞   €€∞ €€€∞ €€€∞';
     CallArea5 := 3476;
-    for SetuArea12 := 1 to 5 do begin
-      for CallArea4Word := 1 to CnstArea54View[SetuArea12].a do begin
-        CallArea5 := word(CnstArea54View2[SetuArea12][CallArea4Word])+CallArea5;
+    for UserArea12 := 1 to 5 do begin
+      for CallArea4Word := 1 to CnstArea54View[UserArea12].a do begin
+        CallArea5 := word(CnstArea54View2[UserArea12][CallArea4Word])+CallArea5;
       end;
     end;
     if CallArea5<>18157 then begin
@@ -578,38 +578,37 @@ begin
     for CallArea4Word := 1 to 5 do begin
       WriteAt(ord(ScreenCols)-19, word(ord(ScreenRows)-8)+CallArea4Word, ReplaceChars(CnstArea54View3[CallArea4Word],
   [32], ord(
-    ProtArea23)));
+    ProtArea21)));
     end;
   end else begin
     halt;
   end;
-  UserArea95 := ProtArea14;
-  ProcessWindows3(1, ord(ScreenRows)-1, ord(ProtArea), ord(ScreenCols));
-  if ProtArea14<#6 then begin
-    WindowsCopyText(1, ord(ScreenRows)-1, '^'+LongStr(ord(ProtArea14)+10)+ProtArea+'^'+LongStr(ord(ProtArea14)+1+1)+
-  ProtArea+'^'+
-    LongStr(ord(ProtArea14)+8)+ProtArea);
-    WindowsCopyText(ord(ScreenCols)-1-1, ord(ScreenRows)-1, '^'+LongStr(ord(ProtArea14)+8)+ProtArea+'^'+LongStr(ord(
-  ProtArea14)+1+1)+
-    ProtArea+'^'+LongStr(ord(ProtArea14)+10)+ProtArea);
+  UserArea76 := ProtArea12;
+  ProcessWindows3(1, ord(ScreenRows)-1, ord(UserArea10), ord(ScreenCols));
+  if ProtArea12<#6 then begin
+    WindowsCopyText(1, ord(ScreenRows)-1, '^'+LongStr(ord(ProtArea12)+10)+UserArea10+'^'+LongStr(ord(ProtArea12)+1+1)+
+  UserArea10+'^'+
+    LongStr(ord(ProtArea12)+8)+UserArea10);
+    WindowsCopyText(ord(ScreenCols)-1-1, ord(ScreenRows)-1, '^'+LongStr(ord(ProtArea12)+8)+UserArea10+'^'+LongStr(ord(
+  ProtArea12)+1+1)+
+    UserArea10+'^'+LongStr(ord(ProtArea12)+10)+UserArea10);
   end;
-  DrawWindows(1, 1, ord(ScreenCols), 4, FileArea14, 6, 1);
-  UserArea95 := FileArea14;
+  DrawWindows(1, 1, ord(ScreenCols), 4, FileArea19, 6, 1);
+  UserArea76 := FileArea19;
   if SetuArea10=187 then begin
     PbFiArea2 := GetStrUtil14('s4∞¨∂>Ê[ƒ'#9'V'#16, 43985, -1161939719)+' ';
-  end else if StarArea11=1 then begin
+  end else if StarArea12=1 then begin
     PbFiArea2 := GetStrUtil14('í'#11'>'#11, 95323, -1161945068)+' ';
-  end else if StarArea11=2 then begin
+  end else if StarArea12=2 then begin
     PbFiArea2 := GetStrUtil14(#8'wx'#16'°', 82110, -1161944792)+' ';
   end else begin
     PbFiArea2Ch := chr(0);
   end;
   PbFiArea2 := GetStrUtil14('s'#16'¶8]£ƒ@úÀ', 80030, -1161937537)+PbFiArea2+GetStrUtil14(
-    'ƒŒí<'#1'’Br‘«2¯6P'#21'm«"„˛M8'#29'ôü¡≥u}˘≈∞l·'#19'.¥éÜ', 40952, -1161931107)+StarArea10;
+    'ƒŒí<'#1'’Br‘«2¯6P'#21'm«"„˛M8'#29'ôü¡≥u}˘≈∞l·'#19'.¥éÜ', 40952, -1161931107)+StarArea11;
   WriteAt(CentreCol-ord(PbFiArea2Ch) shr 1+1, 2, PbFiArea2);
   WriteAt(CentreCol-35, 3, GetStrUtil14(
-    'XáW‘n∞&∑7i∞}¿Jk'#3'ˆVRÃG'#0'¢ää'#7'îìÓ§tëËzïa˚öç&2©'#1'äSæ5È¶˙'#12'M¿¸ms÷V'#15'å∞œFı”VZ'#10#11'˝wÿ', 98607,
-    -1161889278));
+    '§{Íá¬∑˜⁄/ó'#12'ïrÚ GX•˝X-rÅüU'#127'BÀ,~n‡a˘–Ä…'#28#15'À'#5'BÆ±'#6'QWÍÅ0Æ”æEÃö˚Ç≤>≈Ìﬁ•tæ≈j™', 38657, -1161895168));
 end;
 
 
@@ -621,318 +620,318 @@ begin
   Value := 0;
   case Arg2 of
     1: begin
-      ProtArea11 := chr(25);
-      ProtArea12 := chr(23);
-      ScrArea13 := chr(30);
-      EngArea48 := chr(23);
-      ProtArea13 := 31;
-      UserArea31 := chr(11);
-      ProtArea14 := chr(1);
-      HostArea11 := chr(30);
-      UserArea32 := chr(7);
-      UserArea33 := chr(3);
-      ModeArea39 := chr(14);
-      SetuArea20 := 11;
-      UserArea34 := chr(113);
-      ProtArea15 := chr(23);
-      ProtArea16 := chr(7);
-      ProtArea17 := 79;
-      ProtArea18 := chr(48);
-      ProtArea19 := chr(59);
-      ProtArea20 := chr(113);
-      ProtArea21 := chr(112);
+      ProtArea10 := chr(25);
+      NodeArea11 := chr(23);
+      ScrArea17 := chr(30);
+      EngArea50 := chr(23);
+      ProtArea11 := 31;
+      UserArea26 := chr(11);
+      ProtArea12 := chr(1);
+      UserArea27 := chr(30);
+      UserArea28 := chr(7);
+      SetuArea17 := chr(3);
+      ModeArea37 := chr(14);
+      SetuArea18 := 11;
+      ModeArea38 := chr(113);
+      ProtArea13 := chr(23);
+      ProtArea14 := chr(7);
+      ProtArea15 := 79;
+      ProtArea16 := chr(48);
+      ProtArea17 := chr(59);
+      ProtArea18 := chr(113);
+      ProtArea19 := chr(112);
     end;
     2: begin
-      ProtArea11 := chr(48);
-      ProtArea12 := chr(59);
-      ScrArea13 := chr(62);
-      EngArea48 := chr(48);
-      ProtArea13 := 62;
-      UserArea31 := chr(10);
-      ProtArea14 := chr(4);
-      HostArea11 := chr(30);
-      UserArea32 := chr(7);
-      UserArea33 := chr(3);
-      ModeArea39 := chr(14);
-      SetuArea20 := 11;
-      UserArea34 := chr(112);
-      ProtArea15 := chr(3);
+      ProtArea10 := chr(48);
+      NodeArea11 := chr(59);
+      ScrArea17 := chr(62);
+      EngArea50 := chr(48);
+      ProtArea11 := 62;
+      UserArea26 := chr(10);
+      ProtArea12 := chr(4);
+      UserArea27 := chr(30);
+      UserArea28 := chr(7);
+      SetuArea17 := chr(3);
+      ModeArea37 := chr(14);
+      SetuArea18 := 11;
+      ModeArea38 := chr(112);
+      ProtArea13 := chr(3);
+      ProtArea14 := chr(48);
+      ProtArea15 := 32;
       ProtArea16 := chr(48);
-      ProtArea17 := 32;
-      ProtArea18 := chr(48);
-      ProtArea19 := chr(59);
-      ProtArea20 := chr(112);
-      ProtArea21 := chr(48);
+      ProtArea17 := chr(59);
+      ProtArea18 := chr(112);
+      ProtArea19 := chr(48);
     end;
     3: begin
-      ProtArea11 := chr(59);
-      ProtArea12 := chr(62);
-      ScrArea13 := chr(63);
-      EngArea48 := chr(112);
-      ProtArea13 := 127;
-      UserArea31 := chr(48);
-      ProtArea14 := chr(59);
-      HostArea11 := chr(62);
-      UserArea32 := chr(63);
-      UserArea33 := chr(59);
-      ModeArea39 := chr(62);
-      SetuArea20 := 14;
-      UserArea34 := chr(112);
-      ProtArea15 := chr(27);
-      ProtArea16 := chr(7);
-      ProtArea17 := 112;
-      ProtArea18 := chr(27);
-      ProtArea19 := chr(30);
-      ProtArea20 := chr(14);
-      ProtArea21 := chr(2);
+      ProtArea10 := chr(59);
+      NodeArea11 := chr(62);
+      ScrArea17 := chr(63);
+      EngArea50 := chr(112);
+      ProtArea11 := 127;
+      UserArea26 := chr(48);
+      ProtArea12 := chr(59);
+      UserArea27 := chr(62);
+      UserArea28 := chr(63);
+      SetuArea17 := chr(59);
+      ModeArea37 := chr(62);
+      SetuArea18 := 14;
+      ModeArea38 := chr(112);
+      ProtArea13 := chr(27);
+      ProtArea14 := chr(7);
+      ProtArea15 := 112;
+      ProtArea16 := chr(27);
+      ProtArea17 := chr(30);
+      ProtArea18 := chr(14);
+      ProtArea19 := chr(2);
     end;
     4: begin
-      ProtArea11 := chr(25);
-      ProtArea12 := chr(30);
-      ScrArea13 := chr(31);
-      EngArea48 := chr(23);
-      ProtArea13 := 31;
-      UserArea31 := chr(30);
-      ProtArea14 := chr(27);
-      HostArea11 := chr(30);
-      UserArea32 := chr(31);
-      UserArea33 := chr(27);
-      ModeArea39 := chr(30);
-      SetuArea20 := 31;
-      UserArea34 := chr(113);
-      ProtArea15 := chr(7);
-      ProtArea16 := chr(112);
-      ProtArea17 := 48;
-      ProtArea18 := chr(48);
-      ProtArea19 := chr(62);
-      ProtArea20 := chr(79);
-      ProtArea21 := chr(23);
+      ProtArea10 := chr(25);
+      NodeArea11 := chr(30);
+      ScrArea17 := chr(31);
+      EngArea50 := chr(23);
+      ProtArea11 := 31;
+      UserArea26 := chr(30);
+      ProtArea12 := chr(27);
+      UserArea27 := chr(30);
+      UserArea28 := chr(31);
+      SetuArea17 := chr(27);
+      ModeArea37 := chr(30);
+      SetuArea18 := 31;
+      ModeArea38 := chr(113);
+      ProtArea13 := chr(7);
+      ProtArea14 := chr(112);
+      ProtArea15 := 48;
+      ProtArea16 := chr(48);
+      ProtArea17 := chr(62);
+      ProtArea18 := chr(79);
+      ProtArea19 := chr(23);
     end;
     5: begin
-      ProtArea11 := chr(25);
-      ProtArea12 := chr(30);
-      ScrArea13 := chr(23);
-      EngArea48 := chr(78);
-      ProtArea13 := 79;
-      UserArea31 := chr(31);
-      ProtArea14 := chr(27);
-      HostArea11 := chr(31);
-      UserArea32 := chr(30);
-      UserArea33 := chr(31);
-      ModeArea39 := chr(31);
-      SetuArea20 := 31;
-      UserArea34 := chr(79);
-      ProtArea15 := chr(31);
+      ProtArea10 := chr(25);
+      NodeArea11 := chr(30);
+      ScrArea17 := chr(23);
+      EngArea50 := chr(78);
+      ProtArea11 := 79;
+      UserArea26 := chr(31);
+      ProtArea12 := chr(27);
+      UserArea27 := chr(31);
+      UserArea28 := chr(30);
+      SetuArea17 := chr(31);
+      ModeArea37 := chr(31);
+      SetuArea18 := 31;
+      ModeArea38 := chr(79);
+      ProtArea13 := chr(31);
+      ProtArea14 := chr(30);
+      ProtArea15 := 79;
       ProtArea16 := chr(30);
-      ProtArea17 := 79;
-      ProtArea18 := chr(30);
-      ProtArea19 := chr(31);
-      ProtArea20 := chr(79);
-      ProtArea21 := chr(23);
+      ProtArea17 := chr(31);
+      ProtArea18 := chr(79);
+      ProtArea19 := chr(23);
     end;
     6: begin
-      ProtArea11 := chr(112);
-      ProtArea12 := chr(127);
-      ScrArea13 := chr(116);
-      EngArea48 := chr(48);
-      ProtArea13 := 79;
-      UserArea31 := chr(112);
-      ProtArea14 := chr(123);
-      HostArea11 := chr(15);
-      UserArea32 := chr(112);
-      UserArea33 := chr(127);
-      ModeArea39 := chr(116);
-      SetuArea20 := 15;
-      UserArea34 := chr(15);
-      ProtArea15 := chr(23);
-      ProtArea16 := chr(30);
-      ProtArea17 := 15;
-      ProtArea18 := chr(112);
-      ProtArea19 := chr(113);
-      ProtArea20 := chr(79);
-      ProtArea21 := chr(23);
+      ProtArea10 := chr(112);
+      NodeArea11 := chr(127);
+      ScrArea17 := chr(116);
+      EngArea50 := chr(48);
+      ProtArea11 := 79;
+      UserArea26 := chr(112);
+      ProtArea12 := chr(123);
+      UserArea27 := chr(15);
+      UserArea28 := chr(112);
+      SetuArea17 := chr(127);
+      ModeArea37 := chr(116);
+      SetuArea18 := 15;
+      ModeArea38 := chr(15);
+      ProtArea13 := chr(23);
+      ProtArea14 := chr(30);
+      ProtArea15 := 15;
+      ProtArea16 := chr(112);
+      ProtArea17 := chr(113);
+      ProtArea18 := chr(79);
+      ProtArea19 := chr(23);
     end;
     7: begin
-      ProtArea11 := chr(7);
-      ProtArea12 := chr(15);
-      ScrArea13 := chr(7);
-      EngArea48 := chr(112);
-      ProtArea13 := 15;
-      UserArea31 := chr(15);
-      ProtArea14 := chr(7);
-      HostArea11 := chr(112);
-      UserArea32 := chr(7);
-      UserArea33 := chr(15);
-      ModeArea39 := chr(112);
-      SetuArea20 := 112;
-      UserArea34 := chr(112);
-      ProtArea15 := chr(7);
-      ProtArea16 := chr(15);
-      ProtArea17 := 112;
-      ProtArea18 := chr(112);
-      ProtArea19 := chr(15);
-      ProtArea20 := chr(15);
-      ProtArea21 := chr(112);
+      ProtArea10 := chr(7);
+      NodeArea11 := chr(15);
+      ScrArea17 := chr(7);
+      EngArea50 := chr(112);
+      ProtArea11 := 15;
+      UserArea26 := chr(15);
+      ProtArea12 := chr(7);
+      UserArea27 := chr(112);
+      UserArea28 := chr(7);
+      SetuArea17 := chr(15);
+      ModeArea37 := chr(112);
+      SetuArea18 := 112;
+      ModeArea38 := chr(112);
+      ProtArea13 := chr(7);
+      ProtArea14 := chr(15);
+      ProtArea15 := 112;
+      ProtArea16 := chr(112);
+      ProtArea17 := chr(15);
+      ProtArea18 := chr(15);
+      ProtArea19 := chr(112);
     end;
     8: begin
-      ProtArea11 := chr(112);
-      ProtArea12 := chr(127);
-      ScrArea13 := chr(112);
-      EngArea48 := chr(112);
-      ProtArea13 := 127;
-      UserArea31 := chr(112);
-      ProtArea14 := chr(112);
-      HostArea11 := chr(15);
-      UserArea32 := chr(112);
-      UserArea33 := chr(127);
-      ModeArea39 := chr(127);
-      SetuArea20 := 112;
-      UserArea34 := chr(15);
-      ProtArea15 := chr(7);
-      ProtArea16 := chr(15);
-      ProtArea17 := 112;
-      ProtArea18 := chr(112);
-      ProtArea19 := chr(127);
-      ProtArea20 := chr(15);
-      ProtArea21 := chr(112);
+      ProtArea10 := chr(112);
+      NodeArea11 := chr(127);
+      ScrArea17 := chr(112);
+      EngArea50 := chr(112);
+      ProtArea11 := 127;
+      UserArea26 := chr(112);
+      ProtArea12 := chr(112);
+      UserArea27 := chr(15);
+      UserArea28 := chr(112);
+      SetuArea17 := chr(127);
+      ModeArea37 := chr(127);
+      SetuArea18 := 112;
+      ModeArea38 := chr(15);
+      ProtArea13 := chr(7);
+      ProtArea14 := chr(15);
+      ProtArea15 := 112;
+      ProtArea16 := chr(112);
+      ProtArea17 := chr(127);
+      ProtArea18 := chr(15);
+      ProtArea19 := chr(112);
     end;
     9: begin
-      ProtArea11 := chr(93);
-      ProtArea12 := chr(94);
-      ScrArea13 := chr(95);
-      EngArea48 := chr(76);
-      ProtArea13 := 78;
-      UserArea31 := chr(42);
-      ProtArea14 := chr(8);
-      HostArea11 := chr(47);
-      UserArea32 := chr(32);
-      UserArea33 := chr(42);
-      ModeArea39 := chr(46);
-      SetuArea20 := 11;
-      UserArea34 := chr(79);
-      ProtArea15 := chr(112);
-      ProtArea16 := chr(7);
-      ProtArea17 := 48;
-      ProtArea18 := chr(19);
-      ProtArea19 := chr(27);
-      ProtArea20 := chr(46);
-      ProtArea21 := chr(71);
+      ProtArea10 := chr(93);
+      NodeArea11 := chr(94);
+      ScrArea17 := chr(95);
+      EngArea50 := chr(76);
+      ProtArea11 := 78;
+      UserArea26 := chr(42);
+      ProtArea12 := chr(8);
+      UserArea27 := chr(47);
+      UserArea28 := chr(32);
+      SetuArea17 := chr(42);
+      ModeArea37 := chr(46);
+      SetuArea18 := 11;
+      ModeArea38 := chr(79);
+      ProtArea13 := chr(112);
+      ProtArea14 := chr(7);
+      ProtArea15 := 48;
+      ProtArea16 := chr(19);
+      ProtArea17 := chr(27);
+      ProtArea18 := chr(46);
+      ProtArea19 := chr(71);
     end;
     10: begin
-      ProtArea11 := chr(80);
-      ProtArea12 := chr(93);
-      ScrArea13 := chr(95);
-      EngArea48 := chr(93);
-      ProtArea13 := 94;
-      UserArea31 := chr(87);
-      ProtArea14 := chr(8);
-      HostArea11 := chr(92);
-      UserArea32 := chr(80);
-      UserArea33 := chr(94);
-      ModeArea39 := chr(92);
-      SetuArea20 := 80;
-      UserArea34 := chr(71);
-      ProtArea15 := chr(87);
-      ProtArea16 := chr(80);
-      ProtArea17 := 71;
-      ProtArea18 := chr(93);
-      ProtArea19 := chr(92);
-      ProtArea20 := chr(92);
-      ProtArea21 := chr(93);
+      ProtArea10 := chr(80);
+      NodeArea11 := chr(93);
+      ScrArea17 := chr(95);
+      EngArea50 := chr(93);
+      ProtArea11 := 94;
+      UserArea26 := chr(87);
+      ProtArea12 := chr(8);
+      UserArea27 := chr(92);
+      UserArea28 := chr(80);
+      SetuArea17 := chr(94);
+      ModeArea37 := chr(92);
+      SetuArea18 := 80;
+      ModeArea38 := chr(71);
+      ProtArea13 := chr(87);
+      ProtArea14 := chr(80);
+      ProtArea15 := 71;
+      ProtArea16 := chr(93);
+      ProtArea17 := chr(92);
+      ProtArea18 := chr(92);
+      ProtArea19 := chr(93);
     end;
     11: begin
       Value := 1;
-      ProtArea11 := chr(176);
-      ProtArea12 := chr(185);
-      ScrArea13 := chr(177);
-      EngArea48 := chr(159);
-      ProtArea13 := 155;
-      UserArea31 := chr(155);
-      ProtArea14 := chr(1);
-      HostArea11 := chr(155);
-      UserArea32 := chr(159);
-      UserArea33 := chr(155);
-      ModeArea39 := chr(158);
-      SetuArea20 := 11;
-      UserArea34 := chr(207);
-      ProtArea15 := chr(159);
-      ProtArea16 := chr(240);
-      ProtArea17 := 224;
-      ProtArea18 := chr(135);
-      ProtArea19 := chr(142);
-      ProtArea20 := chr(113);
-      ProtArea21 := chr(112);
+      ProtArea10 := chr(176);
+      NodeArea11 := chr(185);
+      ScrArea17 := chr(177);
+      EngArea50 := chr(159);
+      ProtArea11 := 155;
+      UserArea26 := chr(155);
+      ProtArea12 := chr(1);
+      UserArea27 := chr(155);
+      UserArea28 := chr(159);
+      SetuArea17 := chr(155);
+      ModeArea37 := chr(158);
+      SetuArea18 := 11;
+      ModeArea38 := chr(207);
+      ProtArea13 := chr(159);
+      ProtArea14 := chr(240);
+      ProtArea15 := 224;
+      ProtArea16 := chr(135);
+      ProtArea17 := chr(142);
+      ProtArea18 := chr(113);
+      ProtArea19 := chr(112);
     end;
     12: begin
       Value := 1;
-      ProtArea11 := chr(241);
-      ProtArea12 := chr(240);
-      ScrArea13 := chr(252);
-      EngArea48 := chr(159);
-      ProtArea13 := 155;
-      UserArea31 := chr(185);
-      ProtArea14 := chr(1);
-      HostArea11 := chr(185);
-      UserArea32 := chr(176);
-      UserArea33 := chr(188);
-      ModeArea39 := chr(185);
-      SetuArea20 := 11;
-      UserArea34 := chr(159);
-      ProtArea15 := chr(159);
-      ProtArea16 := chr(240);
-      ProtArea17 := 224;
+      ProtArea10 := chr(241);
+      NodeArea11 := chr(240);
+      ScrArea17 := chr(252);
+      EngArea50 := chr(159);
+      ProtArea11 := 155;
+      UserArea26 := chr(185);
+      ProtArea12 := chr(1);
+      UserArea27 := chr(185);
+      UserArea28 := chr(176);
+      SetuArea17 := chr(188);
+      ModeArea37 := chr(185);
+      SetuArea18 := 11;
+      ModeArea38 := chr(159);
+      ProtArea13 := chr(159);
+      ProtArea14 := chr(240);
+      ProtArea15 := 224;
+      ProtArea16 := chr(135);
+      ProtArea17 := chr(142);
       ProtArea18 := chr(135);
-      ProtArea19 := chr(142);
-      ProtArea20 := chr(135);
-      ProtArea21 := chr(143);
+      ProtArea19 := chr(143);
     end;
     13: begin
       Value := 1;
-      ProtArea11 := chr(241);
-      ProtArea12 := chr(240);
-      ScrArea13 := chr(252);
-      EngArea48 := chr(241);
-      ProtArea13 := 252;
-      UserArea31 := chr(135);
-      ProtArea14 := chr(1);
-      HostArea11 := chr(142);
-      UserArea32 := chr(135);
-      UserArea33 := chr(143);
-      ModeArea39 := chr(142);
-      SetuArea20 := 11;
-      UserArea34 := chr(159);
-      ProtArea15 := chr(139);
-      ProtArea16 := chr(240);
-      ProtArea17 := 159;
-      ProtArea18 := chr(135);
-      ProtArea19 := chr(142);
-      ProtArea20 := chr(159);
-      ProtArea21 := chr(176);
+      ProtArea10 := chr(241);
+      NodeArea11 := chr(240);
+      ScrArea17 := chr(252);
+      EngArea50 := chr(241);
+      ProtArea11 := 252;
+      UserArea26 := chr(135);
+      ProtArea12 := chr(1);
+      UserArea27 := chr(142);
+      UserArea28 := chr(135);
+      SetuArea17 := chr(143);
+      ModeArea37 := chr(142);
+      SetuArea18 := 11;
+      ModeArea38 := chr(159);
+      ProtArea13 := chr(139);
+      ProtArea14 := chr(240);
+      ProtArea15 := 159;
+      ProtArea16 := chr(135);
+      ProtArea17 := chr(142);
+      ProtArea18 := chr(159);
+      ProtArea19 := chr(176);
     end;
     14: begin
-      ProtArea11 := chr(7);
+      ProtArea10 := chr(7);
+      NodeArea11 := chr(7);
+      ScrArea17 := chr(15);
+      EngArea50 := chr(112);
+      ProtArea11 := 112;
+      UserArea26 := chr(7);
       ProtArea12 := chr(7);
-      ScrArea13 := chr(15);
-      EngArea48 := chr(112);
-      ProtArea13 := 112;
-      UserArea31 := chr(7);
-      ProtArea14 := chr(7);
-      HostArea11 := chr(112);
-      UserArea32 := chr(7);
-      UserArea33 := chr(7);
-      ModeArea39 := chr(7);
-      SetuArea20 := 112;
-      UserArea34 := chr(15);
-      ProtArea15 := chr(7);
-      ProtArea16 := chr(15);
-      ProtArea17 := 112;
-      ProtArea18 := chr(112);
-      ProtArea19 := chr(112);
-      ProtArea20 := chr(15);
-      ProtArea21 := chr(7);
+      UserArea27 := chr(112);
+      UserArea28 := chr(7);
+      SetuArea17 := chr(7);
+      ModeArea37 := chr(7);
+      SetuArea18 := 112;
+      ModeArea38 := chr(15);
+      ProtArea13 := chr(7);
+      ProtArea14 := chr(15);
+      ProtArea15 := 112;
+      ProtArea16 := chr(112);
+      ProtArea17 := chr(112);
+      ProtArea18 := chr(15);
+      ProtArea19 := chr(7);
     end;
   end;
-  HostArea24 := Value;
+  UserArea42 := Value;
 end;
 
 
@@ -947,27 +946,27 @@ var
 
   begin
     if Flag2 then begin
-      if SetuArea12*16+CallArea4Word=ord(StarArea45View[SetuArea12*16+CallArea4Word]) then begin
-        UserArea95 := UserArea33;
+      if UserArea12*16+CallArea4Word=ord(StarArea47View[UserArea12*16+CallArea4Word]) then begin
+        UserArea76 := SetuArea17;
       end else begin
-        UserArea95 := UserArea32;
+        UserArea76 := UserArea28;
       end;
       if Flag then begin
-        WriteAt(CallArea4Word*4+1+1, SetuArea12+4, ' '+StarArea45View[SetuArea12*16+CallArea4Word]+' ');
+        WriteAt(CallArea4Word*4+1+1, UserArea12+4, ' '+StarArea47View[UserArea12*16+CallArea4Word]+' ');
       end else begin
-        WriteAt(CallArea4Word*4+1+1, SetuArea12+4, NumberField(word(ord(StarArea45View[SetuArea12*16+CallArea4Word])), 3)+
+        WriteAt(CallArea4Word*4+1+1, UserArea12+4, NumberField(word(ord(StarArea47View[UserArea12*16+CallArea4Word])), 3)+
   ' ');
       end;
     end else begin
-      if SetuArea12*16+CallArea4Word=ord(StarArea46View[SetuArea12*16+CallArea4Word]) then begin
-        UserArea95 := UserArea33;
+      if UserArea12*16+CallArea4Word=ord(StarArea48View[UserArea12*16+CallArea4Word]) then begin
+        UserArea76 := SetuArea17;
       end else begin
-        UserArea95 := UserArea32;
+        UserArea76 := UserArea28;
       end;
       if Flag then begin
-        WriteAt(CallArea4Word*4+1+1, SetuArea12+4, ' '+StarArea46View[SetuArea12*16+CallArea4Word]+' ');
+        WriteAt(CallArea4Word*4+1+1, UserArea12+4, ' '+StarArea48View[UserArea12*16+CallArea4Word]+' ');
       end else begin
-        WriteAt(CallArea4Word*4+1+1, SetuArea12+4, NumberField(word(ord(StarArea46View[SetuArea12*16+CallArea4Word])), 3)+
+        WriteAt(CallArea4Word*4+1+1, UserArea12+4, NumberField(word(ord(StarArea48View[UserArea12*16+CallArea4Word])), 3)+
   ' ');
       end;
     end;
@@ -977,18 +976,18 @@ var
   procedure ProtoMsgUpdateTable;
 
   begin
-    UserArea95 := UserArea33;
-    WriteAt(13, 1, PadRight(ProtArea7, 8));
-    UserArea95 := UserArea33;
-    WriteAt(13, 1, PadRight(ProtArea7, 8));
-    WriteAt(13, 2, PadRight(ProtArea2, 53));
-    UserArea95 := ModeArea39;
+    UserArea76 := SetuArea17;
+    WriteAt(13, 1, PadRight(ProtArea6, 8));
+    UserArea76 := SetuArea17;
+    WriteAt(13, 1, PadRight(ProtArea6, 8));
+    WriteAt(13, 2, PadRight(ProtArea, 53));
+    UserArea76 := ModeArea37;
     if Flag2 then begin
       WriteAt(47, 3, '( Incoming table )');
     end else begin
       WriteAt(47, 3, '( Outgoing table )');
     end;
-    for SetuArea12 := 0 to 15 do begin
+    for UserArea12 := 0 to 15 do begin
       for CallArea4Word := 0 to 15 do begin
         ProtoMsgUpdateProtoMsg29;
       end;
@@ -1008,23 +1007,23 @@ var
       assign(ImpoArea12, Num3);                                       { Associate the file with its DOS name. }
       reset(ImpoArea12, 1);
       if ioresult=0 then begin
-        assign(FileArea45, Temp52);
-        rewrite(FileArea45, 1);
+        assign(FileArea53, Temp52);
+        rewrite(FileArea53, 1);
         if ioresult=0 then begin
           repeat
-            blockread(ImpoArea12, PbFiArea19, 4096, Num4);
+            blockread(ImpoArea12, FidoArea43, 4096, Num4);
             if Flag2 then begin
               for CallArea4Word := 1 to Num4 do begin
-                CnstArea89View[CallArea4Word] := StarArea45View[ord(CnstArea89View[CallArea4Word])];
+                CnstArea89View[CallArea4Word] := StarArea47View[ord(CnstArea89View[CallArea4Word])];
               end;
             end else begin
               for CallArea4Word := 1 to Num4 do begin
-                CnstArea89View[CallArea4Word] := StarArea46View[ord(CnstArea89View[CallArea4Word])];
+                CnstArea89View[CallArea4Word] := StarArea48View[ord(CnstArea89View[CallArea4Word])];
               end;
             end;
-            blockwrite(FileArea45, PbFiArea19, Num4, Num5);           { Write the buffered data. }
+            blockwrite(FileArea53, FidoArea43, Num4, Num5);           { Write the buffered data. }
           until (Num4=0) or (Num5<>Num4);
-          close(FileArea45);
+          close(FileArea53);
           TermKeysUpdateTermKeys19('Done', 1);
         end else begin
           TermKeysUpdateTermKeys19('Could not write to file', 1);
@@ -1043,47 +1042,47 @@ begin
   Num3 := InfoArea5;
   Temp52 := 'XLATE.TXT';
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-33, 1, char(CentreCol+34), char(24), UserArea31, UserArea32, 3, 0, HostArea11,
+  OpenWindow(CentreCol-33, 1, char(CentreCol+34), char(24), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Translation editor ');
   RunWindows4;
   ProtoMsgUpdateTable;
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Filename :');
   WriteAt(2, 2, 'Comment  :');
   WriteAt(21, 1, '.XLT');
-  PutCellAttr(2, 2, ModeArea39);
+  PutCellAttr(2, 2, ModeArea37);
   WriteAt(4, 21, 'R Reset  L Load  S Save  T Incoming/outgoing  U ASCII/Value');
-  PutCellAttr(4, 21, ModeArea39);
-  PutCellAttr(13, 21, ModeArea39);
-  PutCellAttr(21, 21, ModeArea39);
-  PutCellAttr(29, 21, ModeArea39);
-  PutCellAttr(50, 21, ModeArea39);
+  PutCellAttr(4, 21, ModeArea37);
+  PutCellAttr(13, 21, ModeArea37);
+  PutCellAttr(21, 21, ModeArea37);
+  PutCellAttr(29, 21, ModeArea37);
+  PutCellAttr(50, 21, ModeArea37);
   WriteAt(17, 22, 'X Translate a file using this table');
-  PutCellAttr(17, 22, ModeArea39);
+  PutCellAttr(17, 22, ModeArea37);
   SetHelpTopic('TERMINAT.HLP', '^hAlt-W^n');                          { Select help for this screen. }
   repeat
-    UserArea95 := ModeArea39;
+    UserArea76 := ModeArea37;
     if Flag then begin
-      WriteAt(2, 3, '('+NumberField(ProtArea6*16+ProtArea5, 3)+')');
+      WriteAt(2, 3, '('+NumberField(ProtArea5*16+ProtArea4, 3)+')');
     end else begin
-      WriteAt(2, 3, '( '+chr(ProtArea6*16+ProtArea5)+' )');
+      WriteAt(2, 3, '( '+chr(ProtArea5*16+ProtArea4)+' )');
     end;
     for PbFiArea := 0 to 2 do begin
-      PutCellAttr(ProtArea5*4+1+1+PbFiArea, ProtArea6+4, UserArea34);
+      PutCellAttr(ProtArea4*4+1+1+PbFiArea, ProtArea5+4, ModeArea38);
     end;
-    UpdateOpCrt5(ProtArea5*4+1+1, ProtArea6+4);
-    if DialArea2<>0 then begin
+    UpdateOpCrt5(ProtArea4*4+1+1, ProtArea5+4);
+    if WinPArea8<>0 then begin
       SetMouseWindow(CentreCol-32, 2, CentreCol+33, 23);
-      UpdateMouseDrv;
+      MouseDrvUpdateMouseDrv16;
     end;
     while not GetMouseDrv3 and not GetScreSave do begin
-      if (EngArea49>0) and (EngArea49<ElapsedSecs(6)) then begin
+      if (EngArea51>0) and (EngArea51<ElapsedSecs(6)) then begin
         TermScrUpdateTermScr15(1, 1, 1);
       end;
       TaskEnvUpdateTaskEnv5;
     end;
     for PbFiArea := 0 to 2 do begin
-      PutCellAttr(ProtArea5*4+1+1+PbFiArea, ProtArea6+4, UserArea32);
+      PutCellAttr(ProtArea4*4+1+1+PbFiArea, ProtArea5+4, UserArea28);
     end;
     if GetScreSave then begin
       LastKey := ScreSaveGetScreSave;                                 { Check the keyboard input. }
@@ -1092,83 +1091,83 @@ begin
       if LastKey=60928 then begin
         LastKey := 27;
       end else if LastKey=61184 then begin
-        if (SetuArea19>=#2) and ((UserArea22>=#4) and ((SetuArea19<='@') and (UserArea22<=#19))) then begin
-          ProtArea5 := word(ord(SetuArea19)-1-1) div 4;
-          ProtArea6 := ord(UserArea22)-4;
+        if (FileArea27>=#2) and ((FileArea28>=#4) and ((FileArea27<='@') and (FileArea28<=#19))) then begin
+          ProtArea4 := word(ord(FileArea27)-1-1) div 4;
+          ProtArea5 := ord(FileArea28)-4;
           LastKey := 13;
         end else begin
           { Check the keyboard input. }
-          LastKey := ord(UpdateApmiApmo2(ord(ReadCellChar(ord(SetuArea19), ord(UserArea22)))));
+          LastKey := ord(UpdateApmiApmo2(ord(ReadCellChar(ord(FileArea27), ord(FileArea28)))));
           if LastKey=32 then begin
             LastKey := 0;
           end;
         end;
       end;
     end;
-    if DialArea2<>0 then begin
-      UpdateMouseDrv2;
+    if WinPArea8<>0 then begin
+      MouseDrvUpdateMouseDrv17;
       RunMouseDrv4;
     end;
     if LastKey<>27 then begin                                         { Check the keyboard input. }
-      CallArea4Word := ProtArea5;
-      SetuArea12 := ProtArea6;
+      CallArea4Word := ProtArea4;
+      UserArea12 := ProtArea5;
       ProtoMsgUpdateProtoMsg29;
       case LastKey of
         315: begin
           SetupIntlUpdateSetupIntl15;
         end;
         13, 32: begin
-          if ProtArea5>=8 then begin
+          if ProtArea4>=8 then begin
             PbFiArea := 2;
           end else begin
             PbFiArea := 40;
           end;
           if Flag2 then begin
-            SetuArea12 := GetWindows2(PbFiAreaValue, 2, ord(UserArea34), UserArea31, UserArea33, ord(HostArea11),
-  StarArea45View[ProtArea6*16+ProtArea5], 0);
+            UserArea12 := WinPickGetAscii(PbFiAreaValue, 2, ord(ModeArea38), UserArea26, SetuArea17, ord(UserArea27),
+  StarArea47View[ProtArea5*16+ProtArea4], 0);
           end else begin
-            SetuArea12 := GetWindows2(PbFiAreaValue, 2, ord(UserArea34), UserArea31, UserArea32, ord(HostArea11),
-  StarArea46View[ProtArea6*16+ProtArea5], 0);
+            UserArea12 := WinPickGetAscii(PbFiAreaValue, 2, ord(ModeArea38), UserArea26, UserArea28, ord(UserArea27),
+  StarArea48View[ProtArea5*16+ProtArea4], 0);
           end;
-          CallArea4Word := ProtArea5;
-          SetuArea12 := ProtArea6;
+          CallArea4Word := ProtArea4;
+          UserArea12 := ProtArea5;
           ProtoMsgUpdateProtoMsg29;
         end;
         67, 99: begin
-          SetuArea12 := GetTermEng3(13, 2, 53, ProtArea2);
+          UserArea12 := GetTermEng3(13, 2, 53, ProtArea);
         end;
         76, 108: begin
-          TermScrWriteClose(ProtArea7);
+          TermScrWriteClose(ProtArea6);
           TermEngReadBlock3;
           ProtoMsgUpdateTable;
         end;
         82, 114: begin
           if Flag2 then begin
             for CallArea4Word := 0 to 255 do begin
-              StarArea45View[CallArea4Word] := CallArea4Ch;
+              StarArea47View[CallArea4Word] := CallArea4Ch;
             end;
           end else begin
             for CallArea4Word := 0 to 255 do begin
-              StarArea46View[CallArea4Word] := CallArea4Ch;
+              StarArea48View[CallArea4Word] := CallArea4Ch;
             end;
           end;
           ProtoMsgUpdateTable;
         end;
         83, 115: begin
-          if TermKeysGetTermKeys31(ProtArea7, 'Filename', 2) then begin
-            UserArea95 := UserArea33;
-            WriteAt(13, 1, PadRight(ProtArea7, 8));
+          if TermKeysGetTermKeys31(ProtArea6, 'Filename', 2) then begin
+            UserArea76 := SetuArea17;
+            WriteAt(13, 1, PadRight(ProtArea6, 8));
             { Associate the file with its DOS name. }
-            assign(ImpoArea12, ExpandEnv(PhonArea17+ProtArea7)+'.XLT');
+            assign(ImpoArea12, ExpandEnv(PhonArea16+ProtArea6)+'.XLT');
             rewrite(ImpoArea12, 1);
             if ioresult=0 then begin
-              {$I+}blockwrite(ImpoArea12, ProtArea2Value, 55); {$I-}
-              {$I+}blockwrite(ImpoArea12, StarArea45, 256); {$I-}
-              {$I+}blockwrite(ImpoArea12, StarArea46, 256); {$I-}
+              {$I+}blockwrite(ImpoArea12, ProtAreaValue, 55); {$I-}
+              {$I+}blockwrite(ImpoArea12, StarArea47, 256); {$I-}
+              {$I+}blockwrite(ImpoArea12, StarArea48, 256); {$I-}
               PbFiArea2 := PadRight('', 33);
               {$I+}blockwrite(ImpoArea12, PbFiArea2, 33); {$I-}
               close(ImpoArea12);
-              NodeArea7 := ioresult;
+              NodeArea8 := ioresult;
               TermKeysUpdateTermKeys19('Tables has been saved', 1);
             end else begin
               TermKeysUpdateTermKeys19('Could not create default tables', 1);
@@ -1187,67 +1186,67 @@ begin
           ProtoMsgWriteFile;
         end;
         328: begin
-          if ProtArea6=0 then begin
-            ProtArea6 := 15;
+          if ProtArea5=0 then begin
+            ProtArea5 := 15;
           end else begin
-            dec(ProtArea6);
+            dec(ProtArea5);
           end;
         end;
         336: begin
-          if ProtArea6=15 then begin
-            ProtArea6 := 0;
+          if ProtArea5=15 then begin
+            ProtArea5 := 0;
           end else begin
-            inc(ProtArea6);
+            inc(ProtArea5);
           end;
         end;
         327: begin
-          if ProtArea6=0 then begin
-            ProtArea5 := 0;
+          if ProtArea5=0 then begin
+            ProtArea4 := 0;
           end else begin
-            ProtArea6 := 0;
+            ProtArea5 := 0;
           end;
         end;
         335: begin
-          if ProtArea6=15 then begin
-            ProtArea5 := 15;
+          if ProtArea5=15 then begin
+            ProtArea4 := 15;
           end else begin
-            ProtArea6 := 15;
+            ProtArea5 := 15;
           end;
         end;
         329: begin
-          dec(ProtArea6, 4);
-          if ProtArea6<0 then begin
-            ProtArea6 := 0;
-          end;
-        end;
-        337: begin
-          inc(ProtArea6, 4);
-          if ProtArea6>15 then begin
-            ProtArea6 := 15;
-          end;
-        end;
-        271: begin
           dec(ProtArea5, 4);
           if ProtArea5<0 then begin
             ProtArea5 := 0;
           end;
         end;
-        9: begin
+        337: begin
           inc(ProtArea5, 4);
           if ProtArea5>15 then begin
             ProtArea5 := 15;
           end;
         end;
+        271: begin
+          dec(ProtArea4, 4);
+          if ProtArea4<0 then begin
+            ProtArea4 := 0;
+          end;
+        end;
+        9: begin
+          inc(ProtArea4, 4);
+          if ProtArea4>15 then begin
+            ProtArea4 := 15;
+          end;
+        end;
         331: begin
-          dec(ProtArea5);
-          if ProtArea5<0 then begin
-            ProtArea5 := 15;
+          dec(ProtArea4);
+          if ProtArea4<0 then begin
+            ProtArea4 := 15;
           end;
         end;
         333: begin
-          inc(ProtArea5);
-          if ProtArea5>15 then begin
-            ProtArea5 := 0;
+          inc(ProtArea4);
+          if ProtArea4>15 then begin
+            ProtArea4 := 0;
           end;
         end;
       end;
@@ -1271,15 +1270,15 @@ var
   Temp57: text absolute Temp54;
 
 begin
-  FileArea14 := ProtArea19;
-  assign(Temp57, SetuArea97+'ALT-Z.HLP');                             { Associate the file with its DOS name. }
+  FileArea19 := ProtArea17;
+  assign(Temp57, SetuArea95+'ALT-Z.HLP');                             { Associate the file with its DOS name. }
   {$I+}settextbuf(Temp57, Temp53, 4096); {$I-}
   reset(Temp57);
   if ioresult=0 then begin
     Value13 := 1;
     Value14 := 0;
     Value15 := 4;
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea19, ProtArea18, 0, 0, char(0), '');
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea17, ProtArea16, 0, 0, char(0), '');
     RunWindows4;
     while not eof(Temp57) do begin
       readln(Temp57, Temp56);                                         { Read through the end of the line. }
@@ -1294,7 +1293,7 @@ begin
         end;
       end else if UpdateApmiApmo4(WordAt(Temp56, 1))='HIGHLIGHT' then begin
         ColourRect(LeadingNumber(WordAt(Temp56, 2)), LeadingNumber(WordAt(Temp56, 3)), LeadingNumber(WordAt(Temp56, 4)),
-    LeadingNumber(WordAt(Temp56, 5)), ord(ProtArea19));
+    LeadingNumber(WordAt(Temp56, 5)), ord(ProtArea17));
       end;
     end;
     close(Temp57);                                                    { Release the file handle. }
@@ -1302,9 +1301,9 @@ begin
     Value13 := 0;
     Value14 := 1;
     Value15 := 3;
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea19, ProtArea18, 3, 0, char(0), '');
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), ProtArea17, ProtArea16, 3, 0, char(0), '');
     RunWindows4;
-    UserArea95 := ProtArea18;
+    UserArea76 := ProtArea16;
     WriteAt(1, 1, 'Alt-A SmartNote           Alt-=  Edit/load keybd   Alt-1  Sound        on/off');
     WriteAt(1, 2, 'Alt-B Scrollback buffer   Ct-End Send BREAK        Alt-2  ANSI music   on/off');
     WriteAt(1, 3, 'Alt-C Clear screen        ScrLck Doorway mode      Alt-3  Statusline   on/off');
@@ -1328,57 +1327,57 @@ begin
     WriteAt(1, 21, 'Alt-W Translate editor                             AltF10 CD audio player');
     WriteAt(1, 22, 'Alt-Y Chat Mode                                    AltF11 Mail editor');
     WriteAt(1, 23, 'Alt-Z Help menu           Sh-Esc Runtime info      AltF12 Fax manager');
-    UserArea95 := ProtArea19;
-    WriteAt(25, 0, UserArea8);
-    WriteAt(25, 24, UserArea9);
-    WriteAt(50, 0, UserArea8);
-    WriteAt(50, 24, UserArea9);
-    ProcessWindows(25, 1, 25, 23, ord(UserArea12));
-    ProcessWindows(50, 1, 50, 23, ord(UserArea12));
-    ColourRect(1, 1, 5, 23, ord(FileArea14));
-    ColourRect(27, 1, 32, 10, ord(FileArea14));
-    ColourRect(52, 1, 57, 23, ord(FileArea14));
-    ColourRect(27, 23, 32, 23, ord(FileArea14));
-    ColourRect(34, 18, 35, 18, ord(FileArea14));
-    ColourRect(31, 14, 43, 14, ord(FileArea14));
-    DrawWindows(29, 13, 45, 16, ProtArea18, 1, 0);
+    UserArea76 := ProtArea17;
+    WriteAt(25, 0, ModeArea2);
+    WriteAt(25, 24, ModeArea3);
+    WriteAt(50, 0, ModeArea2);
+    WriteAt(50, 24, ModeArea3);
+    ProcessWindows(25, 1, 25, 23, ord(DialArea4));
+    ProcessWindows(50, 1, 50, 23, ord(DialArea4));
+    ColourRect(1, 1, 5, 23, ord(FileArea19));
+    ColourRect(27, 1, 32, 10, ord(FileArea19));
+    ColourRect(52, 1, 57, 23, ord(FileArea19));
+    ColourRect(27, 23, 32, 23, ord(FileArea19));
+    ColourRect(34, 18, 35, 18, ord(FileArea19));
+    ColourRect(31, 14, 43, 14, ord(FileArea19));
+    DrawWindows(29, 13, 45, 16, ProtArea16, 1, 0);
   end;
-  ColourRect(Value13+71+Value14+shortint(not EngArea50)*Value15, Value13+1, Value13+73+shortint(not EngArea50)*4, Value13+
+  ColourRect(Value13+71+Value14+shortint(not EngArea52)*Value15, Value13+1, Value13+73+shortint(not EngArea52)*4, Value13+
   1, ord(
-    FileArea14));
+    FileArea19));
   ColourRect(Value13+71+Value14+shortint(not DialArea)*Value15, Value13+1+1, Value13+73+shortint(not DialArea)*4, Value13+
   1+1, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SessArea12)*Value15, Value13+3, Value13+73+shortint(not SessArea12)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SessArea13)*Value15, Value13+3, Value13+73+shortint(not SessArea13)*4,
   Value13+3, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not EngArea30)*Value15, Value13+4, Value13+73+shortint(not EngArea30)*4, Value13+
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not EngArea32)*Value15, Value13+4, Value13+73+shortint(not EngArea32)*4, Value13+
   4, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not EngArea32)*Value15, Value13+5, Value13+73+shortint(not EngArea32)*4, Value13+
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not EngArea34)*Value15, Value13+5, Value13+73+shortint(not EngArea34)*4, Value13+
   5, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SessArea15)*Value15, Value13+6, Value13+73+shortint(not SessArea15)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SessArea18)*Value15, Value13+6, Value13+73+shortint(not SessArea18)*4,
   Value13+6, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SetuArea76)*Value15, Value13+7, Value13+73+shortint(not SetuArea76)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SetuArea74)*Value15, Value13+7, Value13+73+shortint(not SetuArea74)*4,
   Value13+7, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SetuArea77)*Value15, Value13+8, Value13+73+shortint(not SetuArea77)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SetuArea75)*Value15, Value13+8, Value13+73+shortint(not SetuArea75)*4,
   Value13+8, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SetuArea78)*Value15, Value13+9, Value13+73+shortint(not SetuArea78)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SetuArea76)*Value15, Value13+9, Value13+73+shortint(not SetuArea76)*4,
   Value13+9, ord(
-    FileArea14));
-  ColourRect(Value13+71+Value14+shortint(not SessArea10)*Value15, Value13+10, Value13+73+shortint(not SessArea10)*4,
+    FileArea19));
+  ColourRect(Value13+71+Value14+shortint(not SessArea11)*Value15, Value13+10, Value13+73+shortint(not SessArea11)*4,
   Value13+10, ord(
-    FileArea14));
+    FileArea19));
   while not GetScreSave do begin
     TaskEnvUpdateTaskEnv5;
   end;
-  SessArea4 := ScreSaveGetScreSave;
-  if SessArea4<256 then begin
-    SessArea4 := 0;
+  SessArea5 := ScreSaveGetScreSave;
+  if SessArea5<256 then begin
+    SessArea5 := 0;
   end;
   LastKey := 0;                                                       { Check the keyboard input. }
   CloseWindow;
@@ -1408,12 +1407,20 @@ begin
   end else if pos('/SCRIPT', Arg2)<>0 then begin
     {$I+}writeln(StdOutput, 'Script command line switches:'#10); {$I-}
     {$I+}writeln(StdOutput, '/Script:Demo.tsl   Start script called "DEMO.TSL"'#10); {$I-}
+  end else if pos('/HOST', Arg2)<>0 then begin
+    {$I+}writeln(StdOutput, 'Host command line switches:'#10); {$I-}
+    {$I+}writeln(StdOutput, '/Host    Start hostmode'); {$I-}
+    {$I+}writeln(StdOutput, '/Login   Log in at once and exit afterwards'); {$I-}
+    {$I+}writeln(StdOutput, '/Time:n  Maximum minutes to be online'); {$I-}
+    {$I+}writeln(StdOutput, '/Speed:n Set connect speed'); {$I-}
+    {$I+}writeln(StdOutput, '/User    Access usereditor'#10); {$I-}
+    {$I+}writeln(StdOutput, 'Human caller at mailer. Start host mode and exit back to mailer from batchfile.'#10); {$I-}
+    {$I+}writeln(StdOutput, 'Example start for SpawnBBS.Bat'#10); {$I-}
+    {$I+}writeln(StdOutput, 'TERMINAT /Host /Login /Device:2 /Port:2 /Baud:%3 /Speed:%4 /Time:%5'#10); {$I-}
   end else if pos('/EXAMPLES', Arg2)<>0 then begin
     {$I+}writeln(StdOutput, 'Example command lines:'#10); {$I-}
     {$I+}writeln(StdOutput, 'Use other configuration, overlay on disk, increase overlay buffer, mono-mode.'); {$I-}
     {$I+}writeln(StdOutput, 'TERMINAT /C:TERM1.CFG /Disk /Buf:64 /Mode:0'#10); {$I-}
-    {$I+}writeln(StdOutput, 'Human caller at mailer. Start host mode and exit back to mailer from batchfile.'); {$I-}
-    {$I+}writeln(StdOutput, 'TERMINAT /Host /Login /Port:%1 /Baud:%2'#10); {$I-}
     {$I+}writeln(StdOutput, 'Call mailboss, send and recieve mail/files automatic.'); {$I-}
     {$I+}writeln(StdOutput, 'TERMINAT /Boss'#10); {$I-}
     {$I+}writeln(StdOutput, 'Edit a configuration without initialising any devices.'); {$I-}
@@ -1428,8 +1435,7 @@ begin
     {$I+}writeln(StdOutput, 'and will use TERM1.CFG and TERM2.CFG as configuration file.'); {$I-}
   end else begin
     {$I+}writeln(StdOutput, '/F /Point /V     Startup directly in filemanager / pointsystem / VISIBLE FAST'); {$I-}
-    {$I+}writeln(StdOutput, '/Host /Login     Start hostmode, /LOGIN will log in at once and exit afterwards'); {$I-}
-    {$I+}writeln(StdOutput, '/User /Fix       Access usereditor / Search/Update BIOS data area comports'); {$I-}
+    {$I+}writeln(StdOutput, '/Fix             Search/Update BIOS data area comports'); {$I-}
     {$I+}writeln(StdOutput, '/Config /Capture Only configure then exit / Open capture file at startup'); {$I-}
     {$I+}writeln(StdOutput, '/C:filename.ext  Use alternate configuration file (Network:/C:TERMINA%NET%.CFG)'); {$I-}
     {$I+}writeln(StdOutput, '/NoCard /YesCard Do not test or use any soundcards / Force test on old XT''s'); {$I-}
@@ -1438,7 +1444,7 @@ begin
     {$I+}writeln(StdOutput, '/NoXMS           Do not use XMS for overlays, try EMS first'); {$I-}
     {$I+}writeln(StdOutput, '/Dial:nnn        After startup dial this number from phonebook'); {$I-}
     {$I+}writeln(StdOutput, '/Boss[:n]        Call Boss x and send/receive mail/files, /BOSS = Autodial'); {$I-}
-    {$I+}writeln(StdOutput, '/Call:node/name  Call Nodenumber or search nodelist for string'); {$I-}
+    {$I+}writeln(StdOutput, '/Call:node/name  Poll or search nodelist, /CallAll to send all mail'); {$I-}
     {$I+}writeln(StdOutput, '/ScrLen:nn       Force screen length used with custom video'); {$I-}
     {$I+}writeln(StdOutput, '/ScrCol:nnn      Force screen columns used with custom video'); {$I-}
     {$I+}writeln(StdOutput, '/Device:nn       Force device 1-10 to be used at startup'); {$I-}
@@ -1449,8 +1455,9 @@ begin
     {$I+}writeln(StdOutput, '/Init:string     Send this string to modem after initstring'); {$I-}
     {$I+}writeln(StdOutput, '/NoImport        If you do not want to autoimport from other configurations'); {$I-}
     {$I+}writeln(StdOutput, '/Fax ? /Script ? Help and examples on fax / script command lines'); {$I-}
+    {$I+}writeln(StdOutput, '/Host ?          Host command lines'); {$I-}
     {$I+}writeln(StdOutput, '/Examples ?      Show example command lines'); {$I-}
-    ColourRect(1, 1, 17, 23, ord(UserArea95) xor 8);
+    ColourRect(1, 1, 17, 23, ord(UserArea76) xor 8);
   end;
   halt;
 end;
@@ -1494,13 +1501,13 @@ var
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(1, 2, char(80), char(11), UserArea31, UserArea32, 3, 0, HostArea11, ' ISDN Fossil Menu (cFos) ');
+  OpenWindow(1, 2, char(80), char(11), UserArea26, UserArea28, 3, 0, UserArea27, ' ISDN Fossil Menu (cFos) ');
   RunWindows4;
-  UserArea95 := UserArea31;
-  ProcessWindows(26, 1, 26, 8, ord(UserArea12));
-  WriteAt(26, 0, UserArea8);
-  WriteAt(26, 9, UserArea9);
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea26;
+  ProcessWindows(26, 1, 26, 8, ord(DialArea4));
+  WriteAt(26, 0, ModeArea2);
+  WriteAt(26, 9, ModeArea3);
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'B-channels in use '#24#25);
   WriteAt(2, 2, 'B2 Control flow');
   WriteAt(2, 3, 'B2 Error correction');
@@ -1509,17 +1516,17 @@ begin
   WriteAt(2, 6, 'Our time / ISDN time');
   WriteAt(2, 7, 'Statusline control');
   WriteAt(2, 8, 'Reset driver');
-  WriteColourAt(28, 7, UserArea33, YesNo(boolean(ProtArea46)));       { Display the text with its screen attribute. }
+  WriteColourAt(28, 7, SetuArea17, YesNo(boolean(ProtArea44)));       { Display the text with its screen attribute. }
   UpdateDeviDial(1);
-  if DgroArea174<>0 then begin
-    ColourRect(20, 1, 21, 1, ord(ModeArea39));
-    PutCellAttr(6, 6, ModeArea39);
-    PutCellAttr(2, 7, ModeArea39);
-    PutCellAttr(2, 8, ModeArea39);
+  if DgroArea302<>0 then begin
+    ColourRect(20, 1, 21, 1, ord(ModeArea37));
+    PutCellAttr(6, 6, ModeArea37);
+    PutCellAttr(2, 7, ModeArea37);
+    PutCellAttr(2, 8, ModeArea37);
     fillchar(Temp58, 13, 0);
     repeat
       ScanMenuFmt(25);
-      if ProtArea4>=2 then begin
+      if ProtArea3>=2 then begin
         Num8 := 36866;
         Num7 := ord(ModeArea5)-1;
         Temp67.f := 13;
@@ -1527,7 +1534,7 @@ begin
         Num19 := ofs(Temp58);
         Intr(20, Num8);                                               { Call the Serial BIOS. }
         if (Num8=0) and (Temp67.f=13) then begin
-          WriteColourAt(28, 1, UserArea33, LongStr(word(Value16)));
+          WriteColourAt(28, 1, SetuArea17, LongStr(word(Value16)));
           WriteAt(28, 2, YesNo(Temp68.f and 1=1));
           WriteAt(28, 3, YesNo(Temp68.f and 2=2));
           StrUtilCopyData2(Total5, Num9, Temp61);
@@ -1541,7 +1548,7 @@ begin
           WriteAt(28, 4, PadRight(PbFiArea2, 20));
         end;
       end;
-      if ProtArea4>=3 then begin
+      if ProtArea3>=3 then begin
         Num8 := 36867;
         Num7 := ord(ModeArea5)-1;
         Num19 := 65535;
@@ -1554,12 +1561,12 @@ begin
             Intr(20, Num8);                                           { Call the Serial BIOS. }
           end;
           if Num8=0 then begin
-            WriteColourAt(28, 5, UserArea33, NumberField(Num19, 5)+'  '+NumberField(Temp67.f, 5));
+            WriteColourAt(28, 5, SetuArea17, NumberField(Num19, 5)+'  '+NumberField(Temp67.f, 5));
           end;
         end;
       end;
       ScanMenuFmt(25);
-      if ProtArea4>=5 then begin
+      if ProtArea3>=5 then begin
         Num8 := 36869;
         Num19 := 0;
         Intr(20, Num8);                                               { Call the Serial BIOS. }
@@ -1568,10 +1575,10 @@ begin
           GetDate(Temp66, Temp65, Temp64, Num18);
           GetTime(Num12, Num11, Num10, Num18);
           DosUtil4UpdateDosUtil44(Temp66, Temp62);
-          WriteAt(28, 6, ZeroPad(Num12, 2)+ProtArea22+ZeroPad(Num11, 2)+ProtArea22+ZeroPad(Num10, 2));
+          WriteAt(28, 6, ZeroPad(Num12, 2)+ProtArea20+ZeroPad(Num11, 2)+ProtArea20+ZeroPad(Num10, 2));
           SetDateCalc4(Temp62, Temp63, 0, Total7);
           ClearDosUtil4(Temp63, Num17);
-          WriteAt(41, 6, ZeroPad(Num15, 2)+ProtArea22+ZeroPad(Num14, 2)+ProtArea22+ZeroPad(Num13, 2));
+          WriteAt(41, 6, ZeroPad(Num15, 2)+ProtArea20+ZeroPad(Num14, 2)+ProtArea20+ZeroPad(Num13, 2));
           WriteAt(55, 6, LongStr(Total7)+' seconds   ');
         end;
       end;
@@ -1579,7 +1586,7 @@ begin
         LastKey := GetWinPick10(ScreSaveGetScreSave);                 { Check the keyboard input. }
         if LastKey=315 then begin
           SetupIntlUpdateSetupIntl15;
-        end else if (LastKey=84) and (ProtArea4>=5) then begin
+        end else if (LastKey=84) and (ProtArea3>=5) then begin
           SetTime(Num15, Num14, Num13, 0);
           SetDate(Num17, Num3, Num16);
           TermKeysUpdateTermKeys19('Date and time was syncronised with ISDN time', 1);
@@ -1592,9 +1599,9 @@ begin
             TermKeysUpdateTermKeys19('Unable to reset driver', 1);
           end;
         end else if LastKey=83 then begin
-          ToggleYesNo(28, 7, ProtArea46);
+          ToggleYesNo(28, 7, ProtArea44);
         end else if (LastKey=328) or (LastKey=336) then begin
-          if ProtArea4<4 then begin
+          if ProtArea3<4 then begin
             TermKeysUpdateTermKeys19('Function not supported by fossil', 1);
           end else if (LastKey=336) and (Value16=1) then begin
             TermKeysUpdateTermKeys19('No B-channels to remove', 1);

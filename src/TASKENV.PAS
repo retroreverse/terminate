@@ -4,7 +4,7 @@ unit TaskEnv;
 interface
 uses Imports;
 function GetTaskEnv(Arg: word): TStr10;
-procedure UpdateTaskEnv(Arg: longint);
+procedure TaskEnvUpdateTaskEnv4(Arg: longint);
 procedure TaskEnvUpdateTaskEnv5;
 procedure UppercaseTaskEnv;
 implementation
@@ -46,7 +46,7 @@ begin
 end;
 
 
-procedure UpdateTaskEnv(Arg: longint); assembler;
+procedure TaskEnvUpdateTaskEnv4(Arg: longint); assembler;
 
   asm
     mov ax,$1019
@@ -67,7 +67,7 @@ begin
       end;
     end;
     1: begin
-      case DgroArea131 of
+      case DgroArea256 of
         1: begin
           asm
             sti
@@ -175,7 +175,7 @@ begin
         Intr(33, TaskArea4);                                          { Call the DOS services. }
         if TaskArea4Value<>255 then begin
           TaskArea := 3;
-          OpCrArea11 := 0;
+          OpCrArea12 := 0;
           TaskArea13 := VideoSeg;
           TaskArea5 := 254;
           Intr(16, TaskArea4);
@@ -190,12 +190,12 @@ begin
           Intr(21, TaskArea4);
           if TaskArea6Word=1 then begin
             TaskArea := 4;
-            OpCrArea11 := 0;
+            OpCrArea12 := 0;
             exit;
           end else if TaskArea6Word<>0 then begin
             TaskArea2 := swap(TaskArea6Word);
             TaskArea := 5;
-            OpCrArea11 := 0;
+            OpCrArea12 := 0;
             TaskArea5 := 254;
             TaskArea13 := VideoSeg;                                   { Access display memory directly. }
             TaskArea12 := 0;
@@ -207,7 +207,7 @@ begin
           Intr(33, TaskArea4);
           if TaskArea4Value<>0 then begin
             TaskArea := 6;
-            OpCrArea11 := 0;
+            OpCrArea12 := 0;
             TaskArea5 := 252;
             TaskArea13 := 0;
             Intr(33, TaskArea4);                                      { Call the DOS services. }

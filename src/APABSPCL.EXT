@@ -214,21 +214,21 @@ type
   TCharArray16 = array[0..15] of char;
   TCharSet = set of 48..55;
   TItems2 = array[0..1] of longint;
-var CompArea5: TCallBack;
-var CompArea5View8: TCallBack2;
-var FaxArea8: char;
+var CompArea6: TCallBack;
+var CompArea6View8: TCallBack2;
+var FaxArea12: char;
 var MiscArea: word;
 var DosStatus: integer;
-var DgroArea103: byte;
-var UartArea38: TCallBack3;
+var DgroArea142: byte;
+var UartArea39: TCallBack3;
 var AbsPArea2: TCharArray16;
 var AbsPArea3: TCharSet;
-var CnstArea120View: TItems2;
+var CnstArea122View: TItems2;
 var AbsPArea: integer;
 var AbsPArea4: TByteArray8;
 var AbsPArea4Count: longint;
 var AbsPArea5: longint;
-procedure UpdateApMisc(Arg4: word);
+procedure ApMiscUpdateApMisc(Arg4: word);
 function GetSmalHel3(var Arg5; Arg4: word): boolean;
 procedure UpdateSmalHel3(var Arg5; Arg4: word);
 function UpdateApmiApmo4(const Arg4: string): string;
@@ -263,7 +263,7 @@ function UpdateCrc32(b: byte; c: longint): longint;
   inline($5B/$5A/$59/$52/$53/$31/$CB/$30/$FF/$D1/$E3/$D1/$E3/$03/$1E/>MiscArea/$8B/$07/$8B/$4F/$02/$5B/$5A/$51/$B9/$08/
     $00/$D1/$EA/$D1/$DB/$E2/$FA/$81/$E2/$FF/$00/$59/$31/$D8/$89/$CB/$31/$DA);
 implementation
-procedure UpdateApMisc(Arg4: word);
+procedure ApMiscUpdateApMisc(Arg4: word);
 begin end;
 function GetSmalHel3(var Arg5; Arg4: word): boolean;
 begin end;

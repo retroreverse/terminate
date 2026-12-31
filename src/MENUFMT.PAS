@@ -18,9 +18,9 @@ procedure ScanMenuFmt(Arg4: longint);
 function MenuFmtGetMenuFmt8: char;
 function TimeMenuFmt2(Arg4: longint): string;
 function MenuFmtGetMenuFmt9: longint;
-function MenuFmtGetMenuFmt10(Arg4: word): string;
+function MenuFmtGetMenuFmt10(Arg4: word): TStr10;
 procedure MenuFmtUpdateMenuFmt4;
-procedure UpdateMenuFmt;
+procedure MenuFmtUpdateMenuFmt5;
 implementation
 
 procedure MenuFmtReadTime(Arg4: byte);
@@ -66,7 +66,7 @@ begin
   Temp := Num div 3600;
   Temp2 := (Total-3600*Temp) div 60;
   Temp3 := Total-3600*Temp-60*Temp2;
-  GetMenuFmt := ZeroPad(Temp, 2)+MenuArea3+ZeroPad(Temp2, 2)+MenuArea3+ZeroPad(Temp3, 2);
+  GetMenuFmt := ZeroPad(Temp, 2)+MenuArea2+ZeroPad(Temp2, 2)+MenuArea2+ZeroPad(Temp3, 2);
 end;
 
 
@@ -100,13 +100,13 @@ var
 
 begin
   GetTime(Temp5, Temp6, Temp7, Temp8);                                { Read the system clock. }
-  if MenuArea or (MenuArea2<>0) then begin
-    MenuFmtReadTime2 := ZeroPad(Temp5, 2)+MenuArea3+ZeroPad(Temp6, 2)+' ';
+  if MenuArea or (FidoArea14<>0) then begin
+    MenuFmtReadTime2 := ZeroPad(Temp5, 2)+MenuArea2+ZeroPad(Temp6, 2)+' ';
   end else begin
     if Temp5>=12 then begin
-      Temp4 := ZeroPad(Temp5-12, 2)+MenuArea3+ZeroPad(Temp6, 2)+'p';
+      Temp4 := ZeroPad(Temp5-12, 2)+MenuArea2+ZeroPad(Temp6, 2)+'p';
     end else begin
-      Temp4 := ZeroPad(Temp5, 2)+MenuArea3+ZeroPad(Temp6, 2)+'a';
+      Temp4 := ZeroPad(Temp5, 2)+MenuArea2+ZeroPad(Temp6, 2)+'a';
     end;
     if copy(Temp4, 1, 2)='00' then begin
       Temp9.f := 49;
@@ -130,13 +130,13 @@ var
 
 begin
   GetTime(Temp5, Temp6, Temp7, Temp8);                                { Read the system clock. }
-  if MenuArea or (MenuArea2<>0) then begin
-    MenuFmtReadTime3 := ZeroPad(Temp5, 2)+MenuArea3+ZeroPad(Temp6, 2)+MenuArea3+ZeroPad(Temp7, 2)+' ';
+  if MenuArea or (FidoArea14<>0) then begin
+    MenuFmtReadTime3 := ZeroPad(Temp5, 2)+MenuArea2+ZeroPad(Temp6, 2)+MenuArea2+ZeroPad(Temp7, 2)+' ';
   end else begin
     if Temp5>=12 then begin
-      Temp4 := ZeroPad(Temp5-12, 2)+MenuArea3+ZeroPad(Temp6, 2)+MenuArea3+ZeroPad(Temp7, 2)+'p';
+      Temp4 := ZeroPad(Temp5-12, 2)+MenuArea2+ZeroPad(Temp6, 2)+MenuArea2+ZeroPad(Temp7, 2)+'p';
     end else begin
-      Temp4 := ZeroPad(Temp5, 2)+MenuArea3+ZeroPad(Temp6, 2)+MenuArea3+ZeroPad(Temp7, 2)+'a';
+      Temp4 := ZeroPad(Temp5, 2)+MenuArea2+ZeroPad(Temp6, 2)+MenuArea2+ZeroPad(Temp7, 2)+'a';
     end;
     if copy(Temp4, 1, 2)='00' then begin
       Temp9.f := 49;
@@ -150,12 +150,12 @@ end;
 function GetMenuFmt2(Arg3: word; Arg5: word; Arg4: word): string;
 
 begin
-  if MenuArea or (MenuArea2<>0) then begin
-    GetMenuFmt2 := ZeroPad(Arg3, 2)+MenuArea3+ZeroPad(Arg5, 2)+MenuArea3+ZeroPad(Arg4, 2)+' ';
+  if MenuArea or (FidoArea14<>0) then begin
+    GetMenuFmt2 := ZeroPad(Arg3, 2)+MenuArea2+ZeroPad(Arg5, 2)+MenuArea2+ZeroPad(Arg4, 2)+' ';
   end else if Arg3>=12 then begin
-    GetMenuFmt2 := ZeroPad(Arg3-12, 2)+MenuArea3+ZeroPad(Arg5, 2)+MenuArea3+ZeroPad(Arg4, 2)+'p';
+    GetMenuFmt2 := ZeroPad(Arg3-12, 2)+MenuArea2+ZeroPad(Arg5, 2)+MenuArea2+ZeroPad(Arg4, 2)+'p';
   end else begin
-    GetMenuFmt2 := ZeroPad(Arg3, 2)+MenuArea3+ZeroPad(Arg5, 2)+MenuArea3+ZeroPad(Arg4, 2)+'a';
+    GetMenuFmt2 := ZeroPad(Arg3, 2)+MenuArea2+ZeroPad(Arg5, 2)+MenuArea2+ZeroPad(Arg4, 2)+'a';
   end;
 end;
 
@@ -169,7 +169,7 @@ var
 
 begin
   GetDate(Num2, Total, Temp, Temp2);                                  { Read the system date. }
-  MenuFmtGetMenuFmt6 := NumberField(Temp, 2)+NodeArea6+MonthAbbrevView[Total]+NodeArea6+LongStr(Num2);
+  MenuFmtGetMenuFmt6 := NumberField(Temp, 2)+NodeArea7+MonthAbbrevView[Total]+NodeArea7+LongStr(Num2);
 end;
 
 
@@ -235,7 +235,7 @@ begin
   if Temp13.f=32 then begin
     Temp13.f := 48;
   end;
-  TimeMenuFmt2 := NumberField(Total, 4)+MenuArea3+Temp12;
+  TimeMenuFmt2 := NumberField(Total, 4)+MenuArea2+Temp12;
 end;
 
 
@@ -258,15 +258,15 @@ begin
 end;
 
 
-function MenuFmtGetMenuFmt10(Arg4: word): string;
+function MenuFmtGetMenuFmt10(Arg4: word): TStr10;
 
 begin
   if MenuArea then begin
-    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60, 2)+MenuArea3+ZeroPad(Arg4 mod 60, 2), 5)+' ';
+    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60, 2)+MenuArea2+ZeroPad(Arg4 mod 60, 2), 5)+' ';
   end else if Arg4 div 60>=12 then begin
-    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60-12, 2)+MenuArea3+ZeroPad(Arg4 mod 60, 2)+'p', 5);
+    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60-12, 2)+MenuArea2+ZeroPad(Arg4 mod 60, 2)+'p', 5);
   end else begin
-    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60, 2)+MenuArea3+ZeroPad(Arg4 mod 60, 2)+'a', 5);
+    MenuFmtGetMenuFmt10 := PadRight(NumberField(Arg4 div 60, 2)+MenuArea2+ZeroPad(Arg4 mod 60, 2)+'a', 5);
   end;
 end;
 
@@ -282,7 +282,7 @@ begin
 end;
 
 
-procedure UpdateMenuFmt;
+procedure MenuFmtUpdateMenuFmt5;
 
 begin
   MenuFmtUpdateMenuFmt4;

@@ -37,12 +37,12 @@ var
   Temp18: TFields3 absolute Temp3;
 
 begin
-  Temp8 := FaxRArea34;
+  Temp8 := FaxRArea36;
   Value4 := 0;
   Value5 := 0;
-  Temp6 := FaxCArea30;
+  Temp6 := FaxCArea26;
   Value2 := 0;
-  Temp := FaxCArea32+FaxCArea29;
+  Temp := FaxCArea28+FaxCArea25;
   if not RunFaxConv(Temp) then begin
     if not RunFaxConv2(Temp, 0, Temp, 1) then begin
       exit;
@@ -52,11 +52,11 @@ begin
   Value := 0;
   repeat
     Value3 := 0;
-    assign(Temp13, FaxCArea32+FaxCArea28);                            { Associate the file with its DOS name. }
-    assign(Temp14, FaxCArea32+'MULTI.TMP');
+    assign(Temp13, FaxCArea28+FaxCArea24);                            { Associate the file with its DOS name. }
+    assign(Temp14, FaxCArea28+'MULTI.TMP');
     reset(Temp13);
     if ioresult<>0 then begin
-      TermKeysUpdateTermKeys19('Could not open '+FaxCArea28, 1);
+      TermKeysUpdateTermKeys19('Could not open '+FaxCArea24, 1);
       exit;
     end;
     rewrite(Temp14);
@@ -94,7 +94,7 @@ begin
     close(Temp13);                                                    { Release the file handle. }
     close(Temp14);
     erase(Temp17);
-    rename(Temp18, FaxCArea32+FaxCArea28);
+    rename(Temp18, FaxCArea28+FaxCArea24);
   until (Value3=0) or ((Value=2) or (LastKey=27));
   if Value2<>0 then begin
     SetFaxTabl(Temp);
@@ -122,11 +122,11 @@ var
   Temp28: TFields3 absolute Temp20;
 
 begin
-  assign(Temp23, FaxCArea32+Arg);                                     { Associate the file with its DOS name. }
-  assign(Temp24, FaxCArea32+'MULTI.TMP');
+  assign(Temp23, FaxCArea28+Arg);                                     { Associate the file with its DOS name. }
+  assign(Temp24, FaxCArea28+'MULTI.TMP');
   reset(Temp23);
   if ioresult<>0 then begin
-    TermKeysUpdateTermKeys19('Error opening '+FaxCArea32+FaxCArea28, 1);
+    TermKeysUpdateTermKeys19('Error opening '+FaxCArea28+FaxCArea24, 1);
   end else begin
     rewrite(Temp24);
     if ioresult<>0 then begin
@@ -142,7 +142,7 @@ begin
       close(Temp23);
       close(Temp24);
       erase(Temp27);
-      rename(Temp28, FaxCArea32+Arg);                                 { Change the DOS filename. }
+      rename(Temp28, FaxCArea28+Arg);                                 { Change the DOS filename. }
       TermKeysUpdateTermKeys19('Done', 1);
     end;
   end;
@@ -169,27 +169,27 @@ var
 
   begin
     { Display the text with its screen attribute. }
-    WriteColourAt(63, 23, ModeArea39, PadRight(CallArea17, 6)+StrUtilDeleteText4(Total2));
+    WriteColourAt(63, 23, ModeArea37, PadRight(CallArea17, 6)+StrUtilDeleteText4(Total2));
   end;
 
 
 begin
-  Temp33 := LongStr(FaxCArea31);
+  Temp33 := LongStr(FaxCArea27);
   LastKey := TermKeysGetTermKeys30(Temp33, 'Average seconds per fax', 30, WinPArea);
   if LastKey=13 then begin
-    FaxCArea31 := LeadingNumber(Temp33);
-    Value8 := FaxCArea26;
-    FaxCArea26 := 0;
-    assign(Temp35, FaxCArea32+FaxCArea28);                            { Associate the file with its DOS name. }
+    FaxCArea27 := LeadingNumber(Temp33);
+    Value8 := FaxCArea22;
+    FaxCArea22 := 0;
+    assign(Temp35, FaxCArea28+FaxCArea24);                            { Associate the file with its DOS name. }
     reset(Temp35);
     if ioresult<>0 then begin
-      TermKeysUpdateTermKeys19('Error opening '+FaxCArea32+FaxCArea28, 1);
+      TermKeysUpdateTermKeys19('Error opening '+FaxCArea28+FaxCArea24, 1);
     end else begin
-      OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea31, UserArea32, 3, 0, HostArea11,
+      OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Cost estimate ');
-      WriteColourAt(0, 22, UserArea31, 'Ã'+RepeatChar(196, 78)+'´');
+      WriteColourAt(0, 22, UserArea26, 'Ã'+RepeatChar(196, 78)+'´');
       UpdateOpCrt9(CentreCol-37, 2, CentreCol+38, 22);
-      WriteColourAt(2, 23, UserArea32, 'Total estimate ('+LongStr(FaxCArea31)+' secs)');
+      WriteColourAt(2, 23, UserArea28, 'Total estimate ('+LongStr(FaxCArea27)+' secs)');
       Total2 := 0;
       {$I+}while not eof(Temp35) do begin{$I-}
         {$I+}readln(Temp35, Temp31); {$I-}
@@ -200,9 +200,9 @@ begin
               delete(Temp31, 1, 3);                                   { Remove characters from the string. }
             end;
             DialerReadDateFile(Temp31, 0);
-            Total := TermEngGetTermEng10(pointer(longint(FaxCArea31)));
+            Total := TermEngGetTermEng10(pointer(longint(FaxCArea27)));
             inc(Total2, Total);
-            UserArea95 := UserArea33;
+            UserArea76 := SetuArea17;
             {$I+}writeln(StdOutput, ' '+PadRight(Temp31, 24)+' '+PadRight(CallArea17, 6)+StrUtilDeleteText4(Total)); {$I-}
             FaxCoverAssignFileError2;
           end;
@@ -210,7 +210,7 @@ begin
       end;
       close(Temp35);                                                  { Release the file handle. }
       FaxCoverAssignFileError2;
-      FaxCArea26 := Value8;
+      FaxCArea22 := Value8;
       LastKey := ScreSaveGetScreSave;
       CloseWindow;
     end;
@@ -222,53 +222,53 @@ procedure ShowFaxCoverFile;
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-30, 4, char(CentreCol+30), char(11), UserArea31, UserArea32, 3, 1, HostArea11, ' Multi fax ');
-  UserArea95 := UserArea31;
-  ProcessWindows(21, 1, 21, 6, ord(UserArea12));
-  WriteAt(21, 0, UserArea8);
-  WriteAt(21, 7, UserArea9);
-  UserArea95 := UserArea32;
+  OpenWindow(CentreCol-30, 4, char(CentreCol+30), char(11), UserArea26, UserArea28, 3, 1, UserArea27, ' Multi fax ');
+  UserArea76 := UserArea26;
+  ProcessWindows(21, 1, 21, 6, ord(DialArea4));
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 7, ModeArea3);
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Start multifax');
   WriteAt(2, 2, 'Phonelist');
   WriteAt(2, 3, 'File to fax');
   WriteAt(2, 4, 'Multi cover page');
   WriteAt(2, 5, 'Reset phonelist');
   WriteAt(2, 6, 'Cost estimate');
-  UserArea95 := UserArea33;
-  WriteAt(23, 2, FaxCArea28);
-  WriteAt(23, 3, FaxCArea29);
-  WriteAt(23, 4, FaxCArea30);
+  UserArea76 := SetuArea17;
+  WriteAt(23, 2, FaxCArea24);
+  WriteAt(23, 3, FaxCArea25);
+  WriteAt(23, 4, FaxCArea26);
   repeat
-    UserArea6 := 1;
+    SetuArea8 := 1;
     SetHelpTopic('FAXMANAG.HLP', '');                                 { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 6, FaxCArea33, ord(UserArea34), 1, 20, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 6, FaxCArea29, ord(ModeArea38), 1, 20, 0);
     if LastKey=13 then begin
-      case FaxCArea33 of
+      case FaxCArea29 of
         1: begin
           FaxCoverAssignFile;
         end;
         2: begin
-          SetuArea12 := GetTermEng3(23, 2, 12, FaxCArea28);
-          if (FaxCArea28Value<>0) and ConfirmChoice('Edit file', 0, 1) then begin
-            ReportDialogsEditor(FaxCArea32+FaxCArea28);
+          UserArea12 := GetTermEng3(23, 2, 12, FaxCArea24);
+          if (FaxCArea24Value<>0) and ConfirmChoice('Edit file', 0, 1) then begin
+            ReportDialogsEditor(FaxCArea28+FaxCArea24);
           end;
         end;
         3: begin
           ChangeFileMgr(2);
           if PbFiArea2<>#0 then begin
-            FaxCArea29 := FaxTablGetFaxTabl2(PbFiArea2Text);
+            FaxCArea25 := FaxTablGetFaxTabl2(PbFiArea2Text);
           end;
-          WriteAt(23, 3, PadRight(FaxCArea29, 12));
+          WriteAt(23, 3, PadRight(FaxCArea25, 12));
         end;
         4: begin
-          SetuArea12 := GetTermEng3(23, 4, 12, FaxCArea30);
-          if (FaxCArea30Value<>0) and ConfirmChoice('Edit file', 0, 1) then begin
-            ReportDialogsEditor(FaxCArea32+FaxCArea30);
+          UserArea12 := GetTermEng3(23, 4, 12, FaxCArea26);
+          if (FaxCArea26Value<>0) and ConfirmChoice('Edit file', 0, 1) then begin
+            ReportDialogsEditor(FaxCArea28+FaxCArea26);
           end;
         end;
         5: begin
-          FaxCoverAssignFileError(FaxCArea28);
+          FaxCoverAssignFileError(FaxCArea24);
         end;
         6: begin
           RunFaxCover;
@@ -277,7 +277,7 @@ begin
       LastKey := 0;                                                   { Check the keyboard input. }
     end;
   until LastKey=27;
-  UserArea6 := 0;
+  SetuArea8 := 0;
   CloseWindow;
 end;
 

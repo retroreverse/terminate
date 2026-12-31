@@ -8,7 +8,7 @@ procedure AllocateApInt14(var Arg6; Arg3: shortint; Arg4: longint);
 procedure iInitPort(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11: byte; Arg6: byte; Arg5: longint; Arg4:
     word);
 procedure iDonePort(Arg4: pointer);
-procedure UpdateApInt14(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1442(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 procedure iSetLine(Arg10: pointer; Arg6: longint; Arg3: byte; Arg5: shortint; Arg4: shortint);
 procedure iGetLine(Arg7: pointer; Arg12: pointer; Arg10: pointer; Arg6: pointer; Arg5: pointer; Arg4: byte);
 procedure iSetModem(Arg3: longint; Arg5: word; Arg4: word);
@@ -19,10 +19,10 @@ procedure ApInt14CallDos3(Arg5: pointer; Arg4: byte);
 function iCharReady(Arg4: pointer): boolean;
 function iTransReady(Arg4: pointer): boolean;
 procedure RunApInt142(Arg4: longint);
-procedure UpdateApInt142(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApInt143(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApInt144(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApInt145(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1443(Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1444(Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1445(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1446(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 procedure SetApInt142(Arg5: pointer; Arg4: word);
 function GetApInt14(Arg4: pointer): byte;
 function GetApInt142(Arg4: pointer): byte;
@@ -32,9 +32,9 @@ procedure RunApInt148(Arg11: longint; Arg6: word; Arg3: word; Arg5: word; Arg4: 
 function GetApInt144(Arg4: longint): byte;
 procedure RunApInt149(Arg6: longint; Arg3: word; Arg5: word; Arg4: word);
 procedure ApInt14UpdateApInt1447(Arg7: word; Arg8: word; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
-procedure UpdateApInt146(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1448(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 procedure SetApInt143;
-procedure UpdateApInt147;
+procedure ApInt14UpdateApInt1449;
 implementation
 
 procedure ApInt14CallDos(Arg4: pointer);
@@ -83,22 +83,22 @@ begin
         FieldValue5 := 0;
         FieldValue6 := 0;
         FieldValue7 := 0;
-        FieldValue8 := DgroArea200;
-        FieldValue9 := DgroArea201;
+        FieldValue8 := DgroArea332;
+        FieldValue9 := DgroArea333;
         FieldValue10 := 0;
         FieldValue11 := 0;
         FieldValue12 := 0;
         FieldValue13 := 0;
-        FieldWord := EngArea46;
+        FieldWord := EngArea48;
         FieldValue14 := 0;
         FieldValue15 := 0;
         FieldValue16 := 1;
         FieldValue17 := 0;
         FieldValue18 := 0;
         FieldCount := longint(@iDonePort);
-        FieldCount2 := longint(@UpdateApPort);
+        FieldCount2 := longint(@ApPortUpdateApPort48);
         FieldCount3 := 0;
-        FieldCount4 := longint(@GetApPort7);
+        FieldCount4 := longint(@ApPortGetApPort7);
         FieldValue19 := 0;
         FieldValue20 := 0;
         FieldValue21 := 0;
@@ -151,7 +151,7 @@ begin
 end;
 
 
-procedure UpdateApInt14(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1442(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -373,25 +373,25 @@ begin
 end;
 
 
-procedure UpdateApInt142(Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1443(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApInt143(Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1444(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApInt144(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1445(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApInt145(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1446(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -402,7 +402,7 @@ procedure SetApInt142(Arg5: pointer; Arg4: word);
 begin
   PortResult := Arg4;
   with PView11(Arg5)^ do begin
-    if longint(@UpdateApPort)<>FieldCount16 then begin
+    if longint(@ApPortUpdateApPort48)<>FieldCount16 then begin
       FieldData9(FieldCount17, Arg4);
       if FieldValue42<>0 then begin
         PortResult := PortResult mod 10000;
@@ -475,7 +475,7 @@ begin
 end;
 
 
-procedure UpdateApInt146(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApInt14UpdateApInt1448(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -484,41 +484,41 @@ end;
 procedure SetApInt143;
 
 begin
-  UartArea34 := longint(@iInitPort);
-  UartArea35 := longint(@AllocateApInt14);
-  UartArea36 := longint(@iDonePort);
-  ComArea2 := longint(@iSetLine);
-  UartArea37 := longint(@iGetLine);
-  FaxCArea34 := longint(@iSetModem);
-  UartArea38 := longint(@SetApInt14);
-  UartArea39 := longint(@ApInt14UpdateApInt1429);
-  CompArea3 := longint(@ApInt14CallDos2);
-  FaxCArea35 := longint(@ApInt14CallDos3);
-  CompArea4 := longint(@iCharReady);
-  UartArea40 := longint(@iTransReady);
-  UartArea41 := longint(@RunApInt142);
-  ComArea4 := longint(@UpdateApInt142);
-  UartArea42 := longint(@UpdateApInt143);
-  UartArea43 := longint(@UpdateApInt144);
-  UartArea44 := longint(@UpdateApInt145);
-  CompArea5 := longint(@SetApInt142);
-  UartArea45 := longint(@GetApInt14);
-  UartArea46 := longint(@GetApInt142);
-  UartArea47 := longint(@RunApInt147);
-  UartArea48 := longint(@GetApInt143);
-  ComArea5 := longint(@RunApInt148);
-  UartArea49 := longint(@GetApInt144);
-  UartArea50 := longint(@RunApInt149);
-  ComArea6 := longint(@ApInt14UpdateApInt1447);
-  ComArea7 := longint(@UpdateApInt146);
-  UartArea51 := longint(@UpdateApInt14);
+  UartArea35 := longint(@iInitPort);
+  UartArea36 := longint(@AllocateApInt14);
+  UartArea37 := longint(@iDonePort);
+  ComArea3 := longint(@iSetLine);
+  UartArea38 := longint(@iGetLine);
+  ExtPArea39 := longint(@iSetModem);
+  UartArea39 := longint(@SetApInt14);
+  UartArea40 := longint(@ApInt14UpdateApInt1429);
+  CompArea4 := longint(@ApInt14CallDos2);
+  FaxCArea30 := longint(@ApInt14CallDos3);
+  CompArea5 := longint(@iCharReady);
+  UartArea41 := longint(@iTransReady);
+  UartArea42 := longint(@RunApInt142);
+  ComArea5 := longint(@ApInt14UpdateApInt1443);
+  UartArea43 := longint(@ApInt14UpdateApInt1444);
+  UartArea44 := longint(@ApInt14UpdateApInt1445);
+  UartArea45 := longint(@ApInt14UpdateApInt1446);
+  CompArea6 := longint(@SetApInt142);
+  UartArea46 := longint(@GetApInt14);
+  UartArea47 := longint(@GetApInt142);
+  UartArea48 := longint(@RunApInt147);
+  UartArea49 := longint(@GetApInt143);
+  ComArea6 := longint(@RunApInt148);
+  UartArea50 := longint(@GetApInt144);
+  UartArea51 := longint(@RunApInt149);
+  ComArea7 := longint(@ApInt14UpdateApInt1447);
+  ComArea8 := longint(@ApInt14UpdateApInt1448);
+  UartArea52 := longint(@ApInt14UpdateApInt1442);
 end;
 
 
-procedure UpdateApInt147;
+procedure ApInt14UpdateApInt1449;
 
 begin
-  UartArea52 := longint(@ApInt14CallDos3);
+  UartArea53 := longint(@ApInt14CallDos3);
 end;
 
 end.

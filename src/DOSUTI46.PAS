@@ -10,7 +10,7 @@ procedure SetMouseWindow;
 procedure SetMouseHandler;
 procedure GetMouseDrv5;
 procedure GetMouseDrv6;
-procedure UpdateMouseDrv3;
+procedure UpdateMouseDrv;
 procedure GetMouseDrv4;
 implementation
 {$L STRCASE.OBJ}
@@ -21,6 +21,6 @@ procedure SetMouseWindow; external;
 procedure SetMouseHandler; external;
 procedure GetMouseDrv5; external;
 procedure GetMouseDrv6; external;
-procedure UpdateMouseDrv3; external;
+procedure UpdateMouseDrv; external;
 procedure GetMouseDrv4; external;
 end.

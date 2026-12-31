@@ -53,10 +53,10 @@ var
   procedure PktViewUpdateBaud;
 
   begin
-    UserArea95 := chr(0);
+    UserArea76 := chr(0);
     with PView(@Temp7)^ do begin
       { Display the text with its screen attribute. }
-      WriteColourAt(1, 1, ProtArea11, RepeatChar(196, ord(ScreenCols)));
+      WriteColourAt(1, 1, ProtArea10, RepeatChar(196, ord(ScreenCols)));
       WriteAt(7, 1, 'Â');
       WriteAt(1, 2, ' From ³ '+LongStr(FieldIndex)+':'+LongStr(FieldIndex2)+'/'+LongStr(FieldIndex3)+'.'+LongStr(
     FieldWord));
@@ -68,8 +68,8 @@ var
       WriteAt(1, 4, RepeatChar(196, ord(ScreenCols)));
       WriteAt(7, 4, 'Å');
     end;
-    ColourRect(8, 2, ord(ScreenCols), 3, ord(ProtArea12));
-    WriteColourAt(1, ord(ScreenRows), ScrArea13, PadRight(            { Display the text with its screen attribute. }
+    ColourRect(8, 2, ord(ScreenCols), 3, ord(NodeArea11));
+    WriteColourAt(1, ord(ScreenRows), ScrArea17, PadRight(            { Display the text with its screen attribute. }
     ' Esc=Exit   Cur-right/left=Prev/Next  Enter=More  DEL=Toggle delete  H=Hex', ord(ScreenCols)));
   end;
 
@@ -202,15 +202,15 @@ var
 
     begin
       { Display the text with its screen attribute. }
-      WriteColourAt(ord(ScreenCols)-9, 2, ProtArea12, NumberField(Num15, 4)+'/'+LongStr(Num16));
+      WriteColourAt(ord(ScreenCols)-9, 2, NodeArea11, NumberField(Num15, 4)+'/'+LongStr(Num16));
       WriteAt(1, ord(ScreenRows), ' ');
       WriteAt(38, ord(ScreenRows), ' ');
       WriteAt(49, ord(ScreenRows), ' ');
       WriteAt(ord(ScreenCols), ord(ScreenRows), ' ');
-      WindowsUpdateWindows43(char(1), char(9), ScreenCols, char(ord(ScreenRows)-1), UserArea32, 32);
+      WindowsUpdateWindows43(char(1), char(9), ScreenCols, char(ord(ScreenRows)-1), UserArea28, 32);
       Idx := 9;
       Idx2 := 1;
-      UserArea95 := UserArea32;
+      UserArea76 := UserArea28;
       while (Num6>Total4) and (ord(ScreenRows)-1>Idx) do begin
         if Flag2 then begin
           { Extract the required part of the string. }
@@ -230,19 +230,19 @@ var
             delete(Temp19, word(Value7)-(Total4-Num6)*3, 255);        { Remove characters from the string. }
             delete(Temp21, word(Value6)-(Total4-Num6)+1, 255);
           end;
-          WriteColourAt(1, Value4, UserArea32, PadRight(Temp19, 64)+PadRight(Temp21, 16));
-          ColourRect(1, Value4, 6, Value4, ord(UserArea33));
-          ColourRect(64, Value4, 80, Value4, ord(ModeArea39));
+          WriteColourAt(1, Value4, UserArea28, PadRight(Temp19, 64)+PadRight(Temp21, 16));
+          ColourRect(1, Value4, 6, Value4, ord(SetuArea17));
+          ColourRect(64, Value4, 80, Value4, ord(ModeArea37));
           inc(Idx);
         end else begin
           if not (PItems2(Addr)^[Num26] in [#10, #13]) then begin
             if PItems2(Addr)^[Num26]=#1 then begin
-              UserArea95 := UserArea33;
+              UserArea76 := SetuArea17;
             end;
             WriteAt(Value5, Value4, PItems2(Addr)^[Num26]);
             inc(Idx2);
           end else begin
-            UserArea95 := UserArea32;
+            UserArea76 := UserArea28;
             if PItems2(Addr)^[Num26]=#10 then begin
               inc(Total4, 1);
             end else if PItems2(Addr)^[Num26]=#13 then begin
@@ -261,7 +261,7 @@ var
         end;
       end;
       if Num6<=Total4 then begin
-        WriteColourAt(1, ord(ScreenRows), ScrArea13, #25);
+        WriteColourAt(1, ord(ScreenRows), ScrArea17, #25);
         WriteAt(38, ord(ScreenRows), #25);
         WriteAt(49, ord(ScreenRows), #25);
         WriteAt(ord(ScreenCols), ord(ScreenRows), #25);
@@ -272,8 +272,8 @@ var
 
 
   begin
-    WindowsUpdateWindows43(char(1), char(5), ScreenCols, char(7), ProtArea11, 32);
-    UserArea95 := ProtArea11;
+    WindowsUpdateWindows43(char(1), char(5), ScreenCols, char(7), ProtArea10, 32);
+    UserArea76 := ProtArea10;
     with PView2(@Num7)^ do begin
       WriteAt(1, 5, ' From ³ '+FieldText);
       WriteAt(59, 5, copy(FieldData2, 1, 20));
@@ -281,7 +281,7 @@ var
       WriteAt(1, 7, ' Subj ³ '+FieldText3);
       WriteAt(1, 8, RepeatChar(196, ord(ScreenCols)));
       WriteAt(7, 8, 'Á');
-      ColourRect(8, 5, ord(ScreenCols), 7, ord(ProtArea12));
+      ColourRect(8, 5, ord(ScreenCols), 7, ord(NodeArea11));
       Num17 := Num5;
       Num18 := FieldWord4;
       Num19 := FieldWord5;
@@ -307,16 +307,16 @@ var
         end;
       end;
       { Display the text with its screen attribute. }
-      WriteColourAt(40, 5, ProtArea12, LongStr(Num17)+':'+LongStr(Num18)+'/'+LongStr(Num19)+'.'+LongStr(Num20));
+      WriteColourAt(40, 5, NodeArea11, LongStr(Num17)+':'+LongStr(Num18)+'/'+LongStr(Num19)+'.'+LongStr(Num20));
       WriteAt(40, 6, LongStr(Num21)+':'+LongStr(Num22)+'/'+LongStr(Num23)+'.'+LongStr(Num24));
     end;
     Total4 := 1;
     PktViewReadClose;
     repeat
       if PFields2(Addr2)^.f[Num15].a then begin
-        WriteColourAt(71, 8, char(ord(ScrArea13) or 128), ' DELETED ');
+        WriteColourAt(71, 8, char(ord(ScrArea17) or 128), ' DELETED ');
       end else begin
-        WriteColourAt(71, 8, ProtArea11, 'ÄÄÄÄÄÄÄÄÄ');
+        WriteColourAt(71, 8, ProtArea10, 'ÄÄÄÄÄÄÄÄÄ');
       end;
       LastKey := GetWinPick10(ScreSaveGetScreSave);                   { Check the keyboard input. }
       if (LastKey<>27) and ((LastKey<>333) and ((LastKey<>331) and ((LastKey<>327) and ((LastKey<>335) and (
@@ -353,15 +353,15 @@ begin
     if Num<>58 then begin
       TermKeysUpdateTermKeys19('Error in PKT file', 1);
     end else begin
-      OpenWindow(1, 1, ScreenCols, ScreenRows, char(0), UserArea32, 0, 0, char(0), '');
+      OpenWindow(1, 1, ScreenCols, ScreenRows, char(0), UserArea28, 0, 0, char(0), '');
       RunWindows4;
       WriteAt(1, 1, 'Building fast index :');
       FindFirst(Arg4, 32, Temp2);                                     { Start the directory search. }
       if Total<=60 then begin
         PktViewUpdateBaud;
-        WriteColourAt(2, 10, ModeArea39, 'Empty PKT file, only header, press any key');
+        WriteColourAt(2, 10, ModeArea37, 'Empty PKT file, only header, press any key');
         LastKey := ScreSaveGetScreSave;
-        UserArea95 := chr(7);
+        UserArea76 := chr(7);
         UpdateOpCrt10;
         RunWindows3;
       end;
@@ -426,7 +426,7 @@ begin
           LastKey := 0;                                               { Check the keyboard input. }
         end;
       until LastKey=27;
-      UserArea95 := chr(7);
+      UserArea76 := chr(7);
       UpdateOpCrt10;
       Num2 := 0;
       for Num := 1 to Num16 do begin
@@ -466,10 +466,12 @@ begin
         {$I+}writeln(StdOutput, #13'Done    '); {$I-}
         WaitTicks(100);
       end;
+      if ioresult=0 then begin
+      end;
       freemem(Addr2, 10005);
-      freemem(Addr, 65000);
+      freemem(Addr, 65000);                                           { Return the work area to the heap. }
       CloseWindow;
-      LastKey := 0;                                                   { Check the keyboard input. }
+      LastKey := 0;
     end;
   end;
 end;

@@ -15,7 +15,7 @@ type
   TByteArray203 = array[0..202] of byte;
   TByteArray204 = array[0..203] of byte;
 var IsdnArea: word;
-var DgroArea116: word;
+var DgroArea155: word;
 var DigiArea6: pointer;
 var IsdnArea2: word;
 procedure Intr(Arg: byte; var Arg2);

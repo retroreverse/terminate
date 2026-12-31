@@ -32,12 +32,12 @@ procedure RunFaxPrint10(Arg2: string);
 function GetFaxPrintPage: string;
 procedure SetFaxPrint6(var Arg5; Arg3: word; Arg2: char);
 procedure FaxPrintClearBuffer;
-procedure UpdateFaxPrint;
+procedure FaxPrintUpdateFaxPrint34;
 procedure RunFaxPrint12;
 function FaxPrintSetStatus5(Arg8: word; Arg7: word; Arg6: longint; Arg5: word; Arg2: TByteArray16): byte;
 procedure SetFaxPrint7(var Arg5; Arg3: word; Arg2: char);
 procedure ProcessFaxPrint;
-procedure UpdateFaxPrint2;
+procedure FaxPrintUpdateFaxPrint35;
 procedure RunFaxPrint14;
 function FaxPrintSetStatus6(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 procedure RunFaxPrint15(var Arg7; Arg4: word; var Arg5; var Arg2);
@@ -47,12 +47,12 @@ procedure ProcessFaxPrint2(var Arg3; Arg2: word);
 procedure RunFaxPrint18(Arg2: string);
 function GetFaxPrintPage2: string;
 procedure FaxPrintClearBuffer2;
-procedure UpdateFaxPrint3;
+procedure FaxPrintUpdateFaxPrint36;
 procedure RunFaxPrint20;
 function FaxPrintSetStatus7(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 procedure FaxPrintClearBuffer3;
-procedure UpdateFaxPrint4;
-procedure UpdateFaxPrint5;
+procedure FaxPrintUpdateFaxPrint37;
+procedure FaxPrintUpdateFaxPrint38;
 function FaxPrintSetStatus8(Arg8: word; Arg7: word; Arg6: pointer; Arg5: word; Arg2: TByteArray16): byte;
 procedure FaxPrintSetStatus9(Arg7: pointer; Arg4: byte; Arg5: TStr79; Arg2: TStr79);
 implementation
@@ -306,14 +306,14 @@ procedure RunFaxPrint5(var Arg7; Arg4: word; var Arg5; var Arg2); assembler;
 procedure FaxPrintSetStatus(var Arg2);
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if not GetSmalHel3(pointer(Arg2), 332) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     RunFaxPrint(PByte(pointer(Arg2))^, 332);
     with PView(pointer(Arg2))^ do begin
       FieldData := 'PRN';
-      FieldWord := DgroArea24;
+      FieldWord := DgroArea52;
       if GetSmalHel3(FieldPtr, 2048) then begin
         RunFaxPrint(PByte(FieldPtr)^, 2048);
         if not GetSmalHel3(FieldPtr2, 9216) then begin
@@ -330,7 +330,7 @@ begin
         end;
       end;
     end;
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
     with PView2(pointer(Arg2))^ do begin
       UpdateSmalHel3(FieldPtr4, 2048);
       UpdateSmalHel3(FieldPtr5, 9216);
@@ -412,14 +412,14 @@ var
   Num: TByteArray1;
 
 begin
-  with PView6(FaxPArea3)^ do begin
+  with PView6(FaxPArea13)^ do begin
     if FieldPtr7<>nil then begin
       FaxPrintSetStatus2 := lo(FieldData2(Arg2));
     end else begin
       FaxPrintSetStatus2 := 0;
     end;
   end;
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
 end;
 
 
@@ -429,14 +429,14 @@ var
   ArgView: longint absolute Arg2;
 
 begin
-  with PView7(FaxPArea3)^ do begin
+  with PView7(FaxPArea13)^ do begin
     if FieldPtr8<>nil then begin
       FaxPrintSetStatus3 := lo(FieldData3(ArgView));
     end else begin
       FaxPrintSetStatus3 := 0;
     end;
   end;
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
 end;
 
 
@@ -446,14 +446,14 @@ var
   ArgView: longint absolute Arg2;
 
 begin
-  with PView8(FaxPArea3)^ do begin
+  with PView8(FaxPArea13)^ do begin
     if FieldPtr9<>nil then begin
       FaxPrintSetStatus4 := lo(FieldData4(ArgView));
     end else begin
       FaxPrintSetStatus4 := 0;
     end;
   end;
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
 end;
 
 
@@ -504,10 +504,10 @@ end;
 procedure FaxPrintAssignFile;
 
 begin
-  with PView9(FaxPArea3)^ do begin
+  with PView9(FaxPArea13)^ do begin
     assign(FieldData5, FieldText);                                    { Associate the file with its DOS name. }
     rewrite(FieldData5, 1);
-    UpdateApMisc(ioresult);
+    ApMiscUpdateApMisc(ioresult);
     if PortStatus<>0 then begin
       exit;
     end;
@@ -523,15 +523,15 @@ begin
   if PortStatus<>0 then begin
     exit;
   end;
-  with PView10(FaxPArea3)^ do begin
+  with PView10(FaxPArea13)^ do begin
     blockwrite(FieldData6, PByte(FieldPtr10)^, FieldWord5);           { Write the buffered data. }
-    UpdateApMisc(ioresult);
+    ApMiscUpdateApMisc(ioresult);
     if PortStatus<>0 then begin
       exit;
     end;
     FieldWord5 := 0;
     if FaxPrintSetStatus2(FieldWord5)<>0 then begin
-      UpdateApMisc(2926);
+      ApMiscUpdateApMisc(2926);
     end;
   end;
 end;
@@ -540,7 +540,7 @@ end;
 procedure FaxPrintCloseFile;
 
 begin
-  with PView11(FaxPArea3)^ do begin
+  with PView11(FaxPArea13)^ do begin
     if FieldWord6>0 then begin
       FaxPrintWriteFaxPrint;
     end;
@@ -557,7 +557,7 @@ var
   Num2: word;
 
 begin
-  with PView12(FaxPArea3)^ do begin
+  with PView12(FaxPArea13)^ do begin
     Num2 := 0;
     repeat
       if Arg2>2048 then begin
@@ -596,7 +596,7 @@ var
   Temp6: TStr100;
 
 begin
-  with PView13(FaxPArea3)^ do begin
+  with PView13(FaxPArea13)^ do begin
     Temp6 := 'Filename: '+UpdateApmiApmo4(ApmiApmoGetApmiApmo6(FieldText2))+' Printed: '+GetApFax4+'  '+GetApFax3+
     '                     Page '+FaxPrintFormatNumber(FieldWord8);
   end;
@@ -628,13 +628,13 @@ end;
 procedure FaxPrintClearBuffer;
 
 begin
-  with PView14(FaxPArea3)^ do begin
+  with PView14(FaxPArea13)^ do begin
     if FieldValue5<7 then begin
       SetFaxPrint6(PByte(FieldPtr11)^, 1920, char(24));
     end;
     RunFaxPrint10(EpsonReset);
     inc(FieldWord9);
-    if GetFaxPrint(FaxPArea3, 2) then begin
+    if GetFaxPrint(FaxPArea13, 2) then begin
       RunFaxPrint10(GetFaxPrintPage);
       RunFaxPrint10(#13#10);
       fillchar(PByte(FieldPtr11)^, 1920, 128);                        { Initialise the work area. }
@@ -647,7 +647,7 @@ begin
 end;
 
 
-procedure UpdateFaxPrint;
+procedure FaxPrintUpdateFaxPrint34;
 
 begin
   FaxPrintAssignFile;
@@ -658,7 +658,7 @@ end;
 procedure RunFaxPrint12;
 
 begin
-  with PView15(FaxPArea3)^ do begin
+  with PView15(FaxPArea13)^ do begin
     if FieldValue7<7 then begin
       SetFaxPrint6(PByte(FieldPtr12)^, 1920, char(24));
     end;
@@ -674,7 +674,7 @@ var
   ArgView: TFields7 absolute Arg2;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if Arg5=0 then begin
     FaxPrintSetStatus5 := 0;
   end else begin
@@ -683,7 +683,7 @@ begin
     end;
     asm
       push ds
-      les di,dword ptr FaxPArea3
+      les di,dword ptr FaxPArea13
       mov ch,byte ptr es:[di+$14A]
       les di,dword ptr es:[di+$130]
       lds si,dword ptr Arg6
@@ -713,8 +713,8 @@ begin
       jb @Branch8
       pop ds
     end;
-    with PView16(FaxPArea3)^ do begin
-      Flag := GetFaxPrint(FaxPArea3, 1);
+    with PView16(FaxPArea13)^ do begin
+      Flag := GetFaxPrint(FaxPArea13, 1);
       if FaxModeBitsView[shortint(ArgView.f and 1<>0)][shortint(Flag)]<=FieldValue8 then begin
         FieldValue8 := 0;
         if FieldValue9=0 then begin
@@ -770,13 +770,13 @@ var
   Num: word;
 
 begin
-  with PView17(FaxPArea3)^ do begin
+  with PView17(FaxPArea13)^ do begin
     if FieldValue10<23 then begin
       SetFaxPrint7(PByte(FieldPtr14)^, 9216, char(24));
     end;
     RunFaxPrint10(EpsonReset);
     inc(FieldWord12);
-    if GetFaxPrint(FaxPArea3, 2) then begin
+    if GetFaxPrint(FaxPArea13, 2) then begin
       RunFaxPrint10(GetFaxPrintPage);
       RunFaxPrint10(#13#10);
       RunFaxPrint(PByte(FieldPtr14)^, 9216);
@@ -792,7 +792,7 @@ begin
 end;
 
 
-procedure UpdateFaxPrint2;
+procedure FaxPrintUpdateFaxPrint35;
 
 begin
   FaxPrintAssignFile;
@@ -803,7 +803,7 @@ end;
 procedure RunFaxPrint14;
 
 begin
-  with PView18(FaxPArea3)^ do begin
+  with PView18(FaxPArea13)^ do begin
     if FieldValue11<23 then begin
       SetFaxPrint7(PByte(FieldPtr15)^, 9216, char(24));
     end;
@@ -823,20 +823,20 @@ var
   ArgView: TFields7 absolute Arg2;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if Arg5=0 then begin
     FaxPrintSetStatus6 := 0;
   end else begin
-    Flag2 := GetFaxPrint(FaxPArea3, 1);
+    Flag2 := GetFaxPrint(FaxPArea13, 1);
     Num6 := ArgView.f and 1<>0;
-    inc(PFields9(FaxPArea3)^.f);
+    inc(PFields9(FaxPArea13)^.f);
     if Flag2 and (Arg5>=3) then begin
-      RunFaxPrint5(PByte(Arg6)^, Arg5, PByte(PFields10(FaxPArea3)^.f)^, Num3);
+      RunFaxPrint5(PByte(Arg6)^, Arg5, PByte(PFields10(FaxPArea13)^.f)^, Num3);
     end else begin
-      RunFaxPrint2(PByte(Arg6)^, PByte(PFields10(FaxPArea3)^.f)^, Arg5);
+      RunFaxPrint2(PByte(Arg6)^, PByte(PFields10(FaxPArea13)^.f)^, Arg5);
       Num3 := Arg5;
     end;
-    if Flag2 and (not Num6 and odd(PFields11(FaxPArea3)^.f)) then begin
+    if Flag2 and (not Num6 and odd(PFields11(FaxPArea13)^.f)) then begin
       Num4 := 2;
     end else begin
       Num4 := 1;
@@ -847,7 +847,7 @@ begin
     for Num5 := 1 to Num4 do begin
       asm
         push ds
-        les di,dword ptr FaxPArea3
+        les di,dword ptr FaxPArea13
         mov ch,byte ptr es:[di+$14A]
         lds si,dword ptr es:[di+$144]
         les di,dword ptr es:[di+$130]
@@ -886,7 +886,7 @@ begin
         jb @Branch12
         pop ds
       end;
-      with PView19(FaxPArea3)^ do begin
+      with PView19(FaxPArea13)^ do begin
         if Num6 and (FieldWord15 and 3=0) then begin
           continue;
         end;
@@ -902,7 +902,7 @@ begin
         end;
       end;
     end;
-    with PView20(FaxPArea3)^ do begin
+    with PView20(FaxPArea13)^ do begin
       inc(FieldWord16);
       if FaxPrintSetStatus3(FieldWord16, Arg5)<>0 then begin
         FaxPrintSetStatus6 := 1;
@@ -1173,13 +1173,13 @@ var
   Value: byte absolute Num4;
 
 begin
-  with PView21(FaxPArea3)^ do begin
+  with PView21(FaxPArea13)^ do begin
     if FieldWord17>0 then begin
-      if GetFaxPrint(FaxPArea3, 8) and (FieldWord17>FieldWord18) then begin
+      if GetFaxPrint(FaxPArea13, 8) and (FieldWord17>FieldWord18) then begin
         dec(FieldWord19, FieldWord17-FieldWord18);
         FieldWord17 := FieldWord18;
       end;
-      if GetFaxPrint(FaxPArea3, 4) then begin
+      if GetFaxPrint(FaxPArea13, 4) then begin
         Num4 := PclMove+FaxPrintFormatNumber(FieldWord17)+PclRows;
         PollFaxPrint(Temp20.f, Value);
       end else begin
@@ -1211,11 +1211,11 @@ var
   Temp6: TStr100;
 
 begin
-  with PView22(FaxPArea3)^ do begin
+  with PView22(FaxPArea13)^ do begin
     Temp6 := 'Filename: '+UpdateApmiApmo4(ApmiApmoGetApmiApmo6(FieldText3))+' Printed: '+GetApFax4+'  '+GetApFax3+
     '                     Page '+FaxPrintFormatNumber(FieldWord20);
   end;
-  if not GetFaxPrint(FaxPArea3, 4) then begin
+  if not GetFaxPrint(FaxPArea13, 4) then begin
     Temp6 := #13#10+Temp6;
   end;
   GetFaxPrintPage2 := Temp6;
@@ -1225,24 +1225,24 @@ end;
 procedure FaxPrintClearBuffer2;
 
 begin
-  with PView23(FaxPArea3)^ do begin
+  with PView23(FaxPArea13)^ do begin
     FieldWord21 := 0;
     RunFaxPrint18(PclReset);
     RunFaxPrint18(PclMargin+PclLowRes);
     inc(FieldWord22);
-    if GetFaxPrint(FaxPArea3, 2) then begin
+    if GetFaxPrint(FaxPArea13, 2) then begin
       RunFaxPrint18(GetFaxPrintPage2);
       RunFaxPrint18(PclRasterOn);
       inc(FieldWord21, 7);
     end else begin
       RunFaxPrint18(PclRasterOn);
     end;
-    if GetFaxPrint(FaxPArea3, 4) then begin
+    if GetFaxPrint(FaxPArea13, 4) then begin
       RunFaxPrint18(PclRunLength);
-      if GetFaxPrint(FaxPArea3, 2) then begin
+      if GetFaxPrint(FaxPArea13, 2) then begin
         RunFaxPrint18(PclShortLine);
       end;
-    end else if GetFaxPrint(FaxPArea3, 2) then begin
+    end else if GetFaxPrint(FaxPArea13, 2) then begin
       fillchar(PByte(FieldPtr17)^, 150, 255);                         { Initialise the work area. }
       RunFaxPrint18(#27'*b150W');
       ProcessFaxPrint2(PByte(FieldPtr17)^, 150);
@@ -1253,7 +1253,7 @@ begin
 end;
 
 
-procedure UpdateFaxPrint3;
+procedure FaxPrintUpdateFaxPrint36;
 
 begin
   FaxPrintAssignFile;
@@ -1279,13 +1279,13 @@ var
   ArgView: TFields7 absolute Arg2;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   FaxPrintSetStatus7 := 0;
   while Arg5<3 do begin
     PByteArray2(Arg6)^[Arg5] := 0;
     inc(Arg5);
   end;
-  with PView24(FaxPArea3)^ do begin
+  with PView24(FaxPArea13)^ do begin
     if FieldWord25-30<=FieldWord26 then begin
       Total := longint(FieldWord26)-FieldWord27;
       if (FieldWord25<=Total) and (RunFaxPrint3(PByte(Arg6)^, Arg5)>0) then begin
@@ -1309,12 +1309,12 @@ begin
       inc(FieldWord27, Num4+1);
       inc(FieldWord26, Num4+1);
     end else begin
-      if GetFaxPrint(FaxPArea3, 1) then begin
+      if GetFaxPrint(FaxPArea13, 1) then begin
         RunFaxPrint17(PByte(Arg6)^, Arg5, PByte(FieldPtr18)^, Num3);
       end else begin
         RunFaxPrint16(PByte(Arg6)^, Arg5, PByte(FieldPtr18)^, Num3);
       end;
-      if GetFaxPrint(FaxPArea3, 4) then begin
+      if GetFaxPrint(FaxPArea13, 4) then begin
         RunFaxPrint15(PByte(FieldPtr18)^, Num3, PByte(FieldPtr19)^, Num5);
       end else begin
         RunFaxPrint2(PByte(FieldPtr18)^, PByte(FieldPtr19)^, Num3);
@@ -1326,7 +1326,7 @@ begin
       ProcessFaxPrint2(PByte(FieldPtr19)^, Num5);
       inc(FieldWord26);
       if Num4>0 then begin
-        if GetFaxPrint(FaxPArea3, 4) then begin
+        if GetFaxPrint(FaxPArea13, 4) then begin
           RunFaxPrint18(PclDelta);
           RunFaxPrint18(PclSkip);
         end else begin
@@ -1335,7 +1335,7 @@ begin
           ProcessFaxPrint2(PByte(FieldPtr19)^, Num5);
         end;
         inc(FieldWord26);
-        if GetFaxPrint(FaxPArea3, 4) then begin
+        if GetFaxPrint(FaxPArea13, 4) then begin
           RunFaxPrint18(PclRunLength);
         end;
       end;
@@ -1353,24 +1353,24 @@ end;
 procedure FaxPrintClearBuffer3;
 
 begin
-  with PView25(FaxPArea3)^ do begin
+  with PView25(FaxPArea13)^ do begin
     FieldWord31 := 0;
     RunFaxPrint18(PclReset);
     RunFaxPrint18(PclMargin+PclHighRes);
     inc(FieldWord32);
-    if GetFaxPrint(FaxPArea3, 2) then begin
+    if GetFaxPrint(FaxPArea13, 2) then begin
       RunFaxPrint18(GetFaxPrintPage2);
       RunFaxPrint18(PclRasterOn);
       inc(FieldWord31, 14);
     end else begin
       RunFaxPrint18(PclRasterOn);
     end;
-    if GetFaxPrint(FaxPArea3, 4) then begin
+    if GetFaxPrint(FaxPArea13, 4) then begin
       RunFaxPrint18(PclRunLength);
-      if GetFaxPrint(FaxPArea3, 2) then begin
+      if GetFaxPrint(FaxPArea13, 2) then begin
         RunFaxPrint18(PclWideLine);
       end;
-    end else if GetFaxPrint(FaxPArea3, 2) then begin
+    end else if GetFaxPrint(FaxPArea13, 2) then begin
       fillchar(PByte(FieldPtr20)^, 300, 255);                         { Initialise the work area. }
       RunFaxPrint18(#27'*b300W');
       ProcessFaxPrint2(PByte(FieldPtr20)^, 300);
@@ -1382,7 +1382,7 @@ begin
 end;
 
 
-procedure UpdateFaxPrint4;
+procedure FaxPrintUpdateFaxPrint37;
 
 begin
   FaxPrintAssignFile;
@@ -1390,7 +1390,7 @@ begin
 end;
 
 
-procedure UpdateFaxPrint5;
+procedure FaxPrintUpdateFaxPrint38;
 
 begin
   RunFaxPrint20;
@@ -1408,13 +1408,13 @@ var
   ArgView: TFields7 absolute Arg2;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   FaxPrintSetStatus8 := 0;
   while Arg5<3 do begin
     PByteArray2(Arg6)^[Arg5] := 0;
     inc(Arg5);
   end;
-  with PView26(FaxPArea3)^ do begin
+  with PView26(FaxPArea13)^ do begin
     if FieldWord35-60<=FieldWord36 then begin
       Total2 := longint(FieldWord36)-FieldWord37;
       if (FieldWord35<=Total2) and (RunFaxPrint3(PByte(Arg6)^, Arg5)>0) then begin
@@ -1439,13 +1439,13 @@ begin
       inc(FieldWord37, Num5+1);
       inc(FieldWord36, Num5+1);
     end else begin
-      if GetFaxPrint(FaxPArea3, 1) then begin
+      if GetFaxPrint(FaxPArea13, 1) then begin
         RunFaxPrint5(PByte(Arg6)^, Arg5, PByte(FieldPtr21)^, Num3);
       end else begin
         RunFaxPrint2(PByte(Arg6)^, PByte(FieldPtr21)^, Arg5);
         Num3 := Arg5;
       end;
-      if GetFaxPrint(FaxPArea3, 4) then begin
+      if GetFaxPrint(FaxPArea13, 4) then begin
         RunFaxPrint15(PByte(FieldPtr21)^, Num3, PByte(FieldPtr22)^, Num6);
       end else begin
         RunFaxPrint2(PByte(FieldPtr21)^, PByte(FieldPtr22)^, Num3);
@@ -1457,7 +1457,7 @@ begin
       ProcessFaxPrint2(PByte(FieldPtr22)^, Num6);
       inc(FieldWord36);
       if Num5>0 then begin
-        if GetFaxPrint(FaxPArea3, 4) then begin
+        if GetFaxPrint(FaxPArea13, 4) then begin
           RunFaxPrint18(PclDelta);
           for Num4 := 1 to Num5 do begin
             RunFaxPrint18(PclSkip);
@@ -1471,7 +1471,7 @@ begin
             inc(FieldWord36);
           end;
         end;
-        if GetFaxPrint(FaxPArea3, 4) then begin
+        if GetFaxPrint(FaxPArea13, 4) then begin
           RunFaxPrint18(PclRunLength);
         end;
       end;
@@ -1494,78 +1494,78 @@ var
   Temp24: TByteArray32;
 
 begin
-  FaxPArea3 := Arg7;
-  ApFaxSetStatus12(FaxPArea4);
+  FaxPArea13 := Arg7;
+  ApFaxSetStatus12(FaxPArea14);
   if PortStatus=0 then begin
-    FaxPArea5 := Arg4;
-    with PView27(FaxPArea3)^ do begin
+    FaxPArea15 := Arg4;
+    with PView27(FaxPArea13)^ do begin
       FieldData8 := Arg5;
       FieldData9 := Arg2;
       FieldWord41 := 0;
-      case FaxPArea5 of
+      case FaxPArea15 of
         0, 1: begin
           FieldWord42 := 65535;
         end;
         2: begin
           FieldWord42 := 1567;
-          if not GetFaxPrint(FaxPArea3, 4) then begin
+          if not GetFaxPrint(FaxPArea13, 4) then begin
             dec(FieldWord42, 50);
           end;
           FieldWord43 := FaxPArea2 shr 1;
         end;
         3: begin
           FieldWord42 := 3135;
-          if not GetFaxPrint(FaxPArea3, 4) then begin
+          if not GetFaxPrint(FaxPArea13, 4) then begin
             dec(FieldWord42, 100);
           end;
           FieldWord43 := FaxPArea2;
         end;
       end;
     end;
-    ApFaxReadBlock13(pointer(FaxPArea4), Arg2, Temp24);
+    ApFaxReadBlock13(pointer(FaxPArea14), Arg2, Temp24);
     if PortStatus=0 then begin
-      case FaxPArea5 of
+      case FaxPArea15 of
         0: begin
-          SetApFax13(pointer(FaxPArea4), @FaxPrintSetStatus5);
+          SetApFax13(pointer(FaxPArea14), @FaxPrintSetStatus5);
         end;
         1: begin
-          SetApFax13(pointer(FaxPArea4), @FaxPrintSetStatus6);
+          SetApFax13(pointer(FaxPArea14), @FaxPrintSetStatus6);
         end;
         2: begin
-          SetApFax13(pointer(FaxPArea4), @FaxPrintSetStatus7);
+          SetApFax13(pointer(FaxPArea14), @FaxPrintSetStatus7);
         end;
         3: begin
-          SetApFax13(pointer(FaxPArea4), @FaxPrintSetStatus8);
+          SetApFax13(pointer(FaxPArea14), @FaxPrintSetStatus8);
         end;
       end;
       Num7 := 1;
-      PFields12(FaxPArea3)^.f := Num8;
+      PFields12(FaxPArea13)^.f := Num8;
       repeat
-        case FaxPArea5 of
+        case FaxPArea15 of
           0: begin
-            UpdateFaxPrint;
+            FaxPrintUpdateFaxPrint34;
           end;
           1: begin
-            UpdateFaxPrint2;
+            FaxPrintUpdateFaxPrint35;
           end;
           2: begin
-            UpdateFaxPrint3;
+            FaxPrintUpdateFaxPrint36;
           end;
           3: begin
-            UpdateFaxPrint4;
+            FaxPrintUpdateFaxPrint37;
           end;
         end;
         if PortStatus=0 then begin
-          with PView28(FaxPArea3)^ do begin
+          with PView28(FaxPArea13)^ do begin
             if FaxPrintSetStatus4(FieldWord44, FieldWord45)<>0 then begin
-              UpdateApMisc(2926);
+              ApMiscUpdateApMisc(2926);
             end;
           end;
           if PortStatus=0 then begin
-            RunApFax12(pointer(FaxPArea4), Arg2, Num7);
+            RunApFax12(pointer(FaxPArea14), Arg2, Num7);
           end;
           inc(Num7);
-          case FaxPArea5 of
+          case FaxPArea15 of
             0: begin
               RunFaxPrint12;
             end;
@@ -1576,13 +1576,13 @@ begin
               RunFaxPrint20;
             end;
             3: begin
-              UpdateFaxPrint5;
+              FaxPrintUpdateFaxPrint38;
             end;
           end;
         end;
-      until (Num7>PFields12(FaxPArea3)^.f) or (PortStatus<>0);
+      until (Num7>PFields12(FaxPArea13)^.f) or (PortStatus<>0);
     end;
-    FreeApFax9(FaxPArea4);
+    FreeApFax9(FaxPArea14);
   end;
 end;
 

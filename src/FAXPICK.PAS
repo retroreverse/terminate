@@ -5,7 +5,7 @@ interface
 uses Imports;
 procedure UpdateFaxPick(Arg5: word; Arg2: word; Arg: pointer);
 function GetFaxPick: byte;
-procedure FaxPickUpdateFaxPick;
+procedure FaxPickUpdateFaxPick(var Arg);
 procedure WriteReceive(Arg3: byte; Arg: byte);
 function GetMemory(Arg: byte): boolean;
 procedure FaxPickUpdateFaxPick2(Arg: byte);
@@ -29,7 +29,7 @@ begin
 end;
 
 
-procedure FaxPickUpdateFaxPick;
+procedure FaxPickUpdateFaxPick(var Arg);
 var
   Temp: TByteArray770;
   Value: byte;
@@ -42,33 +42,39 @@ begin
   SetApCom6(EngArea8, @GetFaxPick);
   SetApCom3(EngArea8, @UpdateFaxPick);
   FaxRecvUpdateFaxRecv16;
-  SetFaxClass12(FaxRArea6, 1);
-  GetFaxClass(FaxRArea6, FaxVArea3);
-  FaxClassUpdateFaxClass60(FaxRArea6);
+  SetFaxClass12(FaxRArea7, 1);
+  GetFaxClass(FaxRArea7, FaxVArea3);
+  FaxClassUpdateFaxClass60(FaxRArea7);
   FaxRArea := 1;
-  FaxClassSetStatus12(FaxRArea6);
+  FaxClassSetStatus12(FaxRArea7);
   Value2 := 0;
   StartClock(8);                                                      { Mark the start of the interval. }
-  if ModeArea6>19200 then begin
+  if (HostArea103<>0) and (ModeArea6>19200) then begin
+    WaitTicks(20);
     ChangeBaud(EngArea8, 19200);
   end;
   repeat
-    Value := RunFaxClass12(FaxRArea6);
+    Value := RunFaxClass12(FaxRArea7);
     if Value2=0 then begin
-      Temp3 := GetFaxData4(FaxRArea6);
+      Temp3 := GetFaxData4(FaxRArea7);
     end;
-  until (Value=3) or (FaxPArea6>0) and (word(FaxPArea6)<ElapsedSecs(8));
-  if ModeArea6>19200 then begin
+    if GetScreSave then begin
+      LastKey := ScreSaveGetScreSave;                                 { Check the keyboard input. }
+    end;
+  until (Value=3) or ((LastKey=27) or (FaxRArea23>0) and (word(FaxRArea23)<ElapsedSecs(8)));
+  if (HostArea103<>0) and (ModeArea6>19200) then begin
+    WaitTicks(20);
     ChangeBaud(EngArea8, ModeArea6);
   end;
   CloseWindow;
-  if (Value=3) and ((PortResult=0) and ((Value2<>0) and FaxRArea32)) then begin
-    FaxRecvReadBlockPrint(FaxRArea24+ApmiApmoGetApmiApmo6(Temp3), 0, 1);
+  if (Value=3) and ((PortResult=0) and ((Value2<>0) and FaxRArea34)) then begin
+    FaxRecvReadBlockPrint(FaxRArea26+ApmiApmoGetApmiApmo6(Temp3), 0, 1);
   end;
   if (PortStatus<>0) and (PortStatus<>2926) then begin
     TermKeysUpdateTransfer(3);
     TermKeysUpdateTermKeys20(RunApMisc(PortStatus), 30, 1);
   end;
+  TStr20(Arg) := GetFaxClass3(FaxRArea7);
 end;
 
 
@@ -76,33 +82,46 @@ procedure WriteReceive(Arg3: byte; Arg: byte);
 
 begin
   if Arg3<>0 then begin
-    FaxRArea20 := GetFaxClass(FaxRArea6, FaxVArea3);
-    SetFaxClass11(FaxRArea6, 1);
-    FidoArea9 := true;
-    if FaxRArea20 in [2..3] then begin
-      FidoArea9 := FaxClassSetStatus4(FaxRArea6, 'AT+FAA=1');
-      if not FidoArea9 then begin
-        FidoArea9 := FaxClassSetStatus4(FaxRArea6, 'AT+FAE=1');
-      end;
+    FaxRArea21 := GetFaxClass(FaxRArea7, FaxVArea3);
+    SetFaxClass11(FaxRArea7, 1);
+    FidoArea18 := true;
+    if FaxRArea21 in [2..3] then begin
       FlushInBuffer(longint(EngArea8));
       WaitTicks(25);
-      TermEngWriteWrite10(UserArea46, 0);
+      TermEngWriteWrite10(HostArea38, 0);
       WaitTicks(25);
       FlushInBuffer(longint(EngArea8));
-      if not FidoArea9 and (Arg<>0) then begin
-        writeln(StdOutput, 'Cannot use adaptive answer');             { Finish the output line. }
-        writeln(StdOutput, 'Press F1 for information');
-        SetHelpTopic('HOSTSETT.HLP', '^hFax Receive^n');
-      end else if GetFaxClass6(FaxRArea6) then begin
-        FidoArea9 := FaxClassSetStatus4(FaxRArea6, 'AT+FAA=1');
-        if not FidoArea9 then begin
-          FidoArea9 := FaxClassSetStatus4(FaxRArea6, 'AT+FAE=1');
+      if not FidoArea18 and (Arg<>0) then begin
+        HostMessWriteWrite(#13);
+        HostMessWriteWrite('Cannot use adaptive answer');
+        HostMessWriteWrite(#13);
+        HostMessWriteWrite('Press F1 for information');
+        HostMessWriteWrite(#13);
+        SetHelpTopic('HOSTSETT.HLP', '^hFax Receive^n');              { Select help for this screen. }
+      end else begin
+        WaitTicks(25);
+        FlushInBuffer(longint(EngArea8));
+        if GetFaxClass6(FaxRArea7) then begin
+          FidoArea18 := FaxClassSetStatus4(FaxRArea7, 'AT+FAA=1');
+          if not FidoArea18 then begin
+            FidoArea18 := FaxClassSetStatus4(FaxRArea7, 'AT+FAE=1');
+          end;
+        end else if (Arg<>0) and not GetScreSave then begin
+          WaitTicks(50);
+          FlushInBuffer(longint(EngArea8));
         end;
-      end else if Arg<>0 then begin
-        writeln(StdOutput, 'Fax init error');
+        if HostArea102<>0 then begin
+          FlushInBuffer(longint(EngArea8));
+          WaitTicks(25);
+          TermEngWriteWrite10(HostArea102Text, 0);
+          WaitTicks(25);
+          FlushInBuffer(longint(EngArea8));
+        end;
       end;
     end else if Arg<>0 then begin
+      HostMessWriteWrite(#13);
       writeln(StdOutput, 'Not a faxmodem');                           { Finish the output line. }
+      HostMessWriteWrite(#13);
     end;
   end;
 end;
@@ -115,11 +134,11 @@ begin
     if FaxVArea3=0 then begin
       OpenInit;
     end;
-    FaxClassSetStatus9(FaxRArea6, FaxRArea21, longint(EngArea8));
+    FaxClassSetStatus9(FaxRArea7, FaxRArea22, longint(EngArea8));
     GetMemory := true;
-    if FaxRArea6=nil then begin
+    if FaxRArea7=nil then begin
       GetMemory := false;
-      HostArea30 := 0;
+      HostArea37 := 0;
       TermKeysUpdateTermKeys19('Need more memory', 1);
     end else begin
       SetApCom6(EngArea8, @GetFaxPick);
@@ -134,7 +153,7 @@ procedure FaxPickUpdateFaxPick2(Arg: byte);
 
 begin
   if Arg<>0 then begin
-    FreeFaxClass3(FaxRArea6);
+    FreeFaxClass3(FaxRArea7);
   end;
 end;
 

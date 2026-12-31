@@ -10,7 +10,7 @@ procedure DialerReadDateFile(Arg12: string; Arg11: byte);
 procedure UpperDialer2(Arg11: word);
 procedure SetDialer(Arg12: char; Arg11: byte);
 procedure ConfirmDialerSystem(Arg11: word);
-procedure TimeDialer(Arg11: word);
+procedure TimeDialer(Arg11: longint);
 procedure DialerUpdateDialer5(Arg11: word);
 procedure ShowDialerCall(Arg11: word);
 procedure DialerFindFileNumber(Arg11: byte);
@@ -59,19 +59,19 @@ end;
 procedure DialerUpdateDialer4;
 
 begin
-  KeysArea26 := 0;
+  KeysArea24 := 0;
   DialArea8 := 0;
   EngArea20 := 0;
-  DgroArea178 := 0;
-  DialArea9 := HostArea38;
+  DgroArea306 := 0;
+  DialArea9 := UserArea56;
   DialArea16 := PbSeArea376;
-  DialArea11 := HostArea39;
-  DialArea14 := DialArea49;
-  DialArea10 := HostArea40;
-  DialArea12 := HostArea41;
-  DialArea13 := HostArea42;
+  DialArea11 := UserArea57;
+  DialArea14 := DialArea46;
+  DialArea10 := UserArea58;
+  DialArea12 := UserArea59;
+  DialArea13 := UserArea60;
   DialArea15 := PbSeArea377;
-  DialArea17 := HostArea43;
+  DialArea17 := UserArea61;
 end;
 
 
@@ -91,18 +91,18 @@ begin
     Value2 := 0;
   end;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(Value2+17), ProtArea11, ProtArea12, 1, 1, ProtArea12,
+  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(Value2+17), ProtArea10, NodeArea11, 1, 1, NodeArea11,
   ' Cost control ');
   RunWindows4;
-  UserArea95 := ProtArea11;
-  ProcessWindows(18, 1, 18, Value2+12, ord(UserArea12));
+  UserArea76 := ProtArea10;
+  ProcessWindows(18, 1, 18, Value2+12, ord(DialArea4));
   WriteAt(18, Value2+13, 'С');
   WriteAt(18, 0, 'Т');
   if Arg11>0 then begin
     WriteAt(65, Value2+13, 'Д P Pause У');
-    ColourRect(66, Value2+13, 74, 13, ord(ProtArea12));
+    ColourRect(66, Value2+13, 74, 13, ord(NodeArea11));
   end;
-  UserArea95 := ProtArea12;
+  UserArea76 := NodeArea11;
   WriteAt(2, 1, 'Costfile');
   WriteAt(2, 2, 'Location');
   WriteAt(2, 3, 'Start cost');
@@ -117,8 +117,8 @@ begin
   if Value2=1 then begin
     WriteAt(2, 13, 'CAPI units');
   end;
-  WriteAt(20, 1, StrUtilGetStrUtil50(SetuArea96+CnstArea67View[DialArea22], 50));
-  WriteAt(20, 2, DgroArea178View);
+  WriteAt(20, 1, StrUtilGetStrUtil50(SetuArea94+CnstArea82View[DialArea20], 50));
+  WriteAt(20, 2, DgroArea306View);
   WriteAt(20, 3, CallArea17+' '+StrUtilDeleteText4(DialArea9));
   WriteAt(20, 4, CallArea17+' '+StrUtilDeleteText4(DialArea16));
   WriteAt(20, 5, CallArea17+' '+StrUtilDeleteText4(DialArea11));
@@ -135,10 +135,10 @@ begin
   if DialArea15=0 then begin
     WriteAt(20, 10, 'Minute charge');
     { Display the text with its screen attribute. }
-    WriteColourAt(36, 10, ScrArea13, CallArea17+' '+StrUtilDeleteText4(DialArea8));
+    WriteColourAt(36, 10, ScrArea17, CallArea17+' '+StrUtilDeleteText4(DialArea8));
   end else begin
     WriteAt(20, 10, 'Pay by period');
-    WriteColourAt(36, 10, ScrArea13, 'Add '+CallArea17+' '+StrUtilDeleteText4(DialArea15)+' every '+LongStr(DialArea8)+
+    WriteColourAt(36, 10, ScrArea17, 'Add '+CallArea17+' '+StrUtilDeleteText4(DialArea15)+' every '+LongStr(DialArea8)+
   ' seconds');
   end;
   if Arg11=0 then begin
@@ -155,7 +155,7 @@ begin
       end;
     end;
   end else begin
-    WriteColourAt(20, 12, ProtArea12, LongStr(Arg11));                { Display the text with its screen attribute. }
+    WriteColourAt(20, 12, NodeArea11, LongStr(Arg11));                { Display the text with its screen attribute. }
     StartClock(8);
     while (ElapsedTicks(8)<250) and not GetScreSave do begin
       TaskEnvUpdateTaskEnv5;
@@ -163,7 +163,7 @@ begin
     if GetScreSave then begin
       LastKey := GetWinPick10(ScreSaveGetScreSave);
       if LastKey=80 then begin
-        WriteColourAt(67, Value2+13, char(ord(ProtArea12) or 128), 'Paused ');
+        WriteColourAt(67, Value2+13, char(ord(NodeArea11) or 128), 'Paused ');
         if Value2=1 then begin
           WriteAt(20, 13, NumberField(PFields(DigiArea7)^.f, 6));
         end;
@@ -195,23 +195,23 @@ var
 begin
   DialerUpdateDialer4;
   Num5 := 0;
-  if (PbSeArea373<>0) and (CnstArea67View3[DialArea22].a<>0) then begin
-    assign(PbFiArea18, SetuArea96+CnstArea67View[DialArea22]);        { Associate the file with its DOS name. }
-    settextbuf(PbFiArea18, PbFiArea19, 4096);
+  if (PbSeArea373<>0) and (CnstArea82View3[DialArea20].a<>0) then begin
+    assign(PbFiArea18, SetuArea94+CnstArea82View[DialArea20]);        { Associate the file with its DOS name. }
+    settextbuf(PbFiArea18, FidoArea43, 4096);
     reset(PbFiArea18);
     if ioresult=0 then begin
       ImpoArea3 := TrimChars(Arg12, [32, 45]);
-      FidoArea9 := false;
-      FileArea14 := MenuFmtGetMenuFmt8;
-      if FileArea14=#0 then begin
-        FileArea14 := chr(7);
+      FidoArea18 := false;
+      FileArea19 := MenuFmtGetMenuFmt8;
+      if FileArea19=#0 then begin
+        FileArea19 := chr(7);
       end;
-      {$I+}while not eof(PbFiArea18) and not FidoArea9 do begin{$I-}
+      {$I+}while not eof(PbFiArea18) and not FidoArea18 do begin{$I-}
         {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
         inc(Num5);
         Temp6 := PbFiArea2;
         PbFiArea2 := UpdateApmiApmo4(PbFiArea2);
-        if (PbFiArea2Ch<>#0) and (UserArea16='@') then begin
+        if (PbFiArea2Ch<>#0) and (HostArea11='@') then begin
           PbFiArea2 := WordAt(PbFiArea2, 1);
           Num4 := 0;
           for Num3 := 1 to 10 do begin
@@ -224,7 +224,7 @@ begin
             case Num4 of
               1: begin
                 { Extract the required part of the string. }
-                DgroArea178View := copy(TrimLeft(SkipWord(Temp6, 1)), 1, 50);
+                DgroArea306View := copy(TrimLeft(SkipWord(Temp6, 1)), 1, 50);
               end;
               2: begin
                 DialArea9 := LeadingNumber(WordAt(Temp6, 2));
@@ -255,12 +255,12 @@ begin
               end;
             end;
           end;
-        end else if (PbFiArea2Ch<>#0) and not (UserArea16 in ['%', ';']) and (length(WordAt(PbFiArea2, 4))<>0) and ((pos(
+        end else if (PbFiArea2Ch<>#0) and not (HostArea11 in ['%', ';']) and (length(WordAt(PbFiArea2, 4))<>0) and ((pos(
     TrimChars(ReplaceChars(WordAt(PbFiArea2, 1), [95], 32), [32, 45]), ImpoArea3)=1) or (WordAt(PbFiArea2, 1)='ALL'))
   then begin
           Temp6 := WordAt(PbFiArea2, 2);
           GetDate(Temp4, Num, Num2, Temp5);                           { Read the system date. }
-          if (Temp7[ord(FileArea14)] in [88, 120]) or (copy(Temp6, 1, 3)='DT:') and ((Num2=LeadingNumber(copy(Temp6, 4,
+          if (Temp7[ord(FileArea19)] in [88, 120]) or (copy(Temp6, 1, 3)='DT:') and ((Num2=LeadingNumber(copy(Temp6, 4,
   2)))
     and (Num=LeadingNumber(copy(Temp6, 6, 2)))) then begin
             Temp6 := WordAt(PbFiArea2, 3);
@@ -289,19 +289,19 @@ begin
               if Arg11<>0 then begin
                 DialerUpdateConnect(Num5);
               end;
-              FidoArea9 := true;
+              FidoArea18 := true;
             end;
           end;
         end;
       end;
       close(PbFiArea18);                                              { Release the file handle. }
-      NodeArea7 := ioresult;
-      if not FidoArea9 then begin
+      NodeArea8 := ioresult;
+      if not FidoArea18 then begin
         TermKeysUpdateTermKeys19('Unknown cost', 0);
         ImpoArea3Value := 0;
       end;
     end else begin
-      TermKeysUpdateTermKeys19('File not found '+SetuArea96+CnstArea67View[DialArea22], 0);
+      TermKeysUpdateTermKeys19('File not found '+SetuArea94+CnstArea82View[DialArea20], 0);
     end;
   end;
   if GetApCom3(longint(EngArea8)) then begin
@@ -315,53 +315,52 @@ var
   Value5: word;
 
 begin
-  if (FaxCArea13=0) and ((ModeArea6<>DialArea23) and ((DialArea23=1200) or ((DialArea23=2400) or ((DialArea23=4800) or ((
-  DialArea23=9600) or (
-    DialArea23=19200)))))) then begin
-    TermEngWriteWrite10(ModeArea48, 0);
-    ModeArea6 := DialArea23;
+  if (DgroArea323=0) and ((ModeArea6<>DialArea21) and ((DialArea21=1200) or ((DialArea21=2400) or ((DialArea21=4800) or ((
+  DialArea21=9600) or (
+    DialArea21=19200)))))) then begin
+    TermEngWriteWrite10(ModeArea47, 0);
+    ModeArea6 := DialArea21;
     ReportTermEngAddress(1);
-    TermEngWriteWrite10(ModeArea49, 0);
+    TermEngWriteWrite10(ModeArea48, 0);
   end;
-  ExtPArea26 := PFields3(DialArea27View[Arg11])^.f;
-  PFields4(DialArea27View[Arg11])^.f := KeysArea25;
-  PFields5(DialArea27View[Arg11])^.f := MenuFmtGetMenuFmt7;
-  LogiArea3 := PFields6(DialArea27View[Arg11])^.f;
+  ExtPArea29 := PFields3(FidoArea32View[Arg11])^.f;
+  PFields4(FidoArea32View[Arg11])^.f := KeysArea23;
+  PFields5(FidoArea32View[Arg11])^.f := MenuFmtGetMenuFmt7;
+  LogiArea3 := PFields6(FidoArea32View[Arg11])^.f;
   LogiArea2 := 0;
-  PWord(DialArea27View[Arg11])^ := 0;
-  if (SetuArea54<>0) and (PFields7(DialArea27View[Arg11])^.f>5) then begin
+  PWord(FidoArea32View[Arg11])^ := 0;
+  if (SetuArea52<>0) and (PFields7(FidoArea32View[Arg11])^.f>5) then begin
     for Value5 := 1 to PbFiArea3 do begin
       { Locate the text in the string. }
-      if pos(UpdateApmiApmo4(copy(PFields8(DialArea27View[Arg11])^.f, 1, 6)), UpdateApmiApmo4(PFields8(
-  DialArea27View[Value5])^.f))<>0 then begin
-        PWord(DialArea27View[Value5])^ := 0;
+      if pos(UpdateApmiApmo4(copy(PFields8(FidoArea32View[Arg11])^.f, 1, 6)), UpdateApmiApmo4(PFields8(
+  FidoArea32View[Value5])^.f))<>0 then begin
+        PWord(FidoArea32View[Value5])^ := 0;
       end;
     end;
   end;
   EngArea16 := 0;
   EngArea17 := 0;
-  IemsArea := 0;
-  SessArea11 := SessArea15;
-  FileArea15 := Arg11;
-  if StarArea27<>PFields9(DialArea27View[Arg11])^.f then begin
-    StarArea27 := PFields9(DialArea27View[Arg11])^.f;
-    TermKeysUpdateTermKeys23(ord(PFields9(DialArea27View[Arg11])^.f));
-    if PFields10(DialArea27View[Arg11])^.f=0 then begin
-      ClearLoad(CnstArea40View[ord(StarArea27)].a);
+  HostArea9 := 0;
+  SessArea12 := SessArea18;
+  FileArea20 := Arg11;
+  if StarArea30<>PFields9(FidoArea32View[Arg11])^.f then begin
+    StarArea30 := PFields9(FidoArea32View[Arg11])^.f;
+    TermKeysUpdateTermKeys23(ord(PFields9(FidoArea32View[Arg11])^.f));
+    if PFields10(FidoArea32View[Arg11])^.f=0 then begin
+      ClearLoad(CnstArea40View[ord(StarArea30)].a);
     end;
   end;
-  if PFields10(DialArea27View[Arg11])^.f<>0 then begin
-    ClearLoad(PFields12(DialArea27View[Arg11])^.f);
+  if PFields10(FidoArea32View[Arg11])^.f<>0 then begin
+    ClearLoad(PFields12(FidoArea32View[Arg11])^.f);
   end;
-  IemsArea11 := PFields13(DialArea27View[Arg11])^.f;
-  EmulArea24 := PFields14(DialArea27View[Arg11])^.f;
-  EngArea31 := PFields15(DialArea27View[Arg11])^.f;
-  ProtArea7 := PFields16(DialArea27View[Arg11])^.f;
-  if PFields17(DialArea27View[Arg11])^.f<>0 then begin
-    DgroArea16 := PFields18(DialArea27View[Arg11])^.f;
+  IemsArea13 := PFields13(FidoArea32View[Arg11])^.f;
+  EmulArea25 := PFields14(FidoArea32View[Arg11])^.f;
+  EngArea33 := PFields15(FidoArea32View[Arg11])^.f;
+  ProtArea6 := PFields16(FidoArea32View[Arg11])^.f;
+  if PFields17(FidoArea32View[Arg11])^.f<>0 then begin
+    DgroArea26 := PFields18(FidoArea32View[Arg11])^.f;
   end;
   TermEngReadBlock3;
-  DialerReadDateFile(PFields19(DialArea27View[Arg11])^.f, FaxCArea26);
   if DialArea16>0 then begin
     inc(DialArea9, DialArea16);
     DialArea16 := 0;
@@ -369,13 +368,13 @@ begin
   if EngArea14<>0 then begin
     SetCapture(0);
   end;
-  if PFields20(DialArea27View[Arg11])^.f<>0 then begin
-    KeysArea10 := PFields21(DialArea27View[Arg11])^.f;
-    if SessArea10 then begin
+  if PFields19(FidoArea32View[Arg11])^.f<>0 then begin
+    KeysArea8 := PFields20(FidoArea32View[Arg11])^.f;
+    if SessArea11 then begin
       SetCapture(0);
     end;
   end else begin
-    KeysArea10 := SetuArea108;
+    KeysArea8 := SetuArea107;
   end;
   DosStatus := 1;                                                     { Check the DOS return code. }
 end;
@@ -392,12 +391,13 @@ begin
     end else begin
       Value := Arg12;
     end;
-    if ExtPArea27<>Value then begin
+    if ExtPArea30<>Value then begin
       RunTermEng7;
       TermEngUpdateTermEng30(Value);
       ReportTermEngAddress(1);
       if Arg11<>0 then begin
-        ReportDialogsCarrier3(0, ModeArea51, 1);
+        WaitTicks(25);
+        ReportDialogsCarrier3(0, ModeArea50, 1);
         WaitTicks(150);
       end;
       TermEngClearBuffer;
@@ -405,7 +405,7 @@ begin
       TermEngUpdateTermEng30(Value);
       ReportTermEngAddress(1);
     end;
-    DialArea23 := ModeArea6;
+    DialArea21 := ModeArea6;
   end;
 end;
 
@@ -417,36 +417,36 @@ var
 
 begin
   DosStatus := 0;                                                     { Check the DOS return code. }
-  SessArea7 := 0;
-  SetDialer(char(PFields22(DialArea27View[Arg11])^.f), 1);
-  EngArea34 := 0;
-  TermEngGetTermEng11(DialArea20, DialArea21);
+  SessArea8 := 0;
+  SetDialer(char(PFields21(FidoArea32View[Arg11])^.f), 1);
+  EngArea36 := 0;
+  TermEngGetTermEng11(FidoArea20, FidoArea21);
   Flag := true;
-  if (HostArea35>0) and (EngArea52>HostArea35) then begin
-    TermKeysUpdateTermKeys20('Maximum costs was exceeded, you have used '+StrUtilDeleteText4(EngArea52), 40, 1);
+  if (UserArea53>0) and (EngArea54>UserArea53) then begin
+    TermKeysUpdateTermKeys20('Maximum costs was exceeded, you have used '+StrUtilDeleteText4(EngArea54), 40, 1);
     if ConfirmChoice('Reset costs used today ?', 0, 0) then begin
-      EngArea52 := 0;
+      EngArea54 := 0;
     end;
     Flag := ConfirmChoice('Would you like spend more money anyway ?', 0, 0);
   end;
-  CallArea4 := PFields23(DialArea27View[Arg11])^.f;
-  SetuArea12 := PFields24(DialArea27View[Arg11])^.f;
-  if CallArea4>SetuArea12 then begin
-    SetuArea12 := SetuArea12+1440;
+  CallArea4 := PFields22(FidoArea32View[Arg11])^.f;
+  UserArea12 := PFields23(FidoArea32View[Arg11])^.f;
+  if CallArea4>UserArea12 then begin
+    UserArea12 := UserArea12+1440;
   end;
   PbFiArea := MenuFmtGetMenuFmt7;
   if PbFiArea<CallArea4 then begin
     PbFiArea := PbFiArea+1440;
   end;
-  if (PbFiArea>SetuArea12) or (PbFiArea<CallArea4) then begin
+  if (PbFiArea>UserArea12) or (PbFiArea<CallArea4) then begin
     Flag := ConfirmChoice('System is closed or person not available, call anyway', 0, 0);
     if not Flag then begin
-      if DialArea26<=0 then begin
+      if DialArea24<=0 then begin
         LastKey := 27;                                                { Check the keyboard input. }
       end else begin
-        PWord(DialArea27View[Arg11])^ := 0;
-        dec(DialArea26);
-        if DialArea26=0 then begin
+        PWord(FidoArea32View[Arg11])^ := 0;
+        dec(DialArea24);
+        if DialArea24=0 then begin
           LastKey := 27;
         end else begin
           LastKey := 32;
@@ -455,8 +455,9 @@ begin
     end;
   end;
   if Flag then begin
-    Temp8 := CnstArea12View[PFields26(DialArea27View[Arg11])^.f].a+PFields19(DialArea27View[Arg11])^.f+
-  PbSeArea104View[PFields27(DialArea27View[Arg11])^.f].a;
+    DialerReadDateFile(PFields24(FidoArea32View[Arg11])^.f, FaxCArea22);
+    Temp8 := CnstArea12View[PFields26(FidoArea32View[Arg11])^.f].a+PFields24(FidoArea32View[Arg11])^.f+
+  PbSeArea106View[PFields27(FidoArea32View[Arg11])^.f].a;
     WaitTicks(12);
     TermEngClearBuffer;
     WaitTicks(12);
@@ -467,45 +468,47 @@ begin
 end;
 
 
-procedure TimeDialer(Arg11: word);
+procedure TimeDialer(Arg11: longint);
+var
+  ArgView: word absolute Arg11;
 
 begin
-  FidoArea9 := false;
-  while not FidoArea9 do begin
-    StartClock(6);
-    UserArea95 := UserArea33;
-    while TermEngGetTermEng9(HostArea7) and (ElapsedSecs(6)<4) do begin
-      {$I+}write(StdOutput, HostArea7); {$I-}
+  FidoArea18 := false;
+  while not FidoArea18 do begin
+    StartClock(6);                                                    { Mark the start of the interval. }
+    UserArea76 := SetuArea17;
+    while TermEngGetTermEng9(HostArea12) and (ElapsedSecs(6)<4) do begin
+      {$I+}write(StdOutput, HostArea12); {$I-}
     end;
-    SetuArea12 := pos(DialArea44, UpdateApmiApmo4(HostLine));         { Locate the text in the string. }
-    if SetuArea12<>0 then begin
-      PbFiArea := SetuArea12;
+    UserArea12 := pos(DialArea41, UpdateApmiApmo4(HostLine));
+    if UserArea12<>0 then begin
+      PbFiArea := UserArea12;
       while (PbFiArea<256) and (HostLineView[PbFiArea]<>13) do begin
         inc(PbFiArea);
       end;
       if (PbFiArea<256) and (HostLineView[PbFiArea]=13) then begin
-        DialArea6 := copy(HostLine, SetuArea12, PbFiArea-SetuArea12);
-        PbFiArea := 23;
-        while (PbFiArea>=1) and not FidoArea9 do begin
-          { Locate the text in the string. }
+        { Extract the required part of the string. }
+        DialArea6 := copy(HostLine, UserArea12, PbFiArea-UserArea12);
+        PbFiArea := 52;
+        while (PbFiArea>=1) and not FidoArea18 do begin
           if pos(LongStr(ModeArea11View[PbFiArea]), DialArea6)<>0 then begin
-            DialArea23 := ModeArea11View[PbFiArea];
-            if SetuArea60<>0 then begin
-              PFields28(DialArea27View[Arg11])^.f := DialArea23;
+            DialArea21 := ModeArea11View[PbFiArea];
+            if (Arg11<>(-1)) and ((SetuArea58<>0) and (FidoArea16<>0)) then begin
+              PFields28(FidoArea32View[ArgView])^.f := DialArea21;
             end;
-            FidoArea9 := true;
+            FidoArea18 := true;
           end;
           dec(PbFiArea);
         end;
-        FidoArea9 := true;
-        if pointer(DialArea23)=nil then begin
-          DialArea23 := ModeArea6;
-          FidoArea9 := true;
+        FidoArea18 := true;
+        if pointer(DialArea21)=nil then begin
+          DialArea21 := ModeArea6;
+          FidoArea18 := true;
         end;
       end;
     end;
     if ElapsedSecs(7)>=3 then begin
-      FidoArea9 := true;
+      FidoArea18 := true;
     end;
   end;
 end;
@@ -513,7 +516,7 @@ end;
 
 procedure DialerUpdateDialer5(Arg11: word);
 var
-  Value5: word;
+  Value5: integer;
   Num6: word;
   Num7: word;
   Num8: word;
@@ -533,25 +536,25 @@ var
     Total2: longint;
 
   begin
-    UserArea95 := UserArea33;
-    if DialArea26<=0 then begin
+    UserArea76 := SetuArea17;
+    if DialArea24<=0 then begin
       Num11 := 1;
     end else begin
-      Num11 := DialArea26;
+      Num11 := DialArea24;
     end;
     WriteAt(57, 1, NumberField(Num11, 3));
     WriteAt(47, 2, LongStr(Num8));
     WriteAt(17, 2, MenuFmtGetMenuFmt6+' '+MenuFmtReadTime3);
-    with PView(@PFields7(DialArea27View[Value5])^.f)^ do begin
+    with PView(@PFields7(FidoArea32View[Value5])^.f)^ do begin
       WriteAt(17, 4, PadRight(FieldText, 30));
       WriteAt(17, 5, PadRight(CnstArea32View[FieldValue].a, 50));
       WriteAt(17, 6, PadRight(TermKeysGetTermKeys29(FieldText2), 25));
       WriteAt(17, 7, PadRight(FieldText3, 40));
       WriteAt(17, 8, PadRight(FieldText4, 40));
-      if PFields30(DialArea27View[Value5])^.f<>0 then begin
+      if PFields30(FidoArea32View[Value5])^.f<>0 then begin
         PbFiArea2 := TermKeysGetTermKeys28(FieldText5);
       end else begin
-        PbFiArea2 := 'Default user password ('+TermKeysGetTermKeys28(CnstArea74View[FieldValue].a)+')';
+        PbFiArea2 := 'Default user password ('+TermKeysGetTermKeys28(CnstArea72View[FieldValue].a)+')';
       end;
       WriteAt(17, 9, PadRight(PbFiArea2, 50));
       WriteAt(34, 10, NumberField(FieldWord, 5));
@@ -564,10 +567,10 @@ var
       WriteAt(30, 12, PadTermEng(FieldCount4));
       WriteAt(60, 12, StrUtilDeleteText4(FieldCount5));
     end;
-    WindowsUpdateWindows43(char(2), char(18), char(78), char(ord(ScreenRows)-4), UserArea33, 32);
+    WindowsUpdateWindows43(char(2), char(18), char(78), char(ord(ScreenRows)-4), SetuArea17, 32);
     UpdateOpCrt5(1, 1);
-    if DialArea2<>0 then begin
-      UpdateMouseDrv;
+    if WinPArea8<>0 then begin
+      MouseDrvUpdateMouseDrv16;
       SetMouseWindow(CentreCol-38, 18, CentreCol+39, 18);
     end;
   end;
@@ -575,15 +578,15 @@ var
 
 begin
   TermKeysUpdateTermKeys22;
-  if SetuArea63<>0 then begin
+  if SetuArea61<>0 then begin
     PhoneUIClearSave(1);
   end;
   SetTermEng(0);
   UpdateDeviDial(1);
-  FidoArea9 := true;
-  if GetApCom3(longint(EngArea8)) or DialArea24 then begin
-    FidoArea9 := ConfirmChoice('Carrier Detect is high, hangup ?', 0, 0);
-    if FidoArea9 then begin
+  FidoArea18 := true;
+  if GetApCom3(longint(EngArea8)) or DialArea22 then begin
+    FidoArea18 := ConfirmChoice('Carrier Detect is high, hangup ?', 0, 0);
+    if FidoArea18 then begin
       ReportDialogsCarrier2(0);
       FlushInBuffer(longint(EngArea8));
       WaitTicks(25);
@@ -591,31 +594,31 @@ begin
       TermKeysUpdateTermKeys19('Can''t call while carrier detected, aborting', 1);
     end;
   end;
-  if FidoArea9 then begin
+  if FidoArea18 then begin
     SetHelpTopic('PHONEBOO.HLP', '^hD^n');                            { Select help for this screen. }
-    DialArea24 := false;
-    DialArea25 := GetApCom3(longint(EngArea8));
-    Flag2 := EngArea31;
-    EngArea31 := false;
+    DialArea22 := false;
+    DialArea23 := GetApCom3(longint(EngArea8));
+    Flag2 := EngArea33;
+    EngArea33 := false;
     OpenWindow(1, 1, ScreenCols, char(1), char(7), char(7), 0, 0, char(0), '');
-    OpenWindow(CentreCol-39, 2, char(CentreCol+40), char(ord(ScreenRows)-1), UserArea31, UserArea32, 3, 0, HostArea11,
+    OpenWindow(CentreCol-39, 2, char(CentreCol+40), char(ord(ScreenRows)-1), UserArea26, UserArea28, 3, 0, UserArea27,
   ' AutoDialer ');
     RunWindows4;
-    UserArea95 := UserArea31;
+    UserArea76 := UserArea26;
     WriteAt(0, 3, 'У'+RepeatChar(196, 78)+'Д');
     WriteAt(0, 15, 'У'+RepeatChar(196, 78)+'Д');
     WriteAt(0, 17, 'У'+RepeatChar(196, 78)+'Д');
-    WriteAt(15, 0, UserArea8);
+    WriteAt(15, 0, ModeArea2);
     for Num6 := 1 to 14 do begin
       WriteAt(15, Value8, 'Г');
     end;
     WriteAt(15, 3, 'Х');
     WriteAt(15, 15, 'С');
-    WriteAt(70, ord(ScreenRows)-3, ModeArea3+' Modem '+ModeArea2);
-    ColourRect(71, ord(ScreenRows)-3, 77, ord(ScreenRows)-3, ord(HostArea11));
-    WriteAt(1, ord(ScreenRows)-3, ModeArea3+' Alt-J DOS '+ModeArea2);
-    ColourRect(2, ord(ScreenRows)-3, 12, ord(ScreenRows)-3, ord(HostArea11));
-    UserArea95 := UserArea32;
+    WriteAt(70, ord(ScreenRows)-3, HostArea4+' Modem '+HostArea3);
+    ColourRect(71, ord(ScreenRows)-3, 77, ord(ScreenRows)-3, ord(UserArea27));
+    WriteAt(1, ord(ScreenRows)-3, HostArea4+' Alt-J DOS '+HostArea3);
+    ColourRect(2, ord(ScreenRows)-3, 12, ord(ScreenRows)-3, ord(UserArea27));
+    UserArea76 := UserArea28;
     WriteAt(2, 1, 'Dial start');
     WriteAt(42, 1, 'Entries tagged');
     WriteAt(2, 2, 'Attempt');
@@ -633,120 +636,120 @@ begin
     WriteAt(2, 13, 'Last attempt');
     WriteAt(2, 14, 'Next system');
     WriteAt(2, 16, 'Add 15 sec.  Untag  Edit  Retry  Space=cycle');
-    PutCellAttr(2, 16, ModeArea39);
-    PutCellAttr(15, 16, ModeArea39);
-    PutCellAttr(22, 16, ModeArea39);
-    PutCellAttr(28, 16, ModeArea39);
-    ColourRect(35, 16, 39, 16, ord(ModeArea39));
-    if DialArea43<>0 then begin
+    PutCellAttr(2, 16, ModeArea37);
+    PutCellAttr(15, 16, ModeArea37);
+    PutCellAttr(22, 16, ModeArea37);
+    PutCellAttr(28, 16, ModeArea37);
+    ColourRect(35, 16, 39, 16, ord(ModeArea37));
+    if DialArea40<>0 then begin
       WriteAt(48, 16, 'ESC=abort  Return=hangup/abort');
-      ColourRect(48, 16, 50, 16, ord(ModeArea39));
-      ColourRect(59, 16, 64, 16, ord(ModeArea39));
+      ColourRect(48, 16, 50, 16, ord(ModeArea37));
+      ColourRect(59, 16, 64, 16, ord(ModeArea37));
     end else begin
       WriteAt(48, 16, 'Return=abort  ESC=hangup/abort');
-      ColourRect(48, 16, 53, 16, ord(ModeArea39));
-      ColourRect(62, 16, 64, 16, ord(ModeArea39));
+      ColourRect(48, 16, 53, 16, ord(ModeArea37));
+      ColourRect(62, 16, 64, 16, ord(ModeArea37));
     end;
-    UserArea95 := UserArea33;
+    UserArea76 := SetuArea17;
     WriteAt(17, 1, MenuFmtGetMenuFmt6+' '+MenuFmtReadTime3);
     Num8 := 0;
     StartClock(5);                                                    { Mark the start of the interval. }
     if Arg11=0 then begin
       Num9 := 0;
-      DialArea26 := -1;
+      DialArea24 := -1;
     end else begin
-      DialArea26 := 0;
+      DialArea24 := 0;
       for Num6 := 1 to PbFiArea3 do begin
-        if (PWord(DialArea27View[Num6])^<>0) and (PFields32(DialArea27View[Num6])^.f<>0) then begin
-          inc(DialArea26);
+        if (PWord(FidoArea32View[Num6])^<>0) and (PFields32(FidoArea32View[Num6])^.f<>0) then begin
+          inc(DialArea24);
         end;
       end;
-      if DialArea26=0 then begin
-        Num9 := UserArea24;
-        DialArea26 := -1;
+      if DialArea24=0 then begin
+        Num9 := UserArea19;
+        DialArea24 := -1;
       end else begin
         Num9 := 1;
-        while (PWord(DialArea27View[Num9])^=0) or (PFields32(DialArea27View[Num9])^.f=0) do begin
+        while (PWord(FidoArea32View[Num9])^=0) or (PFields32(FidoArea32View[Num9])^.f=0) do begin
           inc(Num9);
         end;
       end;
     end;
     UpdateOpCrt9(CentreCol-37, 20, CentreCol+38, ord(ScreenRows)-1-1);
     TermEngClearBuffer;
-    TermEngWriteWrite10(DialArea45, 0);
+    TermEngWriteWrite10(DialArea42, 0);
     TermEngClearBuffer;
     repeat
       LastKey := 0;                                                   { Check the keyboard input. }
-      Num10 := DialArea46;
+      Num10 := DialArea43;
       Value7 := 0;
       Value5 := Num9;
       StartClock(8);
       inc(Num8);
       ShowDialerCarrier;
-      if SetuArea58<>0 then begin
+      if SetuArea56<>0 then begin
         WriteAt(2, 18, 'Private dialing enabled');
       end;
       ConfirmDialerSystem(Value5);
-      if DialArea26>0 then begin
+      if DialArea24>0 then begin
         inc(Num9);
-        while ((PWord(DialArea27View[Num9])^=0) or (PFields32(DialArea27View[Num9])^.f=0)) and (Num9<=PbFiArea3) do begin
+        while ((PWord(FidoArea32View[Num9])^=0) or (PFields32(FidoArea32View[Num9])^.f=0)) and (Num9<=PbFiArea3) do begin
           inc(Num9);
         end;
         if Num9>PbFiArea3 then begin
           Num9 := 1;
-          while (PWord(DialArea27View[Num9])^=0) or (PFields32(DialArea27View[Num9])^.f=0) do begin
+          while (PWord(FidoArea32View[Num9])^=0) or (PFields32(FidoArea32View[Num9])^.f=0) do begin
             inc(Num9);
           end;
-          if DialArea47>0 then begin
+          if DialArea44>0 then begin
             Value7 := 1;
           end;
         end;
         if Num9<=PbFiArea3 then begin
-          WriteAt(17, 14, PadRight(PFields8(DialArea27View[Num9])^.f, 30));
+          WriteAt(17, 14, PadRight(PFields8(FidoArea32View[Num9])^.f, 30));
         end;
       end else begin
         Value7 := 1;
       end;
-      WriteColourAt(53, 2, UserArea32, 'Aborting in ');               { Display the text with its screen attribute. }
+      WriteColourAt(53, 2, UserArea28, 'Aborting in ');               { Display the text with its screen attribute. }
       Value6 := 0;
-      while (Num10>ElapsedSecs(8)) and (not DialArea25 and ((Value6=0) and (LastKey=0))) do begin
+      while (Num10>ElapsedSecs(8)) and (not DialArea23 and ((Value6=0) and (LastKey=0))) do begin
         if GetMouseDrv3 or GetScreSave then begin
           if GetScreSave then begin
             LastKey := ScreSaveGetScreSave;
           end else if GetMouseDrv then begin
             LastKey := GetMouseDrv2;
             if LastKey=60928 then begin
-              if DialArea43<>0 then begin
+              if DialArea40<>0 then begin
                 LastKey := 27;                                        { Check the keyboard input. }
               end else begin
                 LastKey := 13;
               end;
             end else if LastKey=61184 then begin
-              if SetuArea19<=#14 then begin
+              if FileArea27<=#14 then begin
                 LastKey := 65;
-              end else if SetuArea19<=#21 then begin
+              end else if FileArea27<=#21 then begin
                 LastKey := 85;
-              end else if SetuArea19<=#27 then begin
+              end else if FileArea27<=#27 then begin
                 LastKey := 69;                                        { Check the keyboard input. }
-              end else if SetuArea19<='"' then begin
+              end else if FileArea27<='"' then begin
                 LastKey := 82;
-              end else if SetuArea19<='/' then begin
+              end else if FileArea27<='/' then begin
                 LastKey := 32;
-              end else if SetuArea19<='=' then begin
-                if DialArea43<>0 then begin
+              end else if FileArea27<='=' then begin
+                if DialArea40<>0 then begin
                   LastKey := 27;
                 end else begin
                   LastKey := 13;
                 end;
-              end else if DialArea43<>0 then begin
+              end else if DialArea40<>0 then begin
                 LastKey := 13;                                        { Check the keyboard input. }
               end else begin
                 LastKey := 27;
               end;
             end;
           end;
-          if DialArea2<>0 then begin
-            UpdateMouseDrv2;
+          if WinPArea8<>0 then begin
+            MouseDrvUpdateMouseDrv17;
             RunMouseDrv4;
           end;
           case LastKey of                                             { Check the keyboard input. }
@@ -754,7 +757,7 @@ begin
               SetupIntlUpdateSetupIntl15;
             end;
             292: begin
-              TermKeysUpdateDirectory(SetuArea94, SwapMode);
+              TermKeysUpdateDirectory(SetuArea92, SwapMode);
             end;
             65, 97: begin
               if Num10<300 then begin
@@ -767,15 +770,15 @@ begin
               ShowDialerCarrier;
             end;
             85, 117: begin
-              if DialArea26>1 then begin
-                PWord(DialArea27View[Value5])^ := 0;
+              if DialArea24>1 then begin
+                PWord(FidoArea32View[Value5])^ := 0;
                 LastKey := 32;
-                dec(DialArea26);
-                if DialArea26=0 then begin
-                  Num9 := UserArea24;
+                dec(DialArea24);
+                if DialArea24=0 then begin
+                  Num9 := UserArea19;
                 end;
-              end else if DialArea26=1 then begin
-                PWord(DialArea27View[Value5])^ := 0;
+              end else if DialArea24=1 then begin
+                PWord(FidoArea32View[Value5])^ := 0;
                 LastKey := 27;                                        { Check the keyboard input. }
               end else begin
                 LastKey := 0;
@@ -790,62 +793,66 @@ begin
           else
             LastKey := 0;                                             { Check the keyboard input. }
           end;
-          if DialArea2<>0 then begin
-            UpdateMouseDrv;
+          if WinPArea8<>0 then begin
+            MouseDrvUpdateMouseDrv16;
             SetMouseWindow(CentreCol-38, 18, CentreCol+39, 18);
           end;
         end;
-        WriteColourAt(66, 2, ModeArea39, NumberField(Num10-ElapsedSecs(8), 3));
-        if not DialArea25 and (CompArea4(EngArea8)<>0) then begin
-          UserArea95 := UserArea33;
+        WriteColourAt(66, 2, ModeArea37, NumberField(Num10-ElapsedSecs(8), 3));
+        if not DialArea23 and (CompArea5(EngArea8)<>0) then begin
+          UserArea76 := SetuArea17;
           Num6 := ord(UpdateOpCrt6);
           Num7 := UpdateOpCrt7;
           UpdateOpCrt9(CentreCol-37, 20, CentreCol+38, ord(ScreenRows)-1-1);
           UpdateOpCrt5(Value8, Value9);
           StartClock(7);                                              { Mark the start of the interval. }
-          while (CompArea4(EngArea8)<>0) and ((ElapsedSecs(7)<2) and not GetScreSave) do begin
-            while TermEngGetTermEng9(HostArea7) do begin
-              if SetuArea58=0 then begin
-                {$I+}write(StdOutput, HostArea7); {$I-}
+          while (CompArea5(EngArea8)<>0) and ((ElapsedSecs(7)<2) and not GetScreSave) do begin
+            while TermEngGetTermEng9(HostArea12) do begin
+              if SetuArea56=0 then begin
+                {$I+}write(StdOutput, HostArea12); {$I-}
               end;
             end;
             WaitTicks(1);
           end;
-          if (pos(DialArea44, UpdateApmiApmo4(HostLine))<>0) and GetApCom3(longint(EngArea8)) then begin
-            DialArea25 := true;
+          if (pos(DialArea41, UpdateApmiApmo4(HostLine))<>0) and GetApCom3(longint(EngArea8)) then begin
+            DialArea23 := true;
             WaitTicks(25);
           end;
-          if not DialArea25 then begin
+          if not DialArea23 then begin
             for Num6 := 1 to 6 do begin
               { Locate the text in the string. }
               if (CnstArea66View[Num6].a<>0) and (pos(CnstArea66View2[Num6], UpdateApmiApmo4(HostLine))<>0) then begin
                 Value6 := Value8;
-                if (DialArea42<>0) and (DialArea26=(-1)) then begin
+                if (DialArea39<>0) and (DialArea24=(-1)) then begin
                   TermKeysUpdateTermKeys19(CnstArea66View2[Value6], 1);
                   LastKey := 4095;
                 end;
               end;
             end;
-            if pos(TermKeysGetTermKeys19(ModeArea45), UpdateApmiApmo4(HostLine))<>0 then begin
+            if pos(TermKeysGetTermKeys19(ModeArea44), UpdateApmiApmo4(HostLine))<>0 then begin
               LastKey := 13;
             end;
           end;
         end;
-        TermEngGetTermEng11(DialArea20, DialArea21);
+        TermEngGetTermEng11(FidoArea20, FidoArea21);
+        TaskEnvUpdateTaskEnv5;
+        TaskEnvUpdateTaskEnv5;
+        TaskEnvUpdateTaskEnv5;
+        TaskEnvUpdateTaskEnv5;
         TaskEnvUpdateTaskEnv5;
       end;
-      if DialArea25 then begin
+      if DialArea23 then begin
         if not DialArea13 then begin
           StartClock(1);                                              { Mark the start of the interval. }
         end;
-        UserArea95 := ModeArea39;
+        UserArea76 := ModeArea37;
         WriteAt(17, 13, PadRight('Got carrier, determining connect speed', 61));
         StartClock(7);
         TimeDialer(Value5);
         Total := 0;
-        move(PFields34(DialArea27View[Value5])^.f, Total, 3);
-        if (Total>0) and (DialArea23<Total) then begin
-          TermKeysUpdateTermKeys18('Connect baud only '+LongStr(DialArea23)+', minimum is '+LongStr(Total)+
+        move(PFields34(FidoArea32View[Value5])^.f, Total, 3);
+        if (Total>0) and (DialArea21<Total) then begin
+          TermKeysUpdateTermKeys18('Connect baud only '+LongStr(DialArea21)+', minimum is '+LongStr(Total)+
     '. Press ESC to hangup now!');
           StartClock(6);                                              { Mark the start of the interval. }
           while not GetScreSave and (ElapsedSecs(6)<10) do begin
@@ -858,15 +865,15 @@ begin
               ReportDialogsCarrier2(1);
               Num9 := Value5;
               LastKey := 32;                                          { Check the keyboard input. }
-              DialArea25 := false;
+              DialArea23 := false;
               Value7 := 0;
             end;
           end;
         end;
-        if DialArea25 then begin
-          if SetuArea56<>0 then begin
-            OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(16), UserArea31, UserArea32, 0, 0, HostArea11, '');
-            UserArea95 := UserArea32;
+        if DialArea23 then begin
+          if SetuArea54<>0 then begin
+            OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(16), UserArea26, UserArea28, 0, 0, UserArea27, '');
+            UserArea76 := UserArea28;
             WriteAt(4, 3, '                       м                      мммм                       ');
             WriteAt(4, 4, '  мллллллм   мллллллм лллм   ллл ллм    лллоллллллл  мллллллмплллллллллм ');
             WriteAt(4, 5, ' лллп  пллл лллп  плллоллллм лллнллллм  лллоллп     лллп  пллнппплллпппп ');
@@ -874,64 +881,64 @@ begin
             WriteAt(4, 7, ' оллн    ммоллн   оллнллн плллллнллл плллллолллпп  оллн    мм   оллл     ');
             WriteAt(4, 8, '  лллмммлллнлллмммллл ллн   плллнллн   плллолллм мл лллмммллл   оллл     ');
             WriteAt(4, 9, '   плллллп  пллллллп  ллл    олл лл     олл ллллллл  плллллп     ллн     ');
-            if SetuArea44<>0 then begin
+            if SetuArea42<>0 then begin
               TermKeysUpdateTransfer(1);
             end;
             ScanMenuFmt(100);
             CloseWindow;
-          end else if SetuArea44<>0 then begin
+          end else if SetuArea42<>0 then begin
             TermKeysUpdateTransfer(1);
           end;
           LastKey := 4094;                                            { Check the keyboard input. }
         end;
       end;
-      if not DialArea25 and (LastKey=0) then begin
-        UserArea95 := ModeArea39;
+      if not DialArea23 and (LastKey=0) then begin
+        UserArea76 := ModeArea37;
         if Value6=0 then begin
           WriteAt(17, 13, PadRight('Time elapsed without connection', 61));
         end else begin
           WriteAt(17, 13, PadRight(CnstArea66View2[Value6], 61));
         end;
-        TermEngWriteWrite10(DialArea45, 0);
+        TermEngWriteWrite10(DialArea42, 0);
       end;
       if LastKey=32 then begin                                        { Check the keyboard input. }
-        TermEngWriteWrite10(DialArea45, 0);
-        WriteColourAt(17, 13, ModeArea39, PadRight('Skipped', 61));
+        TermEngWriteWrite10(DialArea42, 0);
+        WriteColourAt(17, 13, ModeArea37, PadRight('Skipped', 61));
       end;
-      if (DialArea43<>0) and (LastKey=13) or (DialArea43=0) and (LastKey=27) then begin
-        WriteColourAt(17, 13, ModeArea39, PadRight('Hanging up', 61));
-        TermEngWriteWrite10(DialArea45, 0);
+      if (DialArea40<>0) and (LastKey=13) or (DialArea40=0) and (LastKey=27) then begin
+        WriteColourAt(17, 13, ModeArea37, PadRight('Hanging up', 61));
+        TermEngWriteWrite10(DialArea42, 0);
         WaitTicks(25);
         ReportDialogsCarrier2(0);
-        if DialArea42<>0 then begin
+        if DialArea39<>0 then begin
           LastKey := 4095;                                            { Check the keyboard input. }
         end else begin
           LastKey := 4093;
         end;
       end;
-      if (Value7=0) and (not DialArea25 and ((LastKey=0) or (LastKey=32))) then begin
-        WriteColourAt(53, 2, UserArea32, 'Delaying for');
+      if (Value7=0) and (not DialArea23 and ((LastKey=0) or (LastKey=32))) then begin
+        WriteColourAt(53, 2, UserArea28, 'Delaying for');
         StartClock(8);
-        if DialArea2<>0 then begin
-          UpdateMouseDrv;
+        if WinPArea8<>0 then begin
+          MouseDrvUpdateMouseDrv16;
           SetMouseWindow(CentreCol-4, 18, CentreCol+6, 18);
         end;
-        while (FidoArea18>ElapsedSecs(8)) and (not GetMouseDrv3 and not GetScreSave) do begin
-          UserArea95 := ModeArea39;
-          WriteAt(65, 2, NumberField(FidoArea18-ElapsedSecs(8), 4));
+        while (FidoArea34>ElapsedSecs(8)) and (not GetMouseDrv3 and not GetScreSave) do begin
+          UserArea76 := ModeArea37;
+          WriteAt(65, 2, NumberField(FidoArea34-ElapsedSecs(8), 4));
           TaskEnvUpdateTaskEnv5;
         end;
         if GetScreSave then begin
           LastKey := ScreSaveGetScreSave;                             { Check the keyboard input. }
           if LastKey=292 then begin
-            TermKeysUpdateDirectory(SetuArea94, SwapMode);
+            TermKeysUpdateDirectory(SetuArea92, SwapMode);
           end else if (LastKey=27) or (LastKey=13) then begin
             LastKey := 4093;
           end;
         end else if GetMouseDrv then begin
           LastKey := GetMouseDrv2;
           if LastKey=60928 then begin
-            if DialArea43<>0 then begin
+            if DialArea40<>0 then begin
               LastKey := 27;                                          { Check the keyboard input. }
             end else begin
               LastKey := 13;
@@ -942,15 +949,15 @@ begin
         end;
       end;
       if (Value7<>0) and ((LastKey<4093) and ((LastKey<>27) and (LastKey<>13))) then begin
-        WriteColourAt(53, 2, UserArea32, 'Pausing for ');             { Display the text with its screen attribute. }
+        WriteColourAt(53, 2, UserArea28, 'Pausing for ');             { Display the text with its screen attribute. }
         StartClock(8);
-        if DialArea2<>0 then begin
-          UpdateMouseDrv;
+        if WinPArea8<>0 then begin
+          MouseDrvUpdateMouseDrv16;
           SetMouseWindow(CentreCol-4, 18, CentreCol+6, 18);
         end;
-        while (DialArea47>ElapsedSecs(8)) and (not GetMouseDrv3 and not GetScreSave) do begin
-          WriteColourAt(66, 2, ModeArea39, NumberField(DialArea47-ElapsedSecs(8), 3));
-          TermEngGetTermEng11(DialArea20, DialArea21);
+        while (DialArea44>ElapsedSecs(8)) and (not GetMouseDrv3 and not GetScreSave) do begin
+          WriteColourAt(66, 2, ModeArea37, NumberField(DialArea44-ElapsedSecs(8), 3));
+          TermEngGetTermEng11(FidoArea20, FidoArea21);
           TaskEnvUpdateTaskEnv5;
         end;
         if GetScreSave then begin
@@ -958,7 +965,7 @@ begin
         end else if GetMouseDrv then begin
           LastKey := GetMouseDrv2;
           if LastKey=60928 then begin
-            if DialArea43<>0 then begin
+            if DialArea40<>0 then begin
               LastKey := 27;
             end else begin
               LastKey := 13;
@@ -971,17 +978,17 @@ begin
           LastKey := 4094;
         end;
       end;
-    until DialArea25 or ((LastKey=27) or ((LastKey=13) or ((LastKey=301) or ((LastKey>=4093) or (LastKey=4094)))));
-    if DialArea25 or ((LastKey=27) or (LastKey=13)) then begin
+    until DialArea23 or ((LastKey=27) or ((LastKey=13) or ((LastKey=301) or ((LastKey>=4093) or (LastKey=4094)))));
+    if DialArea23 or ((LastKey=27) or (LastKey=13)) then begin
       UpperDialer2(Value5);
     end else begin
-      EngArea31 := Flag2;
+      EngArea33 := Flag2;
     end;
     CloseWindow;
     CloseWindow;
   end;
-  if DialArea2<>0 then begin
-    UpdateMouseDrv2;
+  if WinPArea8<>0 then begin
+    MouseDrvUpdateMouseDrv17;
     RunMouseDrv4;
   end;
   UpdateDeviDial(0);
@@ -999,50 +1006,50 @@ var
   Letter: char;
 
 begin
-  if EngArea31 then begin
+  if EngArea33 then begin
     Value := 1;
-    EngArea31 := false;
+    EngArea33 := false;
   end else begin
     Value := 0;
   end;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-30, 4, char(CentreCol+30), char(19), UserArea31, UserArea32, 3, 2, HostArea11, ' Voice call ');
+  OpenWindow(CentreCol-30, 4, char(CentreCol+30), char(19), UserArea26, UserArea28, 3, 2, UserArea27, ' Voice call ');
   RunWindows4;
   if Arg11=0 then begin
     Num6 := 0;
   end else begin
-    Num6 := UserArea24;
+    Num6 := UserArea19;
   end;
-  WriteColourAt(0, 9, UserArea31, 'У'+RepeatChar(196, 59)+'Д');
-  WriteAt(12, 0, UserArea8);
+  WriteColourAt(0, 9, UserArea26, 'У'+RepeatChar(196, 59)+'Д');
+  WriteAt(12, 0, ModeArea2);
   ProcessWindows(12, 1, 12, 8, 179);
   WriteAt(12, 9, 'С');
-  WriteColourAt(2, 1, UserArea32, 'Human');                           { Display the text with its screen attribute. }
+  WriteColourAt(2, 1, UserArea28, 'Human');                           { Display the text with its screen attribute. }
   WriteAt(2, 2, 'Number');
   WriteAt(2, 3, 'Time');
   WriteAt(2, 4, 'Time used');
   WriteAt(2, 5, CallArea17);
-  WriteAt(2, 6, HostArea36);
+  WriteAt(2, 6, UserArea54);
   WriteAt(2, 7, 'Comments');
   LogiArea2 := 0;
   WriteAt(7, 11, 'Pick up phone then press space. Esc to abort');
-  ColourRect(39, 11, 41, 11, ord(ModeArea39));
+  ColourRect(39, 11, 41, 11, ord(ModeArea37));
   { Display the text with its screen attribute. }
-  WriteColourAt(14, 1, UserArea33, PFields8(DialArea27View[Num6])^.f);
-  WriteAt(14, 2, PFields19(DialArea27View[Num6])^.f);
-  WriteAt(14, 7, PFields35(DialArea27View[Num6])^.f);
-  WriteAt(14, 8, PFields36(DialArea27View[Num6])^.f);
-  Num7 := DialArea46;
+  WriteColourAt(14, 1, SetuArea17, PFields8(FidoArea32View[Num6])^.f);
+  WriteAt(14, 2, PFields24(FidoArea32View[Num6])^.f);
+  WriteAt(14, 7, PFields35(FidoArea32View[Num6])^.f);
+  WriteAt(14, 8, PFields36(FidoArea32View[Num6])^.f);
+  Num7 := DialArea43;
   repeat
-    WriteColourAt(7, 13, UserArea32, '(A)dd time, Timeout in     seconds');
-    PutCellAttr(8, 13, ModeArea39);
-    if StarArea11<>1 then begin
+    WriteColourAt(7, 13, UserArea28, '(A)dd time, Timeout in     seconds');
+    PutCellAttr(8, 13, ModeArea37);
+    if StarArea12<>1 then begin
       ConfirmDialerSystem(Num6);
     end;
     FlushInBuffer(longint(EngArea8));
     TermEngClearBuffer;
     StartClock(8);                                                    { Mark the start of the interval. }
-    Num7 := DialArea46;
+    Num7 := DialArea43;
     LastKey := 0;
     Letter := chr(0);
     while (Num7>ElapsedSecs(8)) and ((Letter=#0) and (LastKey=0)) do begin
@@ -1050,7 +1057,7 @@ begin
         LastKey := ScreSaveGetScreSave;
         case LastKey of
           292: begin
-            TermKeysUpdateDirectory(SetuArea94, SwapMode);
+            TermKeysUpdateDirectory(SetuArea92, SwapMode);
           end;
           65, 97: begin
             if Num7<300 then begin
@@ -1060,16 +1067,17 @@ begin
           end;
         end;
       end;
-      WriteColourAt(30, 13, ModeArea39, NumberField(Num7-ElapsedSecs(8), 3));
+      WriteColourAt(30, 13, ModeArea37, NumberField(Num7-ElapsedSecs(8), 3));
       StartClock(7);
-      while (CompArea4(EngArea8)<>0) and ((ElapsedSecs(7)<2) and not GetScreSave) do begin
-        while TermEngGetTermEng9(HostArea7) and (ElapsedSecs(7)<3) do begin
+      while (CompArea5(EngArea8)<>0) and ((ElapsedSecs(7)<2) and not GetScreSave) do begin
+        while TermEngGetTermEng9(HostArea12) and (ElapsedSecs(7)<3) do begin
           TaskEnvUpdateTaskEnv5;
         end;
         WaitTicks(1);
       end;
-      if pos(DialArea44, UpdateApmiApmo4(HostLine))<>0 then begin     { Locate the text in the string. }
-        TermKeysUpdateTermKeys19(DialArea44, 1);
+      { Locate the text in the string. }
+      if pos(DialArea41, UpdateApmiApmo4(HostLine))<>0 then begin
+        TermKeysUpdateTermKeys19(DialArea41, 1);
         Letter := chr(255);
       end else begin
         for CallArea4 := 1 to 6 do begin
@@ -1080,16 +1088,16 @@ begin
           end;
         end;
       end;
-      TermEngGetTermEng11(DialArea20, DialArea21);
+      TermEngGetTermEng11(FidoArea20, FidoArea21);
     end;
     if Letter<>#255 then begin
-      TermEngWriteWrite10(DialArea45, 0);
+      TermEngWriteWrite10(DialArea42, 0);
     end;
     if (LastKey<>32) and (LastKey<>27) then begin                     { Check the keyboard input. }
-      WriteColourAt(7, 13, UserArea32, PadRight('Delaying in     seconds', 40));
+      WriteColourAt(7, 13, UserArea28, PadRight('Delaying in     seconds', 40));
       StartClock(8);
-      while (DialArea47>ElapsedSecs(8)) and not GetScreSave do begin
-        WriteColourAt(19, 13, ModeArea39, NumberField(DialArea47-ElapsedSecs(8), 3));
+      while (DialArea44>ElapsedSecs(8)) and not GetScreSave do begin
+        WriteColourAt(19, 13, ModeArea37, NumberField(DialArea44-ElapsedSecs(8), 3));
       end;
       LastKey := 0;
       if GetScreSave then begin
@@ -1099,17 +1107,18 @@ begin
         LastKey := 0;
       end;
     end;
+    TaskEnvUpdateTaskEnv5;
   until (LastKey=27) or (LastKey=32);
-  WriteColourAt(7, 13, UserArea32, RepeatChar(32, 40));
+  WriteColourAt(7, 13, UserArea28, RepeatChar(32, 40));
   if LastKey<>27 then begin
-    RunTermEng3('Voice call  : '+PFields8(DialArea27View[Num6])^.f+', '+PFields19(DialArea27View[Num6])^.f);
+    RunTermEng3('Voice call  : '+PFields8(FidoArea32View[Num6])^.f+', '+PFields24(FidoArea32View[Num6])^.f);
     WriteAt(7, 11, PadRight('Esc         Stop voice call', 48));
     WriteAt(7, 13, 'Return      Continue in Terminate');
-    ColourRect(7, 11, 14, 13, ord(ModeArea39));
+    ColourRect(7, 11, 14, 13, ord(ModeArea37));
     if not DialArea13 then begin
       StartClock(1);                                                  { Mark the start of the interval. }
     end;
-    DialerReadDateFile(PFields19(DialArea27View[Num6])^.f, FaxCArea26);
+    DialerReadDateFile(PFields24(FidoArea32View[Num6])^.f, FaxCArea22);
     if DialArea16>0 then begin
       inc(DialArea9, DialArea16);
       DialArea16 := 0;
@@ -1118,45 +1127,45 @@ begin
     DialArea16 := 0;
     DialArea10 := 0;
     EngArea20 := 1;
-    DgroArea162 := 0;
+    DgroArea291 := 0;
     EngArea16 := 0;
     EngArea17 := 0;
-    DialArea24 := true;
-    SetuArea12 := 0;
-    while (SetuArea12<>27) and ((SetuArea12<>13) and DialArea24) do begin
-      if DgroArea162View<>MenuFmtReadTime3 then begin
-        DialArea25 := true;
-        TermEngGetTermEng11(DialArea20, DialArea21);
-        DialArea25 := false;
-        UserArea95 := UserArea33;
+    DialArea22 := true;
+    UserArea12 := 0;
+    while (UserArea12<>27) and ((UserArea12<>13) and DialArea22) do begin
+      if DgroArea291View<>MenuFmtReadTime3 then begin
+        DialArea23 := true;
+        TermEngGetTermEng11(FidoArea20, FidoArea21);
+        DialArea23 := false;
+        UserArea76 := SetuArea17;
         WriteAt(14, 3, MenuFmtReadTime3);
         WriteAt(14, 4, GetMenuFmt(1));
-        KeysArea26 := TermEngGetTermEng10(pointer(ElapsedSecs(1)));
-        if (DialArea49>0) and (KeysArea26>=DialArea49) then begin
-          UserArea95 := char(ord(UserArea33) or 128);
+        KeysArea24 := TermEngGetTermEng10(pointer(ElapsedSecs(1)));
+        if (DialArea46>0) and (KeysArea24>=DialArea46) then begin
+          UserArea76 := char(ord(SetuArea17) or 128);
         end else begin
-          UserArea95 := UserArea33;
+          UserArea76 := SetuArea17;
         end;
-        WriteAt(14, 5, StrUtilDeleteText4(KeysArea26));
-        if pointer(HostArea37)<>nil then begin
-          WriteAt(14, 6, StrUtilDeleteText4(KeysArea26*HostArea37 div 1000));
+        WriteAt(14, 5, StrUtilDeleteText4(KeysArea24));
+        if pointer(UserArea55)<>nil then begin
+          WriteAt(14, 6, StrUtilDeleteText4(KeysArea24*UserArea55 div 1000));
         end;
-        DgroArea162View := MenuFmtReadTime3;
+        DgroArea291View := MenuFmtReadTime3;
       end;
       TaskEnvUpdateTaskEnv5;
       if GetScreSave then begin
-        SetuArea12 := ScreSaveGetScreSave;
-        if StarArea11=1 then begin
+        UserArea12 := ScreSaveGetScreSave;
+        if StarArea12=1 then begin
           ShowDialogsConfiguration;
-          SetuArea12 := 27;
+          UserArea12 := 27;
         end;
-        case SetuArea12 of
+        case UserArea12 of
           27: begin
             ReportDialogsCarrier2(1);
-            FileArea15 := Num6;
+            FileArea20 := Num6;
             TermKeysUpdateTime(1, nil);
-            inc(PFields37(DialArea27View[Num6])^.f);
-            if DialArea42<>0 then begin
+            inc(PFields37(FidoArea32View[Num6])^.f);
+            if DialArea39<>0 then begin
               LastKey := 4095;                                        { Check the keyboard input. }
             end;
           end;
@@ -1166,13 +1175,13 @@ begin
         end;
       end;
     end;
-    if SetuArea12<>13 then begin
-      DialArea24 := false;
+    if UserArea12<>13 then begin
+      DialArea22 := false;
     end;
   end;
   CloseWindow;
   if Value<>0 then begin
-    EngArea31 := true;
+    EngArea33 := true;
   end;
   LogiArea2 := 0;
 end;
@@ -1185,73 +1194,70 @@ var
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-35, 5, char(CentreCol+35), char(11), UserArea31, UserArea32, 3, 2, HostArea11, ' Manual dialing ');
-  UserArea95 := UserArea31;
+  OpenWindow(CentreCol-35, 5, char(CentreCol+35), char(11), UserArea26, UserArea28, 3, 2, UserArea27, ' Manual dialing ');
+  UserArea76 := UserArea26;
   for CallArea4 := 1 to 5 do begin
     WriteAt(21, ord(CallArea4Ch), 'Г');
   end;
-  WriteAt(21, 0, UserArea8);
-  WriteAt(21, 6, UserArea9);
-  WriteColourAt(2, 1, UserArea32, 'Dial modem number');
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 6, ModeArea3);
+  WriteColourAt(2, 1, UserArea28, 'Dial modem number');
   WriteAt(2, 2, 'Dial voice number');
   WriteAt(2, 3, 'Search nodelist');
   WriteAt(2, 4, 'Nodelists');
   WriteAt(2, 5, 'Edit manual record');
-  WriteColourAt(23, 1, UserArea33, PFields38(DialArea27)^.f);         { Display the text with its screen attribute. }
-  WriteAt(23, 2, PFields38(DialArea27)^.f);
-  PFields7(DialArea27)^.f := 0;
-  PFields39(DialArea27)^.f := CallArea13;
-  ProtArea3 := 1;
-  NodeArea15 := 0;
-  NodeArea17 := 0;
-  PFields26(DialArea27)^.f := 1;
+  WriteColourAt(23, 1, SetuArea17, PFields38(FidoArea32)^.f);         { Display the text with its screen attribute. }
+  WriteAt(23, 2, PFields38(FidoArea32)^.f);
+  PFields7(FidoArea32)^.f := 0;
+  ProtArea2 := 1;
+  NodeArea18 := 0;
+  NodeArea20 := 0;
   repeat
     SetHelpTopic('PHONEBOO.HLP', '^hM^n');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    { Check the keyboard input. }
-    LastKey := PickItem(1, 5, ProtArea3, ord(UserArea34), 1, 20, 0);
-    if LastKey=13 then begin
-      case ProtArea3 of
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 5, ProtArea2, ord(ModeArea38), 1, 20, 0);
+    if LastKey=13 then begin                                          { Check the keyboard input. }
+      case ProtArea2 of
         1..2: begin
-          SetuArea12 := GetTermEng3(23, ProtArea3, 25, PFields38(DialArea27)^.f);
+          UserArea12 := GetTermEng3(23, ProtArea2, 25, PFields38(FidoArea32)^.f);
           LastKey := 0;
-          if (SetuArea12<>27) and (PFields32(DialArea27)^.f<>0) then begin
+          if (UserArea12<>27) and (PFields32(FidoArea32)^.f<>0) then begin
             if Arg11=0 then begin
               TermKeysUpdateTermKeys19('You cannot call from here', 1);
-            end else if ProtArea3=1 then begin
-              LastKey := 57344;                                       { Check the keyboard input. }
+            end else if ProtArea2=1 then begin
+              LastKey := 57344;
             end else begin
-              LastKey := 57345;
+              LastKey := 57345;                                       { Check the keyboard input. }
             end;
           end;
         end;
         3: begin
-          UserArea6 := 1;
-          SetuArea12 := GetTermEng3(31, 3, 38, NodeArea15View);
-          UserArea6 := 0;
-          NodeArea15View := UpdateApmiApmo4(NodeArea15View);
-          if (SetuArea12<>27) and (NodeArea15<>0) then begin
-            HostArea6 := TermKeysGetTermKeys25(NodeArea15View, CnstArea19View[FidoArea22].a);
+          SetuArea8 := 1;
+          UserArea12 := GetTermEng3(31, 3, 38, NodeArea18View);
+          SetuArea8 := 0;
+          NodeArea18View := UpdateApmiApmo4(NodeArea18View);
+          if (UserArea12<>27) and (NodeArea18<>0) then begin
+            HostArea10 := TermKeysGetTermKeys25(NodeArea18View, CnstArea19View[FidoArea37].a);
             { Display the text with its screen attribute. }
-            WriteColourAt(31, 3, UserArea33, PadRight(NodeArea15View, 38));
-            FileArea14 := FaxArea8;
-            FaxArea8 := chr(192);
+            WriteColourAt(31, 3, SetuArea17, PadRight(NodeArea18View, 38));
+            FileArea19 := FaxArea12;
+            FaxArea12 := chr(192);
             Value5 := 1;
             WriteAt(23, 3, LongStr(word(Value5)));
             repeat
-              FidoArea9 := false;
+              FidoArea18 := false;
               if (length(TermKeysGetTermKeys24(Value5))<>0) and CnstArea25View[Value5].a then begin
                 assign(PbFiArea18, TermKeysGetTermKeys24(Value5));
-                {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
+                {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
                 reset(PbFiArea18);                                    { Open an existing file. }
-                NodeArea7 := ioresult;
-                if NodeArea7=0 then begin
+                NodeArea8 := ioresult;
+                if NodeArea8=0 then begin
                   WriteAt(23, 3, LongStr(word(Value5)));
                   ImpoArea3Value := 0;
                   CallArea5 := 0;
                   LastKey := 0;
-                  FidoArea9 := false;
-                  {$I+}while not eof(PbFiArea18) and ((LastKey<>27) and not FidoArea9) do begin{$I-}
+                  FidoArea18 := false;
+                  {$I+}while not eof(PbFiArea18) and ((LastKey<>27) and not FidoArea18) do begin{$I-}
                     if CallArea5 mod 100=0 then begin
                       WriteAt(25, 3, NumberField(CallArea5, 5));
                       if GetScreSave then begin
@@ -1260,23 +1266,23 @@ begin
                     end;
                     ReadTermKeys(0);
                     if PbFiArea2Ch<>#0 then begin
-                      if HostArea6<>0 then begin
+                      if HostArea10<>0 then begin
                         if TermKeysGetTermKeys10 and (PbFiArea2Ch<>#0) then begin
-                          FidoArea9 := true;
+                          FidoArea18 := true;
                         end;
-                      end else if pos(NodeArea15View, UpdateApmiApmo4(PbFiArea2))<>0 then begin
-                        FidoArea9 := true;
+                      end else if pos(NodeArea18View, UpdateApmiApmo4(PbFiArea2))<>0 then begin
+                        FidoArea18 := true;
                       end;
                     end;
-                    if FidoArea9 then begin
-                      FidoArea31 := LeadingNumber(KeysArea17);
-                      FidoArea32 := LeadingNumber(KeysArea18);
-                      FidoArea33 := LeadingNumber(KeysArea19);
-                      FidoArea34 := LeadingNumber(KeysArea20);
-                      UserArea18 := 89;
-                      ModeArea24 := 78;
+                    if FidoArea18 then begin
+                      FidoArea46 := LeadingNumber(KeysArea15);
+                      FidoArea47 := LeadingNumber(KeysArea16);
+                      FidoArea48 := LeadingNumber(KeysArea17);
+                      FidoArea49 := LeadingNumber(KeysArea18);
+                      HostArea27 := 89;
+                      ModeArea22 := 78;
                       { Extract the required part of the string. }
-                      CallArea4 := ord(ShowDialogs2(copy(TermKeysGetTermKeys9(FidoArea31View3)+', '+copy(ReplaceChars(
+                      CallArea4 := ord(ShowDialogs2(copy(TermKeysGetTermKeys9(FidoArea46View2)+', '+copy(ReplaceChars(
   StrUtilGetStrUtil52(PbFiArea2, 5), [95],
     32), 1, 35)+', '+copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3), [95], 32), 1, 30), 1, ord(ScreenCols)-10),
   'Yes', 'No', 'Exit', 3, 1));
@@ -1285,50 +1291,50 @@ begin
                           LastKey := 13;
                         end;
                         2: begin
-                          FidoArea9 := false;
+                          FidoArea18 := false;
                         end;
                         3: begin
                           LastKey := 27;                              { Check the keyboard input. }
-                          FidoArea9 := false;
+                          FidoArea18 := false;
                         end;
                       end;
                     end;
                   end;
                   close(PbFiArea18);
-                  NodeArea7 := ioresult;
+                  NodeArea8 := ioresult;
                   WriteAt(25, 3, NumberField(CallArea5, 5));
-                  UserArea95 := UserArea33;
-                  if FidoArea9 then begin
+                  UserArea76 := SetuArea17;
+                  if FidoArea18 then begin
                     { Extract the required part of the string. }
-                    NodeArea15View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3), [95], 32), 1, 30);
-                    NodeArea17View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 6), [95], 32), 1, 25);
-                    PFields26(DialArea27)^.f := NodeArea11;
-                    if TermKeysGetTermKeys7(NodeArea17View, Value) then begin
-                      delete(NodeArea17View, 1, CnstArea87View[Value].a);
-                      NodeArea17View := FidoArea23View[Value]+NodeArea17View;
+                    NodeArea18View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3), [95], 32), 1, 30);
+                    NodeArea20View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 6), [95], 32), 1, 25);
+                    PFields41(FidoArea32)^.f := NodeArea14;
+                    if TermKeysGetTermKeys7(NodeArea20View, Value) then begin
+                      delete(NodeArea20View, 1, CnstArea87View[Value].a);
+                      NodeArea20View := HostArea52View[Value]+NodeArea20View;
                     end else begin
-                      NodeArea17View := PbSeArea104+NodeArea17View;
+                      NodeArea20View := PbSeArea106+NodeArea20View;
                     end;
                     for CallArea4 := 1 to 2 do begin
-                      WriteAt(23, ord(CallArea4Ch), PadRight(copy(NodeArea17View, 1, 30), 30));
+                      WriteAt(23, ord(CallArea4Ch), PadRight(copy(NodeArea20View, 1, 30), 30));
                     end;
                     { Extract the required part of the string. }
-                    NodeArea15View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3)+', '+StrUtilGetStrUtil52(
+                    NodeArea18View := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3)+', '+StrUtilGetStrUtil52(
   PbFiArea2, 5), [95], 32), 1, 39);
-                    WriteAt(31, 3, PadRight(copy(NodeArea15View, 1, 38), 38));
-                    PFields43(DialArea27)^.f := NodeArea15View;
-                    PFields38(DialArea27)^.f := NodeArea17View;
+                    WriteAt(31, 3, PadRight(copy(NodeArea18View, 1, 38), 38));
+                    PFields43(FidoArea32)^.f := NodeArea18View;
+                    PFields38(FidoArea32)^.f := NodeArea20View;
                   end else begin
                     WriteAt(31, 3, PadRight('No luck', 38));
                   end;
                 end else begin
-                  TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea7), 1);
+                  TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
                 end;
               end;
               inc(Value5);
-            until FidoArea9 or ((Value5>8) or (LastKey=27));          { Check the keyboard input. }
+            until FidoArea18 or ((Value5>8) or (LastKey=27));         { Check the keyboard input. }
             LastKey := 0;
-            FaxArea8 := FileArea14;
+            FaxArea12 := FileArea19;
           end;
           LastKey := 0;
         end;
@@ -1336,9 +1342,9 @@ begin
           ModemEdUpdateSetup2;
         end;
         5: begin
-          PFields39(DialArea27)^.f := CallArea13;
+          PFields44(FidoArea32)^.f := CallArea13;
           UserProfUpdateUserProf3(0, 0);
-          CallArea13 := PFields39(DialArea27)^.f;
+          CallArea13 := PFields44(FidoArea32)^.f;
           LastKey := 0;                                               { Check the keyboard input. }
         end;
       end;

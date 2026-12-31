@@ -11,7 +11,7 @@ procedure fInitPort(Arg7: pointer; Arg8: byte; Arg9: longint; Arg10: byte; Arg11
     word);
 procedure ApFossilClearApFossil3(Arg4: pointer);
 procedure ApFossilUpdateApFossil43(var Arg4);
-procedure UpdateApFossil(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil44(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 function GetApFossil(Arg3: longint; var Arg4): boolean;
 procedure ApFossilClearApFossil4(Arg10: pointer; Arg6: pointer; Arg3: byte; Arg5: shortint; Arg4: shortint);
 procedure DispatchApFossil(Arg7: pointer; var Arg12; var Arg10; var Arg6; var Arg5; Arg4: byte);
@@ -29,10 +29,10 @@ procedure fPutChar(Arg5: pointer; Arg4: byte);
 function ApFossilGetApFossil5(Arg4: pointer): boolean;
 function fTransReady(Arg4: pointer): boolean;
 procedure RunApFossil(Arg4: longint);
-procedure UpdateApFossil2(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApFossil3(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApFossil4(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateApFossil5(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil49(Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil50(Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil51(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil52(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 procedure SetApFossil6(Arg5: pointer; Arg4: word);
 function GetApFossil2(Arg4: pointer): byte;
 function GetApFossil3(Arg4: pointer): byte;
@@ -44,7 +44,7 @@ procedure RunApFossil6(Arg6: longint; Arg3: word; Arg5: word; Arg4: word);
 procedure SetApFossil9(Arg8: pointer; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
 procedure ApFossilUpdateApFossil53(Arg3: pointer; Arg5: byte; Arg4: byte);
 procedure SetApFossil10;
-procedure UpdateApFossil6;
+procedure ApFossilUpdateApFossil54;
 implementation
 
 procedure ApFossilUpdateApFossil42(var Arg4);
@@ -120,22 +120,22 @@ begin
           FieldValue5 := 0;
           FieldValue6 := 0;
           FieldValue7 := 0;
-          FieldValue8 := DgroArea200;
-          FieldValue9 := DgroArea201;
+          FieldValue8 := DgroArea332;
+          FieldValue9 := DgroArea333;
           FieldValue10 := 0;
           FieldValue11 := 0;
           FieldValue12 := 0;
           FieldValue13 := 0;
-          FieldWord := EngArea46 or DgroArea13;
+          FieldWord := EngArea48 or DgroArea14;
           FieldValue14 := 0;
           FieldValue15 := 0;
           FieldValue16 := 1;
           FieldValue17 := 0;
           FieldValue18 := 0;
           FieldCount := longint(@ApFossilUpdateApFossil43);
-          FieldCount2 := longint(@UpdateApPort);
+          FieldCount2 := longint(@ApPortUpdateApPort48);
           FieldCount3 := 0;
-          FieldCount4 := longint(@GetApPort7);
+          FieldCount4 := longint(@ApPortGetApPort7);
           FieldValue19 := 0;
           FieldValue20 := 0;
           FieldCount5 := 0;
@@ -228,7 +228,7 @@ begin
 end;
 
 
-procedure UpdateApFossil(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil44(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
   PortResult := 18911;
@@ -698,25 +698,25 @@ begin
 end;
 
 
-procedure UpdateApFossil2(Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil49(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApFossil3(Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil50(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApFossil4(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil51(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApFossil5(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure ApFossilUpdateApFossil52(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -727,7 +727,7 @@ procedure SetApFossil6(Arg5: pointer; Arg4: word);
 begin
   PortResult := Arg4;
   with PView18(Arg5)^ do begin
-    if longint(@UpdateApPort)<>FieldCount26 then begin
+    if longint(@ApPortUpdateApPort48)<>FieldCount26 then begin
       FieldData12(FieldCount27, Arg4);
       if FieldValue41<>0 then begin
         PortResult := PortResult mod 10000;
@@ -935,41 +935,41 @@ end;
 procedure SetApFossil10;
 
 begin
-  UartArea34 := longint(@fInitPort);
-  UartArea35 := longint(@AllocateApFossil);
-  UartArea36 := longint(@ApFossilUpdateApFossil43);
-  ComArea2 := longint(@ApFossilClearApFossil4);
-  UartArea37 := longint(@DispatchApFossil);
-  FaxCArea34 := longint(@SetApFossil12);
-  UartArea38 := longint(@ApFossilUpdateApFossil45);
-  CompArea3 := longint(@ApFossilUpdateApFossil33);
-  UartArea39 := longint(@ApFossilUpdateApFossil48);
-  FaxCArea35 := longint(@fPutChar);
-  CompArea4 := longint(@ApFossilGetApFossil5);
-  UartArea40 := longint(@fTransReady);
-  UartArea41 := longint(@RunApFossil);
-  ComArea4 := longint(@UpdateApFossil2);
-  UartArea42 := longint(@UpdateApFossil3);
-  UartArea43 := longint(@UpdateApFossil4);
-  UartArea44 := longint(@UpdateApFossil5);
-  CompArea5 := longint(@SetApFossil6);
-  UartArea45 := longint(@GetApFossil2);
-  UartArea46 := longint(@GetApFossil3);
-  UartArea47 := longint(@RunApFossil11);
-  UartArea48 := longint(@GetApFossil4);
-  ComArea5 := longint(@SetApFossil8);
-  UartArea49 := longint(@GetApFossil5);
-  UartArea50 := longint(@RunApFossil6);
-  ComArea6 := longint(@SetApFossil9);
-  ComArea7 := longint(@ApFossilUpdateApFossil53);
-  UartArea51 := longint(@UpdateApFossil);
+  UartArea35 := longint(@fInitPort);
+  UartArea36 := longint(@AllocateApFossil);
+  UartArea37 := longint(@ApFossilUpdateApFossil43);
+  ComArea3 := longint(@ApFossilClearApFossil4);
+  UartArea38 := longint(@DispatchApFossil);
+  ExtPArea39 := longint(@SetApFossil12);
+  UartArea39 := longint(@ApFossilUpdateApFossil45);
+  CompArea4 := longint(@ApFossilUpdateApFossil33);
+  UartArea40 := longint(@ApFossilUpdateApFossil48);
+  FaxCArea30 := longint(@fPutChar);
+  CompArea5 := longint(@ApFossilGetApFossil5);
+  UartArea41 := longint(@fTransReady);
+  UartArea42 := longint(@RunApFossil);
+  ComArea5 := longint(@ApFossilUpdateApFossil49);
+  UartArea43 := longint(@ApFossilUpdateApFossil50);
+  UartArea44 := longint(@ApFossilUpdateApFossil51);
+  UartArea45 := longint(@ApFossilUpdateApFossil52);
+  CompArea6 := longint(@SetApFossil6);
+  UartArea46 := longint(@GetApFossil2);
+  UartArea47 := longint(@GetApFossil3);
+  UartArea48 := longint(@RunApFossil11);
+  UartArea49 := longint(@GetApFossil4);
+  ComArea6 := longint(@SetApFossil8);
+  UartArea50 := longint(@GetApFossil5);
+  UartArea51 := longint(@RunApFossil6);
+  ComArea7 := longint(@SetApFossil9);
+  ComArea8 := longint(@ApFossilUpdateApFossil53);
+  UartArea52 := longint(@ApFossilUpdateApFossil44);
 end;
 
 
-procedure UpdateApFossil6;
+procedure ApFossilUpdateApFossil54;
 
 begin
-  UartArea52 := longint(@fPutChar);
+  UartArea53 := longint(@fPutChar);
 end;
 
 end.

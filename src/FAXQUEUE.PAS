@@ -77,9 +77,9 @@ procedure FaxQueueSetStatus(var Arg; Arg2: TStr20);
 
 begin
   if not GetFaxQueue2 then begin
-    UpdateApMisc(9804);
+    ApMiscUpdateApMisc(9804);
   end else if not GetSmalHel3(pointer(Arg), 2433) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView2(pointer(Arg))^ do begin
       FaxDataSetStatus(FieldPtr, Arg2);
@@ -87,7 +87,7 @@ begin
         UpdateSmalHel3(pointer(Arg), 2433);
       end else begin
         with PView(FieldPtr)^ do begin
-          FieldWord := DgroArea33;
+          FieldWord := DgroArea76;
           FieldValue := 5;
         end;
         FieldWord2 := 1;
@@ -126,11 +126,11 @@ begin
         FieldWord4 := ofs(Temp3);
         FaxQueueCallDos(FieldValue4);
         if integer(FieldWord5)>0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           word(Arg2) := FieldWord5;
         end else begin
           word(Arg2) := 0;
-          UpdateApMisc(-longint(FieldWord5));
+          ApMiscUpdateApMisc(-longint(FieldWord5));
         end;
       end;
     end;
@@ -150,10 +150,10 @@ begin
         FieldValue6 := Arg6;
         FaxQueueCallDos(FieldValue7);
         if FieldWord7=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           word(Arg2) := FieldWord8;
         end else begin
-          UpdateApMisc(-longint(FieldWord7));
+          ApMiscUpdateApMisc(-longint(FieldWord7));
           word(Arg2) := 0;
         end;
       end;
@@ -172,10 +172,10 @@ begin
         FieldValue8 := Arg;
         FaxQueueCallDos(FieldValue9);
         if FieldWord9=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           word(Arg2) := FieldWord10;
         end else begin
-          UpdateApMisc(-longint(FieldWord9));
+          ApMiscUpdateApMisc(-longint(FieldWord9));
           word(Arg2) := 0;
         end;
       end;
@@ -196,9 +196,9 @@ begin
         FieldValue10 := Arg2;
         FaxQueueCallDos(FieldValue11);
         if FieldWord13=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end else begin
-          UpdateApMisc(-longint(FieldWord13));
+          ApMiscUpdateApMisc(-longint(FieldWord13));
         end;
       end;
     end;
@@ -219,11 +219,11 @@ begin
         FieldValue13 := byte(Arg3);
         FaxQueueCallDos(FieldValue14);
         if integer(FieldWord14)>=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           word(Arg3) := FieldWord14;
         end else begin
           word(Arg3) := 0;
-          UpdateApMisc(-longint(FieldWord14));
+          ApMiscUpdateApMisc(-longint(FieldWord14));
         end;
       end;
     end;
@@ -242,9 +242,9 @@ begin
         FieldWord16 := ofs(byte(Arg2));
         FaxQueueCallDos(FieldValue15);
         if FieldWord17=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end else begin
-          UpdateApMisc(-longint(FieldWord17));
+          ApMiscUpdateApMisc(-longint(FieldWord17));
         end;
       end;
     end;
@@ -271,9 +271,9 @@ begin
         FieldWord21 := ofs(Temp3);
         FaxQueueCallDos(FieldValue16);
         if FieldWord22=0 then begin
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end else begin
-          UpdateApMisc(-longint(FieldWord22));
+          ApMiscUpdateApMisc(-longint(FieldWord22));
         end;
       end;
     end;
@@ -329,12 +329,12 @@ var
   begin
     with PView24(PPointer(Arg8)^)^ do begin
       FaxQueueAssignFile := false;
-      FieldCh := FaxArea8;
-      FaxArea8 := ApMiscGetApMisc3;
+      FieldCh := FaxArea12;
+      FaxArea12 := ApMiscGetApMisc3;
       assign(Temp19, Arg);                                            { Associate the file with its DOS name. }
       reset(Temp19);
-      FaxArea8 := FieldCh;
-      UpdateApMisc(ioresult);
+      FaxArea12 := FieldCh;
+      ApMiscUpdateApMisc(ioresult);
       if PortStatus=0 then begin
         fillchar(byte(Arg17), 2048, 0);
         Num6 := 0;
@@ -381,19 +381,19 @@ var
     FaxQueueReadBlock := 0;
     case Value5 of
       0: begin
-        Letter := FaxArea8;
-        FaxArea8 := ApMiscGetApMisc3;
+        Letter := FaxArea12;
+        FaxArea12 := ApMiscGetApMisc3;
         assign(Temp23, Arg14);                                        { Associate the file with its DOS name. }
         reset(Temp23);
-        FaxArea8 := Letter;
-        UpdateApMisc(ioresult);
+        FaxArea12 := Letter;
+        ApMiscUpdateApMisc(ioresult);
         Num7 := 0;
         Num8 := 0;
         while (PortStatus=0) and not eof(Temp23) do begin
           readln(Temp23, Temp9);
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           inc(Num7);
-          if (pos(#12, Temp9)<>0) or (Num7>DgroArea27) then begin     { Locate the text in the string. }
+          if (pos(#12, Temp9)<>0) or (Num7>DgroArea66) then begin     { Locate the text in the string. }
             inc(Num8);
             Num7 := 0;
           end;
@@ -410,14 +410,14 @@ var
         FaxQueueReadBlock := 1;
       end;
       2: begin
-        Letter := FaxArea8;
-        FaxArea8 := ApMiscGetApMisc3;
+        Letter := FaxArea12;
+        FaxArea12 := ApMiscGetApMisc3;
         assign(Temp24, Arg14);                                        { Associate the file with its DOS name. }
         reset(Temp24, 1);
-        FaxArea8 := Letter;
+        FaxArea12 := Letter;
         blockread(Temp24, Temp22, 4100, Num10);
         close(Temp24);
-        UpdateApMisc(ioresult);
+        ApMiscUpdateApMisc(ioresult);
         if PortStatus<>0 then begin
           exit;
         end;
@@ -465,10 +465,10 @@ begin
           FieldWord27 := ofs(FieldValue32);
           FaxQueueCallDos(FieldValue33);
           if FieldWord28>0 then begin
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             word(Arg2) := FieldWord28;
           end else begin
-            UpdateApMisc(-longint(FieldWord28));
+            ApMiscUpdateApMisc(-longint(FieldWord28));
             word(Arg2) := 0;
           end;
         end;
@@ -476,7 +476,7 @@ begin
         Num3 := 2559;
         if not GetSmalHel3(Addr, Num3) then begin
           word(Arg2) := 0;
-          UpdateApMisc(8);
+          ApMiscUpdateApMisc(8);
         end else begin
           fillchar(PByte(Addr)^, Num3, 0);                            { Initialise the work area. }
           with PView27(Addr)^ do begin
@@ -510,11 +510,11 @@ begin
               Value5 := 0;
             end;
           end;
-          FieldCh2 := FaxArea8;
-          FaxArea8 := ApMiscGetApMisc3;
+          FieldCh2 := FaxArea12;
+          FaxArea12 := ApMiscGetApMisc3;
           assign(Temp13, Arg14);                                      { Associate the file with its DOS name. }
           reset(Temp13, 1);
-          FaxArea8 := FieldCh2;
+          FaxArea12 := FieldCh2;
           Temp14.f := filesize(Temp13);
           close(Temp13);
           if ioresult<>0 then begin
@@ -546,9 +546,9 @@ begin
             rewrite(Temp13, 1);
             blockwrite(Temp13, PByte(Addr)^, Num2+511, Num4);
             close(Temp13);
-            UpdateApMisc(ioresult);
+            ApMiscUpdateApMisc(ioresult);
             if Num2+511<>Num4 then begin
-              UpdateApMisc(101);
+              ApMiscUpdateApMisc(101);
             end;
             UpdateSmalHel3(Addr, Num3);
             FaxQueueSetStatus2(Arg8, Temp9, word(Arg2));
@@ -619,7 +619,7 @@ begin
     end;
     if FieldPtr12<>nil then begin
       if FieldData<>0 then begin
-        UpdateApMisc(2926);
+        ApMiscUpdateApMisc(2926);
         FaxQueueSetStatus9 := true;
       end else begin
         FaxQueueSetStatus9 := false;
@@ -688,7 +688,7 @@ begin
               FieldWord37 := 4;
             end;
             5: begin
-              UpdateApMisc(2926);
+              ApMiscUpdateApMisc(2926);
             end;
           end;
           NewTimer(FieldValue43, FaxQArea);                           { Start the timeout. }
@@ -721,7 +721,7 @@ begin
             if FlagIsSet(FieldWord38, 2) then begin                   { Test the selected bits. }
               FieldValue42 := 3;
             end else begin
-              UpdateApMisc(0);
+              ApMiscUpdateApMisc(0);
               RunFaxData(Arg2, 0, 1);
               FieldValue42 := 5;
             end;
@@ -730,7 +730,7 @@ begin
         end;
         3: begin
           if TimerExpired(FieldData3) then begin                      { Test for timeout. }
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             RunFaxData(Arg2, 0, 1);
             FieldValue42 := 5;
           end;
@@ -755,7 +755,7 @@ procedure FaxQueueSetStatus11(Arg2: pointer);
 begin
   with PView41(Arg2)^ do begin
     with PView40(FieldPtr15)^ do begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       FieldWord43 := 20;
       FieldValue46 := 1;
       NewTimer(FieldValue45, FieldWord44);                            { Start the timeout. }
@@ -809,7 +809,7 @@ begin
         end else if (PortStatus<>0) and FieldFlag then begin
           NewTimer(FieldValue50, 0);                                  { Start the timeout. }
           FieldFlag := false;
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           RunFaxData(Arg2, 0, 1);
         end;
         if PortStatus=0 then begin
@@ -818,7 +818,7 @@ begin
               if FieldFlag then begin
                 NewTimer(FieldValue50, 0);
                 FieldFlag := false;
-                UpdateApMisc(0);
+                ApMiscUpdateApMisc(0);
                 RunFaxData(Arg2, 0, 1);
               end else begin
                 FieldWord45 := 20;
@@ -831,12 +831,12 @@ begin
               FieldWord45 := 24;
             end;
             5: begin
-              UpdateApMisc(2926);
+              ApMiscUpdateApMisc(2926);
             end;
           end;
         end else if PortStatus=514 then begin
           FieldWord45 := 20;
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end else begin
           FieldValue49 := 4;
         end;
@@ -885,7 +885,7 @@ begin
               RunFaxData(Arg2, 0, 1);
               FieldValue49 := 5;
             end else begin
-              NewTimer(FieldValue50, DgroArea28);
+              NewTimer(FieldValue50, OpCrArea);
             end;
           end;
         end;

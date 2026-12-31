@@ -40,7 +40,7 @@ procedure SetFifoBuffering(Arg3: word; Arg4: boolean; Arg5: byte);
 function FifoStatus(Arg5: word): boolean;
 procedure SaveUartState(Arg3: word; var Arg5);
 procedure RestoreUartState(Arg3: word; Arg5: TByteArray12);
-procedure UpdateApUart;
+procedure ApUartUpdateApUart16;
 procedure ActivateApUart;
 procedure ApUartUpdateApUart17;
 implementation
@@ -92,13 +92,13 @@ begin
       end else begin
         if (Arg3=2) or (Arg3=3) then begin
           if (UartDefaults=0) or (UartDefaults=2) and IsPS2 then begin
-            CnstArea42View[Arg3] := CnstArea147View[Arg3];
+            CnstArea42View[Arg3] := CnstArea149View[Arg3];
             CnstArea43View[Arg3] := PbSeArea2View[Arg3];
             CnstArea44View[Arg3] := PbSeArea3View[Arg3];
           end else if (UartDefaults=1) or (UartDefaults=2) and not IsPS2 then begin
             CnstArea42View[Arg3] := PbSeArea3View2[Arg3];
-            CnstArea43View[Arg3] := CnstArea148View[Arg3];
-            CnstArea44View[Arg3] := CnstArea149View[Arg3];
+            CnstArea43View[Arg3] := CnstArea150View[Arg3];
+            CnstArea44View[Arg3] := CnstArea151View[Arg3];
           end;
         end;
         FieldWord := CnstArea42View[Arg3];
@@ -115,9 +115,9 @@ begin
               Value := 0;
               Value3 := 1;
               while (Value=0) and (Value3<=8) do begin
-                if CnstArea150View[Value3]=0 then begin
+                if CnstArea152View[Value3]=0 then begin
                   Value := 1;
-                  CnstArea150View[Value3] := 1;
+                  CnstArea152View[Value3] := 1;
                   FieldValue3 := Value3;
                 end else begin
                   inc(Value3);
@@ -140,8 +140,8 @@ begin
             FieldValue5 := 0;
             FieldValue6 := 0;
             FieldValue7 := 0;
-            FieldValue8 := DgroArea200;
-            FieldValue9 := DgroArea201;
+            FieldValue8 := DgroArea332;
+            FieldValue9 := DgroArea333;
             FieldValue10 := 0;
             FieldValue11 := 0;
             FieldValue12 := 0;
@@ -163,16 +163,16 @@ begin
             FieldCount9 := 0;
             FieldCount10 := 0;
             FieldCount11 := 0;
-            FieldWord8 := EngArea46;
+            FieldWord8 := EngArea48;
             FieldValue16 := 0;
             FieldValue17 := 1;
             FieldValue18 := 1;
             FieldValue19 := 0;
             FieldWord9 := 0;
             FieldCount12 := longint(@ApUartSetVector);
-            FieldCount13 := longint(@UpdateApPort);
+            FieldCount13 := longint(@ApPortUpdateApPort48);
             FieldCount14 := 0;
-            FieldCount15 := longint(@GetApPort7);
+            FieldCount15 := longint(@ApPortGetApPort7);
             FieldValue20 := 0;
             FieldValue21 := 0;
             FieldValue22 := 0;
@@ -215,7 +215,7 @@ begin
       if PortResult<>0 then begin
         ApUartSetVector2(PPointer(Arg7)^, 1);
         TimeArea3View[FieldValue29] := nil;
-        CnstArea150View[FieldValue30] := 0;
+        CnstArea152View[FieldValue30] := 0;
         UpdateSmalHel3(FieldValue31, ArgView3.f);
         UpdateSmalHel3(FieldValue32, ArgView4);
         UpdateSmalHel3(PPointer(Arg7)^, 166);
@@ -274,7 +274,7 @@ begin
     if FieldValue38<>0 then begin
       UpdateSmalHel3(FieldValue39, FieldWord13);
     end;
-    CnstArea150View[FieldValue40] := 0;
+    CnstArea152View[FieldValue40] := 0;
   end;
   UpdateSmalHel3(PPointer(Arg5)^, 166);
   PPointer(Arg5)^ := nil;
@@ -344,7 +344,7 @@ begin
       FieldCount17 := ArgView5;
     end;
     FieldValue41 := 0;
-    FieldValue41 := CnstArea151View[Arg3] or CnstArea152View[Arg4] or CnstArea153View[Arg5];
+    FieldValue41 := CnstArea153View[Arg3] or CnstArea154View[Arg4] or CnstArea155View[Arg5];
     port[FieldWord15+3] := FieldValue41;                              { Access the hardware port. }
     FieldData3 := Arg3;
     FieldData4 := Arg4;
@@ -700,7 +700,7 @@ begin
       end;
     end;
     if Arg5<>0 then begin
-      SetIntVec(FieldValue61, UartArea16View[FieldValue62]);          { Set the interrupt vector. }
+      SetIntVec(FieldValue61, UartArea17View[FieldValue62]);          { Set the interrupt vector. }
     end;
     Temp := port[Num];
     Value := not Value2;
@@ -792,7 +792,7 @@ procedure SetApUart3(Arg4: pointer; Arg5: word);
 begin
   PortResult := Arg5;
   with PView16(Arg4)^ do begin
-    if longint(@UpdateApPort)<>FieldCount22 then begin
+    if longint(@ApPortUpdateApPort48)<>FieldCount22 then begin
       FieldData7(FieldCount23, Arg5);
     end;
     if FieldValue71<>0 then begin
@@ -1211,66 +1211,66 @@ begin
 end;
 
 
-procedure UpdateApUart;
+procedure ApUartUpdateApUart16;
 
 begin
-  ExitAddress := UartArea16;
+  ExitAddress := UartArea17;
 end;
 
 
 procedure ActivateApUart;
 
 begin
-  UartArea34 := longint(@uInitPort);
-  UartArea35 := longint(@AllocateApUart);
-  UartArea36 := longint(@ApUartSetVector);
-  ComArea2 := longint(@uSetLine);
-  UartArea37 := longint(@uGetLine);
-  FaxCArea34 := longint(@uSetModem);
-  UartArea38 := longint(@uGetModem);
-  CompArea3 := longint(@SetApUart2);
-  UartArea39 := longint(@uPeekChar);
-  FaxCArea35 := longint(@uPutChar);
-  ComArea3 := longint(@uStartTransmitter);
-  CompArea4 := longint(@uCharReady);
-  UartArea40 := longint(@uTransReady);
-  UartArea41 := longint(@uSendBreak);
-  ComArea4 := longint(@uActivatePort);
-  UartArea42 := longint(@ApUartSetVector2);
-  UartArea43 := longint(@uSavePort);
-  UartArea44 := longint(@uRestorePort);
-  CompArea5 := longint(@SetApUart3);
-  UartArea45 := longint(@uUpdateLineStatus);
-  UartArea46 := longint(@uUpdateModemStatus);
-  UartArea47 := longint(@SetApUart4);
-  UartArea48 := longint(@uHWFlowGet);
-  ComArea5 := longint(@uSWFlowSet);
-  UartArea49 := longint(@uSWFlowGet);
-  UartArea50 := longint(@uSWFlowCtl);
-  ComArea6 := longint(@uBufferStatus);
-  ComArea7 := longint(@uBufferFlush);
-  UartArea51 := longint(@SetApUart6);
+  UartArea35 := longint(@uInitPort);
+  UartArea36 := longint(@AllocateApUart);
+  UartArea37 := longint(@ApUartSetVector);
+  ComArea3 := longint(@uSetLine);
+  UartArea38 := longint(@uGetLine);
+  ExtPArea39 := longint(@uSetModem);
+  UartArea39 := longint(@uGetModem);
+  CompArea4 := longint(@SetApUart2);
+  UartArea40 := longint(@uPeekChar);
+  FaxCArea30 := longint(@uPutChar);
+  ComArea4 := longint(@uStartTransmitter);
+  CompArea5 := longint(@uCharReady);
+  UartArea41 := longint(@uTransReady);
+  UartArea42 := longint(@uSendBreak);
+  ComArea5 := longint(@uActivatePort);
+  UartArea43 := longint(@ApUartSetVector2);
+  UartArea44 := longint(@uSavePort);
+  UartArea45 := longint(@uRestorePort);
+  CompArea6 := longint(@SetApUart3);
+  UartArea46 := longint(@uUpdateLineStatus);
+  UartArea47 := longint(@uUpdateModemStatus);
+  UartArea48 := longint(@SetApUart4);
+  UartArea49 := longint(@uHWFlowGet);
+  ComArea6 := longint(@uSWFlowSet);
+  UartArea50 := longint(@uSWFlowGet);
+  UartArea51 := longint(@uSWFlowCtl);
+  ComArea7 := longint(@uBufferStatus);
+  ComArea8 := longint(@uBufferFlush);
+  UartArea52 := longint(@SetApUart6);
 end;
 
 
 procedure ApUartUpdateApUart17;
 
 begin
-  UartArea51 := longint(@SetApUart6);
-  UartArea16 := ExitAddress;
-  ExitAddress := longint(@UpdateApUart);
-  UartArea17 := longint(@ApUartUpdateApUart18);
-  UartArea18 := longint(@ApUartUpdateApUart19);
-  UartArea19 := longint(@ApUartUpdateApUart20);
-  UartArea20 := longint(@ApUartUpdateApUart21);
-  UartArea21 := longint(@UartIntOne);
-  UartArea22 := longint(@UartIntTwo);
-  UartArea23 := longint(@UartIntThree);
-  UartArea24 := longint(@UartIntFour);
-  for UartArea25 := 1 to 8 do begin
-    CnstArea150View[UartArea25] := 0;
+  UartArea52 := longint(@SetApUart6);
+  UartArea17 := ExitAddress;
+  ExitAddress := longint(@ApUartUpdateApUart16);
+  UartArea18 := longint(@ApUartUpdateApUart18);
+  UartArea19 := longint(@ApUartUpdateApUart19);
+  UartArea20 := longint(@ApUartUpdateApUart20);
+  UartArea21 := longint(@ApUartUpdateApUart21);
+  UartArea22 := longint(@UartIntOne);
+  UartArea23 := longint(@UartIntTwo);
+  UartArea24 := longint(@UartIntThree);
+  UartArea25 := longint(@UartIntFour);
+  for UartArea26 := 1 to 8 do begin
+    CnstArea152View[UartArea26] := 0;
   end;
-  UartArea52 := longint(@uPutChar);
+  UartArea53 := longint(@uPutChar);
 end;
 
 end.

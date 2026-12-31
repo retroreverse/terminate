@@ -14,7 +14,7 @@ type
     destructor HostUserUpdateHostUser;
   end;
 procedure UpdateHostUser(Arg: byte; var Arg2);
-function GetHostUser2(Arg2: byte): TStr50;
+function HostUserGetKeyboard(Arg2: byte): TStr50;
 implementation
 procedure UpdateHostUser(Arg: byte; var Arg2);
 begin end;
@@ -32,9 +32,11 @@ begin
 end;
 
 
-function GetHostUser2(Arg2: byte): TStr50;
+function HostUserGetKeyboard(Arg2: byte): TStr50;
 var
   Addr: pointer;
+  Temp: TByteArray1;
+  Temp2: TStr8;
 
 begin
 end;

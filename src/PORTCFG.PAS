@@ -41,7 +41,7 @@ var
   procedure DrawPortCfg;
 
   begin
-    UserArea95 := UserArea33;
+    UserArea76 := SetuArea17;
     if CnstAreaView[ord(ImpoArea4)].a=0 then begin
       ImpoArea4 := chr(1);
     end;
@@ -51,17 +51,17 @@ var
       if CnstAreaView[CallArea4].a<>0 then begin
         if ord(ImpoArea4)=CallArea4 then begin
           { Display the text with its screen attribute. }
-          WriteColourAt(1, CallArea4+1+1, ModeArea39, FileArea22);
+          WriteColourAt(1, CallArea4+1+1, ModeArea37, FileArea29);
         end;
-        UserArea95 := UserArea33;
+        UserArea76 := SetuArea17;
         if CnstArea39View[CallArea4].a=1 then begin
-          if DgroArea165<>0 then begin
+          if DgroArea295<>0 then begin
             WriteAt(25, CallArea4+1+1, 'Test skipped');
           end else begin
-            Temp := ClassifyUart(HostArea23View[ord(CnstArea5View[CallArea4].a)].a, 1);
-            WriteAt(25, CallArea4+1+1, CnstArea105View[Temp]);
+            Temp := ClassifyUart(UserArea41View[ord(CnstArea5View[CallArea4].a)].a, 1);
+            WriteAt(25, CallArea4+1+1, CnstArea114View[Temp]);
             if Temp=4 then begin
-              if FifoStatus(HostArea23View[ord(CnstArea5View[CallArea4].a)].a) then begin
+              if FifoStatus(UserArea41View[ord(CnstArea5View[CallArea4].a)].a) then begin
                 PbFiArea2 := 'FIFO';
               end else begin
                 PbFiArea2 := 'fifo';
@@ -69,9 +69,9 @@ var
               WriteAt(32, CallArea4+1+1, PbFiArea2);
             end;
           end;
-          WriteAt(55, CallArea4+1+1, '$'+VideHelpGetVideHelp2(HostArea23View[ord(CnstArea5View[CallArea4].a)].a)+'    '+
+          WriteAt(55, CallArea4+1+1, '$'+VideHelpGetVideHelp2(UserArea41View[ord(CnstArea5View[CallArea4].a)].a)+'    '+
   NumberField(word(ord(
-    HostArea25View[ord(CnstArea5View[CallArea4].a)].a)), 2)+'    $'+VideHelpGetVideHelp3(ImpoArea4View2[ord(
+    UserArea43View[ord(CnstArea5View[CallArea4].a)].a)), 2)+'    $'+VideHelpGetVideHelp3(ImpoArea4View2[ord(
   CnstArea5View[CallArea4].a)].a));
         end else begin
           WriteAt(25, CallArea4+1+1, GetUart(CnstArea39View[CallArea4].a));
@@ -92,43 +92,43 @@ var
 
   begin
     Value2 := 1;
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-16, 7, char(CentreCol+14), char(18), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(CentreCol-16, 7, char(CentreCol+14), char(18), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Configure comports ');
     WriteAt(9, 1, 'Address  IRQ  Vector');
-    UserArea95 := UserArea31;
-    WriteAt(0, 2, 'Ã'+RepeatChar(ord(ProtArea), 29)+'´');
+    UserArea76 := UserArea26;
+    WriteAt(0, 2, 'Ã'+RepeatChar(ord(UserArea10), 29)+'´');
     WriteAt(7, 2, 'Â');
-    WriteAt(7, 11, UserArea9);
-    ProcessWindows(7, 3, 7, 10, ord(UserArea12));
+    WriteAt(7, 11, ModeArea3);
+    ProcessWindows(7, 3, 7, 10, ord(DialArea4));
     for CallArea4 := 1 to 8 do begin
-      WriteColourAt(2, CallArea4+1+1, UserArea32, 'COM'+LongStr(CallArea4));
-      PutCellAttr(5, CallArea4+1+1, ModeArea39);
+      WriteColourAt(2, CallArea4+1+1, UserArea28, 'COM'+LongStr(CallArea4));
+      PutCellAttr(5, CallArea4+1+1, ModeArea37);
       { Display the text with its screen attribute. }
-      WriteColourAt(9, CallArea4+1+1, UserArea33, '$'+VideHelpGetVideHelp2(HostArea23View[CallArea4].a)+'    '+
+      WriteColourAt(9, CallArea4+1+1, SetuArea17, '$'+VideHelpGetVideHelp2(UserArea41View[CallArea4].a)+'    '+
   NumberField(word(ord(
-    HostArea25View[CallArea4].a)), 2)+'    $'+VideHelpGetVideHelp3(ImpoArea4View2[CallArea4].a));
+    UserArea43View[CallArea4].a)), 2)+'    $'+VideHelpGetVideHelp3(ImpoArea4View2[CallArea4].a));
     end;
     FormatHelpListFiles(6);
     repeat
       SetHelpTopic('COMMUNIC.HLP', '^hConfigure comports^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
       PbFiArea2 := '12345678';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-      LastKey := PickItem(3, 8, Value2, ord(UserArea34), 1, 6, 1);
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));
+      LastKey := PickItem(3, 8, Value2, ord(ModeArea38), 1, 6, 1);
       if LastKey=13 then begin                                        { Check the keyboard input. }
-        with PView(@HostArea23View[Value2].a)^ do begin
+        with PView(@UserArea41View[Value2].a)^ do begin
           Value := 1;
-          UserArea6 := 1;
-          WinPArea9 := false;
+          SetuArea8 := 1;
+          WinPArea12 := false;
           PbFiArea2 := VideHelpGetVideHelp2(FieldWord);
-          LastKey := WinPickGetWinPick22(10, Value2+1+1, UserArea33, char(SetuArea20), 4, PbFiArea2, FileArea9);
+          LastKey := WinPickGetWinPick22(10, Value2+1+1, SetuArea17, char(SetuArea18), 4, PbFiArea2, FileArea9);
           FieldWord := UppercaseVideHelp(PbFiArea2);
-          WriteColourAt(9, Value2+1+1, UserArea33, '$'+VideHelpGetVideHelp2(FieldWord));
+          WriteColourAt(9, Value2+1+1, SetuArea17, '$'+VideHelpGetVideHelp2(FieldWord));
           PbFiArea2 := LongStr(word(FieldValue));
           if LastKey=13 then begin                                    { Check the keyboard input. }
-            LastKey := WinPickGetWinPick22(18, Value2+1+1, UserArea33, char(SetuArea20), 2, PbFiArea2, FileArea9);
+            LastKey := WinPickGetWinPick22(18, Value2+1+1, SetuArea17, char(SetuArea18), 2, PbFiArea2, FileArea9);
           end;
           FieldValue := LeadingNumber(PbFiArea2);
           if (FieldValue<2) or (FieldValue=8) then begin
@@ -138,29 +138,29 @@ var
             FieldValue := 15;
           end;
           { Display the text with its screen attribute. }
-          WriteColourAt(18, Value2+1+1, UserArea33, NumberField(word(FieldValue), 2));
+          WriteColourAt(18, Value2+1+1, SetuArea17, NumberField(word(FieldValue), 2));
           if FieldValue<8 then begin
             PbFiArea2 := VideHelpGetVideHelp3(FieldValue+8);
           end else begin
             PbFiArea2 := VideHelpGetVideHelp3(FieldValue+104);
           end;
           FieldValue2 := UppercaseVideHelp(PbFiArea2);
-          WriteColourAt(25, Value2+1+1, UserArea33, VideHelpGetVideHelp3(FieldValue2));
+          WriteColourAt(25, Value2+1+1, SetuArea17, VideHelpGetVideHelp3(FieldValue2));
         end;
-        UserArea6 := 0;
-        WinPArea9 := true;
+        SetuArea8 := 0;
+        WinPArea12 := true;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
     until LastKey=27;
     LastKey := 0;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
     if PortArea=0 then begin
       RunTermEng7;
     end;
     for Temp2 := 0 to 7 do begin
-      CnstArea42View[Temp2] := HostArea23View[Temp2+1].a;
-      CnstArea43View[Temp2] := HostArea25View[Temp2+1].a;
+      CnstArea42View[Temp2] := UserArea41View[Temp2+1].a;
+      CnstArea43View[Temp2] := UserArea43View[Temp2+1].a;
       CnstArea44View[Temp2] := ImpoArea4View2[Temp2+1].a;
     end;
     if PortArea=0 then begin
@@ -175,7 +175,7 @@ var
     procedure DrawPortCfg2(Arg13: byte);
 
     begin
-      UserArea95 := UserArea33;
+      UserArea76 := SetuArea17;
       with PView2(@CnstArea39View[Arg13].a)^ do begin
         WriteAt(39, 4, PadRight(LongStr(FieldCount), 6));
         WriteAt(39, 6, LongStr(word(FieldValue3))+','+LongStr(word(FieldValue4))+','+FieldCh);
@@ -194,8 +194,8 @@ var
     begin
       with PView3(@CnstArea39View[Arg12].a)^ do begin
         { Display the text with its screen attribute. }
-        WriteColourAt(39, 19, UserArea33, PadRight(copy(StarArea42View[FieldValue10], 1, 36), 37));
-        if StarArea42View4[FieldValue10].a>36 then begin
+        WriteColourAt(39, 19, SetuArea17, PadRight(copy(StarArea44View[FieldValue10], 1, 36), 37));
+        if StarArea44View4[FieldValue10].a>36 then begin
           WriteAt(75, 19, #16);
         end;
       end;
@@ -203,12 +203,12 @@ var
 
 
   begin
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' Device setup ');
-    UserArea95 := UserArea31;
-    WriteAt(37, 0, UserArea8);
-    ProcessWindows(37, 1, 37, 21, ord(UserArea12));
-    WriteAt(37, 22, UserArea9);
-    UserArea95 := UserArea32;
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27, ' Device setup ');
+    UserArea76 := UserArea26;
+    WriteAt(37, 0, ModeArea2);
+    ProcessWindows(37, 1, 37, 21, ord(DialArea4));
+    WriteAt(37, 22, ModeArea3);
+    UserArea76 := UserArea28;
     TermKeysUpdateTermKeys16(2, 1, 'S', 'Serial interface');
     TermKeysUpdateTermKeys16(2, 2, 'C', 'Comport');
     TermKeysUpdateTermKeys16(2, 3, 'D', 'Device name');
@@ -240,7 +240,7 @@ var
       WriteAt(39, 5, YesNo(boolean(FieldValue13)));
       WriteAt(39, 6, LongStr(word(FieldValue14))+','+LongStr(word(FieldValue15))+','+FieldCh2);
       WriteAt(39, 7, FieldText2);
-      WriteAt(39, 8, CnstArea67View[ord(FieldCh3)]);
+      WriteAt(39, 8, CnstArea82View[ord(FieldCh3)]);
       WriteAt(39, 9, LongStr(FieldWord3));
       WriteAt(39, 11, OnOff(boolean(FieldValue16)));
       WriteAt(39, 17, LongStr(word(FieldValue17)));
@@ -250,13 +250,13 @@ var
       PortCfgClosePort;
       repeat
         PbFiArea2 := 'SCDBLTPFEZXWHUKRAIGON';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));               { Copy the data to the destination. }
+        move(HostArea11, HostArea27, ord(PbFiArea2Ch));               { Copy the data to the destination. }
         SetHelpTopic('COMMUNIC.HLP', '^hDevice setup^n');
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
         FormatHelpListFiles(5);
-        LastKey := PickItem(1, 21, PortArea4, ord(UserArea34), 1, 36, 1);
+        LastKey := PickItem(1, 21, PortArea3, ord(ModeArea38), 1, 36, 1);
         if LastKey=13 then begin
-          case PortArea4 of
+          case PortArea3 of
             1: begin
               inc(FieldValue11);
               if FieldValue11>5 then begin
@@ -302,14 +302,14 @@ var
             2: begin
               ModemEdUpdateModemEd11(ord(ScreenCols)-20, FieldValue12);
               { Display the text with its screen attribute. }
-              WriteColourAt(39, 2, UserArea33, LongStr(word(FieldValue12)));
+              WriteColourAt(39, 2, SetuArea17, LongStr(word(FieldValue12)));
             end;
             3: begin
-              SetuArea12 := GetTermEng3(39, 3, 20, FieldData);
+              UserArea12 := GetTermEng3(39, 3, 20, FieldData);
             end;
             4: begin
               ModemEdUpdateSelect4(ord(ScreenCols)-20, FieldCount2, FieldValue11);
-              WriteColourAt(39, 4, UserArea33, LongStr(FieldCount2)+'      ');
+              WriteColourAt(39, 4, SetuArea17, LongStr(FieldCount2)+'      ');
             end;
             5: begin
               ToggleYesNo(39, 5, FieldValue13);
@@ -317,35 +317,35 @@ var
             6: begin
               ModemEdUpdateModemEd12(ord(ScreenCols)-20, FieldValue14);
               { Display the text with its screen attribute. }
-              WriteColourAt(39, 6, UserArea33, LongStr(word(FieldValue14)));
+              WriteColourAt(39, 6, SetuArea17, LongStr(word(FieldValue14)));
               ModemEdUpdateModemEd13(ord(ScreenCols)-20, FieldValue15);
-              WriteColourAt(41, 6, UserArea33, LongStr(word(FieldValue15)));
+              WriteColourAt(41, 6, SetuArea17, LongStr(word(FieldValue15)));
               ModemEdUpdateModemEd14(ord(ScreenCols)-20, FieldCh2, FieldValue11);
-              WriteColourAt(43, 6, UserArea33, FieldCh2);
+              WriteColourAt(43, 6, SetuArea17, FieldCh2);
             end;
             7: begin
               if TermKeysGetTermKeys22(2) then begin
                 ModemEdUpdateModemEd9(FieldValue25);
-                WriteColourAt(39, 7, UserArea33, PadRight(FieldText2, 8));
+                WriteColourAt(39, 7, SetuArea17, PadRight(FieldText2, 8));
               end;
             end;
             8: begin
-              CallArea4 := ord(ShowDialogs2('Select costfile', PbSeArea374, HostArea31, HostArea32, 0, 1));
+              CallArea4 := ord(ShowDialogs2('Select costfile', PbSeArea374, UserArea49, UserArea50, 0, 1));
               if CallArea4>0 then begin
                 FieldCh3 := CallArea4Ch;
                 { Display the text with its screen attribute. }
-                WriteColourAt(39, 8, UserArea33, PadRight(CnstArea67View[CallArea4], 12));
+                WriteColourAt(39, 8, SetuArea17, PadRight(CnstArea82View[CallArea4], 12));
               end;
             end;
             9: begin
-              SetuArea12 := DrawWinPick4(39, 9, ord(UserArea33), SetuArea20, 5, 20480, FieldWord3);
+              UserArea12 := DrawWinPick4(39, 9, ord(SetuArea17), SetuArea18, 5, 20480, FieldWord3);
               if FieldWord3<2048 then begin
                 FieldWord3 := 2048;
               end;
               WriteAt(39, 9, LongStr(FieldWord3)+'    ');
             end;
             10: begin
-              SetuArea12 := DrawWinPick4(39, 10, ord(UserArea33), SetuArea20, 5, 20480, FieldWord4);
+              UserArea12 := DrawWinPick4(39, 10, ord(SetuArea17), SetuArea18, 5, 20480, FieldWord4);
               if FieldWord4<2048 then begin
                 FieldWord4 := 2048;
               end;
@@ -371,7 +371,7 @@ var
               end;
             end;
             14: begin
-              SetuArea12 := DrawWinPick3(39, 14, ord(UserArea33), SetuArea20, 2, 14, FieldValue23);
+              UserArea12 := DrawWinPick3(39, 14, ord(SetuArea17), SetuArea18, 2, 14, FieldValue23);
               if not (FieldValue23 in [1, 4, 8, 14]) then begin
                 FieldValue23 := 0;
               end;
@@ -384,16 +384,16 @@ var
               ToggleYesNo(39, 16, FieldValue26);
             end;
             17: begin
-              SetuArea12 := DrawWinPick3(39, 17, ord(UserArea33), SetuArea20, 2, 50, FieldValue17);
+              UserArea12 := DrawWinPick3(39, 17, ord(SetuArea17), SetuArea18, 2, 50, FieldValue17);
               WriteAt(39, 17, LongStr(word(FieldValue17))+' ');
             end;
             18: begin
-              SetuArea12 := DrawWinPick3(39, 18, ord(UserArea33), SetuArea20, 3, 128, FieldValue18);
+              UserArea12 := DrawWinPick3(39, 18, ord(SetuArea17), SetuArea18, 3, 128, FieldValue18);
               if not (FieldValue18 in [1..2, 4, 8, 16, 32, 64, 128]) then begin
                 FieldValue18 := 128;
               end;
               PortMask := FieldValue18;
-              UserArea95 := UserArea33;
+              UserArea76 := SetuArea17;
               WriteAt(39, 18, LongStr(word(FieldValue18))+'  ');
             end;
             19: begin
@@ -420,48 +420,48 @@ var
 begin
   Value := 0;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(22), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Communications setup ');
-  WriteColourAt(2, 1, UserArea32, 'Device name            Device       Port  Baud  Com  Address  IRQ  Vector');
+  WriteColourAt(2, 1, UserArea28, 'Device name            Device       Port  Baud  Com  Address  IRQ  Vector');
   TermKeysUpdateTermKeys16(2, 14, 'C', 'Configure comports');
   TermKeysUpdateTermKeys16(2, 15, 'H', 'Check IRQ');
   TermKeysUpdateTermKeys16(2, 16, 'S', 'Set default values');
   TermKeysUpdateTermKeys16(2, 17, 'A', 'Auto installation');
-  WriteColourAt(23, 0, UserArea31, UserArea8);
-  WriteAt(23, 18, UserArea9);
-  ProcessWindows(23, 1, 23, 17, ord(UserArea12));
-  WriteAt(1, 2, RepeatChar(ord(ProtArea), 75));
-  WriteAt(0, 2, UserArea13);
-  WriteAt(76, 2, UserArea14);
+  WriteColourAt(23, 0, UserArea26, ModeArea2);
+  WriteAt(23, 18, ModeArea3);
+  ProcessWindows(23, 1, 23, 17, ord(DialArea4));
+  WriteAt(1, 2, RepeatChar(ord(UserArea10), 75));
+  WriteAt(0, 2, UserArea11);
+  WriteAt(76, 2, SmarArea3);
   WriteAt(23, 2, 'Å');
-  WriteAt(1, 13, RepeatChar(ord(ProtArea), 75));
-  WriteAt(0, 13, UserArea13);
-  WriteAt(76, 13, UserArea14);
+  WriteAt(1, 13, RepeatChar(ord(UserArea10), 75));
+  WriteAt(0, 13, UserArea11);
+  WriteAt(76, 13, SmarArea3);
   WriteAt(23, 13, 'Å');
   DrawPortCfg;
   { Display the text with its screen attribute. }
   WriteColourAt(33, 14, char(8), 'Async Professional 2.03 enhanced');
-  WriteColourAt(25, 17, UserArea32, FileArea22+' = Default device');
-  PutCellAttr(25, 17, ModeArea39);
+  WriteColourAt(25, 17, UserArea28, FileArea29+' = Default device');
+  PutCellAttr(25, 17, ModeArea37);
   repeat
-    HostArea10 := 67;
-    ModeArea31 := 72;
-    ModeArea32 := 83;
-    ModeArea33 := 65;
+    UserArea15 := 67;
+    ModeArea30 := 72;
+    ModeArea31 := 83;
+    ModeArea32 := 65;
     SetHelpTopic('COMMUNIC.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     FormatHelpListFiles(4);
     ModeArea := 1;
-    ModeArea36 := 32;
+    ModeArea35 := 32;
     SetuArea9 := 0;
-    PortArea2 := 0;
+    HostArea26 := 0;
     { Check the keyboard input. }
-    LastKey := PickItem(3, 15, PortArea3, ord(UserArea34), 1, 22, 1);
+    LastKey := PickItem(3, 15, PortArea2, ord(ModeArea38), 1, 22, 1);
     if (LastKey=13) or (LastKey=32) then begin
-      if (LastKey=32) and ((PortArea3<=#10) and (CnstAreaView[ord(PortArea3)].a<>0)) then begin
-        WriteColourAt(1, ord(ImpoArea4)+1+1, UserArea33, ' ');
-        ImpoArea4 := PortArea3;
-        WriteColourAt(1, ord(ImpoArea4)+1+1, ModeArea39, FileArea22);
+      if (LastKey=32) and ((PortArea2<=#10) and (CnstAreaView[ord(PortArea2)].a<>0)) then begin
+        WriteColourAt(1, ord(ImpoArea4)+1+1, SetuArea17, ' ');
+        ImpoArea4 := PortArea2;
+        WriteColourAt(1, ord(ImpoArea4)+1+1, ModeArea37, FileArea29);
         if PortArea=0 then begin
           RunTermEng7;
           TermEngUpdateTermEng30(ImpoArea4);
@@ -469,31 +469,31 @@ begin
         end;
         DrawPortCfg;
       end else if LastKey<>32 then begin
-        case PortArea3 of
+        case PortArea2 of
           #1..#10: begin
-            PortCfgUpdatePortCfg3(ord(PortArea3));
-            if (ExtPArea27=ImpoArea4) and (PortArea=0) then begin
+            PortCfgUpdatePortCfg3(ord(PortArea2));
+            if (ExtPArea30=ImpoArea4) and (PortArea=0) then begin
               RunTermEng7;
-              TermEngUpdateTermEng30(ExtPArea27);
+              TermEngUpdateTermEng30(ExtPArea30);
               ReportTermEngAddress(1);
             end;
           end;
           #12: begin
-            UpdateWindows;
+            WinPickUpdateWinPick17;
             ShowPortCfgAddress;
             if (Value<>0) and (PortArea=0) then begin
               RunTermEng7;
-              TermEngUpdateTermEng30(ExtPArea27);
+              TermEngUpdateTermEng30(ExtPArea30);
               ReportTermEngAddress(1);
             end;
-            UpdateWindows2;
+            WinPickUpdateWinPick18;
           end;
           #13: begin
             if PortArea=0 then begin
-              UpdateWindows;
+              WinPickUpdateWinPick17;
               RunTermEng7;
               { Save the screen for the dialogue. }
-              OpenWindow(CentreCol-35, 10, char(CentreCol+35), char(20), UserArea31, UserArea32, 3, 1, HostArea11,
+              OpenWindow(CentreCol-35, 10, char(CentreCol+35), char(20), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Check IRQ ');
               PbFiArea2Ch := chr(0);
               RunIrqProbe(PbFiArea2, 255);
@@ -501,7 +501,7 @@ begin
               ReportTermEngAddress(1);
               LastKey := 0;
               CloseWindow;
-              UpdateWindows2;
+              WinPickUpdateWinPick18;
             end else begin
               TermKeysUpdateTermKeys19('Not available when only configuring', 1);
             end;

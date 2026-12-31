@@ -5,7 +5,7 @@ interface
 uses Imports;
 function GetSmalHel3(var Arg2; Arg: word): boolean;
 procedure UpdateSmalHel3(var Arg2; Arg: word);
-procedure UpdateSmalHel32;
+procedure SmalHel3UpdateSmalHel3;
 implementation
 
 function GetSmalHel3(var Arg2; Arg: word): boolean;
@@ -26,7 +26,7 @@ begin
 end;
 
 
-procedure UpdateSmalHel32;
+procedure SmalHel3UpdateSmalHel3;
 
 begin
   SmalArea := longint(@GetSmalHel4);

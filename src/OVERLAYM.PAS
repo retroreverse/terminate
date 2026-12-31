@@ -99,19 +99,19 @@ end;
 procedure OverlayMCopyTextError;
 
 begin
-  StarArea47 := 0;
+  StarArea49 := 0;
   OverArea5 := 1;
   OverArea4 := 1;
   if (paramcount<>0) or (meml[64: $F0]=(-1413825858)) then begin
     for OverArea11 := 1 to paramcount do begin
-      StarArea47View2 := StarArea47View2+paramstr(OverArea11)+' ';
+      StarArea49View2 := StarArea49View2+paramstr(OverArea11)+' ';
     end;
-    for OverArea11 := 1 to StarArea47 do begin
+    for OverArea11 := 1 to StarArea49 do begin
       { Convert the character to upper case. }
-      StarArea47View[OverArea11] := upcase(StarArea47View[OverArea11]);
+      StarArea49View[OverArea11] := upcase(StarArea49View[OverArea11]);
     end;
-    if (pos('/SKIP ', StarArea47View2)=0) and ((pos('/F ', StarArea47View2)=0) and (meml[64: $F0]=(-1413825858))) then
-    begin
+    if (pos('/SKIP ', StarArea49View2)=0) and ((pos('/F ', StarArea49View2)=0) and ((pos('/USER ',
+    StarArea49View2)=0) and (meml[64: $F0]=(-1413825858)))) then begin
       write(StdOutput, 'Terminate might already be loaded, load again (y/N) ');
       OverArea14 := lo(UpdateOpCrt3);
       writeln(StdOutput);
@@ -119,29 +119,28 @@ begin
         halt;
       end;
     end;
-    if pos('?', StarArea47View2)<>0 then begin                        { Locate the text in the string. }
-      DgroArea204 := 1;
+    if pos('?', StarArea49View2)<>0 then begin                        { Locate the text in the string. }
+      DgroArea339 := 1;
     end;
-    if pos('/F ', StarArea47View2)<>0 then begin
+    if pos('/F ', StarArea49View2)<>0 then begin
       OverArea13 := 1;
     end else begin
       OverArea13 := 0;
     end;
-    if (OverArea13<>0) or ((pos('/DISK ', StarArea47View2)<>0) or ((pos('/CONVERT ', StarArea47View2)<>0) or (pos(
-  '/PRINT ',
-    StarArea47View2)<>0))) then begin
+    if (OverArea13<>0) or ((pos('/DISK ', StarArea49View2)<>0) or ((pos('/CONVERT ', StarArea49View2)<>0) or (pos(
+    '/PRINT ', StarArea49View2)<>0))) then begin
       OverArea5 := 0;
       OverArea4 := 0;
     end;
-    if pos('/NOXMS ', StarArea47View2)<>0 then begin                  { Locate the text in the string. }
+    if pos('/NOXMS ', StarArea49View2)<>0 then begin                  { Locate the text in the string. }
       OverArea4 := 0;
     end;
   end;
   if OverArea13=0 then begin
-    writeln(StdOutput, #13#10'þ Terminate, Copyright 1992,96 by Strathrory Systems Ltd., All Rights Reserved.');
+    writeln(StdOutput, #13#10'þ Terminate, Copyright 1992,97 by Strathrory Systems Ltd., All Rights Reserved.');
     write(StdOutput, 'þ Loading Terminate -=> ');
   end;
-  FaxArea8 := chr(194);
+  FaxArea12 := chr(194);
   OverArea2 := 192;
   UpdateOverRtl(paramstr(0));
   if OverArea<>0 then begin
@@ -196,14 +195,14 @@ begin
         halt(254);
       end;
     end;
-  end else if pos('/F ', StarArea47View2)=0 then begin
+  end else if pos('/F ', StarArea49View2)=0 then begin
     writeln(StdOutput, 'Disk, Forced');
   end;
   OverArea6 := GetOverRtl;
-  if pos('/BUF:', StarArea47View2)<>0 then begin                      { Locate the text in the string. }
-    val(copy(StarArea47View2, pos('/BUF:', StarArea47View2)+5, 3), OverArea12, OverArea11);
+  if pos('/BUF:', StarArea49View2)<>0 then begin                      { Locate the text in the string. }
+    val(copy(StarArea49View2, pos('/BUF:', StarArea49View2)+5, 3), OverArea12, OverArea11);
     if OverArea11<>0 then begin
-      val(copy(StarArea47View2, pos('/BUF:', StarArea47View2)+5, 2), OverArea12, OverArea11);
+      val(copy(StarArea49View2, pos('/BUF:', StarArea49View2)+5, 2), OverArea12, OverArea11);
     end;
     if OverArea12<16 then begin
       OverArea12 := 16;

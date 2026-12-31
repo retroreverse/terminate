@@ -29,8 +29,8 @@ type
   end;
   PObjectView3 = ^TObjectView3;
 var StdOutput: text;
-var DgroArea15View: TItems;
-var FormArea: string;
+var FormulaFlagsView: TItems;
+var FormulaTokens: string;
 var FormulaRankView: TItems2;
 procedure UpdateScriFunc2(Arg: byte; var Arg2);
 function ReplaceChars(Arg3: string; Arg4: TCharSet; Arg2: byte): string;

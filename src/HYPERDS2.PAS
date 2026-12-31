@@ -10,7 +10,7 @@ procedure RunHyperDsk; near; assembler;
   asm
     mov byte ptr HypeArea,ah
     xor al,al
-    mov bx,$4448
+    mov bx,offset HypeArea2
     xor cx,cx
     xor dx,dx
     int $2F

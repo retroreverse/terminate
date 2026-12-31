@@ -39,11 +39,11 @@ procedure CommObjUpdateCommObj44(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj25(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj26(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj27(Arg8: byte; var Arg10);
-procedure UpdateCommObj(var Arg10);
+procedure CommObjUpdateCommObj45(var Arg10);
 procedure CommObjUpdateCommObj46(Arg8: word; var Arg10);
 procedure CommObjUpdateCommObj47(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj48(Arg8: byte; var Arg10);
-procedure UpdateCommObj2(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj49(Arg8: byte; var Arg10);
 procedure CommObjUpdateCommObj50(var Arg10);
 function SetWrite(var Arg10): boolean;
 procedure CommObjUpdateCommObj51(var Arg10);
@@ -172,7 +172,7 @@ var
 
 begin
   Value := UpdateOpCrt6;
-  TermEngUpdateTermEng26(Value, UpdateOpCrt7, UserArea95, char(Arg8));
+  TermEngUpdateTermEng26(Value, UpdateOpCrt7, UserArea76, char(Arg8));
   if (Value<'P') or (Value<#132) and (ScreenCols=#132) then begin     { Allow for the width of the current screen. }
     UpdateOpCrt5(ord(Value)+1, UpdateOpCrt7);
   end else if TFields12(Arg10).f<>0 then begin
@@ -308,7 +308,7 @@ begin
       TFields15(Arg10).f := char(ord(TFields15(Arg10).f) or 128);
     end;
   end;
-  UserArea95 := TFields15(Arg10).f;
+  UserArea76 := TFields15(Arg10).f;
 end;
 
 
@@ -635,7 +635,7 @@ begin
 end;
 
 
-procedure UpdateCommObj(var Arg10);
+procedure CommObjUpdateCommObj45(var Arg10);
 
 begin
 end;
@@ -670,7 +670,7 @@ begin
 end;
 
 
-procedure UpdateCommObj2(Arg8: byte; var Arg10);
+procedure CommObjUpdateCommObj49(Arg8: byte; var Arg10);
 
 begin
 end;
@@ -691,8 +691,8 @@ var
 
 begin
   SetWrite := false;
-  if UserArea40<>0 then begin
-    assign(Temp, UserArea40View);                                     { Associate the file with its DOS name. }
+  if CfgArea5<>0 then begin
+    assign(Temp, CfgArea5View);                                       { Associate the file with its DOS name. }
     append(Temp);
     Num := ioresult;
     if Num<>0 then begin
@@ -732,8 +732,8 @@ var
   Value8: byte absolute Temp4;
 
 begin
-  if UserArea40<>0 then begin
-    assign(Temp5, UserArea40View);                                    { Associate the file with its DOS name. }
+  if CfgArea5<>0 then begin
+    assign(Temp5, CfgArea5View);                                      { Associate the file with its DOS name. }
     append(Temp5);
     Num := ioresult;
     if Num<>0 then begin

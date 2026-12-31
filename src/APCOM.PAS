@@ -37,8 +37,8 @@ function GetBaseAddr(Arg6: pointer): word;
 procedure SetApCom3(Arg7: pointer; Arg6: pointer);
 procedure SetApCom6(Arg7: pointer; Arg6: pointer);
 function ProtocolInProgress(Arg6: pointer): boolean;
-procedure UpdateApCom(Arg7: word; Arg8: word; Arg6: word);
-procedure UpdateApCom2;
+procedure ApComUpdateApCom14(Arg7: word; Arg8: word; Arg6: word);
+procedure ApComUpdateApCom15;
 implementation
 
 function ApComCheckTimer(Arg7: longint; Arg6: TByteArray8): boolean;
@@ -61,7 +61,7 @@ procedure ChangeBaud(Arg7: pointer; Arg6: longint);
 
 begin
   with PView(Arg7)^ do begin
-    ComArea2(Arg7, Arg6, FieldValue, FieldValue2, FieldValue3);
+    ComArea3(Arg7, Arg6, FieldValue, FieldValue2, FieldValue3);
   end;
 end;
 
@@ -70,7 +70,7 @@ procedure ChangeParity(Arg8: pointer; Arg6: byte);
 
 begin
   with PView2(Arg8)^ do begin
-    ComArea2(Arg8, 0, Arg6, FieldValue4, FieldValue5);
+    ComArea3(Arg8, 0, Arg6, FieldValue4, FieldValue5);
   end;
 end;
 
@@ -79,7 +79,7 @@ procedure ChangeDataBits(Arg8: pointer; Arg6: byte);
 
 begin
   with PView3(Arg8)^ do begin
-    ComArea2(Arg8, 0, FieldValue6, Arg6, FieldValue7);
+    ComArea3(Arg8, 0, FieldValue6, Arg6, FieldValue7);
   end;
 end;
 
@@ -88,7 +88,7 @@ procedure ChangeStopBits(Arg8: pointer; Arg6: byte);
 
 begin
   with PView4(Arg8)^ do begin
-    ComArea2(Arg8, 0, FieldValue8, FieldValue9, Arg6);
+    ComArea3(Arg8, 0, FieldValue8, FieldValue9, Arg6);
   end;
 end;
 
@@ -142,15 +142,15 @@ begin
   PortResult := 0;
   if (PFields2(Arg7)^.f<>5) and ((Arg8<>0) or (Arg6<>0)) then begin
     if (Arg8<>0) and not CheckRange(Arg8, 10, 65521) then begin
-      CompArea5(Arg7, 18904);
+      CompArea6(Arg7, 18904);
     end else if (Arg6<>0) and not CheckRange(Arg6, 10, 65521) then begin
-      CompArea5(Arg7, 18904);
+      CompArea6(Arg7, 18904);
     end else begin
       with PView8(Arg7)^ do begin
         if FieldValue10=0 then begin
-          CompArea5(Arg7, 18910);
+          CompArea6(Arg7, 18910);
         end else begin
-          ComArea4(Arg7, 0);
+          ComArea5(Arg7, 0);
           Num := FieldWord9;
           if Arg8<>0 then begin
             UpdateSmalHel3(FieldValue11, FieldWord9);
@@ -189,7 +189,7 @@ begin
           if Arg6<>0 then begin
             SetApCom2(Arg6);
           end;
-          ComArea4(Arg7, 0);
+          ComArea5(Arg7, 0);
           exit;
 Branch:
           if (Arg8<>0) and (FieldValue12<>0) then begin
@@ -206,8 +206,8 @@ Branch2:
             SetApCom(FieldWord9);
           end;
 Branch3:
-          ComArea4(Arg7, 0);
-          CompArea5(Arg7, 10008);
+          ComArea5(Arg7, 0);
+          CompArea6(Arg7, 10008);
         end;
       end;
     end;
@@ -223,16 +223,16 @@ var
 begin
   PortResult := 0;
   byte(Arg8) := 255;
-  if CompArea4(Arg10)<>0 then begin
-    CompArea3(Arg10, byte(Arg8));
+  if CompArea5(Arg10)<>0 then begin
+    CompArea4(Arg10, byte(Arg8));
   end else begin
     NewTimer(Temp, Arg6);                                             { Start the timeout. }
     repeat
-    until (CompArea4(Arg10)<>0) or ApComCheckTimer(Arg10, Temp2);
+    until (CompArea5(Arg10)<>0) or ApComCheckTimer(Arg10, Temp2);
     if (PortResult=2923) or (PortResult=2926) then begin
-      CompArea5View9(Arg10, PortResult+10000);
+      CompArea6View9(Arg10, PortResult+10000);
     end else begin
-      CompArea3(Arg10, byte(Arg8));
+      CompArea4(Arg10, byte(Arg8));
     end;
   end;
 end;
@@ -248,10 +248,10 @@ begin
   PortResult := 0;
   { Test the selected bits. }
   if not FlagIsSet(PFields3(Arg7)^.f, 4) and (ArgView>OutBuffFree(longint(Arg7))) then begin
-    CompArea5(Arg7, 12921);
+    CompArea6(Arg7, 12921);
   end else begin
     for Idx := 1 to ArgView do begin
-      FaxCArea35(Arg7, ArgView2[Idx]);
+      FaxCArea30(Arg7, ArgView2[Idx]);
       if PortResult<>0 then begin
         exit;
       end;
@@ -271,9 +271,9 @@ begin
   PortResult := 0;
   word(Arg6) := 0;
   if Arg7=0 then begin
-    CompArea5(Arg9, 18904);
+    CompArea6(Arg9, 18904);
   end else if not FlagIsSet(PFields3(Arg9)^.f, 4) and (OutBuffFree(longint(Arg9))<Arg7) then begin
-    CompArea5(Arg9, 12921);
+    CompArea6(Arg9, 12921);
   end else if PFields2(Arg9)^.f=5 then begin
     NewTimerSecs(Temp4, 15);
     Num := 0;
@@ -287,7 +287,7 @@ begin
   end else begin
     Num := 0;
     repeat
-      FaxCArea35(Arg9, TByteArray2(Arg10)[Num]);
+      FaxCArea30(Arg9, TByteArray2(Arg10)[Num]);
       if PortResult=0 then begin
         inc(Num);
       end;
@@ -312,7 +312,7 @@ begin
   PortResult := 0;
   word(Arg6) := 0;
   if Arg7=0 then begin
-    CompArea5(Arg9, 18904);
+    CompArea6(Arg9, 18904);
   end else if EngArea3<>0 then begin
     NewTimerSecs(Temp7, 15);
     Temp3 := 0;
@@ -340,7 +340,7 @@ begin
   end else begin
     Num2 := OutBuffFree(longint(Arg9));
     if not FlagIsSet(PFields3(Arg9)^.f, 4) and (Num2<Arg7) then begin
-      CompArea5(Arg9, 12921);
+      CompArea6(Arg9, 12921);
     end else begin
       if Arg7>Num2 then begin
         Arg7 := Num2;
@@ -367,7 +367,7 @@ begin
           FieldPtr := FieldPtr2;
         end;
       end;
-      ComArea3(Arg9);
+      ComArea4(Arg9);
       IntOn;
       word(Arg6) := Arg7;
     end;
@@ -378,14 +378,14 @@ end;
 procedure FlushInBuffer(Arg6: longint);
 
 begin
-  ComArea7(Arg6, 1, 0);
+  ComArea8(Arg6, 1, 0);
 end;
 
 
 procedure FlushOutBuffer(Arg6: longint);
 
 begin
-  ComArea7(Arg6, 0, 1);
+  ComArea8(Arg6, 0, 1);
 end;
 
 
@@ -397,7 +397,7 @@ var
   Temp6: TByteArray2;
 
 begin
-  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
   InBuffUsed := Temp;
 end;
 
@@ -410,7 +410,7 @@ var
   Temp6: word;
 
 begin
-  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
   OutBuffUsed := Temp6;
 end;
 
@@ -423,7 +423,7 @@ var
   Temp6: TByteArray2;
 
 begin
-  ComArea6(Arg6, Temp3, Num2, Temp, Temp6);
+  ComArea7(Arg6, Temp3, Num2, Temp, Temp6);
   OutBuffFree := Num2;
 end;
 
@@ -446,7 +446,7 @@ begin
     end;
   end;
   if (PortResult mod 10000=2923) or (PortResult mod 10000=2926) then begin
-    CompArea5(Arg8, PortResult mod 10000+10000);
+    CompArea6(Arg8, PortResult mod 10000+10000);
   end;
 end;
 
@@ -456,7 +456,7 @@ var
   ArgView: longint absolute Arg6;
 
 begin
-  ComArea5(Arg7, 1, ArgView, 3);
+  ComArea6(Arg7, 1, ArgView, 3);
 end;
 
 
@@ -466,21 +466,21 @@ var
   ArgView2: byte absolute Arg6;
 
 begin
-  ComArea5(Arg10, 1, ArgView3, ArgView2);
+  ComArea6(Arg10, 1, ArgView3, ArgView2);
 end;
 
 
 procedure RunApCom(Arg6: longint);
 
 begin
-  ComArea5View(Arg6, 0, 0, 0, 0);
+  ComArea6View(Arg6, 0, 0, 0, 0);
 end;
 
 
 function GetApCom(Arg6: longint): byte;
 
 begin
-  GetApCom := lo(UartArea49(Arg6));
+  GetApCom := lo(UartArea50(Arg6));
 end;
 
 
@@ -489,21 +489,21 @@ var
   ArgView3: longint absolute Arg8;
 
 begin
-  UartArea47(Arg10, 1, ArgView3, Arg6);
+  UartArea48(Arg10, 1, ArgView3, Arg6);
 end;
 
 
 procedure RunApCom2(Arg6: longint);
 
 begin
-  UartArea47View(Arg6, 0, 0, 0, 0);
+  UartArea48View(Arg6, 0, 0, 0, 0);
 end;
 
 
 function GetApCom2(Arg6: longint): byte;
 
 begin
-  GetApCom2 := lo(UartArea48(Arg6));
+  GetApCom2 := lo(UartArea49(Arg6));
 end;
 
 
@@ -511,7 +511,7 @@ procedure SetDTR(Arg8: pointer; Arg6: byte);
 
 begin
   with PView10(Arg8)^ do begin
-    FaxCArea34(Arg8, Arg6, ord(FieldValue15 and 2=2));
+    ExtPArea39(Arg8, Arg6, ord(FieldValue15 and 2=2));
   end;
 end;
 
@@ -522,7 +522,7 @@ var
 
 begin
   with PView11(Arg8)^ do begin
-    FaxCArea34(Arg8, ord(FieldValue16 and 1=1), ArgView);
+    ExtPArea39(Arg8, ord(FieldValue16 and 1=1), ArgView);
   end;
 end;
 
@@ -535,7 +535,7 @@ begin
   end else begin
     with PView12(Arg8)^ do begin
       IntOff;
-      PFields8(Arg8)^.f := lo(UartArea46(Arg8));
+      PFields8(Arg8)^.f := lo(UartArea47(Arg8));
       IntOn;
       ApComGetApCom4 := FieldValue17;
       IntOff;
@@ -609,16 +609,16 @@ begin
 end;
 
 
-procedure UpdateApCom(Arg7: word; Arg8: word; Arg6: word);
+procedure ApComUpdateApCom14(Arg7: word; Arg8: word; Arg6: word);
 
 begin
 end;
 
 
-procedure UpdateApCom2;
+procedure ApComUpdateApCom15;
 
 begin
-  ComArea := longint(@UpdateApCom);
+  ComArea2 := longint(@ApComUpdateApCom14);
 end;
 
 end.

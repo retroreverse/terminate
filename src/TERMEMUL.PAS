@@ -95,7 +95,7 @@ end;
 procedure RunTermEmul(Arg8: byte; var Arg10);
 
 begin
-  EmulArea72(byte(Arg10), TFields(Arg10).f, TFields2(Arg10).f, TFields3(Arg10).f, Arg8);
+  EmulArea74(byte(Arg10), TFields(Arg10).f, TFields2(Arg10).f, TFields3(Arg10).f, Arg8);
 end;
 
 
@@ -107,12 +107,12 @@ begin
   end else if Arg11>0 then begin
     TFields4(Arg10).f := Arg11;
   end;
-  if Arg8>EmulArea20 then begin
-    TFields11(Arg10).f := EmulArea20;
+  if Arg8>EmulArea21 then begin
+    TFields11(Arg10).f := EmulArea21;
   end else if Arg8>#0 then begin
     TFields11(Arg10).f := Arg8;
   end;
-  EmulArea68(TFields4(Arg10).f+byte(Arg10)-1, ord(TFields11(Arg10).f)+TFields(Arg10).f-1);
+  EmulArea70(TFields4(Arg10).f+byte(Arg10)-1, ord(TFields11(Arg10).f)+TFields(Arg10).f-1);
 end;
 
 
@@ -138,14 +138,14 @@ begin
   end else begin
     TFields5(Arg10).f := ArgView2;
   end;
-  EmulArea68(TFields4(Arg10).f+byte(Arg10)-1, TFields5(Arg10).f+TFields(Arg10).f-1);
+  EmulArea70(TFields4(Arg10).f+byte(Arg10)-1, TFields5(Arg10).f+TFields(Arg10).f-1);
 end;
 
 
 procedure RunTermEmul2(Arg12: byte; Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 
 begin
-  EmulArea72View(byte(Arg10)+Arg12-1, TFields(Arg10).f+Arg13-1, byte(Arg10)+Arg14-1, TFields(Arg10).f+Arg11-1, Arg8);
+  EmulArea74View(byte(Arg10)+Arg12-1, TFields(Arg10).f+Arg13-1, byte(Arg10)+Arg14-1, TFields(Arg10).f+Arg11-1, Arg8);
 end;
 
 
@@ -159,7 +159,7 @@ begin
       Arg8 := Arg14-Arg12+1;
     end;
   end;
-  EmulArea69(Arg15, byte(Arg10)+Arg12-1, TFields(Arg10).f+Arg13-1, byte(Arg10)+Arg14-1, TFields(Arg10).f+Arg11-1, Arg8,
+  EmulArea71(Arg15, byte(Arg10)+Arg12-1, TFields(Arg10).f+Arg13-1, byte(Arg10)+Arg14-1, TFields(Arg10).f+Arg11-1, Arg8,
   TFields8(Arg10).f);
 end;
 
@@ -178,7 +178,7 @@ begin
   if Letter>TFields3(Arg10).f then begin
     Letter := TFields3(Arg10).f;
   end;
-  EmulArea70(byte(Arg10)+Arg15-1, TFields(Arg10).f+Arg12-1, Value, Letter, Arg11, Arg8);
+  EmulArea72(byte(Arg10)+Arg15-1, TFields(Arg10).f+Arg12-1, Value, Letter, Arg11, Arg8);
 end;
 
 
@@ -260,14 +260,14 @@ end;
 procedure RunTermEmul8(Arg11: byte; Arg8: byte; var Arg10);
 
 begin
-  EmulArea70View(byte(Arg10), TFields(Arg10).f, TFields2(Arg10).f, TFields3(Arg10).f, Arg11, Arg8);
+  EmulArea72View(byte(Arg10), TFields(Arg10).f, TFields2(Arg10).f, TFields3(Arg10).f, Arg11, Arg8);
 end;
 
 
 procedure RunTermEmul9(Arg13: byte; Arg14: byte; Arg11: byte; Arg8: byte; var Arg10);
 
 begin
-  EmulArea67(Arg13+byte(Arg10)-1, Arg14+TFields(Arg10).f-1, Arg11, Arg8);
+  EmulArea69(Arg13+byte(Arg10)-1, Arg14+TFields(Arg10).f-1, Arg11, Arg8);
 end;
 
 
@@ -297,7 +297,7 @@ begin
     TFields19(Arg10).f := FieldValue9 and 128=128;
     TFields20(Arg10).f := FieldValue10;
   end;
-  EmulArea68(byte(Arg10)+TFields4(Arg10).f-1, TFields(Arg10).f+TFields5(Arg10).f-1);
+  EmulArea70(byte(Arg10)+TFields4(Arg10).f-1, TFields(Arg10).f+TFields5(Arg10).f-1);
   EmulArea3 := Arg8;
 end;
 
@@ -327,10 +327,10 @@ var
   Value: byte;
 
 begin
-  if EmulArea39<EmulArea45 then begin
-    for Value := succ(EmulArea39) to EmulArea45 do begin
+  if EmulArea41<EmulArea47 then begin
+    for Value := succ(EmulArea41) to EmulArea47 do begin
       if Value in TabStops then begin
-        SetTermEmul13(Value, EmulArea40, EmulArea35);
+        SetTermEmul13(Value, EmulArea42, EmulArea37);
         exit;
       end;
     end;
@@ -347,7 +347,7 @@ begin
   if Arg14>Arg8 then begin
     Arg14 := Arg8;
   end;
-  EmulArea70View(Arg13, Arg14, Arg11, Arg8, Arg9, Arg10);
+  EmulArea72View(Arg13, Arg14, Arg11, Arg8, Arg9, Arg10);
 end;
 
 
@@ -361,7 +361,7 @@ begin
       Arg10 := Arg8-Arg14+1;
     end;
   end;
-  EmulArea69View(Arg13, Arg14, Arg11, Arg8, Arg9, Arg10, ord(EmulArea43));
+  EmulArea71View(Arg13, Arg14, Arg11, Arg8, Arg9, Arg10, ord(EmulArea45));
 end;
 
 
@@ -370,109 +370,109 @@ procedure TermEmulUpdateTermEmul42(Arg10: byte);
 begin
   if EmulArea4<>0 then begin
     if EmulArea5>#0 then begin
-      StarArea31(Arg10);
+      StarArea34(Arg10);
       exit;
     end;
-    if (Arg10=0) and (EmulArea17=0) then begin
-      EmulArea17 := 1;
+    if (Arg10=0) and (EmulArea18=0) then begin
+      EmulArea18 := 1;
       exit;
     end;
-    if EmulArea17<>0 then begin
-      if EmulArea49 then begin
-        SetTermEmul15(4, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1);
+    if EmulArea18<>0 then begin
+      if EmulArea51 then begin
+        SetTermEmul15(4, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1);
       end;
-      RunTermEmul9(EmulArea39, ord(EmulArea40), ord(EmulArea43), Arg10, EmulArea35);
-      if (EmulArea=0) and (EmulArea39=EmulArea45) then begin
+      RunTermEmul9(EmulArea41, ord(EmulArea42), ord(EmulArea45), Arg10, EmulArea37);
+      if (EmulArea=0) and (EmulArea41=EmulArea47) then begin
         if EmulArea4=0 then begin
-          SetTermEmul13(1, EmulArea40, EmulArea35);
+          SetTermEmul13(1, EmulArea42, EmulArea37);
         end;
-      end else if EmulArea39=EmulArea45 then begin
-        if EmulArea40=EmulArea46 then begin
-          SetTermEmul15(1, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
-          SetTermEmul13(1, EmulArea40, EmulArea35);
+      end else if EmulArea41=EmulArea47 then begin
+        if EmulArea42=EmulArea48 then begin
+          SetTermEmul15(1, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
+          SetTermEmul13(1, EmulArea42, EmulArea37);
         end else begin
-          SetTermEmul13(1, succ(EmulArea40), EmulArea35);
+          SetTermEmul13(1, succ(EmulArea42), EmulArea37);
         end;
       end else begin
-        SetTermEmul13(succ(EmulArea39), EmulArea40, EmulArea35);
+        SetTermEmul13(succ(EmulArea41), EmulArea42, EmulArea37);
       end;
-      EmulArea17 := 0;
+      EmulArea18 := 0;
       exit;
     end;
   end;
   if Arg10=27 then begin
-    EmulArea65 := longint(@RunTermEmul10);
-  end else if (EmulArea54<>0) and ((Arg10>=128) and (Arg10<=159)) then begin
+    EmulArea67 := longint(@RunTermEmul10);
+  end else if (EmulArea56<>0) and ((Arg10>=128) and (Arg10<=159)) then begin
     RunTermEmul10(Arg10-64);
-  end else if EmulArea76(Arg10)<>0 then begin
-    if (EmulArea17=0) and (Arg10 in [7..10, 12..15]) then begin
+  end else if EmulArea78(Arg10)<>0 then begin
+    if (EmulArea18=0) and (Arg10 in [7..10, 12..15]) then begin
       case Arg10 of
         13: begin
-          SetTermEmul13(1, EmulArea40, EmulArea35);
-          EmulArea49 := false;
+          SetTermEmul13(1, EmulArea42, EmulArea37);
+          EmulArea51 := false;
         end;
         10: begin
-          if EmulArea40=EmulArea46 then begin
-            SetTermEmul15(1, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
+          if EmulArea42=EmulArea48 then begin
+            SetTermEmul15(1, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
           end else begin
-            SetTermEmul13(EmulArea39, succ(EmulArea40), EmulArea35);
-            if EmulArea49 then begin
-              SetTermEmul15(2, 1, ord(EmulArea40), EmulArea45, ord(EmulArea46), 1);
+            SetTermEmul13(EmulArea41, succ(EmulArea42), EmulArea37);
+            if EmulArea51 then begin
+              SetTermEmul15(2, 1, ord(EmulArea42), EmulArea47, ord(EmulArea48), 1);
             end;
           end;
         end;
         8: begin
-          SetTermEmul13(pred(EmulArea39), EmulArea40, EmulArea35);
-          if EmulArea49 then begin
-            SetTermEmul15(3, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1);
-          end else if EmulArea24<>0 then begin
-            RunTermEmul9(EmulArea39, ord(EmulArea40), ord(EmulArea43), 32, EmulArea35);
+          SetTermEmul13(pred(EmulArea41), EmulArea42, EmulArea37);
+          if EmulArea51 then begin
+            SetTermEmul15(3, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1);
+          end else if EmulArea25<>0 then begin
+            RunTermEmul9(EmulArea41, ord(EmulArea42), ord(EmulArea45), 32, EmulArea37);
           end;
         end;
         9: begin
           ProcessTermEmul;
         end;
         12: begin
-          RunTermEmul8(PFields8(EmulArea2)^.f, 32, EmulArea35);
-          SetTermEmul13(1, char(1), EmulArea35);
+          RunTermEmul8(PFields8(EmulArea2)^.f, 32, EmulArea37);
+          SetTermEmul13(1, char(1), EmulArea37);
         end;
         7: begin
           RunSoundQ5;
         end;
         14: begin
-          if (EmulArea13<>0) and (EmulArea4=0) then begin
-            EmulArea12 := 1;
+          if (EmulArea14<>0) and (EmulArea4=0) then begin
+            EmulArea13 := 1;
           end;
         end;
         15: begin
-          if (EmulArea13<>0) and (EmulArea4=0) then begin
-            EmulArea12 := 0;
+          if (EmulArea14<>0) and (EmulArea4=0) then begin
+            EmulArea13 := 0;
           end;
         end;
       end;
-    end else if (Arg10<>0) or (EmulArea23=0) then begin
-      if EmulArea49 then begin
-        SetTermEmul15(4, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1);
+    end else if (Arg10<>0) or (EmulArea24=0) then begin
+      if EmulArea51 then begin
+        SetTermEmul15(4, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1);
       end;
-      if (EmulArea12<>0) and ((Arg10>94) and (Arg10<128)) then begin
+      if (EmulArea13<>0) and ((Arg10>94) and (Arg10<128)) then begin
         Arg10 := VtGraphicsView[Arg10-94];
       end;
-      RunTermEmul9(EmulArea39, ord(EmulArea40), ord(EmulArea43), Arg10, EmulArea35);
-      if (EmulArea=0) and (EmulArea39=EmulArea45) then begin
+      RunTermEmul9(EmulArea41, ord(EmulArea42), ord(EmulArea45), Arg10, EmulArea37);
+      if (EmulArea=0) and (EmulArea41=EmulArea47) then begin
         if EmulArea4=0 then begin
-          SetTermEmul13(1, EmulArea40, EmulArea35);
+          SetTermEmul13(1, EmulArea42, EmulArea37);
         end;
-      end else if EmulArea39=EmulArea45 then begin
-        if EmulArea40=EmulArea46 then begin
+      end else if EmulArea41=EmulArea47 then begin
+        if EmulArea42=EmulArea48 then begin
           if EmulArea4=0 then begin
-            SetTermEmul15(1, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
+            SetTermEmul15(1, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
           end;
-          SetTermEmul13(1, EmulArea40, EmulArea35);
+          SetTermEmul13(1, EmulArea42, EmulArea37);
         end else begin
-          SetTermEmul13(1, succ(EmulArea40), EmulArea35);
+          SetTermEmul13(1, succ(EmulArea42), EmulArea37);
         end;
       end else begin
-        SetTermEmul13(succ(EmulArea39), EmulArea40, EmulArea35);
+        SetTermEmul13(succ(EmulArea41), EmulArea42, EmulArea37);
       end;
     end;
   end;
@@ -486,10 +486,10 @@ var
   procedure TermEmulClearBuffer;
 
   begin
-    if (EmulArea25<>0) and (EmulArea10<>0) then begin
-      EmulArea65 := longint(@DispatchTermEmul5);
+    if (EmulArea26<>0) and (EmulArea10<>0) then begin
+      EmulArea67 := longint(@DispatchTermEmul5);
     end else begin
-      EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+      EmulArea67 := longint(@TermEmulUpdateTermEmul42);
     end;
     TermEmulUpdateTermEmul42(Arg10);
     exit;
@@ -499,159 +499,159 @@ var
 begin
   case Arg10 of
     91: begin
-      EmulArea61 := 1;
-      EmulArea65 := longint(@TermEmulClearBuffer2);
-      fillchar(EmulArea26, 180, 0);                                   { Initialise the work area. }
+      EmulArea63 := 1;
+      EmulArea67 := longint(@TermEmulClearBuffer2);
+      fillchar(EmulArea28, 180, 0);                                   { Initialise the work area. }
       exit;
     end;
     65: begin
-      SetTermEmul13(EmulArea39, pred(EmulArea40), EmulArea35);
+      SetTermEmul13(EmulArea41, pred(EmulArea42), EmulArea37);
     end;
     66: begin
-      SetTermEmul13(EmulArea39, succ(EmulArea40), EmulArea35);
+      SetTermEmul13(EmulArea41, succ(EmulArea42), EmulArea37);
     end;
     67: begin
-      SetTermEmul13(succ(EmulArea39), EmulArea40, EmulArea35);
+      SetTermEmul13(succ(EmulArea41), EmulArea42, EmulArea37);
     end;
     68: begin
-      if EmulArea22 then begin
-        SetTermEmul13(pred(EmulArea39), EmulArea40, EmulArea35);
-      end else if succ(EmulArea40)>EmulArea46 then begin
-        SetTermEmul15(1, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
+      if EmulArea23 then begin
+        SetTermEmul13(pred(EmulArea41), EmulArea42, EmulArea37);
+      end else if succ(EmulArea42)>EmulArea48 then begin
+        SetTermEmul15(1, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
       end else begin
-        SetTermEmul13(EmulArea39, succ(EmulArea40), EmulArea35);
+        SetTermEmul13(EmulArea41, succ(EmulArea42), EmulArea37);
       end;
     end;
     69: begin
-      if EmulArea22 then begin
-        RunTermEmul8(PFields8(EmulArea2)^.f, 32, EmulArea35);
-      end else if EmulArea40=EmulArea46 then begin
-        SetTermEmul15(1, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
+      if EmulArea23 then begin
+        RunTermEmul8(PFields8(EmulArea2)^.f, 32, EmulArea37);
+      end else if EmulArea42=EmulArea48 then begin
+        SetTermEmul15(1, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
       end else begin
-        SetTermEmul13(1, succ(EmulArea40), EmulArea35);
+        SetTermEmul13(1, succ(EmulArea42), EmulArea37);
       end;
     end;
     72: begin
-      if EmulArea22 then begin
-        SetTermEmul13(1, char(1), EmulArea35);
+      if EmulArea23 then begin
+        SetTermEmul13(1, char(1), EmulArea37);
       end else begin
-        TabStops := TabStops+[EmulArea39];
+        TabStops := TabStops+[EmulArea41];
       end;
     end;
     73: begin
-      if EmulArea22 then begin
-        if EmulArea40=#1 then begin
-          SetTermEmul15(2, 1, EmulArea52, EmulArea45, ord(EmulArea46), 1);
+      if EmulArea23 then begin
+        if EmulArea42=#1 then begin
+          SetTermEmul15(2, 1, EmulArea54, EmulArea47, ord(EmulArea48), 1);
         end else begin
-          SetTermEmul13(EmulArea39, pred(EmulArea40), EmulArea35);
+          SetTermEmul13(EmulArea41, pred(EmulArea42), EmulArea37);
         end;
       end else begin
         ProcessTermEmul;
       end;
     end;
     74: begin
-      if EmulArea22 then begin
-        SetTermEmul14(1, ord(EmulArea40), EmulArea45, ord(EmulArea46), ord(EmulArea43), 0);
+      if EmulArea23 then begin
+        SetTermEmul14(1, ord(EmulArea42), EmulArea47, ord(EmulArea48), ord(EmulArea45), 0);
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     75: begin
-      if EmulArea22 then begin
-        SetTermEmul14(EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), ord(EmulArea43), 0);
+      if EmulArea23 then begin
+        SetTermEmul14(EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), ord(EmulArea45), 0);
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     76: begin
-      if EmulArea22 then begin
-        SetTermEmul15(2, 1, ord(succ(EmulArea40)), EmulArea45, ord(EmulArea46), 1);
+      if EmulArea23 then begin
+        SetTermEmul15(2, 1, ord(succ(EmulArea42)), EmulArea47, ord(EmulArea48), 1);
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     77: begin
-      if EmulArea22 then begin
-        SetTermEmul15(1, 1, ord(EmulArea40), EmulArea45, ord(EmulArea46), 1);
-      end else if EmulArea36=1 then begin
-        SetTermEmul15(2, 1, EmulArea52, EmulArea45, ord(EmulArea53), 1);
+      if EmulArea23 then begin
+        SetTermEmul15(1, 1, ord(EmulArea42), EmulArea47, ord(EmulArea48), 1);
+      end else if EmulArea38=1 then begin
+        SetTermEmul15(2, 1, EmulArea54, EmulArea47, ord(EmulArea55), 1);
       end else begin
-        SetTermEmul13(EmulArea39, pred(EmulArea40), EmulArea35);
+        SetTermEmul13(EmulArea41, pred(EmulArea42), EmulArea37);
       end;
     end;
     78: begin
-      if EmulArea22 then begin
-        SetTermEmul15(3, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1);
+      if EmulArea23 then begin
+        SetTermEmul15(3, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1);
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     79: begin
-      if EmulArea22 then begin
-        EmulArea49 := false;
+      if EmulArea23 then begin
+        EmulArea51 := false;
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     89, 32: begin
-      if EmulArea22 then begin
-        EmulArea65 := longint(@DispatchTermEmul2);
-        fillchar(EmulArea26, 180, 0);                                 { Initialise the work area. }
-        EmulArea61 := 1;
-        EmulArea34 := Arg10;
+      if EmulArea23 then begin
+        EmulArea67 := longint(@DispatchTermEmul2);
+        fillchar(EmulArea28, 180, 0);                                 { Initialise the work area. }
+        EmulArea63 := 1;
+        EmulArea36 := Arg10;
         exit;
       end else begin
         TermEmulClearBuffer;
       end;
     end;
     90: begin
-      if EmulArea22 then begin
-        EmulArea66(#27'/Z');
+      if EmulArea23 then begin
+        EmulArea68(#27'/Z');
       end else begin
-        EmulArea66View(AvtPrefix);
+        EmulArea68View(AvtPrefix);
       end;
     end;
     70: begin
-      if not EmulArea22 then begin
+      if not EmulArea23 then begin
         TermEmulClearBuffer;
       end;
     end;
     71: begin
-      if not EmulArea22 then begin
+      if not EmulArea23 then begin
         TermEmulClearBuffer;
       end;
     end;
     64: begin
-      EmulArea49 := true;
+      EmulArea51 := true;
     end;
     62: begin
     end;
     61: begin
     end;
     55: begin
-      EmulArea62 := EmulArea39;
-      EmulArea63 := EmulArea40;
-      EmulArea64 := EmulArea43;
+      EmulArea64 := EmulArea41;
+      EmulArea65 := EmulArea42;
+      EmulArea66 := EmulArea45;
     end;
     56: begin
-      SetTermEmul13(EmulArea62, EmulArea63, EmulArea35);
-      EmulArea43 := EmulArea64;
+      SetTermEmul13(EmulArea64, EmulArea65, EmulArea37);
+      EmulArea45 := EmulArea66;
     end;
     40: begin
-      EmulArea65 := longint(@TermEmulUpdateTermEmul43);
+      EmulArea67 := longint(@TermEmulUpdateTermEmul43);
       exit;
     end;
     41: begin
-      EmulArea65 := longint(@TermEmulUpdateTermEmul44);
+      EmulArea67 := longint(@TermEmulUpdateTermEmul44);
       exit;
     end;
   else
     TermEmulClearBuffer;
   end;
-  if (EmulArea25<>0) and (EmulArea10<>0) then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+  if (EmulArea26<>0) and (EmulArea10<>0) then begin
+    EmulArea67 := longint(@DispatchTermEmul5);
   end else begin
-    EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+    EmulArea67 := longint(@TermEmulUpdateTermEmul42);
   end;
 end;
 
@@ -659,19 +659,19 @@ end;
 procedure TermEmulUpdateTermEmul43(Arg10: byte);
 
 begin
-  if (EmulArea25<>0) and (EmulArea10<>0) then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+  if (EmulArea26<>0) and (EmulArea10<>0) then begin
+    EmulArea67 := longint(@DispatchTermEmul5);
   end else begin
-    EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+    EmulArea67 := longint(@TermEmulUpdateTermEmul42);
   end;
   case Arg10 of
     48: begin
       if EmulArea4=0 then begin
-        EmulArea12 := 1;
+        EmulArea13 := 1;
       end;
     end;
     65, 66: begin
-      EmulArea12 := 0;
+      EmulArea13 := 0;
     end;
   end;
 end;
@@ -680,17 +680,17 @@ end;
 procedure TermEmulUpdateTermEmul44(Arg10: byte);
 
 begin
-  if (EmulArea25<>0) and (EmulArea10<>0) then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+  if (EmulArea26<>0) and (EmulArea10<>0) then begin
+    EmulArea67 := longint(@DispatchTermEmul5);
   end else begin
-    EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+    EmulArea67 := longint(@TermEmulUpdateTermEmul42);
   end;
   case Arg10 of
     48: begin
-      EmulArea13 := 1;
+      EmulArea14 := 1;
     end;
     65, 66: begin
-      EmulArea13 := 0;
+      EmulArea14 := 0;
     end;
   end;
 end;
@@ -701,25 +701,25 @@ procedure TermEmulClearBuffer2(Arg10: byte);
 begin
   case Arg10 of
     48..57: begin
-      CnstArea106View[EmulArea61] := char(ord(CnstArea106View[EmulArea61])*10+(Arg10-48));
+      CnstArea112View[EmulArea63] := char(ord(CnstArea112View[EmulArea63])*10+(Arg10-48));
     end;
     59: begin
-      if EmulArea61<180 then begin
-        inc(EmulArea61);
+      if EmulArea63<180 then begin
+        inc(EmulArea63);
       end;
     end;
     63: begin
-      EmulArea15 := 1;
-    end;
-    61: begin
       EmulArea16 := 1;
     end;
+    61: begin
+      EmulArea17 := 1;
+    end;
     77: begin
-      if DialArea and (EmulArea61=1) then begin
-        fillchar(EmulArea26, 180, 0);                                 { Initialise the work area. }
-        EmulArea26 := 77;
-        EmulArea61 := 2;
-        EmulArea65 := longint(@TermEmulUpperChar);
+      if DialArea and (EmulArea63=1) then begin
+        fillchar(EmulArea28, 180, 0);                                 { Initialise the work area. }
+        EmulArea28 := 77;
+        EmulArea63 := 2;
+        EmulArea67 := longint(@TermEmulUpperChar);
       end else begin
         TermEmulFormatNumber(Arg10);
       end;
@@ -751,43 +751,43 @@ var
   Num3: word absolute Total3;
 
 begin
-  if (EmulArea25<>0) and (EmulArea10<>0) then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+  if (EmulArea26<>0) and (EmulArea10<>0) then begin
+    EmulArea67 := longint(@DispatchTermEmul5);
   end else begin
-    EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+    EmulArea67 := longint(@TermEmulUpdateTermEmul42);
   end;
   Idx3 := 1;
-  while EmulArea61>Idx3 do begin
-    case CnstArea106View[Idx3] of
+  while EmulArea63>Idx3 do begin
+    case CnstArea112View[Idx3] of
       #77: begin
-        case CnstArea106View[Idx3+1] of
+        case CnstArea112View[Idx3+1] of
           #70: begin
           end;
           #66: begin
           end;
           #78: begin
-            EmulArea60 := 1;
+            EmulArea62 := 1;
           end;
           #76: begin
-            EmulArea60 := 2;
+            EmulArea62 := 2;
           end;
           #83: begin
-            EmulArea60 := 3;
+            EmulArea62 := 3;
           end;
         end;
         inc(Idx3);
       end;
       #65..#71: begin
-        Temp2 := (ord(CnstArea106View[Idx3])-65) shl 1;
+        Temp2 := (ord(CnstArea112View[Idx3])-65) shl 1;
         Idx := 0;
-        if CnstArea106View[Idx3+1]='+' then begin
+        if CnstArea112View[Idx3+1]='+' then begin
           inc(Temp2);
           if Temp2>13 then begin
             Temp2 := 0;
             Idx := 1;
           end;
           inc(Idx3);
-        end else if CnstArea106View[Idx3+1]='-' then begin
+        end else if CnstArea112View[Idx3+1]='-' then begin
           dec(Temp2);
           if Temp2<0 then begin
             Temp2 := 13;
@@ -795,15 +795,15 @@ begin
           end;
           inc(Idx3);
         end;
-        Temp := ord(EmulArea57)+Idx;
-        Total := word(ord(EmulArea59));
-        if CnstArea106View[Idx3+1] in ['0'..'9'] then begin
+        Temp := ord(EmulArea59)+Idx;
+        Total := word(ord(EmulArea61));
+        if CnstArea112View[Idx3+1] in ['0'..'9'] then begin
           Idx := Idx3+1;
-          while CnstArea106View[Idx+1] in ['0'..'9'] do begin
+          while CnstArea112View[Idx+1] in ['0'..'9'] do begin
             inc(Idx);
           end;
           Idx2 := Idx-Idx3;
-          move(CnstArea106View[Idx3+1], Temp4.f, Idx-Idx3);           { Copy the data to the destination. }
+          move(CnstArea112View[Idx3+1], Temp4.f, Idx-Idx3);           { Copy the data to the destination. }
           Value3 := Idx-Idx3;
           val(Temp3, Total, Idx);
           if Total>64 then begin
@@ -814,16 +814,16 @@ begin
           end;
           inc(Idx3, Idx2);
         end;
-        Idx2 := 1092 div (ord(EmulArea58) div 4) div Total;
+        Idx2 := 1092 div (ord(EmulArea60) div 4) div Total;
         if Idx2=0 then begin
           Idx2 := 1;
         end;
-        while CnstArea106View[Idx3+1]='.' do begin
+        while CnstArea112View[Idx3+1]='.' do begin
           Idx2 := 15*Idx2 div 10;
           inc(Idx3);
         end;
         if StarArea2 and 2=2 then begin
-          case EmulArea60 of
+          case EmulArea62 of
             1: begin
               SetSoundQ3(Temp2, Temp, 7*Idx2 div 8);
               SetSoundQ3(14, 0, Idx2 div 8);
@@ -847,59 +847,59 @@ begin
       #78: begin
       end;
       #79: begin
-        EmulArea57 := CnstArea106View[Idx3+1];
-        if EmulArea57>#6 then begin
-          EmulArea57 := chr(6);
+        EmulArea59 := CnstArea112View[Idx3+1];
+        if EmulArea59>#6 then begin
+          EmulArea59 := chr(6);
         end;
         inc(Idx3);
       end;
       #76: begin
-        EmulArea59 := CnstArea106View[Idx3+1];
-        if EmulArea59>'@' then begin
-          EmulArea59 := chr(64);
+        EmulArea61 := CnstArea112View[Idx3+1];
+        if EmulArea61>'@' then begin
+          EmulArea61 := chr(64);
         end;
-        if EmulArea59=#0 then begin
-          EmulArea59 := chr(1);
+        if EmulArea61=#0 then begin
+          EmulArea61 := chr(1);
         end;
         inc(Idx3);
       end;
       #80: begin
-        Idx := ord(CnstArea106View[Idx3+1]);
+        Idx := ord(CnstArea112View[Idx3+1]);
         if Idx>64 then begin
           Idx := 64;
         end;
-        SetSoundQ3(14, 0, 364 div (ord(EmulArea58) div 4) div ord(EmulArea59)*Idx);
+        SetSoundQ3(14, 0, 364 div (ord(EmulArea60) div 4) div ord(EmulArea61)*Idx);
         inc(Idx3);
       end;
       #84: begin
-        EmulArea58 := CnstArea106View[Idx3+1];
-        if EmulArea58<' ' then begin
-          EmulArea58 := chr(32);
+        EmulArea60 := CnstArea112View[Idx3+1];
+        if EmulArea60<' ' then begin
+          EmulArea60 := chr(32);
         end;
         inc(Idx3);
       end;
       #62: begin
-        if EmulArea57<#6 then begin
-          inc(EmulArea57);
+        if EmulArea59<#6 then begin
+          inc(EmulArea59);
         end;
       end;
       #60: begin
-        if EmulArea57>#0 then begin
-          dec(EmulArea57);
+        if EmulArea59>#0 then begin
+          dec(EmulArea59);
         end;
       end;
       #59, #48..#57: begin
-        if CnstArea106View[Idx3+1] in ['0'..'9', ';'] then begin
+        if CnstArea112View[Idx3+1] in ['0'..'9', ';'] then begin
           Value2 := 0;
           Total := 0;
           Total2 := 0;
           Total3 := 0;
           Total4 := 0;
-          if CnstArea106View[Idx3]=';' then begin
+          if CnstArea112View[Idx3]=';' then begin
             inc(Idx3);
           end else begin
-            while (CnstArea106View[Idx3]<>';') and (EmulArea61>Idx3) do begin
-              Value2 := ord(CnstArea106View[Idx3])-48+Value2*10;
+            while (CnstArea112View[Idx3]<>';') and (EmulArea63>Idx3) do begin
+              Value2 := ord(CnstArea112View[Idx3])-48+Value2*10;
               inc(Idx3);
             end;
           end;
@@ -910,8 +910,8 @@ begin
             Value2 := 10000;
           end;
           inc(Idx3);
-          while (CnstArea106View[Idx3]<>';') and (EmulArea61>Idx3) do begin
-            Total := ord(CnstArea106View[Idx3])-48+Total*10;
+          while (CnstArea112View[Idx3]<>';') and (EmulArea63>Idx3) do begin
+            Total := ord(CnstArea112View[Idx3])-48+Total*10;
             inc(Idx3);
           end;
           if Total<0 then begin
@@ -921,8 +921,8 @@ begin
             Total := 10000;
           end;
           inc(Idx3);
-          while (CnstArea106View[Idx3]<>';') and (EmulArea61>Idx3) do begin
-            Total2 := ord(CnstArea106View[Idx3])-48+Total2*10;
+          while (CnstArea112View[Idx3]<>';') and (EmulArea63>Idx3) do begin
+            Total2 := ord(CnstArea112View[Idx3])-48+Total2*10;
             inc(Idx3);
           end;
           if Total2<0 then begin
@@ -932,8 +932,8 @@ begin
             Total2 := 10000;
           end;
           inc(Idx3);
-          while (CnstArea106View[Idx3]<>';') and (EmulArea61>Idx3) do begin
-            Total3 := ord(CnstArea106View[Idx3])-48+Total3*10;
+          while (CnstArea112View[Idx3]<>';') and (EmulArea63>Idx3) do begin
+            Total3 := ord(CnstArea112View[Idx3])-48+Total3*10;
             inc(Idx3);
           end;
           if Total3<0 then begin
@@ -944,12 +944,12 @@ begin
           end;
           inc(Idx3);
           Temp := 1;
-          if CnstArea106View[Idx3]='-' then begin
+          if CnstArea112View[Idx3]='-' then begin
             Temp := -1;
             inc(Idx3);
           end;
-          while (CnstArea106View[Idx3]<>' ') and (EmulArea61>Idx3) do begin
-            Total4 := ord(CnstArea106View[Idx3])-48+Total4*10;
+          while (CnstArea112View[Idx3]<>' ') and (EmulArea63>Idx3) do begin
+            Total4 := ord(CnstArea112View[Idx3])-48+Total4*10;
             inc(Idx3);
           end;
           Total4 := Temp*Total4;
@@ -977,18 +977,18 @@ end;
 procedure TermEmulUpperChar(Arg10: char);
 
 begin
-  if not (Arg10 in [#10, #13..#14, #27]) and (EmulArea61<180) then begin
-    if (Arg10 in ['0'..'9']) and not (CnstArea106View[EmulArea61-1] in [#32, '#', '+', '-', '0'..'9', ';', 'A'..'G'])
+  if not (Arg10 in [#10, #13..#14, #27]) and (EmulArea63<180) then begin
+    if (Arg10 in ['0'..'9']) and not (CnstArea112View[EmulArea63-1] in [#32, '#', '+', '-', '0'..'9', ';', 'A'..'G'])
   then begin
-      EmulArea56 := 1;
-      CnstArea106View[EmulArea61] := char(ord(CnstArea106View[EmulArea61])*10+(ord(Arg10)-48));
+      EmulArea58 := 1;
+      CnstArea112View[EmulArea63] := char(ord(CnstArea112View[EmulArea63])*10+(ord(Arg10)-48));
     end else begin
-      if EmulArea56<>0 then begin
-        EmulArea56 := 0;
-        inc(EmulArea61);
+      if EmulArea58<>0 then begin
+        EmulArea58 := 0;
+        inc(EmulArea63);
       end;
-      CnstArea106View[EmulArea61] := upcase(Arg10);                   { Convert the character to upper case. }
-      inc(EmulArea61);
+      CnstArea112View[EmulArea63] := upcase(Arg10);                   { Convert the character to upper case. }
+      inc(EmulArea63);
     end;
   end else begin
     TermEmulCopyData;
@@ -999,40 +999,40 @@ end;
 procedure DispatchTermEmul2(Arg10: byte);
 
 begin
-  case EmulArea34 of
+  case EmulArea36 of
     89: begin
-      CnstArea106View[EmulArea61] := char(Arg10-31);
-      if EmulArea61>=2 then begin
-        SetTermEmul13(ord(EmulArea27), char(EmulArea26), EmulArea35);
-        if (EmulArea25<>0) and (EmulArea10<>0) then begin
-          EmulArea65 := longint(@DispatchTermEmul5);
+      CnstArea112View[EmulArea63] := char(Arg10-31);
+      if EmulArea63>=2 then begin
+        SetTermEmul13(ord(EmulArea29), char(EmulArea28), EmulArea37);
+        if (EmulArea26<>0) and (EmulArea10<>0) then begin
+          EmulArea67 := longint(@DispatchTermEmul5);
         end else begin
-          EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+          EmulArea67 := longint(@TermEmulUpdateTermEmul42);
         end;
-        EmulArea61 := 1;
+        EmulArea63 := 1;
       end else begin
-        inc(EmulArea61);
+        inc(EmulArea63);
       end;
     end;
     32: begin
       case Arg10 of
         70: begin
-          EmulArea54 := 0;
+          EmulArea56 := 0;
         end;
         71: begin
-          EmulArea54 := 1;
+          EmulArea56 := 1;
         end;
         64: begin
-          SetTermEmul15(3, 1, EmulArea52, EmulArea45, ord(EmulArea46), EmulArea26);
+          SetTermEmul15(3, 1, EmulArea54, EmulArea47, ord(EmulArea48), EmulArea28);
         end;
         65: begin
-          SetTermEmul15(4, 1, EmulArea52, EmulArea45, ord(EmulArea46), EmulArea26);
+          SetTermEmul15(4, 1, EmulArea54, EmulArea47, ord(EmulArea48), EmulArea28);
         end;
       end;
     end;
     35: begin
       if Arg10=56 then begin
-        RunTermEmul8(ord(EmulArea43), 69, EmulArea35);
+        RunTermEmul8(ord(EmulArea45), 69, EmulArea37);
       end;
     end;
   end;
@@ -1048,16 +1048,16 @@ var
   Temp5: TFields23 absolute Idx4;
 
 begin
-  if (EmulArea25<>0) and (EmulArea10<>0) then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+  if (EmulArea26<>0) and (EmulArea10<>0) then begin
+    EmulArea67 := longint(@DispatchTermEmul5);
   end else begin
-    EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+    EmulArea67 := longint(@TermEmulUpdateTermEmul42);
   end;
   case Arg10 of
     109: begin
-      Letter2 := EmulArea43;
-      for Idx5 := 1 to EmulArea61 do begin
-        case CnstArea106View[Idx5] of
+      Letter2 := EmulArea45;
+      for Idx5 := 1 to EmulArea63 do begin
+        case CnstArea112View[Idx5] of
           #0: begin
             Letter2 := chr(7);
           end;
@@ -1068,7 +1068,7 @@ begin
             Letter2 := char(ord(Letter2) or 128);
           end;
           #30..#37: begin
-            case CnstArea106View[Idx5] of
+            case CnstArea112View[Idx5] of
               #30: begin
                 Letter2 := char(ord(Letter2) and 248);
               end;
@@ -1096,7 +1096,7 @@ begin
             end;
           end;
           #40..#47: begin
-            case CnstArea106View[Idx5] of
+            case CnstArea112View[Idx5] of
               #40: begin
                 Letter2 := char(ord(Letter2) and 143);
               end;
@@ -1146,150 +1146,150 @@ begin
           end;
         end;
       end;
-      EmulArea43 := Letter2;
+      EmulArea45 := Letter2;
     end;
     67: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul13(EmulArea39+EmulArea26, EmulArea40, EmulArea35);
+      SetTermEmul13(EmulArea41+EmulArea28, EmulArea42, EmulArea37);
     end;
     68: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      if EmulArea39<=EmulArea26 then begin
-        EmulArea39 := 1;
-        SetTermEmul13(EmulArea39, EmulArea40, EmulArea35);
+      if EmulArea41<=EmulArea28 then begin
+        EmulArea41 := 1;
+        SetTermEmul13(EmulArea41, EmulArea42, EmulArea37);
       end else begin
-        SetTermEmul13(EmulArea39-EmulArea26, EmulArea40, EmulArea35);
+        SetTermEmul13(EmulArea41-EmulArea28, EmulArea42, EmulArea37);
       end;
     end;
     65: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul13(EmulArea39, char(ord(EmulArea40)-EmulArea26), EmulArea35);
+      SetTermEmul13(EmulArea41, char(ord(EmulArea42)-EmulArea28), EmulArea37);
     end;
     66: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul13(EmulArea39, char(ord(EmulArea40)+EmulArea26), EmulArea35);
+      SetTermEmul13(EmulArea41, char(ord(EmulArea42)+EmulArea28), EmulArea37);
     end;
     72, 102: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      if EmulArea27=#0 then begin
-        EmulArea27 := chr(1);
+      if EmulArea29=#0 then begin
+        EmulArea29 := chr(1);
       end;
-      SetTermEmul13(ord(EmulArea27), char(EmulArea26), EmulArea35);
+      SetTermEmul13(ord(EmulArea29), char(EmulArea28), EmulArea37);
     end;
     74: begin
-      if (KeysArea4<>0) and (EmulArea61=1) then begin
-        EmulArea26 := 2;
+      if (KeysArea3<>0) and (EmulArea63=1) then begin
+        EmulArea28 := 2;
       end;
-      case EmulArea26 of
+      case EmulArea28 of
         2: begin
-          RunTermEmul8(ord(EmulArea43), 32, EmulArea35);
-          if KeysArea4<>0 then begin
-            SetTermEmul13(1, char(1), EmulArea35);
+          RunTermEmul8(ord(EmulArea45), 32, EmulArea37);
+          if KeysArea3<>0 then begin
+            SetTermEmul13(1, char(1), EmulArea37);
           end;
         end;
         0: begin
-          if EmulArea40<EmulArea46 then begin
-            SetTermEmul14(1, ord(succ(EmulArea40)), EmulArea45, ord(EmulArea46), ord(EmulArea43), 0);
+          if EmulArea42<EmulArea48 then begin
+            SetTermEmul14(1, ord(succ(EmulArea42)), EmulArea47, ord(EmulArea48), ord(EmulArea45), 0);
           end;
-          SetTermEmul14(EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), ord(EmulArea43), 0);
+          SetTermEmul14(EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), ord(EmulArea45), 0);
         end;
         1: begin
-          if EmulArea40>#1 then begin
-            SetTermEmul14(1, 1, EmulArea45, ord(pred(EmulArea40)), ord(EmulArea43), 0);
+          if EmulArea42>#1 then begin
+            SetTermEmul14(1, 1, EmulArea47, ord(pred(EmulArea42)), ord(EmulArea45), 0);
           end;
-          SetTermEmul14(1, ord(EmulArea40), EmulArea39, ord(EmulArea40), ord(EmulArea43), 0);
+          SetTermEmul14(1, ord(EmulArea42), EmulArea41, ord(EmulArea42), ord(EmulArea45), 0);
         end;
       end;
     end;
     75: begin
-      case EmulArea26 of
+      case EmulArea28 of
         0: begin
-          SetTermEmul14(EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), ord(EmulArea43), 0);
+          SetTermEmul14(EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), ord(EmulArea45), 0);
         end;
         1: begin
-          SetTermEmul14(1, ord(EmulArea40), EmulArea39, ord(EmulArea40), ord(EmulArea43), 0);
+          SetTermEmul14(1, ord(EmulArea42), EmulArea41, ord(EmulArea42), ord(EmulArea45), 0);
         end;
         2: begin
-          SetTermEmul14(1, ord(EmulArea40), EmulArea45, ord(EmulArea40), ord(EmulArea43), 0);
+          SetTermEmul14(1, ord(EmulArea42), EmulArea47, ord(EmulArea42), ord(EmulArea45), 0);
         end;
       end;
     end;
     76: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul15(2, 1, ord(EmulArea40), EmulArea45, ord(EmulArea46), EmulArea26);
+      SetTermEmul15(2, 1, ord(EmulArea42), EmulArea47, ord(EmulArea48), EmulArea28);
     end;
     77: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul15(1, 1, ord(EmulArea40), EmulArea45, ord(EmulArea46), EmulArea26);
+      SetTermEmul15(1, 1, ord(EmulArea42), EmulArea47, ord(EmulArea48), EmulArea28);
     end;
     80: begin
-      if (EmulArea4<>0) and (EmulArea61=2) then begin
-        EmulArea5 := EmulArea27;
+      if (EmulArea4<>0) and (EmulArea63=2) then begin
+        EmulArea5 := EmulArea29;
       end else begin
-        if EmulArea26=0 then begin
-          EmulArea26 := 1;
+        if EmulArea28=0 then begin
+          EmulArea28 := 1;
         end;
-        SetTermEmul15(3, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), EmulArea26);
+        SetTermEmul15(3, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), EmulArea28);
       end;
     end;
     64: begin
-      if EmulArea26=0 then begin
-        EmulArea26 := 1;
+      if EmulArea28=0 then begin
+        EmulArea28 := 1;
       end;
-      SetTermEmul15(4, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), EmulArea26);
+      SetTermEmul15(4, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), EmulArea28);
     end;
     115: begin
-      EmulArea62 := EmulArea39;
-      EmulArea63 := EmulArea40;
+      EmulArea64 := EmulArea41;
+      EmulArea65 := EmulArea42;
     end;
     117: begin
-      SetTermEmul13(EmulArea62, EmulArea63, EmulArea35);
+      SetTermEmul13(EmulArea64, EmulArea65, EmulArea37);
     end;
     110: begin
-      case EmulArea26 of
+      case EmulArea28 of
         5: begin
-          EmulArea66(#27'[0n');
+          EmulArea68(#27'[0n');
         end;
         6: begin
-          str(word(EmulArea39), Value5);                              { Convert the number to text. }
-          str(word(ord(EmulArea40)), Temp5.f);
-          if EmulArea26=6 then begin
-            EmulArea66(#27'['+Value5+';'+Temp5.f+'R');
+          str(word(EmulArea41), Value5);                              { Convert the number to text. }
+          str(word(ord(EmulArea42)), Temp5.f);
+          if EmulArea28=6 then begin
+            EmulArea68(#27'['+Value5+';'+Temp5.f+'R');
           end;
         end;
       end;
     end;
     114: begin
-      if EmulArea61=1 then begin
-        EmulArea36 := 1;
-        EmulArea38 := EmulArea20;
+      if EmulArea63=1 then begin
+        EmulArea38 := 1;
+        EmulArea40 := EmulArea21;
       end else begin
-        EmulArea52 := EmulArea26;
-        if EmulArea61>1 then begin
-          EmulArea38 := EmulArea27;
-          EmulArea53 := EmulArea27;
+        EmulArea54 := EmulArea28;
+        if EmulArea63>1 then begin
+          EmulArea40 := EmulArea29;
+          EmulArea55 := EmulArea29;
         end;
       end;
-      EmulArea46 := EmulArea53;
+      EmulArea48 := EmulArea55;
     end;
     103: begin
-      case EmulArea26 of
+      case EmulArea28 of
         0: begin
-          TabStops := TabStops-[EmulArea39];
+          TabStops := TabStops-[EmulArea41];
         end;
         3: begin
           TabStops := [];
@@ -1298,58 +1298,58 @@ begin
     end;
     99: begin
       if EmulArea4<>0 then begin
-        EmulArea66(#27'[?128;1;2c');
+        EmulArea68(#27'[?128;1;2c');
       end else begin
-        EmulArea66(#27'[?6c');
+        EmulArea68(#27'[?6c');
       end;
     end;
     108, 104: begin
-      if EmulArea16<>0 then begin
-        if EmulArea26 in [255] then begin
+      if EmulArea17<>0 then begin
+        if EmulArea28 in [255] then begin
           if Arg10=104 then begin
             EmulArea4 := 1;
           end else if Arg10=108 then begin
             EmulArea4 := 0;
           end;
         end;
-        EmulArea16 := 0;
-      end else if EmulArea15=0 then begin
-        case EmulArea26 of
+        EmulArea17 := 0;
+      end else if EmulArea16=0 then begin
+        case EmulArea28 of
           4: begin
-            EmulArea49 := Arg10=104;
+            EmulArea51 := Arg10=104;
           end;
           20: begin
-            DgroArea120 := Arg10=104;
+            DgroArea160 := Arg10=104;
           end;
         end;
       end else begin
-        case EmulArea26 of
+        case EmulArea28 of
           2: begin
-            EmulArea22 := Arg10=108;
+            EmulArea23 := Arg10=108;
           end;
           5: begin
-            EmulArea55 := Arg10=104;
+            EmulArea57 := Arg10=104;
           end;
           6: begin
-            EmulArea14 := Arg10=104;
-            EmulArea46 := char(ord(EmulArea53)-EmulArea52+1);
+            EmulArea15 := Arg10=104;
+            EmulArea48 := char(ord(EmulArea55)-EmulArea54+1);
           end;
           7: begin
             if Arg10=104 then begin
-              EmulArea41 := 0;
+              EmulArea43 := 0;
             end else begin
-              EmulArea41 := 3;
+              EmulArea43 := 3;
             end;
           end;
           25: begin
             if Arg10=104 then begin
-              EmulArea74(4);
+              EmulArea76(4);
             end else begin
-              EmulArea74(12);
+              EmulArea76(12);
             end;
           end;
         end;
-        EmulArea15 := 0;
+        EmulArea16 := 0;
       end;
     end;
   end;
@@ -1359,29 +1359,29 @@ end;
 procedure TermEmulClearBuffer4;
 
 begin
-  EmulArea12 := 0;
-  EmulArea52 := 1;
-  EmulArea53 := EmulArea20;
-  EmulArea46 := EmulArea53;
-  fillchar(EmulArea26, 180, 0);                                       { Initialise the work area. }
-  EmulArea62 := 1;
-  EmulArea63 := chr(1);
-  EmulArea64 := chr(7);
-  EmulArea61 := 1;
-  EmulArea55 := false;
-  EmulArea54 := 0;
-  EmulArea58 := chr(120);
-  EmulArea57 := chr(4);
-  EmulArea59 := chr(4);
+  EmulArea13 := 0;
+  EmulArea54 := 1;
+  EmulArea55 := EmulArea21;
+  EmulArea48 := EmulArea55;
+  fillchar(EmulArea28, 180, 0);                                       { Initialise the work area. }
+  EmulArea64 := 1;
+  EmulArea65 := chr(1);
+  EmulArea66 := chr(7);
+  EmulArea63 := 1;
+  EmulArea57 := false;
   EmulArea56 := 0;
-  EmulArea60 := 1;
+  EmulArea60 := chr(120);
+  EmulArea59 := chr(4);
+  EmulArea61 := chr(4);
+  EmulArea58 := 0;
+  EmulArea62 := 1;
 end;
 
 
 function GetTermEmul: boolean;
 
 begin
-  GetTermEmul := (ofs(DispatchTermEmul5)<>EmulArea65Word) and (ofs(TermEmulUpdateTermEmul42)<>EmulArea65Word) or (
+  GetTermEmul := (ofs(DispatchTermEmul5)<>EmulArea67Word) and (ofs(TermEmulUpdateTermEmul42)<>EmulArea67Word) or (
   EmulArea7>0);
 end;
 
@@ -1389,7 +1389,7 @@ end;
 procedure RunTermEmul11(Arg9: byte; Arg10: byte);
 
 begin
-  SetTermEmul13(Arg9, char(Arg10), EmulArea35);
+  SetTermEmul13(Arg9, char(Arg10), EmulArea37);
 end;
 
 
@@ -1411,8 +1411,8 @@ begin
       FieldCh2 := ArgView5;
     end;
   end;
-  EmulArea21 := ArgView4;
-  EmulArea20 := ArgView5;
+  EmulArea22 := ArgView4;
+  EmulArea21 := ArgView5;
 end;
 
 
@@ -1428,13 +1428,13 @@ var
 begin
   Value6 := UpdateOpCrt6;
   Value2 := UpdateOpCrt7;
-  EmulArea21 := ArgView4;
-  EmulArea20 := ArgView5;
+  EmulArea22 := ArgView4;
+  EmulArea21 := ArgView5;
   TermEmulClearBuffer4;
   for Letter := 0 to 255 do begin
     SetTermEmul(ArgView6, PItems(EmulArea2)^[Letter].a);
   end;
-  SetTermEmul7(char(0), EmulArea35);
+  SetTermEmul7(char(0), EmulArea37);
   SetTermEmul12(ord(Value6), Value2);
   EmulArea6 := chr(0);
   EmulArea7 := 0;
@@ -1442,28 +1442,28 @@ begin
   EmulArea9 := 0;
   EmulArea10 := 1;
   EmulArea11 := 0;
-  EmulArea65 := longint(@DispatchTermEmul5);
+  EmulArea67 := longint(@DispatchTermEmul5);
   DialArea := true;
-  EmulArea25 := 0;
-  EmulArea24 := 1;
+  EmulArea26 := 0;
+  EmulArea25 := 1;
   AvtReply := 49;
-  EmulArea54 := 0;
-  EmulArea22 := false;
-  EmulArea23 := 0;
-  EmulArea19 := 3;
+  EmulArea56 := 0;
+  EmulArea23 := false;
+  EmulArea24 := 0;
+  EmulArea20 := 3;
 end;
 
 
 procedure DispatchTermEmul3(Arg10: byte);
 
 begin
-  EmulArea14 := true;
-  ProcessTermEmul2(ord(EmulArea21), ord(EmulArea20));
+  EmulArea15 := true;
+  ProcessTermEmul2(ord(EmulArea22), ord(EmulArea21));
   case Arg10 of
     0: begin
       EmulArea11 := 1;
       EmulArea8 := 0;
-      EmulArea65 := longint(@DispatchTermEmul4);
+      EmulArea67 := longint(@DispatchTermEmul4);
     end;
     1: begin
       SetTermEmul9;
@@ -1473,14 +1473,14 @@ begin
     end;
     4: begin
       SetTermEmul9;
-      EmulArea41 := 3;
-      EmulArea22 := true;
-      EmulArea23 := 1;
-      EmulArea24 := 0;
+      EmulArea43 := 3;
+      EmulArea23 := true;
+      EmulArea24 := 1;
+      EmulArea25 := 0;
       DialArea := false;
     end;
   end;
-  EmulArea19 := Arg10;
+  EmulArea20 := Arg10;
 end;
 
 
@@ -1489,94 +1489,94 @@ var
   Letter: word;
 
 begin
-  if EmulArea76(Arg10)<>0 then begin
+  if EmulArea78(Arg10)<>0 then begin
     if Arg10 in [7..10, 13] then begin
       case Arg10 of
         13: begin
-          if EmulArea41=2 then begin
-            EmulArea41 := 0;
-            EmulArea47 := true;
-            EmulArea50 := false;
+          if EmulArea43=2 then begin
+            EmulArea43 := 0;
+            EmulArea49 := true;
+            EmulArea52 := false;
           end;
-          if EmulArea47 then begin
-            if EmulArea50 then begin
-              SetTermEmul13(0, char(1), EmulArea35);
+          if EmulArea49 then begin
+            if EmulArea52 then begin
+              SetTermEmul13(0, char(1), EmulArea37);
             end else begin
-              SetTermEmul13(1, char(0), EmulArea35);
+              SetTermEmul13(1, char(0), EmulArea37);
             end;
-          end else if EmulArea50 then begin
-            SetTermEmul13(0, char(255), EmulArea35);
+          end else if EmulArea52 then begin
+            SetTermEmul13(0, char(255), EmulArea37);
           end else begin
-            SetTermEmul13(255, char(0), EmulArea35);
+            SetTermEmul13(255, char(0), EmulArea37);
           end;
-          if EmulArea41=1 then begin
-            EmulArea47 := not EmulArea47;
+          if EmulArea43=1 then begin
+            EmulArea49 := not EmulArea49;
           end;
         end;
         10: begin
-          if EmulArea48<>0 then begin
-            if EmulArea50 then begin
-              if EmulArea39=EmulArea45 then begin
-                SetTermEmul5(3, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+          if EmulArea50<>0 then begin
+            if EmulArea52 then begin
+              if EmulArea41=EmulArea47 then begin
+                SetTermEmul5(3, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
               end;
-              SetTermEmul4(1, 0, EmulArea35);
+              SetTermEmul4(1, 0, EmulArea37);
             end else begin
-              if EmulArea40=EmulArea46 then begin
-                SetTermEmul5(1, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+              if EmulArea42=EmulArea48 then begin
+                SetTermEmul5(1, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
               end;
-              SetTermEmul4(0, 1, EmulArea35);
+              SetTermEmul4(0, 1, EmulArea37);
             end;
-          end else if EmulArea50 then begin
-            if EmulArea39=1 then begin
-              SetTermEmul5(4, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+          end else if EmulArea52 then begin
+            if EmulArea41=1 then begin
+              SetTermEmul5(4, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
             end;
-            SetTermEmul4(-1, 0, EmulArea35);
+            SetTermEmul4(-1, 0, EmulArea37);
           end else begin
-            if EmulArea40=#1 then begin
-              SetTermEmul5(2, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+            if EmulArea42=#1 then begin
+              SetTermEmul5(2, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
             end;
-            SetTermEmul4(0, -1, EmulArea35);
+            SetTermEmul4(0, -1, EmulArea37);
           end;
         end;
         8: begin
-          if EmulArea51=0 then begin
-            if EmulArea47 then begin
-              if EmulArea50 then begin
-                SetTermEmul4(0, -1, EmulArea35);
+          if EmulArea53=0 then begin
+            if EmulArea49 then begin
+              if EmulArea52 then begin
+                SetTermEmul4(0, -1, EmulArea37);
               end else begin
-                SetTermEmul4(-1, 0, EmulArea35);
+                SetTermEmul4(-1, 0, EmulArea37);
               end;
-            end else if EmulArea50 then begin
-              SetTermEmul4(0, 1, EmulArea35);
+            end else if EmulArea52 then begin
+              SetTermEmul4(0, 1, EmulArea37);
             end else begin
-              SetTermEmul4(1, 0, EmulArea35);
+              SetTermEmul4(1, 0, EmulArea37);
             end;
-            if EmulArea24<>0 then begin
-              RunTermEmul9(EmulArea39, ord(EmulArea40), ord(EmulArea43), 32, EmulArea35);
+            if EmulArea25<>0 then begin
+              RunTermEmul9(EmulArea41, ord(EmulArea42), ord(EmulArea45), 32, EmulArea37);
             end;
-          end else if EmulArea47 then begin
-            if EmulArea50 then begin
-              SetTermEmul5(1, EmulArea39, ord(EmulArea40), EmulArea39, ord(EmulArea46), 1, EmulArea35);
+          end else if EmulArea49 then begin
+            if EmulArea52 then begin
+              SetTermEmul5(1, EmulArea41, ord(EmulArea42), EmulArea41, ord(EmulArea48), 1, EmulArea37);
             end else begin
-              SetTermEmul5(3, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1, EmulArea35);
+              SetTermEmul5(3, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1, EmulArea37);
             end;
-          end else if EmulArea50 then begin
-            SetTermEmul5(2, EmulArea39, 1, EmulArea39, ord(EmulArea40), 1, EmulArea35);
+          end else if EmulArea52 then begin
+            SetTermEmul5(2, EmulArea41, 1, EmulArea41, ord(EmulArea42), 1, EmulArea37);
           end else begin
-            SetTermEmul5(4, 1, ord(EmulArea40), EmulArea39, ord(EmulArea40), 1, EmulArea35);
+            SetTermEmul5(4, 1, ord(EmulArea42), EmulArea41, ord(EmulArea42), 1, EmulArea37);
           end;
         end;
         9: begin
-          if EmulArea47 then begin
-            if EmulArea50 then begin
-              SetTermEmul4(0, 8, EmulArea35);
+          if EmulArea49 then begin
+            if EmulArea52 then begin
+              SetTermEmul4(0, 8, EmulArea37);
             end else begin
-              SetTermEmul4(8, 0, EmulArea35);
+              SetTermEmul4(8, 0, EmulArea37);
             end;
-          end else if EmulArea50 then begin
-            SetTermEmul4(0, -8, EmulArea35);
+          end else if EmulArea52 then begin
+            SetTermEmul4(0, -8, EmulArea37);
           end else begin
-            SetTermEmul4(-8, 0, EmulArea35);
+            SetTermEmul4(-8, 0, EmulArea37);
           end;
         end;
         7: begin
@@ -1585,149 +1585,149 @@ begin
           end;
         end;
       end;
-    end else if (Arg10<>0) or (EmulArea23=0) then begin
-      if EmulArea49 then begin
-        if EmulArea47 then begin
-          if EmulArea50 then begin
-            if pred(EmulArea46)>EmulArea40 then begin
-              SetTermEmul5(2, EmulArea39, ord(EmulArea40), EmulArea39, ord(EmulArea46), 1, EmulArea35);
-            end else if pred(EmulArea45)>EmulArea39 then begin
-              SetTermEmul5(4, EmulArea39, ord(EmulArea40), EmulArea45, ord(EmulArea40), 1, EmulArea35);
+    end else if (Arg10<>0) or (EmulArea24=0) then begin
+      if EmulArea51 then begin
+        if EmulArea49 then begin
+          if EmulArea52 then begin
+            if pred(EmulArea48)>EmulArea42 then begin
+              SetTermEmul5(2, EmulArea41, ord(EmulArea42), EmulArea41, ord(EmulArea48), 1, EmulArea37);
+            end else if pred(EmulArea47)>EmulArea41 then begin
+              SetTermEmul5(4, EmulArea41, ord(EmulArea42), EmulArea47, ord(EmulArea42), 1, EmulArea37);
             end;
           end;
-        end else if EmulArea50 then begin
-          if EmulArea40>#1 then begin
-            SetTermEmul5(1, EmulArea39, 1, EmulArea39, ord(EmulArea40), 1, EmulArea35);
-          end else if EmulArea39>1 then begin
-            SetTermEmul5(3, 1, ord(EmulArea40), EmulArea39, ord(EmulArea40), 1, EmulArea35);
+        end else if EmulArea52 then begin
+          if EmulArea42>#1 then begin
+            SetTermEmul5(1, EmulArea41, 1, EmulArea41, ord(EmulArea42), 1, EmulArea37);
+          end else if EmulArea41>1 then begin
+            SetTermEmul5(3, 1, ord(EmulArea42), EmulArea41, ord(EmulArea42), 1, EmulArea37);
           end;
         end;
       end;
-      if (EmulArea12<>0) and ((Arg10>94) and (Arg10<128)) then begin
+      if (EmulArea13<>0) and ((Arg10>94) and (Arg10<128)) then begin
         Arg10 := VtGraphicsView[Arg10-94];
       end;
-      RunTermEmul9(EmulArea39, ord(EmulArea40), ord(EmulArea43), Arg10, EmulArea35);
-      if EmulArea51=0 then begin
-        if EmulArea47 then begin
-          if EmulArea50 then begin
-            if EmulArea40<EmulArea46 then begin
-              SetTermEmul4(0, 1, EmulArea35);
+      RunTermEmul9(EmulArea41, ord(EmulArea42), ord(EmulArea45), Arg10, EmulArea37);
+      if EmulArea53=0 then begin
+        if EmulArea49 then begin
+          if EmulArea52 then begin
+            if EmulArea42<EmulArea48 then begin
+              SetTermEmul4(0, 1, EmulArea37);
             end else begin
-              if EmulArea48<>0 then begin
+              if EmulArea50<>0 then begin
                 Letter := 1;
               end else begin
                 Letter := 65535;
               end;
-              if EmulArea41<=1 then begin
-                if (EmulArea48<>0) and (EmulArea39=EmulArea45) then begin
-                  SetTermEmul5(3, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
-                end else if (EmulArea48=0) and (EmulArea39=1) then begin
-                  SetTermEmul5(4, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+              if EmulArea43<=1 then begin
+                if (EmulArea50<>0) and (EmulArea41=EmulArea47) then begin
+                  SetTermEmul5(3, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
+                end else if (EmulArea50=0) and (EmulArea41=1) then begin
+                  SetTermEmul5(4, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
                 end;
               end;
-              case EmulArea41 of
+              case EmulArea43 of
                 0: begin
-                  SetTermEmul4(Letter, -255, EmulArea35);
+                  SetTermEmul4(Letter, -255, EmulArea37);
                 end;
                 1: begin
-                  SetTermEmul4(Letter, 255, EmulArea35);
-                  EmulArea47 := false;
+                  SetTermEmul4(Letter, 255, EmulArea37);
+                  EmulArea49 := false;
                 end;
                 2: begin
-                  SetTermEmul4(-1, 255, EmulArea35);
-                  EmulArea47 := false;
-                  EmulArea50 := false;
+                  SetTermEmul4(-1, 255, EmulArea37);
+                  EmulArea49 := false;
+                  EmulArea52 := false;
                 end;
               end;
             end;
-          end else if EmulArea39<EmulArea45 then begin
-            SetTermEmul4(1, 0, EmulArea35);
+          end else if EmulArea41<EmulArea47 then begin
+            SetTermEmul4(1, 0, EmulArea37);
           end else begin
-            if EmulArea48<>0 then begin
+            if EmulArea50<>0 then begin
               Letter := 1;
             end else begin
               Letter := 65535;
             end;
-            if EmulArea41<=1 then begin
-              if (EmulArea48<>0) and (EmulArea40=EmulArea46) then begin
-                SetTermEmul5(1, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
-              end else if (EmulArea48=0) and (EmulArea40=#1) then begin
-                SetTermEmul5(2, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+            if EmulArea43<=1 then begin
+              if (EmulArea50<>0) and (EmulArea42=EmulArea48) then begin
+                SetTermEmul5(1, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
+              end else if (EmulArea50=0) and (EmulArea42=#1) then begin
+                SetTermEmul5(2, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
               end;
             end;
-            case EmulArea41 of
+            case EmulArea43 of
               0: begin
-                SetTermEmul4(-255, Letter, EmulArea35);
+                SetTermEmul4(-255, Letter, EmulArea37);
               end;
               1: begin
-                SetTermEmul4(255, Letter, EmulArea35);
-                EmulArea47 := false;
+                SetTermEmul4(255, Letter, EmulArea37);
+                EmulArea49 := false;
               end;
               2: begin
-                SetTermEmul4(255, 1, EmulArea35);
-                EmulArea47 := true;
-                EmulArea50 := true;
+                SetTermEmul4(255, 1, EmulArea37);
+                EmulArea49 := true;
+                EmulArea52 := true;
               end;
             end;
           end;
-        end else if EmulArea50 then begin
-          if EmulArea40>#1 then begin
-            SetTermEmul4(0, -1, EmulArea35);
+        end else if EmulArea52 then begin
+          if EmulArea42>#1 then begin
+            SetTermEmul4(0, -1, EmulArea37);
           end else begin
-            if EmulArea48<>0 then begin
+            if EmulArea50<>0 then begin
               Letter := 1;
             end else begin
               Letter := 65535;
             end;
-            if EmulArea41<=1 then begin
-              if (EmulArea48<>0) and (EmulArea39=EmulArea45) then begin
-                SetTermEmul5(3, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
-              end else if (EmulArea48=0) and (EmulArea39=1) then begin
-                SetTermEmul5(4, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+            if EmulArea43<=1 then begin
+              if (EmulArea50<>0) and (EmulArea41=EmulArea47) then begin
+                SetTermEmul5(3, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
+              end else if (EmulArea50=0) and (EmulArea41=1) then begin
+                SetTermEmul5(4, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
               end;
             end;
-            case EmulArea41 of
+            case EmulArea43 of
               0: begin
-                SetTermEmul4(Letter, 255, EmulArea35);
+                SetTermEmul4(Letter, 255, EmulArea37);
               end;
               1: begin
-                SetTermEmul4(Letter, -255, EmulArea35);
-                EmulArea47 := true;
+                SetTermEmul4(Letter, -255, EmulArea37);
+                EmulArea49 := true;
               end;
               2: begin
-                SetTermEmul4(1, -255, EmulArea35);
-                EmulArea47 := true;
-                EmulArea50 := false;
+                SetTermEmul4(1, -255, EmulArea37);
+                EmulArea49 := true;
+                EmulArea52 := false;
               end;
             end;
           end;
-        end else if EmulArea39>1 then begin
-          SetTermEmul4(-1, 0, EmulArea35);
+        end else if EmulArea41>1 then begin
+          SetTermEmul4(-1, 0, EmulArea37);
         end else begin
-          if EmulArea48<>0 then begin
+          if EmulArea50<>0 then begin
             Letter := 1;
           end else begin
             Letter := 65535;
           end;
-          if EmulArea41<=1 then begin
-            if (EmulArea48<>0) and (EmulArea40=EmulArea46) then begin
-              SetTermEmul5(1, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
-            end else if (EmulArea48=0) and (EmulArea40=#1) then begin
-              SetTermEmul5(2, 1, 1, EmulArea45, ord(EmulArea46), 1, EmulArea35);
+          if EmulArea43<=1 then begin
+            if (EmulArea50<>0) and (EmulArea42=EmulArea48) then begin
+              SetTermEmul5(1, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
+            end else if (EmulArea50=0) and (EmulArea42=#1) then begin
+              SetTermEmul5(2, 1, 1, EmulArea47, ord(EmulArea48), 1, EmulArea37);
             end;
           end;
-          case EmulArea41 of
+          case EmulArea43 of
             0: begin
-              SetTermEmul4(255, Letter, EmulArea35);
+              SetTermEmul4(255, Letter, EmulArea37);
             end;
             1: begin
-              SetTermEmul4(-255, Letter, EmulArea35);
-              EmulArea47 := true;
+              SetTermEmul4(-255, Letter, EmulArea37);
+              EmulArea49 := true;
             end;
             2: begin
-              SetTermEmul4(-255, -1, EmulArea35);
-              EmulArea47 := false;
-              EmulArea50 := true;
+              SetTermEmul4(-255, -1, EmulArea37);
+              EmulArea49 := false;
+              EmulArea52 := true;
             end;
           end;
         end;
@@ -1753,74 +1753,74 @@ procedure RunTermEmul12(Arg10: byte);
 begin
   case Arg10 and 63 of
     1, 2: begin
-      EmulArea66(#22#1+GetTermEmul2(EmulArea43));
+      EmulArea68(#22#1+GetTermEmul2(EmulArea45));
     end;
     8: begin
-      EmulArea66(#22+GetTermEmul2(char(8))+GetTermEmul2(EmulArea40)+GetTermEmul2(char(EmulArea39)));
+      EmulArea68(#22+GetTermEmul2(char(8))+GetTermEmul2(EmulArea42)+GetTermEmul2(char(EmulArea41)));
     end;
     17: begin
-      EmulArea66View(AvtPrefix);
+      EmulArea68View(AvtPrefix);
     end;
     22: begin
-      EmulArea66(#22#22+GetTermEmul2(EmulArea3)+GetTermEmul2(EmulArea44)+GetTermEmul2(char(EmulArea36))+GetTermEmul2(char(
-  EmulArea35))+GetTermEmul2(
-    EmulArea38)+GetTermEmul2(char(EmulArea37)));
+      EmulArea68(#22#22+GetTermEmul2(EmulArea3)+GetTermEmul2(EmulArea46)+GetTermEmul2(char(EmulArea38))+GetTermEmul2(char(
+  EmulArea37))+GetTermEmul2(
+    EmulArea40)+GetTermEmul2(char(EmulArea39)));
     end;
     23: begin
-      EmulArea66(#22#23+GetTermEmul2(EmulArea3));
+      EmulArea68(#22#23+GetTermEmul2(EmulArea3));
     end;
     28, 29: begin
       if EmulArea10<>0 then begin
-        EmulArea66(#22+GetTermEmul2(char(29)));
+        EmulArea68(#22+GetTermEmul2(char(29)));
       end else begin
-        EmulArea66(#22+GetTermEmul2(char(28)));
+        EmulArea68(#22+GetTermEmul2(char(28)));
       end;
     end;
     30, 31: begin
-      if EmulArea50 then begin
-        EmulArea66(#22+GetTermEmul2(char(30)));
+      if EmulArea52 then begin
+        EmulArea68(#22+GetTermEmul2(char(30)));
       end else begin
-        EmulArea66(#22+GetTermEmul2(char(31)));
+        EmulArea68(#22+GetTermEmul2(char(31)));
       end;
     end;
     34, 36, 35: begin
-      case EmulArea41 of
+      case EmulArea43 of
         0: begin
-          EmulArea66(#22'$');
+          EmulArea68(#22'$');
         end;
         3: begin
-          EmulArea66(#22'"');
+          EmulArea68(#22'"');
         end;
         2: begin
-          EmulArea66(#22+GetTermEmul2(char(15)));
+          EmulArea68(#22+GetTermEmul2(char(15)));
         end;
         1: begin
-          EmulArea66(#22'#');
+          EmulArea68(#22'#');
         end;
       end;
     end;
     37, 38: begin
-      if EmulArea48<>0 then begin
-        EmulArea66(#22'&');
+      if EmulArea50<>0 then begin
+        EmulArea68(#22'&');
       end else begin
-        EmulArea66(#22'%');
+        EmulArea68(#22'%');
       end;
     end;
     40, 41: begin
-      if EmulArea47 then begin
-        EmulArea66(#22'(');
+      if EmulArea49 then begin
+        EmulArea68(#22'(');
       end else begin
-        EmulArea66(#22')');
+        EmulArea68(#22')');
       end;
     end;
     58: begin
-      EmulArea66(#22':0');
+      EmulArea68(#22':0');
     end;
     61: begin
       if EmulArea8<>0 then begin
-        EmulArea66(#22'=C');
+        EmulArea68(#22'=C');
       end else begin
-        EmulArea66(#22'=R');
+        EmulArea68(#22'=R');
       end;
     end;
   end;
@@ -1831,8 +1831,8 @@ procedure DispatchTermEmul5(Arg10: byte);
 
 begin
   if Arg10>27 then begin
-    if EmulArea22 and ((EmulArea54<>0) and ((EmulArea25<>0) and ((Arg10>=128) and ((Arg10<=159) and (longint(
-  @DispatchTermEmul5)=EmulArea65)))))
+    if EmulArea23 and ((EmulArea56<>0) and ((EmulArea26<>0) and ((Arg10>=128) and ((Arg10<=159) and (longint(
+  @DispatchTermEmul5)=EmulArea67)))))
     then begin
       RunTermEmul10(Arg10-64);
     end else begin
@@ -1841,31 +1841,31 @@ begin
   end else begin
     case Arg10 of
       22: begin
-        EmulArea65 := longint(@DispatchTermEmul6);
+        EmulArea67 := longint(@DispatchTermEmul6);
       end;
       12: begin
-        RunTermEmul8(ord(EmulArea44), 32, EmulArea35);
-        EmulArea43 := EmulArea44;
-        SetTermEmul13(1, char(1), EmulArea35);
-        EmulArea49 := false;
+        RunTermEmul8(ord(EmulArea46), 32, EmulArea37);
+        EmulArea45 := EmulArea46;
+        SetTermEmul13(1, char(1), EmulArea37);
+        EmulArea51 := false;
         exit;
       end;
       25: begin
-        EmulArea65 := longint(@TermEmulAllocBuffer);
+        EmulArea67 := longint(@TermEmulAllocBuffer);
         EmulArea6 := chr(2);
       end;
       27: begin
-        if (EmulArea25<>0) and (EmulArea7=0) then begin
-          EmulArea65 := longint(@RunTermEmul10);
+        if (EmulArea26<>0) and (EmulArea7=0) then begin
+          EmulArea67 := longint(@RunTermEmul10);
         end else begin
-          EmulArea65 := longint(@RunTermEmul13);
+          EmulArea67 := longint(@RunTermEmul13);
         end;
       end;
     else
       DispatchTermEmul4(Arg10);
       exit;
     end;
-    EmulArea26 := Arg10;
+    EmulArea28 := Arg10;
   end;
 end;
 
@@ -1873,157 +1873,157 @@ end;
 procedure DispatchTermEmul6(Arg10: char);
 
 begin
-  EmulArea65 := longint(@DispatchTermEmul5);
-  EmulArea27 := Arg10;
+  EmulArea67 := longint(@DispatchTermEmul5);
+  EmulArea29 := Arg10;
   if not (Arg10 in [#22..#23, #25]) then begin
-    EmulArea49 := false;
+    EmulArea51 := false;
   end;
   case Arg10 of
     #1: begin
       EmulArea6 := chr(1);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #8: begin
       EmulArea6 := chr(2);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #2: begin
-      EmulArea43 := char(ord(EmulArea43) or 128);
+      EmulArea45 := char(ord(EmulArea45) or 128);
     end;
     #5: begin
-      SetTermEmul4(-1, 0, EmulArea35);
+      SetTermEmul4(-1, 0, EmulArea37);
     end;
     #6: begin
-      SetTermEmul4(1, 0, EmulArea35);
+      SetTermEmul4(1, 0, EmulArea37);
     end;
     #3: begin
-      SetTermEmul4(0, -1, EmulArea35);
+      SetTermEmul4(0, -1, EmulArea37);
     end;
     #4: begin
-      SetTermEmul4(0, 1, EmulArea35);
+      SetTermEmul4(0, 1, EmulArea37);
     end;
     #10, #11: begin
       EmulArea6 := chr(5);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
       if Arg10=#10 then begin
-        EmulArea32 := 1;
+        EmulArea34 := 1;
       end else begin
-        EmulArea32 := 2;
+        EmulArea34 := 2;
       end;
     end;
     #12, #19: begin
       EmulArea6 := chr(3);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #9: begin
-      EmulArea49 := true;
+      EmulArea51 := true;
     end;
     #13: begin
       EmulArea6 := chr(4);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #7: begin
-      RunTermEmul3(EmulArea35);
+      RunTermEmul3(EmulArea37);
     end;
     #14: begin
-      RunTermEmul4(EmulArea35);
+      RunTermEmul4(EmulArea37);
     end;
     #22: begin
       EmulArea6 := chr(6);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #23: begin
       EmulArea6 := chr(1);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #45: begin
-      RunTermEmul5(EmulArea35);
+      RunTermEmul5(EmulArea37);
     end;
     #43: begin
-      RunTermEmul6(EmulArea35);
+      RunTermEmul6(EmulArea37);
     end;
     #46: begin
-      EmulArea50 := not EmulArea50;
-      RunTermEmul5(EmulArea35);
-      EmulArea50 := not EmulArea50;
+      EmulArea52 := not EmulArea52;
+      RunTermEmul5(EmulArea37);
+      EmulArea52 := not EmulArea52;
     end;
     #44: begin
-      EmulArea50 := not EmulArea50;
-      RunTermEmul6(EmulArea35);
-      EmulArea50 := not EmulArea50;
+      EmulArea52 := not EmulArea52;
+      RunTermEmul6(EmulArea37);
+      EmulArea52 := not EmulArea52;
     end;
     #62, #60: begin
       EmulArea6 := chr(5);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
       if Arg10='<' then begin
-        EmulArea32 := 3;
+        EmulArea34 := 3;
       end else begin
-        EmulArea32 := 4;
+        EmulArea34 := 4;
       end;
     end;
     #18: begin
       EmulArea6 := chr(0);
-      if EmulArea19<>2 then begin
-        ProcessTermEmul2(ord(EmulArea21), ord(EmulArea20));
+      if EmulArea20<>2 then begin
+        ProcessTermEmul2(ord(EmulArea22), ord(EmulArea21));
       end;
     end;
     #34: begin
-      EmulArea41 := 3;
+      EmulArea43 := 3;
     end;
     #35: begin
-      EmulArea41 := 1;
+      EmulArea43 := 1;
     end;
     #36: begin
-      EmulArea41 := 0;
+      EmulArea43 := 0;
     end;
     #37: begin
-      EmulArea48 := 0;
+      EmulArea50 := 0;
     end;
     #38: begin
-      EmulArea48 := 1;
+      EmulArea50 := 1;
     end;
     #40: begin
-      EmulArea47 := true;
+      EmulArea49 := true;
     end;
     #41: begin
-      EmulArea47 := false;
+      EmulArea49 := false;
     end;
     #30: begin
-      EmulArea50 := true;
+      EmulArea52 := true;
     end;
     #31: begin
-      EmulArea50 := false;
+      EmulArea52 := false;
     end;
     #15: begin
-      EmulArea41 := 2;
+      EmulArea43 := 2;
     end;
     #17, #20: begin
       EmulArea6 := chr(1);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #33: begin
       EmulArea6 := chr(4);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #63, #21: begin
       EmulArea6 := chr(2);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #48, #49, #58, #61, #47, #42, #39: begin
       EmulArea6 := chr(1);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #25: begin
       EmulArea6 := chr(255);
-      EmulArea65 := longint(@TermEmulAllocBuffer);
+      EmulArea67 := longint(@TermEmulAllocBuffer);
     end;
     #24: begin
-      EmulArea75;
+      EmulArea77;
     end;
     #28: begin
       EmulArea10 := 0;
-      EmulArea26 := 0;
-      EmulArea65 := longint(@TermEmulUpdateTermEmul42);
+      EmulArea28 := 0;
+      EmulArea67 := longint(@TermEmulUpdateTermEmul42);
     end;
   end;
 end;
@@ -2039,48 +2039,48 @@ var
   Value5: byte absolute Idx4;
 
 begin
-  if EmulArea26=22 then begin
-    case EmulArea27 of
+  if EmulArea28=22 then begin
+    case EmulArea29 of
       #1: begin
-        EmulArea43 := char(ord(Arg10) and 127);
+        EmulArea45 := char(ord(Arg10) and 127);
         EmulArea6 := chr(0);
       end;
       #8: begin
         if EmulArea6=#1 then begin
-          SetTermEmul13(ord(Arg10), EmulArea28, EmulArea35);
+          SetTermEmul13(ord(Arg10), EmulArea30, EmulArea37);
         end else begin
-          CnstArea106View[5-ord(EmulArea6)] := Arg10;
+          CnstArea112View[5-ord(EmulArea6)] := Arg10;
         end;
         dec(EmulArea6);
       end;
       #10, #11, #60, #62: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[8-ord(EmulArea6)] := Arg10;
+          CnstArea112View[8-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          SetTermEmul5(EmulArea32, EmulArea30, EmulArea29, ord(Arg10), EmulArea31, ord(EmulArea28), EmulArea35);
+          SetTermEmul5(EmulArea34, EmulArea32, EmulArea31, ord(Arg10), EmulArea33, ord(EmulArea30), EmulArea37);
           EmulArea6 := chr(0);
         end;
       end;
       #12: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[6-ord(EmulArea6)] := Arg10;
+          CnstArea112View[6-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          SetTermEmul6(EmulArea39, ord(EmulArea40), EmulArea39+ord(Arg10)-1, ord(EmulArea40)+EmulArea29-1, ord(
-  EmulArea28), 32, EmulArea35);
-          EmulArea43 := EmulArea28;
+          SetTermEmul6(EmulArea41, ord(EmulArea42), EmulArea41+ord(Arg10)-1, ord(EmulArea42)+EmulArea31-1, ord(
+  EmulArea30), 32, EmulArea37);
+          EmulArea45 := EmulArea30;
           EmulArea6 := chr(0);
         end;
       end;
       #13: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[7-ord(EmulArea6)] := Arg10;
+          CnstArea112View[7-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          SetTermEmul6(EmulArea39, ord(EmulArea40), EmulArea39+ord(Arg10)-1, ord(EmulArea40)+EmulArea30-1, ord(
-  EmulArea28), EmulArea29, EmulArea35);
-          EmulArea43 := EmulArea28;
+          SetTermEmul6(EmulArea41, ord(EmulArea42), EmulArea41+ord(Arg10)-1, ord(EmulArea42)+EmulArea32-1, ord(
+  EmulArea30), EmulArea31, EmulArea37);
+          EmulArea45 := EmulArea30;
           EmulArea6 := chr(0);
         end;
       end;
@@ -2090,127 +2090,127 @@ begin
       end;
       #19: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[6-ord(EmulArea6)] := Arg10;
+          CnstArea112View[6-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
           if StarArea2 and 2=2 then begin
-            RunSoundQ(ord(EmulArea28), EmulArea29, ord(Arg10));
+            RunSoundQ(ord(EmulArea30), EmulArea31, ord(Arg10));
           end;
           EmulArea6 := chr(0);
         end;
       end;
       #20: begin
-        RunTermEmul2(EmulArea39, ord(EmulArea40), EmulArea39, ord(EmulArea40), ord(Arg10), EmulArea35);
+        RunTermEmul2(EmulArea41, ord(EmulArea42), EmulArea41, ord(EmulArea42), ord(Arg10), EmulArea37);
         EmulArea6 := chr(0);
       end;
       #21: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[5-ord(EmulArea6)] := Arg10;
+          CnstArea112View[5-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          RunTermEmul(ord(Arg10), PItems(EmulArea2)^[ord(EmulArea28)].a);
+          RunTermEmul(ord(Arg10), PItems(EmulArea2)^[ord(EmulArea30)].a);
           EmulArea6 := chr(0);
         end;
       end;
       #22: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[9-ord(EmulArea6)] := Arg10;
+          CnstArea112View[9-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          if EmulArea28>#0 then begin
-            with PView4(@PItems(EmulArea2)^[ord(EmulArea28)].a)^ do begin
-              if EmulArea28=EmulArea3 then begin
-                Value2 := EmulArea35+EmulArea39-1-EmulArea31;
-                Idx4 := EmulArea36+ord(EmulArea40)-1-EmulArea30;
+          if EmulArea30>#0 then begin
+            with PView4(@PItems(EmulArea2)^[ord(EmulArea30)].a)^ do begin
+              if EmulArea30=EmulArea3 then begin
+                Value2 := EmulArea37+EmulArea41-1-EmulArea33;
+                Idx4 := EmulArea38+ord(EmulArea42)-1-EmulArea32;
                 if Value2<1 then begin
                   Value2 := 1;
                 end;
                 if Idx4<1 then begin
                   Idx4 := 1;
                 end;
-                if ord(Arg10)-EmulArea31<Value2 then begin
-                  Value2 := ord(Arg10)-EmulArea31;
+                if ord(Arg10)-EmulArea33<Value2 then begin
+                  Value2 := ord(Arg10)-EmulArea33;
                 end;
-                if ord(Arg10)-EmulArea30<Idx4 then begin
-                  Idx4 := ord(Arg10)-EmulArea30;
+                if ord(Arg10)-EmulArea32<Idx4 then begin
+                  Idx4 := ord(Arg10)-EmulArea32;
                 end;
                 SetTermEmul2(Value7, Value5, FieldValue23);
               end else begin
                 SetTermEmul2(1, 1, FieldValue23);
               end;
-              FieldValue23 := EmulArea31;
-              FieldValue24 := EmulArea30;
+              FieldValue23 := EmulArea33;
+              FieldValue24 := EmulArea32;
               FieldCh3 := Arg10;
-              FieldValue25 := EmulArea32;
-              FieldValue26 := EmulArea29;
+              FieldValue25 := EmulArea34;
+              FieldValue26 := EmulArea31;
               FieldValue27 := FieldValue26;
             end;
-            if EmulArea28=EmulArea3 then begin
-              SetTermEmul7(EmulArea3, EmulArea35);
+            if EmulArea30=EmulArea3 then begin
+              SetTermEmul7(EmulArea3, EmulArea37);
             end;
           end;
           EmulArea6 := chr(0);
         end;
       end;
       #23: begin
-        SetTermEmul8(EmulArea35);
-        SetTermEmul7(Arg10, EmulArea35);
+        SetTermEmul8(EmulArea37);
+        SetTermEmul7(Arg10, EmulArea37);
         EmulArea6 := chr(0);
       end;
       #33: begin
         if EmulArea6>#1 then begin
-          CnstArea106View[7-ord(EmulArea6)] := Arg10;
+          CnstArea112View[7-ord(EmulArea6)] := Arg10;
           dec(EmulArea6);
         end else begin
-          EmulArea67View(ord(Arg10), EmulArea30, EmulArea29, ord(EmulArea28));
+          EmulArea69View(ord(Arg10), EmulArea32, EmulArea31, ord(EmulArea30));
           EmulArea6 := chr(0);
         end;
       end;
       #39: begin
         case Arg10 of
           #1: begin
-            EmulArea42 := 4;
+            EmulArea44 := 4;
           end;
           #2: begin
-            EmulArea42 := 12;
+            EmulArea44 := 12;
           end;
           #3: begin
-            EmulArea42 := 8;
+            EmulArea44 := 8;
           end;
         end;
         EmulArea6 := chr(0);
       end;
       #42: begin
         if Arg10=#0 then begin
-          EmulArea73(36000);
+          EmulArea75(36000);
         end else begin
-          EmulArea73(ord(Arg10));
+          EmulArea75(ord(Arg10));
         end;
         EmulArea6 := chr(0);
       end;
       #47: begin
         case Arg10 of
           #91: begin
-            EmulArea51 := 1;
+            EmulArea53 := 1;
           end;
           #93: begin
-            EmulArea51 := 0;
+            EmulArea53 := 0;
           end;
         end;
         EmulArea6 := chr(0);
       end;
       #48: begin
-        RunTermEmul7(ord(Arg10), EmulArea35);
+        RunTermEmul7(ord(Arg10), EmulArea37);
         EmulArea6 := chr(0);
       end;
       #49: begin
-        EmulArea47 := not EmulArea47;
-        RunTermEmul7(ord(Arg10), EmulArea35);
-        EmulArea47 := not EmulArea47;
+        EmulArea49 := not EmulArea49;
+        RunTermEmul7(ord(Arg10), EmulArea37);
+        EmulArea49 := not EmulArea49;
         EmulArea6 := chr(0);
       end;
       #58: begin
-        EmulArea66(#22':0');
+        EmulArea68(#22':0');
         EmulArea6 := chr(0);
       end;
       #61: begin
@@ -2227,16 +2227,16 @@ begin
       end;
       #63: begin
         if EmulArea6>#1 then begin
-          EmulArea28 := Arg10;
+          EmulArea30 := Arg10;
           dec(EmulArea6);
         end else begin
-          EmulArea71(ord(Arg10), ord(EmulArea28), Value, Letter);
-          EmulArea66(#22'!'+EmulArea28+Arg10+Value+Letter);
+          EmulArea73(ord(Arg10), ord(EmulArea30), Value, Letter);
+          EmulArea68(#22'!'+EmulArea30+Arg10+Value+Letter);
           EmulArea6 := chr(0);
         end;
       end;
       #25: begin
-        EmulArea28 := Arg10;
+        EmulArea30 := Arg10;
         EmulArea6 := Arg10;
         inc(EmulArea7);
         if EmulArea7>6 then begin
@@ -2244,33 +2244,33 @@ begin
             dec(EmulArea6);
             DispatchTermEmul8(ord(Arg10));
           end else begin
-            EmulArea65 := longint(@DispatchTermEmul5);
+            EmulArea67 := longint(@DispatchTermEmul5);
           end;
         end else if Arg10>#0 then begin
-          EmulArea65 := longint(@TermEmulFreeBuffer);
-          EmulArea33 := Arg10;
-          getmem(CnstArea107View[EmulArea7], ord(EmulArea33));        { Allocate the work area. }
-          if CnstArea107View[EmulArea7]=nil then begin
+          EmulArea67 := longint(@TermEmulFreeBuffer);
+          EmulArea35 := Arg10;
+          getmem(CnstArea113View[EmulArea7], ord(EmulArea35));        { Allocate the work area. }
+          if CnstArea113View[EmulArea7]=nil then begin
             writeln(StdOutput, 'PAVT120: GetMem Failure.');
-            EmulArea65 := longint(@DispatchTermEmul5);
+            EmulArea67 := longint(@DispatchTermEmul5);
             EmulArea6 := chr(0);
           end;
         end;
         exit;
       end;
     end;
-  end else if EmulArea26=25 then begin
+  end else if EmulArea28=25 then begin
     if EmulArea6=#1 then begin
-      for EmulArea28 := Arg10 downto chr(1) do begin
-        DispatchTermEmul4(ord(EmulArea27));
+      for EmulArea30 := Arg10 downto chr(1) do begin
+        DispatchTermEmul4(ord(EmulArea29));
       end;
     end else begin
-      EmulArea27 := Arg10;
+      EmulArea29 := Arg10;
     end;
     dec(EmulArea6);
   end;
   if EmulArea6=#0 then begin
-    EmulArea65 := longint(@DispatchTermEmul5);
+    EmulArea67 := longint(@DispatchTermEmul5);
   end;
 end;
 
@@ -2286,21 +2286,21 @@ var
 begin
   if EmulArea6>=#1 then begin
     dec(EmulArea6);
-    PItems2(CnstArea107View[EmulArea7])^[ord(EmulArea28)-ord(EmulArea6)] := Arg10;
+    PItems2(CnstArea113View[EmulArea7])^[ord(EmulArea30)-ord(EmulArea6)] := Arg10;
   end else begin
-    EmulArea65 := longint(@DispatchTermEmul5);
-    Letter := EmulArea28;
+    EmulArea67 := longint(@DispatchTermEmul5);
+    Letter := EmulArea30;
     Value := EmulArea7;
     Value8 := EmulArea8;
     EmulArea8 := 0;
     for Value2 := 1 to Arg10 do begin
       for Value6 := 1 to byte(Letter) do begin
-        DispatchTermEmul8(PItems2(CnstArea107View[Value])^[Value6]);
+        DispatchTermEmul8(PItems2(CnstArea113View[Value])^[Value6]);
       end;
     end;
-    freemem(CnstArea107View[EmulArea7], ord(EmulArea33));             { Return the work area to the heap. }
+    freemem(CnstArea113View[EmulArea7], ord(EmulArea35));             { Return the work area to the heap. }
     dec(EmulArea7);
-    EmulArea65 := longint(@DispatchTermEmul5);
+    EmulArea67 := longint(@DispatchTermEmul5);
     EmulArea8 := Value8;
   end;
 end;
@@ -2323,20 +2323,20 @@ procedure RunTermEmul13(Arg10: char);
 
 
 begin
-  case EmulArea18 of
+  case EmulArea19 of
     #0: begin
       if Arg10<>'[' then begin
-        EmulArea65 := longint(@DispatchTermEmul5);
+        EmulArea67 := longint(@DispatchTermEmul5);
         DispatchTermEmul7(Arg10);
-        EmulArea18 := chr(0);
+        EmulArea19 := chr(0);
         exit;
       end;
     end;
     #91: begin
       if Arg10<>'2' then begin
-        EmulArea65 := longint(@DispatchTermEmul5);
+        EmulArea67 := longint(@DispatchTermEmul5);
         DispatchTermEmul7('['+Arg10);
-        EmulArea18 := chr(0);
+        EmulArea19 := chr(0);
         exit;
       end;
     end;
@@ -2344,14 +2344,14 @@ begin
       if Arg10<>'J' then begin
         DispatchTermEmul7('[2'+Arg10);
       end else begin
-        RunTermEmul8(ord(EmulArea43), 32, EmulArea35);
+        RunTermEmul8(ord(EmulArea45), 32, EmulArea37);
       end;
-      EmulArea65 := longint(@DispatchTermEmul5);
-      EmulArea18 := chr(0);
+      EmulArea67 := longint(@DispatchTermEmul5);
+      EmulArea19 := chr(0);
       exit;
     end;
   end;
-  EmulArea18 := Arg10;
+  EmulArea19 := Arg10;
 end;
 
 
@@ -2370,12 +2370,12 @@ begin
         exit;
       end;
     end;
-    EmulArea65View(Arg10);
+    EmulArea67View(Arg10);
   end else begin
     case EmulArea6 of
       #0: begin
         if Arg10<>22 then begin
-          EmulArea65View(Arg10);
+          EmulArea67View(Arg10);
         end else begin
           EmulArea6 := chr(2);
         end;
@@ -2388,11 +2388,11 @@ begin
           29: begin
             EmulArea10 := 1;
             EmulArea6 := chr(0);
-            EmulArea65 := longint(@DispatchTermEmul5);
+            EmulArea67 := longint(@DispatchTermEmul5);
           end;
         else
-          EmulArea65View(22);
-          EmulArea65View(Arg10);
+          EmulArea67View(22);
+          EmulArea67View(Arg10);
           EmulArea6 := chr(0);
         end;
       end;
@@ -2408,10 +2408,10 @@ end;
 procedure SetTermEmul9;
 
 begin
-  EmulArea25 := 0;
+  EmulArea26 := 0;
   EmulArea10 := 0;
-  EmulArea65 := longint(@TermEmulUpdateTermEmul42);
-  EmulArea19 := 1;
+  EmulArea67 := longint(@TermEmulUpdateTermEmul42);
+  EmulArea20 := 1;
 end;
 
 
@@ -2419,15 +2419,15 @@ procedure SetTermEmul10(Arg10: byte);
 
 begin
   EmulArea8 := 0;
-  EmulArea25 := Arg10;
-  EmulArea24 := 0;
+  EmulArea26 := Arg10;
+  EmulArea25 := 0;
   with PView5(EmulArea2)^ do begin
     FieldValue28 := 3;
     FieldValue29 := 3;
     FieldValue30 := 0;
   end;
-  SetTermEmul7(char(0), EmulArea35);
-  EmulArea19 := 2;
+  SetTermEmul7(char(0), EmulArea37);
+  EmulArea20 := 2;
 end;
 
 
@@ -2438,7 +2438,7 @@ begin
     FieldValue31 := Arg10;
     FieldValue32 := Arg10;
   end;
-  SetTermEmul7(char(0), EmulArea35);
+  SetTermEmul7(char(0), EmulArea37);
 end;
 
 
@@ -2449,7 +2449,7 @@ begin
     FieldValue33 := Arg9;
     FieldValue34 := Arg10;
   end;
-  SetTermEmul7(char(0), EmulArea35);
+  SetTermEmul7(char(0), EmulArea37);
 end;
 
 end.

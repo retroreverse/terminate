@@ -3,1027 +3,54 @@
 unit UserCfg;
 interface
 uses Imports;
-procedure UpdateUserCfg5(var Arg10);
-function GetUserCfg(Arg10: byte): TStr10;
-procedure UpdateUserCfg6(var Arg10);
-procedure UpdateUserCfg7(var Arg10);
-procedure UpdateUserCfg;
-procedure UpdateUserCfg2;
 procedure RunUserCfg2;
-procedure UpdateUserCfg3;
-procedure UpdateUserCfg4;
+procedure UserCfgUpdateUserCfg18;
+procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
+procedure ShowUserCfgFile;
 implementation
-
-procedure UpdateUserCfg5(var Arg10);
-var
-  Value: byte;
-
-begin
-  UpdateWindows;
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-15, 7, char(CentreCol+15), char(15), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Select codepage ');
-  UserArea95 := UserArea33;
-  for CallArea4 := 1 to 7 do begin
-    WriteAt(2, ord(CallArea4Ch), ProtoMsgGetProtoMsg12(ProtoMsgGetProtoMsg10(ord(CallArea4Ch))));
-  end;
-  SetHelpTopic('EMULATIO.HLP', '');
-  Value := ProtoMsgGetProtoMsg11(word(Arg10));
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  LastKey := PickItem(1, 7, Value, ord(UserArea34), 1, 0, 0);
-  if LastKey=13 then begin
-    word(Arg10) := ProtoMsgGetProtoMsg10(Value);
-  end;
-  CloseWindow;
-  UpdateWindows2;
-end;
-
-
-function GetUserCfg(Arg10: byte): TStr10;
-
-begin
-  case Arg10 of
-    0: begin
-      GetUserCfg := 'VT-100';
-    end;
-    1: begin
-      GetUserCfg := 'VT-101';
-    end;
-    2: begin
-      GetUserCfg := 'VT-102';
-    end;
-    3: begin
-      GetUserCfg := 'VT-220';
-    end;
-  end;
-end;
-
-
-procedure UpdateUserCfg6(var Arg10);
-
-begin
-  UpdateWindows;
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-15, 7, char(CentreCol+15), char(12), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Select terminal ID ');
-  UserArea95 := UserArea33;
-  for CallArea4 := 1 to 4 do begin
-    WriteAt(2, ord(CallArea4Ch), GetUserCfg(CallArea4-1));
-  end;
-  SetHelpTopic('EMULATIO.HLP', '');
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  FileArea14 := char(byte(Arg10)+1);
-  LastKey := PickItem(1, 4, FileArea14, ord(UserArea34), 1, 0, 0);
-  if LastKey=13 then begin
-    byte(Arg10) := ord(FileArea14)-1;
-  end;
-  CloseWindow;
-  UpdateWindows2;
-end;
-
-
-procedure UpdateUserCfg7(var Arg10);
-var
-  Value: byte;
-
-begin
-  UpdateWindows;
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-19, 5, char(CentreCol+19), char(22), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Select keyboard ID ');
-  UserArea95 := UserArea33;
-  for CallArea4 := 1 to 16 do begin
-    WriteAt(2, ord(CallArea4Ch), ProtoMsgGetProtoMsg14(CallArea4-1));
-  end;
-  SetHelpTopic('EMULATIO.HLP', '');
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  Value := byte(Arg10)+1;
-  LastKey := PickItem(1, 16, Value, ord(UserArea34), 1, 0, 0);
-  if LastKey=13 then begin
-    byte(Arg10) := Value-1;
-  end;
-  CloseWindow;
-  UpdateWindows2;
-end;
-
-
-procedure UpdateUserCfg;
-
-  procedure UpdateUserCfg8(Arg12: byte);
-
-  begin
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-26, 10, char(CentreCol+26), char(20), UserArea31, UserArea32, 1, 1, HostArea11, '');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 9, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 10, 'Á');
-    WriteAt(0, 0, UserArea13);
-    WriteAt(18, 0, UserArea15);
-    WriteAt(52, 0, UserArea14);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'S', 'Scroll screen');
-    TermKeysUpdateTermKeys16(2, 2, 'L', 'Local echo');
-    TermKeysUpdateTermKeys16(2, 3, 'A', 'Add linefeed');
-    TermKeysUpdateTermKeys16(2, 4, 'T', 'Strip high');
-    TermKeysUpdateTermKeys16(2, 5, 'R', 'Erase backspace');
-    TermKeysUpdateTermKeys16(2, 6, 'G', 'Ignore null');
-    TermKeysUpdateTermKeys16(2, 7, 'N', 'ANSI music');
-    TermKeysUpdateTermKeys16(2, 8, 'C', 'Center screen');
-    TermKeysUpdateTermKeys16(2, 9, 'U', 'Auto ANSI');
-    with PView(@CnstArea9View[Arg12].a)^ do begin
-      { Display the text with its screen attribute. }
-      WriteColourAt(20, 1, UserArea33, YesNo(boolean(FieldValue)));
-      WriteAt(20, 2, YesNo(boolean(FieldValue2)));
-      WriteAt(20, 3, YesNo(boolean(FieldValue3)));
-      WriteAt(20, 4, YesNo(boolean(FieldValue4)));
-      WriteAt(20, 5, YesNo(boolean(FieldValue5)));
-      WriteAt(20, 6, YesNo(boolean(EmulArea23)));
-      WriteAt(20, 7, YesNo(boolean(FieldValue6)));
-      WriteAt(20, 8, YesNo(boolean(FieldValue7)));
-      WriteAt(20, 9, YesNo(boolean(UserArea74View[Arg12].a)));
-      repeat
-        SetHelpTopic('EMULATIO.HLP', '^hSetup terminal^n');           { Select help for this screen. }
-        PbFiArea2 := 'SLATRGNCU';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        FormatHelpListFiles(25);
-        LastKey := PickItem(1, 9, UserArea80, ord(UserArea34), 1, 17, 1);
-        if LastKey=13 then begin
-          case UserArea80 of
-            1: begin
-              ToggleYesNo(20, 1, FieldValue);
-            end;
-            2: begin
-              ToggleYesNo(20, 2, FieldValue2);
-            end;
-            3: begin
-              ToggleYesNo(20, 3, FieldValue3);
-            end;
-            4: begin
-              ToggleYesNo(20, 4, FieldValue4);
-            end;
-            5: begin
-              ToggleYesNo(20, 5, FieldValue5);
-            end;
-            6: begin
-              ToggleYesNo(20, 6, EmulArea23);
-            end;
-            7: begin
-              ToggleYesNo(20, 7, FieldValue6);
-            end;
-            8: begin
-              ToggleYesNo(20, 8, FieldValue7);
-            end;
-            9: begin
-              ToggleYesNo(20, 9, UserArea74View[Arg12].a);
-            end;
-          end;
-          LastKey := 0;                                               { Check the keyboard input. }
-        end;
-      until LastKey=27;
-    end;
-    LastKey := 0;
-    CloseWindow;
-  end;
-
-
-  procedure UpdateUserCfg9(Arg12: byte);
-
-  begin
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-26, 10, char(CentreCol+26), char(18), UserArea31, UserArea32, 1, 1, HostArea11, '');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 7, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 8, 'Á');
-    WriteAt(0, 0, UserArea13);
-    WriteAt(18, 0, UserArea15);
-    WriteAt(52, 0, UserArea14);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'C', 'Code page');
-    TermKeysUpdateTermKeys16(2, 2, 'R', 'Relaxed mode');
-    TermKeysUpdateTermKeys16(2, 3, 'E', 'Erase backspace');
-    TermKeysUpdateTermKeys16(2, 4, 'S', 'Scroll screen');
-    TermKeysUpdateTermKeys16(2, 5, 'W', 'Wrap line');
-    TermKeysUpdateTermKeys16(2, 6, 'A', 'Add linefeed');
-    TermKeysUpdateTermKeys16(2, 7, 'T', 'Terminal ID');
-    with PView2(@CnstArea9View[Arg12].a)^ do begin
-      { Display the text with its screen attribute. }
-      WriteColourAt(20, 1, UserArea33, ProtoMsgGetProtoMsg12(FieldWord));
-      WriteAt(20, 2, YesNo(boolean(FieldValue8)));
-      WriteAt(20, 3, YesNo(boolean(FieldValue9)));
-      WriteAt(20, 4, YesNo(boolean(FieldValue10)));
-      WriteAt(20, 5, YesNo(boolean(FieldValue11)));
-      WriteAt(20, 6, YesNo(boolean(FieldValue12)));
-      WriteAt(20, 7, GetUserCfg(FieldValue13));
-      SetHelpTopic('EMULATIO.HLP', '^hSetup terminal^n');
-      repeat
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        FormatHelpListFiles(26);
-        PbFiArea2 := 'CRESWAT';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));               { Copy the data to the destination. }
-        LastKey := PickItem(1, 7, UserArea81, ord(UserArea34), 1, 17, 1);
-        if LastKey=13 then begin
-          case UserArea81 of
-            1: begin
-              UpdateUserCfg5(FieldWord);
-              WriteColourAt(20, 1, UserArea33, PadRight(ProtoMsgGetProtoMsg12(FieldWord), 30));
-            end;
-            2: begin
-              ToggleYesNo(20, 2, FieldValue8);
-            end;
-            3: begin
-              ToggleYesNo(20, 3, FieldValue9);
-            end;
-            4: begin
-              ToggleYesNo(20, 4, FieldValue10);
-            end;
-            5: begin
-              ToggleYesNo(20, 5, FieldValue11);
-            end;
-            6: begin
-              ToggleYesNo(20, 6, FieldValue12);
-            end;
-            7: begin
-              UpdateUserCfg6(FieldValue13);
-              { Display the text with its screen attribute. }
-              WriteColourAt(20, 7, UserArea33, PadRight(GetUserCfg(FieldValue13), 10));
-            end;
-          end;
-          LastKey := 0;
-        end;
-      until LastKey=27;
-    end;
-    LastKey := 0;
-    CloseWindow;
-  end;
-
-
-  procedure UpdateUserCfg10(Arg12: byte);
-
-  begin
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-26, 10, char(CentreCol+26), char(21), UserArea31, UserArea32, 1, 1, HostArea11, '');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 10, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 11, 'Á');
-    WriteAt(0, 0, UserArea13);
-    WriteAt(18, 0, UserArea15);
-    WriteAt(52, 0, UserArea14);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'C', 'Code page');
-    TermKeysUpdateTermKeys16(2, 2, 'R', 'Relaxed mode');
-    TermKeysUpdateTermKeys16(2, 3, 'E', 'Erase backspace');
-    TermKeysUpdateTermKeys16(2, 4, 'S', 'Scroll screen');
-    TermKeysUpdateTermKeys16(2, 5, 'W', 'Wrap line');
-    TermKeysUpdateTermKeys16(2, 6, 'A', 'Add linefeed');
-    TermKeysUpdateTermKeys16(2, 7, 'T', 'Terminal ID');
-    TermKeysUpdateTermKeys16(2, 8, 'K', 'Keyboard ID');
-    TermKeysUpdateTermKeys16(2, 9, 'V', 'VT print file');
-    TermKeysUpdateTermKeys16(2, 10, 'L', 'Lock keyboard');
-    with PView3(@CnstArea9View[Arg12].a)^ do begin
-      { Display the text with its screen attribute. }
-      WriteColourAt(20, 1, UserArea33, ProtoMsgGetProtoMsg12(FieldWord2));
-      WriteAt(20, 2, YesNo(boolean(FieldValue14)));
-      WriteAt(20, 3, YesNo(boolean(FieldValue15)));
-      WriteAt(20, 4, YesNo(boolean(FieldValue16)));
-      WriteAt(20, 5, YesNo(boolean(FieldValue17)));
-      WriteAt(20, 6, YesNo(boolean(FieldValue18)));
-      WriteAt(20, 7, GetUserCfg(FieldValue19));
-      WriteAt(20, 8, ProtoMsgGetProtoMsg14(FieldValue20));
-      WriteAt(20, 9, UserArea40);
-      WriteAt(20, 10, YesNo(boolean(FieldValue21)));
-      SetHelpTopic('EMULATIO.HLP', '^hSetup terminal^n');             { Select help for this screen. }
-      repeat
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        FormatHelpListFiles(27);
-        PbFiArea2 := 'CRESWATKVL';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-        LastKey := PickItem(1, 10, UserArea82, ord(UserArea34), 1, 17, 1);
-        if LastKey=13 then begin
-          case UserArea82 of
-            1: begin
-              UpdateUserCfg5(FieldWord2);
-              { Display the text with its screen attribute. }
-              WriteColourAt(20, 1, UserArea33, PadRight(ProtoMsgGetProtoMsg12(FieldWord2), 30));
-            end;
-            2: begin
-              ToggleYesNo(20, 2, FieldValue14);
-            end;
-            3: begin
-              ToggleYesNo(20, 3, FieldValue15);
-            end;
-            4: begin
-              ToggleYesNo(20, 4, FieldValue16);
-            end;
-            5: begin
-              ToggleYesNo(20, 5, FieldValue17);
-            end;
-            6: begin
-              ToggleYesNo(20, 6, FieldValue18);
-            end;
-            7: begin
-              UpdateUserCfg6(FieldValue19);
-              { Display the text with its screen attribute. }
-              WriteColourAt(20, 7, UserArea33, PadRight(GetUserCfg(FieldValue19), 10));
-            end;
-            8: begin
-              UpdateUserCfg7(FieldValue20);
-              WriteColourAt(20, 8, UserArea33, PadRight(ProtoMsgGetProtoMsg14(FieldValue20), 30));
-            end;
-            9: begin
-              if SetuArea10=139 then begin
-                ShowDialogsConfiguration;
-              end else begin
-                LastKey := GetTermEng3(20, 9, 30, UserArea40);        { Check the keyboard input. }
-              end;
-            end;
-            10: begin
-              ToggleYesNo(20, 10, FieldValue21);
-            end;
-          end;
-          LastKey := 0;
-        end;
-      until LastKey=27;
-    end;
-    LastKey := 0;                                                     { Check the keyboard input. }
-    CloseWindow;
-  end;
-
-
-  procedure UpdateUserCfg11(Arg12: byte);
-
-    function GetUserCfg2(Arg13: byte): TStr10;
-
-    begin
-      case Arg13 of
-        0: begin
-          GetUserCfg2 := 'No change';
-        end;
-        1: begin
-          GetUserCfg2 := 'Turn On  ';
-        end;
-        2: begin
-          GetUserCfg2 := 'Turn Off ';
-        end;
-      end;
-    end;
-
-
-  begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-26, 2, char(CentreCol+26), char(10), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Terminal setup '+LongStr(word(Arg12))+
-    ' ');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 7, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 8, UserArea9);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'E', 'Emulation');
-    TermKeysUpdateTermKeys16(2, 2, 'C', 'Comment');
-    TermKeysUpdateTermKeys16(2, 3, 'K', 'Keyboard file');
-    WriteAt(28, 3, '.KBD');
-    TermKeysUpdateTermKeys16(2, 4, 'S', 'Statusline');
-    TermKeysUpdateTermKeys16(2, 5, 'D', 'Default color');
-    TermKeysUpdateTermKeys16(2, 6, 'N', 'Numlock');
-    TermKeysUpdateTermKeys16(2, 7, 'O', 'Options');
-    with PView4(@CnstArea9View[Arg12].a)^ do begin
-      { Display the text with its screen attribute. }
-      WriteColourAt(20, 1, UserArea33, copy(DialogsGetTerminal(FieldValue22, 0), 1, 12));
-      WriteAt(20, 2, FieldText);
-      WriteAt(20, 3, FieldText2);
-      WriteAt(20, 4, YesNo(boolean(FieldValue23)));
-      WriteAt(20, 6, GetUserCfg2(UserArea75View[Arg12].a));
-      WriteColourAt(20, 5, char(FieldValue24), FileArea22);
-      SetHelpTopic('EMULATIO.HLP', '^hSetup terminal^n');
-      repeat
-        PbFiArea2 := 'ECKSDNO';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        FormatHelpListFiles(24);
-        ModeArea := 1;
-        ModeArea36 := 339;
-        { Check the keyboard input. }
-        LastKey := PickItem(1, 7, UserArea79, ord(UserArea34), 1, 17, 1);
-        if (LastKey=13) or (UserArea79=3) and (LastKey=339) then begin
-          case UserArea79 of
-            1: begin
-              ModemEdUpdateModemEd26(FieldValue22);
-              WriteColourAt(20, 1, UserArea33, copy(DialogsGetTerminal(FieldValue22, 0), 1, 12));
-            end;
-            2: begin
-              SetuArea12 := GetTermEng3(20, 2, 10, FieldData);
-            end;
-            3: begin
-              if LastKey=339 then begin                               { Check the keyboard input. }
-                FieldValue25 := 0;
-              end else begin
-                ModemEdUpdateModemEd21('Keyboards', PhonArea17, 'KBD', 0, FieldValue25);
-              end;
-              WriteColourAt(20, 3, UserArea33, PadRight(FieldText2, 8));
-            end;
-            4: begin
-              ToggleYesNo(20, 4, FieldValue23);
-            end;
-            5: begin
-              SetuArea12 := GetWindows3(CentreCol+15, 4, ord(UserArea31), UserArea32, ord(HostArea11), FieldValue24);
-              { Display the text with its screen attribute. }
-              WriteColourAt(20, 5, char(FieldValue24), FileArea22);
-              if (FieldValue22 in [10..11]) and (FieldValue24 and 8=8) then begin
-                TermKeysUpdateTermKeys19('Bold is not available with this colour', 1);
-              end;
-              UserArea95 := UserArea33;
-            end;
-            6: begin
-              inc(UserArea75View[Arg12].a);
-              if UserArea75View[Arg12].a>2 then begin
-                UserArea75View[Arg12].a := 0;
-              end;
-              { Display the text with its screen attribute. }
-              WriteColourAt(20, 6, UserArea33, GetUserCfg2(UserArea75View[Arg12].a));
-            end;
-            7: begin
-              case FieldValue22 of
-                1..9, 12: begin
-                  UpdateUserCfg8(Arg12);
-                end;
-                10: begin
-                  UpdateUserCfg9(Arg12);
-                end;
-                11: begin
-                  UpdateUserCfg10(Arg12);
-                end;
-              else
-                TermKeysUpdateTermKeys19('No additional settings', 1);
-              end;
-            end;
-          end;
-          LastKey := 0;                                               { Check the keyboard input. }
-        end;
-      until LastKey=27;
-    end;
-    LastKey := 0;
-    CloseWindow;
-    UpdateWindows2;
-  end;
-
-
-  procedure UpdateUserCfg12;
-  var
-    Num: TByteArray1;
-
-    procedure UpdateUserCfg13;
-    var
-      Value2: byte;
-
-    begin
-      for Value2 := 1 to 16 do begin
-        if CnstArea9View[Value2].a then begin
-          WriteColourAt(1, Value2, ModeArea39, FileArea22);           { Display the text with its screen attribute. }
-        end else begin
-          WriteColourAt(1, Value2, ModeArea39, ' ');
-        end;
-        WriteColourAt(2, Value2, UserArea32, PadRight(DialogsGetTerminal(CnstArea10View[Value2].a, 0), 51)+
-  CnstArea11View[Value2]);
-      end;
-      ColourRect(14, 1, 14, 16, ord(UserArea31));
-    end;
-
-
-  begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(ord(ScreenCols)-66, 2, char(ord(ScreenCols)-1-1), char(19), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Setup Terminal slots ');
-    UpdateUserCfg13;
-    UserArea95 := UserArea31;
-    WriteAt(14, 0, UserArea8);
-    WriteAt(14, 17, UserArea9);
-    WriteColourAt(23, 17, UserArea31, ModeArea3+' Press SPACE to enable/disable '+ModeArea2);
-    ColourRect(24, 17, 54, 17, ord(HostArea11));
-    repeat
-      SetHelpTopic('EMULATIO.HLP', '^hDefault terminal^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      ModeArea := 1;
-      ModeArea36 := 32;
-      { Check the keyboard input. }
-      LastKey := PickItem(1, 16, UserArea78, ord(UserArea34), 1, 13, 0);
-      if LastKey=32 then begin
-        CnstArea9View[UserArea78].a := not CnstArea9View[UserArea78].a;
-        if CnstArea9View[UserArea78].a then begin
-          WriteColourAt(1, UserArea78, ModeArea39, FileArea22);
-        end else begin
-          WriteColourAt(1, UserArea78, ModeArea39, ' ');
-        end;
-      end else if LastKey=13 then begin
-        UpdateUserCfg11(UserArea78);
-        UpdateUserCfg13;
-      end;
-    until LastKey=27;                                                 { Check the keyboard input. }
-    CloseWindow;
-    UpdateWindows2;
-    LastKey := 0;
-  end;
-
-
-  procedure UpdateUserCfg14;
-
-  begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-26, 14, char(CentreCol+26), char(18), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Doorway setup ');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 3, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 4, UserArea9);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'A', 'Auto Doorway');
-    TermKeysUpdateTermKeys16(2, 2, 'R', 'Remote printing');
-    TermKeysUpdateTermKeys16(2, 3, 'P', 'Print file');
-    UserArea95 := UserArea33;
-    WriteAt(20, 1, YesNo(boolean(UserArea37)));
-    WriteAt(20, 2, YesNo(boolean(UserArea38)));
-    WriteAt(20, 3, UserArea39);
-    SetHelpTopic('EMULATIO.HLP', '^hDoorway setup^n');                { Select help for this screen. }
-    FileArea14 := chr(1);
-    repeat
-      PbFiArea2 := 'ARP';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      HelpArea := 'Allow automatic Doorway start/stop commands';
-      HelpArea2 := 'Allow printing from remote printer on local printer';
-      HelpArea3 := 'Redirect remote printing on PRN,LPT1,LPT2,LPT3 to here';
-      LastKey := PickItem(1, 3, FileArea14, ord(UserArea34), 1, 17, 1);
-      if LastKey=13 then begin                                        { Check the keyboard input. }
-        case FileArea14 of
-          #1: begin
-            ToggleYesNo(20, 1, UserArea37);
-          end;
-          #2: begin
-            ToggleYesNo(20, 2, UserArea38);
-          end;
-          #3: begin
-            if SetuArea10=139 then begin
-              ShowDialogsConfiguration;
-            end else begin
-              SetuArea12 := GetTermEng3(20, 3, 30, UserArea39);
-            end;
-          end;
-        end;
-        LastKey := 0;                                                 { Check the keyboard input. }
-      end;
-    until LastKey=27;
-    LastKey := 0;
-    CloseWindow;
-    UpdateWindows2;
-  end;
-
-
-begin
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-7, 12, char(CentreCol+17), char(18), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Emulation setup ');
-  UserArea95 := UserArea32;
-  TermKeysUpdateTermKeys16(2, 1, 'D', 'Default terminal');
-  TermKeysUpdateTermKeys16(2, 2, 'S', 'Setup terminal');
-  TermKeysUpdateTermKeys16(2, 3, 'E', 'Edit keyboard');
-  TermKeysUpdateTermKeys16(2, 4, 'O', 'Doorway setup');
-  TermKeysUpdateTermKeys16(2, 5, 'R', 'Reset all terminals');
-  SetHelpTopic('EMULATIO.HLP', '');
-  repeat
-    UserArea18 := 68;
-    ModeArea24 := 83;
-    UserArea19 := 69;
-    ModeArea25 := 79;
-    ModeArea26 := 82;
-    FormatHelpListFiles(23);
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    { Check the keyboard input. }
-    LastKey := PickItem(1, 5, UserArea77, ord(UserArea34), 1, 0, 1);
-    if LastKey=13 then begin
-      case UserArea77 of
-        1: begin
-          ModemEdUpdateTerminal2(ModeArea52);
-        end;
-        2: begin
-          UpdateUserCfg12;
-        end;
-        3: begin
-          PbFiArea2Ch := chr(0);
-          ModemEdUpdateModemEd21('Keyboards', PhonArea17, 'KBD', 0, PbFiArea2);
-          if PbFiArea2Ch<>#0 then begin
-            { Start the directory search. }
-            FindFirst(PhonArea17+PbFiArea2+'.KBD', 32, PbSeArea409);
-            if DosStatus<>0 then begin
-              if ConfirmChoice('Copy from another .KBD file ?', 0, 1) then begin
-                ModemEdUpdateModemEd21('Keyboards', PhonArea17, 'KBD', 0, ImpoArea3);
-                ClearLoad(ImpoArea3);
-              end else begin
-                fillchar(PbSeArea410, 2000, 0);
-              end;
-              UpdateTextEdit(PbFiArea2, 1, 0);
-            end else begin
-              UpdateTextEdit(PbFiArea2, 0, 1);
-            end;
-          end;
-          LastKey := 0;                                               { Check the keyboard input. }
-        end;
-        4: begin
-          UpdateUserCfg14;
-        end;
-        5: begin
-          if ConfirmChoice('Set all your terminal settings to default and loose changes', 0, 0) and ConfirmChoice(
-    'Are you sure', 0, 0) then begin
-            PbServClearPbServ;
-          end;
-        end;
-      end;
-    end;
-  until LastKey=27;                                                   { Check the keyboard input. }
-  LastKey := 0;
-  CloseWindow;
-end;
-
-
-procedure UpdateUserCfg2;
-
-  procedure UpdateUserCfg15;
-  var
-    Value3: byte;
-
-  begin
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-25, 8, char(CentreCol+25), char(12), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' New user settings ');
-    UserArea95 := UserArea31;
-    ProcessWindows(18, 1, 18, 3, ord(UserArea12));
-    WriteAt(18, 0, UserArea8);
-    WriteAt(18, 4, UserArea9);
-    UserArea95 := UserArea32;
-    WriteAt(2, 1, 'Security');
-    WriteAt(2, 2, 'Time per day');
-    WriteAt(2, 3, 'Expire days');
-    ColourRect(2, 1, 2, 3, ord(ModeArea39));
-    UserArea95 := UserArea33;
-    WriteAt(20, 1, ClearWrite(UserArea51));
-    WriteAt(20, 2, LongStr(UserArea52));
-    WriteAt(20, 3, LongStr(UserArea53));
-    Value3 := 1;
-    SetHelpTopic('HOSTSETT.HLP', '^hNew user^n');                     { Select help for this screen. }
-    repeat
-      PbFiArea2 := 'STE';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      HelpArea := 'Which security to give new users';
-      HelpArea2 := 'How many minutes should new users be allowed to stay online';
-      HelpArea3 := 'How many days to give new users before their account expire';
-      LastKey := PickItem(1, 3, Value3, ord(UserArea34), 1, 17, 1);
-      if LastKey=13 then begin
-        case Value3 of
-          1: begin
-            HostUserUpdateHostUser8(UserArea51);
-            WriteAt(20, 1, PadRight(ClearWrite(UserArea51), 20));
-            if UserArea51=83 then begin
-              TermKeysUpdateTermKeys19('WARNING, supervisor security gives full access', 1);
-            end;
-          end;
-          2: begin
-            { Check the keyboard input. }
-            LastKey := DrawWinPick4(20, 2, ord(UserArea33), SetuArea20, 4, 1440, UserArea52);
-          end;
-          3: begin
-            LastKey := DrawWinPick4(20, 3, ord(UserArea33), SetuArea20, 4, 3650, UserArea53);
-          end;
-        end;
-        LastKey := 0;
-      end;
-    until LastKey=27;
-    LastKey := 0;
-    CloseWindow;
-  end;
-
-
-  function GetUserCfg3: TStr30;
-
-  begin
-    case UserArea50 of
-      0: begin
-        GetUserCfg3 := 'Nothing';
-      end;
-      1: begin
-        GetUserCfg3 := 'Change to normal security';
-      end;
-      2: begin
-        GetUserCfg3 := 'Change to new user defaults';
-      end;
-      3: begin
-        GetUserCfg3 := 'Delete';
-      end;
-    end;
-  end;
-
-
-  procedure UpdateUserCfg16;
-  var
-    Value3: byte;
-
-  begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-38, 9, char(CentreCol+38), char(19), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' User external ');
-    UserArea95 := UserArea31;
-    WriteAt(15, 0, UserArea8);
-    WriteAt(15, 10, UserArea9);
-    ProcessWindows(15, 1, 15, 9, ord(UserArea12));
-    WriteAt(15, 7, 'Ã'+RepeatChar(ord(ProtArea), 60)+'´');
-    WriteAt(26, 0, UserArea8);
-    WriteAt(26, 7, 'Á');
-    ProcessWindows(26, 1, 26, 6, ord(UserArea12));
-    for CallArea4 := 1 to 2 do begin
-      { Display the text with its screen attribute. }
-      WriteColourAt(2, ord(CallArea4Ch), UserArea32, 'All users');
-    end;
-    WriteColourAt(2, 3, UserArea32, ClearWrite(80));
-    WriteColourAt(2, 4, UserArea32, ClearWrite(67));
-    for CallArea4 := 5 to 6 do begin
-      WriteColourAt(2, ord(CallArea4Ch), UserArea32, ClearWrite(83));
-    end;
-    WriteAt(18, 8, '!P=COM1-8 !C=COM0-7 !0=DownPath !E=No Shell !@=listfile');
-    WriteAt(18, 9, '!M=Swap !W=Wait  !B=Baud !L=Link !I=Irq  !A=Addr !H=Hex');
-    UserArea95 := UserArea33;
-    for CallArea4 := 1 to 6 do begin
-      WriteAt(17, ord(CallArea4Ch), CnstArea48View[CallArea4].a);
-      WriteAt(28, ord(CallArea4Ch), CnstArea68View[CallArea4]);
-    end;
-    Value3 := 1;
-    repeat
-      SetHelpTopic('HOSTSETT.HLP', '^hUser external^n');              { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      for CallArea4 := 1 to 2 do begin
-        CnstArea27View[CallArea4] := 'Utility that all users have access to';
-      end;
-      HelpArea3 := 'Utility that priviledges, co-sysops and supervisors have access to';
-      HelpArea4 := 'Utility that co-sysops and supervisors have access to';
-      for CallArea4 := 5 to 6 do begin
-        CnstArea27View[CallArea4] := 'Utility that ONLY supervisors have access to';
-      end;
-      { Check the keyboard input. }
-      LastKey := PickItem(1, 6, Value3, ord(UserArea34), 1, 14, 1);
-      if LastKey<>27 then begin
-        SetuArea12 := GetTermEng3(17, Value3, 8, CnstArea48View[Value3].a);
-        if SetuArea12=13 then begin
-          SetuArea12 := GetTermEng3(28, Value3, 44, CnstArea68View2[Value3].a);
-        end;
-        LastKey := 0;
-      end;
-    until LastKey=27;
-    LastKey := 0;
-    CloseWindow;
-    UpdateWindows2;
-  end;
-
-
-  function GetUserCfg4: TStr30;
-
-  begin
-    case UserArea73 of
-      0: begin
-        GetUserCfg4 := 'Not shown at startup  ';
-      end;
-      1: begin
-        GetUserCfg4 := 'Startup in public menu';
-      end;
-      2: begin
-        GetUserCfg4 := 'Only allow public menu';
-      end;
-    end;
-  end;
-
-
-begin
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' Host settings ');
-  UserArea95 := UserArea31;
-  ProcessWindows(17, 1, 17, 21, ord(UserArea12));
-  WriteAt(17, 0, UserArea8);
-  WriteAt(17, 22, UserArea9);
-  UserArea95 := UserArea32;
-  TermKeysUpdateTermKeys16(2, 1, 'T', 'Host path');
-  TermKeysUpdateTermKeys16(2, 2, 'H', 'Host init');
-  TermKeysUpdateTermKeys16(2, 3, 'O', 'Open system');
-  TermKeysUpdateTermKeys16(2, 4, 'S', 'Send path');
-  TermKeysUpdateTermKeys16(2, 5, 'R', 'Receive path');
-  TermKeysUpdateTermKeys16(2, 6, 'D', 'Shut down pwd');
-  TermKeysUpdateTermKeys16(2, 7, 'A', 'Allow sound');
-  TermKeysUpdateTermKeys16(2, 8, 'G', 'Ring count');
-  TermKeysUpdateTermKeys16(2, 9, 'C', 'Callback wait');
-  TermKeysUpdateTermKeys16(2, 10, 'F', 'Fax receive');
-  TermKeysUpdateTermKeys16(2, 11, 'X', 'Fax init');
-  TermKeysUpdateTermKeys16(2, 12, 'N', 'Fax answer');
-  TermKeysUpdateTermKeys16(2, 13, 'L', 'Fax internal');
-  TermKeysUpdateTermKeys16(2, 14, 'M', 'Fax command');
-  TermKeysUpdateTermKeys16(2, 15, 'P', 'Expire');
-  TermKeysUpdateTermKeys16(2, 16, 'W', 'New user');
-  TermKeysUpdateTermKeys16(2, 17, 'E', 'After user');
-  TermKeysUpdateTermKeys16(2, 18, 'U', 'User external');
-  TermKeysUpdateTermKeys16(2, 19, 'B', 'Public control');
-  TermKeysUpdateTermKeys16(2, 20, 'V', 'Host device');
-  TermKeysUpdateTermKeys16(2, 21, 'I', 'Door files');
-  UserArea95 := UserArea33;
-  WriteAt(19, 1, HostArea27);
-  WriteAt(19, 2, UserArea41);
-  WriteAt(19, 3, YesNo(HostArea26));
-  WriteAt(19, 4, UserArea42);
-  WriteAt(19, 5, UserArea43);
-  WriteAt(19, 6, TermKeysGetTermKeys28(UserArea44));
-  WriteAt(19, 7, YesNo(boolean(HostArea28)));
-  WriteAt(19, 8, LongStr(word(UserArea45)));
-  WriteAt(19, 9, LongStr(word(HostArea29)));
-  WriteAt(19, 10, YesNo(boolean(HostArea30)));
-  WriteAt(19, 11, UserArea46);
-  WriteAt(19, 12, UserArea47);
-  WriteAt(19, 13, YesNo(boolean(UserArea48)));
-  WriteAt(19, 14, UserArea49);
-  WriteAt(19, 15, GetUserCfg3);
-  WriteAt(19, 17, UserArea54);
-  WriteAt(19, 19, GetUserCfg4);
-  WriteAt(19, 20, DeviDialGetError(UserArea74));
-  WriteAt(19, 21, YesNo(boolean(UserArea75)));
-  repeat
-    PbFiArea2 := 'THOSRDAGCFXNLMPWEUBVI';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
-    SetHelpTopic('HOSTSETT.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    FormatHelpListFiles(28);
-    LastKey := PickItem(1, 21, UserArea83, ord(UserArea34), 1, 16, 1);
-    if LastKey=13 then begin
-      case UserArea83 of
-        1: begin
-          repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(19, 1, UserArea33, char(SetuArea20), 45, HostArea27, SetuArea-SetuArea2);
-            UserArea6 := 0;
-            HostArea27 := ApmiApmoGetApmiApmo9(TrimChars(HostArea27, [32]));
-            WriteAt(19, 1, PadRight(HostArea27, 47));
-          until TermScrFindDirectory(HostArea27);
-        end;
-        2: begin
-          SetuArea12 := GetTermEng3(19, 2, 57, UserArea41);
-        end;
-        3: begin
-          ToggleYesNo(19, 3, HostArea26);
-        end;
-        4: begin
-          repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(19, 4, UserArea33, char(SetuArea20), 45, UserArea42, SetuArea-SetuArea2);
-            UserArea6 := 0;
-            UserArea42 := ApmiApmoGetApmiApmo9(TrimChars(UserArea42, [32]));
-            WriteAt(19, 4, PadRight(UserArea42, 47));
-          until TermScrFindDirectory(UserArea42);
-        end;
-        5: begin
-          repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(19, 5, UserArea33, char(SetuArea20), 45, UserArea43, SetuArea-SetuArea2);
-            UserArea6 := 0;
-            UserArea43 := ApmiApmoGetApmiApmo9(TrimChars(UserArea43, [32]));
-            WriteAt(19, 5, PadRight(UserArea43, 47));
-          until TermScrFindDirectory(UserArea43);
-        end;
-        6: begin
-          SetDialogsPassword(UserArea44);
-          UserArea44 := UserArea44;
-          UserArea6 := 1;
-          UserArea7 := 0;
-          repeat
-            { Check the keyboard input. }
-            LastKey := WinPickGetWinPick22(19, 6, UserArea33, char(SetuArea20), 24, UserArea44, SetuArea);
-          until (LastKey=27) or DialogsAllocBufferPassword(UserArea44, 24, 1);
-          UserArea7 := 1;
-          UserArea6 := 0;
-          WriteAt(19, 6, TermKeysGetTermKeys28(UserArea44));
-        end;
-        7: begin
-          ToggleYesNo(19, 7, HostArea28);
-        end;
-        8: begin
-          SetuArea12 := DrawWinPick3(19, 8, ord(UserArea33), SetuArea20, 3, 100, UserArea45);
-        end;
-        9: begin
-          SetuArea12 := DrawWinPick3(19, 9, ord(UserArea33), SetuArea20, 3, 255, HostArea29);
-        end;
-        10: begin
-          ToggleYesNo(19, 10, HostArea30);
-        end;
-        11: begin
-          if ConfirmChoice('Select from list', 0, 1) then begin
-            FaxSetupUpdateFaxSetup3(PbFiArea2);
-            if LastKey=13 then begin                                  { Check the keyboard input. }
-              UserArea46 := copy(PbFiArea2, 1, 58);
-            end;
-            WriteAt(19, 11, PadRight(UserArea46, 57));
-          end else begin
-            SetuArea12 := GetTermEng3(19, 11, 57, UserArea46);
-          end;
-        end;
-        12: begin
-          SetuArea12 := GetTermEng3(19, 12, 57, UserArea47View);
-        end;
-        13: begin
-          ToggleYesNo(19, 13, UserArea48);
-        end;
-        14: begin
-          SetuArea12 := GetTermEng3(19, 14, 50, UserArea49);
-        end;
-        15: begin
-          inc(UserArea50);
-          if UserArea50>3 then begin
-            UserArea50 := 0;
-          end;
-          { Display the text with its screen attribute. }
-          WriteColourAt(19, 15, UserArea33, PadRight(GetUserCfg3, 30));
-        end;
-        16: begin
-          UpdateUserCfg15;
-        end;
-        17: begin
-          SetuArea12 := GetTermEng3(19, 17, 46, UserArea54View);
-        end;
-        18: begin
-          UpdateUserCfg16;
-        end;
-        19: begin
-          inc(UserArea73);
-          if UserArea73>2 then begin
-            UserArea73 := 0;
-          end;
-          WriteAt(19, 19, GetUserCfg4);
-        end;
-        20: begin
-          ShowDialogsDevice(50, UserArea74);
-          { Display the text with its screen attribute. }
-          WriteColourAt(19, 20, UserArea33, DeviDialGetError(UserArea74));
-        end;
-        21: begin
-          ToggleYesNo(19, 21, UserArea75);
-        end;
-      end;
-      LastKey := 0;
-    end;
-  until LastKey=27;
-  CloseWindow;
-  LastKey := 0;                                                       { Check the keyboard input. }
-end;
-
 
 procedure RunUserCfg2;
 
   procedure ShowUserCfgName;
 
   begin
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11,
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Login strings ');
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     WriteAt(7, 1, 'Incoming name questions             Incoming password questions');
     for CallArea4 := 1 to 20 do begin
       WriteAt(2, CallArea4+1, NumberField(CallArea4, 2));
     end;
-    UserArea95 := UserArea31;
-    ProcessWindows(5, 1, 5, 21, ord(UserArea12));
-    WriteAt(5, 0, UserArea8);
-    WriteAt(5, 22, UserArea9);
-    UserArea95 := UserArea33;
+    UserArea76 := UserArea26;
+    ProcessWindows(5, 1, 5, 21, ord(DialArea4));
+    WriteAt(5, 0, ModeArea2);
+    WriteAt(5, 22, ModeArea3);
+    UserArea76 := SetuArea17;
     for CallArea4 := 1 to 20 do begin
-      WriteAt(7, CallArea4+1, CnstArea69View[CallArea4]);
-      WriteAt(43, CallArea4+1, CnstArea70View[CallArea4]);
+      WriteAt(7, CallArea4+1, CnstArea67View[CallArea4]);
+      WriteAt(43, CallArea4+1, CnstArea68View[CallArea4]);
     end;
     FormatHelpListFiles(31);
     repeat
       SetHelpTopic('LOGINSCR.HLP', '^hLogin strings^n');              { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      LastKey := PickItem(2, 20, UserArea86, ord(UserArea34), 1, 4, 1);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(2, 20, UserArea68, ord(ModeArea38), 1, 4, 1);
       if LastKey=13 then begin
-        UserArea6 := 1;
-        SetuArea12 := GetTermEng3(7, UserArea86+1, 35, CnstArea69View[UserArea86]);
-        if GetStrUtil8([97..122], CnstArea69View[UserArea86]) and ConfirmChoice('Uppercase string', 0, 1) then begin
-          CnstArea69View[UserArea86] := UpdateApmiApmo4(CnstArea69View[UserArea86]);
+        SetuArea8 := 1;
+        UserArea12 := GetTermEng3(7, UserArea68+1, 35, CnstArea67View[UserArea68]);
+        if GetStrUtil8([97..122], CnstArea67View[UserArea68]) and ConfirmChoice('Uppercase string', 0, 1) then begin
+          CnstArea67View[UserArea68] := UpdateApmiApmo4(CnstArea67View[UserArea68]);
         end;
-        WriteAt(7, UserArea86+1, CnstArea69View[UserArea86]);
-        if SetuArea12=13 then begin
-          SetuArea12 := GetTermEng3(43, UserArea86+1, 35, CnstArea70View[UserArea86]);
-          if GetStrUtil8([97..122], CnstArea70View[UserArea86]) and ConfirmChoice('Uppercase string', 0, 1) then begin
-            CnstArea70View[UserArea86] := UpdateApmiApmo4(CnstArea70View[UserArea86]);
+        WriteAt(7, UserArea68+1, CnstArea67View[UserArea68]);
+        if UserArea12=13 then begin
+          UserArea12 := GetTermEng3(43, UserArea68+1, 35, CnstArea68View[UserArea68]);
+          if GetStrUtil8([97..122], CnstArea68View[UserArea68]) and ConfirmChoice('Uppercase string', 0, 1) then begin
+            CnstArea68View[UserArea68] := UpdateApmiApmo4(CnstArea68View[UserArea68]);
           end;
-          WriteAt(43, UserArea86+1, CnstArea70View[UserArea86]);
+          WriteAt(43, UserArea68+1, CnstArea68View[UserArea68]);
         end;
-        UserArea6 := 0;
+        SetuArea8 := 0;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
     until LastKey=27;
@@ -1036,28 +63,28 @@ procedure RunUserCfg2;
 
   begin
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' Mini Scripts ');
-    UserArea95 := UserArea32;
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27, ' Mini Scripts ');
+    UserArea76 := UserArea28;
     WriteAt(2, 1, 'Login type                            Mini script');
-    WriteColourAt(0, 18, UserArea31, UserArea13+RepeatChar(ord(ProtArea), 78)+UserArea14);
-    UserArea95 := UserArea32;
+    WriteColourAt(0, 18, UserArea26, UserArea11+RepeatChar(ord(UserArea10), 78)+SmarArea3);
+    UserArea76 := UserArea28;
     WriteAt(2, 19, '!Dx Delay x seconds      !E  Send escapes      !W   Wait for name question');
     WriteAt(2, 20, '!N  Send full name       !F  Send First name   !L   Send Last name');
     WriteAt(2, 21, '!P  Wait/Send password   !I  IEMSI off         !num (0-255, !13=Return)');
-    UserArea95 := UserArea33;
+    UserArea76 := SetuArea17;
     for CallArea4 := 1 to 16 do begin
-      WriteAt(2, CallArea4+1, CnstArea71View[CallArea4]);
-      WriteAt(40, CallArea4+1, CnstArea72View[CallArea4]);
+      WriteAt(2, CallArea4+1, CnstArea69View[CallArea4]);
+      WriteAt(40, CallArea4+1, CnstArea70View[CallArea4]);
     end;
     FormatHelpListFiles(32);
     repeat
       SetHelpTopic('LOGINSCR.HLP', '^hMini scripts^n');               { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      LastKey := PickItem(2, 16, UserArea85, ord(UserArea34), 2, 38, 1);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(2, 16, UserArea67, ord(ModeArea38), 2, 38, 1);
       if LastKey=13 then begin
-        SetuArea12 := GetTermEng3(2, UserArea85+1, 37, CnstArea71View[UserArea85]);
-        if SetuArea12=13 then begin
-          SetuArea12 := GetTermEng3(40, UserArea85+1, 38, CnstArea72View[UserArea85]);
+        UserArea12 := GetTermEng3(2, UserArea67+1, 37, CnstArea69View[UserArea67]);
+        if UserArea12=13 then begin
+          UserArea12 := GetTermEng3(40, UserArea67+1, 38, CnstArea70View[UserArea67]);
         end;
         LastKey := 0;
       end;
@@ -1068,33 +95,33 @@ procedure RunUserCfg2;
 
 
 begin
-  OpenWindow(CentreCol-10, 10, char(CentreCol+32), char(15), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(CentreCol-10, 10, char(CentreCol+32), char(15), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Login strings/scripts ');
-  UserArea95 := UserArea31;
-  ProcessWindows(17, 1, 17, 4, ord(UserArea12));
-  WriteAt(17, 5, UserArea9);
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea26;
+  ProcessWindows(17, 1, 17, 4, ord(DialArea4));
+  WriteAt(17, 5, ModeArea3);
+  UserArea76 := UserArea28;
   TermKeysUpdateTermKeys16(2, 1, 'C', 'Script delay');
   TermKeysUpdateTermKeys16(2, 2, 'L', 'Login timeout');
   TermKeysUpdateTermKeys16(2, 3, 'S', 'Strings');
   TermKeysUpdateTermKeys16(2, 4, 'M', 'Mini Scripts');
-  UserArea95 := UserArea33;
-  WriteAt(19, 1, LongStr(word(UserArea55)));
-  WriteAt(19, 2, LongStr(word(UserArea56)));
+  UserArea76 := SetuArea17;
+  WriteAt(19, 1, LongStr(word(UserArea45)));
+  WriteAt(19, 2, LongStr(word(UserArea46)));
   repeat
     PbFiArea2 := 'CLSM';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
     FormatHelpListFiles(30);
     SetHelpTopic('LOGINSCR.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 4, UserArea84, ord(UserArea34), 1, 16, 1);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 4, UserArea66, ord(ModeArea38), 1, 16, 1);
     if LastKey=13 then begin
-      case UserArea84 of
+      case UserArea66 of
         1: begin
-          SetuArea12 := DrawWinPick3(19, 1, ord(UserArea33), SetuArea20, 3, 255, UserArea55);
+          UserArea12 := DrawWinPick3(19, 1, ord(SetuArea17), SetuArea18, 3, 255, UserArea45);
         end;
         2: begin
-          SetuArea12 := DrawWinPick3(19, 2, ord(UserArea33), SetuArea20, 3, 255, UserArea56);
+          UserArea12 := DrawWinPick3(19, 2, ord(SetuArea17), SetuArea18, 3, 255, UserArea46);
         end;
         3: begin
           ShowUserCfgName;
@@ -1110,11 +137,11 @@ begin
 end;
 
 
-procedure UpdateUserCfg3;
+procedure UserCfgUpdateUserCfg18;
 
   procedure UserCfgUpdateUserCfg16;
   var
-    Value3: byte;
+    Value: byte;
 
     procedure UserCfgAssignFilePassword;
     var
@@ -1123,61 +150,61 @@ procedure UpdateUserCfg3;
       Temp2: TStr80 absolute Temp;
 
     begin
-      UserArea29 := GetStrUtil13(UserArea29, pointer(83312654));
-      UserArea30 := GetStrUtil13(UserArea30, pointer(85654));
+      UserArea24 := GetStrUtil13(UserArea24, pointer(83312654));
+      UserArea25 := GetStrUtil13(UserArea25, pointer(85654));
       { Save the screen for the dialogue. }
-      OpenWindow(CentreCol-37, 8, char(CentreCol+37), char(12), UserArea31, UserArea32, 3, 1, HostArea11,
+      OpenWindow(CentreCol-37, 8, char(CentreCol+37), char(12), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Encrypted logfile ');
-      UserArea95 := UserArea31;
-      ProcessWindows(25, 1, 25, 3, ord(UserArea12));
-      WriteAt(25, 0, UserArea8);
-      WriteAt(25, 4, UserArea9);
-      UserArea95 := UserArea32;
+      UserArea76 := UserArea26;
+      ProcessWindows(25, 1, 25, 3, ord(DialArea4));
+      WriteAt(25, 0, ModeArea2);
+      WriteAt(25, 4, ModeArea3);
+      UserArea76 := UserArea28;
       WriteAt(2, 1, 'Secondary logfile');
       WriteAt(2, 2, 'Password');
       WriteAt(2, 3, 'Decrypt/View logfile');
-      ColourRect(2, 1, 2, 3, ord(ModeArea39));
-      UserArea95 := UserArea33;
-      WriteAt(27, 1, UserArea29);
-      WriteAt(27, 2, TermKeysGetTermKeys28(UserArea30));
+      ColourRect(2, 1, 2, 3, ord(ModeArea37));
+      UserArea76 := SetuArea17;
+      WriteAt(27, 1, UserArea24);
+      WriteAt(27, 2, TermKeysGetTermKeys28(UserArea25));
       Value2 := 1;
       repeat
-        UserArea18 := 83;
-        ModeArea24 := 80;
-        UserArea19 := 68;
+        HostArea27 := 83;
+        ModeArea22 := 80;
+        ModeArea23 := 68;
         HelpArea := 'Filename of extra logfile';
         HelpArea2 := 'Password to use when encrypting logfile';
         HelpArea3 := 'Decrypt and view encrypted logfile';
         SetHelpTopic('USERSSET.HLP', '^hEncrypt logfile^n');          { Select help for this screen. }
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        LastKey := PickItem(1, 3, Value2, ord(UserArea34), 1, 24, 1);
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+        LastKey := PickItem(1, 3, Value2, ord(ModeArea38), 1, 24, 1);
         if LastKey=13 then begin
           if SetuArea10<>187 then begin
             ShowDialogsConfiguration;
           end else begin
             case Value2 of
               1: begin
-                GetTermEng3(27, 1, 45, UserArea29);
-                assign(UserArea92, ExpandEnv(UserArea29));            { Associate the file with its DOS name. }
+                GetTermEng3(27, 1, 45, UserArea24);
+                assign(UserArea73, ExpandEnv(UserArea24));            { Associate the file with its DOS name. }
               end;
               2: begin
-                UserArea6 := 1;
-                UserArea7 := 0;
-                repeat
-                  LastKey := GetTermEng3(27, 2, 16, UserArea30);
-                until (LastKey=27) or DialogsAllocBufferPassword(UserArea30, 16, 1);
-                UserArea7 := 1;
+                SetuArea8 := 1;
                 UserArea6 := 0;
-                WriteAt(27, 2, TermKeysGetTermKeys28(UserArea30));
-                UserArea93 := pointer(StartupGetStartup5(GetStrUtil13(UserArea30, pointer(85654))));
+                repeat
+                  LastKey := GetTermEng3(27, 2, 16, UserArea25);
+                until (LastKey=27) or DialogsAllocBufferPassword(UserArea25, 16, 1);
+                UserArea6 := 1;
+                SetuArea8 := 0;
+                WriteAt(27, 2, TermKeysGetTermKeys28(UserArea25));
+                UserArea74 := pointer(StartupGetStartup5(GetStrUtil13(UserArea25, pointer(85654))));
               end;
               3: begin
                 PbFiArea2 := 'DECRYPT.LOG';
-                SetuArea12 := TermKeysGetTermKeys30(PbFiArea2, 'Enter new filename', 39, SetuArea);
-                if SetuArea12=13 then begin
-                  reset(UserArea92, 81);                              { Open an existing file. }
+                UserArea12 := TermKeysGetTermKeys30(PbFiArea2, 'Enter new filename', 39, SetuArea);
+                if UserArea12=13 then begin
+                  reset(UserArea73, 81);                              { Open an existing file. }
                   if ioresult<>0 then begin
-                    TermKeysUpdateTermKeys19('Could not open '+UserArea29, 1);
+                    TermKeysUpdateTermKeys19('Could not open '+UserArea24, 1);
                   end else begin
                     assign(PbFiArea18, PbFiArea2);
                     rewrite(PbFiArea18);
@@ -1185,10 +212,10 @@ procedure UpdateUserCfg3;
                       TermKeysUpdateTermKeys19('Could not write to '+PbFiArea2, 1);
                     end else begin
                       TermKeysUpdateTermKeys18('Decrypting');
-                      while not eof(UserArea92) do begin              { Check for the end of the file. }
-                        StrUArea2 := longint(UserArea93);
-                        read(UserArea92View, Temp2);
-                        if UserArea93<>nil then begin
+                      while not eof(UserArea73) do begin              { Check for the end of the file. }
+                        StrUArea2 := longint(UserArea74);
+                        read(UserArea73View, Temp2);
+                        if UserArea74<>nil then begin
                           for CallArea4 := 0 to 80 do begin
                             char(mem[sseg: ofs(Temp)+CallArea4]) := char(ord(char(mem[sseg: ofs(Temp)+CallArea4])) xor
   random(
@@ -1208,8 +235,8 @@ procedure UpdateUserCfg3;
                         end;
                       end;
                     end;
-                    close(UserArea92);                                { Release the file handle. }
-                    NodeArea7 := ioresult;
+                    close(UserArea73);                                { Release the file handle. }
+                    NodeArea8 := ioresult;
                   end;
                 end;
               end;
@@ -1218,8 +245,8 @@ procedure UpdateUserCfg3;
         end;
       until LastKey=27;
       CloseWindow;
-      UserArea30 := GetStrUtil13(UserArea30, pointer(85654));
-      UserArea29 := GetStrUtil13(UserArea29, pointer(83312654));
+      UserArea25 := GetStrUtil13(UserArea25, pointer(85654));
+      UserArea24 := GetStrUtil13(UserArea24, pointer(83312654));
       LastKey := 0;                                                   { Check the keyboard input. }
     end;
 
@@ -1232,17 +259,17 @@ procedure UpdateUserCfg3;
       var
         Temp3: TByteArray128;
         Temp4: TByteArray1;
-        Temp5: TFields6 absolute Temp3;
-        Temp6: TFields7 absolute Temp3;
+        Temp5: TFields absolute Temp3;
+        Temp6: TFields2 absolute Temp3;
 
       begin
         TermKeysSetReset2(Temp3);
-        if FileArea14<>#0 then begin
+        if FileArea19<>#0 then begin
           TermKeysUpdateTermKeys19('Lock error', 1);
         end else begin
           {$I+}seek(Temp5, CallArea5+6); {$I-}
           InfoArea4 := chr(5);
-          UserArea23 := InfoArea4;
+          UserArea18 := InfoArea4;
           {$I+}write(Temp6, InfoArea4); {$I-}
           ReleaseText := GetStrUtil13(PadRight(ReleaseText, 69), pointer(56363));
           for CallArea4 := 0 to 69 do begin
@@ -1267,47 +294,47 @@ procedure UpdateUserCfg3;
 
     begin
       { Save the screen for the dialogue. }
-      OpenWindow(CentreCol-39, 8, char(CentreCol+39), char(13), UserArea31, UserArea32, 3, 1, HostArea11,
+      OpenWindow(CentreCol-39, 8, char(CentreCol+39), char(13), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Network lock ');
-      UserArea95 := UserArea31;
-      ProcessWindows(7, 1, 7, 4, ord(UserArea12));
-      WriteAt(7, 0, UserArea8);
-      WriteAt(7, 5, UserArea9);
-      UserArea95 := UserArea32;
+      UserArea76 := UserArea26;
+      ProcessWindows(7, 1, 7, 4, ord(DialArea4));
+      WriteAt(7, 0, ModeArea2);
+      WriteAt(7, 5, ModeArea3);
+      UserArea76 := UserArea28;
       WriteAt(2, 1, 'Lock');
       WriteAt(2, 2, 'EXE');
       WriteAt(2, 3, 'KEY');
       WriteAt(2, 4, 'CFG');
-      ColourRect(2, 1, 2, 4, ord(ModeArea39));
-      UserArea95 := UserArea33;
-      ReleaseText := StarArea14+'EXE';
+      ColourRect(2, 1, 2, 4, ord(ModeArea37));
+      UserArea76 := SetuArea17;
+      ReleaseText := StarArea18+'EXE';
       FaxTablGetFaxTabl(ReleaseText);
-      ReleaseMessage := StarArea14+'KEY';
+      ReleaseMessage := StarArea18+'KEY';
       FaxTablGetFaxTabl(ReleaseMessage);
-      ReleaseBuffer := StarArea14+'CFG';
+      ReleaseBuffer := StarArea18+'CFG';
       FaxTablGetFaxTabl(ReleaseBuffer);
       WriteAt(9, 2, ReleaseText);
       WriteAt(9, 3, ReleaseMessage);
       WriteAt(9, 4, ReleaseBuffer);
       Value2 := 1;
       repeat
-        UserArea18 := 76;
-        ModeArea24 := 69;
-        UserArea19 := 75;
-        ModeArea25 := 67;
+        HostArea27 := 76;
+        ModeArea22 := 69;
+        ModeArea23 := 75;
+        ModeArea24 := 67;
         HelpArea := 'Lock Terminate';
         HelpArea2 := 'Path and filename to TERMINAT.EXE';
         HelpArea3 := 'Path to keyfile, please rename the keyfile and make it hidden';
         HelpArea4 := 'Path to the only configuration file that can be used';
         SetHelpTopic('USERSSET.HLP', '^hNetwork lock^n');             { Select help for this screen. }
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-        LastKey := PickItem(1, 4, Value2, ord(UserArea34), 1, 6, 1);
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+        LastKey := PickItem(1, 4, Value2, ord(ModeArea38), 1, 6, 1);
         if LastKey=13 then begin
           case Value2 of
             1: begin
               if SetuArea10<>187 then begin
                 ShowDialogsConfiguration;
-              end else if UserArea23=#4 then begin
+              end else if UserArea18=#4 then begin
                 if ConfirmChoice('Remember to keep a backup of TERMINAT.EXE, continue', 0, 0) then begin
                   UserCfgSeekFilePassword;
                   CloseWindow;
@@ -1318,25 +345,25 @@ procedure UpdateUserCfg3;
               end;
             end;
             2: begin
-              UserArea6 := 1;
-              UserArea7 := 0;
-              LastKey := GetTermEng3(9, 2, 69, ReleaseText);          { Check the keyboard input. }
-              UserArea7 := 1;
+              SetuArea8 := 1;
               UserArea6 := 0;
+              LastKey := GetTermEng3(9, 2, 69, ReleaseText);          { Check the keyboard input. }
+              UserArea6 := 1;
+              SetuArea8 := 0;
             end;
             3: begin
-              UserArea6 := 1;
-              UserArea7 := 0;
-              LastKey := GetTermEng3(9, 3, 69, ReleaseMessage);
-              UserArea7 := 1;
+              SetuArea8 := 1;
               UserArea6 := 0;
+              LastKey := GetTermEng3(9, 3, 69, ReleaseMessage);
+              UserArea6 := 1;
+              SetuArea8 := 0;
             end;
             4: begin
-              UserArea6 := 1;
-              UserArea7 := 0;
-              LastKey := GetTermEng3(9, 4, 69, ReleaseBuffer);        { Check the keyboard input. }
-              UserArea7 := 1;
+              SetuArea8 := 1;
               UserArea6 := 0;
+              LastKey := GetTermEng3(9, 4, 69, ReleaseBuffer);        { Check the keyboard input. }
+              UserArea6 := 1;
+              SetuArea8 := 0;
             end;
           end;
           LastKey := 0;
@@ -1349,18 +376,18 @@ procedure UpdateUserCfg3;
 
   begin
     if TermKeysGetTermKeys22(7) then begin
-      ScrArea11 := longint(@UpdateWinPick);
-      UserArea76 := GetStrUtil13(UserArea76, pointer(656511));
+      ScrArea15 := longint(@WinPickUpdateWinPick16);
+      UserArea62 := GetStrUtil13(UserArea62, pointer(656511));
       for CallArea4 := 1 to 8 do begin
-        CnstArea73View[CallArea4] := GetStrUtil13(CnstArea73View[CallArea4], pointer(542323));
+        CnstArea71View[CallArea4] := GetStrUtil13(CnstArea71View[CallArea4], pointer(542323));
       end;
       { Save the screen for the dialogue. }
-      OpenWindow(2, 4, char(46), char(17), UserArea31, UserArea32, 3, 1, HostArea11, ' Security ');
-      UserArea95 := UserArea31;
-      ProcessWindows(20, 1, 20, 12, ord(UserArea12));
-      WriteAt(20, 0, UserArea8);
-      WriteAt(20, 13, UserArea9);
-      UserArea95 := UserArea32;
+      OpenWindow(2, 4, char(46), char(17), UserArea26, UserArea28, 3, 1, UserArea27, ' Security ');
+      UserArea76 := UserArea26;
+      ProcessWindows(20, 1, 20, 12, ord(DialArea4));
+      WriteAt(20, 0, ModeArea2);
+      WriteAt(20, 13, ModeArea3);
+      UserArea76 := UserArea28;
       TermKeysUpdateTermKeys16(2, 1, 'C', 'Configuration');
       TermKeysUpdateTermKeys16(2, 2, 'P', 'Phonebook');
       TermKeysUpdateTermKeys16(2, 3, 'O', 'Point system');
@@ -1372,18 +399,18 @@ procedure UpdateUserCfg3;
       TermKeysUpdateTermKeys16(2, 9, 'N', 'Encrypt logfile');
       TermKeysUpdateTermKeys16(2, 10, 'R', 'Prevent shells');
       TermKeysUpdateTermKeys16(2, 11, 'H', 'Host password');
-      UserArea95 := UserArea33;
+      UserArea76 := SetuArea17;
       for CallArea4 := 1 to 8 do begin
-        WriteAt(22, ord(CallArea4Ch), TermKeysGetTermKeys28(CnstArea73View[CallArea4]));
+        WriteAt(22, ord(CallArea4Ch), TermKeysGetTermKeys28(CnstArea71View[CallArea4]));
       end;
-      WriteAt(22, 10, YesNo(boolean(HostArea44)));
-      WriteAt(22, 11, UserArea76);
-      Value3 := 1;
+      WriteAt(22, 10, YesNo(boolean(HostArea60)));
+      WriteAt(22, 11, TermKeysGetTermKeys28(UserArea62));
+      Value := 1;
       repeat
         PbFiArea2 := 'CPOFSMEANRHT';
-        move(UserArea16, UserArea18, ord(PbFiArea2Ch));               { Copy the data to the destination. }
-        UserArea95 := UserArea32;
-        if UserArea23=#4 then begin
+        move(HostArea11, HostArea27, ord(PbFiArea2Ch));               { Copy the data to the destination. }
+        UserArea76 := UserArea28;
+        if UserArea18=#4 then begin
           TermKeysUpdateTermKeys16(2, 12, 'T', 'Network lock');
         end else begin
           WriteAt(2, 12, '-> Locked <-');
@@ -1402,29 +429,29 @@ procedure UpdateUserCfg3;
         HelpArea11 := 'Lock local keyboard in hostmode with password';
         HelpArea12 := 'Lock TERMINAT.EXE and keyfile to a path';
         SetHelpTopic('USERSSET.HLP', '^hSecurity^n');                 { Select help for this screen. }
-        UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+        ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
         SetuArea9 := 0;
-        if UserArea23<>#4 then begin
+        if UserArea18<>#4 then begin
           CallArea4 := 11;
         end else begin
           CallArea4 := 12;
         end;
-        LastKey := PickItem(1, ord(CallArea4Ch), Value3, ord(UserArea34), 1, 19, 1);
+        LastKey := PickItem(1, ord(CallArea4Ch), Value, ord(ModeArea38), 1, 19, 1);
         if LastKey=13 then begin
-          case Value3 of
+          case Value of
             1..8: begin
               if SetuArea10<>187 then begin
                 ShowDialogsConfiguration;
               end else begin
-                UserArea7 := 0;
-                UserArea6 := 1;
+                UserArea6 := 0;
+                SetuArea8 := 1;
                 repeat
                   { Check the keyboard input. }
-                  LastKey := GetTermEng3(22, Value3, 16, CnstArea73View[Value3]);
-                until (LastKey=27) or DialogsAllocBufferPassword(CnstArea73View[Value3], 16, 1);
-                WriteAt(22, Value3, PadRight(TermKeysGetTermKeys28(CnstArea73View[Value3]), 16));
-                UserArea7 := 1;
-                UserArea6 := 0;
+                  LastKey := GetTermEng3(22, Value, 16, CnstArea71View[Value]);
+                until (LastKey=27) or DialogsAllocBufferPassword(CnstArea71View[Value], 16, 1);
+                WriteAt(22, Value, PadRight(TermKeysGetTermKeys28(CnstArea71View[Value]), 16));
+                UserArea6 := 1;
+                SetuArea8 := 0;
               end;
             end;
             9: begin
@@ -1434,23 +461,23 @@ procedure UpdateUserCfg3;
               if SetuArea10<>187 then begin
                 ShowDialogsConfiguration;
               end else begin
-                UserArea95 := UserArea33;
-                ToggleYesNo(22, 10, HostArea44);
+                UserArea76 := SetuArea17;
+                ToggleYesNo(22, 10, HostArea60);
               end;
             end;
             11: begin
               if SetuArea10<>187 then begin
                 ShowDialogsConfiguration;
               end else begin
-                UserArea7 := 0;
-                UserArea6 := 1;
+                UserArea6 := 0;
+                SetuArea8 := 1;
                 repeat
                   { Check the keyboard input. }
-                  LastKey := GetTermEng3(22, Value3, 8, UserArea76);
-                until (LastKey=27) or DialogsAllocBufferPassword(UserArea76, 8, 1);
-                WriteAt(22, Value3, PadRight(TermKeysGetTermKeys28(UserArea76), 8));
-                UserArea7 := 1;
-                UserArea6 := 0;
+                  LastKey := GetTermEng3(22, Value, 8, UserArea62);
+                until (LastKey=27) or DialogsAllocBufferPassword(UserArea62, 8, 1);
+                WriteAt(22, Value, PadRight(TermKeysGetTermKeys28(UserArea62), 8));
+                UserArea6 := 1;
+                SetuArea8 := 0;
               end;
             end;
             12: begin
@@ -1460,14 +487,14 @@ procedure UpdateUserCfg3;
         end;
       until LastKey=27;                                               { Check the keyboard input. }
       CloseWindow;
-      if (UserArea28<>0) and not ConfirmChoice('WARNING, configuration now protected are you sure ?', 0, 1) then begin
-        UserArea28 := 0;
+      if (UserArea23<>0) and not ConfirmChoice('WARNING, configuration now protected are you sure ?', 0, 1) then begin
+        UserArea23 := 0;
       end;
       for CallArea4 := 1 to 8 do begin
-        CnstArea73View[CallArea4] := GetStrUtil13(CnstArea73View[CallArea4], pointer(542323));
+        CnstArea71View[CallArea4] := GetStrUtil13(CnstArea71View[CallArea4], pointer(542323));
       end;
-      UserArea76 := GetStrUtil13(UserArea76, pointer(656511));
-      ScrArea11 := longint(@RunTermEng8);
+      UserArea62 := GetStrUtil13(UserArea62, pointer(656511));
+      ScrArea15 := longint(@RunTermEng8);
     end;
   end;
 
@@ -1483,7 +510,7 @@ procedure UpdateUserCfg3;
     Temp7: TByteArray2;
 
   begin
-    DaysToDate(UserArea58, Num3);
+    DaysToDate(UserArea48, Num3);
     if Num3<=10 then begin
       inc(Num3, 2000);
     end else begin
@@ -1494,33 +521,33 @@ procedure UpdateUserCfg3;
     if (Num2>Num4) or (Num2=Num4) and (Num>Num6) then begin
       dec(Num5);
     end;
-    WriteColourAt(15, 19, UserArea33, ZeroPad(Num, 2)+DialArea41+MonthAbbrevView[Num2]+DialArea41+LongStr(Num3)+'  '+
+    WriteColourAt(15, 19, SetuArea17, ZeroPad(Num, 2)+DialArea38+MonthAbbrevView[Num2]+DialArea38+LongStr(Num3)+'  '+
   NumberField(Num5, 4)+
-    ' years old ('+LongStr(DosUtil8GetDosUtil85-UserArea58)+' days)    ');
+    ' years old ('+LongStr(DosUtil8GetDosUtil85-UserArea48)+' days)    ');
   end;
 
 
   procedure UserCfgUpdateUser(Arg12: byte);
 
   begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-27, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' User profile '+
+    OpenWindow(CentreCol-27, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27, ' User profile '+
   LongStr(word(Arg12))+
     ' ');
-    UserArea95 := UserArea31;
-    if ExtPArea23=0 then begin
-      WriteAt(0, 0, UserArea8);
-      WriteAt(0, 22, UserArea9);
+    UserArea76 := UserArea26;
+    if ExtPArea26=0 then begin
+      WriteAt(0, 0, ModeArea2);
+      WriteAt(0, 22, ModeArea3);
     end;
-    ProcessWindows(14, 1, 14, 21, ord(UserArea12));
-    WriteAt(14, 0, UserArea8);
-    WriteAt(0, 7, UserArea13+RepeatChar(ord(ProtArea), 66)+UserArea14);
+    ProcessWindows(14, 1, 14, 21, ord(DialArea4));
+    WriteAt(14, 0, ModeArea2);
+    WriteAt(0, 7, UserArea11+RepeatChar(ord(UserArea10), 66)+SmarArea3);
     WriteAt(14, 7, 'Á');
-    WriteAt(0, 9, UserArea13+RepeatChar(ord(ProtArea), 66)+UserArea14);
+    WriteAt(0, 9, UserArea11+RepeatChar(ord(UserArea10), 66)+SmarArea3);
     WriteAt(14, 9, 'Â');
-    WriteAt(14, 22, UserArea9);
-    UserArea95 := UserArea32;
+    WriteAt(14, 22, ModeArea3);
+    UserArea76 := UserArea28;
     TermKeysUpdateTermKeys16(2, 1, 'U', 'Username');
     TermKeysUpdateTermKeys16(2, 2, 'P', 'Password');
     TermKeysUpdateTermKeys16(2, 3, 'R', 'Program Pwd');
@@ -1537,25 +564,25 @@ procedure UpdateUserCfg3;
     TermKeysUpdateTermKeys16(2, 18, 'F', 'New files');
     TermKeysUpdateTermKeys16(2, 19, 'L', 'Screen Clr');
     TermKeysUpdateTermKeys16(2, 20, 'T', 'Auto chat');
-    UserArea95 := UserArea33;
-    WriteAt(16, 1, CnstArea32View[ord(UserArea87)].a);
-    WriteAt(16, 2, TermKeysGetTermKeys28(CnstArea74View[ord(UserArea87)].a));
-    WriteAt(16, 3, TermKeysGetTermKeys28(CnstArea75View[ord(UserArea87)]));
-    WriteAt(16, 4, CnstArea76View[ord(UserArea87)]);
-    WriteAt(16, 10, CnstArea77View[ord(UserArea87)].a);
-    WriteAt(16, 11, YesNo(boolean(UserArea58View[ord(UserArea87)].a)));
-    WriteAt(16, 12, YesNo(CnstArea78View[ord(UserArea87)].a));
-    WriteAt(16, 13, YesNo(PbSeArea355View[ord(UserArea87)].a));
-    WriteAt(16, 14, YesNo(CnstArea79View[ord(UserArea87)].a));
-    WriteAt(16, 15, YesNo(CnstArea80View[ord(UserArea87)].a));
-    WriteAt(16, 16, YesNo(CnstArea81View[ord(UserArea87)].a));
-    WriteAt(16, 17, YesNo(PbSeArea356View[ord(UserArea87)].a));
-    WriteAt(16, 18, YesNo(CnstArea82View[ord(UserArea87)].a));
-    WriteAt(16, 19, YesNo(CnstArea83View[ord(UserArea87)].a));
-    WriteAt(16, 20, YesNo(boolean(CnstArea38View[ord(UserArea87)].a)));
+    UserArea76 := SetuArea17;
+    WriteAt(16, 1, CnstArea32View[ord(UserArea69)].a);
+    WriteAt(16, 2, TermKeysGetTermKeys28(CnstArea72View[ord(UserArea69)].a));
+    WriteAt(16, 3, TermKeysGetTermKeys28(CnstArea73View[ord(UserArea69)]));
+    WriteAt(16, 4, CnstArea74View[ord(UserArea69)]);
+    WriteAt(16, 10, CnstArea75View[ord(UserArea69)].a);
+    WriteAt(16, 11, YesNo(boolean(UserArea48View[ord(UserArea69)].a)));
+    WriteAt(16, 12, YesNo(CnstArea76View[ord(UserArea69)].a));
+    WriteAt(16, 13, YesNo(PbSeArea355View[ord(UserArea69)].a));
+    WriteAt(16, 14, YesNo(CnstArea77View[ord(UserArea69)].a));
+    WriteAt(16, 15, YesNo(CnstArea78View[ord(UserArea69)].a));
+    WriteAt(16, 16, YesNo(CnstArea79View[ord(UserArea69)].a));
+    WriteAt(16, 17, YesNo(PbSeArea356View[ord(UserArea69)].a));
+    WriteAt(16, 18, YesNo(CnstArea80View[ord(UserArea69)].a));
+    WriteAt(16, 19, YesNo(CnstArea81View[ord(UserArea69)].a));
+    WriteAt(16, 20, YesNo(boolean(CnstArea38View[ord(UserArea69)].a)));
     repeat
       PbFiArea2 := 'UPRAC'#0#0#0#0'HZOQGENMFLT';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
       HelpArea := 'Name to use at autologon or IEMSI connections';
       HelpArea2 := 'Default password for user, if no password in phonebook, then this will be used';
       HelpArea3 := 'Password to ask when starting Terminate up for this user';
@@ -1572,120 +599,120 @@ procedure UpdateUserCfg3;
       HelpArea19 := 'Enable/Disable screen clearing codes to be send to you';
       HelpArea20 := 'Use the auto Fullscreen Chatter';
       SetuArea9 := 0;
+      ProtArea7 := 0;
       ProtArea8 := 0;
-      ProtArea9 := 0;
-      ModeArea16 := 0;
-      ModeArea17 := 0;
-      SetuArea15 := 0;
+      HostArea23 := 0;
+      HostArea24 := 0;
+      HostArea25 := 0;
       SetHelpTopic('USERSSET.HLP', '^hEdit user profiles^n');         { Select help for this screen. }
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      SetuArea12 := PickItem(1, 20, UserArea88, ord(UserArea34), 1, 13, 1);
-      if SetuArea12=13 then begin
-        case UserArea88 of
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      UserArea12 := PickItem(1, 20, UserArea70, ord(ModeArea38), 1, 13, 1);
+      if UserArea12=13 then begin
+        case UserArea70 of
           1: begin
-            with PView5(@CnstArea32View3[ord(UserArea87)].a)^ do begin
-              LastKey := WinPickGetWinPick22(16, 1, UserArea33, char(SetuArea20), 50, CnstArea32View[ord(UserArea87)].a,
+            with PView(@CnstArea32View3[ord(UserArea69)].a)^ do begin
+              LastKey := WinPickGetWinPick22(16, 1, SetuArea17, char(SetuArea18), 50, CnstArea32View[ord(UserArea69)].a,
   SetuArea);
-              if CnstArea32View3[ord(UserArea87)].a<>0 then begin
-                while pos(' ', FieldData2)=1 do begin
-                  delete(FieldData2, 1, 1);                           { Remove characters from the string. }
+              if CnstArea32View3[ord(UserArea69)].a<>0 then begin
+                while pos(' ', FieldData)=1 do begin
+                  delete(FieldData, 1, 1);                            { Remove characters from the string. }
                 end;
-                FieldData2 := TrimRight(FieldData2);
+                FieldData := TrimRight(FieldData);
                 if ConfirmChoice('Select name style ?', 0, 1) then begin
-                  FieldData2 := TrimLeft(TrimRight(FieldData2));
-                  PbFiArea2 := FieldData2;
-                  TermKeysUpdateSelect2(FieldData2);
-                  if FieldValue26=0 then begin
-                    FieldData2 := PbFiArea2;
+                  FieldData := TrimLeft(TrimRight(FieldData));
+                  PbFiArea2 := FieldData;
+                  TermKeysUpdateSelect2(FieldData);
+                  if FieldValue=0 then begin
+                    FieldData := PbFiArea2;
                   end;
-                  FieldData2 := TrimRight(WordAt(FieldData2, 1)+' '+WordAt(FieldData2, 2)+' '+WordAt(FieldData2, 3)+' '+
-    WordAt(FieldData2, 4)+' '+WordAt(FieldData2, 5)+' '+WordAt(FieldData2, 6));
+                  FieldData := TrimRight(WordAt(FieldData, 1)+' '+WordAt(FieldData, 2)+' '+WordAt(FieldData, 3)+' '+
+    WordAt(FieldData, 4)+' '+WordAt(FieldData, 5)+' '+WordAt(FieldData, 6));
                 end;
                 { Display the text with its screen attribute. }
-                WriteColourAt(16, 1, UserArea33, PadRight(FieldData2, 50));
+                WriteColourAt(16, 1, SetuArea17, PadRight(FieldData, 50));
               end;
             end;
           end;
           2: begin
-            SetDialogsPassword(CnstArea74View[ord(UserArea87)].a);
-            UserArea7 := 0;
+            SetDialogsPassword(CnstArea72View[ord(UserArea69)].a);
+            UserArea6 := 0;
             repeat
-              LastKey := WinPickGetWinPick22(16, 2, UserArea33, char(SetuArea20), 24, CnstArea74View[ord(UserArea87)].a,
+              LastKey := WinPickGetWinPick22(16, 2, SetuArea17, char(SetuArea18), 24, CnstArea72View[ord(UserArea69)].a,
   SetuArea);
-            until (LastKey=27) or DialogsAllocBufferPassword(CnstArea74View[ord(UserArea87)].a, 24, 1);
-            UserArea7 := 1;
-            WriteAt(16, 2, TermKeysGetTermKeys28(CnstArea74View[ord(UserArea87)].a));
+            until (LastKey=27) or DialogsAllocBufferPassword(CnstArea72View[ord(UserArea69)].a, 24, 1);
+            UserArea6 := 1;
+            WriteAt(16, 2, TermKeysGetTermKeys28(CnstArea72View[ord(UserArea69)].a));
           end;
           3: begin
-            SetDialogsPassword(CnstArea75View2[ord(UserArea87)].a);
-            UserArea7 := 0;
+            SetDialogsPassword(CnstArea73View2[ord(UserArea69)].a);
+            UserArea6 := 0;
             repeat
               { Check the keyboard input. }
-              LastKey := GetTermEng3(16, 3, 24, CnstArea75View3[ord(UserArea87)].a);
-            until (LastKey=27) or DialogsAllocBufferPassword(CnstArea75View2[ord(UserArea87)].a, 24, 1);
-            UserArea7 := 1;
-            WriteAt(16, 3, TermKeysGetTermKeys28(CnstArea75View[ord(UserArea87)]));
+              LastKey := GetTermEng3(16, 3, 24, CnstArea73View3[ord(UserArea69)].a);
+            until (LastKey=27) or DialogsAllocBufferPassword(CnstArea73View2[ord(UserArea69)].a, 24, 1);
+            UserArea6 := 1;
+            WriteAt(16, 3, TermKeysGetTermKeys28(CnstArea73View[ord(UserArea69)]));
           end;
           4: begin
-            LastKey := GetTermEng3(16, 4, 50, CnstArea76View2[ord(UserArea87)].a);
+            LastKey := GetTermEng3(16, 4, 50, CnstArea74View2[ord(UserArea69)].a);
           end;
           10: begin
-            LastKey := WinPickGetWinPick22(16, 10, UserArea33, char(SetuArea20), 30, CnstArea77View[ord(UserArea87)].a,
+            LastKey := WinPickGetWinPick22(16, 10, SetuArea17, char(SetuArea18), 30, CnstArea75View[ord(UserArea69)].a,
   SetuArea);
           end;
           11: begin
-            ToggleYesNo(16, 11, UserArea58View[ord(UserArea87)].a);
+            ToggleYesNo(16, 11, UserArea48View[ord(UserArea69)].a);
           end;
           12: begin
-            ToggleYesNo(16, 12, CnstArea78View[ord(UserArea87)].a);
+            ToggleYesNo(16, 12, CnstArea76View[ord(UserArea69)].a);
           end;
           13: begin
-            ToggleYesNo(16, 13, PbSeArea355View[ord(UserArea87)].a);
+            ToggleYesNo(16, 13, PbSeArea355View[ord(UserArea69)].a);
           end;
           14: begin
-            ToggleYesNo(16, 14, CnstArea79View[ord(UserArea87)].a);
+            ToggleYesNo(16, 14, CnstArea77View[ord(UserArea69)].a);
           end;
           15: begin
-            ToggleYesNo(16, 15, CnstArea80View[ord(UserArea87)].a);
+            ToggleYesNo(16, 15, CnstArea78View[ord(UserArea69)].a);
           end;
           16: begin
-            ToggleYesNo(16, 16, CnstArea81View[ord(UserArea87)].a);
+            ToggleYesNo(16, 16, CnstArea79View[ord(UserArea69)].a);
           end;
           17: begin
-            ToggleYesNo(16, 17, PbSeArea356View[ord(UserArea87)].a);
+            ToggleYesNo(16, 17, PbSeArea356View[ord(UserArea69)].a);
           end;
           18: begin
-            ToggleYesNo(16, 18, CnstArea82View[ord(UserArea87)].a);
+            ToggleYesNo(16, 18, CnstArea80View[ord(UserArea69)].a);
           end;
           19: begin
-            ToggleYesNo(16, 19, CnstArea83View[ord(UserArea87)].a);
+            ToggleYesNo(16, 19, CnstArea81View[ord(UserArea69)].a);
           end;
           20: begin
-            ToggleYesNo(16, 20, CnstArea38View[ord(UserArea87)].a);
+            ToggleYesNo(16, 20, CnstArea38View[ord(UserArea69)].a);
           end;
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
-    until SetuArea12=27;
-    SetuArea12 := 0;
+    until UserArea12=27;
+    UserArea12 := 0;
     LastKey := 0;
     CloseWindow;
-    UpdateWindows2;
-    WriteColourAt(15, ord(UserArea87), UserArea33, PadRight(CnstArea32View[ord(UserArea87)].a, 50));
-    if CnstArea32View3[ord(UserArea87)].a<>0 then begin
-      IemsArea11 := UserArea87;
+    WinPickUpdateWinPick18;
+    WriteColourAt(15, ord(UserArea69), SetuArea17, PadRight(CnstArea32View[ord(UserArea69)].a, 50));
+    if CnstArea32View3[ord(UserArea69)].a<>0 then begin
+      IemsArea13 := UserArea69;
     end;
   end;
 
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' Users/IEMSI ');
-  UserArea95 := UserArea31;
-  ProcessWindows(12, 1, 12, 21, ord(UserArea12));
-  WriteAt(12, 0, UserArea8);
-  WriteAt(12, 22, UserArea9);
-  UserArea95 := UserArea32;
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27, ' Users/IEMSI ');
+  UserArea76 := UserArea26;
+  ProcessWindows(12, 1, 12, 21, ord(DialArea4));
+  WriteAt(12, 0, ModeArea2);
+  WriteAt(12, 22, ModeArea3);
+  UserArea76 := UserArea28;
   TermKeysUpdateTermKeys16(2, 14, 'M', 'IEMSI');
   TermKeysUpdateTermKeys16(2, 15, 'I', 'Info time');
   TermKeysUpdateTermKeys16(2, 16, 'L', 'Location');
@@ -1693,23 +720,23 @@ begin
   TermKeysUpdateTermKeys16(2, 18, 'R', 'Prg. Pwd');
   TermKeysUpdateTermKeys16(2, 19, 'B', 'Birthday');
   TermKeysUpdateTermKeys16(2, 20, 'S', 'Security');
-  WriteAt(15, 21, FileArea22+' Active user');
+  WriteAt(15, 21, FileArea29+' Active user');
   for CallArea4 := 1 to 12 do begin
     { Display the text with its screen attribute. }
-    WriteColourAt(2, ord(CallArea4Ch), UserArea32, 'User '+NumberField(CallArea4, 2));
-    WriteColourAt(15, ord(CallArea4Ch), UserArea33, CnstArea32View[CallArea4].a);
+    WriteColourAt(2, ord(CallArea4Ch), UserArea28, 'User '+NumberField(CallArea4, 2));
+    WriteColourAt(15, ord(CallArea4Ch), SetuArea17, CnstArea32View[CallArea4].a);
   end;
-  ColourRect(8, 1, 8, 10, ord(ModeArea39));
-  UserArea95 := UserArea33;
-  WriteAt(15, 14, OnOff(SessArea15));
-  WriteAt(15, 15, LongStr(word(UserArea57)));
+  ColourRect(8, 1, 8, 10, ord(ModeArea37));
+  UserArea76 := SetuArea17;
+  WriteAt(15, 14, OnOff(SessArea18));
+  WriteAt(15, 15, LongStr(word(UserArea47)));
   WriteAt(15, 16, PbSeArea353);
   WriteAt(15, 17, PbSeArea354);
-  WriteAt(15, 18, OnOff(boolean(UserArea27)));
+  WriteAt(15, 18, OnOff(boolean(UserArea22)));
   UserCfgUpdateUserCfg17;
   repeat
     PbFiArea2 := '1234567890'#0#0#0'MILPRBS';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
     for CallArea4 := 1 to 12 do begin
       CnstArea27View[CallArea4] := 'ENTER to change user-profile to modify, SPACE to select active user';
     end;
@@ -1721,55 +748,55 @@ begin
     HelpArea19 := 'Your birthday, will be used in future IEMSI logins';
     HelpArea20 := 'Protect certain parts of Terminate with password';
     for CallArea4 := 1 to 12 do begin
-      if ord(IemsArea11)=CallArea4 then begin
+      if ord(IemsArea13)=CallArea4 then begin
         { Display the text with its screen attribute. }
-        WriteColourAt(13, ord(CallArea4Ch), ModeArea39, FileArea22);
+        WriteColourAt(13, ord(CallArea4Ch), ModeArea37, FileArea29);
       end else begin
-        WriteColourAt(13, ord(CallArea4Ch), UserArea32, ' ');
+        WriteColourAt(13, ord(CallArea4Ch), UserArea28, ' ');
       end;
     end;
     SetuArea9 := 0;
     TextArea := 0;
     ModeArea := 1;
-    ModeArea36 := 32;
+    ModeArea35 := 32;
     SetHelpTopic('USERSSET.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     { Check the keyboard input. }
-    LastKey := PickItem(1, 20, UserArea87, ord(UserArea34), 1, 11, 1);
-    if (LastKey=32) and (UserArea87<=#12) then begin
-      if CnstArea32View3[ord(UserArea87)].a<>0 then begin
-        IemsArea11 := UserArea87;
+    LastKey := PickItem(1, 20, UserArea69, ord(ModeArea38), 1, 11, 1);
+    if (LastKey=32) and (UserArea69<=#12) then begin
+      if CnstArea32View3[ord(UserArea69)].a<>0 then begin
+        IemsArea13 := UserArea69;
       end;
     end else if LastKey=13 then begin
-      case UserArea87 of
+      case UserArea69 of
         #1..#12: begin
-          UserCfgUpdateUser(ord(UserArea87));
+          UserCfgUpdateUser(ord(UserArea69));
         end;
         #14: begin
-          if StarArea11<>0 then begin
+          if StarArea12<>0 then begin
             ShowDialogsConfiguration;
           end else begin
-            UserArea95 := UserArea33;
-            ToggleOnOff(15, 14, SessArea15);
-            SessArea11 := SessArea15;
+            UserArea76 := SetuArea17;
+            ToggleOnOff(15, 14, SessArea18);
+            SessArea12 := SessArea18;
           end;
         end;
         #15: begin
-          SetuArea12 := DrawWinPick3(15, 15, ord(UserArea33), SetuArea20, 3, 100, UserArea57);
+          UserArea12 := DrawWinPick3(15, 15, ord(SetuArea17), SetuArea18, 3, 100, UserArea47);
         end;
         #16: begin
-          SetuArea12 := WinPickGetWinPick22(15, 16, UserArea33, char(SetuArea20), 40, PbSeArea353, SetuArea);
+          UserArea12 := WinPickGetWinPick22(15, 16, SetuArea17, char(SetuArea18), 40, PbSeArea353, SetuArea);
         end;
         #17: begin
-          SetuArea12 := WinPickGetWinPick22(15, 17, UserArea33, char(SetuArea20), 40, PbSeArea354, [32..33, 35, 40..43,
+          UserArea12 := WinPickGetWinPick22(15, 17, SetuArea17, char(SetuArea18), 40, PbSeArea354, [32..33, 35, 40..43,
   45..46, 48..57, 65..90, 97..122]);
         end;
         #18: begin
-          UserArea95 := UserArea33;
-          ToggleOnOff(15, 18, UserArea27);
+          UserArea76 := SetuArea17;
+          ToggleOnOff(15, 18, UserArea22);
         end;
         #19: begin
-          DialogsUpdateDigits(UserArea58, ' Birthday (when were you born) ');
+          DialogsUpdateDigits(UserArea48, ' Birthday (when were you born) ');
           UserCfgUpdateUserCfg17;
         end;
         #20: begin
@@ -1783,424 +810,804 @@ begin
 end;
 
 
-procedure UpdateUserCfg4;
+procedure UserCfgUpdateUserCfg20(var Arg9; var Arg10);
 
-  procedure UserCfgSetConnect(Arg12: byte);
-  var
-    Value3: byte;
+  procedure UserCfgUpdateMenu;
 
   begin
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-28, 9, char(CentreCol+22), char(18), UserArea31, UserArea32, 3, 1, HostArea11, ' Boss setup '+
-  LongStr(word(Arg12))+' ');
-    UserArea95 := UserArea31;
-    ProcessWindows(16, 1, 16, 8, ord(UserArea12));
-    WriteAt(16, 0, UserArea8);
-    WriteAt(16, 9, UserArea9);
-    UserArea95 := UserArea32;
-    TermKeysUpdateTermKeys16(2, 1, 'B', 'Boss comment');
-    TermKeysUpdateTermKeys16(2, 2, 'O', 'Boss phone');
-    TermKeysUpdateTermKeys16(2, 3, 'S', 'Boss device');
-    TermKeysUpdateTermKeys16(2, 4, 'P', 'Boss prefix');
-    TermKeysUpdateTermKeys16(2, 5, 'A', 'Boss password');
-    TermKeysUpdateTermKeys16(2, 6, 'Y', 'Boss synch');
-    TermKeysUpdateTermKeys16(2, 7, 'U', 'Boss autodial');
-    TermKeysUpdateTermKeys16(2, 8, 'D', 'Boss baudrate');
-    UserArea95 := UserArea33;
-    WriteAt(18, 1, CnstArea49View[Arg12]);
-    WriteAt(18, 2, PbSeArea375View[Arg12]);
-    WriteAt(18, 3, DeviDialGetError(ord(CnstArea84View[Arg12].a)));
-    WriteAt(18, 4, CnstArea12View[HostArea39View[Arg12].a].a);
-    WriteAt(18, 5, TermKeysGetTermKeys28(CnstArea85View[Arg12]));
-    WriteAt(18, 6, YesNo(boolean(CnstArea86View[Arg12].a)));
-    WriteAt(18, 7, YesNo(HostArea42View[Arg12].a));
-    WriteAt(18, 8, LongStr(PbSeArea377View[Arg12].a));
-    Value3 := 1;
+    OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27, ' Colors ');
+    UserArea76 := UserArea28;
+    WriteAt(2, 1, 'Choose palette');
+    WriteAt(2, 2, 'Information');
+    WriteAt(2, 3, 'Information Bold');
+    WriteAt(2, 4, 'Information High');
+    WriteAt(2, 5, 'Status line');
+    WriteAt(2, 6, 'Status line high');
+    WriteAt(2, 7, 'Menus');
+    WriteAt(2, 8, 'Menu line');
+    WriteAt(2, 9, 'Menu head');
+    WriteAt(2, 10, 'Menu text');
+    WriteAt(2, 11, 'Menu text high');
+    WriteAt(2, 12, 'Menu text bold');
+    WriteAt(2, 13, 'Edit');
+    WriteAt(2, 14, 'Menu bar');
+    WriteAt(2, 15, 'Phonebook top/bottom');
+    WriteAt(2, 16, 'Phonebook text');
+    WriteAt(2, 17, 'Phone bar');
+    WriteAt(2, 18, 'Help/sysinfo menu');
+    WriteAt(2, 19, 'Help/sysinfo menu high');
+    WriteAt(2, 20, 'Chat remote');
+    WriteAt(2, 21, 'Chat local');
+    WriteAt(31, 2, DgroArea274+RepeatChar(FrameBlanks, 14)+DgroArea275);
+    WriteAt(31, 3, 'Terminating call');
+    WriteAt(31, 4, 'INFORMATION');
+    WriteAt(31, 5, ' Alt-Z for Help        '+DialArea4+' COM1:  2400ú8N1 FDX '+DialArea4);
+    WriteAt(31, 6, 'DSRDTR CD rdsd ctsrtsri'+DialArea4+' COM1:  2400ú8N1 FDX '+DialArea4);
+    WriteAt(31, 7, DgroArea271+RepeatChar(ord(UserArea10), 20)+DgroArea272);
+    WriteAt(31, 8, RepeatChar(ord(UserArea10), 28));
+    WriteAt(31, 9, ' Select color ');
+    WriteAt(31, 10, 'Screen and colors');
+    WriteAt(31, 11, 'Direct writes');
+    WriteAt(31, 12, 'Filenames and paths');
+    WriteAt(31, 13, 'SerWiz Comm');
+    WriteAt(31, 14, 'Screen and colors');
+    WriteAt(31, 15, 'Name');
+    WriteAt(31, 16, 'DAN BBS line 1');
+    WriteAt(31, 17, 'DAN BBS line 1');
+    WriteAt(31, 18, 'Send files...PgUp');
+    WriteAt(31, 19, 'Send files...PgUp');
+    WriteAt(31, 20, 'How are you today');
+    WriteAt(31, 21, 'I am fine, thanks');
+    for CallArea4 := 2 to 21 do begin
+      WriteAt(26, ord(CallArea4Ch), '-=>');
+    end;
     repeat
-      PbFiArea2 := 'BOSPAYUD';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
-      SetHelpTopic('POINTSYS.HLP', '^hBoss setup^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      HelpArea := 'Small comment to describe the system';
-      HelpArea2 := 'The data number for this Boss';
-      HelpArea3 := 'Which device to use when dialing this Boss';
-      HelpArea4 := 'What dial prefix to use when calling this Boss';
-      HelpArea5 := 'The mail session password used when calling this Boss';
-      HelpArea6 := 'Force your DOS system time to synchronise with Boss''s clock';
-      HelpArea7 := 'Include this Boss in the autodial function';
-      HelpArea8 := 'Minimum baudrate to use when logging on to your Boss';
-      { Check the keyboard input. }
-      LastKey := PickItem(1, 8, Value3, ord(UserArea34), 1, 15, 1);
+      ColourRect(31, 2, 46, 2, ord(ProtArea10));
+      ColourRect(31, 3, 46, 3, ord(NodeArea11));
+      ColourRect(31, 4, 41, 4, ord(ScrArea17));
+      ColourRect(31, 5, 76, 6, ord(EngArea50));
+      ColourRect(41, 6, 44, 6, ProtArea11);
+      ColourRect(31, 7, 52, 7, ord(UserArea26));
+      ColourRect(31, 8, 58, 8, ord(ProtArea12));
+      ColourRect(31, 9, 44, 9, ord(UserArea27));
+      ColourRect(31, 10, 47, 10, ord(UserArea28));
+      ColourRect(31, 11, 43, 11, ord(SetuArea17));
+      ColourRect(31, 12, 49, 12, ord(UserArea28));
+      PutCellAttr(31, 12, ModeArea37);
+      ColourRect(31, 13, 43, 13, SetuArea18);
+      ColourRect(31, 14, 47, 14, ord(ModeArea38));
+      ColourRect(31, 15, 44, 15, ord(ProtArea13));
+      ColourRect(31, 16, 44, 16, ord(ProtArea14));
+      ColourRect(31, 17, 44, 17, ProtArea15);
+      ColourRect(31, 18, 47, 19, ord(ProtArea16));
+      ColourRect(44, 19, 47, 19, ord(ProtArea17));
+      ColourRect(31, 20, 48, 20, ord(ProtArea18));
+      ColourRect(31, 21, 48, 21, ord(ProtArea19));
+      SetHelpTopic('SCRCOLOR.HLP', '^hColors^n');                     { Select help for this screen. }
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      FormatHelpListFiles(2);
+      LastKey := PickItem(1, 21, UserArea64, ord(ModeArea38), 1, 24, 1);
       if LastKey=13 then begin
-        case Value3 of
+        byte(Arg10) := 0;
+        word(Arg9) := 27;
+        case UserArea64 of
           1: begin
-            SetuArea12 := GetTermEng3(18, 1, 16, CnstArea49View2[Arg12].a);
+            WinPickUpdateWinPick17;
+            { Save the screen for the dialogue. }
+            OpenWindow(CentreCol-37, 2, char(CentreCol-7), char(17), UserArea26, UserArea28, 3, 0, UserArea27,
+  ' Choose color palette ');
+            for FileArea19 := chr(1) to chr(6) do begin
+              WriteColourAt(2, ord(FileArea19), UserArea28, 'Color '+LongStr(word(ord(FileArea19))));
+              PutCellAttr(8, ord(FileArea19), ModeArea37);
+              CnstArea3View[ord(FileArea19)] := char(ord(FileArea19)+48);
+            end;
+            UserArea76 := UserArea28;
+            WriteAt(2, 7, 'LCD/composite/black & white');
+            WriteAt(2, 8, 'Monochrome');
+            WriteAt(2, 9, 'Flashy');
+            WriteAt(2, 10, 'Purple');
+            ColourRect(2, 7, 2, 10, ord(ModeArea37));
+            ModeArea27 := 76;
+            UserArea13 := 77;
+            ModeArea28 := 70;
+            ModeArea29 := 80;
+            for CallArea4 := 1 to 3 do begin
+              { Display the text with its screen attribute. }
+              WriteColourAt(2, CallArea4+10, UserArea28, 'Intense '+LongStr(CallArea4));
+              PutCellAttr(CallArea4+1, CallArea4+10, ModeArea37);
+            end;
+            UserArea14 := 73;
+            UserArea15 := 78;
+            ModeArea30 := 84;
+            WriteColourAt(2, 14, UserArea28, 'Blind palette');
+            PutCellAttr(2, 14, ModeArea37);
+            ModeArea31 := 66;
+            SetHelpTopic('SCRCOLOR.HLP', '^hPalette^n');
+            ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+            FormatHelpListFiles(3);
+            { Check the keyboard input. }
+            LastKey := PickItem(1, 14, UserArea65, ord(ModeArea38), 1, 0, 1);
+            if LastKey=13 then begin
+              if (StarArea12=1) and (UserArea65 in [2..6, 9..13]) then begin
+                ShowDialogsConfiguration;
+              end else begin
+                ProtoMsgUpdateProtoMsg28(UserArea65);
+              end;
+            end;
+            WindowsCallDos6(UserArea42);
+            CloseWindow;
+            WinPickUpdateWinPick18;
+            if LastKey=27 then begin                                  { Check the keyboard input. }
+              LastKey := 0;
+            end else begin
+              LastKey := 27;
+            end;
+            FormatHelpListFiles(2);
           end;
           2: begin
-            SetuArea12 := GetTermEng3(18, 2, 25, PbSeArea375View2[Arg12].a);
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea10);
           end;
           3: begin
-            ShowDialogsDevice(50, CnstArea84View[Arg12].a);
-            WriteAt(18, 3, DeviDialGetError(ord(CnstArea84View[Arg12].a)));
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), NodeArea11);
           end;
           4: begin
-            ModemEdUpdateDial3(HostArea39View[Arg12].a);
-            WriteAt(18, 4, PadRight(CnstArea12View[HostArea39View[Arg12].a].a, 30));
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ScrArea17);
           end;
           5: begin
-            UserArea7 := 0;
-            repeat
-              SetuArea12 := GetTermEng3(18, 5, 8, CnstArea85View2[Arg12].a);
-            until (SetuArea12=27) or DialogsAllocBufferPassword(CnstArea85View3[Arg12], 8, 1);
-            UserArea7 := 1;
-            WriteAt(18, 5, TermKeysGetTermKeys28(CnstArea85View[Arg12]));
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), EngArea50);
           end;
           6: begin
-            ToggleYesNo(18, 6, CnstArea86View[Arg12].a);
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea11);
           end;
           7: begin
-            ToggleYesNo(18, 7, HostArea42View[Arg12].a);
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), UserArea26);
           end;
           8: begin
-            UpdateCallStat(20, PbSeArea377View[Arg12].a);
-            WriteAt(18, 8, LongStr(PbSeArea377View[Arg12].a)+'     ');
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea12);
+          end;
+          9: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), UserArea27);
+          end;
+          10: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), UserArea28);
+          end;
+          11: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), SetuArea17);
+          end;
+          12: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ModeArea37);
+          end;
+          13: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), SetuArea18);
+          end;
+          14: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ModeArea38);
+          end;
+          15: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea13);
+          end;
+          16: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea14);
+          end;
+          17: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea15);
+          end;
+          18: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea16);
+          end;
+          19: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea17);
+          end;
+          20: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea18);
+          end;
+          21: begin
+            UserArea12 := WinPickGetWinPick24(CentreCol+15, 4, ord(UserArea26), UserArea28, ord(UserArea27), ProtArea19);
           end;
         end;
-        LastKey := 0;                                                 { Check the keyboard input. }
-      end;
-    until LastKey=27;
-    LastKey := 0;
-    CloseWindow;
-  end;
-
-
-  procedure UpdateUserCfg17;
-
-    function GetUserCfg5(Arg13: byte): TStr20;
-
-    begin
-      if Arg13<>0 then begin
-        GetUserCfg5 := 'Dial every Boss   ';
-      end else begin
-        GetUserCfg5 := 'Dial until connect';
-      end;
-    end;
-
-
-  begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-30, 6, char(CentreCol+20), char(16), UserArea31, UserArea32, 3, 1, HostArea11, ' Choose Boss ');
-    UserArea95 := UserArea31;
-    ProcessWindows(9, 1, 9, 9, ord(UserArea12));
-    WriteAt(9, 0, UserArea8);
-    WriteAt(9, 10, UserArea9);
-    for CallArea4 := 1 to 8 do begin
-      TermKeysUpdateTermKeys16(2, ord(CallArea4Ch), chr(CallArea4+48), 'Boss '+LongStr(CallArea4));
-      WriteColourAt(11, ord(CallArea4Ch), UserArea33, CnstArea49View[CallArea4]);
-    end;
-    TermKeysUpdateTermKeys16(2, 9, 'D', 'Dial');
-    { Display the text with its screen attribute. }
-    WriteColourAt(11, 9, UserArea33, GetUserCfg5(ord(UserArea59)));
-    ProtArea3 := 1;
-    repeat
-      PbFiArea2 := '12345678D';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-      SetHelpTopic('POINTSYS.HLP', '^hBoss setup^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      HelpArea := 'Primary Boss';
-      for CallArea4 := 2 to 8 do begin
-        CnstArea27View[CallArea4] := 'Alternate Boss setup';
-      end;
-      HelpArea9 := 'Default dial type when using command line';
-      { Check the keyboard input. }
-      LastKey := PickItem(1, 9, ProtArea3, ord(UserArea34), 1, 8, 1);
-      if LastKey=13 then begin
-        if ProtArea3=9 then begin
-          UserArea59 := not UserArea59;
-          WriteColourAt(11, 9, UserArea33, GetUserCfg5(ord(UserArea59)));
-        end else begin
-          UserCfgSetConnect(ProtArea3);
-          WriteColourAt(11, ProtArea3, UserArea33, PadRight(CnstArea49View[ProtArea3], 16));
-        end;
-        LastKey := 0;
       end;
     until LastKey=27;                                                 { Check the keyboard input. }
     CloseWindow;
-    UpdateWindows2;
+    EngArea37 := '^'+LongStr(word(ProtArea11));
+    EngArea38 := '^'+LongStr(word(ord(EngArea50)));
+    DgroArea263 := UserArea28;
+    DgroArea264 := SetuArea17;
+    DgroArea265 := ModeArea37;
+    DgroArea266 := UserArea26;
+    DgroArea267 := UserArea27;
+    DgroArea268 := ModeArea38;
   end;
 
 
-  function GetUserCfg6(Arg12: byte): TStr20;
+  procedure UserCfgUpdateUserCfg19;
+  var
+    Temp8: TByteArray116;
+    Value3: byte;
+    Value4: byte;
+    Value5: byte;
+    Value6: byte;
+    Value7: byte;
+    Temp9: TItems absolute Value6;
+    Temp10: TItems absolute Value5;
+    Temp11: TItems absolute Value4;
+
+    function UserCfgWriteClose: boolean;
+
+    begin
+      UserCfgWriteClose := false;
+      FindFirst(SetuArea94+'SCANMODE.EXE', 32, PbSeArea408);          { Start the directory search. }
+      if DosStatus<>0 then begin
+        TermKeysUpdateTermKeys19('Need '+SetuArea94+'SCANMODE.EXE', 1);
+      end else begin
+        assign(PbFiArea18, 'RUNSCAN.BAT');
+        rewrite(PbFiArea18);
+        writeln(PbFiArea18, 'SET MODEINFO='+StarArea19);
+        writeln(PbFiArea18, SetuArea94+'SCANMODE');
+        writeln(PbFiArea18, 'SET MODEINFO=');
+        close(PbFiArea18);
+        if ioresult<>0 then begin                                     { Check the file operation. }
+          TermKeysUpdateTransfer(3);
+        end else begin
+          UserCfgWriteClose := RunExternalProgram('', GetEnv('COMSPEC')+'/E:1024 /C RUNSCAN.BAT', 1, 1, 1);
+        end;
+        erase(PbFiArea18View);
+        NodeArea8 := ioresult;
+      end;
+    end;
+
+
+    procedure UserCfgSetStart(Arg13: TStr40; Arg14: byte; Arg15: byte; Arg16: byte);
+    var
+      Temp12: TByteArray1;
+      Value8: byte absolute Temp12;
+
+    begin
+      { Save the screen for the dialogue. }
+      OpenWindow(52, 2, char(70), char(Value7+3), UserArea26, UserArea28, 3, 1, UserArea27, Arg13);
+      for CallArea4 := 1 to Value7 do begin
+        WriteAt(2, ord(CallArea4Ch), 'Mode '+VideHelpGetVideHelp3(Temp9[CallArea4].a)+' '+NumberField(word(
+  Temp10[CallArea4].a), 4)+
+    'x'+LongStr(word(Temp11[CallArea4].a)));
+      end;
+      Value8 := 1;
+      LastKey := PickItem(1, Value7, Value8, ord(ModeArea38), 1, 0, 0);
+      if LastKey=13 then begin
+        if Arg16<>0 then begin
+          CnstArea37View[Arg14] := 'VGA '+NumberField(word(Temp10[Value8].a), 4)+'x'+LongStr(word(Temp11[Value8].a));
+        end;
+        CnstArea29View[Arg15] := Temp9[Value8].a;
+        CnstArea29View[Arg15+1] := 0;
+        CnstArea29View[Arg15+1+1] := 0;
+        CnstArea29View[Arg15+3] := 0;
+      end;
+      CloseWindow;
+    end;
+
+
+  begin
+    TermKeysUpdateTermKeys20('SCANMODE accesses your hardware directly, reboot if needed', 50, 1);
+    if (TaskArea>0) and not ConfirmChoice('DANGER, running under multitasker, try anyway ?', 0, 0) then begin
+      exit;
+    end;
+    FindFirst('MODEINFO.DAT', 32, PbSeArea408);                       { Start the directory search. }
+    if (DosStatus<>0) or (NodeArea16<=1) then begin
+      UserCfgWriteClose;
+    end else if ConfirmChoice('MODEINFO.DAT already found, run SCANMODE again ?', 0, 0) then begin
+      UserCfgWriteClose;
+    end;
+    FindFirst('MODEINFO.DAT', 32, PbSeArea408);
+    if (DosStatus<>0) or (NodeArea16<=1) then begin
+      TermKeysUpdateTermKeys19('No MODEINFO.DAT file', 1);
+    end else begin
+      assign(ImpoArea12, 'MODEINFO.DAT');                             { Associate the file with its DOS name. }
+      reset(ImpoArea12, 1);
+      seek(ImpoArea12, 1);
+      Value7 := 1;
+      fillchar(Value6, 120, 0);
+      Value6 := 3;
+      Value5 := 80;
+      Value4 := 25;
+      while not eof(ImpoArea12) and (Value7<20) do begin
+        inc(Value7);
+        blockread(ImpoArea12, Temp9[Value7].a, 6);                    { Read the next block. }
+      end;
+      close(ImpoArea12);
+      UserCfgSetStart(' Start ', 1, 1, 1);
+      UserCfgSetStart(' Other ', 2, 5, 1);
+      UserCfgSetStart(' Exit ', 3, 9, 1);
+      UserCfgSetStart(' 132x25 ', 3, 13, 0);
+      for UserArea12 := 0 to 3 do begin
+        WriteColourAt(23, UserArea12+12, SetuArea17, PadRight(CnstArea37View[UserArea12+1], 20));
+        for CallArea4 := 1 to 4 do begin
+          if CnstArea29View[UserArea12*4+CallArea4]<>0 then begin
+            WriteAt(CallArea4*5+52, UserArea12+12, VideHelpGetVideHelp2(CnstArea29View[UserArea12*4+CallArea4]));
+          end;
+        end;
+      end;
+    end;
+  end;
+
+
+  function UserCfgGetUserCfg(Arg12: byte): TStr4;
 
   begin
     case Arg12 of
       0: begin
-        GetUserCfg6 := 'Auto           ';
+        UserCfgGetUserCfg := 'Off ';
       end;
       1: begin
-        GetUserCfg6 := 'Only EMSI      ';
+        UserCfgGetUserCfg := 'Fast';
+      end;
+    else
+      UserCfgGetUserCfg := 'Slow';
+    end;
+  end;
+
+
+  function UserCfgGetUserCfg2(Arg12: byte): TStr6;
+
+  begin
+    case Arg12 of
+      0: begin
+        UserCfgGetUserCfg2 := 'Auto  ';
+      end;
+      1: begin
+        UserCfgGetUserCfg2 := '25    ';
       end;
       2: begin
-        GetUserCfg6 := 'Only Yoohoo/2U2';
+        UserCfgGetUserCfg2 := '30    ';
+      end;
+      3: begin
+        UserCfgGetUserCfg2 := '43/50 ';
+      end;
+      4: begin
+        UserCfgGetUserCfg2 := 'Custom';
       end;
     end;
   end;
 
 
-  procedure UpdateUserCfg18;
+  function UserCfgGetScreen(Arg12: byte): TStr10;
 
   begin
-    HelpArea := 'Name of your system to be presented on the sysops screen';
-    HelpArea2 := 'Define address and usernames to use in mail transfers';
-    HelpArea3 := 'Configure up to 8 Boss''s systems to call';
-    HelpArea4 := 'Nodelist setup, a nodelist is a list of email-address''s, names and phone-numbers';
-    HelpArea5 := 'Strip country-prefix In nodelist, add your access code and local prefix';
-    HelpArea6 := 'Use nodelist flags to determine device and dial prefix';
-    HelpArea7 := 'How many times to try calling. 0 will keep on dialing until connection';
-    HelpArea8 := 'Force YooHoo/2U2 or EMSI. Auto will allow use of both standards';
-    HelpArea9 := 'ZedZap is zmodem with 8192 blocks; only for good connections';
-    HelpArea10 := 'Ask which device to use before dialing from outbound, nodelist or manually';
-    HelpArea11 := 'Tell Boss system to receive files on hold or keep them for later';
-    HelpArea12 := 'If this is YES then the Zone must match, if NO zone is ignored when comparing';
-    HelpArea13 := 'Send all your email address or only the main address';
-    HelpArea14 := 'Look for FILES.BBS when sending files and append description file';
-    HelpArea15 := 'Where files received will be stored';
-    HelpArea16 := 'Directory where all outgoing mail packages files is saved';
-    HelpArea17 := 'Scan this list and use password when calling a system other than your Boss';
-    HelpArea18 := 'Command to start up a mail editor inside the point system';
-    HelpArea19 := 'Command to import new mail to point system';
-    HelpArea20 := 'Command to export mail from point system';
-    HelpArea21 := 'When you get incoming mail/files this program will be started, Swap out = !M';
+    case Arg12 of
+      0: begin
+        UserCfgGetScreen := 'Yes       ';
+      end;
+      1: begin
+        UserCfgGetScreen := 'Only menus';
+      end;
+      2: begin
+        UserCfgGetScreen := 'No        ';
+      end;
+    end;
   end;
 
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11, ' Point system ');
-  UserArea95 := UserArea31;
-  ProcessWindows(17, 1, 17, 21, ord(UserArea12));
-  WriteAt(17, 0, UserArea8);
-  WriteAt(17, 22, UserArea9);
-  UserArea95 := UserArea32;
-  TermKeysUpdateTermKeys16(2, 1, 'Y', 'System name');
-  TermKeysUpdateTermKeys16(2, 2, 'M', 'Main address');
-  TermKeysUpdateTermKeys16(2, 3, 'B', 'Boss setup');
-  TermKeysUpdateTermKeys16(2, 4, 'N', 'Nodelists');
-  TermKeysUpdateTermKeys16(2, 5, 'E', 'Phone convert');
-  TermKeysUpdateTermKeys16(2, 6, 'V', 'Device control');
-  TermKeysUpdateTermKeys16(2, 7, 'R', 'Redial tries');
-  TermKeysUpdateTermKeys16(2, 8, 'H', 'Handshake');
-  TermKeysUpdateTermKeys16(2, 9, 'A', 'Allow ZedZap');
-  TermKeysUpdateTermKeys16(2, 10, 'S', 'Ask device');
-  TermKeysUpdateTermKeys16(2, 11, 'I', 'Pick up mail');
-  TermKeysUpdateTermKeys16(2, 12, 'Z', 'Zone match');
-  TermKeysUpdateTermKeys16(2, 13, 'K', 'Send AKA''s');
-  TermKeysUpdateTermKeys16(2, 14, 'D', 'Descriptions');
-  TermKeysUpdateTermKeys16(2, 15, 'U', 'Inbound');
-  TermKeysUpdateTermKeys16(2, 16, 'O', 'Outbound');
-  TermKeysUpdateTermKeys16(2, 17, 'W', 'Password file');
-  TermKeysUpdateTermKeys16(2, 18, 'L', 'Mail editor');
-  TermKeysUpdateTermKeys16(2, 19, 'T', 'Import');
-  TermKeysUpdateTermKeys16(2, 20, 'X', 'Export');
-  TermKeysUpdateTermKeys16(2, 21, 'F', 'After mail');
-  UserArea95 := UserArea33;
-  WriteAt(19, 1, UserArea64);
-  WriteAt(19, 2, TermKeysGetTermKeys9(CnstArea19View[FidoArea22].a));
-  WriteAt(19, 7, LongStr(word(FidoArea24)));
-  WriteAt(19, 8, GetUserCfg6(UserArea72));
-  WriteAt(19, 9, YesNo(boolean(UserArea61)));
-  WriteAt(19, 10, YesNo(boolean(UserArea62)));
-  WriteAt(19, 11, YesNo(boolean(UserArea70)));
-  WriteAt(19, 12, YesNo(boolean(UserArea60)));
-  WriteAt(19, 13, YesNo(boolean(UserArea71)));
-  WriteAt(19, 14, YesNo(UserArea65));
-  WriteAt(19, 15, UserArea63);
-  WriteAt(19, 16, NodeArea10);
-  WriteAt(19, 17, FidoArea23);
-  WriteAt(19, 18, UserArea66);
-  WriteAt(19, 19, UserArea67);
-  WriteAt(19, 20, UserArea68);
-  WriteAt(19, 21, UserArea69);
+  OpenWindow(CentreCol-39, 1, char(CentreCol+39), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Screen and colors ');
+  UserArea76 := UserArea26;
+  ProcessWindows(21, 1, 21, 20, ord(DialArea4));
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 21, ModeArea3);
+  UserArea76 := UserArea28;
+  TermKeysUpdateTermKeys16(2, 1, 'C', 'Colors');
+  TermKeysUpdateTermKeys16(2, 2, 'A', 'Auto palette');
+  WriteAt(23, 2, 'Color      Mono');
+  TermKeysUpdateTermKeys16(2, 3, 'W', 'Windows sound');
+  TermKeysUpdateTermKeys16(2, 4, 'E', 'Exploding windows');
+  TermKeysUpdateTermKeys16(2, 5, 'D', 'Direct writes');
+  TermKeysUpdateTermKeys16(2, 6, 'S', 'Snow checking');
+  TermKeysUpdateTermKeys16(2, 7, 'K', 'Screen blanker');
+  WriteAt(30, 7, 'External blanker');
+  TermKeysUpdateTermKeys16(2, 8, 'H', 'Show snakes');
+  TermKeysUpdateTermKeys16(2, 9, 'G', 'VGA Fadeout');
+  TermKeysUpdateTermKeys16(2, 10, 'L', 'Use SND files');
+  TermKeysUpdateTermKeys16(2, 11, 'R', 'Screen size');
+  WriteAt(58, 11, 'Ax   Bx   Cx   Dx');
+  TermKeysUpdateTermKeys16(2, 12, 'M', UserArea11+UserArea10+'Start  mode');
+  TermKeysUpdateTermKeys16(2, 13, 'O', UserArea11+UserArea10+'Other  mode');
+  TermKeysUpdateTermKeys16(2, 14, 'T', UserArea11+UserArea10+'Exit   mode');
+  TermKeysUpdateTermKeys16(2, 15, 'X', DgroArea273+UserArea10+'132x25 mode');
+  TermKeysUpdateTermKeys16(2, 16, 'B', 'Big phonebook');
+  TermKeysUpdateTermKeys16(2, 17, 'F', 'Force CP-850');
+  TermKeysUpdateTermKeys16(2, 18, 'I', 'Find textmodes');
+  TermKeysUpdateTermKeys16(2, 19, 'U', 'Use intensity');
+  TermKeysUpdateTermKeys16(2, 20, 'Y', 'Only low ASCII');
+  for CallArea4 := 0 to 3 do begin
+    WriteAt(23, CallArea4+12, '                       Registers:');
+  end;
+  UserArea76 := SetuArea17;
+  WriteAt(30, 2, LongStr(word(UserArea30)));
+  WriteAt(40, 2, LongStr(word(UserArea29)));
+  WriteAt(23, 3, OnOff(UserArea31));
+  WriteAt(23, 4, UserCfgGetUserCfg(UserArea32));
+  WriteAt(23, 5, UserCfgGetScreen(UserArea33));
+  WriteAt(23, 6, OnOff(UserArea34));
+  WriteAt(23, 7, LongStr(EngArea51));
+  WriteAt(50, 7, UserArea36);
+  WriteAt(23, 8, OnOff(boolean(UserArea35)));
+  WriteAt(23, 9, OnOff(boolean(UserArea37)));
+  WriteAt(23, 10, OnOff(boolean(UserArea38)));
+  WriteAt(23, 11, UserCfgGetUserCfg2(UserArea39));
+  for UserArea12 := 0 to 3 do begin
+    WriteAt(23, UserArea12+12, CnstArea37View[UserArea12+1]);
+    for CallArea4 := 1 to 4 do begin
+      if CnstArea29View[UserArea12*4+CallArea4]<>0 then begin
+        WriteAt(CallArea4*5+52, UserArea12+12, VideHelpGetVideHelp2(CnstArea29View[UserArea12*4+CallArea4]));
+      end;
+    end;
+  end;
+  WriteAt(23, 16, OnOff(boolean(UserArea40)));
+  WriteAt(23, 17, OnOff(boolean(UserArea41)));
+  WriteAt(23, 19, OnOff(boolean(UserArea42)));
+  WriteAt(23, 20, OnOff(boolean(UserArea43)));
   repeat
-    PbFiArea2 := 'YMBNEVRHASIZKDUOWLTXF';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
-    SetHelpTopic('POINTSYS.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    UpdateUserCfg18;
-    LastKey := PickItem(1, 21, UserArea89, ord(UserArea34), 1, 16, 1);
+    PbFiArea2 := 'CAWEDSKHGLRMOTXBFIUY';
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    SetHelpTopic('SCRCOLOR.HLP', '');
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    FormatHelpListFiles(1);
+    LastKey := PickItem(1, 20, UserArea63, ord(ModeArea38), 1, 20, 1);
     if LastKey=13 then begin
-      case UserArea89 of
+      case UserArea63 of
         1: begin
-          if SetuArea10<>187 then begin
-            ShowDialogsConfiguration;
-          end else begin
-            SetuArea12 := WinPickGetWinPick22(19, 1, UserArea33, char(SetuArea20), 30, UserArea64, SetuArea);
-          end;
+          UserCfgUpdateMenu;
         end;
         2: begin
-          ModemEdUpdateAddress(FidoArea22, 0);
-          WriteAt(19, 2, PadRight(TermKeysGetTermKeys9(CnstArea19View[FidoArea22].a), 20));
-          UpdateUserCfg18;
+          if StarArea12=1 then begin
+            ShowDialogsConfiguration;
+          end else begin
+            WinPArea12 := false;
+            UserArea12 := DrawWinPick3(30, 2, ord(SetuArea17), SetuArea18, 2, 14, UserArea30);
+            if UserArea12=13 then begin
+              UserArea12 := DrawWinPick3(40, 2, ord(SetuArea17), SetuArea18, 2, 14, UserArea29);
+            end;
+            WinPArea12 := true;
+          end;
         end;
         3: begin
-          UpdateUserCfg17;
+          if StarArea12<>0 then begin
+            ShowDialogsConfiguration;
+          end else begin
+            ToggleOnOff(23, 3, UserArea31);
+            EngArea4 := UserArea31;
+          end;
         end;
         4: begin
-          ModemEdUpdateSetup2;
+          if StarArea12<>0 then begin
+            ShowDialogsConfiguration;
+          end else begin
+            inc(UserArea32);
+            if UserArea32>2 then begin
+              UserArea32 := 0;
+            end;
+            { Display the text with its screen attribute. }
+            WriteColourAt(23, 4, SetuArea17, UserCfgGetUserCfg(UserArea32));
+            DialArea3 := UserArea32<>0;
+            if UserArea32=2 then begin
+              UserArea7 := 4;
+            end else begin
+              UserArea7 := 1;
+            end;
+          end;
         end;
         5: begin
-          UpdateWindows;
-          { Save the screen for the dialogue. }
-          OpenWindow(7, 6, char(74), char(19), UserArea31, UserArea32, 1, 2, HostArea11, ' Phone convert ');
-          SetuArea12 := 0;
-          WriteColourAt(5, 1, UserArea32, 'Strip        Access code/PIN           Add before');
-          for CallArea4 := 1 to 10 do begin
-            WriteColourAt(2, CallArea4+1, ModeArea39, NumberField(CallArea4, 2));
-            WriteColourAt(5, CallArea4+1, UserArea33, CnstArea87View[CallArea4]);
-            WriteAt(18, CallArea4+1, CnstArea88View[CallArea4]);
-            WriteAt(44, CallArea4+1, FidoArea23View[CallArea4]);
+          inc(UserArea33);
+          if UserArea33>2 then begin
+            UserArea33 := 0;
           end;
-          PutCellAttr(2, 11, UserArea32);
-          WriteColourAt(3, 12, ModeArea39, '*');                      { Display the text with its screen attribute. }
-          WriteColourAt(18, 12, UserArea33, PbSeArea387);
-          repeat
-            PbFiArea2 := '1234567890*';
-            move(UserArea16, UserArea18, ord(PbFiArea2Ch));
-            SetHelpTopic('POINTSYS.HLP', '^hPhone convert^n');
-            UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-            for CallArea4 := 1 to 10 do begin
-              CnstArea27View[CallArea4] := 'Strip first this if first in number, then add a string';
-            end;
-            HelpArea11 := 'Which access code to use on international calls';
-            { Check the keyboard input. }
-            LastKey := PickItem(2, 11, UserArea90, ord(UserArea34), 2, 3, 1);
-            if LastKey=13 then begin
-              if UserArea90=11 then begin
-                SetuArea12 := GetTermEng3(18, 12, 25, PbSeArea387);
-              end else begin
-                SetuArea12 := GetTermEng3(5, UserArea90+1, 12, CnstArea87View2[UserArea90].a);
-                if SetuArea12=13 then begin
-                  SetuArea12 := GetTermEng3(18, UserArea90+1, 25, CnstArea88View2[UserArea90].a);
-                end;
-                if SetuArea12=13 then begin
-                  SetuArea12 := GetTermEng3(44, UserArea90+1, 12, FidoArea23View2[UserArea90].a);
-                end;
-              end;
-              LastKey := 0;                                           { Check the keyboard input. }
-            end;
-          until LastKey=27;
-          CloseWindow;
-          UpdateWindows2;
-          LastKey := 0;
-          UpdateUserCfg18;
+          WriteAt(23, 5, UserCfgGetScreen(UserArea33));
+          StartupUpdateStartup7;
         end;
         6: begin
-          UpdateWindows;
-          { Save the screen for the dialogue. }
-          OpenWindow(1, 3, char(80), char(21), UserArea31, UserArea32, 1, 0, HostArea11, ' Device control ');
-          SetuArea12 := 0;
-          WriteColourAt(2, 1, UserArea32, 'Flag    Device                Dial prefix');
-          UserArea95 := UserArea33;
-          for CallArea4 := 1 to 16 do begin
-            WriteAt(2, CallArea4+1, CnstArea56View[CallArea4].a);
-            WriteAt(10, CallArea4+1, DeviDialGetError(ord(CnstArea53View[CallArea4].a)));
-            WriteAt(32, CallArea4+1, StrUtilGetStrUtil50(PadRight(CnstArea13View[CnstArea50View[CallArea4].a], 17)+'('+
-  TermKeysGetTermKeys29(
-    CnstArea12View[CnstArea50View[CallArea4].a].a)+')', 46));
+          FidoArea18 := true;
+          if not UserArea34 and (TaskArea=2) then begin
+            FidoArea18 := ConfirmChoice('Not advised under OS/2, use anyway', 0, 0);
           end;
-          repeat
-            for CallArea4 := 1 to 15 do begin
-              CnstArea27View[CallArea4] := 'Select device and dial prefix for nodelist flag';
-            end;
-            HelpArea16 := 'Device and dial prefix to use if no match is found';
-            SetHelpTopic('POINTSYS.HLP', '^hDevice control^n');       { Select help for this screen. }
-            UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-            LastKey := PickItem(2, 16, UserArea91, ord(UserArea34), 2, 7, 1);
-            if LastKey=13 then begin
-              if UserArea91<>16 then begin
-                LastKey := GetTermEng3(2, UserArea91+1, 5, CnstArea56View[UserArea91].a);
-              end;
-              if LastKey=13 then begin
-                ShowDialogsDevice(50, CnstArea53View[UserArea91].a);
-                WriteAt(10, UserArea91+1, PadRight(DeviDialGetError(ord(CnstArea53View[UserArea91].a)), 20));
-              end;
-              if LastKey<>27 then begin                               { Check the keyboard input. }
-                ModemEdUpdateDial3(CnstArea50View[UserArea91].a);
-                WriteAt(32, UserArea91+1, PadRight(StrUtilGetStrUtil50(PadRight(
-  CnstArea13View[CnstArea50View[UserArea91].a], 17)+'('+
-    TermKeysGetTermKeys29(CnstArea12View[CnstArea50View[UserArea91].a].a)+')', 46), 46));
-              end;
-              LastKey := 0;
-            end;
-          until LastKey=27;
-          CloseWindow;
-          UpdateWindows2;
-          LastKey := 0;                                               { Check the keyboard input. }
-          UpdateUserCfg18;
+          if FidoArea18 then begin
+            ToggleOnOff(23, 6, UserArea34);
+          end;
+          OpCrArea13 := UserArea34;
         end;
         7: begin
-          SetuArea12 := DrawWinPick3(19, 7, ord(UserArea33), SetuArea20, 3, 255, FidoArea24);
+          UserArea12 := DrawWinPick4(23, 7, ord(SetuArea17), SetuArea18, 5, 65535, EngArea51);
+          if UserArea12<>27 then begin
+            GetTermEng3(50, 7, 25, UserArea36);
+          end;
         end;
         8: begin
-          inc(UserArea72);
-          if UserArea72>2 then begin
-            UserArea72 := 0;
-          end;
-          WriteAt(19, 8, GetUserCfg6(UserArea72));
+          ToggleOnOff(23, 8, UserArea35);
         end;
         9: begin
-          ToggleYesNo(19, 9, UserArea61);
+          ToggleOnOff(23, 9, UserArea37);
         end;
         10: begin
-          ToggleYesNo(19, 10, UserArea62);
+          ToggleOnOff(23, 10, UserArea38);
         end;
         11: begin
-          ToggleYesNo(19, 11, UserArea70);
+          inc(UserArea39);
+          if UserArea39>4 then begin
+            UserArea39 := 0;
+          end;
+          WriteAt(23, 11, UserCfgGetUserCfg2(UserArea39));
         end;
-        12: begin
-          ToggleYesNo(19, 12, UserArea60);
-        end;
-        13: begin
-          ToggleYesNo(19, 13, UserArea71);
-        end;
-        14: begin
-          ToggleYesNo(19, 14, UserArea65);
-        end;
-        15: begin
-          repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(19, 15, UserArea33, char(SetuArea20), 45, UserArea63, SetuArea-SetuArea2);
-            UserArea6 := 0;
-            UserArea63 := ApmiApmoGetApmiApmo9(TrimChars(UserArea63, [32]));
-            WriteAt(19, 15, PadRight(UserArea63, 47));
-          until TermScrFindDirectory(UserArea63);
+        12..15: begin
+          GetTermEng3(23, UserArea63, 20, CnstArea37View[UserArea63-11]);
+          if LastKey=13 then begin                                    { Check the keyboard input. }
+            SetuArea8 := 1;
+            WinPArea12 := false;
+            LastKey := 13;
+            for CallArea4 := 1 to 4 do begin
+              if LastKey=13 then begin
+                PbFiArea := word((UserArea63-12)*4)+CallArea4;
+                PbFiArea2 := VideHelpGetVideHelp2(CnstArea29View[PbFiArea]);
+                LastKey := WinPickGetWinPick22(CallArea4*5+52, UserArea63, SetuArea17, char(SetuArea18), 4, PbFiArea2,
+  FileArea9);
+                CnstArea29View[PbFiArea] := UppercaseVideHelp(PbFiArea2);
+                if CnstArea29View[PbFiArea]=0 then begin
+                  WriteAt(CallArea4*5+52, UserArea63, '    ');
+                end else begin
+                  WriteAt(CallArea4*5+52, UserArea63, VideHelpGetVideHelp2(CnstArea29View[PbFiArea]));
+                end;
+              end;
+            end;
+            SetuArea8 := 0;
+            WinPArea12 := true;
+          end;
+          LastKey := 0;                                               { Check the keyboard input. }
         end;
         16: begin
-          repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(19, 16, UserArea33, char(SetuArea20), 45, NodeArea10, SetuArea-SetuArea2);
-            UserArea6 := 0;
-            NodeArea10 := ApmiApmoGetApmiApmo9(TrimChars(NodeArea10, [32]));
-            WriteAt(19, 16, PadRight(NodeArea10, 47));
-          until TermScrFindDirectory(NodeArea10);
+          ToggleOnOff(23, 16, UserArea40);
         end;
         17: begin
-          UserArea6 := 1;
-          SetuArea12 := GetTermEng3(19, 17, 12, FidoArea23);
-          UserArea6 := 0;
+          ToggleOnOff(23, 17, UserArea41);
+          if UserArea41<>0 then begin
+            WindowsUpdateWindows47(850);
+          end else begin
+            WindowsUpdateWindows47(865);
+          end;
         end;
         18: begin
-          SetuArea12 := GetTermEng3(19, 18, 46, UserArea66);
+          UserCfgUpdateUserCfg19;
         end;
         19: begin
-          SetuArea12 := GetTermEng3(19, 19, 46, UserArea67);
+          ToggleOnOff(23, 19, UserArea42);
+          WindowsCallDos6(UserArea42);
         end;
         20: begin
-          SetuArea12 := GetTermEng3(19, 20, 46, UserArea68);
+          ToggleOnOff(23, 20, UserArea43);
+          if UserArea43<>0 then begin
+            ProtArea21 := chr(32);
+            CallArea16 := chr(45);
+            FileArea29 := chr(42);
+            WindowsUpdateWindows47(100);
+          end else begin
+            ProtArea21 := chr(177);
+            CallArea16 := chr(196);
+            FileArea29 := chr(254);
+            WindowsUpdateWindows48;
+            if UserArea41<>0 then begin
+              WindowsUpdateWindows47(850);
+            end;
+          end;
         end;
-        21: begin
-          SetuArea12 := GetTermEng3(19, 21, 46, UserArea69View);
+      end;
+      LastKey := 0;                                                   { Check the keyboard input. }
+    end;
+  until (LastKey=27) or (byte(Arg10)=0);
+  LastKey := 0;
+  CloseWindow;
+end;
+
+
+procedure ShowUserCfgFile;
+
+  procedure UserCfgSetConnect;
+
+  begin
+    WinPickUpdateWinPick17;
+    { Save the screen for the dialogue. }
+    OpenWindow(CentreCol-38, 6, char(CentreCol+38), char(16), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Keyword defaults ');
+    UserArea76 := UserArea26;
+    for CallArea4 := 1 to 9 do begin
+      WriteAt(37, ord(CallArea4Ch), DialArea4);
+    end;
+    WriteAt(37, 0, ModeArea2);
+    WriteAt(37, 10, ModeArea3);
+    UserArea76 := UserArea28;
+    TermKeysUpdateTermKeys16(2, 1, 'S', 'Start costs       @START');
+    TermKeysUpdateTermKeys16(2, 2, 'C', 'Connect costs     @CONNECT');
+    TermKeysUpdateTermKeys16(2, 3, 'M', 'Minimum charge    @MINIMUM');
+    TermKeysUpdateTermKeys16(2, 4, 'A', 'Maximum           @MAXIMUM');
+    TermKeysUpdateTermKeys16(2, 5, 'O', 'Connect seconds   @CONNECTSEC');
+    TermKeysUpdateTermKeys16(2, 6, 'H', 'Charge second     @CHARGESECOND');
+    TermKeysUpdateTermKeys16(2, 7, 'T', 'Start at once     @STARTATONCE');
+    TermKeysUpdateTermKeys16(2, 8, 'P', 'Pay by period     @PAYBYPERIOD');
+    TermKeysUpdateTermKeys16(2, 9, 'D', 'Discount rate     @DISCOUNT');
+    UserArea76 := SetuArea17;
+    WriteAt(39, 1, StrUtilDeleteText4(UserArea56));
+    WriteAt(39, 2, StrUtilDeleteText4(PbSeArea376));
+    WriteAt(39, 3, StrUtilDeleteText4(UserArea57));
+    WriteAt(39, 4, StrUtilDeleteText4(DialArea46));
+    WriteAt(39, 5, LongStr(word(UserArea58)));
+    WriteAt(39, 6, LongStr(UserArea59));
+    WriteAt(39, 7, OnOff(UserArea60));
+    WriteAt(39, 8, LongStr(PbSeArea377));
+    WriteAt(39, 9, LongStr(word(UserArea61)));
+    repeat
+      PbFiArea2 := 'SCMAOHTPD';
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
+      FormatHelpListFiles(34);
+      SetHelpTopic('COSTMANA.HLP', '');
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(1, 9, UserArea72, ord(ModeArea38), 1, 36, 1);
+      if LastKey=13 then begin
+        case UserArea72 of
+          1: begin
+            UserArea12 := DrawWinPick7(39, 1, ord(SetuArea17), SetuArea18, 8, pointer(99999999), UserArea56);
+          end;
+          2: begin
+            UserArea12 := DrawWinPick7(39, 2, ord(SetuArea17), SetuArea18, 8, pointer(99999999), PbSeArea376);
+          end;
+          3: begin
+            UserArea12 := DrawWinPick7(39, 3, ord(SetuArea17), SetuArea18, 8, pointer(99999999), UserArea57);
+          end;
+          4: begin
+            UserArea12 := DrawWinPick7(39, 4, ord(SetuArea17), SetuArea18, 8, pointer(99999999), DialArea46);
+          end;
+          5: begin
+            UserArea12 := DrawWinPick3(39, 5, ord(SetuArea17), SetuArea18, 3, 200, UserArea58);
+          end;
+          6: begin
+            UserArea12 := DrawWinPick4(39, 6, ord(SetuArea17), SetuArea18, 4, 9999, UserArea59);
+          end;
+          7: begin
+            ToggleOnOff(39, 7, UserArea60);
+          end;
+          8: begin
+            UserArea12 := DrawWinPick4(39, 8, ord(SetuArea17), SetuArea18, 5, 65535, PbSeArea377);
+          end;
+          9: begin
+            UserArea12 := DrawWinPick3(39, 9, ord(SetuArea17), SetuArea18, 3, 100, UserArea61);
+          end;
+        end;
+        LastKey := 0;                                                 { Check the keyboard input. }
+      end;
+    until LastKey=27;
+    CloseWindow;
+    WinPickUpdateWinPick18;
+  end;
+
+
+begin
+  OpenWindow(CentreCol-30, 3, char(CentreCol+30), char(21), UserArea26, UserArea28, 3, 1, UserArea27,
+  ' Cost management ');
+  UserArea76 := UserArea26;
+  for CallArea4 := 1 to 17 do begin
+    WriteAt(22, ord(CallArea4Ch), DialArea4);
+  end;
+  WriteAt(22, 0, ModeArea2);
+  WriteAt(22, 18, ModeArea3);
+  UserArea76 := UserArea28;
+  TermKeysUpdateTermKeys16(2, 1, 'C', 'Calculate costs');
+  TermKeysUpdateTermKeys16(2, 2, '1', 'Cost file 1');
+  TermKeysUpdateTermKeys16(2, 3, '2', 'Cost file 2');
+  TermKeysUpdateTermKeys16(2, 4, '3', 'Cost file 3');
+  TermKeysUpdateTermKeys16(2, 5, 'U', 'Currency string');
+  TermKeysUpdateTermKeys16(2, 6, 'D', 'Decimalpoint');
+  TermKeysUpdateTermKeys16(2, 7, 'O', 'Cost editor');
+  TermKeysUpdateTermKeys16(2, 8, 'I', 'External editor');
+  TermKeysUpdateTermKeys16(2, 9, 'S', 'Show at connect');
+  TermKeysUpdateTermKeys16(2, 10, 'H', 'Show costs after');
+  TermKeysUpdateTermKeys16(2, 11, 'W', 'Show in pointsystem');
+  TermKeysUpdateTermKeys16(2, 12, 'F', 'Show when faxing');
+  TermKeysUpdateTermKeys16(2, 13, 'X', 'Max costs per day');
+  TermKeysUpdateTermKeys16(2, 14, 'R', '2. currency string');
+  TermKeysUpdateTermKeys16(2, 15, 'Y', '2. currency calc.');
+  TermKeysUpdateTermKeys16(2, 16, 'L', '2. calculator');
+  TermKeysUpdateTermKeys16(2, 17, 'K', 'Keyword defaults');
+  UserArea76 := SetuArea17;
+  WriteAt(24, 1, OnOff(boolean(PbSeArea373)));
+  WriteAt(24, 2, PbSeArea374);
+  WriteAt(24, 3, UserArea49);
+  WriteAt(24, 4, UserArea50);
+  WriteAt(24, 5, CallArea17);
+  WriteAt(24, 6, LongStr(word(PbSeArea375)));
+  WriteAt(24, 9, OnOff(boolean(FaxCArea22)));
+  WriteAt(24, 10, OnOff(boolean(FidoArea35)));
+  WriteAt(24, 11, OnOff(boolean(UserArea51)));
+  WriteAt(24, 12, OnOff(boolean(UserArea52)));
+  WriteAt(24, 13, StrUtilDeleteText4(UserArea53));
+  WriteAt(24, 14, UserArea54);
+  WriteAt(24, 15, LongStr(UserArea55));
+  repeat
+    PbFiArea2 := 'C123UDOISHWFXRYLK';
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    FormatHelpListFiles(33);
+    SetHelpTopic('COSTMANA.HLP', '');
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 17, UserArea71, ord(ModeArea38), 1, 21, 1);
+    if LastKey=13 then begin
+      case UserArea71 of
+        1: begin
+          ToggleOnOff(24, 1, PbSeArea373);
+        end;
+        2: begin
+          UserArea12 := GetTermEng3(24, 2, 12, PbSeArea374);
+        end;
+        3: begin
+          UserArea12 := GetTermEng3(24, 3, 12, UserArea49);
+        end;
+        4: begin
+          UserArea12 := GetTermEng3(24, 4, 12, UserArea50);
+        end;
+        5: begin
+          UserArea12 := GetTermEng3(24, 5, 5, CallArea17);
+        end;
+        6: begin
+          UserArea12 := DrawWinPick3(24, 6, ord(SetuArea17), SetuArea18, 1, 4, PbSeArea375);
+          WinPArea21 := PbSeArea375;
+        end;
+        7, 8: begin
+          CallArea4 := ord(ShowDialogs2('Select costfile', PbSeArea374, UserArea49, UserArea50, 0, 1));
+          if CallArea4>0 then begin
+            if UserArea71=7 then begin
+              if CnstArea82View[CallArea4].a<>0 then begin
+                CostEditUpdateCostEdit19(ord(CallArea4Ch));
+              end else begin
+                TermKeysUpdateTermKeys19('No costfile defined', 1);
+              end;
+            end else begin
+              if not TermKeysFindTermKeys(CnstArea82View2[CallArea4]) then begin
+                { Associate the file with its DOS name. }
+                assign(PbFiArea18, SetuArea94+CnstArea82View2[CallArea4]);
+                CostEditWriteTime(PbFiArea18Value);
+              end;
+              if ReportDialogsEditor(SetuArea94+CnstArea82View2[CallArea4]) then begin
+              end;
+            end;
+          end;
+        end;
+        9: begin
+          ToggleOnOff(24, 9, FaxCArea22);
+        end;
+        10: begin
+          ToggleOnOff(24, 10, FidoArea35);
+        end;
+        11: begin
+          ToggleOnOff(24, 11, UserArea51);
+        end;
+        12: begin
+          ToggleOnOff(24, 12, UserArea52);
+        end;
+        13: begin
+          UserArea12 := DrawWinPick7(24, 13, ord(SetuArea17), SetuArea18, 8, pointer(99999999), UserArea53);
+        end;
+        14: begin
+          UserArea12 := GetTermEng3(24, 14, 5, UserArea54);
+        end;
+        15: begin
+          UserArea12 := DrawWinPick6(24, 15, ord(SetuArea17), SetuArea18, 6, pointer(999999), UserArea55);
+        end;
+        16: begin
+          PbFiArea2 := '0';
+          { Check the keyboard input. }
+          LastKey := TermKeysGetTermKeys30(PbFiArea2, 'How much would you pay for 1000 '+UserArea54, 60, WinPArea);
+          if LastKey<>65535 then begin
+            CallArea5 := LeadingNumber(PbFiArea2);
+            if pointer(CallArea5)<>nil then begin
+              UserArea55 := 1000000 div CallArea5;
+              WriteAt(24, 15, LongStr(UserArea55)+'     ');
+            end;
+          end;
+        end;
+        17: begin
+          UserCfgSetConnect;
         end;
       end;
       LastKey := 0;                                                   { Check the keyboard input. }

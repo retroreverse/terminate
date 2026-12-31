@@ -32,13 +32,13 @@ type
   TFields6 = file;
   TByteArray20 = array[0..19] of byte;
 var ExecArea23: word;
-var CostArea: TByteArray20;
-var CostAreaWord: word;
-var CostArea2: word;
+var CostArea2: TByteArray20;
+var CostArea2Word: word;
 var CostArea3: word;
 var CostArea4: word;
-var CostArea6: byte;
 var CostArea5: word;
+var CostArea7: byte;
+var CostArea6: word;
 var DosStatus: integer;
 function UpdateApmiApmo4(const Arg: string): string;
 procedure MsDos(var Arg);

@@ -11,7 +11,7 @@ function TimerExpired(Timer: TByteArray8): boolean;
 function ElapsedTime(Timer: TByteArray8): longint;
 function RemainingTimeInSecs(Timer: TByteArray8): longint;
 function GetApTimer(Arg: TByteArray8): longint;
-procedure UpdateApTimer;
+procedure ApTimerUpdateApTimer;
 procedure ApTimerUpdateApTimer2(Arg: word);
 procedure ApTimerUpdateApTimer3;
 procedure ApTimerUpdateApTimer4;
@@ -109,16 +109,21 @@ begin
 end;
 
 
-procedure UpdateApTimer; assembler;
+procedure ApTimerUpdateApTimer; assembler;
 
   asm
+    push cx
   @Branch1:
+    mov cx,$A
+  @Branch2:
+    loop @Branch2
     sub ax,1
     sbb dx,0
-    jb @Branch2
+    jb @Branch3
     cmp bl,byte ptr es:[di]
     je @Branch1
-  @Branch2:
+  @Branch3:
+    pop cx
   end;
 
 
@@ -126,16 +131,16 @@ procedure ApTimerUpdateApTimer2(Arg: word); assembler;
 
   asm
     mov cx,word ptr Arg
-    jcxz @Branch3
+    jcxz @Branch4
     mov es,word ptr BiosSeg
     xor di,di
     mov bl,byte ptr es:[di]
-  @Branch4:
+  @Branch5:
     mov ax,word ptr TimeArea
     xor dx,dx
-    call UpdateApTimer
-    loop @Branch4
-  @Branch3:
+    call ApTimerUpdateApTimer
+    loop @Branch5
+  @Branch4:
   end;
 
 
@@ -146,13 +151,13 @@ procedure ApTimerUpdateApTimer3; assembler;
     mov di,$6C
     sti
     mov bl,byte ptr es:[di]
-  @Branch5:
+  @Branch6:
     cmp bl,byte ptr es:[di]
-    je @Branch5
+    je @Branch6
     mov ax,$FFE4
     cwd
     mov bl,byte ptr es:[di]
-    call UpdateApTimer
+    call ApTimerUpdateApTimer
     not ax
     not dx
     mov cx,$37

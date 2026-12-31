@@ -20,7 +20,7 @@ begin
   Num := CentreCol-40;
   dec(Arg5);
   Num2 := word(ord(ScreenCols) shl 1)*Arg5+Num shl 1;                 { Allow for the width of the current screen. }
-  if OpCrArea12 then begin
+  if OpCrArea13 then begin
     WaitRetrace;
   end;
   Temp2 := 'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'+
@@ -85,7 +85,7 @@ var
 begin
   dec(Arg5);
   Num3 := Arg5*(ord(ScreenCols) shl 1)+Arg4 shl 1;                    { Allow for the width of the current screen. }
-  if OpCrArea12 then begin
+  if OpCrArea13 then begin
     WaitRetrace;
   end;
   Temp4 := ' '#15' '#15' '#15' '#15' '#15'Ü'#7'Ü'#15'Ü'#15'Ü'#15'Ü'#15'Ü'#15' '#15' '#15' '#15' '#15' '#15;
@@ -125,7 +125,7 @@ var
 begin
   Num4 := ord(ScreenCols)-41;                                         { Allow for the width of the current screen. }
   Num5 := 6;
-  UserArea95 := chr(8);
+  UserArea76 := chr(8);
   Temp6 := RepeatChar(32, 39);
   for Num6 := 0 to 10 do begin
     WriteAt(Value, Num6+Num5, Temp6);
@@ -135,7 +135,7 @@ begin
   inc(Num5);
   dec(Num5);
   Num7 := word(ord(ScreenCols) shl 1)*Num5+Num4 shl 1;                { Allow for the width of the current screen. }
-  if OpCrArea12 then begin
+  if OpCrArea13 then begin
     WaitRetrace;
   end;
   Temp6 := 'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7' '#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#7'Ü'#8' '#8' '#8' '#8' '#8'Ü'#7'Ü'+

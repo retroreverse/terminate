@@ -9,10 +9,10 @@ code    segment byte public
 code    ends
 data    segment word public
         extrn   DosLower:byte
-        extrn   OpCrArea7:byte
-        extrn   miApArea2:byte
-        extrn   miApArea3:word
+        extrn   OpCrArea8:byte
+        extrn   miApArea3:byte
         extrn   miApArea4:word
+        extrn   miApArea5:word
 data    ends
 code    segment byte public
 ; Apmi Apmo Update Apmi Apmo.
@@ -33,9 +33,9 @@ ApmiApmoUpdateApmiApmo3:
         pop ds
         jb Branch
         mov ax,word ptr [bp-0Eh]
-        mov word ptr miApArea4,ax
+        mov word ptr miApArea5,ax
         mov ax,word ptr [bp-10h]
-        mov word ptr miApArea3,ax
+        mov word ptr miApArea4,ax
 Branch:
         mov sp,bp
         pop bp
@@ -47,7 +47,7 @@ Branch2:
         cmp al,0A5h
         ja Branch4
         sub al,80h
-        mov bx,offset miApArea2
+        mov bx,offset miApArea3
         push ds
         push ax
         mov ax,seg data
@@ -135,7 +135,7 @@ ApmiApmoUpdateApmiApmo4:
         push bp
         mov bp,sp
         push ds
-        mov al,byte ptr OpCrArea7
+        mov al,byte ptr OpCrArea8
         lds si,dword ptr [bp+0Ch]
         les di,dword ptr [bp+8]
         mov cx,word ptr [bp+6]

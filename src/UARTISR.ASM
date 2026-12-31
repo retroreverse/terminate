@@ -13,7 +13,6 @@ code    segment byte public
         public  ProcessApUart
 code    ends
 data    segment word public
-        extrn   UartArea26:dword
         extrn   UartArea27:dword
         extrn   UartArea28:dword
         extrn   UartArea29:dword
@@ -21,6 +20,7 @@ data    segment word public
         extrn   UartArea31:dword
         extrn   UartArea32:dword
         extrn   UartArea33:dword
+        extrn   UartArea34:dword
 data    ends
 code    segment byte public
 ; Ap Uart Update Ap Uart.
@@ -34,7 +34,7 @@ ApUartUpdateApUart18:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea26
+        lds bx,dword ptr UartArea27
         jmp short Branch
         nop
 ; Ap Uart Update Ap Uart.
@@ -48,7 +48,7 @@ ApUartUpdateApUart19:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea27
+        lds bx,dword ptr UartArea28
         jmp short Branch
 ; Ap Uart Update Ap Uart.
 ApUartUpdateApUart20:
@@ -61,7 +61,7 @@ ApUartUpdateApUart20:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea28
+        lds bx,dword ptr UartArea29
         jmp short Branch
 ; Ap Uart Update Ap Uart.
 ApUartUpdateApUart21:
@@ -74,7 +74,7 @@ ApUartUpdateApUart21:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea29
+        lds bx,dword ptr UartArea30
         jmp short Branch
 ; Uart Int One.
 UartIntOne:
@@ -87,7 +87,7 @@ UartIntOne:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea30
+        lds bx,dword ptr UartArea31
         jmp short Branch
 ; Uart Int Two.
 UartIntTwo:
@@ -100,7 +100,7 @@ UartIntTwo:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea31
+        lds bx,dword ptr UartArea32
         jmp short Branch
 ; Uart Int Three.
 UartIntThree:
@@ -113,7 +113,7 @@ UartIntThree:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea32
+        lds bx,dword ptr UartArea33
         jmp short Branch
 ; Uart Int Four.
 UartIntFour:
@@ -126,7 +126,7 @@ UartIntFour:
         push di
         mov ax,seg data
         mov ds,ax
-        lds bx,dword ptr UartArea33
+        lds bx,dword ptr UartArea34
         jmp short Branch
 Branch:
         mov dx,word ptr [bx]

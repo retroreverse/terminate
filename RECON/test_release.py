@@ -124,7 +124,7 @@ class ReleaseTest(unittest.TestCase):
             }
         with (ROOT / "RECON/GLOBAL_MAP.TSV").open() as f:
             for row in csv.DictReader(f, delimiter="\t"):
-                old = row["4.00"]
+                old = row["5.00"]
                 if old:
                     self.assertEqual(names[old], row["pascal"], old)
 
@@ -134,11 +134,11 @@ class ReleaseTest(unittest.TestCase):
             names = list(csv.DictReader(f, delimiter="\t"))
         link = json.loads((ROOT / "src/link.json").read_text())
         named = link["routines"]
-        self.assertEqual(sum(map(len, named.values())), 2698)
+        self.assertEqual(sum(map(len, named.values())), 2741)
         for row in names:
-            if row["4.00"]:
+            if row["5.00"]:
                 self.assertEqual(
-                    named[row["unit"]][row["pascal"]], int(row["4.00"][-4:], 16), row
+                    named[row["unit"]][row["pascal"]], int(row["5.00"][-4:], 16), row
                 )
         for unit, entries in link["exports"].items():
             self.assertLessEqual(set(entries), named[unit].keys())
@@ -152,14 +152,31 @@ class ReleaseTest(unittest.TestCase):
             self.assertLessEqual(set(d["gnames"]), set(declarations), name)
 
     def test_distribution_strings(self):
-        from four import STRINGS
+        from hashlib import sha256
+        from five import STRINGS
 
         source = (ROOT / "src/RELEASEU.PAS").read_bytes().decode("cp437")
+        pool = bytearray()
         for _, key, length in STRINGS:
             text = re.search(r"\b" + key + r"\s*:=([^;]*);", source)[1]
             self.assertRegex(text, r"^[#+0-9\s]+$")
             value = bytes(map(int, re.findall(r"#(\d+)", text)))
             self.assertEqual(len(value), length, key)
+            pool.append(length)
+            pool.extend(value)
+        with (ROOT / "RECON/DIFFS.TSV").open() as f:
+            runs = [
+                r for r in csv.DictReader(f, delimiter="\t") if r["version"] == "5.00"
+            ]
+        self.assertEqual(sum(int(r["count"]) for r in runs), 236)
+        for r in runs:
+            start = int(r["first_offset"]) - 1447166
+            self.assertGreaterEqual(start, 0)
+            payload = pool[start : start + int(r["count"])]
+            self.assertEqual(sha256(payload).hexdigest(), r["release_range_sha256"])
+            self.assertNotEqual(
+                sha256(payload).hexdigest(), r["installed_range_sha256"]
+            )
 
 
 if __name__ == "__main__":

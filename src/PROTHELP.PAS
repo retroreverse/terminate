@@ -21,7 +21,7 @@ implementation
 procedure UpdateProtHelp(var Arg6; Arg3: longint);
 
 begin
-  ProtHelpUpdateProtHelp(byte(Arg6), Arg3, DgroArea78, DgroArea79, ExtPArea21);
+  ProtHelpUpdateProtHelp(byte(Arg6), Arg3, DgroArea107, DgroArea108, ExtPArea24);
 end;
 
 
@@ -30,28 +30,28 @@ var
   Num: pointer;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   ApAbsPclSetStatus(Num, pointer(Arg4), Arg3);
   if PortStatus=0 then begin
     if not GetSmalHel3(pointer(Arg8), 35) then begin
       FreeApAbsPcl4(Num);
-      CompArea5(Arg4, 8);
+      CompArea6(Arg4, 8);
     end else begin
       with PView(pointer(Arg8))^ do begin
         FieldPtr := Num;
         if not GetSmalHel3(FieldValue, 1024) then begin
           FreeApAbsPcl4(Num);
           UpdateSmalHel3(pointer(Arg8), 35);
-          CompArea5(PLongint(FieldPtr)^, 8);
+          CompArea6(PLongint(FieldPtr)^, 8);
         end else begin
           PFields(FieldPtr)^.f := 8;
           FieldWord := Arg6;
           FieldWord2 := Arg5;
-          FieldValue2 := DgroArea80;
+          FieldValue2 := DgroArea109;
           FieldValue3 := 0;
-          FieldWord3 := DgroArea82;
-          FieldWord4 := DgroArea84;
-          PFields2(FieldPtr)^.f := DgroArea83;
+          FieldWord3 := DgroArea111;
+          FieldWord4 := DgroArea113;
+          PFields2(FieldPtr)^.f := DgroArea112;
         end;
       end;
     end;
@@ -86,7 +86,7 @@ var
 
 begin
   if PFields4(PLongint(PPointer(Arg3)^)^)^.f<>0 then begin
-    UpdateApMisc(2926);
+    ApMiscUpdateApMisc(2926);
     GetProtHelp := true;
   end else begin
     GetProtHelp := false;
@@ -110,7 +110,7 @@ begin
           ProtHelpGetProtHelp := true;
           exit;
         end;
-        FaxCArea35(FieldCount, Value);
+        FaxCArea30(FieldCount, Value);
         inc(FieldWord8);
         inc(FieldCount2, 1);
         if FieldWord9>0 then begin
@@ -166,7 +166,7 @@ begin
       FieldValue7 := 1;
       FieldWord13 := 0;
       PFields5(FieldPtr4)^.f := 1;
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       ResetStatus(Arg3);
       ShowFirstStatus(Arg3);
       FieldValue10 := 0;
@@ -225,7 +225,7 @@ begin
           if OutBuffFree(longint(FieldPtr6))>FieldWord16 then begin
             FieldValue15 := 3;
           end else if TimerExpired(FieldData7) then begin
-            CompArea5View3(FieldPtr6, 2921);
+            CompArea6View3(FieldPtr6, 2921);
             FieldValue15 := 5;
           end;
         end;
@@ -257,10 +257,10 @@ begin
         4: begin
           if OutBuffUsed(longint(FieldPtr6))<=1 then begin
             FieldValue15 := 5;
-            UpdateApMisc(9908);
+            ApMiscUpdateApMisc(9908);
           end;
           if TimerExpired(FieldData7) then begin                      { Test for timeout. }
-            CompArea5View3(FieldPtr6, 12923);
+            CompArea6View3(FieldPtr6, 12923);
             FieldValue15 := 5;
           end;
         end;
@@ -270,7 +270,7 @@ begin
           end;
           ApAbsPclCloseFile(Arg3);
           if PortStatus=9908 then begin
-            UpdateApMisc(0);
+            ApMiscUpdateApMisc(0);
             FieldData5(Arg3, 5);
           end else begin
             FieldData5(Arg3, 6);
@@ -328,12 +328,12 @@ begin
       PFields5(FieldPtr10)^.f := 1;
       FieldValue19 := 0;
     end;
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     FieldValue20 := 0;
     FieldValue21 := 7;
   end;
   ResetStatus(Arg3);
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   ShowFirstStatus(Arg3);
 end;
 
@@ -354,7 +354,7 @@ begin
       if FieldValue27<>10 then begin
         if GetProtHelp(Arg3) then begin
           FieldValue27 := 9;
-          UpdateApMisc(9908);
+          ApMiscUpdateApMisc(9908);
           FieldValue22 := 0;
           Value5 := 1;
         end else begin
@@ -367,15 +367,15 @@ begin
         NewTimer(FieldValue23, FieldWord21);
         Num2 := PortStatus;
         if PortStatus=0 then begin
-          UpdateApMisc(9918);
+          ApMiscUpdateApMisc(9918);
         end;
         ApAbsPclSetStatus5(Arg3, false, false);
-        UpdateApMisc(Num2);
+        ApMiscUpdateApMisc(Num2);
       end;
       case FieldValue27 of
         7: begin
           if FieldValue24=0 then begin
-            CompArea5View3(FieldPtr12, 9917);
+            CompArea6View3(FieldPtr12, 9917);
             FieldValue27 := 10;
             goto Branch2;
           end else begin
@@ -386,7 +386,7 @@ begin
           end;
           FieldData11(Arg3, 0);
           if FieldData12(Arg3)=0 then begin
-            CompArea5View3(FieldPtr12, 19919);
+            CompArea6View3(FieldPtr12, 19919);
             FieldValue27 := 10;
             goto Branch2;
           end;
@@ -404,12 +404,12 @@ begin
           FieldValue22 := 1;
         end;
         8: begin
-          while (CompArea4(FieldPtr12)<>0) and (FieldWord25<FieldWord23) do begin
+          while (CompArea5(FieldPtr12)<>0) and (FieldWord25<FieldWord23) do begin
             if FieldValue29<>0 then begin
               FieldValue29 := 0;
               NewTimer(FieldValue26, 1);
             end;
-            CompArea3(FieldPtr12, Value);
+            CompArea4(FieldPtr12, Value);
             inc(FieldWord25);
             PItems(FieldPtr14)^[FieldWord25] := Value;
           end;
@@ -448,7 +448,7 @@ begin
           ShowLastStatus(Arg3);
           PFields5(FieldPtr12)^.f := 0;
           FieldValue27 := 11;
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
         end;
       end;
     end;

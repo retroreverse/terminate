@@ -12,12 +12,12 @@ implementation
 procedure RunErrorSetLog;
 
 begin
-  assign(ErrTArea4, StarArea15+'ERRORS.LOG');                         { Associate the file with its DOS name. }
+  assign(ErrTArea4, StarArea19+'ERRORS.LOG');                         { Associate the file with its DOS name. }
   append(ErrTArea4);
-  NodeArea7 := ioresult;
-  if NodeArea7<>0 then begin
+  NodeArea8 := ioresult;
+  if NodeArea8<>0 then begin
     rewrite(ErrTArea4);
-    NodeArea7 := ioresult;
+    NodeArea8 := ioresult;
   end;
 end;
 
@@ -26,16 +26,16 @@ procedure RunErrorWriteError;
 
 begin
   RunErrorSetLog;
-  if NodeArea7=0 then begin
+  if NodeArea8=0 then begin
     writeln(ErrTArea4, RepeatChar(196, 80));                          { Finish the output line. }
-    for SetuArea12 := 0 to ord(ScreenRows)-1 do begin
+    for UserArea12 := 0 to ord(ScreenRows)-1 do begin
       PbFiArea2 := chr(0);
       for CallArea4 := 0 to ord(ScreenCols)-1 do begin
-        PbFiArea2Text := PbFiArea2Text+char(mem[VideoSeg: ord(ScreenCols)*SetuArea12 shl 1+CallArea4 shl 1]);
+        PbFiArea2Text := PbFiArea2Text+char(mem[VideoSeg: ord(ScreenCols)*UserArea12 shl 1+CallArea4 shl 1]);
       end;
       writeln(ErrTArea4, PbFiArea2Text);
     end;
-    writeln(ErrTArea4, #10+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2+' Version '+KeysArea5+#10);
+    writeln(ErrTArea4, #10+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2+' Version '+FidoArea15+#10);
     writeln(ErrTArea4, 'Terminate has discovered a runtime error');
     { Finish the output line. }
     writeln(ErrTArea4, 'Please make a note of the following error and address and what');
@@ -44,12 +44,12 @@ begin
   seg(PByte(ErrTArea3)^))+':'+
     VideHelpGetVideHelp2(ofs(PByte(ErrTArea3)^)));
     writeln(ErrTArea4, RepeatChar(196, 80));
-    SetCursorPos(StarArea3, StarArea4);
-    NodeArea7 := ioresult;
-    if NodeArea7=0 then begin
+    SetCursorPos(StarArea4, StarArea5);
+    NodeArea8 := ioresult;
+    if NodeArea8=0 then begin
       close(ErrTArea4);
     end;
-    NodeArea7 := ioresult;                                            { Check the file operation. }
+    NodeArea8 := ioresult;                                            { Check the file operation. }
   end;
 end;
 
@@ -66,10 +66,13 @@ var
 
 begin
   Num2 := ioresult;                                                   { Check the file operation. }
-  if KeysArea3<>0 then begin
+  if ScrArea3<>0 then begin
     ErrTArea3 := nil;
     RunErrorWriteError2 := 1;
-  end else if DgroArea171<>0 then begin
+  end else if DgroArea300<>0 then begin
+    if (ErrTArea2=200) and (sptr<2048) then begin
+      ErrTArea2 := 202;
+    end;
     Value := 112;
     Value2 := 112;
     if ErrTArea then begin
@@ -81,7 +84,7 @@ begin
     ' Script runtime error ');
     WriteColourAt(2, 1, char(Value2), 'Error code : '+LongStr(ErrTArea2));
     WriteAt(2, 2, 'Error text : '+FormatDialogsError(ErrTArea2));
-    WriteAt(2, 3, 'Script     : '+PadRight(DgroArea171View, 10));
+    WriteAt(2, 3, 'Script     : '+PadRight(DgroArea300View, 10));
     WriteAt(2, 4, 'Address    : '+VideHelpGetVideHelp2(seg(PByte(ErrTArea3)^))+':'+VideHelpGetVideHelp2(ofs(PByte(
   ErrTArea3)^)));
     WriteAt(0, 5, 'Ã'+RepeatChar(196, 75)+'´');
@@ -93,25 +96,25 @@ begin
     WriteAt(2, 11, 'Kill script process');
     WriteAt(2, 12, 'Continue');
     Temp3.f := 1;
-    Num := PickItem(11, 2, Temp3.f, ord(UserArea34), 1, 0, 0);
+    Num := PickItem(11, 2, Temp3.f, ord(ModeArea38), 1, 0, 0);
     ErrTArea3 := nil;
     RunErrorWriteError2 := 1;
     if Temp3.f=1 then begin
-      FaxCArea12 := 1;
+      FaxCArea13 := 1;
     end;
     CloseWindow;
-  end else if DgroArea18<>0 then begin
+  end else if DgroArea25<>0 then begin
     RunErrorSetLog;
-    if NodeArea7=0 then begin
+    if NodeArea8=0 then begin
       { Finish the output line. }
-      writeln(ErrTArea4, #10+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2+' Version '+KeysArea5+'  Division by zero '+
+      writeln(ErrTArea4, #10+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2+' Version '+FidoArea15+'  Division by zero '+
   VideHelpGetVideHelp2(seg(PByte(ErrTArea3)^))+
     ':'+VideHelpGetVideHelp2(ofs(PByte(ErrTArea3)^))+#10);
-      NodeArea7 := ioresult;
-      if NodeArea7=0 then begin
+      NodeArea8 := ioresult;
+      if NodeArea8=0 then begin
         close(ErrTArea4);
       end;
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
     end;
     ErrTArea3 := nil;
     RunErrorWriteError2 := 1;
@@ -142,7 +145,7 @@ begin
     WriteAt(2, 13, 'Continue');
     WriteAt(2, 14, 'Exit to DOS without saving');
     Temp3.f := 1;
-    Num := PickItem(12, 3, Temp3.f, ord(UserArea34), 1, 0, 0);
+    Num := PickItem(12, 3, Temp3.f, ord(ModeArea38), 1, 0, 0);
     CloseWindow;
     ErrTArea3 := nil;
     RunErrorWriteError2 := 1;
@@ -153,22 +156,22 @@ begin
       end;
       1, 3: begin
         WindowsUpdateWindows45;
-        if StarArea22=0 then begin
+        if StarArea26=0 then begin
           DialogsCallDos3;
-          if SetuArea59<>0 then begin
+          if SetuArea57<>0 then begin
             TermKeysSetWrite(0);
           end;
-          if StarArea43<>0 then begin
+          if StarArea45<>0 then begin
             DialogsSetClose5;
           end;
-          if SetuArea64<>0 then begin
+          if SetuArea62<>0 then begin
             DialogsWriteBlock;
           end;
         end;
-        if (Temp3.f=3) or (StarArea22<>0) then begin
+        if (Temp3.f=3) or (StarArea26<>0) then begin
           PositionWindows2;
-          SetCursorPos(StarArea3, StarArea4);
-          SetWinPick3(ord(StarArea20));
+          SetCursorPos(StarArea4, StarArea5);
+          SetWinPick3(ord(StarArea24));
         end else begin
           RunStartup3;
         end;

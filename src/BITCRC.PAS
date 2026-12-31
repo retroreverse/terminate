@@ -3,12 +3,12 @@
 unit BitCrc;
 interface
 uses Imports;
-procedure UpdateBitCrc2;
+procedure BitCrcUpdateBitCrc3;
 procedure BitCrcUpdateBitCrc4;
 procedure UpdateBitCrc(Arg: byte; Arg2: pointer);
 procedure BitCrcUpdateBitCrc;
 implementation
-procedure UpdateBitCrc2;
+procedure BitCrcUpdateBitCrc3;
 begin end;
 procedure BitCrcUpdateBitCrc4;
 begin end;
@@ -29,7 +29,7 @@ begin
     move(BitCArea14, PByte(BitCArea10)^, 5);                          { Copy the data to the destination. }
     ErrTArea2 := 0;
     BitCArea9 := ArgView;
-    SetIntVec(0, longint(@UpdateBitCrc2));
+    SetIntVec(0, longint(@BitCrcUpdateBitCrc3));
   end else begin
     move(BitCArea13, PByte(BitCArea10)^, 5);
     SetIntVec(0, BitCArea8);
@@ -72,7 +72,7 @@ begin
   BitCArea12 := BitCArea10;
   inc(BitCArea12Word, 5);
   BitCArea11 := BitCArea11+BitCArea18;
-  SetIntVec(0, longint(@UpdateBitCrc2));
+  SetIntVec(0, longint(@BitCrcUpdateBitCrc3));
   BitCrcUpdateBitCrc2;
   BitCrcGetBitCrc := 1;
 end;

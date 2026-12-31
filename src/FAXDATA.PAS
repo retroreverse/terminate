@@ -31,7 +31,7 @@ procedure FaxDataSetStatus(var Arg10; Arg7: TStr20);
 
 begin
   if not GetSmalHel3(pointer(Arg10), 1186) then begin
-    UpdateApMisc(8);
+    ApMiscUpdateApMisc(8);
   end else begin
     with PView(pointer(Arg10))^ do begin
       FieldData := Arg7;
@@ -44,8 +44,8 @@ begin
       FieldWord2 := 0;
       FieldWord3 := 0;
       FieldValue6 := 0;
-      FieldWord4 := DgroArea29;
-      FieldWord5 := DgroArea41;
+      FieldWord4 := DgroArea72;
+      FieldWord5 := DgroArea84;
       FieldCount := 0;
       FieldCount2 := longint(@GetFaxData6);
       FieldCount3 := longint(@RunFaxData3);
@@ -331,7 +331,7 @@ var
 begin
   with PView18(PPointer(Arg8)^)^ do begin
     if GetSmalHel3(Addr, 205) then begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       with PView17(Addr)^ do begin
         FieldData7 := Arg9;
         FieldData8 := Arg10;
@@ -349,7 +349,7 @@ begin
         inc(FieldWord9);
       end;
     end else begin
-      UpdateApMisc(8);
+      ApMiscUpdateApMisc(8);
     end;
   end;
 end;
@@ -424,7 +424,7 @@ var
   begin
     str(Arg14: 4, Temp23);                                            { Convert the number to text. }
     for Num2 := 1 to 4 do if Temp23[Num2]=' ' then Temp23[Num2] := '0';
-    Temp16 := Temp15+Temp23+'.'+FaxRArea9;
+    Temp16 := Temp15+Temp23+'.'+FaxRArea10;
     with pjob(Arg7)^ do with o^ do
       if dir[0]<>#0 then Temp16 := ApmiApmoGetApmiApmo9(dir)+Temp16;
   end;
@@ -451,7 +451,7 @@ begin
     FaxDataReadDate(Num);
     RunFaxData3 := Temp16;
   end else begin
-    UpdateApMisc(4);
+    ApMiscUpdateApMisc(4);
     RunFaxData3 := 'NONAME.APF';
   end;
 end;

@@ -9,12 +9,12 @@ procedure RunCpuProbe7(var Arg2; var Arg);
 procedure RunCpuProbe;
 procedure RunCpuProbe2;
 procedure ScanCpuProbe(Arg: word);
-procedure UpdateCpuProbe;
+procedure CpuProbeUpdateCpuProbe18;
 procedure CpuProbeCallDos(var Arg3; var Arg4; var Arg2; var Arg);
 procedure CpuProbeUpdateCpuProbe19;
 function RunCpuProbe4: word;
 procedure CpuProbeClearCpuProbe3;
-procedure UpdateCpuProbe2;
+procedure CpuProbeUpdateCpuProbe20;
 implementation
 function CpuProbeClearBuffer2: byte;
 begin end;
@@ -185,11 +185,11 @@ var
 
 
 begin
-  if ScrArea3<6 then begin
+  if ScrArea5<6 then begin
     Value := 1;
-  end else if ScrArea3<7 then begin
+  end else if ScrArea5<7 then begin
     Value := 2;
-  end else if ScrArea3<8 then begin
+  end else if ScrArea5<8 then begin
     Value := 3;
   end else begin
     Value := 4;
@@ -224,7 +224,7 @@ procedure RunCpuProbe;
 label Branch;
 
 begin
-  if ScrArea3<8 then begin
+  if ScrArea5<8 then begin
     exit;
   end;
   asm
@@ -246,7 +246,7 @@ procedure RunCpuProbe2;
 label Branch2;
 
 begin
-  if ScrArea3<8 then begin
+  if ScrArea5<8 then begin
     exit;
   end;
   asm
@@ -349,7 +349,7 @@ begin
     Temp10 := Value7*256+Num2;
     Num := Value8*256+Num11;
     Num10 := (mem[Temp10: Num+3]*256+mem[Temp10: Num+1+1])*100;
-    DgroArea64 := Num10 div 10000*256+Num10 mod 10000 div 100;
+    DgroArea45 := Num10 div 10000*256+Num10 mod 10000 div 100;
   end;
 end;
 
@@ -366,10 +366,10 @@ begin
 end;
 
 
-procedure UpdateCpuProbe;
+procedure CpuProbeUpdateCpuProbe18;
 
 begin
-  ScrArea2 := RunCpuProbe3;
+  ScrArea4 := RunCpuProbe3;
 end;
 
 
@@ -453,14 +453,14 @@ var
   Temp12: TFields2 absolute Num4;
 
 begin
-  ScrArea3 := CpuProbeClearBuffer2;
-  if (ScrArea3=9) and not CpuPArea9 then begin
-    ScrArea3 := 8;
+  ScrArea5 := CpuProbeClearBuffer2;
+  if (ScrArea5=9) and not CpuPArea9 then begin
+    ScrArea5 := 8;
   end;
   SetCpuProbe;
   Num5 := 4096;
   Intr(47, Num5);                                                     { Call the Multiplex interrupt. }
-  DgroArea54 := Value12=255;
+  DgroArea35 := Value12=255;
   asm
     mov ax,$F800
     mov cx,$4455
@@ -472,13 +472,13 @@ begin
     jne @Branch3
     inc ax
   @Branch3:
-    mov byte ptr DgroArea55,al
+    mov byte ptr DgroArea36,al
   end;
   fillchar(Num5, 20, 0);                                              { Initialise the work area. }
   Num5 := 18961;
   Intr(47, Num5);
   if (Num5=0) and (Num4=17485) then begin
-    DgroArea56 := 1;
+    DgroArea37 := 1;
   end;
   if RunHyperDsk2 then begin
     CpuPArea2 := 1;
@@ -495,12 +495,12 @@ begin
   Temp12.f := 0;
   Intr(47, Num5);
   if Num5=17629 then begin
-    DgroArea60 := Num4;
+    DgroArea41 := Num4;
   end;
   Num5 := 31232;
   Intr(47, Num5);                                                     { Call the Multiplex interrupt. }
   if Value12=255 then begin
-    DgroArea62 := 1;
+    DgroArea43 := 1;
   end;
 end;
 
@@ -518,25 +518,25 @@ begin
   CpuProbeClearBuffer;
   fillchar(PbSeArea7, 23, 0);                                         { Initialise the work area. }
   ScanCpuProbe(0);
-  NodeArea6 := CpuPArea14;
-  MenuArea3 := CpuPArea15;
+  NodeArea7 := CpuPArea14;
+  MenuArea2 := CpuPArea15;
   StrUArea := CpuPArea12;
-  WinPArea15 := CpuPArea13;
-  WinPArea17 := CpuPArea19;
-  ScrArea9 := 0;
+  WinPArea19 := CpuPArea13;
+  WinPArea21 := CpuPArea19;
+  ScrArea13 := 0;
   for Value11 := 0 to 7 do begin
-    ScrArea9View := ScrArea9View+char(mem[61440: Value11+65525]);
+    ScrArea13View := ScrArea13View+char(mem[61440: Value11+65525]);
   end;
-  Num10 := LeadingNumber(copy(ScrArea9View, 1, 2));                   { Extract the required part of the string. }
-  Num := LeadingNumber(copy(ScrArea9View, 4, 2));
-  Num2 := LeadingNumber(copy(ScrArea9View, 7, 2));
+  Num10 := LeadingNumber(copy(ScrArea13View, 1, 2));                  { Extract the required part of the string. }
+  Num := LeadingNumber(copy(ScrArea13View, 4, 2));
+  Num2 := LeadingNumber(copy(ScrArea13View, 7, 2));
   if not ValidDate(Temp13) or (Num2=0) then begin
-    ScrArea9View := 'Unknown';
+    ScrArea13View := 'Unknown';
   end;
 end;
 
 
-procedure UpdateCpuProbe2;
+procedure CpuProbeUpdateCpuProbe20;
 
 begin
   CpuProbeClearCpuProbe5;

@@ -5,8 +5,8 @@ interface
 type
   PByte = ^byte;
 var InteArea: word;
+var OpCrArea10: word;
 var OpCrArea9: word;
-var OpCrArea8: word;
 var InteArea2: boolean;
 var InteArea12: byte;
 var BiosSeg: word;

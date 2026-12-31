@@ -22,7 +22,7 @@ var
   function FaxConvReadBlock(var Arg12): boolean;
 
   begin
-    FaxConvReadBlock := TItems(Arg12)=FaxCArea10;
+    FaxConvReadBlock := TItems(Arg12)=FaxCArea11;
   end;
 
 
@@ -178,7 +178,7 @@ var
 
 begin
   RunFaxConv2 := false;
-  OpenWindow(CentreCol-38, 2, char(CentreCol+39), char(13), UserArea31, UserArea32, 3, 1, HostArea11, ' Converting ');
+  OpenWindow(CentreCol-38, 2, char(CentreCol+39), char(13), UserArea26, UserArea28, 3, 1, UserArea27, ' Converting ');
   UpdateOpCrt9(CentreCol-36, 3, CentreCol+38, 12);
   {$I+}writeln(StdOutput); {$I-}
   Value2 := GetFaxConv(Arg2);
@@ -209,14 +209,14 @@ begin
     SetApFax(pointer(Total), @FaxConvCheckStatusLine);
     SetApFax7(pointer(Total), FaxVArea11);
     SetApFax5(pointer(Total), FaxVArea13, FaxVArea12);
-    SetApFax8(pointer(Total), FaxCArea27);
-    SetApFax4(pointer(Total), FaxRArea21);
+    SetApFax8(pointer(Total), FaxCArea23);
+    SetApFax4(pointer(Total), FaxRArea22);
     if Value2=1 then begin
-      FaxCArea11 := FaxCArea32+PbSeArea402;
+      FaxCArea12 := FaxCArea28+PbSeArea401;
       Flag := true;
-      if PbSeArea403<>0 then begin
-        {$I+}write(StdOutput, 'Loading HP font '+FaxCArea32+PbSeArea403Text+'        '); {$I-}
-        if RunApFax6(pointer(Total), FaxCArea32+PbSeArea403Text, FaxCArea27) then begin
+      if PbSeArea402<>0 then begin
+        {$I+}write(StdOutput, 'Loading HP font '+FaxCArea28+PbSeArea402Text+'        '); {$I-}
+        if RunApFax6(pointer(Total), FaxCArea28+PbSeArea402Text, FaxCArea23) then begin
           {$I+}writeln(StdOutput); {$I-}
           Flag := false;
         end else begin
@@ -225,13 +225,13 @@ begin
         end;
       end;
       if Flag then begin
-        {$I+}write(StdOutput, 'Loading font '+FaxCArea11+' '); {$I-}
-        if FaxCArea27<>0 then begin
+        {$I+}write(StdOutput, 'Loading font '+FaxCArea12+' '); {$I-}
+        if FaxCArea23<>0 then begin
           {$I+}writeln(StdOutput, '(Fine)'); {$I-}
         end else begin
           {$I+}writeln(StdOutput, '(Normal)'); {$I-}
         end;
-        Flag := ApFaxReadBlock(pointer(Total), 48, boolean(FaxCArea27));
+        Flag := ApFaxReadBlock(pointer(Total), 48, boolean(FaxCArea23));
         if not Flag then begin
           {$I+}writeln(StdOutput, 'Could not load font'); {$I-}
           ShowFaxConvFile;
@@ -241,10 +241,10 @@ begin
     end;
     {$I+}writeln(StdOutput, 'Input file : '+GetFaxConvFile(Value2)+' '+Arg2); {$I-}
     if Arg<>0 then begin
-      TStr79(Arg4) := FaxVArea18+ApmiApmoGetApmiApmo4(ApmiApmoGetApmiApmo6(Arg2), FaxRArea9);
+      TStr79(Arg4) := FaxVArea18+ApmiApmoGetApmiApmo4(ApmiApmoGetApmiApmo6(Arg2), FaxRArea10);
     end else begin
       TStr79(Arg4) := ApmiApmoGetApmiApmo9(ApmiApmoGetApmiApmo8(Arg2))+ApmiApmoGetApmiApmo4(ApmiApmoGetApmiApmo6(Arg2),
-  FaxRArea9);
+  FaxRArea10);
     end;
     {$I+}writeln(StdOutput, 'Output file: '+GetFaxConvFile(6)+' '+TStr79(Arg4)); {$I-}
     case Value2 of
@@ -293,7 +293,7 @@ var
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-38, 3, char(CentreCol+39), char(7), UserArea31, UserArea32, 3, 1, HostArea11, ' Converting ');
+  OpenWindow(CentreCol-38, 3, char(CentreCol+39), char(7), UserArea26, UserArea28, 3, 1, UserArea27, ' Converting ');
   UpdateOpCrt9(CentreCol-36, 4, CentreCol+38, 6);
   if ArgView<>0 then begin
     Temp10 := Arg4;

@@ -99,7 +99,7 @@ begin
     pop ds
     push ax
     mov ah,$B
-    call dword ptr es:[$DECA]
+    call dword ptr es:[$E40C]
     pop ds
     test ax,1
     jne @Branch1

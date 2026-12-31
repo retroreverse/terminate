@@ -10,7 +10,7 @@ type
       0: (DataView: TFields);
       1: (DataView2: TFields3);
     end;
-    constructor InitHostUser(Arg8: TStr79);
+    constructor InitHostUser2(Arg8: TStr79);
   end;
   TObjectView2 = object
     Fields: record case byte of
@@ -29,7 +29,7 @@ type
       4: (DataView6: TFields8);
       5: (DataView7: TItems);
     end;
-    constructor InitHostUser2(Arg8: TStr79);
+    constructor InitHostUser(Arg8: TStr79);
   end;
   TObjectView4 = object
     Fields: record case byte of
@@ -38,10 +38,10 @@ type
     destructor HostUserUpdateHostUser;
   end;
   TObjectView5 = object x: array[0..127] of byte;
-    constructor InitHostUser(Arg8: TStr79);
+    constructor InitHostUser2(Arg8: TStr79);
   end;
   PObjectView = ^TObjectView5;
-function ClearWrite(Arg10: byte): TStr20;
+function ClearWrite(Arg10: char): TStr20;
 function SeekRead(var Arg7; Arg9: longint; var Arg10): integer;
 function SeekWrite(var Arg7; Arg9: longint; var Arg10): word;
 procedure SeekHostUser(var Arg10);
@@ -50,26 +50,29 @@ procedure HostUserUpdateHostUser2(Arg9: longint; var Arg10);
 function GetHostUser(Arg10: word): TStr20;
 procedure HostUserUpdateHostUser3(var Arg10);
 procedure ClearHostUser(Arg9: longint; var Arg10);
-function GetHostUser3(Arg9: byte; var Arg10): TStr50;
+function HostUserGetHostUser(Arg9: byte; var Arg10): TStr50;
 procedure HostUserUpdateHostUser8(var Arg10);
 function HostUserGetHostUser2(var Arg9; Arg10: longint): boolean;
-function GetHostUser2(Arg10: byte): TStr50;
+function HostUserGetKeyboard(Arg10: byte): TStr50;
 implementation
-constructor TObjectView5.InitHostUser(Arg8: TStr79);
+constructor TObjectView5.InitHostUser2(Arg8: TStr79);
 begin end;
 
-function ClearWrite(Arg10: byte): TStr20;
+function ClearWrite(Arg10: char): TStr20;
 
 begin
   case Arg10 of
-    83: begin
+    #83: begin
       ClearWrite := 'Supervisor';
     end;
-    67: begin
+    #67: begin
       ClearWrite := 'Co-Sysop';
     end;
-    80: begin
-      ClearWrite := 'Privileged';
+    #80: begin
+      ClearWrite := 'Privileged 0';
+    end;
+    #49..#57: begin
+      ClearWrite := 'Privileged '+Arg10;
     end;
   else
     ClearWrite := 'Normal';
@@ -77,7 +80,7 @@ begin
 end;
 
 
-constructor TObjectView.InitHostUser(Arg8: TStr79);
+constructor TObjectView.InitHostUser2(Arg8: TStr79);
 var
   Temp: TByteArray86;
   Value: byte;
@@ -96,7 +99,7 @@ var
   Temp9: TStr50 absolute Temp6;
 
 begin
-  FaxArea8 := chr(194);
+  FaxArea12 := chr(194);
   assign(Fields.DataView, Arg8);                                      { Associate the file with its DOS name. }
   reset(Fields.DataView, 512);
   if ioresult<>0 then begin
@@ -164,22 +167,22 @@ end;
 procedure SeekHostUser(var Arg10);
 var
   Addr: longint;
-  Temp10: longint;
-  Temp11: TByteArray86;
+  Total: longint;
+  Temp10: TByteArray86;
   Value7: byte;
-  Temp12: TByteArray425;
+  Temp11: TByteArray425;
 
 begin
   Addr := 0;
-  Temp10 := 0;
+  Total := 0;
   {$I+}for Addr := 0 to filesize(TFields(Arg10))-1 do begin{$I-}      { Get the file length in records. }
-    SeekRead(Temp12, Addr, byte(Arg10));
+    SeekRead(Temp11, Addr, byte(Arg10));
     if Value7 and 1=0 then begin
-      SeekWrite(Temp12, Temp10, byte(Arg10));
-      inc(Temp10, 1);
+      SeekWrite(Temp11, Total, byte(Arg10));
+      inc(Total, 1);
     end;
   end;
-  {$I+}seek(TFields(Arg10), Temp10); {$I-}
+  {$I+}seek(TFields(Arg10), Total); {$I-}
   {$I+}truncate(TFields(Arg10)); {$I-}
 end;
 
@@ -191,13 +194,13 @@ begin
 end;
 
 
-constructor TObjectView3.InitHostUser2(Arg8: TStr79);
+constructor TObjectView3.InitHostUser(Arg8: TStr79);
 var
   Value8: byte;
 
 begin
   Fields.DataPtr := nil;
-  Fields.DataPtr := new(PObjectView, InitHostUser(Arg8));
+  Fields.DataPtr := new(PObjectView, InitHostUser2(Arg8));
   if Fields.DataPtr=nil then begin
     fail;
     exit;
@@ -214,13 +217,13 @@ begin
     getmem(Fields.DataView7[Value8], 512);
   end;
   { Save the screen for the dialogue. }
-  OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea31, UserArea32, 0, 0, HostArea11, '');
-  WriteColourAt(1, 1, ModeArea39, 'Terminate User Editor');
-  WriteColourAt(36, 1, UserArea33, #27#26);
-  WriteColourAt(1, 2, ProtArea14, RepeatChar(196, ord(ScreenCols)));
-  WriteColourAt(1, ord(ScreenRows)-1, ProtArea14, RepeatChar(196, ord(ScreenCols)));
-  WriteColourAt(1, ord(ScreenRows), ModeArea39,
-  ' Enter=Edit   A=Add   C=Copy   Del=Delete   X=Export   S=Search,N=Next  P=Pack');
+  OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea26, UserArea28, 0, 0, UserArea27, '');
+  WriteColourAt(1, 1, ModeArea37, 'Terminate User Editor');
+  WriteColourAt(36, 1, SetuArea17, #27#26);
+  WriteColourAt(1, 2, ProtArea12, RepeatChar(196, ord(ScreenCols)));
+  WriteColourAt(1, ord(ScreenRows)-1, ProtArea12, RepeatChar(196, ord(ScreenCols)));
+  WriteColourAt(1, ord(ScreenRows), ModeArea37,
+  'Enter=Edit A=Add C=Copy Del=Delete X=Export S=Search,N=Next P=Pack G=Sort M=Msg');
 end;
 
 
@@ -235,22 +238,22 @@ end;
 procedure HostUserUpdateHostUser2(Arg9: longint; var Arg10);
 var
   Value10: integer;
-  Temp13: byte;
+  Value11: byte;
 
 begin
   if Arg9<0 then begin
     Arg9 := 0;
   end;
-  Temp13 := 0;
+  Value11 := 0;
   Value10 := 0;
-  while (Value10=0) and (Temp13<TFields5(Arg10).f) do begin
-    Value10 := SeekRead(PByte(TItems(Arg10)[Temp13+1])^, word(Temp13)+Arg9, PByte(pointer(Arg10))^);
+  while (Value10=0) and (Value11<TFields5(Arg10).f) do begin
+    Value10 := SeekRead(PByte(TItems(Arg10)[Value11+1])^, word(Value11)+Arg9, PByte(pointer(Arg10))^);
     if Value10=0 then begin
-      inc(Temp13);
+      inc(Value11);
     end;
   end;
   TFields6(Arg10).f := Arg9;
-  TFields7(Arg10).f := word(Temp13);
+  TFields7(Arg10).f := word(Value11);
 end;
 
 
@@ -269,56 +272,56 @@ procedure HostUserUpdateHostUser3(var Arg10);
 var
   Value9: byte;
   Value10: TByteArray1;
-  Temp13: byte;
-  Temp14: TStr50;
-  Temp15: TByteArray1;
-  Temp16: TStr132;
-  Value11: byte absolute Temp14;
+  Value11: byte;
+  Temp12: TStr50;
+  Temp13: TByteArray1;
+  Temp14: TStr132;
+  Value12: byte absolute Temp12;
 
 begin
   for Value9 := 1 to TFields5(Arg10).f do begin
     if word(Value9)<=TFields7(Arg10).f then begin
       with PView(TItems(Arg10)[Value9])^ do begin
         if FieldValue and 1=1 then begin
-          Temp16 := FileArea22;
+          Temp14 := FileArea29;
         end else begin
-          Temp16 := ' ';
+          Temp14 := ' ';
         end;
-        Temp16 := Temp16+NumberField(word(Value9)+TFields6(Arg10).f, 5)+' '+PadRight(StrUtilGetStrUtil50(FieldText, 27),
+        Temp14 := Temp14+NumberField(word(Value9)+TFields6(Arg10).f, 5)+' '+PadRight(StrUtilGetStrUtil50(FieldText, 27),
   28);
         case TFields9(Arg10).f of
           1: begin
-            Temp14 := FieldText2;
-            if Value11=0 then begin
-              Temp14 := FieldText3;
+            Temp12 := FieldText2;
+            if Value12=0 then begin
+              Temp12 := FieldText3;
             end;
-            if Value11=0 then begin
-              Temp14 := FieldText4;
+            if Value12=0 then begin
+              Temp12 := FieldText4;
             end;
-            if Value11=0 then begin
-              Temp14 := FieldText5;
+            if Value12=0 then begin
+              Temp12 := FieldText5;
             end;
-            Temp16 := Temp16+PadRight(StrUtilGetStrUtil50(Temp14, 33), 34)+PadRight(ClearWrite(FieldValue2), 11);
+            Temp14 := Temp14+PadRight(StrUtilGetStrUtil50(Temp12, 32), 33)+PadRight(ClearWrite(char(FieldValue2)), 12);
           end;
           2: begin
-            Temp16 := Temp16+PadRight(StrUtilGetStrUtil50(FieldText6, 21), 22)+PadRight(StrUtilGetStrUtil50(FieldText7,
+            Temp14 := Temp14+PadRight(StrUtilGetStrUtil50(FieldText6, 21), 22)+PadRight(StrUtilGetStrUtil50(FieldText7,
   21), 22);
           end;
           3: begin
-            Temp16 := Temp16+FieldText8;
+            Temp14 := Temp14+FieldText8;
           end;
           4: begin
             if (FieldWord<>0) and (FieldWord2<>0) then begin
-              Temp16 := Temp16+'1st: '+GetHostUser(FieldWord)+' Last: '+GetHostUser(FieldWord2)+' '+MenuFmtGetMenuFmt10(
+              Temp14 := Temp14+'1st: '+GetHostUser(FieldWord)+' Last: '+GetHostUser(FieldWord2)+' '+MenuFmtGetMenuFmt10(
   FieldWord3);
             end;
           end;
         end;
         { Display the text with its screen attribute. }
-        WriteColourAt(1, Value9+1+1, UserArea32, PadRight(Temp16, ord(ScreenCols)));
+        WriteColourAt(1, Value9+1+1, UserArea28, PadRight(Temp14, ord(ScreenCols)));
       end;
     end else begin
-      WriteColourAt(1, Value9+1+1, UserArea32, RepeatChar(32, ord(ScreenCols)));
+      WriteColourAt(1, Value9+1+1, UserArea28, RepeatChar(32, ord(ScreenCols)));
     end;
   end;
 end;
@@ -326,90 +329,90 @@ end;
 
 procedure ClearHostUser(Arg9: longint; var Arg10);
 var
-  Temp17: TByteArray114;
-  Value12: byte;
+  Temp15: TByteArray114;
   Value13: byte;
   Value14: byte;
-  Temp18: TByteArray1;
-  Num: word;
-  Temp19: TByteArray314;
   Value15: byte;
+  Temp16: TByteArray1;
+  Num: word;
+  Temp17: TByteArray314;
   Value16: byte;
-  Temp20: TByteArray76;
+  Letter: char;
+  Temp18: TByteArray76;
 
 begin
   if Arg9=(-1) then begin
-    fillchar(Temp20, 512, 0);                                         { Initialise the work area. }
+    fillchar(Temp18, 512, 0);                                         { Initialise the work area. }
+    Value15 := 1;
     Value14 := 1;
-    Value13 := 1;
-    Value16 := 78;
-    Value16 := UserArea51;
-    Num := UserArea52;
+    Letter := chr(78);
+    Letter := HostArea43;
+    Num := HostArea44;
   end else begin
-    SeekRead(Temp20, Arg9, PByte(pointer(Arg10))^);
+    SeekRead(Temp18, Arg9, PByte(pointer(Arg10))^);
   end;
-  SeekWrite(Temp20, GetCopy(PByte(pointer(Arg10))^), PByte(pointer(Arg10))^);
+  SeekWrite(Temp18, GetCopy(PByte(pointer(Arg10))^), PByte(pointer(Arg10))^);
 end;
 
 
-function GetHostUser3(Arg9: byte; var Arg10): TStr50;
+function HostUserGetHostUser(Arg9: byte; var Arg10): TStr50;
 var
   Addr: longint;
-  Temp10: longint;
+  Total: longint;
   Value17: byte;
-  Temp21: byte absolute Temp10;
-  Value18: byte absolute Addr;
+  Value18: byte absolute Total;
+  Value19: byte absolute Addr;
 
   procedure HostUserUpdateHostUser4;
   var
-    Temp22: TByteArray154;
-    Temp23: TByteArray26;
-    Temp24: TByteArray102;
-    Temp25: TByteArray102;
-    Temp26: TByteArray128;
+    Temp19: TByteArray154;
+    Temp20: TByteArray26;
+    Temp21: TByteArray102;
+    Temp22: TByteArray102;
+    Temp23: TByteArray128;
     Flag: boolean;
-    Temp27: TByteArray1;
-    Total: longint;
-    Temp28: TStr127 absolute Temp26;
-    Temp29: TFields11 absolute Temp26;
-    Temp30: TFields12 absolute Temp26;
-    Temp31: TStr101 absolute Temp25;
-    Temp32: TFields11 absolute Temp25;
-    Temp33: TStr101 absolute Temp24;
-    Temp34: TFields11 absolute Temp24;
-    Temp35: TStr25 absolute Temp23;
-    Temp36: TStr153 absolute Temp22;
-    Temp37: TFields13 absolute Temp22;
+    Temp24: TByteArray1;
+    Total2: longint;
+    Temp25: TStr127 absolute Temp23;
+    Temp26: TFields11 absolute Temp23;
+    Temp27: TFields12 absolute Temp23;
+    Temp28: TStr101 absolute Temp22;
+    Temp29: TFields11 absolute Temp22;
+    Temp30: TStr101 absolute Temp21;
+    Temp31: TFields11 absolute Temp21;
+    Temp32: TStr25 absolute Temp20;
+    Temp33: TStr153 absolute Temp19;
+    Temp34: TFields13 absolute Temp19;
 
   begin
-    if (Addr<=1) or (Temp10>=Addr) then begin
+    if (Addr<=1) or (Total>=Addr) then begin
       exit;
     end;
-    Total := Temp10;
+    Total2 := Total;
     repeat
-      inc(Total, 1);
-      SeekRead(Temp26, Total-1, PByte(pointer(Arg10))^);
+      inc(Total2, 1);
+      SeekRead(Temp23, Total2-1, PByte(pointer(Arg10))^);
       { Locate the text in the string. }
-      Flag := (pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp28))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(
-  Temp29.f))>0) or ((pos(TFields10(
-    Arg10).f, UpdateApmiApmo4(Temp30.f))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp31))>0) or ((pos(TFields10(
+      Flag := (pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp25))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(
+  Temp26.f))>0) or ((pos(TFields10(
+    Arg10).f, UpdateApmiApmo4(Temp27.f))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp28))>0) or ((pos(TFields10(
   Arg10).f, UpdateApmiApmo4(
-    Temp32.f))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp33))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(
-  Temp34.f))>0) or
-    ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp35))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp36))>0) or (
+    Temp29.f))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp30))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(
+  Temp31.f))>0) or
+    ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp32))>0) or ((pos(TFields10(Arg10).f, UpdateApmiApmo4(Temp33))>0) or (
   pos(TFields10(Arg10).f,
-    UpdateApmiApmo4(Temp37.f))>0)))))))));
-    until (Total>=Addr) or (GetScreSave or Flag);
+    UpdateApmiApmo4(Temp34.f))>0)))))))));
+    until (Total2>=Addr) or (GetScreSave or Flag);
     if Flag then begin
-      Temp10 := Total;
+      Total := Total2;
       if word(TFields5(Arg10).f)>=Addr then begin
-        Value17 := Temp21;
-      end else if Addr-Temp10>=word(TFields5(Arg10).f) then begin
+        Value17 := Value18;
+      end else if Addr-Total>=word(TFields5(Arg10).f) then begin
         Value17 := 1;
       end else begin
-        Value17 := word(TFields5(Arg10).f)-(Addr-Temp10);
+        Value17 := word(TFields5(Arg10).f)-(Addr-Total);
       end;
-      HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+      HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
       HostUserUpdateHostUser3(pointer(Arg10));
     end;
   end;
@@ -418,11 +421,11 @@ var
   procedure UpdateSearch;
 
   begin
-    UserArea6 := 1;
+    SetuArea8 := 1;
     if TermKeysGetTermKeys30(TFields10(Arg10).f, 'Search users', 50, SetuArea)=13 then begin
       HostUserUpdateHostUser4;
     end;
-    UserArea6 := 0;
+    SetuArea8 := 0;
   end;
 
 
@@ -430,93 +433,232 @@ var
 
   begin
     Value17 := 1;
-    Temp10 := 1;
+    Total := 1;
     HostUserUpdateHostUser2(0, pointer(Arg10));
     HostUserUpdateHostUser3(pointer(Arg10));
   end;
 
 
-  procedure UpdateHostUser2;
+  procedure HostUserUpdateHostUser6;
 
   begin
     if word(TFields5(Arg10).f)<Addr then begin
       Value17 := TFields5(Arg10).f;
     end else begin
-      Value17 := Value18;
+      Value17 := Value19;
     end;
-    Temp10 := Addr;
-    HostUserUpdateHostUser2(Temp10-word(TFields5(Arg10).f), pointer(Arg10));
+    Total := Addr;
+    HostUserUpdateHostUser2(Total-word(TFields5(Arg10).f), pointer(Arg10));
     HostUserUpdateHostUser3(pointer(Arg10));
+  end;
+
+
+  procedure HostUserUpdateHostUser7;
+  var
+    Value20: byte;
+    Temp35: TByteArray5;
+    Value21: byte;
+
+    procedure HostUserUpdateAddress;
+    var
+      Total3: longint;
+      Total4: longint;
+      Total5: longint;
+      Total6: longint;
+      Total7: longint;
+      Total8: longint;
+      Temp36: TByteArray124;
+      Num2: word;
+      Num3: word;
+      Temp37: TByteArray26;
+      Temp38: TByteArray26;
+      Temp39: TByteArray102;
+      Temp40: TByteArray102;
+      Temp41: TByteArray128;
+      Temp42: TByteArray124;
+      Num4: word;
+      Num5: word;
+      Temp43: TByteArray26;
+      Temp44: TByteArray26;
+      Temp45: TByteArray102;
+      Temp46: TByteArray102;
+      Temp47: TByteArray128;
+      Value22: byte;
+      Temp48: TStr127 absolute Temp41;
+      Temp49: TStr127 absolute Temp47;
+      Temp50: TFields12 absolute Temp41;
+      Temp51: TFields12 absolute Temp47;
+      Temp52: TStr101 absolute Temp40;
+      Temp53: TStr101 absolute Temp46;
+      Temp54: TFields11 absolute Temp40;
+      Temp55: TFields11 absolute Temp46;
+      Temp56: TStr101 absolute Temp39;
+      Temp57: TStr101 absolute Temp45;
+      Temp58: TFields11 absolute Temp39;
+      Temp59: TFields11 absolute Temp45;
+      Temp60: TStr25 absolute Temp38;
+      Temp61: TStr25 absolute Temp44;
+      Temp62: TStr25 absolute Temp37;
+      Temp63: TStr25 absolute Temp43;
+
+    begin
+      TermKeysUpdateTermKeys18('Sorting...');
+      Total3 := 0;
+      Total4 := GetCopy(PByte(pointer(Arg10))^)-1;
+      Total5 := (Total4-Total3+1) div 2;
+      Total4 := Total4-Total3+1;
+      while Total5>0 do begin
+        for Total6 := Total5+1 to Total4 do begin
+          Total7 := Total6-Total5;
+          while Total7>0 do begin
+            Total8 := Total7+Total5;
+            SeekRead(Temp41, Total7+Total3-1, PByte(pointer(Arg10))^);
+            SeekRead(Temp47, Total8+Total3-1, PByte(pointer(Arg10))^);
+            Value22 := 0;
+            case Value20 of
+              1: begin
+                if UpdateApmiApmo4(Temp48)<=UpdateApmiApmo4(Temp49) then begin
+                  Value22 := 1;
+                end;
+              end;
+              2: begin
+                if UpdateApmiApmo4(Temp50.f)<=UpdateApmiApmo4(Temp51.f) then begin
+                  Value22 := 1;
+                end;
+              end;
+              3: begin
+                if UpdateApmiApmo4(Temp52)<=UpdateApmiApmo4(Temp53) then begin
+                  Value22 := 1;
+                end;
+              end;
+              4: begin
+                if UpdateApmiApmo4(Temp54.f)<=UpdateApmiApmo4(Temp55.f) then begin
+                  Value22 := 1;
+                end;
+              end;
+              5: begin
+                if UpdateApmiApmo4(Temp56)<=UpdateApmiApmo4(Temp57) then begin
+                  Value22 := 1;
+                end;
+              end;
+              6: begin
+                if UpdateApmiApmo4(Temp58.f)<=UpdateApmiApmo4(Temp59.f) then begin
+                  Value22 := 1;
+                end;
+              end;
+              7: begin
+                if UpdateApmiApmo4(Temp60)<=UpdateApmiApmo4(Temp61) then begin
+                  Value22 := 1;
+                end;
+              end;
+              8: begin
+                if UpdateApmiApmo4(Temp62)<=UpdateApmiApmo4(Temp63) then begin
+                  Value22 := 1;
+                end;
+              end;
+              9: begin
+                if Num3>=Num5 then begin
+                  Value22 := 1;
+                end;
+              end;
+              10: begin
+                if Num2<=Num4 then begin
+                  Value22 := 1;
+                end;
+              end;
+            end;
+            if Value22<>0 then begin
+              Total7 := 0;
+            end else begin
+              SeekWrite(Temp47, Total7+Total3-1, PByte(pointer(Arg10))^);
+              SeekWrite(Temp41, Total8+Total3-1, PByte(pointer(Arg10))^);
+              Total7 := Total7-Total5;
+            end;
+          end;
+        end;
+        Total5 := Total5 div 2;
+      end;
+      CloseWindow;
+    end;
+
+
+  begin
+    Value20 := DialogsGetDialogs27('Select sort type', 'Name', 'Organisation', 'Address 1', 'Address 2', 'Address 3',
+  'Comment',
+    'Data phone', 'Voice phone', 'Expire date', 'First call', 11, 1);
+    if (Value20<=10) and ConfirmChoice('Are you sure', 0, 1) then begin
+      HostUserUpdateAddress;
+    end;
   end;
 
 
   procedure WriteUser;
   var
-    Temp38: TByteArray86;
-    Value19: byte;
-    Temp39: TByteArray29;
-    Value20: byte;
-    Value21: byte;
-    Num2: word;
-    Num3: word;
-    Num4: word;
-    Num5: word;
+    Temp64: TByteArray86;
+    Value23: byte;
+    Temp65: TByteArray29;
+    Value24: byte;
+    Value25: byte;
     Num6: word;
-    Temp22: TStr25;
-    Temp23: TStr25;
-    Temp24: TByteArray102;
-    Temp25: TByteArray102;
-    Temp40: TByteArray52;
-    Temp26: TByteArray76;
-    Temp28: TStr75 absolute Temp26;
-    Temp29: TFields14 absolute Temp26;
-    Temp30: TFields2 absolute Temp26;
-    Value22: byte absolute Temp40;
-    Temp41: TFields15 absolute Temp40;
-    Temp42: TStr101 absolute Temp25;
-    Temp43: TFields11 absolute Temp25;
-    Temp44: TStr101 absolute Temp24;
-    Temp45: TFields11 absolute Temp24;
-    Temp46: TFields15 absolute Temp39;
+    Num7: word;
+    Num8: word;
+    Num9: word;
+    Num10: word;
+    Temp19: TStr25;
+    Temp20: TStr25;
+    Temp21: TByteArray102;
+    Temp22: TByteArray102;
+    Temp66: TByteArray52;
+    Temp23: TByteArray76;
+    Temp25: TStr75 absolute Temp23;
+    Temp26: TFields14 absolute Temp23;
+    Temp27: TFields2 absolute Temp23;
+    Value26: byte absolute Temp66;
+    Temp67: TFields15 absolute Temp66;
+    Temp68: TStr101 absolute Temp22;
+    Temp69: TFields11 absolute Temp22;
+    Temp70: TStr101 absolute Temp21;
+    Temp71: TFields11 absolute Temp21;
+    Temp72: TFields15 absolute Temp65;
 
   begin
     if ConfirmChoice('Export user database', 0, 0) then begin
-      FidoArea9 := ConfirmChoice('Export passwords', 0, 0);
-      assign(PbFiArea18, HostArea27+'T-USERS.TXT');                   { Associate the file with its DOS name. }
+      FidoArea18 := ConfirmChoice('Export passwords', 0, 0);
+      assign(PbFiArea18, HostArea29+'T-USERS.TXT');                   { Associate the file with its DOS name. }
       rewrite(PbFiArea18);
       if ioresult=0 then begin
         TermKeysUpdateTermKeys18('Exporting to T-USERS.TXT');
         writeln(PbFiArea18, CentreText('Terminate user database exported '+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2, 40));
         writeln(PbFiArea18, RepeatChar(196, 79));
         for CallArea5 := 0 to filesize(PFields(pointer(Arg10))^)-1 do begin
-          if (SeekRead(Temp28, CallArea5, PByte(pointer(Arg10))^)>=0) and (Value19 and 1=0) then begin
+          if (SeekRead(Temp25, CallArea5, PByte(pointer(Arg10))^)>=0) and (Value23 and 1=0) then begin
             writeln(PbFiArea18, 'Record       : '+LongStr(CallArea5+1));
-            writeln(PbFiArea18, 'Name         : '+Temp28);
-            if FidoArea9 then begin
-              Temp30.f := RepeatChar(46, Temp29.f);
+            writeln(PbFiArea18, 'Name         : '+Temp25);
+            if FidoArea18 then begin
+              Temp27.f := RepeatChar(46, Temp26.f);
             end;
-            writeln(PbFiArea18, 'Password     : '+Temp30.f);          { Finish the output line. }
-            writeln(PbFiArea18, 'Security     : '+ClearWrite(Value22));
-            writeln(PbFiArea18, 'Organisation : '+Temp41.f);
-            writeln(PbFiArea18, 'Address      : '+Temp42);
-            writeln(PbFiArea18, 'Address      : '+Temp43.f);
-            writeln(PbFiArea18, 'Address      : '+Temp44);
-            writeln(PbFiArea18, 'Comment      : '+Temp45.f);
-            writeln(PbFiArea18, 'Data phone   : '+Temp23);
-            writeln(PbFiArea18, 'Voice phone  : '+Temp22);
-            writeln(PbFiArea18, 'Expire       : '+DialogsGetDialogs23(Num6));
+            writeln(PbFiArea18, 'Password     : '+Temp27.f);          { Finish the output line. }
+            writeln(PbFiArea18, 'Security     : '+ClearWrite(char(Value26)));
+            writeln(PbFiArea18, 'Organisation : '+Temp67.f);
+            writeln(PbFiArea18, 'Address      : '+Temp68);
+            writeln(PbFiArea18, 'Address      : '+Temp69.f);
+            writeln(PbFiArea18, 'Address      : '+Temp70);
+            writeln(PbFiArea18, 'Comment      : '+Temp71.f);
+            writeln(PbFiArea18, 'Data phone   : '+Temp20);
+            writeln(PbFiArea18, 'Voice phone  : '+Temp19);
+            writeln(PbFiArea18, 'Expire       : '+DialogsGetDialogs23(Num10));
             { Finish the output line. }
-            writeln(PbFiArea18, 'First date   : '+DialogsGetDialogs23(Num5));
-            writeln(PbFiArea18, 'Last call    : '+DialogsGetDialogs23(Num4)+' '+MenuFmtGetMenuFmt10(Num3));
-            writeln(PbFiArea18, 'Time per day : '+LongStr(Num2));
-            writeln(PbFiArea18, 'Callback     : '+TermKeysGetTermKeys34(Value21));
-            writeln(PbFiArea18, 'Callback #   : '+Temp46.f);
+            writeln(PbFiArea18, 'First date   : '+DialogsGetDialogs23(Num9));
+            writeln(PbFiArea18, 'Last call    : '+DialogsGetDialogs23(Num8)+' '+MenuFmtGetMenuFmt10(Num7));
+            writeln(PbFiArea18, 'Time per day : '+LongStr(Num6));
+            writeln(PbFiArea18, 'Callback     : '+TermKeysGetTermKeys34(Value25));
+            writeln(PbFiArea18, 'Callback #   : '+Temp72.f);
             writeln(PbFiArea18);
           end;
         end;
         writeln(PbFiArea18, RepeatChar(196, 79));
         CloseWindow;
-        NodeArea7 := ioresult;                                        { Check the file operation. }
+        NodeArea8 := ioresult;                                        { Check the file operation. }
         close(PbFiArea18);
       end;
       HostUserUpdateHostUser5;
@@ -525,37 +667,37 @@ var
 
 
 begin
-  GetHostUser3 := '';
+  HostUserGetHostUser := '';
   LastKey := 0;                                                       { Check the keyboard input. }
   Value17 := 1;
-  Temp10 := 1;
+  Total := 1;
   HostUserUpdateHostUser2(TFields6(Arg10).f, pointer(Arg10));
   TFields9(Arg10).f := 1;
   HostUserUpdateHostUser3(pointer(Arg10));
   repeat
     SetHelpTopic('HOSTSETT.HLP', 'User database manager^n');
-    WinPArea14 := false;
-    WriteColourAt(ord(ScreenCols)-24, 1, UserArea33, MenuFmtReadTime2+' ('+copy(WeekdayNamesView[ord(MenuFmtGetMenuFmt8)],
+    WinPArea18 := false;
+    WriteColourAt(ord(ScreenCols)-24, 1, SetuArea17, MenuFmtReadTime2+' ('+copy(WeekdayNamesView[ord(MenuFmtGetMenuFmt8)],
   1, 3)+')  '+MenuFmtGetMenuFmt6);
-    WinPArea14 := true;
+    WinPArea18 := true;
     Addr := GetCopy(PByte(pointer(Arg10))^);
     UpdateOpCrt5(9, Value17+1+1);
-    ColourRect(1, Value17+1+1, ord(ScreenCols), Value17+1+1, ord(UserArea34));
+    ColourRect(1, Value17+1+1, ord(ScreenCols), Value17+1+1, ord(ModeArea38));
     LastKey := GetWinPick10(ScreSaveGetScreSave);                     { Check the keyboard input. }
-    ColourRect(1, Value17+1+1, ord(ScreenCols), Value17+1+1, ord(UserArea32));
+    ColourRect(1, Value17+1+1, ord(ScreenCols), Value17+1+1, ord(UserArea28));
     case LastKey of
       315: begin
         SetupIntlUpdateSetupIntl15;
       end;
-      13: begin
+      13, 69: begin
         if Addr>0 then begin
           if Arg9<>0 then begin
-            GetHostUser3 := PString(TItems(Arg10)[Value17])^;
+            HostUserGetHostUser := PString(TItems(Arg10)[Value17])^;
             LastKey := 27;                                            { Check the keyboard input. }
-          end else if HostUserGetHostUser2(PString(TItems(Arg10)[Value17])^, Temp10) and ConfirmChoice('Save changes', 0,
+          end else if HostUserGetHostUser2(PString(TItems(Arg10)[Value17])^, Total) and ConfirmChoice('Save changes', 0,
   1) then begin
-            SeekWrite(PString(TItems(Arg10)[Value17])^, Temp10-1, PByte(pointer(Arg10))^);
-            HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+            SeekWrite(PString(TItems(Arg10)[Value17])^, Total-1, PByte(pointer(Arg10))^);
+            HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
             HostUserUpdateHostUser3(pointer(Arg10));
           end;
         end;
@@ -564,7 +706,7 @@ begin
         HostUserUpdateHostUser5;
       end;
       335: begin
-        UpdateHostUser2;
+        HostUserUpdateHostUser6;
       end;
       333: begin
         inc(TFields9(Arg10).f);
@@ -581,10 +723,10 @@ begin
         HostUserUpdateHostUser3(pointer(Arg10));
       end;
       336: begin
-        if (Addr>0) and (Temp10<Addr) then begin
-          inc(Temp10, 1);
+        if (Addr>0) and (Total<Addr) then begin
+          inc(Total, 1);
           if Value17=TFields5(Arg10).f then begin
-            HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+            HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
             HostUserUpdateHostUser3(pointer(Arg10));
           end else begin
             inc(Value17);
@@ -592,10 +734,10 @@ begin
         end;
       end;
       328: begin
-        if (Addr>0) and (Temp10>1) then begin
-          dec(Temp10, 1);
+        if (Addr>0) and (Total>1) then begin
+          dec(Total, 1);
           if Value17=1 then begin
-            HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+            HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
             HostUserUpdateHostUser3(pointer(Arg10));
           end else begin
             dec(Value17);
@@ -603,60 +745,67 @@ begin
         end;
       end;
       329: begin
-        if Temp10>1 then begin
-          dec(Temp10, word(TFields5(Arg10).f));
-          if Temp10<1 then begin
-            Temp10 := 1;
+        if Total>1 then begin
+          dec(Total, word(TFields5(Arg10).f));
+          if Total<1 then begin
+            Total := 1;
           end;
           Value17 := 1;
-          HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+          HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
           HostUserUpdateHostUser3(pointer(Arg10));
         end;
       end;
       337: begin
-        if Temp10<Addr then begin
-          inc(Temp10, word(TFields5(Arg10).f));
-          if Temp10>Addr then begin
-            Temp10 := Addr;
+        if Total<Addr then begin
+          inc(Total, word(TFields5(Arg10).f));
+          if Total>Addr then begin
+            Total := Addr;
           end;
           if word(TFields5(Arg10).f)<Addr then begin
             Value17 := TFields5(Arg10).f;
           end else begin
-            Value17 := Value18;
+            Value17 := Value19;
           end;
-          HostUserUpdateHostUser2(Temp10-word(TFields5(Arg10).f), pointer(Arg10));
+          HostUserUpdateHostUser2(Total-word(TFields5(Arg10).f), pointer(Arg10));
           HostUserUpdateHostUser3(pointer(Arg10));
         end;
       end;
       339: begin
-        if Temp10>0 then begin
+        if Total>0 then begin
           PFields16(TItems(Arg10)[Value17])^.f := PFields16(TItems(Arg10)[Value17])^.f xor 1;
-          SeekWrite(PString(TItems(Arg10)[Value17])^, Temp10-1, PByte(pointer(Arg10))^);
-          HostUserUpdateHostUser2(Temp10-word(Value17), pointer(Arg10));
+          SeekWrite(PString(TItems(Arg10)[Value17])^, Total-1, PByte(pointer(Arg10))^);
+          HostUserUpdateHostUser2(Total-word(Value17), pointer(Arg10));
           HostUserUpdateHostUser3(pointer(Arg10));
         end;
       end;
       65, 338: begin
         ClearHostUser(-1, pointer(Arg10));
         Addr := GetCopy(PByte(pointer(Arg10))^);
-        UpdateHostUser2;
+        HostUserUpdateHostUser6;
       end;
       67, 302: begin
-        ClearHostUser(Temp10-1, pointer(Arg10));
+        ClearHostUser(Total-1, pointer(Arg10));
         Addr := GetCopy(PByte(pointer(Arg10))^);
-        UpdateHostUser2;
+        HostUserUpdateHostUser6;
       end;
       80: begin
         if (Addr>0) and ConfirmChoice('Pack user base', 0, 0) then begin
           SeekHostUser(PByte(pointer(Arg10))^);
           Value17 := 1;
-          Temp10 := 1;
+          Total := 1;
           HostUserUpdateHostUser2(0, pointer(Arg10));
           HostUserUpdateHostUser3(pointer(Arg10));
         end;
       end;
       88: begin
         WriteUser;
+      end;
+      71: begin
+        HostUserUpdateHostUser7;
+        Value17 := 1;
+        Total := 1;
+        HostUserUpdateHostUser2(0, pointer(Arg10));
+        HostUserUpdateHostUser3(pointer(Arg10));
       end;
       78, 305: begin
         if TFields8(Arg10).f=0 then begin
@@ -668,6 +817,52 @@ begin
       83, 287: begin
         UpdateSearch;
       end;
+      77: begin
+        PbFiArea2 := chr(0);
+        if TermKeysGetTermKeys30(PbFiArea2Text, 'Subject for message', 65, SetuArea)<>65535 then begin
+          assign(PbFiArea18, HostArea29+'T-MSG.TMP');                 { Associate the file with its DOS name. }
+          rewrite(PbFiArea18);
+          if ioresult=0 then begin
+            {$I+}writeln(PbFiArea18, RepeatChar(61, 79)); {$I-}
+            {$I+}writeln(PbFiArea18, 'Written : '+ReplaceChars(MenuFmtGetMenuFmt6, [32], 48)+' '+MenuFmtReadTime2); {$I-}
+            {$I+}writeln(PbFiArea18, 'From    : '+ImpoArea9); {$I-}
+            {$I+}writeln(PbFiArea18, 'To      : '+PString(TItems(Arg10)[Value17])^); {$I-}
+            {$I+}writeln(PbFiArea18, 'Subject : '+PbFiArea2Text); {$I-}
+            {$I+}writeln(PbFiArea18, RepeatChar(61, 79)+#13#10+#13#10+#13#10); {$I-}
+            close(PbFiArea18);
+            if ioresult=0 then begin                                  { Check the file operation. }
+            end;
+          end;
+          ReportDialogsEditor(HostArea29+'T-MSG.TMP '+GetLine(8));
+          LastKey := 0;
+          FindFirst(HostArea29+'T-MSG.TMP', 32, PbSeArea408);
+          if (DosStatus=0) and ((NodeArea16>2) and ConfirmChoice('Save message to '+PString(TItems(Arg10)[Value17])^, 0,
+  1)) then begin
+            assign(FidoArea42, HostArea29+'T-MSG.BBS');
+            append(FidoArea42);
+            if ioresult<>0 then begin
+              rewrite(FidoArea42);                                    { Start a new file. }
+              if ioresult=0 then begin
+              end;
+            end;
+            {$I+}writeln(FidoArea42, '[MSGBEGIN]'); {$I-}
+            reset(PbFiArea18);
+            if ioresult=0 then begin
+              {$I+}while not eof(PbFiArea18) do begin{$I-}
+                {$I+}readln(PbFiArea18, PbFiArea2Text); {$I-}
+                {$I+}writeln(FidoArea42, PbFiArea2Text); {$I-}
+              end;
+              close(PbFiArea18);                                      { Release the file handle. }
+              if ioresult=0 then begin
+              end;
+            end;
+            {$I+}writeln(FidoArea42, '[MSGEND]'); {$I-}
+            close(FidoArea42);
+            if ioresult=0 then begin
+            end;
+          end;
+        end;
+      end;
     end;
   until (LastKey=27) or (LastKey=301);                                { Check the keyboard input. }
   LastKey := 0;
@@ -678,34 +873,38 @@ procedure HostUserUpdateHostUser8(var Arg10);
 var
   Value9: byte;
   Value10: byte;
-  Temp13: TByteArray1;
-  Temp10: TStr4;
-  Temp21: TCharArray5 absolute Temp10;
+  Temp73: TStr13;
+  Temp74: TCharArray14 absolute Temp73;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-10, 11, char(CentreCol+10), char(16), UserArea31, UserArea32, 3, 1, HostArea11,
+  OpenWindow(CentreCol-10, 6, char(CentreCol+10), char(20), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Change security ');
-  UserArea95 := UserArea32;
-  WriteAt(2, 1, ClearWrite(78));
-  WriteAt(2, 2, ClearWrite(80));
-  WriteAt(2, 3, ClearWrite(67));
-  WriteAt(2, 4, ClearWrite(83));
-  ColourRect(2, 1, 2, 4, ord(ModeArea39));
-  Temp10 := 'NPCS';
-  Value9 := pos(char(Arg10), Temp10);
-  for Value10 := 1 to 4 do begin
-    CnstArea3View[Value10] := Temp21[Value10];
+  UserArea76 := UserArea28;
+  WriteAt(2, 1, ClearWrite(char(78)));
+  WriteAt(2, 2, ClearWrite(char(80)));
+  for Value10 := 1 to 9 do begin
+    WriteAt(2, Value10+1+1, ClearWrite(char(Value10+48)));
   end;
-  SetHelpTopic('HOSTSETT.HLP', '');                                   { Select help for this screen. }
-  UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-  LastKey := PickItem(1, 4, Value9, ord(UserArea34), 1, 0, 0);
+  WriteAt(2, 12, ClearWrite(char(67)));
+  WriteAt(2, 13, ClearWrite(char(83)));
+  ColourRect(2, 1, 2, 2, ord(ModeArea37));
+  ColourRect(13, 3, 13, 11, ord(ModeArea37));
+  ColourRect(2, 12, 2, 13, ord(ModeArea37));
+  Temp73 := 'NP123456789CS';
+  Value9 := pos(char(Arg10), Temp73);                                 { Locate the text in the string. }
+  for Value10 := 1 to 13 do begin
+    CnstArea3View[Value10] := Temp74[Value10];
+  end;
+  SetHelpTopic('HOSTSETT.HLP', '');
+  ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+  LastKey := PickItem(1, 13, Value9, ord(ModeArea38), 1, 0, 0);
   if LastKey=13 then begin
-    char(Arg10) := Temp21[Value9];
+    char(Arg10) := Temp74[Value9];
   end;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -713,29 +912,29 @@ function HostUserGetHostUser2(var Arg9; Arg10: longint): boolean;
 
   procedure HostUserUpdateDial;
   var
-    Total2: longint;
-    Total3: longint;
+    Total9: longint;
+    Total10: longint;
 
   begin
-    UserArea95 := UserArea33;
-    Total3 := DosUtil8GetDosUtil85;
-    Total2 := TFields17(Arg9).f;
+    UserArea76 := SetuArea17;
+    Total10 := DosUtil8GetDosUtil85;
+    Total9 := TFields17(Arg9).f;
     if TFields17(Arg9).f=0 then begin
       WriteAt(20, 11, RepeatChar(32, 50));
     end else begin
-      WriteAt(20, 11, DialogsGetDialogs23(TFields17(Arg9).f)+'  '+NumberField(Total2-Total3, 6)+' days left');
+      WriteAt(20, 11, DialogsGetDialogs23(TFields17(Arg9).f)+'  '+NumberField(Total9-Total10, 6)+' days left');
     end;
-    Total2 := TFields18(Arg9).f;
+    Total9 := TFields18(Arg9).f;
     if TFields18(Arg9).f=0 then begin
       WriteAt(20, 12, RepeatChar(32, 50));
     end else begin
-      WriteAt(20, 12, DialogsGetDialogs23(TFields18(Arg9).f)+'  '+NumberField(Total3-Total2, 6)+' days since');
+      WriteAt(20, 12, DialogsGetDialogs23(TFields18(Arg9).f)+'  '+NumberField(Total10-Total9, 6)+' days since');
     end;
-    Total2 := TFields19(Arg9).f;
+    Total9 := TFields19(Arg9).f;
     if TFields19(Arg9).f=0 then begin
       WriteAt(20, 13, RepeatChar(32, 50));
     end else begin
-      WriteAt(20, 13, DialogsGetDialogs23(TFields19(Arg9).f)+'  '+NumberField(Total3-Total2, 6)+' days since');
+      WriteAt(20, 13, DialogsGetDialogs23(TFields19(Arg9).f)+'  '+NumberField(Total10-Total9, 6)+' days since');
       WriteAt(52, 13, MenuFmtGetMenuFmt10(TFields20(Arg9).f));
     end;
   end;
@@ -745,11 +944,11 @@ begin
   HostUserGetHostUser2 := false;
   { Save the screen for the dialogue. }
   OpenWindow(1, 1, ScreenCols, ScreenRows, char(0), char(0), 0, 0, char(0), '');
-  OpenWindow(1, 3, ScreenCols, char(22), UserArea31, UserArea32, 1, 0, HostArea11, ' Record '+LongStr(Arg10)+' ');
-  WriteColourAt(18, 0, UserArea31, 'Â');
+  OpenWindow(1, 3, ScreenCols, char(22), UserArea26, UserArea28, 1, 0, UserArea27, ' Record '+LongStr(Arg10)+' ');
+  WriteColourAt(18, 0, UserArea26, 'Â');
   ProcessWindows(18, 1, 18, 18, 179);
   WriteAt(18, 19, 'Á');
-  WriteColourAt(2, 20, ModeArea39, 'Alt-D Dial user');
+  WriteColourAt(2, 20, ModeArea37, 'Alt-D Dial user');
   TermKeysUpdateTermKeys16(2, 1, 'N', 'Name');
   TermKeysUpdateTermKeys16(2, 2, 'P', 'Password');
   TermKeysUpdateTermKeys16(2, 3, 'S', 'Security');
@@ -768,9 +967,9 @@ begin
   TermKeysUpdateTermKeys16(2, 16, 'G', 'Guest');
   TermKeysUpdateTermKeys16(2, 17, 'K', 'Callback');
   TermKeysUpdateTermKeys16(2, 18, 'H', 'Private path');
-  WriteColourAt(20, 1, UserArea33, string(Arg9));                     { Display the text with its screen attribute. }
+  WriteColourAt(20, 1, SetuArea17, string(Arg9));                     { Display the text with its screen attribute. }
   WriteAt(20, 2, TermKeysGetTermKeys28(TFields11(Arg9).f));
-  WriteAt(20, 3, ClearWrite(TFields21(Arg9).f));
+  WriteAt(20, 3, ClearWrite(char(TFields21(Arg9).f)));
   WriteAt(20, 4, TFields12(Arg9).f);
   WriteAt(20, 5, TFields22(Arg9).f);
   WriteAt(20, 6, TFields23(Arg9).f);
@@ -782,27 +981,27 @@ begin
   WriteAt(20, 15, LongStr(TFields29(Arg9).f));
   WriteAt(20, 16, YesNo(TFields16(Arg9).f and 2=2));
   if TFields30(Arg9).f<>0 then begin
-    WriteAt(20, 17, FileArea22);
+    WriteAt(20, 17, FileArea29);
   end;
   WriteAt(20, 18, TFields31(Arg9).f);
   repeat
-    PbFiArea2 := 'NPSOADRCTVEFLIMGKH';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    PbFiArea2Text := 'NPSOADRCTVEFLIMGKH';
+    move(HostArea11, HostArea27, ord(PbFiArea2));                     { Copy the data to the destination. }
     HostUserUpdateDial;
     FormatHelpListFiles(29);
     SetHelpTopic('HOSTSETT.HLP', 'User database manager^n');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     ModeArea := 1;
-    ModeArea36 := 18874707;
-    LastKey := PickItem(1, 18, HostArea49, ord(UserArea34), 1, 17, 1);
+    ModeArea35 := 18874707;
+    LastKey := PickItem(1, 18, HostArea67, ord(ModeArea38), 1, 17, 1);
     if LastKey=288 then begin
       CallArea4 := ord(ShowDialogs2('Send dial command to device', 'Dial voice', 'Dial data', 'Exit', 0, 1));
       if CallArea4Ch in [#1..#2] then begin
         if CallArea4=1 then begin
-          TermEngWriteWrite10(CnstArea12View[TFields33(Arg9).f].a+TFields27(Arg9).f+PbSeArea104View[TFields34(Arg9).f].a,
+          TermEngWriteWrite10(CnstArea12View[TFields33(Arg9).f].a+TFields27(Arg9).f+PbSeArea106View[TFields34(Arg9).f].a,
   0);
         end else if CallArea4=2 then begin
-          TermEngWriteWrite10(CnstArea12View[TFields33(Arg9).f].a+TFields26(Arg9).f+PbSeArea104View[TFields34(Arg9).f].a,
+          TermEngWriteWrite10(CnstArea12View[TFields33(Arg9).f].a+TFields26(Arg9).f+PbSeArea106View[TFields34(Arg9).f].a,
   0);
         end;
         TermKeysUpdateTermKeys18('Press SPACE after picking up phone');
@@ -814,7 +1013,7 @@ begin
         LastKey := 0;
       end;
     end else if LastKey=339 then begin
-      case HostArea49 of
+      case HostArea67 of
         11: begin
           TFields17(Arg9).f := 0;
           WriteAt(20, 11, RepeatChar(32, 50));
@@ -831,19 +1030,19 @@ begin
       end;
     end else if LastKey=13 then begin
       HostUserGetHostUser2 := true;
-      case HostArea49 of
+      case HostArea67 of
         1: begin
           { Check the keyboard input. }
-          LastKey := GetTermEng3(20, HostArea49, 50, TStr50(Arg9));
+          LastKey := GetTermEng3(20, HostArea67, 50, TStr50(Arg9));
         end;
         2: begin
-          UserArea7 := 0;
+          UserArea6 := 0;
           SetDialogsPassword(TFields14(Arg9).f);
           repeat
-            LastKey := GetTermEng3(20, HostArea49, 24, TFields2(Arg9).f);
+            LastKey := GetTermEng3(20, HostArea67, 24, TFields2(Arg9).f);
           until (LastKey=27) or DialogsAllocBufferPassword(TFields14(Arg9).f, 24, 1);
-          UserArea7 := 1;
-          WriteColourAt(20, 2, UserArea33, PadRight(TermKeysGetTermKeys28(TFields11(Arg9).f), 24));
+          UserArea6 := 1;
+          WriteColourAt(20, 2, SetuArea17, PadRight(TermKeysGetTermKeys28(TFields11(Arg9).f), 24));
         end;
         3: begin
           HostUserUpdateHostUser8(TFields21(Arg9).f);
@@ -852,29 +1051,29 @@ begin
             TFields21(Arg9).f := 78;
           end;
           { Display the text with its screen attribute. }
-          WriteColourAt(20, 3, UserArea33, PadRight(ClearWrite(TFields21(Arg9).f), 30));
+          WriteColourAt(20, 3, SetuArea17, PadRight(ClearWrite(char(TFields21(Arg9).f)), 30));
         end;
         4: begin
-          LastKey := GetTermEng3(20, HostArea49, 50, TFields35(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 50, TFields35(Arg9).f);
         end;
         5: begin
-          LastKey := GetTermEng3(20, HostArea49, 50, TFields36(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 50, TFields36(Arg9).f);
         end;
         6: begin
-          LastKey := GetTermEng3(20, HostArea49, 50, TFields37(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 50, TFields37(Arg9).f);
         end;
         7: begin
           { Check the keyboard input. }
-          LastKey := GetTermEng3(20, HostArea49, 50, TFields38(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 50, TFields38(Arg9).f);
         end;
         8: begin
-          LastKey := GetTermEng3(20, HostArea49, 50, TFields39(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 50, TFields39(Arg9).f);
         end;
         9: begin
-          LastKey := GetTermEng3(20, HostArea49, 25, TFields40(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 25, TFields40(Arg9).f);
         end;
         10: begin
-          LastKey := GetTermEng3(20, HostArea49, 25, TFields41(Arg9).f);
+          LastKey := GetTermEng3(20, HostArea67, 25, TFields41(Arg9).f);
         end;
         11: begin
           if TFields17(Arg9).f=0 then begin
@@ -898,69 +1097,69 @@ begin
           DialogsUpdateDigits(TFields19(Arg9).f, ' Date for last call ');
           HostUserUpdateDial;
           if (LastKey<>27) and (TFields19(Arg9).f<>0) then begin      { Check the keyboard input. }
-            WinPickGetWinPick23(52, HostArea49, ord(UserArea33), SetuArea20, TFields20(Arg9).f);
+            WinPickGetWinPick23(52, HostArea67, ord(SetuArea17), SetuArea18, TFields20(Arg9).f);
           end;
         end;
         14: begin
-          LastKey := DrawWinPick4(20, HostArea49, ord(UserArea33), SetuArea20, 4, 9999, TFields28(Arg9).f);
-          WriteColourAt(20, HostArea49, UserArea33, LongStr(TFields28(Arg9).f));
+          LastKey := DrawWinPick4(20, HostArea67, ord(SetuArea17), SetuArea18, 4, 9999, TFields28(Arg9).f);
+          WriteColourAt(20, HostArea67, SetuArea17, LongStr(TFields28(Arg9).f));
         end;
         15: begin
-          LastKey := DrawWinPick4(20, HostArea49, ord(UserArea33), SetuArea20, 4, 9999, TFields29(Arg9).f);
+          LastKey := DrawWinPick4(20, HostArea67, ord(SetuArea17), SetuArea18, 4, 9999, TFields29(Arg9).f);
           { Display the text with its screen attribute. }
-          WriteColourAt(20, HostArea49, UserArea33, LongStr(TFields29(Arg9).f));
+          WriteColourAt(20, HostArea67, SetuArea17, LongStr(TFields29(Arg9).f));
         end;
         16: begin
           TFields16(Arg9).f := TFields16(Arg9).f xor 2;
           WriteAt(20, 16, YesNo(TFields16(Arg9).f and 2=2));
         end;
         17: begin
-          UpdateWindows;
-          OpenWindow(CentreCol-12, 6, char(CentreCol+38), char(11), UserArea31, UserArea32, 3, 1, HostArea11,
+          WinPickUpdateWinPick17;
+          OpenWindow(CentreCol-12, 6, char(CentreCol+38), char(11), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Callback setting ');
-          UserArea95 := UserArea31;
-          ProcessWindows(17, 1, 17, 4, ord(UserArea12));
-          WriteAt(17, 0, UserArea8);
-          WriteAt(17, 5, UserArea9);
-          UserArea95 := UserArea32;
+          UserArea76 := UserArea26;
+          ProcessWindows(17, 1, 17, 4, ord(DialArea4));
+          WriteAt(17, 0, ModeArea2);
+          WriteAt(17, 5, ModeArea3);
+          UserArea76 := UserArea28;
           TermKeysUpdateTermKeys16(2, 1, 'C', 'Callback');
           TermKeysUpdateTermKeys16(2, 2, 'D', 'Dial prefix');
           TermKeysUpdateTermKeys16(2, 3, 'I', 'Dial suffix');
           TermKeysUpdateTermKeys16(2, 4, 'P', 'Phone number');
-          UserArea95 := UserArea33;
+          UserArea76 := SetuArea17;
           WriteAt(19, 1, TermKeysGetTermKeys34(TFields30(Arg9).f));
           WriteAt(19, 2, CnstArea12View[TFields33(Arg9).f].a);
-          WriteAt(19, 3, PbSeArea104View[TFields34(Arg9).f].a);
+          WriteAt(19, 3, PbSeArea106View[TFields34(Arg9).f].a);
           WriteAt(19, 4, TFields42(Arg9).f);
           repeat
-            PbFiArea2 := 'CDIP';
-            move(UserArea16, UserArea18, ord(PbFiArea2Ch));           { Copy the data to the destination. }
+            PbFiArea2Text := 'CDIP';
+            move(HostArea11, HostArea27, ord(PbFiArea2));             { Copy the data to the destination. }
             HelpArea := 'Do you want to call back when this username is entered in the hostmode';
             HelpArea2 := 'Which dial prefix do you want to use for callback and Alt-D';
             HelpArea3 := 'Which dial suffix do you want to use for callback and Alt-D';
             HelpArea4 := 'Which phone number this user has';
             SetHelpTopic('HOSTSETT.HLP', '^hCallback settings^n');
-            UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-            LastKey := PickItem(1, 4, HostArea48, ord(UserArea34), 1, 16, 1);
+            ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+            LastKey := PickItem(1, 4, HostArea66, ord(ModeArea38), 1, 16, 1);
             if LastKey=13 then begin
-              case HostArea48 of
+              case HostArea66 of
                 1: begin
                   inc(TFields30(Arg9).f);
                   if TFields30(Arg9).f>2 then begin
                     TFields30(Arg9).f := 0;
                   end;
                   { Display the text with its screen attribute. }
-                  WriteColourAt(19, 1, UserArea33, TermKeysGetTermKeys34(TFields30(Arg9).f));
+                  WriteColourAt(19, 1, SetuArea17, TermKeysGetTermKeys34(TFields30(Arg9).f));
                 end;
                 2: begin
                   ModemEdUpdateDial3(TFields33(Arg9).f);
-                  UserArea95 := UserArea33;
+                  UserArea76 := SetuArea17;
                   WriteAt(19, 2, PadRight(CnstArea12View[TFields33(Arg9).f].a, 30));
                 end;
                 3: begin
                   ModemEdUpdateDial4(TFields34(Arg9).f);
-                  UserArea95 := UserArea33;
-                  WriteAt(19, 3, PadRight(PbSeArea104View[TFields34(Arg9).f].a, 25));
+                  UserArea76 := SetuArea17;
+                  WriteAt(19, 3, PadRight(PbSeArea106View[TFields34(Arg9).f].a, 25));
                 end;
                 4: begin
                   { Check the keyboard input. }
@@ -970,20 +1169,20 @@ begin
             end;
           until LastKey=27;
           CloseWindow;
-          UpdateWindows2;
+          WinPickUpdateWinPick18;
           LastKey := 0;
           if TFields30(Arg9).f<>0 then begin
-            WriteColourAt(20, HostArea49, UserArea33, FileArea22);
+            WriteColourAt(20, HostArea67, SetuArea17, FileArea29);
           end else begin
-            WriteColourAt(20, HostArea49, UserArea33, ' ');           { Display the text with its screen attribute. }
+            WriteColourAt(20, HostArea67, SetuArea17, ' ');           { Display the text with its screen attribute. }
           end;
         end;
         18: begin
           repeat
-            UserArea6 := 1;
-            SetuArea12 := WinPickGetWinPick22(20, 18, UserArea33, char(SetuArea20), 45, TFields31(Arg9).f,
+            SetuArea8 := 1;
+            UserArea12 := WinPickGetWinPick22(20, 18, SetuArea17, char(SetuArea18), 45, TFields31(Arg9).f,
   SetuArea-SetuArea2);
-            UserArea6 := 0;
+            SetuArea8 := 0;
             TFields31(Arg9).f := AddBackslash(TrimChars(TFields31(Arg9).f, [32]));
             WriteAt(20, 18, PadRight(TFields31(Arg9).f, 47));
           until TermScrFindDirectory(TFields31(Arg9).f);
@@ -991,9 +1190,9 @@ begin
       end;
       LastKey := 0;                                                   { Check the keyboard input. }
     end;
-    WinPArea14 := false;
+    WinPArea18 := false;
     WriteAt(1, ord(ScreenRows), RepeatChar(32, ord(ScreenCols)));
-    WinPArea14 := true;
+    WinPArea18 := true;
   until (LastKey=27) or (LastKey=301);
   CloseWindow;
   CloseWindow;
@@ -1001,9 +1200,11 @@ begin
 end;
 
 
-function GetHostUser2(Arg10: byte): TStr50;
+function HostUserGetKeyboard(Arg10: byte): TStr50;
 var
   Addr: pointer;
+  Temp75: TByteArray1;
+  Temp76: TStr8;
 
 begin
 end;

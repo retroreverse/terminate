@@ -87,13 +87,13 @@ var
   ArgView2: byte absolute Arguments;
 
 begin
-  if HostArea44<>0 then begin
+  if HostArea60<>0 then begin
     StartClock(6);                                                    { Mark the start of the interval. }
     TermKeysUpdateTermKeys19('Contact your Administrator/Supervisor', 1);
     exit;
     RunExternalProgram := true;
   end;
-  if SetuArea82<>0 then begin
+  if SetuArea80<>0 then begin
     CpuProbeUpdateCpuProbe19;
   end;
   RunExternalProgram := false;
@@ -118,34 +118,34 @@ begin
     Arguments := TrimLeft(TrimRight(ExpandEnv(TermKeysGetTermKeys27(Arguments))));
     TermKeysUpdateTermKeys21(Arguments, 255, SwapOut, WaitForReturn);
     Value3 := GetTermMain(Arguments, 255);
-    ScriptUIGetRun(WordAt(Arguments, 1), TrimLeft(SkipWord(Arguments, 1)));
+    RunExternalProgram := boolean(ScriptUIGetRun(WordAt(Arguments, 1), TrimLeft(SkipWord(Arguments, 1))));
   end else begin
     meml[64: $F0] := -1413825858;
     Letter3 := ScreenRows;                                            { Allow for the current screen height. }
     Letter4 := ScreenCols;
     OpenWindow(1, 1, ScreenCols, ScreenRows, char(7), char(7), 0, 0, char(0), '');
     if MousArea6<>0 then begin
-      UpdateMouseDrv2;
+      MouseDrvUpdateMouseDrv17;
       SetMouseDrv2;
     end;
     DialogsCallDos3;
-    UserArea95 := chr(7);
+    UserArea76 := chr(7);
     PositionWindows2;
     RunWindows3;
-    if StarArea22=0 then begin
+    if StarArea26=0 then begin
       TermKeysCloseClose;
-      if SetuArea36<>0 then begin
-        if SetuArea64<>0 then begin
+      if SetuArea34<>0 then begin
+        if SetuArea62<>0 then begin
           DialogsWriteBlock;
         end;
-        freemem(ScrArea8, SetuArea22);                                { Return the work area to the heap. }
-        freemem(BaudRates, SetuArea22);
+        freemem(ScrArea11, SetuArea20);                               { Return the work area to the heap. }
+        freemem(BaudRates, SetuArea20);
       end;
-      UartArea43(EngArea8, Temp3);
-      if CnstArea114View[ord(ExtPArea27)].a<>0 then begin
+      UartArea44(EngArea8, Temp3);
+      if CnstArea104View[ord(ExtPArea30)].a<>0 then begin
         RunTermEng7;
       end else begin
-        UartArea42(EngArea8, 0);
+        UartArea43(EngArea8, 0);
       end;
       SoundQSetVector2(0);
     end;
@@ -181,8 +181,8 @@ begin
       end;
     end;
     Value3 := GetTermMain(Arguments, 255);
-    if SetuArea85<>0 then begin
-      DrawWindows(1, 2, ord(ScreenCols), 6, ProtArea12, 0, 1);
+    if SetuArea83<>0 then begin
+      DrawWindows(1, 2, ord(ScreenCols), 6, NodeArea11, 0, 1);
       WriteAt(2, 2, 'Program     ³ '+TrimLeft(ExpandEnv(Command)));
       WriteAt(2, 3, 'Parameters  ³ '+TrimLeft(StrUtilGetStrUtil54('!W', StrUtilGetStrUtil54('!M', StrUtilGetStrUtil54(
   '!w', StrUtilGetStrUtil54('!m',
@@ -191,18 +191,18 @@ begin
     Arguments := TrimRight(ExpandEnv(TermKeysGetTermKeys27(Command+' '+Arguments)));
     TermKeysUpdateTermKeys21(Arguments, 255, SwapOut, WaitForReturn);
     Arguments := ReplaceChars(Arguments, [1], 33);
-    if SetuArea85<>0 then begin
+    if SetuArea83<>0 then begin
       WriteAt(2, 4, 'Swap memory ³ '+YesNo(boolean(SwapOut)));
       WriteAt(2, 5, 'Wait after  ³ '+YesNo(boolean(WaitForReturn)));
       WriteAt(2, 6, 'ChDir       ³ '+YesNo(boolean(Value2)));
-      ColourRect(2, 2, 14, 6, ord(ProtArea11));
-      UserArea95 := chr(7);
+      ColourRect(2, 2, 14, 6, ord(ProtArea10));
+      UserArea76 := chr(7);
       UpdateOpCrt5(1, 8);
     end;
     MainArea3 := 1;
     MainArea := 1;
     MainArea4 := 1;
-    case SetuArea21 of
+    case SetuArea19 of
       0: begin
         MainArea4 := 0;
       end;
@@ -227,12 +227,12 @@ begin
     SetCBreak(1);                                                     { Set DOS break checking. }
     DirectVideo := 1;
     if SwapOut<>0 then begin
-      Temp2 := ExpandEnv(SetuArea95);
+      Temp2 := ExpandEnv(SetuArea93);
       if not GetStrUtil8([58, 92], Temp2) then begin
-        Temp2 := StarArea15+Temp2;
+        Temp2 := StarArea19+Temp2;
       end;
       Idx := ExecSwapCopyText(Arguments, 0, @ReportSwapProgress, Temp2);
-      if HostArea24<>0 then begin
+      if UserArea42<>0 then begin
         WindowsCallDos6(1);
       end;
       SetCBreak(0);                                                   { Set DOS break checking. }
@@ -256,7 +256,7 @@ begin
       MainArea3 := 0;
       MainArea := 0;
       Idx := RunExecSwap2(Arguments, 0);
-      if HostArea24<>0 then begin
+      if UserArea42<>0 then begin
         WindowsCallDos6(1);
       end;
       SetCBreak(0);                                                   { Set DOS break checking. }
@@ -272,32 +272,32 @@ begin
     StartClock(6);                                                    { Mark the start of the interval. }
     if (DosStatus=0) and ((Idx=0) and (WaitForReturn<>0)) then begin
       RunWindows4;
-      WriteColourAt(1, ord(ScreenRows), EngArea48, PadRight(CentreText('Press any key to return to Terminate', ord(
+      WriteColourAt(1, ord(ScreenRows), EngArea50, PadRight(CentreText('Press any key to return to Terminate', ord(
   ScreenCols) shr 1),
     ord(ScreenCols)));
-      LastKey := ScreSaveGetScreSave;
+      ScanMenuFmt(1500);
       WinPickUpdateWinPick20;
     end;
     ExitAddress := Total;
-    if StarArea22<>0 then begin
+    if StarArea26<>0 then begin
       getdir(0, ShellDirectory);                                      { Save the current directory. }
       ShellDirectory := ApmiApmoGetApmiApmo9(ShellDirectory);
     end else begin
       SoundQSetVector2(1);
-      UartArea44(EngArea8, Temp3);
-      if CnstArea114View[ord(ExtPArea27)].a<>0 then begin
+      UartArea45(EngArea8, Temp3);
+      if CnstArea104View[ord(ExtPArea30)].a<>0 then begin
         ReportTermEngAddress(1);
       end else begin
-        ComArea4(EngArea8, 0);
+        ComArea5(EngArea8, 0);
       end;
       if RestoreDir<>0 then begin
-        chdir(copy(StarArea14, 1, StarArea14Value-10));               { Change working directory. }
-        NodeArea7 := ioresult;
+        chdir(copy(StarArea18, 1, StarArea18Value-10));               { Change working directory. }
+        NodeArea8 := ioresult;
       end;
       LastKey := 0;
-      if SetuArea36<>0 then begin
+      if SetuArea34<>0 then begin
         ModemEdUpdateMemory2;
-        if SetuArea64<>0 then begin
+        if SetuArea62<>0 then begin
           DialogsReadBlock2;
         end;
       end;
@@ -307,7 +307,7 @@ begin
     Letter2 := ScreenCols;
     WindowsCallDos;
     if (Letter<>ScreenRows) or ((Letter2<>ScreenCols) or ((Letter3<>ScreenRows) or (Letter4<>ScreenCols))) then begin
-      if HostArea22=0 then begin
+      if UserArea39=0 then begin
         if Letter<>ScreenRows then begin
           if Letter=#25 then begin
             WindowsUpdateWindows41;
@@ -328,17 +328,17 @@ begin
       end;
       DialogsCallDos;
     end else if MousArea6<>0 then begin
-      UpdateMouseDrv2;
+      MouseDrvUpdateMouseDrv17;
       ResetMouse;
       SetMouseDrv;
-      SetMouseWindow(1, 1, ord(ScreenCols), ord(ScreenRows));
+      WinPickUpdateWinPick19;
     end;
-    if HostArea24<>0 then begin
+    if UserArea42<>0 then begin
       WindowsCallDos6(1);
     end;
     meml[64: $F0] := 0;
     CloseWindow;
-    if StarArea22=0 then begin
+    if StarArea26=0 then begin
       if WindArea3=0 then begin
       end;
     end;

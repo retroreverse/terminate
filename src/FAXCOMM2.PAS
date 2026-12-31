@@ -4,7 +4,7 @@ unit FaxComm2;
 interface
 uses Imports;
 type
-  TObjectView = object x: array[0..950] of byte;
+  TObjectView = object x: array[0..1206] of byte;
     constructor InitFaxComm;
   end;
   PObjectView = ^TObjectView;
@@ -25,21 +25,25 @@ var
   Value: byte;
 
 begin
-  for Value := 1 to 4 do begin
-    CnstArea102View[Value].a := 0;
-    CnstArea103View[Value].a := 0;
+  if StarArea28=1 then begin
+    for Value := 1 to 4 do begin
+      CnstArea106View[Value].a := 0;
+      CnstArea107View[Value].a := 0;
+    end;
   end;
   Addr := new(PObjectView, InitFaxComm);
   FaxCommReadReset(Arg2, Arg3, PByte(Addr)^);
   UpdateFaxComm(1, PByte(Addr)^);
-  for Value := 1 to 4 do begin
-    if CnstArea102View[Value].a<>0 then begin
-      close(ExecArea23View[Value].a);                                 { Release the file handle. }
-      NodeArea7 := ioresult;
-    end;
-    if CnstArea103View[Value].a<>0 then begin
-      close(CnstArea104View[Value].a);
-      NodeArea7 := ioresult;
+  if StarArea28=1 then begin
+    for Value := 1 to 4 do begin
+      if CnstArea106View[Value].a<>0 then begin
+        close(CnstArea108View[Value].a);                              { Release the file handle. }
+        NodeArea8 := ioresult;
+      end;
+      if CnstArea107View[Value].a<>0 then begin
+        close(CnstArea109View[Value].a);
+        NodeArea8 := ioresult;
+      end;
     end;
   end;
 end;

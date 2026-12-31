@@ -7,6 +7,8 @@ type
   TItems = array[0..1] of longint;
   PByte = ^byte;
   TStr50 = string[50];
+  TByteArray1 = array[0..0] of byte;
+  TStr8 = string[8];
 procedure CloseWindow;
 implementation
 procedure CloseWindow;

@@ -58,7 +58,7 @@ begin
   if Arg and 64=64 then begin
     Value := Value+4;
   end;
-  if (DgroArea19=0) and (Value=0) then begin
+  if (DgroArea47=0) and (Value=0) then begin
     Temp := Temp+'m';
   end else begin
     Value := GetFormCoun(Value);

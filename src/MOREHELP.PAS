@@ -13,8 +13,8 @@ begin
   HelpArea2 := 'Number that should be dialed (prefix+NUMBER+suffix)';
   HelpArea3 := 'Which device to use when calling this number';
   HelpArea4 := 'Username to use when using IEMSI or autologin';
-  if CnstArea74View[PFields2(DialArea27View[UserArea24])^.f].a<>0 then begin
-    HelpArea5 := 'If blank then use '''+TermKeysGetTermKeys28(CnstArea74View2[PFields2(DialArea27View[UserArea24])^.f].a)+
+  if CnstArea72View[PFields2(FidoArea32View[UserArea19])^.f].a<>0 then begin
+    HelpArea5 := 'If blank then use '''+TermKeysGetTermKeys28(CnstArea72View2[PFields2(FidoArea32View[UserArea19])^.f].a)+
   ''' from userprofile';
   end else begin
     HelpArea5 := 'If blank then use password from userprofile, currently blank';
@@ -30,7 +30,7 @@ begin
   HelpArea14 := 'Where to place downloads by default';
   HelpArea15 := 'If blank, default terminal .KBD file will be loaded. DEL to remove.';
   HelpArea16 := 'Load which translation-table before dialing. DEL to remove.';
-  HelpArea17 := 'Alt-L to edit capture, Auto-open capture is '+OnOff(SetuArea67)+'. Use PRN or LPTx for printer';
+  HelpArea17 := 'Alt-L to edit capture, Auto-open capture is '+OnOff(SetuArea65)+'. Use PRN or LPTx for printer';
   HelpArea18 := 'Alt-N to edit file. Notes are placed in the phone path. DEL to remove.';
   HelpArea19 := 'Minimum connect speed (0=No checking) / Last connect speed';
   HelpArea20 := 'Total time used on system / How many connects on system';

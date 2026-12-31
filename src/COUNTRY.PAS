@@ -181,46 +181,46 @@ begin
       GetCountry8 := '00';
     end;
     45: begin
-      GetCountry8 := '';
+      GetCountry8 := '00';
     end;
     46: begin
-      GetCountry8 := '';
+      GetCountry8 := '00';
     end;
     47: begin
-      GetCountry8 := '009';
+      GetCountry8 := '00';
     end;
     48: begin
       GetCountry8 := '009';
     end;
     49: begin
-      GetCountry8 := '00';
+      GetCountry8 := '009';
     end;
     50: begin
       GetCountry8 := '00';
     end;
     51: begin
-      GetCountry8 := '16';
+      GetCountry8 := '00';
     end;
     52: begin
-      GetCountry8 := '90';
+      GetCountry8 := '16';
     end;
     53: begin
-      GetCountry8 := '0';
+      GetCountry8 := '90';
     end;
     54: begin
-      GetCountry8 := '00';
+      GetCountry8 := '0';
     end;
     55: begin
-      GetCountry8 := '990';
-    end;
-    56: begin
       GetCountry8 := '00';
     end;
+    56: begin
+      GetCountry8 := '990';
+    end;
     57: begin
-      GetCountry8 := '810';
+      GetCountry8 := '00';
     end;
     58: begin
-      GetCountry8 := '99';
+      GetCountry8 := '810';
     end;
     59: begin
       GetCountry8 := '99';
@@ -235,40 +235,40 @@ begin
       GetCountry8 := '99';
     end;
     63: begin
-      GetCountry8 := '01';
+      GetCountry8 := '99';
     end;
     64: begin
-      GetCountry8 := '0';
+      GetCountry8 := '01';
     end;
     65: begin
-      GetCountry8 := '';
+      GetCountry8 := '0';
     end;
     66: begin
-      GetCountry8 := '00';
+      GetCountry8 := '';
     end;
     67: begin
-      GetCountry8 := '';
+      GetCountry8 := '00';
     end;
     68: begin
       GetCountry8 := '';
     end;
     69: begin
-      GetCountry8 := '01';
+      GetCountry8 := '';
     end;
     70: begin
-      GetCountry8 := '00';
+      GetCountry8 := '01';
     end;
     71: begin
-      GetCountry8 := '001';
+      GetCountry8 := '00';
     end;
     72: begin
-      GetCountry8 := '00';
+      GetCountry8 := '001';
     end;
     73: begin
-      GetCountry8 := '002';
+      GetCountry8 := '00';
     end;
     74: begin
-      GetCountry8 := '00';
+      GetCountry8 := '002';
     end;
     75: begin
       GetCountry8 := '00';
@@ -286,6 +286,9 @@ begin
       GetCountry8 := '00';
     end;
     80: begin
+      GetCountry8 := '00';
+    end;
+    81: begin
       GetCountry8 := '00';
     end;
   end;
@@ -430,111 +433,114 @@ begin
       GetCountry9 := 'Libya';
     end;
     45: begin
-      GetCountry9 := 'Rwanda';
+      GetCountry9 := 'Cameroon';
     end;
     46: begin
-      GetCountry9 := 'Somalia';
+      GetCountry9 := 'Rwanda';
     end;
     47: begin
-      GetCountry9 := 'Faroe Islands / F‘r›erene';
+      GetCountry9 := 'Somalia';
     end;
     48: begin
-      GetCountry9 := 'Greenland / Gr›nland';
+      GetCountry9 := 'Faroe Islands / F‘r›erene';
     end;
     49: begin
-      GetCountry9 := 'Portugal';
+      GetCountry9 := 'Greenland / Gr›nland';
     end;
     50: begin
-      GetCountry9 := 'Luxembourg';
+      GetCountry9 := 'Portugal';
     end;
     51: begin
-      GetCountry9 := 'Ireland / Eire';
+      GetCountry9 := 'Luxembourg';
     end;
     52: begin
-      GetCountry9 := 'Iceland / Island';
+      GetCountry9 := 'Ireland / Eire';
     end;
     53: begin
-      GetCountry9 := 'Malta';
+      GetCountry9 := 'Iceland / Island';
     end;
     54: begin
-      GetCountry9 := 'Cyprus';
+      GetCountry9 := 'Malta';
     end;
     55: begin
-      GetCountry9 := 'Finland / Suomi';
+      GetCountry9 := 'Cyprus';
     end;
     56: begin
-      GetCountry9 := 'Bulgaria';
+      GetCountry9 := 'Finland / Suomi';
     end;
     57: begin
-      GetCountry9 := 'Lithuania';
+      GetCountry9 := 'Bulgaria';
     end;
     58: begin
-      GetCountry9 := 'Yugoslavia';
+      GetCountry9 := 'Lithuania';
     end;
     59: begin
-      GetCountry9 := 'Croatia';
+      GetCountry9 := 'Yugoslavia';
     end;
     60: begin
-      GetCountry9 := 'Slovenia';
+      GetCountry9 := 'Croatia';
     end;
     61: begin
-      GetCountry9 := 'Bosnia-Hercegovina';
+      GetCountry9 := 'Slovenia';
     end;
     62: begin
-      GetCountry9 := 'Macedonia';
+      GetCountry9 := 'Bosnia-Hercegovina';
     end;
     63: begin
-      GetCountry9 := 'Falkland Islands';
+      GetCountry9 := 'Macedonia';
     end;
     64: begin
-      GetCountry9 := 'El Salvador';
+      GetCountry9 := 'Falkland Islands';
     end;
     65: begin
-      GetCountry9 := 'Nicaragua';
+      GetCountry9 := 'El Salvador';
     end;
     66: begin
-      GetCountry9 := 'Costa Rica';
+      GetCountry9 := 'Nicaragua';
     end;
     67: begin
-      GetCountry9 := 'Haiti';
+      GetCountry9 := 'Costa Rica';
     end;
     68: begin
-      GetCountry9 := 'Bolivia';
+      GetCountry9 := 'Haiti';
     end;
     69: begin
-      GetCountry9 := 'Ecuador';
+      GetCountry9 := 'Bolivia';
     end;
     70: begin
-      GetCountry9 := 'Middle East';
+      GetCountry9 := 'Ecuador';
     end;
     71: begin
-      GetCountry9 := 'Hong Kong';
+      GetCountry9 := 'Middle East';
     end;
     72: begin
-      GetCountry9 := 'Bangladesh';
+      GetCountry9 := 'Hong Kong';
     end;
     73: begin
-      GetCountry9 := 'Taiwan';
+      GetCountry9 := 'Bangladesh';
     end;
     74: begin
-      GetCountry9 := 'Lebanon';
+      GetCountry9 := 'Taiwan';
     end;
     75: begin
-      GetCountry9 := 'Jordan';
+      GetCountry9 := 'Lebanon';
     end;
     76: begin
-      GetCountry9 := 'Iraq';
+      GetCountry9 := 'Jordan';
     end;
     77: begin
-      GetCountry9 := 'Kuwait';
+      GetCountry9 := 'Iraq';
     end;
     78: begin
-      GetCountry9 := 'Saudi Arabia';
+      GetCountry9 := 'Kuwait';
     end;
     79: begin
-      GetCountry9 := 'United Arab Emirates';
+      GetCountry9 := 'Saudi Arabia';
     end;
     80: begin
+      GetCountry9 := 'United Arab Emirates';
+    end;
+    81: begin
       GetCountry9 := 'Israel';
     end;
   else
@@ -680,111 +686,114 @@ begin
       GetCountry10 := 218;
     end;
     45: begin
-      GetCountry10 := 250;
+      GetCountry10 := 237;
     end;
     46: begin
-      GetCountry10 := 252;
+      GetCountry10 := 250;
     end;
     47: begin
-      GetCountry10 := 298;
+      GetCountry10 := 252;
     end;
     48: begin
-      GetCountry10 := 299;
+      GetCountry10 := 298;
     end;
     49: begin
-      GetCountry10 := 351;
+      GetCountry10 := 299;
     end;
     50: begin
-      GetCountry10 := 352;
+      GetCountry10 := 351;
     end;
     51: begin
-      GetCountry10 := 353;
+      GetCountry10 := 352;
     end;
     52: begin
-      GetCountry10 := 354;
+      GetCountry10 := 353;
     end;
     53: begin
-      GetCountry10 := 356;
+      GetCountry10 := 354;
     end;
     54: begin
-      GetCountry10 := 357;
+      GetCountry10 := 356;
     end;
     55: begin
-      GetCountry10 := 358;
+      GetCountry10 := 357;
     end;
     56: begin
-      GetCountry10 := 359;
+      GetCountry10 := 358;
     end;
     57: begin
-      GetCountry10 := 370;
+      GetCountry10 := 359;
     end;
     58: begin
-      GetCountry10 := 381;
+      GetCountry10 := 370;
     end;
     59: begin
-      GetCountry10 := 385;
+      GetCountry10 := 381;
     end;
     60: begin
-      GetCountry10 := 386;
+      GetCountry10 := 385;
     end;
     61: begin
-      GetCountry10 := 387;
+      GetCountry10 := 386;
     end;
     62: begin
-      GetCountry10 := 389;
+      GetCountry10 := 387;
     end;
     63: begin
-      GetCountry10 := 500;
+      GetCountry10 := 389;
     end;
     64: begin
-      GetCountry10 := 503;
+      GetCountry10 := 500;
     end;
     65: begin
-      GetCountry10 := 505;
+      GetCountry10 := 503;
     end;
     66: begin
-      GetCountry10 := 506;
+      GetCountry10 := 505;
     end;
     67: begin
-      GetCountry10 := 509;
+      GetCountry10 := 506;
     end;
     68: begin
-      GetCountry10 := 591;
+      GetCountry10 := 509;
     end;
     69: begin
-      GetCountry10 := 593;
+      GetCountry10 := 591;
     end;
     70: begin
-      GetCountry10 := 785;
+      GetCountry10 := 593;
     end;
     71: begin
-      GetCountry10 := 852;
+      GetCountry10 := 785;
     end;
     72: begin
-      GetCountry10 := 880;
+      GetCountry10 := 852;
     end;
     73: begin
-      GetCountry10 := 886;
+      GetCountry10 := 880;
     end;
     74: begin
-      GetCountry10 := 961;
+      GetCountry10 := 886;
     end;
     75: begin
-      GetCountry10 := 962;
+      GetCountry10 := 961;
     end;
     76: begin
-      GetCountry10 := 964;
+      GetCountry10 := 962;
     end;
     77: begin
-      GetCountry10 := 965;
+      GetCountry10 := 964;
     end;
     78: begin
-      GetCountry10 := 966;
+      GetCountry10 := 965;
     end;
     79: begin
-      GetCountry10 := 971;
+      GetCountry10 := 966;
     end;
     80: begin
+      GetCountry10 := 971;
+    end;
+    81: begin
       GetCountry10 := 972;
     end;
   end;
@@ -797,7 +806,7 @@ var
 
 begin
   GetCountry4 := 0;
-  for Value := 1 to 80 do begin
+  for Value := 1 to 81 do begin
     if GetCountry10(Value)=Arg then begin
       GetCountry4 := Value;
       exit;

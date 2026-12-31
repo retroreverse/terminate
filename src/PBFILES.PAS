@@ -14,15 +14,15 @@ begin
   TFields(Arg3).f := ModeArea6;
   TFields2(Arg3).f := 1;
   TFields3(Arg3).f := 1;
-  TFields4(Arg3).f := StarArea27;
-  TFields5(Arg3).f := IemsArea11;
-  TFields6(Arg3).f := ProtArea16;
+  TFields4(Arg3).f := StarArea30;
+  TFields5(Arg3).f := IemsArea13;
+  TFields6(Arg3).f := ProtArea14;
   TFields7(Arg3).f := 1;
   TFields8(Arg3).f := 1;
   TFields9(Arg3).f := 1;
   TFields10(Arg3).f := 0;
   TFields11(Arg3).f := 1440;
-  TFields8(Arg3).f := SetuArea90;
+  TFields8(Arg3).f := SetuArea87;
 end;
 
 
@@ -107,11 +107,11 @@ var
           Num := 500-PbFiArea3;
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           inc(PbFiArea3);
-          getmem(DialArea27View[PbFiArea3], 249);                     { Allocate the work area. }
-          PWord(DialArea27View[PbFiArea3])^ := 0;
-          PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+          getmem(FidoArea32View[PbFiArea3], 249);                     { Allocate the work area. }
+          PWord(FidoArea32View[PbFiArea3])^ := 0;
+          PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
           blockread(ImpoArea12, Value30, 86);
           if ioresult=0 then begin
             CallArea4 := 0;
@@ -120,78 +120,78 @@ var
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 25;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<42) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields13(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields13(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 72;
             PbFiArea2Ch := chr(0);
             while (CallArea4<86) and (Temp16[CallArea4]<>#0) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields14(DialArea27View[PbFiArea3])^.f := TrimRight(PbFiArea2);
-            PFields15(DialArea27View[PbFiArea3])^.f := Value15;
+            PFields14(FidoArea32View[PbFiArea3])^.f := TrimRight(PbFiArea2);
+            PFields15(FidoArea32View[PbFiArea3])^.f := Value15;
             if Letter12 in ['0'..'9'] then begin
-              FileArea14 := char(LeadingNumber(Letter12+Letter11));
-              SessArea9 := char(LeadingNumber(Letter10+Letter9));
-              PbFiArea21 := ord(SessArea9);
-              PbFiArea20 := ord(FileArea14);
-              UserArea94 := LeadingNumber(Letter8+Letter7);
-              if FileArea14>'Z' then begin
-                PbFiArea21 := UserArea94;
-                UserArea94 := LeadingNumber(Letter12+Letter11);
-                PbFiArea20 := ord(SessArea9);
-              end else if FileArea14>#12 then begin
-                PbFiArea21 := ord(FileArea14);
-                PbFiArea20 := ord(SessArea9);
-              end else if SessArea9>#12 then begin
-                PbFiArea21 := ord(SessArea9);
-                PbFiArea20 := ord(FileArea14);
+              FileArea19 := char(LeadingNumber(Letter12+Letter11));
+              SessArea10 := char(LeadingNumber(Letter10+Letter9));
+              PbFiArea20 := ord(SessArea10);
+              PbFiArea19 := ord(FileArea19);
+              UserArea75 := LeadingNumber(Letter8+Letter7);
+              if FileArea19>'Z' then begin
+                PbFiArea20 := UserArea75;
+                UserArea75 := LeadingNumber(Letter12+Letter11);
+                PbFiArea19 := ord(SessArea10);
+              end else if FileArea19>#12 then begin
+                PbFiArea20 := ord(FileArea19);
+                PbFiArea19 := ord(SessArea10);
+              end else if SessArea10>#12 then begin
+                PbFiArea20 := ord(SessArea10);
+                PbFiArea19 := ord(FileArea19);
               end;
-              PFields16(DialArea27View[PbFiArea3])^.f := DateToDays(UserArea94View3);
-              if PFields16(DialArea27View[PbFiArea3])^.f>=KeysArea25 then begin
-                PFields16(DialArea27View[PbFiArea3])^.f := 0;
+              PFields16(FidoArea32View[PbFiArea3])^.f := DateToDays(UserArea75View3);
+              if PFields16(FidoArea32View[PbFiArea3])^.f>=KeysArea23 then begin
+                PFields16(FidoArea32View[PbFiArea3])^.f := 0;
               end;
             end;
-            PFields17(DialArea27View[PbFiArea3])^.f := Value20+Value19*256;
+            PFields17(FidoArea32View[PbFiArea3])^.f := Value20+Value19*256;
             case Letter14 of
               #0: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 300;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 300;
               end;
               #1: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 1200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 1200;
               end;
               #2: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 2400;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 2400;
               end;
               #3: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 4800;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 4800;
               end;
               #4: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 9600;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 9600;
               end;
               #5: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 19200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 19200;
               end;
               #6: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 38400;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 38400;
               end;
               #7: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 57600;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 57600;
               end;
               #8: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 115200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 115200;
               end;
             end;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(Num)+' entries', 1);
         TermKeysUpdateTermKeys20('Remember Telix has a bug with the date-format', 40, 1);
       end else begin
@@ -215,32 +215,32 @@ var
           Num := 500-PbFiArea3;
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 118);
           if (Value30<>0) or (Value26<>0) then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
             inc(PbFiArea);
             for CallArea4 := 1 to Value30 do begin
-              PFields12(DialArea27View[PbFiArea3])^.f := PFields12(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields12(FidoArea32View[PbFiArea3])^.f := PFields12(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             for CallArea4 := 31 to Value26+30 do begin
-              PFields13(DialArea27View[PbFiArea3])^.f := PFields13(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields13(FidoArea32View[PbFiArea3])^.f := PFields13(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             for CallArea4 := 88 to ord(Letter4)+87 do begin
-              PFields14(DialArea27View[PbFiArea3])^.f := PFields14(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields14(FidoArea32View[PbFiArea3])^.f := PFields14(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
-            PFields17(DialArea27View[PbFiArea3])^.f := Value14+Value13*256;
+            PFields17(FidoArea32View[PbFiArea3])^.f := Value14+Value13*256;
             CallArea5 := word(Value5);
             CallArea5 := CallArea5*256;
             CallArea5 := word(Value4)*65536+CallArea5;
-            PFields18(DialArea27View[PbFiArea3])^.f := word(Value6)+CallArea5;
+            PFields18(FidoArea32View[PbFiArea3])^.f := word(Value6)+CallArea5;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -263,32 +263,32 @@ var
           Num := 500-PbFiArea3;
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 119);
           if (Value30<>0) or (Value27<>0) then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
             inc(PbFiArea);
             for CallArea4 := 1 to Value30 do begin
-              PFields12(DialArea27View[PbFiArea3])^.f := PFields12(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields12(FidoArea32View[PbFiArea3])^.f := PFields12(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             for CallArea4 := 29 to Value27+28 do begin
-              PFields13(DialArea27View[PbFiArea3])^.f := PFields13(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields13(FidoArea32View[PbFiArea3])^.f := PFields13(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             for CallArea4 := 49 to Value22+48 do begin
-              PFields14(DialArea27View[PbFiArea3])^.f := PFields14(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields14(FidoArea32View[PbFiArea3])^.f := PFields14(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
-            PFields17(DialArea27View[PbFiArea3])^.f := Value11+Value10*256;
+            PFields17(FidoArea32View[PbFiArea3])^.f := Value11+Value10*256;
             CallArea5 := word(Value20);
             CallArea5 := CallArea5*256;
             CallArea5 := word(Value19)*65536+CallArea5;
-            PFields18(DialArea27View[PbFiArea3])^.f := word(ord(Letter7))+CallArea5;
+            PFields18(FidoArea32View[PbFiArea3])^.f := word(ord(Letter7))+CallArea5;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -312,19 +312,19 @@ var
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 314);                        { Read the next block. }
-          if SetuArea12>1 then begin
+          if UserArea12>1 then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+            getmem(FidoArea32View[PbFiArea3], 249);
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
             inc(PbFiArea);
             for CallArea4 := 1 to Value30 do begin
-              PFields12(DialArea27View[PbFiArea3])^.f := PFields12(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields12(FidoArea32View[PbFiArea3])^.f := PFields12(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             for CallArea4 := 29 to Value27+28 do begin
-              PFields13(DialArea27View[PbFiArea3])^.f := PFields13(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields13(FidoArea32View[PbFiArea3])^.f := PFields13(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
             PbFiArea2Ch := chr(0);
             for CallArea4 := 49 to Value22+48 do begin
@@ -335,7 +335,7 @@ var
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
             end;
             { Extract the required part of the string. }
-            PFields19(DialArea27View[PbFiArea3])^.f := copy(PbFiArea2, 1, 41);
+            PFields19(FidoArea32View[PbFiArea3])^.f := copy(PbFiArea2, 1, 41);
             PbFiArea2Ch := chr(0);
             for CallArea4 := 89 to ord(Letter3)+88 do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
@@ -344,15 +344,15 @@ var
             for CallArea4 := 109 to Value8+108 do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
             end;
-            PFields20(DialArea27View[PbFiArea3])^.f := copy(PbFiArea2, 1, 41);
+            PFields20(FidoArea32View[PbFiArea3])^.f := copy(PbFiArea2, 1, 41);
             for CallArea4 := 162 to Value3+161 do begin
-              PFields14(DialArea27View[PbFiArea3])^.f := PFields14(DialArea27View[PbFiArea3])^.f+Temp16[CallArea4];
+              PFields14(FidoArea32View[PbFiArea3])^.f := PFields14(FidoArea32View[PbFiArea3])^.f+Temp16[CallArea4];
             end;
-            PFields17(DialArea27View[PbFiArea3])^.f := Value*256+Value2;
+            PFields17(FidoArea32View[PbFiArea3])^.f := Value*256+Value2;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -376,7 +376,7 @@ var
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 131);                        { Read the next block. }
           PbFiArea2Ch := chr(0);
           for CallArea4 := 0 to 29 do begin
@@ -385,31 +385,31 @@ var
           PbFiArea2 := TrimRight(PbFiArea2);
           if PbFiArea2<>'-' then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+            getmem(FidoArea32View[PbFiArea3], 249);
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
             inc(PbFiArea);
-            PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             PbFiArea2Ch := chr(0);
             for CallArea4 := 30 to 44 do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
             end;
             PbFiArea2 := TrimRight(PbFiArea2);
-            PFields14(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields14(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             PbFiArea2Ch := chr(0);
             for CallArea4 := 64 to 83 do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
             end;
             PbFiArea2 := TrimRight(PbFiArea2);
-            PFields13(DialArea27View[PbFiArea3])^.f := PbFiArea2;
-            PFields18(DialArea27View[PbFiArea3])^.f := LeadingNumber(Letter6+Letter5+Letter4+Letter3+Letter2+Letter);
-            if pointer(PFields18(DialArea27View[PbFiArea3])^.f)=nil then begin
-              PFields18(DialArea27View[PbFiArea3])^.f := ModeArea6;
+            PFields13(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
+            PFields18(FidoArea32View[PbFiArea3])^.f := LeadingNumber(Letter6+Letter5+Letter4+Letter3+Letter2+Letter);
+            if pointer(PFields18(FidoArea32View[PbFiArea3])^.f)=nil then begin
+              PFields18(FidoArea32View[PbFiArea3])^.f := ModeArea6;
             end;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -436,37 +436,37 @@ var
           Num := 10;
           TermKeysUpdateTermKeys19('Not all profiles will be imported', 1);
         end;
-        for SetuArea12 := PbFiArea to Num do begin
+        for UserArea12 := PbFiArea to Num do begin
           blockread(ImpoArea12, Value30, 94);                         { Read the next block. }
           PbFiArea2Ch := chr(0);
           for CallArea4 := 0 to 28 do begin
             PbFiArea2 := PbFiArea2+Temp16[CallArea4];
           end;
           PbFiArea2 := TrimChars(PbFiArea2, [0]);
-          CnstArea32View2[SetuArea12].a := PbFiArea2;
+          CnstArea32View2[UserArea12].a := PbFiArea2;
           PbFiArea2Ch := chr(0);
           for CallArea4 := 30 to 48 do begin
             PbFiArea2 := PbFiArea2+Temp16[CallArea4];
           end;
           PbFiArea2 := TrimChars(PbFiArea2, [0]);
-          CnstArea77View[SetuArea12].a := PbFiArea2;
+          CnstArea75View[UserArea12].a := PbFiArea2;
           PbFiArea2Ch := chr(0);
           for CallArea4 := 50 to 68 do begin
             PbFiArea2 := PbFiArea2+Temp16[CallArea4];
           end;
           PbFiArea2 := TrimChars(PbFiArea2, [0]);
-          CnstArea74View[SetuArea12].a := PbFiArea2;
-          CnstArea78View[SetuArea12].a := Value16 and 1=1;
-          PbSeArea355View[SetuArea12].a := Value16 and 2=2;
-          CnstArea79View[SetuArea12].a := Value16 and 4=4;
-          CnstArea80View[SetuArea12].a := Value16 and 8=8;
-          CnstArea81View[SetuArea12].a := Value16 and 16=16;
-          PbSeArea356View[SetuArea12].a := Value16 and 32=32;
-          CnstArea82View[SetuArea12].a := Value16 and 64=64;
-          CnstArea83View[SetuArea12].a := Value16 and 128=128;
+          CnstArea72View[UserArea12].a := PbFiArea2;
+          CnstArea76View[UserArea12].a := Value16 and 1=1;
+          PbSeArea355View[UserArea12].a := Value16 and 2=2;
+          CnstArea77View[UserArea12].a := Value16 and 4=4;
+          CnstArea78View[UserArea12].a := Value16 and 8=8;
+          CnstArea79View[UserArea12].a := Value16 and 16=16;
+          PbSeArea356View[UserArea12].a := Value16 and 32=32;
+          CnstArea80View[UserArea12].a := Value16 and 64=64;
+          CnstArea81View[UserArea12].a := Value16 and 128=128;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(Num-PbFiArea+1)+' user-profiles', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -503,34 +503,34 @@ var
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, Num2);                       { Read the next block. }
           inc(PbFiArea3);
-          getmem(DialArea27View[PbFiArea3], 249);
-          PWord(DialArea27View[PbFiArea3])^ := 0;
-          PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+          getmem(FidoArea32View[PbFiArea3], 249);
+          PWord(FidoArea32View[PbFiArea3])^ := 0;
+          PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
           inc(PbFiArea);
           PbFiArea2Ch := chr(0);
           for CallArea4 := 1 to Value30+0 do begin
             PbFiArea2 := PbFiArea2+Temp16[CallArea4];
           end;
-          PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+          PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
           PbFiArea2Ch := chr(0);
           for CallArea4 := 32 to Value25+31 do begin
             PbFiArea2 := PbFiArea2+Temp16[CallArea4];
           end;
           { Extract the required part of the string. }
-          PFields13(DialArea27View[PbFiArea3])^.f := copy(PbFiArea2, 1, 24);
+          PFields13(FidoArea32View[PbFiArea3])^.f := copy(PbFiArea2, 1, 24);
           if Flag=2 then begin
             PbFiArea2Ch := chr(0);
             for CallArea4 := 67 to Value18+66 do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
             end;
-            PFields14(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields14(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
           end;
         end;
         close(ImpoArea12);
-        NodeArea7 := ioresult;                                        { Check the file operation. }
+        NodeArea8 := ioresult;                                        { Check the file operation. }
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -554,13 +554,13 @@ var
           Num := 500-PbFiArea3;
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 60);                         { Read the next block. }
           if Value30<>46 then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+            getmem(FidoArea32View[PbFiArea3], 249);
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
             inc(PbFiArea);
             CallArea4 := 0;
             PbFiArea2Ch := chr(0);
@@ -568,19 +568,19 @@ var
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 25;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<39) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields13(DialArea27View[PbFiArea3])^.f := PbFiArea2;
-            PFields18(DialArea27View[PbFiArea3])^.f := LeadingNumber(Letter16+Letter15+Letter14+Letter13);
+            PFields13(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
+            PFields18(FidoArea32View[PbFiArea3])^.f := LeadingNumber(Letter16+Letter15+Letter14+Letter13);
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -605,7 +605,7 @@ var
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 74);                         { Read the next block. }
           CallArea4 := 0;
           PbFiArea2Ch := chr(0);
@@ -617,22 +617,22 @@ var
           if PbFiArea2Ch<>#0 then begin
             inc(PbFiArea);
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-            PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+            PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 25;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<45) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields13(DialArea27View[PbFiArea3])^.f := PbFiArea2;
-            PFields18(DialArea27View[PbFiArea3])^.f := Value24+Value23*256;
+            PFields13(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
+            PFields18(FidoArea32View[PbFiArea3])^.f := Value24+Value23*256;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -657,7 +657,7 @@ var
           TermKeysUpdateTermKeys19('Phonebook is full, not all will be imported', 1);
         end;
         PbFiArea := 0;
-        for SetuArea12 := 1 to Num do begin
+        for UserArea12 := 1 to Num do begin
           blockread(ImpoArea12, Value30, 114);                        { Read the next block. }
           CallArea4 := 0;
           PbFiArea2Ch := chr(0);
@@ -669,64 +669,64 @@ var
           if PbFiArea2Ch<>#0 then begin
             inc(PbFiArea);
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-            PFields12(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+            PFields12(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 25;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<45) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields13(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields13(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 75;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<85) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields14(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields14(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             CallArea4 := 105;
             PbFiArea2Ch := chr(0);
             while (Temp16[CallArea4]<>#0) and (CallArea4<113) do begin
               PbFiArea2 := PbFiArea2+Temp16[CallArea4];
               inc(CallArea4);
             end;
-            PFields25(DialArea27View[PbFiArea3])^.f := PbFiArea2;
+            PFields25(FidoArea32View[PbFiArea3])^.f := PbFiArea2;
             case Value24 of
               0: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 300;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 300;
               end;
               1: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 1200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 1200;
               end;
               2: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 2400;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 2400;
               end;
               3: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 4800;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 4800;
               end;
               4: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 9600;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 9600;
               end;
               5: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 19200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 19200;
               end;
               6: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 38400;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 38400;
               end;
               7: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 57600;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 57600;
               end;
               8: begin
-                PFields18(DialArea27View[PbFiArea3])^.f := 115200;
+                PFields18(FidoArea32View[PbFiArea3])^.f := 115200;
               end;
             end;
           end;
         end;
         close(ImpoArea12);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
         TermKeysUpdateTermKeys20('Remember your notes from PCPLUS could be copied to phone directory', 40, 1);
       end else begin
@@ -768,14 +768,14 @@ var
         PbFiArea := 0;
         {$I+}while not eof(Temp23) and (PbFiArea3<500) do begin{$I-}
           read(Temp25, Temp24);
-          NodeArea7 := ioresult;
+          NodeArea8 := ioresult;
           if Value36<>0 then begin
             inc(PbFiArea);
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-            with PView(@PFields12(DialArea27View[PbFiArea3])^.f)^ do begin
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+            with PView(@PFields12(FidoArea32View[PbFiArea3])^.f)^ do begin
               FieldData := Temp26;
               FieldData2 := Temp27.f;
               FieldData3 := Temp28;
@@ -787,7 +787,7 @@ var
           end;
         end;
         close(Temp23);                                                { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
       end else begin
         TermKeysUpdateTermKeys19('File not found', 1);
@@ -822,10 +822,10 @@ var
           if PbFiArea2Ch<>#0 then begin
             inc(PbFiArea);
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);                   { Allocate the work area. }
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-            with PView2(@PFields12(DialArea27View[PbFiArea3])^.f)^ do begin
+            getmem(FidoArea32View[PbFiArea3], 249);                   { Allocate the work area. }
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+            with PView2(@PFields12(FidoArea32View[PbFiArea3])^.f)^ do begin
               FieldData4 := PbFiArea2;
               CallArea4 := 0;
               PbFiArea2Ch := chr(0);
@@ -861,14 +861,14 @@ var
   procedure PbFilesSetStart;
 
   begin
-    OpenWindow(CentreCol-36, 7, char(CentreCol+36), char(19), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(CentreCol-36, 7, char(CentreCol+36), char(19), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Import from definable BBSlist ');
-    UserArea95 := UserArea31;
+    UserArea76 := UserArea26;
     WriteAt(0, 9, 'Ã'+RepeatChar(196, 71)+'´');
     ProcessWindows(22, 1, 22, 8, 179);
     PutCellChar(22, 0, char(209));
     PutCellChar(22, 9, char(193));
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     WriteAt(2, 1, 'Start converting');
     WriteAt(2, 2, 'Filename');
     WriteAt(2, 3, 'Name     start/stop');
@@ -879,23 +879,23 @@ var
     WriteAt(2, 8, 'Password start/stop');
     WriteAt(2, 10, 'If start or stop is 0 field will be skipped');
     WriteAt(2, 11, 'A line starts at 1 and ends at 255, both positions will be included');
-    ProtArea3 := 1;
-    WriteColourAt(24, 2, UserArea33, PbFiArea4);                      { Display the text with its screen attribute. }
+    ProtArea2 := 1;
+    WriteColourAt(24, 2, SetuArea17, PbFiArea4);                      { Display the text with its screen attribute. }
     repeat
-      UserArea95 := UserArea33;
-      for SetuArea12 := 1 to 6 do begin
-        WriteAt(26, SetuArea12+1+1, NumberField(word(CnstArea93View[SetuArea12].a), 3));
-        WriteAt(34, SetuArea12+1+1, NumberField(word(CnstArea94View[SetuArea12].a), 3));
+      UserArea76 := SetuArea17;
+      for UserArea12 := 1 to 6 do begin
+        WriteAt(26, UserArea12+1+1, NumberField(word(CnstArea93View[UserArea12].a), 3));
+        WriteAt(34, UserArea12+1+1, NumberField(word(CnstArea94View[UserArea12].a), 3));
       end;
       SetHelpTopic('PHONEBOO.HLP', '^hBBSlist^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      LastKey := PickItem(1, 8, ProtArea3, ord(UserArea34), 1, 21, 0);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(1, 8, ProtArea2, ord(ModeArea38), 1, 21, 0);
       if LastKey<>27 then begin                                       { Check the keyboard input. }
-        case ProtArea3 of
+        case ProtArea2 of
           1: begin
             CallArea4 := 0;
             assign(PbFiArea18, PbFiArea4);
-            {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
+            {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
             reset(PbFiArea18);
             if ioresult=0 then begin
               {$I+}while not eof(PbFiArea18) and ((PbFiArea3<500) and (maxavail>8192)) do begin{$I-}
@@ -903,63 +903,63 @@ var
                 if PbFiArea2Ch<>#0 then begin
                   inc(CallArea4);
                   inc(PbFiArea3);
-                  getmem(DialArea27View[PbFiArea3], 249);             { Allocate the work area. }
-                  PWord(DialArea27View[PbFiArea3])^ := 0;
-                  PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
+                  getmem(FidoArea32View[PbFiArea3], 249);             { Allocate the work area. }
+                  PWord(FidoArea32View[PbFiArea3])^ := 0;
+                  PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
                   if (PbFiArea5<>0) and (PbFiArea5<>0) then begin
-                    PFields12(DialArea27View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea5, PbFiArea6-PbFiArea5+
+                    PFields12(FidoArea32View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea5, PbFiArea6-PbFiArea5+
   1));
                   end;
                   if (PbFiArea7<>0) and (PbFiArea7<>0) then begin
-                    PFields13(DialArea27View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea7, PbFiArea8-PbFiArea7+
+                    PFields13(FidoArea32View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea7, PbFiArea8-PbFiArea7+
   1));
                   end;
                   if (PbFiArea11<>0) and (PbFiArea11<>0) then begin
                     { Extract the required part of the string. }
-                    PFields19(DialArea27View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea11,
+                    PFields19(FidoArea32View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea11,
   PbFiArea12-PbFiArea11+1));
                   end;
                   if (PbFiArea13<>0) and (PbFiArea13<>0) then begin
-                    PFields20(DialArea27View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea13,
+                    PFields20(FidoArea32View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea13,
   PbFiArea14-PbFiArea13+1));
                   end;
                   if (PbFiArea15<>0) and (PbFiArea15<>0) then begin
-                    PFields14(DialArea27View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea15,
+                    PFields14(FidoArea32View[PbFiArea3])^.f := TrimRight(copy(PbFiArea2, PbFiArea15,
   PbFiArea16-PbFiArea15+1));
                   end;
                   if (PbFiArea9<>0) and (PbFiArea9<>0) then begin
                     PbFiArea2 := copy(PbFiArea2, PbFiArea9, PbFiArea10-PbFiArea9+1);
                     if pos('12', PbFiArea2)<>0 then begin             { Locate the text in the string. }
-                      PFields18(DialArea27View[PbFiArea3])^.f := 1200;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 1200;
                     end else if pos('24', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 2400;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 2400;
                     end else if pos('48', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 4800;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 4800;
                     end else if pos('96', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 9600;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 9600;
                     end else if pos('14', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 14400;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 14400;
                     end else if pos('16', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 16800;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 16800;
                     end else if pos('19', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 19200;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 19200;
                     end else if pos('21', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 21600;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 21600;
                     end else if pos('28', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 28800;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 28800;
                     end else if pos('38', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 38400;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 38400;
                     end else if pos('64', PbFiArea2)<>0 then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := 64000;
+                      PFields18(FidoArea32View[PbFiArea3])^.f := 64000;
                     end;
-                    if pointer(PFields18(DialArea27View[PbFiArea3])^.f)=nil then begin
-                      PFields18(DialArea27View[PbFiArea3])^.f := ModeArea6;
+                    if pointer(PFields18(FidoArea32View[PbFiArea3])^.f)=nil then begin
+                      PFields18(FidoArea32View[PbFiArea3])^.f := ModeArea6;
                     end;
                   end;
                 end;
               end;
               close(PbFiArea18);                                      { Release the file handle. }
-              NodeArea7 := ioresult;
+              NodeArea8 := ioresult;
               if PbFiArea3>=500 then begin
                 TermKeysUpdateTermKeys19('Phonebook is full, not all imported', 1);
               end else begin
@@ -972,21 +972,21 @@ var
             end;
           end;
           2: begin
-            UserArea6 := 1;
-            SetuArea12 := GetTermEng3(24, 2, 46, PbFiArea4);
-            UserArea6 := 0;
+            SetuArea8 := 1;
+            UserArea12 := GetTermEng3(24, 2, 46, PbFiArea4);
+            SetuArea8 := 0;
             if TermScrGetTermScr3(PbFiArea4, 46, 1, 1) then begin
             end;
             WriteAt(24, 2, PadRight(PbFiArea4, 46));
           end;
           3..8: begin
-            SetuArea12 := DrawWinPick3(26, ProtArea3, ord(UserArea33), SetuArea20, 3, 255,
-  CnstArea93View[ProtArea3-1-1].a);
-            SetuArea12 := DrawWinPick3(34, ProtArea3, ord(UserArea33), SetuArea20, 3, 255,
-  CnstArea94View[ProtArea3-1-1].a);
-            for SetuArea12 := 1 to 5 do begin
-              if CnstArea93View[SetuArea12].a>CnstArea94View[SetuArea12].a then begin
-                CnstArea94View[SetuArea12].a := CnstArea93View[SetuArea12].a;
+            UserArea12 := DrawWinPick3(26, ProtArea2, ord(SetuArea17), SetuArea18, 3, 255,
+  CnstArea93View[ProtArea2-1-1].a);
+            UserArea12 := DrawWinPick3(34, ProtArea2, ord(SetuArea17), SetuArea18, 3, 255,
+  CnstArea94View[ProtArea2-1-1].a);
+            for UserArea12 := 1 to 5 do begin
+              if CnstArea93View[UserArea12].a>CnstArea94View[UserArea12].a then begin
+                CnstArea94View[UserArea12].a := CnstArea93View[UserArea12].a;
               end;
             end;
             if PbFiArea6-PbFiArea5>29 then begin
@@ -1006,7 +1006,7 @@ var
             end;
           end;
         end;
-        if ProtArea3<>1 then begin
+        if ProtArea2<>1 then begin
           LastKey := 0;                                               { Check the keyboard input. }
         end;
       end;
@@ -1025,24 +1025,24 @@ var
   begin
     if PbFiArea3<>500 then begin
       inc(PbFiArea3);
-      getmem(DialArea27View[PbFiArea3], 249);                         { Allocate the work area. }
-      PWord(DialArea27View[PbFiArea3])^ := 0;
-      PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-      with PView3(@PFields12(DialArea27View[PbFiArea3])^.f)^ do begin
+      getmem(FidoArea32View[PbFiArea3], 249);                         { Allocate the work area. }
+      PWord(FidoArea32View[PbFiArea3])^ := 0;
+      PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+      with PView3(@PFields12(FidoArea32View[PbFiArea3])^.f)^ do begin
         FieldData7 := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3), [95], 32), 1, 30);
         Temp20 := copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 6), [95], 32), 1, 25);
         if TermKeysGetTermKeys7(Temp20, Flag) then begin
           delete(Temp20, 1, CnstArea87View[Flag].a);
-          Temp20 := FidoArea23View[Flag]+Temp20;
+          Temp20 := HostArea52View[Flag]+Temp20;
         end else begin
-          Temp20 := PbSeArea104+Temp20;
+          Temp20 := PbSeArea106+Temp20;
         end;
         FieldData8 := copy(Temp20, 1, 25);                            { Extract the required part of the string. }
         FieldCount3 := LeadingNumber(StrUtilGetStrUtil52(PbFiArea2, 7));
         ModemEdUpdateModemEd25(ord(EngArea24), FieldCount3);
-        Temp30 := KeysArea17+':'+KeysArea18+'/'+KeysArea19;
-        if KeysArea20<>'0' then begin
-          Temp30 := Temp30+'.'+KeysArea20;
+        Temp30 := KeysArea15+':'+KeysArea16+'/'+KeysArea17;
+        if KeysArea18<>'0' then begin
+          Temp30 := Temp30+'.'+KeysArea18;
         end;
         Temp30 := PadRight(Temp30, 16);
         if Value37>16 then begin
@@ -1071,12 +1071,12 @@ var
       Flag := CallArea4=1;
     end;
     reset(PbFiArea18);                                                { Open an existing file. }
-    OpenWindow(CentreCol-38, 7, char(CentreCol+38), char(15), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(CentreCol-38, 7, char(CentreCol+38), char(15), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Nodelist import ');
-    KeysArea17 := LongStr(FidoArea19);
-    KeysArea18 := '0';
-    KeysArea19 := '0';
-    UserArea95 := UserArea32;
+    KeysArea15 := LongStr(NodeArea12);
+    KeysArea16 := '0';
+    KeysArea17 := '0';
+    UserArea76 := UserArea28;
     PbFiArea := 0;
     {$I+}while not eof(PbFiArea18) and ((PbFiArea3<500) and (maxavail>8192)) do begin{$I-}
       ReadTermKeys(ord(Flag));
@@ -1092,7 +1092,7 @@ var
       TermKeysUpdateTermKeys19('Imported '+LongStr(PbFiArea)+' entries', 1);
     end;
     close(PbFiArea18);                                                { Release the file handle. }
-    NodeArea7 := ioresult;
+    NodeArea8 := ioresult;
     CloseWindow;
   end;
 
@@ -1116,17 +1116,17 @@ var
       Flag3 := CallArea4=1;
     end;
     reset(PbFiArea18);                                                { Open an existing file. }
-    OpenWindow(CentreCol-38, 7, char(CentreCol+38), char(10), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(CentreCol-38, 7, char(CentreCol+38), char(10), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Searching, any key to abort ');
-    UserArea95 := UserArea32;
-    HostArea6 := TermKeysGetTermKeys25(Arg12, CnstArea19View[FidoArea22].a);
+    UserArea76 := UserArea28;
+    HostArea10 := TermKeysGetTermKeys25(Arg12, CnstArea19View[FidoArea37].a);
     WriteAt(2, 1, 'Searching for: '+Arg12);
     WriteAt(2, 2, 'Reading line :         Found :');
-    FidoArea9 := false;
+    FidoArea18 := false;
     CallArea5 := 0;
     LastKey := 0;
     PbFiArea := 0;
-    {$I+}while not eof(PbFiArea18) and ((not FidoArea9 or Flag2) and ((LastKey=0) and ((PbFiArea3<500) and (
+    {$I+}while not eof(PbFiArea18) and ((not FidoArea18 or Flag2) and ((LastKey=0) and ((PbFiArea3<500) and (
   maxavail>8192)))) do
     begin{$I-}
       if CallArea5 mod 100=0 then begin
@@ -1137,21 +1137,21 @@ var
         end;
       end;
       ReadTermKeys(ord(Flag3));
-      if HostArea6<>0 then begin
+      if HostArea10<>0 then begin
         if TermKeysGetTermKeys10 then begin
           inc(PbFiArea);
-          FidoArea9 := true;
+          FidoArea18 := true;
           PbFilesUpdatePbFiles;
         end;
       end else if (PbFiArea2Ch<>#0) and (pos(Arg12, UpdateApmiApmo4(PbFiArea2))<>0) then begin
         inc(PbFiArea);
-        FidoArea9 := true;
+        FidoArea18 := true;
         PbFilesUpdatePbFiles;
       end;
     end;
     close(PbFiArea18);                                                { Release the file handle. }
-    NodeArea7 := ioresult;
-    if FidoArea9 then begin
+    NodeArea8 := ioresult;
+    if FidoArea18 then begin
       if not Flag2 then begin
         TermKeysUpdateTermKeys19('Found '+copy(ReplaceChars(StrUtilGetStrUtil52(PbFiArea2, 3), [95], 32), 1, 30), 1);
       end else begin
@@ -1173,7 +1173,7 @@ var
       rewrite(PbFiArea18);
       if ioresult=0 then begin
         TermKeysUpdateTermKeys18('Exporting');
-        {$I+}writeln(PbFiArea18, CentreText(' This list has been exported from Terminate version '+KeysArea5, 40)); {$I-}
+        {$I+}writeln(PbFiArea18, CentreText(' This list has been exported from Terminate version '+FidoArea15, 40)); {$I-}
         {$I+}writeln(PbFiArea18, RepeatChar(ord(CallArea16), 79)+#13#10); {$I-}
         {$I+}writeln(PbFiArea18, 'Location  : '+PbSeArea353); {$I-}
         {$I+}writeln(PbFiArea18, 'Phone #   : '+PbSeArea354+#13#10); {$I-}
@@ -1181,15 +1181,15 @@ var
         for CallArea4 := 1 to 10 do begin
           {$I+}writeln(PbFiArea18, 'Profile   : ', CallArea4, #13#10); {$I-}
           {$I+}writeln(PbFiArea18, 'Name      : '+CnstArea32View2[CallArea4].a); {$I-}
-          {$I+}writeln(PbFiArea18, 'Password  : '+CnstArea74View[CallArea4].a); {$I-}
-          {$I+}writeln(PbFiArea18, 'Prg.Pwd   : '+CnstArea75View[CallArea4]); {$I-}
+          {$I+}writeln(PbFiArea18, 'Password  : '+CnstArea72View[CallArea4].a); {$I-}
+          {$I+}writeln(PbFiArea18, 'Prg.Pwd   : '+CnstArea73View[CallArea4]); {$I-}
           {$I+}writeln(PbFiArea18, 'Address   : '+TermKeysGetTermKeys9(CnstArea19View3[CallArea4].a)); {$I-}
-          {$I+}writeln(PbFiArea18, 'Comment   : '+CnstArea76View[CallArea4]); {$I-}
+          {$I+}writeln(PbFiArea18, 'Comment   : '+CnstArea74View[CallArea4]); {$I-}
           {$I+}writeln(PbFiArea18, RepeatChar(ord(CallArea16), 79)+#13#10); {$I-}
         end;
         {$I+}writeln(PbFiArea18); {$I-}
         close(PbFiArea18);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         CloseWindow;
       end;
     end;
@@ -1199,7 +1199,7 @@ var
   procedure PbFilesSetName;
 
   begin
-    PbFiArea2 := PhonArea2+'.TXT';
+    PbFiArea2 := PhonArea3+'.TXT';
     if TermKeysGetTermKeys31(PbFiArea2, ' Enter name of Terminate commafile ', 0) and TermScrGetTermScr3(PbFiArea2, 80, 1,
   1) then begin
       assign(PbFiArea18, PbFiArea2);                                  { Associate the file with its DOS name. }
@@ -1207,31 +1207,31 @@ var
       if ioresult=0 then begin
         {$I+}while not eof(PbFiArea18) and ((PbFiArea3<500) and (maxavail>8192)) do begin{$I-}
           {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-          if (PbFiArea2Ch<>#0) and not (UserArea16 in ['%', ';']) then begin
+          if (PbFiArea2Ch<>#0) and not (HostArea11 in ['%', ';']) then begin
             inc(PbFiArea3);
-            getmem(DialArea27View[PbFiArea3], 249);
-            PWord(DialArea27View[PbFiArea3])^ := 0;
-            PbFilesClearPbFiles(PFields12(DialArea27View[PbFiArea3])^.f);
-            StrUtilCopyText(PFields12(DialArea27View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 1), 30);
-            StrUtilCopyText(PFields13(DialArea27View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 2), 25);
-            StrUtilCopyText(PFields14(DialArea27View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 5), 24);
-            StrUtilCopyText(PFields19(DialArea27View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 6), 40);
-            StrUtilCopyText(PFields20(DialArea27View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 7), 40);
-            PFields18(DialArea27View[PbFiArea3])^.f := LeadingNumber(StrUtilCopyText5(PbFiArea2, 3));
-            FidoArea9 := true;
+            getmem(FidoArea32View[PbFiArea3], 249);
+            PWord(FidoArea32View[PbFiArea3])^ := 0;
+            PbFilesClearPbFiles(PFields12(FidoArea32View[PbFiArea3])^.f);
+            StrUtilCopyText(PFields12(FidoArea32View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 1), 30);
+            StrUtilCopyText(PFields13(FidoArea32View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 2), 25);
+            StrUtilCopyText(PFields14(FidoArea32View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 5), 24);
+            StrUtilCopyText(PFields19(FidoArea32View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 6), 40);
+            StrUtilCopyText(PFields20(FidoArea32View[PbFiArea3])^.f, StrUtilCopyText5(PbFiArea2, 7), 40);
+            PFields18(FidoArea32View[PbFiArea3])^.f := LeadingNumber(StrUtilCopyText5(PbFiArea2, 3));
+            FidoArea18 := true;
             for CallArea4 := 1 to 16 do begin
-              if PFields18(DialArea27View[PbFiArea3])^.f=BaudRatesView[CallArea4] then begin
-                FidoArea9 := false;
+              if PFields18(FidoArea32View[PbFiArea3])^.f=BaudRatesView[CallArea4] then begin
+                FidoArea18 := false;
               end;
             end;
-            if FidoArea9 then begin
-              PFields18(DialArea27View[PbFiArea3])^.f := ModeArea6;
+            if FidoArea18 then begin
+              PFields18(FidoArea32View[PbFiArea3])^.f := ModeArea6;
             end;
             ImpoArea3 := StrUtilCopyText5(PbFiArea2, 4);
           end;
         end;
         close(PbFiArea18);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
       end;
     end;
   end;
@@ -1240,7 +1240,7 @@ var
   procedure PbFilesWriteFile2;
 
   begin
-    PbFiArea2 := PhonArea2+'.TXT';
+    PbFiArea2 := PhonArea3+'.TXT';
     if TermKeysGetTermKeys31(PbFiArea2, ' Export to file or PRN for printer ', 0) then begin
       assign(PbFiArea18, PbFiArea2);                                  { Associate the file with its DOS name. }
       rewrite(PbFiArea18);
@@ -1249,15 +1249,15 @@ var
         {$I+}writeln(PbFiArea18, '; Commafile exported by Terminate'); {$I-}
         {$I+}writeln(PbFiArea18, '; Format: "Name","Number","Baud","COM","Password","Comment 1",Comment 2"'#13#10); {$I-}
         for CallArea4 := 1 to PbFiArea3 do begin
-          {$I+}writeln(PbFiArea18, '"'+PFields12(DialArea27View[CallArea4])^.f+'","'+PFields13(
-  DialArea27View[CallArea4])^.f+'","'+LongStr(PFields18(
-    DialArea27View[CallArea4])^.f)+'","'+'","'+PFields14(DialArea27View[CallArea4])^.f+'","'+PFields19(
-  DialArea27View[CallArea4])^.f+'","'+PFields20(
-    DialArea27View[CallArea4])^.f+'"'); {$I-}
+          {$I+}writeln(PbFiArea18, '"'+PFields12(FidoArea32View[CallArea4])^.f+'","'+PFields13(
+  FidoArea32View[CallArea4])^.f+'","'+LongStr(PFields18(
+    FidoArea32View[CallArea4])^.f)+'","'+'","'+PFields14(FidoArea32View[CallArea4])^.f+'","'+PFields19(
+  FidoArea32View[CallArea4])^.f+'","'+PFields20(
+    FidoArea32View[CallArea4])^.f+'"'); {$I-}
         end;
         {$I+}writeln(PbFiArea18); {$I-}
         close(PbFiArea18);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         CloseWindow;
       end;
     end;
@@ -1285,14 +1285,14 @@ var
     CallArea4 := ShowDialogs('Export phonebook', 'Textfile', 'Printer (PRN)', 3, 1);
     if CallArea4<3 then begin
       if CallArea4=1 then begin
-        PbFiArea2 := PhonArea2+'.LST';
+        PbFiArea2 := PhonArea3+'.LST';
       end else begin
         PbFiArea2 := 'PRN';
       end;
       if (CallArea4=2) or (CallArea4=1) and TermKeysGetTermKeys31(PbFiArea2, ' Export to file or PRN for printer ', 0)
   then begin
-        SetuArea12 := ShowDialogs('Limit export', 'All information', 'Max 80 chars', 3, 1);
-        if SetuArea12<>3 then begin
+        UserArea12 := ShowDialogs('Limit export', 'All information', 'Max 80 chars', 3, 1);
+        if UserArea12<>3 then begin
           assign(PbFiArea18, PbFiArea2);                              { Associate the file with its DOS name. }
           rewrite(PbFiArea18);
           if ioresult=0 then begin
@@ -1301,23 +1301,23 @@ var
             end else begin
               TermKeysUpdateTermKeys18('Printing');
             end;
-            writeln(PbFiArea18, CentreText(' This list has been exported from Terminate version '+KeysArea5, 40));
+            writeln(PbFiArea18, CentreText(' This list has been exported from Terminate version '+FidoArea15, 40));
             writeln(PbFiArea18, #13#10+CentreText(CallArea10, 40)+#13#10);
             for CallArea4 := Num2 to Num3 do begin
-              if not Flag4 or Flag4 and (PWord(DialArea27View[CallArea4])^<>0) then begin
-                if SetuArea12=1 then begin
+              if not Flag4 or Flag4 and (PWord(FidoArea32View[CallArea4])^<>0) then begin
+                if UserArea12=1 then begin
                   { Finish the output line. }
-                  writeln(PbFiArea18, TrimRight(PadRight(PFields12(DialArea27View[CallArea4])^.f, 31)+' '+PadRight(
+                  writeln(PbFiArea18, TrimRight(PadRight(PFields12(FidoArea32View[CallArea4])^.f, 31)+' '+PadRight(
   PFields13(
-    DialArea27View[CallArea4])^.f, 25)+' '+PadRight(LongStr(PFields18(DialArea27View[CallArea4])^.f), 7)+' '+PadRight(
+    FidoArea32View[CallArea4])^.f, 25)+' '+PadRight(LongStr(PFields18(FidoArea32View[CallArea4])^.f), 7)+' '+PadRight(
   PFields19(
-    DialArea27View[CallArea4])^.f, 41)+' '+PadRight(PFields20(DialArea27View[CallArea4])^.f, 41)+PFields14(
-  DialArea27View[CallArea4])^.f));
+    FidoArea32View[CallArea4])^.f, 41)+' '+PadRight(PFields20(FidoArea32View[CallArea4])^.f, 41)+PFields14(
+  FidoArea32View[CallArea4])^.f));
                 end else begin
-                  writeln(PbFiArea18, TrimRight(PadRight(copy(PFields12(DialArea27View[CallArea4])^.f, 1, 20), 21)+
+                  writeln(PbFiArea18, TrimRight(PadRight(copy(PFields12(FidoArea32View[CallArea4])^.f, 1, 20), 21)+
   PadRight(PFields13(
-    DialArea27View[CallArea4])^.f, 26)+PadRight(LongStr(PFields18(DialArea27View[CallArea4])^.f), 7)+' '+PFields14(
-  DialArea27View[CallArea4])^.f));
+    FidoArea32View[CallArea4])^.f, 26)+PadRight(LongStr(PFields18(FidoArea32View[CallArea4])^.f), 7)+' '+PFields14(
+  FidoArea32View[CallArea4])^.f));
                 end;
               end;
             end;
@@ -1325,10 +1325,10 @@ var
             { Finish the output line. }
             writeln(PbFiArea18, CentreText('Exported '+LongStr(PbFiArea3)+' entries', 40));
             close(PbFiArea18);
-            NodeArea7 := ioresult;
+            NodeArea8 := ioresult;
             CloseWindow;
-            if NodeArea7<>0 then begin
-              TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea7), 1);
+            if NodeArea8<>0 then begin
+              TermKeysUpdateTermKeys19(FormatDialogsError(NodeArea8), 1);
             end;
           end;
         end;
@@ -1338,11 +1338,11 @@ var
 
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(ord(ScreenCols)-45, 2, char(ord(ScreenCols)-1-1), char(23), UserArea31, UserArea32, 3, 2, HostArea11,
+  OpenWindow(ord(ScreenCols)-45, 2, char(ord(ScreenCols)-1-1), char(23), UserArea26, UserArea28, 3, 2, UserArea27,
   ' Import/Export menu ');
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Import ³ Telix phonebook       3.1x/3.2x');
   WriteAt(2, 2, 'Import ³ Qmodem phonebook           4.3x');
   WriteAt(2, 3, 'Import ³ Qmodem phonebook           5.0x');
@@ -1363,13 +1363,13 @@ begin
   WriteAt(2, 18, 'Export ³ Commafile');
   WriteAt(2, 19, 'Export ³ Phonebook to printer/textfile');
   WriteAt(2, 20, 'Export ³ Userprofiles to textfile');
-  WriteAt(9, 0, UserArea8);
-  WriteAt(9, 21, UserArea9);
-  ColourRect(9, 0, 9, 21, ord(UserArea31));
+  WriteAt(9, 0, ModeArea2);
+  WriteAt(9, 21, ModeArea3);
+  ColourRect(9, 0, 9, 21, ord(UserArea26));
   SetHelpTopic('PHONEBOO.HLP', '^hI^n');                              { Select help for this screen. }
   repeat
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 20, PbFiArea17, ord(UserArea34), 1, 8, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 20, PbFiArea17, ord(ModeArea38), 1, 8, 0);
     if LastKey<>27 then begin
       if (PbFiArea17<=10) and (PbFiArea3>=500) then begin
         TermKeysUpdateTermKeys19('Phonebook is full', 1);
@@ -1407,7 +1407,7 @@ begin
           end;
           11: begin
             { Save the screen for the dialogue. }
-            OpenWindow(CentreCol-36, 7, char(CentreCol+36), char(18), UserArea31, UserArea32, 3, 1, HostArea11,
+            OpenWindow(CentreCol-36, 7, char(CentreCol+36), char(18), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Procomm Plus for Windows 1.00 ');
             WriteAt(2, 2, 'In Windows 3.1 you must install Generic / Text Only as a printer.');
             WriteAt(2, 3, 'Start Procomm+ for Windows. Open the phonebook.');
@@ -1438,11 +1438,11 @@ begin
   PbFiArea2, 45, 1, 1) then
     begin
               assign(PbFiArea18, PbFiArea2);                          { Associate the file with its DOS name. }
-              {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
+              {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
               reset(PbFiArea18);
               if ioresult=0 then begin
                 close(PbFiArea18);
-                NodeArea7 := ioresult;
+                NodeArea8 := ioresult;
                 PbFilesOpenAbort;
               end;
             end;
@@ -1456,11 +1456,11 @@ begin
             if TermKeysGetTermKeys31(PbFiArea2, ' Enter filename of nodelist (More='#24') ', 0) and TermScrGetTermScr3(
   PbFiArea2, 45, 1, 1) then begin
               assign(PbFiArea18, PbFiArea2);                          { Associate the file with its DOS name. }
-              {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
+              {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
               reset(PbFiArea18);
               if ioresult=0 then begin
                 close(PbFiArea18);
-                NodeArea7 := ioresult;
+                NodeArea8 := ioresult;
                 PbFiArea2Ch := chr(0);
                 if TermKeysGetTermKeys31(PbFiArea2, ' Search for ? (String or nodenumber) ', 0) then begin
                   PbFilesOpenAbort2(PbFiArea2);
@@ -1489,7 +1489,7 @@ begin
   until LastKey=27;                                                   { Check the keyboard input. }
   LastKey := 0;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 end.

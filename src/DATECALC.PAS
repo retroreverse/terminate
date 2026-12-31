@@ -15,7 +15,7 @@ procedure SetDateCalc4(var Arg6; var Arg7; Arg3: integer; Arg4: longint);
 procedure DosUtil4UpdateDosUtil44(var Arg3; var Arg4);
 procedure ClearDosUtil4(var Arg3; var Arg4);
 procedure DateCalcReadDate;
-procedure UpdateDateCalc;
+procedure DosUtil4UpdateDosUtil45;
 implementation
 
 { Test the century and 4000 year exceptions. }
@@ -300,7 +300,7 @@ begin
 end;
 
 
-procedure UpdateDateCalc;
+procedure DosUtil4UpdateDosUtil45;
 
 begin
   DateCalcReadDate;

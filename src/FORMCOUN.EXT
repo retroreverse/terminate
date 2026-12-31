@@ -2,7 +2,7 @@
 {$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-}
 unit Imports;
 interface
-var DgroArea19: byte;
+var DgroArea47: byte;
 function LongStr(Number: longint): string;
 implementation
 function LongStr(Number: longint): string;

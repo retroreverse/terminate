@@ -23,7 +23,7 @@ begin
     jne @Branch3
     jmp @Branch2
   @Branch3:
-    mov dx,$26
+    mov dx,$28
     inc dx
     mov ax,$3D02
     int $21

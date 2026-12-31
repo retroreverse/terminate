@@ -4,8 +4,6 @@ unit Imports;
 interface
 type
   PLongint = ^longint;
-var EmulArea66: longint;
-var EmulArea67: longint;
 var EmulArea68: longint;
 var EmulArea69: longint;
 var EmulArea70: longint;
@@ -15,7 +13,9 @@ var EmulArea73: longint;
 var EmulArea74: longint;
 var EmulArea75: longint;
 var EmulArea76: longint;
-var SounArea14: word;
+var EmulArea77: longint;
+var EmulArea78: longint;
+var SounArea15: word;
 procedure TaskEnvUpdateTaskEnv5;
 implementation
 procedure TaskEnvUpdateTaskEnv5;

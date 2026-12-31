@@ -4,9 +4,9 @@ unit Imports;
 interface
 type
   TWordArray2 = array[0..1] of word;
-var CnstArea116View: TWordArray2;
+var CnstArea118View: TWordArray2;
 var PortResult: word;
-var DgroArea202: byte;
+var DgroArea335: byte;
 var MiscArea: word;
 var Crc32Table: byte;
 implementation

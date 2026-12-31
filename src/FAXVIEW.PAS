@@ -18,13 +18,13 @@ var
   Temp3: TByteArray1;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-30, 1, char(CentreCol+30), char(10), ProtArea11, ProtArea12, 3, 1, ScrArea13, ' Testing modem ');
+  OpenWindow(CentreCol-30, 1, char(CentreCol+30), char(10), ProtArea10, NodeArea11, 3, 1, ScrArea17, ' Testing modem ');
   RunWindows4;
-  UserArea95 := ProtArea11;
-  WindowsUpdateWindows44(15, 0, UserArea8+RepeatChar(ord(UserArea12), 8)+UserArea9);
-  UserArea95 := ProtArea12;
+  UserArea76 := ProtArea10;
+  WindowsUpdateWindows44(15, 0, ModeArea2+RepeatChar(ord(DialArea4), 8)+ModeArea3);
+  UserArea76 := NodeArea11;
   WriteAt(2, 1, 'Reset');
   WriteAt(2, 2, 'Device');
   WriteAt(2, 3, 'Port');
@@ -33,7 +33,7 @@ begin
   WriteAt(2, 6, 'Class 2');
   WriteAt(2, 7, 'Fax baud');
   WriteAt(2, 8, 'Fast init');
-  UserArea95 := ScrArea13;
+  UserArea76 := ScrArea17;
   WriteAt(17, 1, 'Setting defaults');
   SetDialer(char(FaxVArea2), 0);
   WriteAt(17, 2, CnstAreaView[FaxVArea2].a);
@@ -45,27 +45,27 @@ begin
   FaxVArea6 := 1;
   FaxVArea8 := 48;
   FaxVArea14 := 'ATDT';
-  FaxRArea34 := ImpoArea9;
-  FaxRArea6 := nil;
+  FaxRArea36 := ImpoArea9;
+  FaxRArea7 := nil;
   CallArea4 := FaxVArea;
   FaxVArea := 120;
   if EngArea8<>nil then begin
-    FaxClassSetStatus9(FaxRArea6, '', longint(EngArea8));
-    if FaxRArea6<>nil then begin
-      if FaxClassGetFaxClass22(FaxRArea6, Value, Value2, Temp, 1) then begin
+    FaxClassSetStatus9(FaxRArea7, '', longint(EngArea8));
+    if FaxRArea7<>nil then begin
+      if FaxClassGetFaxClass22(FaxRArea7, Value, Value2, Temp, 1) then begin
         WriteAt(17, 5, YesNo(boolean(Value)));
         WriteAt(17, 6, YesNo(boolean(Value2)));
         if Value2<>0 then begin
           FaxVArea3 := 3;
-          GetFaxClass(FaxRArea6, 3);
-          DispatchFaxClass(FaxRArea6, Total, Temp3);
+          GetFaxClass(FaxRArea7, 3);
+          DispatchFaxClass(FaxRArea7, Total, Temp3);
           WriteAt(17, 7, LongStr(Total)+' bits/second (maximum)');
         end else begin
           FaxVArea4 := 2;
           WriteAt(17, 7, '9600 bits/second');
         end;
         writeln(StdOutput);                                           { Finish the output line. }
-        if FaxClassSetStatus4(FaxRArea6, 'ATZ') then begin
+        if FaxClassSetStatus4(FaxRArea7, 'ATZ') then begin
           FaxVArea6 := 0;
           WriteAt(17, 8, 'Yes');
         end else begin
@@ -74,7 +74,7 @@ begin
       end else begin
         TermKeysUpdateTermKeys19('Could not detect a faxmodem on device', 1);
       end;
-      FreeFaxClass3(FaxRArea6);
+      FreeFaxClass3(FaxRArea7);
     end;
   end;
   FaxVArea := CallArea4;
@@ -86,7 +86,7 @@ begin
   end;
   LastKey := 0;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
 end;
 
 
@@ -124,23 +124,23 @@ procedure FaxViewUpdateFaxView2;
   procedure UpdateFaxView;
 
   begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-10, 4, char(CentreCol+10), char(11), UserArea31, UserArea32, 3, 1, HostArea11, ' Fax bps Rate ');
-    UserArea95 := UserArea32;
-    FileArea14 := chr(1);
+    OpenWindow(CentreCol-10, 4, char(CentreCol+10), char(11), UserArea26, UserArea28, 3, 1, UserArea27, ' Fax bps Rate ');
+    UserArea76 := UserArea28;
+    FileArea19 := chr(1);
     for CallArea4 := 1 to 6 do begin
-      WriteAt(2, ord(CallArea4Ch), NumberField(DgroArea199View[CallArea4], 5));
-      if DgroArea199View[CallArea4]=FaxVArea5 then begin
-        FileArea14 := CallArea4Ch;
+      WriteAt(2, ord(CallArea4Ch), NumberField(DgroArea330View[CallArea4], 5));
+      if DgroArea330View[CallArea4]=FaxVArea5 then begin
+        FileArea19 := CallArea4Ch;
       end;
     end;
     SetHelpTopic('FAXMANAG.HLP', '');
-    if PickItem(1, 6, FileArea14, ord(UserArea34), 1, 0, 0)=13 then begin
-      FaxVArea5 := DgroArea199View[ord(FileArea14)];
+    if PickItem(1, 6, FileArea19, ord(ModeArea38), 1, 0, 0)=13 then begin
+      FaxVArea5 := DgroArea330View[ord(FileArea19)];
     end;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
   end;
 
 
@@ -149,31 +149,31 @@ procedure FaxViewUpdateFaxView2;
     procedure FaxViewUpdatePrint;
 
     begin
-      UpdateWindows;
+      WinPickUpdateWinPick17;
       { Save the screen for the dialogue. }
-      OpenWindow(2, 12, char(40), char(20), UserArea31, UserArea32, 1, 2, HostArea11, ' Select printer ');
-      UserArea95 := UserArea32;
+      OpenWindow(2, 12, char(40), char(20), UserArea26, UserArea28, 1, 2, UserArea27, ' Select printer ');
+      UserArea76 := UserArea28;
       for CallArea4 := 1 to 7 do begin
         WriteAt(2, ord(CallArea4Ch), GetPrint(ord(CallArea4Ch)));
       end;
       SetHelpTopic('FAXMANAG.HLP', '^hPrinter setup^n');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-      LastKey := PickItem(1, 7, FaxRArea27, ord(UserArea34), 1, 0, 0);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+      LastKey := PickItem(1, 7, FaxRArea29, ord(ModeArea38), 1, 0, 0);
       CloseWindow;
-      UpdateWindows2;
+      WinPickUpdateWinPick18;
       LastKey := 0;                                                   { Check the keyboard input. }
     end;
 
 
   begin
-    UpdateWindows;
-    OpenWindow(CentreCol-37, 14, char(CentreCol+38), char(22), UserArea31, UserArea32, 3, 1, HostArea11,
+    WinPickUpdateWinPick17;
+    OpenWindow(CentreCol-37, 14, char(CentreCol+38), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Printer setup ');
-    UserArea95 := UserArea31;
-    ProcessWindows(21, 1, 21, 7, ord(UserArea12));
-    WriteAt(21, 0, UserArea8);
-    WriteAt(21, 8, UserArea9);
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea26;
+    ProcessWindows(21, 1, 21, 7, ord(DialArea4));
+    WriteAt(21, 0, ModeArea2);
+    WriteAt(21, 8, ModeArea3);
+    UserArea76 := UserArea28;
     TermKeysUpdateTermKeys16(2, 1, 'P', 'Printer');
     TermKeysUpdateTermKeys16(2, 2, 'R', 'Printer path');
     TermKeysUpdateTermKeys16(2, 3, 'A', 'Auto print');
@@ -181,19 +181,19 @@ procedure FaxViewUpdateFaxView2;
     TermKeysUpdateTermKeys16(2, 5, 'S', 'Suppress blanks');
     TermKeysUpdateTermKeys16(2, 6, 'I', 'Print header');
     TermKeysUpdateTermKeys16(2, 7, 'E', 'External printing');
-    UserArea95 := UserArea33;
-    WriteAt(23, 1, GetPrint(FaxRArea27));
-    WriteAt(23, 2, FaxRArea28);
-    WriteAt(23, 3, OnOff(FaxRArea32));
-    WriteAt(23, 4, OnOff(boolean(FaxRArea30)));
-    WriteAt(23, 5, OnOff(FaxRArea31));
-    WriteAt(23, 6, OnOff(boolean(FaxRArea33)));
-    WriteAt(23, 7, FaxRArea29);
+    UserArea76 := SetuArea17;
+    WriteAt(23, 1, GetPrint(FaxRArea29));
+    WriteAt(23, 2, FaxRArea30);
+    WriteAt(23, 3, OnOff(FaxRArea34));
+    WriteAt(23, 4, OnOff(boolean(FaxRArea32)));
+    WriteAt(23, 5, OnOff(FaxRArea33));
+    WriteAt(23, 6, OnOff(boolean(FaxRArea35)));
+    WriteAt(23, 7, FaxRArea31);
     repeat
       PbFiArea2 := 'PRAUSI';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
       SetHelpTopic('FAXMANAG.HLP', '');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
       HelpArea := 'Printer to use';
       HelpArea2 := 'PRN,LPT1,LPT2,LPT3 or path+filename';
       HelpArea3 := 'Print out incoming faxes at once';
@@ -202,54 +202,54 @@ procedure FaxViewUpdateFaxView2;
       HelpArea6 := 'Print header at the top of each page';
       HelpArea7 := 'External program to print faxes, use /DCX to export to DCX instead of PCX';
       { Check the keyboard input. }
-      LastKey := PickItem(1, 7, FaxVArea23, ord(UserArea34), 1, 20, 1);
+      LastKey := PickItem(1, 7, FaxVArea23, ord(ModeArea38), 1, 20, 1);
       if LastKey=13 then begin
         case FaxVArea23 of
           1: begin
             FaxViewUpdatePrint;
-            WriteAt(23, 1, PadRight(GetPrint(FaxRArea27), 50));
+            WriteAt(23, 1, PadRight(GetPrint(FaxRArea29), 50));
           end;
           2: begin
-            UserArea6 := 1;
-            SetuArea12 := GetTermEng3(23, 2, 46, FaxRArea28);
-            UserArea6 := 0;
+            SetuArea8 := 1;
+            UserArea12 := GetTermEng3(23, 2, 46, FaxRArea30);
+            SetuArea8 := 0;
           end;
           3: begin
-            ToggleOnOff(23, 3, FaxRArea32);
+            ToggleOnOff(23, 3, FaxRArea34);
           end;
           4: begin
-            ToggleOnOff(23, 4, FaxRArea30);
+            ToggleOnOff(23, 4, FaxRArea32);
           end;
           5: begin
-            ToggleOnOff(23, 5, FaxRArea31);
+            ToggleOnOff(23, 5, FaxRArea33);
           end;
           6: begin
-            ToggleOnOff(23, 6, FaxRArea33);
+            ToggleOnOff(23, 6, FaxRArea35);
           end;
           7: begin
-            SetuArea12 := GetTermEng3(23, 7, 40, FaxRArea29);
+            UserArea12 := GetTermEng3(23, 7, 40, FaxRArea31);
           end;
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
       end;
     until LastKey=27;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
   end;
 
 
   procedure FaxViewUpdatePath;
 
   begin
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-37, 12, char(CentreCol+38), char(22), UserArea31, UserArea32, 3, 1, HostArea11,
+    OpenWindow(CentreCol-37, 12, char(CentreCol+38), char(22), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Filenames & paths ');
-    UserArea95 := UserArea31;
-    ProcessWindows(21, 1, 21, 9, ord(UserArea12));
-    WriteAt(21, 0, UserArea8);
-    WriteAt(21, 10, UserArea9);
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea26;
+    ProcessWindows(21, 1, 21, 9, ord(DialArea4));
+    WriteAt(21, 0, ModeArea2);
+    WriteAt(21, 10, ModeArea3);
+    UserArea76 := UserArea28;
     TermKeysUpdateTermKeys16(2, 1, 'F', 'Fax path');
     TermKeysUpdateTermKeys16(2, 2, 'A', 'Fax receive path');
     TermKeysUpdateTermKeys16(2, 3, 'X', 'Fax transmit path');
@@ -260,22 +260,22 @@ procedure FaxViewUpdateFaxView2;
     TermKeysUpdateTermKeys16(2, 8, 'P', 'Fax phonebook');
     TermKeysUpdateTermKeys16(2, 9, 'I', 'Fax viewer');
     WriteAt(31, 8, '.FON');
-    UserArea95 := UserArea33;
-    WriteAt(23, 1, FaxCArea32);
-    WriteAt(23, 2, FaxRArea24);
+    UserArea76 := SetuArea17;
+    WriteAt(23, 1, FaxCArea28);
+    WriteAt(23, 2, FaxRArea26);
     WriteAt(23, 3, FaxVArea18);
-    WriteAt(23, 4, PbSeArea402);
-    WriteAt(23, 5, PbSeArea403);
+    WriteAt(23, 4, PbSeArea401);
+    WriteAt(23, 5, PbSeArea402);
     WriteAt(23, 6, FaxVArea19);
-    WriteAt(23, 7, FaxRArea25);
-    WriteAt(23, 8, FaxRArea26);
+    WriteAt(23, 7, FaxRArea27);
+    WriteAt(23, 8, FaxRArea28);
     WriteAt(23, 9, FaxVArea20);
     repeat
       PbFiArea2 := 'FAXOHCVPI';
-      move(UserArea16, UserArea18, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
-      UserArea6 := 1;
+      move(HostArea11, HostArea27, ord(PbFiArea2Ch));                 { Copy the data to the destination. }
+      SetuArea8 := 1;
       SetHelpTopic('FAXMANAG.HLP', '');
-      UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+      ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
       HelpArea := 'Path where all datafiles and fax utilities are located';
       HelpArea2 := 'Path to store incoming faxes';
       HelpArea3 := 'Path to use for outgoing faxes';
@@ -286,68 +286,68 @@ procedure FaxViewUpdateFaxView2;
       HelpArea8 := 'Phonebook for your fax numbers';
       HelpArea9 := 'Program to view faxes. Example: FAXSHOW /S (start scaled)';
       { Check the keyboard input. }
-      LastKey := PickItem(1, 9, FaxVArea22, ord(UserArea34), 1, 20, 1);
+      LastKey := PickItem(1, 9, FaxVArea22, ord(ModeArea38), 1, 20, 1);
       if LastKey=13 then begin
         case FaxVArea22 of
           1: begin
             repeat
-              SetuArea12 := WinPickGetWinPick22(23, 1, UserArea33, char(SetuArea20), 45, FaxCArea32, SetuArea-SetuArea2);
-              FaxCArea32 := AddBackslash(TrimChars(FaxCArea32, [32]));
-            until TermScrFindDirectory(FaxCArea32);
+              UserArea12 := WinPickGetWinPick22(23, 1, SetuArea17, char(SetuArea18), 45, FaxCArea28, SetuArea-SetuArea2);
+              FaxCArea28 := AddBackslash(TrimChars(FaxCArea28, [32]));
+            until TermScrFindDirectory(FaxCArea28);
           end;
           2: begin
             repeat
-              SetuArea12 := WinPickGetWinPick22(23, 2, UserArea33, char(SetuArea20), 45, FaxRArea24, SetuArea-SetuArea2);
-              FaxRArea24 := AddBackslash(TrimChars(FaxRArea24, [32]));
-            until TermScrFindDirectory(FaxRArea24);
+              UserArea12 := WinPickGetWinPick22(23, 2, SetuArea17, char(SetuArea18), 45, FaxRArea26, SetuArea-SetuArea2);
+              FaxRArea26 := AddBackslash(TrimChars(FaxRArea26, [32]));
+            until TermScrFindDirectory(FaxRArea26);
           end;
           3: begin
             repeat
-              SetuArea12 := WinPickGetWinPick22(23, 3, UserArea33, char(SetuArea20), 45, FaxVArea18, SetuArea-SetuArea2);
+              UserArea12 := WinPickGetWinPick22(23, 3, SetuArea17, char(SetuArea18), 45, FaxVArea18, SetuArea-SetuArea2);
               FaxVArea18 := AddBackslash(TrimChars(FaxVArea18, [32]));
             until TermScrFindDirectory(FaxVArea18);
           end;
           4: begin
-            SetuArea12 := GetTermEng3(23, 4, 12, PbSeArea402);
+            UserArea12 := GetTermEng3(23, 4, 12, PbSeArea401);
           end;
           5: begin
-            SetuArea12 := GetTermEng3(23, 5, 12, PbSeArea403View);
+            UserArea12 := GetTermEng3(23, 5, 12, PbSeArea402View);
           end;
           6: begin
-            SetuArea12 := GetTermEng3(23, 6, 12, FaxVArea19);
+            UserArea12 := GetTermEng3(23, 6, 12, FaxVArea19);
           end;
           7: begin
-            if (SetuArea10=139) and (StarArea11=0) then begin
+            if (SetuArea10=139) and (StarArea12=0) then begin
               ShowDialogsConfiguration;
             end else begin
-              SetuArea12 := GetTermEng3(23, 7, 12, FaxRArea25);
-              if (FaxRArea25Value<>0) and ConfirmChoice('Edit cover file', 0, 1) then begin
-                ReportDialogsEditor(FaxCArea32+FaxRArea25);
+              UserArea12 := GetTermEng3(23, 7, 12, FaxRArea27);
+              if (FaxRArea27Value<>0) and ConfirmChoice('Edit cover file', 0, 1) then begin
+                ReportDialogsEditor(FaxCArea28+FaxRArea27);
               end;
             end;
           end;
           8: begin
             if TermKeysGetTermKeys22(2) then begin
-              if FidoArea8<>0 then begin
+              if FidoArea16<>0 then begin
                 PhoneUIClearSave(0);
               end;
-              ModemEdUpdateModemEd9(FaxRArea26);
+              ModemEdUpdateModemEd9(FaxRArea28);
               { Display the text with its screen attribute. }
-              WriteColourAt(23, 8, UserArea33, PadRight(FaxRArea26, 8));
-              PhonArea2 := FaxRArea26;
+              WriteColourAt(23, 8, SetuArea17, PadRight(FaxRArea28, 8));
+              PhonArea3 := FaxRArea28;
               PhoneUISetSize;
             end;
           end;
           9: begin
-            SetuArea12 := GetTermEng3(23, 9, 30, FaxVArea20);
+            UserArea12 := GetTermEng3(23, 9, 30, FaxVArea20);
           end;
         end;
         LastKey := 0;
       end;
     until LastKey=27;                                                 { Check the keyboard input. }
-    UserArea6 := 0;
+    SetuArea8 := 0;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
   end;
 
 
@@ -366,13 +366,13 @@ procedure FaxViewUpdateFaxView2;
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea31, UserArea32, 3, 0, HostArea11,
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(23), UserArea26, UserArea28, 3, 0, UserArea27,
   ' Fax configuration ');
-  UserArea95 := UserArea31;
-  ProcessWindows(21, 1, 21, 21, ord(UserArea12));
-  WriteAt(21, 0, UserArea8);
-  WriteAt(21, 22, UserArea9);
-  UserArea95 := UserArea32;
+  UserArea76 := UserArea26;
+  ProcessWindows(21, 1, 21, 21, ord(DialArea4));
+  WriteAt(21, 0, ModeArea2);
+  WriteAt(21, 22, ModeArea3);
+  UserArea76 := UserArea28;
   TermKeysUpdateTermKeys16(2, 1, 'A', 'Auto config');
   TermKeysUpdateTermKeys16(2, 2, 'V', 'Fax device');
   TermKeysUpdateTermKeys16(2, 3, 'C', 'Class');
@@ -396,31 +396,31 @@ begin
   TermKeysUpdateTermKeys16(2, 19, 'M', 'Incoming control');
   TermKeysUpdateTermKeys16(2, 20, 'F', 'Filenames & paths');
   TermKeysUpdateTermKeys16(2, 21, 'P', 'Printer setup');
-  UserArea95 := UserArea33;
+  UserArea76 := SetuArea17;
   WriteAt(23, 2, DeviDialGetError(FaxVArea2));
   OpenDial;
-  WriteAt(23, 9, FaxRArea21);
-  WriteAt(23, 10, OnOff(boolean(FaxCArea27)));
+  WriteAt(23, 9, FaxRArea22);
+  WriteAt(23, 10, OnOff(boolean(FaxCArea23)));
   WriteAt(23, 11, LongStr(FaxVArea9));
   WriteAt(23, 12, StrUtilGetStrUtil50(FaxVArea10, 53));
   WriteAt(29, 13, LongStr(word(FaxVArea11)));
   WriteAt(48, 13, LongStr(word(FaxVArea12)));
   WriteAt(68, 13, LongStr(FaxVArea13));
   WriteAt(23, 15, LongStr(FaxVArea15));
-  WriteAt(23, 16, LongStr(word(FaxPArea6)));
-  WriteAt(23, 17, LongStr(word(FaxRArea22)));
-  WriteAt(41, 17, LongStr(FaxDArea5));
+  WriteAt(23, 16, LongStr(word(FaxRArea23)));
+  WriteAt(23, 17, LongStr(word(FaxRArea24)));
+  WriteAt(41, 17, LongStr(FaxDArea8));
   WriteAt(23, 18, LongStr(word(FaxVArea16)));
   WriteAt(23, 19, OnOff(boolean(FaxVArea17)));
   repeat
     PbFiArea2 := 'AVCRXOIELNWHZDUTSGMFP';
-    move(UserArea16, UserArea18, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
+    move(HostArea11, HostArea27, ord(PbFiArea2Ch));                   { Copy the data to the destination. }
     SetHelpTopic('FAXMANAG.HLP', '');
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
     HelpArea := 'Test and reset faxmodem to default values';
     HelpArea2 := 'Which device to use for fax operation';
     HelpArea3 := 'Which class should be used for sending/receiving';
-    HelpArea4 := 'Which class to use when carrier allready was established';
+    HelpArea4 := 'Which class to use when carrier already was established';
     HelpArea5 := 'Maximum fax bps rate, 2400-14400, default is 9600';
     HelpArea6 := 'Use 2400 baud when initialising modem';
     HelpArea7 := 'String to enable features like software flowcontrol, return to select from list';
@@ -439,7 +439,7 @@ begin
     HelpArea20 := 'Setup filenames';
     HelpArea21 := 'Setup printer';
     { Check the keyboard input. }
-    LastKey := PickItem(1, 21, FaxVArea21, ord(UserArea34), 1, 20, 1);
+    LastKey := PickItem(1, 21, FaxVArea21, ord(ModeArea38), 1, 20, 1);
     if LastKey=13 then begin
       case FaxVArea21 of
         1: begin
@@ -451,7 +451,7 @@ begin
         2: begin
           ShowDialogsDevice(50, FaxVArea2);
           { Display the text with its screen attribute. }
-          WriteColourAt(23, 2, UserArea33, DeviDialGetError(FaxVArea2));
+          WriteColourAt(23, 2, SetuArea17, DeviDialGetError(FaxVArea2));
         end;
         3: begin
           inc(FaxVArea4);
@@ -471,7 +471,7 @@ begin
         5: begin
           UpdateFaxView;
           { Display the text with its screen attribute. }
-          WriteColourAt(23, 5, UserArea33, LongStr(FaxVArea5)+'  ');
+          WriteColourAt(23, 5, SetuArea17, LongStr(FaxVArea5)+'  ');
           if FaxVArea5>9600 then begin
             TermKeysUpdateTermKeys20('Setting the baud rate higher than 9600, can result in slow faxes', 40, 1);
           end;
@@ -487,7 +487,7 @@ begin
             end;
             OpenDial;
           end else begin
-            SetuArea12 := GetTermEng3(23, 7, 38, FaxVArea7);
+            UserArea12 := GetTermEng3(23, 7, 38, FaxVArea7);
           end;
         end;
         8: begin
@@ -502,14 +502,14 @@ begin
           if SetuArea10=139 then begin
             ShowDialogsConfiguration;
           end else begin
-            SetuArea12 := GetTermEng3(23, 9, 16, FaxRArea21);
+            UserArea12 := GetTermEng3(23, 9, 16, FaxRArea22);
           end;
         end;
         10: begin
-          if (SetuArea10=139) and (StarArea11=0) then begin
+          if (SetuArea10=139) and (StarArea12=0) then begin
             ShowDialogsConfiguration;
           end else begin
-            ToggleOnOff(23, 10, FaxCArea27);
+            ToggleOnOff(23, 10, FaxCArea23);
           end;
         end;
         11: begin
@@ -518,39 +518,39 @@ begin
           end else begin
             FaxVArea9 := 1728;
           end;
-          WriteColourAt(23, 11, UserArea33, LongStr(FaxVArea9));      { Display the text with its screen attribute. }
+          WriteColourAt(23, 11, SetuArea17, LongStr(FaxVArea9));      { Display the text with its screen attribute. }
         end;
         12: begin
           LastKey := TermKeysGetTermKeys30(FaxVArea10, PadRight('Top line for each faxed page (small font)', 70), 75,
   SetuArea);
-          WriteColourAt(23, 12, UserArea33, PadRight(StrUtilGetStrUtil50(FaxVArea10, 53), 53));
+          WriteColourAt(23, 12, SetuArea17, PadRight(StrUtilGetStrUtil50(FaxVArea10, 53), 53));
         end;
         13: begin
-          SetuArea12 := DrawWinPick3(29, 13, ord(UserArea33), SetuArea20, 3, 255, FaxVArea11);
-          if SetuArea12<>27 then begin
-            SetuArea12 := DrawWinPick3(48, 13, ord(UserArea33), SetuArea20, 3, 255, FaxVArea12);
+          UserArea12 := DrawWinPick3(29, 13, ord(SetuArea17), SetuArea18, 3, 255, FaxVArea11);
+          if UserArea12<>27 then begin
+            UserArea12 := DrawWinPick3(48, 13, ord(SetuArea17), SetuArea18, 3, 255, FaxVArea12);
           end;
-          if SetuArea12<>27 then begin
-            SetuArea12 := DrawWinPick4(68, 13, ord(UserArea33), SetuArea20, 4, 2048, FaxVArea13);
+          if UserArea12<>27 then begin
+            UserArea12 := DrawWinPick4(68, 13, ord(SetuArea17), SetuArea18, 4, 2048, FaxVArea13);
           end;
         end;
         14: begin
-          SetuArea12 := GetTermEng3(23, 14, 35, FaxVArea14);
+          UserArea12 := GetTermEng3(23, 14, 35, FaxVArea14);
         end;
         15: begin
-          SetuArea12 := DrawWinPick4(23, 15, ord(UserArea33), SetuArea20, 3, 999, FaxVArea15);
+          UserArea12 := DrawWinPick4(23, 15, ord(SetuArea17), SetuArea18, 3, 999, FaxVArea15);
         end;
         16: begin
-          SetuArea12 := DrawWinPick3(23, 16, ord(UserArea33), SetuArea20, 3, 255, FaxPArea6);
+          UserArea12 := DrawWinPick3(23, 16, ord(SetuArea17), SetuArea18, 3, 255, FaxRArea23);
         end;
         17: begin
-          SetuArea12 := DrawWinPick3(23, 17, ord(UserArea33), SetuArea20, 2, 100, FaxRArea22);
-          if SetuArea12<>27 then begin
-            SetuArea12 := DrawWinPick4(41, 17, ord(UserArea33), SetuArea20, 3, 999, FaxDArea5);
+          UserArea12 := DrawWinPick3(23, 17, ord(SetuArea17), SetuArea18, 2, 100, FaxRArea24);
+          if UserArea12<>27 then begin
+            UserArea12 := DrawWinPick4(41, 17, ord(SetuArea17), SetuArea18, 3, 999, FaxDArea8);
           end;
         end;
         18: begin
-          SetuArea12 := DrawWinPick3(23, 18, ord(UserArea33), SetuArea20, 2, 8, FaxVArea16);
+          UserArea12 := DrawWinPick3(23, 18, ord(SetuArea17), SetuArea18, 2, 8, FaxVArea16);
         end;
         19: begin
           if SetuArea10=139 then begin
@@ -570,7 +570,7 @@ begin
     end;
   until LastKey=27;
   CloseWindow;
-  if SetuArea59<>0 then begin
+  if SetuArea57<>0 then begin
     TermKeysSetWrite(0);
   end;
 end;

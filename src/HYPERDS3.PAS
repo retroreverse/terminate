@@ -5,11 +5,11 @@ interface
 uses Imports;
 implementation
 
-procedure UpdateHyperDsk; near; assembler;
+procedure HyperDskUpdateHyperDsk11; near; assembler;
 
   asm
     mov ah,byte ptr HypeArea
-    mov bx,$4448
+    mov bx,offset HypeArea2
     int $2F
   end;
 

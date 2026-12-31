@@ -45,7 +45,7 @@ var
   Value3: byte absolute Idx4;
 
 begin
-  Idx4 := ProtArea22;
+  Idx4 := ProtArea20;
   if Value3=0 then begin
     Idx4 := '.';
   end;
@@ -74,31 +74,31 @@ var
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea31, UserArea32, 3, 0, HostArea11,
+  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(25), UserArea26, UserArea28, 3, 0, UserArea27,
     ' Greenwich Mean Time (G.M.T.) & time zones ');
   RunWindows4;
   WriteAt(2, 2, 'Greenwich Mean Time');
   WriteAt(2, 4, 'Your country');
-  WriteColourAt(2, 6, ModeArea39, 'Time zones');
-  WriteColourAt(3, 7, UserArea32, 'Lowest      GMT');
+  WriteColourAt(2, 6, ModeArea37, 'Time zones');
+  WriteColourAt(3, 7, UserArea28, 'Lowest      GMT');
   WriteAt(3, 8, 'Highest     GMT');
   WriteAt(3, 9, 'Your zone   GMT');
   WriteAt(2, 11, 'Other country');
-  WriteColourAt(2, 13, ModeArea39, 'Time zones');                     { Display the text with its screen attribute. }
-  WriteColourAt(3, 14, UserArea32, 'Lowest      GMT');
+  WriteColourAt(2, 13, ModeArea37, 'Time zones');                     { Display the text with its screen attribute. }
+  WriteColourAt(3, 14, UserArea28, 'Lowest      GMT');
   WriteAt(3, 15, 'Highest     GMT');
   WriteAt(3, 16, 'Zone used   GMT');
-  WriteColourAt(0, 18, UserArea31, 'Ã'+RepeatChar(196, 78)+'´');
+  WriteColourAt(0, 18, UserArea26, 'Ã'+RepeatChar(196, 78)+'´');
   WriteAt(0, 22, 'Ã'+RepeatChar(196, 78)+'´');
-  WriteColourAt(2, 19, UserArea32, 'TAB         Move between lines              C  Country list');
+  WriteColourAt(2, 19, UserArea28, 'TAB         Move between lines              C  Country list');
   WriteAt(2, 20, 'LEFT/RIGHT  Change GMT time or time zone');
   WriteAt(2, 21, 'UP/DOWN     Change country');
-  PutCellAttr(46, 19, ModeArea39);
-  ColourRect(2, 19, 11, 21, ord(ModeArea39));
+  PutCellAttr(46, 19, ModeArea37);
+  ColourRect(2, 19, 11, 21, ord(ModeArea37));
   WriteAt(7, 23, 'This function does not handle daylight saving time (summer time)');
   fillchar(Idx5, 12, 0);                                              { Initialise the work area. }
   if ZoneArea2=0 then begin
-    ZoneArea2 := GetCountry4(PbSeArea56);
+    ZoneArea2 := GetCountry4(PbSeArea57);
   end;
   Idx := -1;
   Value4 := 1;
@@ -110,21 +110,21 @@ begin
   repeat
     if Value2=1 then begin
       UpdateOpCrt5(2, 2);
-      WriteColourAt(1, 2, ModeArea39, 'þ');                           { Display the text with its screen attribute. }
-      WriteColourAt(1, 4, UserArea32, ' ');
-      WriteColourAt(1, 11, UserArea32, ' ');
+      WriteColourAt(1, 2, ModeArea37, 'þ');                           { Display the text with its screen attribute. }
+      WriteColourAt(1, 4, UserArea28, ' ');
+      WriteColourAt(1, 11, UserArea28, ' ');
     end else if Value2=2 then begin
       UpdateOpCrt5(2, 4);
-      WriteColourAt(1, 2, UserArea32, ' ');
-      WriteColourAt(1, 4, ModeArea39, 'þ');
-      WriteColourAt(1, 11, UserArea32, ' ');
+      WriteColourAt(1, 2, UserArea28, ' ');
+      WriteColourAt(1, 4, ModeArea37, 'þ');
+      WriteColourAt(1, 11, UserArea28, ' ');
     end else begin
       UpdateOpCrt5(2, 11);
-      WriteColourAt(1, 2, UserArea32, ' ');                           { Display the text with its screen attribute. }
-      WriteColourAt(1, 4, UserArea32, ' ');
-      WriteColourAt(1, 11, ModeArea39, 'þ');
+      WriteColourAt(1, 2, UserArea28, ' ');                           { Display the text with its screen attribute. }
+      WriteColourAt(1, 4, UserArea28, ' ');
+      WriteColourAt(1, 11, ModeArea37, 'þ');
     end;
-    WriteColourAt(16, 4, UserArea33, NumberField(GetCountry10(ZoneArea2), 3)+'  '+PadRight(GetCountry9(ZoneArea2), 40));
+    WriteColourAt(16, 4, SetuArea17, NumberField(GetCountry10(ZoneArea2), 3)+'  '+PadRight(GetCountry9(ZoneArea2), 40));
     GetCountry11(ZoneArea2, Idx4, Idx5);
     if ZoneArea3=(-1) then begin
       ZoneArea3 := (Idx5+Idx4) div 2;
@@ -133,7 +133,7 @@ begin
     WriteAt(18, 8, FormatZones(Idx4));
     WriteAt(18, 9, FormatZones(ZoneArea3));
     { Display the text with its screen attribute. }
-    WriteColourAt(16, 11, UserArea33, NumberField(GetCountry10(Value4), 3)+'  '+PadRight(GetCountry9(Value4), 40));
+    WriteColourAt(16, 11, SetuArea17, NumberField(GetCountry10(Value4), 3)+'  '+PadRight(GetCountry9(Value4), 40));
     GetCountry11(Value4, Idx2, Idx3);
     WriteAt(18, 14, FormatZones(Idx3));
     WriteAt(18, 15, FormatZones(Idx2));
@@ -142,7 +142,7 @@ begin
     end;
     WriteAt(18, 16, FormatZones(Idx));
     while not GetScreSave do begin
-      WriteColourAt(30, 2, UserArea33, ZonesReadTime(ZoneArea));
+      WriteColourAt(30, 2, SetuArea17, ZonesReadTime(ZoneArea));
       for CallArea4 := 1 to 2 do begin
         WriteAt(30, CallArea4+6, ZonesReadTime(Temp2[CallArea4]+word(ZoneArea)));
       end;
@@ -152,7 +152,7 @@ begin
       end;
       TaskEnvUpdateTaskEnv5;
     end;
-    if StarArea11<>0 then begin
+    if StarArea12<>0 then begin
       ShowDialogsConfiguration;
       CloseWindow;
       exit;
@@ -177,13 +177,13 @@ begin
         end else if Value2=2 then begin
           dec(ZoneArea2);
           if ZoneArea2=0 then begin
-            ZoneArea2 := 80;
+            ZoneArea2 := 81;
           end;
           ZoneArea3 := -1;
         end else begin
           dec(Value4);
           if Value4=0 then begin
-            Value4 := 80;
+            Value4 := 81;
           end;
           Idx := -1;
         end;
@@ -192,13 +192,13 @@ begin
         if Value2=1 then begin
         end else if Value2=2 then begin
           inc(ZoneArea2);
-          if ZoneArea2>80 then begin
+          if ZoneArea2>81 then begin
             ZoneArea2 := 1;
           end;
           ZoneArea3 := -1;
         end else begin
           inc(Value4);
-          if Value4>80 then begin
+          if Value4>81 then begin
             Value4 := 1;
           end;
           Idx := -1;

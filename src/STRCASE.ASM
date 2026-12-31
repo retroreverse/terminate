@@ -8,7 +8,7 @@ code    segment byte public
         public  SetMouseHandler
         public  GetMouseDrv5
         public  GetMouseDrv6
-        public  UpdateMouseDrv3
+        public  UpdateMouseDrv
         public  GetMouseDrv4
 code    ends
 data    segment word public
@@ -27,8 +27,8 @@ data    segment word public
         extrn   MousArea11:byte
         extrn   MousArea12:byte
         extrn   MousArea14:byte
-        extrn   OpCrArea20:byte
         extrn   OpCrArea21:byte
+        extrn   OpCrArea22:byte
 data    ends
 code    segment byte public
 ; Reset Mouse.
@@ -85,7 +85,7 @@ Branch4:
 Branch5:
         dec bl
         mov al,8
-        cmp byte ptr OpCrArea20,50h
+        cmp byte ptr OpCrArea21,50h
         jae Branch6
         mov al,10h
 Branch6:
@@ -115,7 +115,7 @@ Branch11:
         jmp short Branch13
 Branch12:
         mov bl,8
-        cmp byte ptr OpCrArea20,50h
+        cmp byte ptr OpCrArea21,50h
         jae Branch14
         mov bl,10h
 Branch14:
@@ -140,7 +140,7 @@ Branch15:
         dec bh
         cmp bl,bh
         ja Branch16
-        cmp bh,byte ptr OpCrArea20
+        cmp bh,byte ptr OpCrArea21
         jae Branch16
         mov al,byte ptr [bp+0Ah]
         dec al
@@ -148,7 +148,7 @@ Branch15:
         dec ah
         cmp al,ah
         ja Branch16
-        cmp ah,byte ptr OpCrArea21
+        cmp ah,byte ptr OpCrArea22
         jae Branch16
         mov byte ptr MousArea9,bl
         mov byte ptr MousArea10,al
@@ -326,7 +326,7 @@ Branch30:
         mov byte ptr MouseKeys,al
         retf
 ; Update Mouse Drv.
-UpdateMouseDrv3:
+UpdateMouseDrv:
         cmp byte ptr MousArea6,1
         je Branch31
         xor ax,ax

@@ -10,14 +10,14 @@ function ApDigi14GetApDigi1412(Arg5: pointer): boolean;
 procedure ApDigi14UpdateApDigi1442(Arg5: string);
 procedure ApDigi14UpdateApDigi1443;
 procedure ApDigi14UpdateApDigi1444(Arg5: longint);
-procedure UpdateApDigi14(Arg5: longint);
+procedure ApDigi14UpdateApDigi1445(Arg5: longint);
 procedure ApDigi14UpdateApDigi1446(var Arg5);
 procedure ApDigi14UpdateApDigi1447(var Arg3; Arg4: byte; Arg5: longint);
 procedure ApDigi14UpdateApDigi1448(Arg9: pointer; Arg10: byte; Arg11: word; Arg8: word; Arg12: word; Arg7: word; Arg3:
   word; Arg6:
     longint; Arg5: word);
 procedure ApDigi14UpdateApDigi1449(var Arg5);
-procedure UpdateApDigi142(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1450(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 procedure ApDigi14UpdateApDigi1451(Arg12: pointer; Arg3: pointer; Arg4: byte; Arg6: byte; Arg5: byte);
 procedure ApDigi14UpdateApDigi1452(Arg9: pointer; var Arg11; var Arg12; var Arg3; var Arg6; Arg5: byte);
 procedure ApDigi14UpdateApDigi1453(Arg4: pointer; Arg6: byte; Arg5: byte);
@@ -30,9 +30,9 @@ function ApDigi14GetApDigi1414(Arg5: pointer): byte;
 function ApDigi14GetApDigi1415(Arg5: pointer): boolean;
 procedure ApDigi14UpdateApDigi1458(Arg5: longint);
 procedure ApDigi14UpdateApDigi1459(Arg6: longint; Arg5: word);
-procedure UpdateApDigi143(Arg4: word; Arg6: word; Arg5: word);
-procedure UpdateApDigi144(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
-procedure UpdateApDigi145(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1460(Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1461(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1462(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 procedure SetApDigi143(Arg6: pointer; Arg5: word);
 function GetApDigi142(Arg5: pointer): byte;
 function GetApDigi143(Arg5: pointer): byte;
@@ -44,7 +44,7 @@ procedure ApDigi14UpdateApDigi1465(Arg3: longint; Arg4: word; Arg6: word; Arg5: 
 procedure ApDigi14UpdateApDigi1466(Arg10: pointer; Arg8: pointer; Arg7: pointer; Arg4: pointer; Arg5: pointer);
 procedure ApDigi14UpdateApDigi1467(Arg4: longint; Arg6: byte; Arg5: byte);
 procedure SetApDigi145;
-procedure UpdateApDigi146;
+procedure ApDigi14UpdateApDigi1468;
 implementation
 
 procedure ApDigi14UpdateApDigi1436(Arg5: pointer);
@@ -63,7 +63,7 @@ begin
     if (Num<>0) and ((DigiArea13<1) or (Num>=2048)) then begin
       Temp := 255;
       for Num3 := 1 to PFields2(DigiArea7)^.f do begin
-        if CnstArea121View[Num3].a<>0 then begin
+        if CnstArea123View[Num3].a<>0 then begin
           Temp := Value;
           break;
         end;
@@ -74,8 +74,8 @@ begin
         end;
         Num3 := BuffStreGetBuffStre4(PByte(DigiArea3View[Temp])^, Num, PFields4(Arg5)^.f);
         if Num3<>0 then begin
-          DgroArea112 := Num3;
-          CnstArea121View[Temp].a := 0;
+          DgroArea152 := Num3;
+          CnstArea123View[Temp].a := 0;
           DigiArea13View[Temp].a := DigiArea4;
           PWord(DigiArea3)^ := DigiArea12;
           PFields5(DigiArea3)^.f := Num3;
@@ -84,11 +84,11 @@ begin
           PFields8(DigiArea3)^.f := 0;
           Temp3 := IsdnUtilGetIsdnUtil8(134, PByteArray203(DigiArea3)^, 11);
           if Temp3<>0 then begin
-            CnstArea121View[Temp].a := 1;
+            CnstArea123View[Temp].a := 1;
             DigiArea13View[Temp].a := 0;
           end else begin
             inc(DigiArea13);
-            DgroArea110 := DigiArea13;
+            DgroArea150 := DigiArea13;
             inc(DigiArea4);
             ApDigi14UpdateApDigi1436(Arg5);
           end;
@@ -240,6 +240,7 @@ var
     Temp8: TByteArray2;
     Total3: longint;
     Total4: longint;
+    Flag: boolean;
     Temp9: TFields5 absolute Total2;
     Num8: word absolute Total2;
     Num9: word absolute Total4;
@@ -249,7 +250,7 @@ var
       134: begin
         Addr := PFields26(Arg13)^.f;
         Num3 := BuffStreGetBuffStre2(PByte(Addr)^, PFields27(Arg13)^.f, PFields28(Arg5)^.f);
-        DgroArea109 := PFields27(Arg13)^.f;
+        DgroArea149 := PFields27(Arg13)^.f;
         PWord(DigiArea3)^ := PFields29(Arg13)^.f;
         PFields17(DigiArea3)^.f := PFields30(Arg13)^.f;
         Num2 := IsdnUtilGetIsdnUtil9(134, PByteArray203(DigiArea3)^, 3, PFields31(Arg13)^.f);
@@ -267,11 +268,19 @@ var
     then begin
             end;
           end;
-          if PFields33(DigiArea7)^.f=0 then begin
-            PWord(DigiArea3)^ := PFields29(Arg13)^.f;
-            PFields17(DigiArea3)^.f := 255;
-            Num2 := IsdnUtilGetIsdnUtil9(2, PByteArray203(DigiArea3)^, 3, PFields31(Arg13)^.f);
-          end else begin
+          Flag := PFields33(DigiArea7)^.f<>0;
+          if not Flag then begin
+            if (MailFlags<>0) and (ScrArea21=0) then begin
+              Flag := DrawDialogsCall(copy(PFields32(Arg13)^.f, 2, 40));
+            end;
+            if not Flag then begin
+              PWord(DigiArea3)^ := PFields29(Arg13)^.f;
+              PFields17(DigiArea3)^.f := 3;
+              Num2 := IsdnUtilGetIsdnUtil9(2, PByteArray203(DigiArea3)^, 3, PFields31(Arg13)^.f);
+              ApDigi14UpdateApDigi1443;
+            end;
+          end;
+          if Flag then begin
             DigiArea8 := PFields31(Arg13)^.f;
             DigiArea10 := PFields29(Arg13)^.f;
             PFields34(DigiArea7)^.f := 1;
@@ -309,6 +318,7 @@ var
         else
           Temp5 := 'NO CARRIER';
         end;
+        Temp5 := Temp5+'/CAUSE='+UpdateApmiApmo3(VideHelpGetVideHelp2(PFields27(Arg13)^.f));
         PWord(DigiArea3)^ := PFields29(Arg13)^.f;
         Num2 := IsdnUtilGetIsdnUtil9(4, PByteArray203(DigiArea3)^, 2, PFields31(Arg13)^.f);
         if DigiArea9>0 then begin
@@ -385,7 +395,7 @@ Branch:
         PByte(DigiArea7)^ := 2;
         DigiArea13 := 0;
         for Num6 := 1 to 2 do begin
-          CnstArea121View[Num6].a := 1;
+          CnstArea123View[Num6].a := 1;
           DigiArea13View[Num6].a := 0;
         end;
         with PView5(DigiArea7)^ do begin
@@ -455,8 +465,8 @@ Branch:
     case PFields25(Arg13)^.f of
       134: begin
         for Num10 := 1 to PFields2(DigiArea7)^.f do begin
-          if (CnstArea121View[Num10].a=0) and (PFields18(Arg13)^.f=DigiArea13View[Num10].a) then begin
-            CnstArea121View[Num10].a := 1;
+          if (CnstArea123View[Num10].a=0) and (PFields18(Arg13)^.f=DigiArea13View[Num10].a) then begin
+            CnstArea123View[Num10].a := 1;
             DigiArea13View[Num10].a := 0;
             if DigiArea13>0 then begin
               dec(DigiArea13);
@@ -490,7 +500,7 @@ Branch:
       64: begin
         if (PFields27(Arg13)^.f=0) and ((DigiArea9=3) or (DigiArea9=11)) then begin
           PWord(DigiArea3)^ := DigiArea10;
-          PFields17(DigiArea3)^.f := DgroArea114;
+          PFields17(DigiArea3)^.f := DgroArea153;
           PFields19(DigiArea3)^.f := 0;
           Num2 := IsdnUtilGetIsdnUtil8(128, PByteArray203(DigiArea3)^, 4);
           inc(DigiArea9);
@@ -611,13 +621,13 @@ begin
       PFields22(DigiArea3)^.f := 128;
     end;
   end;
-  PFields7(DigiArea3)^.f := 48;
-  PFields43(DigiArea3)^.f := '€'+Arg5;
+  PFields7(DigiArea3)^.f := PFields43(DigiArea7)^.f;
+  PFields44(DigiArea3)^.f := '€'+Arg5;
   Num11 := IsdnUtilGetIsdnUtil8(2, PByteArray203(DigiArea3)^, PFields23(DigiArea3)^.f+10);
   if Num11=0 then begin
     DigiArea9 := 1;
   end;
-  NewTimerSecs(DigiArea14Value, word(PFields44(DigiArea7)^.f));
+  NewTimerSecs(DigiArea14Value, word(PFields45(DigiArea7)^.f));
 end;
 
 
@@ -700,18 +710,18 @@ begin
     0: begin
       while BuffStreGetBuffStre3(Value2, PFields4(Arg5)^.f) do begin
         if UppercaseError(char(Value2), PByte(DigiArea7)^) then begin
-          if PFields45(DigiArea7)^.f<>0 then begin
-            ApDigi14UpdateApDigi1442(PFields46(DigiArea7)^.f);
+          if PFields46(DigiArea7)^.f<>0 then begin
+            ApDigi14UpdateApDigi1442(PFields47(DigiArea7)^.f);
             PByte(DigiArea7)^ := 1;
-            if not BuffStreGetBuffStre(PFields47(DigiArea7)^.f, PFields28(Arg5)^.f) then begin
+            if not BuffStreGetBuffStre(PFields48(DigiArea7)^.f, PFields28(Arg5)^.f) then begin
               SetApDigi143(pointer(Arg5), 12921);
             end;
-          end else if not BuffStreGetBuffStre(PFields48(DigiArea7)^.f, PFields28(Arg5)^.f) then begin
+          end else if not BuffStreGetBuffStre(PFields49(DigiArea7)^.f, PFields28(Arg5)^.f) then begin
             SetApDigi143(pointer(Arg5), 12921);
           end;
           break;
         end;
-        if PFields49(DigiArea7)^.f<>0 then begin
+        if PFields50(DigiArea7)^.f<>0 then begin
           if not GetBuffStre(Value2, PFields28(Arg5)^.f) then begin
           end;
         end;
@@ -724,7 +734,7 @@ begin
 end;
 
 
-procedure UpdateApDigi14(Arg5: longint);
+procedure ApDigi14UpdateApDigi1445(Arg5: longint);
 
 begin
   PortResult := 0;
@@ -737,7 +747,7 @@ var
 
 begin
   if DigiArea7<>nil then begin
-    freemem(DigiArea7, 533);                                          { Return the work area to the heap. }
+    freemem(DigiArea7, 534);                                          { Return the work area to the heap. }
   end;
   for Num := 1 to 2 do begin
     if DigiArea3View[Num]<>nil then begin
@@ -772,11 +782,11 @@ begin
   Temp2 := GetSmalHel3(pointer(Arg3), 166);
   if Temp2 then begin
     PObjectView(@PFields28(pointer(Arg3))^.f)^.InitBuffStre(ArgView.f);
-    Temp2 := PFields50(pointer(Arg3))^.f<>nil;
+    Temp2 := PFields51(pointer(Arg3))^.f<>nil;
   end;
   if Temp2 then begin
     PObjectView(@PFields4(pointer(Arg3))^.f)^.InitBuffStre(ArgView3);
-    Temp2 := PFields51(pointer(Arg3))^.f<>nil;
+    Temp2 := PFields52(pointer(Arg3))^.f<>nil;
   end;
   if Temp2 then begin
     Temp2 := GetSmalHel3(DigiArea6, 7696);
@@ -803,7 +813,7 @@ begin
     Value2 := 0;
     for Num := 9 to 36 do begin
       if TimeArea3View[Num]=nil then begin
-        PFields52(pointer(Arg3))^.f := Num;
+        PFields53(pointer(Arg3))^.f := Num;
         TimeArea3View[Num] := pointer(Arg3);
         Value2 := 1;
         break;
@@ -819,22 +829,22 @@ begin
         FieldValue10 := 0;
         FieldValue11 := 0;
         FieldValue12 := 0;
-        FieldValue13 := DgroArea200;
-        FieldValue14 := DgroArea201;
+        FieldValue13 := DgroArea332;
+        FieldValue14 := DgroArea333;
         FieldValue15 := 0;
         FieldValue16 := 0;
         FieldValue17 := 0;
         FieldValue18 := 0;
-        FieldWord := EngArea46;
+        FieldWord := EngArea48;
         FieldValue19 := 0;
         FieldValue20 := 0;
         FieldValue21 := 1;
         FieldValue22 := 0;
         FieldValue23 := 0;
         FieldCount3 := longint(@ApDigi14UpdateApDigi1449);
-        FieldCount4 := longint(@UpdateApPort);
+        FieldCount4 := longint(@ApPortUpdateApPort48);
         FieldCount5 := 0;
-        FieldCount6 := longint(@GetApPort7);
+        FieldCount6 := longint(@ApPortGetApPort7);
         FieldValue24 := 0;
         FieldValue25 := 0;
         FieldCount7 := 0;
@@ -900,13 +910,13 @@ begin
     exit;
   end;
   Num := IsdnUtilGetIsdnUtil7;
-  Num := PFields52(pointer(Arg5))^.f;
+  Num := PFields53(pointer(Arg5))^.f;
   ApDigi14UpdateApDigi1446(pointer(Arg5));
   TimeArea3View[Num] := nil;
 end;
 
 
-procedure UpdateApDigi142(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1450(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
   PortResult := 18911;
@@ -918,11 +928,11 @@ procedure ApDigi14UpdateApDigi1451(Arg12: pointer; Arg3: pointer; Arg4: byte; Ar
 begin
   PortResult := 0;
   if Arg3<>nil then begin
-    PFields53(Arg12)^.f := Arg3;
+    PFields54(Arg12)^.f := Arg3;
   end;
-  PFields54(Arg12)^.f := Arg4;
-  PFields55(Arg12)^.f := Arg6;
-  PFields56(Arg12)^.f := Arg5;
+  PFields55(Arg12)^.f := Arg4;
+  PFields56(Arg12)^.f := Arg6;
+  PFields57(Arg12)^.f := Arg5;
 end;
 
 
@@ -936,10 +946,10 @@ begin
     byte(Arg3) := 8;
     byte(Arg6) := 1;
   end else begin
-    longint(Arg11) := PFields57(Arg9)^.f;
-    byte(Arg12) := PFields54(Arg9)^.f;
-    byte(Arg3) := PFields55(Arg9)^.f;
-    byte(Arg6) := PFields56(Arg9)^.f;
+    longint(Arg11) := PFields58(Arg9)^.f;
+    byte(Arg12) := PFields55(Arg9)^.f;
+    byte(Arg3) := PFields56(Arg9)^.f;
+    byte(Arg6) := PFields57(Arg9)^.f;
   end;
 end;
 
@@ -950,16 +960,16 @@ var
 
 begin
   PortResult := 0;
-  Value2 := PFields58(Arg4)^.f;
+  Value2 := PFields59(Arg4)^.f;
   if Arg6<>0 then begin
-    PFields58(Arg4)^.f := PFields58(Arg4)^.f or 1;
+    PFields59(Arg4)^.f := PFields59(Arg4)^.f or 1;
   end else begin
-    PFields58(Arg4)^.f := PFields58(Arg4)^.f and 254;
+    PFields59(Arg4)^.f := PFields59(Arg4)^.f and 254;
   end;
   if Arg5<>0 then begin
-    PFields58(Arg4)^.f := PFields58(Arg4)^.f or 2;
+    PFields59(Arg4)^.f := PFields59(Arg4)^.f or 2;
   end else begin
-    PFields58(Arg4)^.f := PFields58(Arg4)^.f and 253;
+    PFields59(Arg4)^.f := PFields59(Arg4)^.f and 253;
   end;
   if (Arg6=0) and (Value2 and 1>0) then begin
     ApDigi14UpdateApDigi1443;
@@ -971,8 +981,8 @@ procedure ApDigi14UpdateApDigi1454(Arg7: pointer; Arg4: pointer; Arg5: pointer);
 
 begin
   PortResult := 0;
-  PBoolean(Arg4)^ := PFields58(Arg7)^.f and 1>0;
-  PBoolean(Arg5)^ := PFields58(Arg7)^.f and 2>0;
+  PBoolean(Arg4)^ := PFields59(Arg7)^.f and 1>0;
+  PBoolean(Arg5)^ := PFields59(Arg7)^.f and 2>0;
 end;
 
 
@@ -980,14 +990,14 @@ function ApDigi14GetApDigi1413(Arg5: pointer): boolean;
 
 begin
   PortResult := 0;
-  ApDigi14GetApDigi1413 := PFields59(Arg5)^.f>0;
+  ApDigi14GetApDigi1413 := PFields60(Arg5)^.f>0;
 end;
 
 
 procedure ApDigi14UpdateApDigi1455(Arg4: pointer; Arg5: pointer);
 
 begin
-  if PFields59(Arg4)^.f<2048 then begin
+  if PFields60(Arg4)^.f<2048 then begin
     while ApDigi14GetApDigi1412(Arg4) do begin
     end;
   end;
@@ -1020,8 +1030,8 @@ var
   Temp2: TByteArray2;
 
 begin
-  Num := PFields60(Arg12)^.f-PFields(Arg12)^.f;
-  word(Arg5) := BuffStreGetBuffStre2(byte(Arg3), Arg4, PFields60(Arg12)^.f);
+  Num := PFields61(Arg12)^.f-PFields(Arg12)^.f;
+  word(Arg5) := BuffStreGetBuffStre2(byte(Arg3), Arg4, PFields61(Arg12)^.f);
   if word(Arg5)=Arg4 then begin
     PortResult := 0;
   end else begin
@@ -1038,7 +1048,7 @@ begin
   if PByte(DigiArea7)^=2 then begin
     if (DigiArea5>0) and TimerExpired(DigiArea15View) then begin      { Test for timeout. }
       ApDigi14UpdateApDigi1443;
-    end else if PFields59(Arg5)^.f<2048 then begin
+    end else if PFields60(Arg5)^.f<2048 then begin
       while ApDigi14GetApDigi1412(Arg5) do begin
       end;
       ApDigi14UpdateApDigi1436(Arg5);
@@ -1054,7 +1064,7 @@ function ApDigi14GetApDigi1415(Arg5: pointer): boolean;
 begin
   if ApDigi14GetApDigi1412(Arg5) then begin
   end;
-  ApDigi14GetApDigi1415 := PFields59(Arg5)^.f<PFields61(Arg5)^.f;
+  ApDigi14GetApDigi1415 := PFields60(Arg5)^.f<PFields62(Arg5)^.f;
 end;
 
 
@@ -1073,19 +1083,19 @@ begin
 end;
 
 
-procedure UpdateApDigi143(Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1460(Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
 
 
-procedure UpdateApDigi144(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1461(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
 
 
-procedure UpdateApDigi145(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
+procedure ApDigi14UpdateApDigi1462(Arg3: word; Arg4: word; Arg6: word; Arg5: word);
 
 begin
 end;
@@ -1096,7 +1106,7 @@ procedure SetApDigi143(Arg6: pointer; Arg5: word);
 begin
   PortResult := Arg5;
   with PView7(Arg6)^ do begin
-    if longint(@UpdateApPort)<>FieldCount16 then begin
+    if longint(@ApPortUpdateApPort48)<>FieldCount16 then begin
       FieldData2(FieldCount17, Arg5);
       if FieldValue32<>0 then begin
         PortResult := PortResult mod 10000;
@@ -1109,15 +1119,15 @@ end;
 function GetApDigi142(Arg5: pointer): byte;
 
 begin
-  UpdateApDigi14(longint(Arg5));
-  GetApDigi142 := PFields62(Arg5)^.f;
+  ApDigi14UpdateApDigi1445(longint(Arg5));
+  GetApDigi142 := PFields63(Arg5)^.f;
 end;
 
 
 function GetApDigi143(Arg5: pointer): byte;
 
 begin
-  UpdateApDigi14(longint(Arg5));
+  ApDigi14UpdateApDigi1445(longint(Arg5));
   GetApDigi143 := PFields35(Arg5)^.f;
 end;
 
@@ -1134,7 +1144,7 @@ var
   Temp3: TByteArray5;
 
 begin
-  if PFields63(Arg5)^.f=1 then begin
+  if PFields64(Arg5)^.f=1 then begin
     GetApDigi144 := 1;
   end else begin
     GetApDigi144 := 0;
@@ -1154,7 +1164,7 @@ var
   Temp3: TByteArray5;
 
 begin
-  if PFields64(Arg5)^.f<>0 then begin
+  if PFields65(Arg5)^.f<>0 then begin
     GetApDigi145 := 1;
   end else begin
     GetApDigi145 := 0;
@@ -1172,9 +1182,9 @@ end;
 procedure ApDigi14UpdateApDigi1466(Arg10: pointer; Arg8: pointer; Arg7: pointer; Arg4: pointer; Arg5: pointer);
 
 begin
-  PWord(Arg8)^ := PFields61(Arg10)^.f-PFields59(Arg10)^.f;
-  PWord(Arg7)^ := PFields60(Arg10)^.f-PFields(Arg10)^.f;
-  PWord(Arg4)^ := PFields59(Arg10)^.f;
+  PWord(Arg8)^ := PFields62(Arg10)^.f-PFields60(Arg10)^.f;
+  PWord(Arg7)^ := PFields61(Arg10)^.f-PFields(Arg10)^.f;
+  PWord(Arg4)^ := PFields60(Arg10)^.f;
   PWord(Arg5)^ := PFields(Arg10)^.f;
   ApDigi14UpdateApDigi1436(Arg10);
   if ApDigi14GetApDigi1412(Arg10) then begin
@@ -1197,40 +1207,40 @@ end;
 procedure SetApDigi145;
 
 begin
-  UartArea34 := longint(@ApDigi14UpdateApDigi1448);
-  UartArea35 := longint(@ApDigi14UpdateApDigi1447);
-  UartArea36 := longint(@ApDigi14UpdateApDigi1449);
-  ComArea2 := longint(@ApDigi14UpdateApDigi1451);
-  UartArea37 := longint(@ApDigi14UpdateApDigi1452);
-  FaxCArea34 := longint(@ApDigi14UpdateApDigi1453);
-  UartArea38 := longint(@ApDigi14UpdateApDigi1454);
-  CompArea3 := longint(@ApDigi14UpdateApDigi1455);
-  FaxCArea35 := longint(@ApDigi14UpdateApDigi1456);
-  CompArea4 := longint(@ApDigi14GetApDigi1414);
-  UartArea40 := longint(@ApDigi14GetApDigi1415);
-  UartArea41 := longint(@ApDigi14UpdateApDigi1458);
-  ComArea4 := longint(@ApDigi14UpdateApDigi1459);
-  UartArea42 := longint(@UpdateApDigi143);
-  UartArea43 := longint(@UpdateApDigi144);
-  UartArea44 := longint(@UpdateApDigi145);
-  CompArea5 := longint(@SetApDigi143);
-  UartArea45 := longint(@GetApDigi142);
-  UartArea46 := longint(@GetApDigi143);
-  UartArea47 := longint(@ApDigi14UpdateApDigi1463);
-  UartArea48 := longint(@GetApDigi144);
-  ComArea5 := longint(@ApDigi14UpdateApDigi1464);
-  UartArea49 := longint(@GetApDigi145);
-  UartArea50 := longint(@ApDigi14UpdateApDigi1465);
-  ComArea6 := longint(@ApDigi14UpdateApDigi1466);
-  ComArea7 := longint(@ApDigi14UpdateApDigi1467);
-  UartArea51 := longint(@UpdateApDigi142);
+  UartArea35 := longint(@ApDigi14UpdateApDigi1448);
+  UartArea36 := longint(@ApDigi14UpdateApDigi1447);
+  UartArea37 := longint(@ApDigi14UpdateApDigi1449);
+  ComArea3 := longint(@ApDigi14UpdateApDigi1451);
+  UartArea38 := longint(@ApDigi14UpdateApDigi1452);
+  ExtPArea39 := longint(@ApDigi14UpdateApDigi1453);
+  UartArea39 := longint(@ApDigi14UpdateApDigi1454);
+  CompArea4 := longint(@ApDigi14UpdateApDigi1455);
+  FaxCArea30 := longint(@ApDigi14UpdateApDigi1456);
+  CompArea5 := longint(@ApDigi14GetApDigi1414);
+  UartArea41 := longint(@ApDigi14GetApDigi1415);
+  UartArea42 := longint(@ApDigi14UpdateApDigi1458);
+  ComArea5 := longint(@ApDigi14UpdateApDigi1459);
+  UartArea43 := longint(@ApDigi14UpdateApDigi1460);
+  UartArea44 := longint(@ApDigi14UpdateApDigi1461);
+  UartArea45 := longint(@ApDigi14UpdateApDigi1462);
+  CompArea6 := longint(@SetApDigi143);
+  UartArea46 := longint(@GetApDigi142);
+  UartArea47 := longint(@GetApDigi143);
+  UartArea48 := longint(@ApDigi14UpdateApDigi1463);
+  UartArea49 := longint(@GetApDigi144);
+  ComArea6 := longint(@ApDigi14UpdateApDigi1464);
+  UartArea50 := longint(@GetApDigi145);
+  UartArea51 := longint(@ApDigi14UpdateApDigi1465);
+  ComArea7 := longint(@ApDigi14UpdateApDigi1466);
+  ComArea8 := longint(@ApDigi14UpdateApDigi1467);
+  UartArea52 := longint(@ApDigi14UpdateApDigi1450);
 end;
 
 
-procedure UpdateApDigi146;
+procedure ApDigi14UpdateApDigi1468;
 
 begin
-  UartArea52 := longint(@ApDigi14UpdateApDigi1456);
+  UartArea53 := longint(@ApDigi14UpdateApDigi1456);
 end;
 
 end.

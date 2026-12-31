@@ -18,40 +18,40 @@ var
   procedure UpperPhoneSrt;
 
   begin
-    Addr := DialArea27View[Idx3+Arg11-1];
-    DialArea27View[Idx3+Arg11-1] := DialArea27View[Num+word(Arg11)-1];
-    DialArea27View[Num+word(Arg11)-1] := Addr;
+    Addr := FidoArea32View[Idx3+Arg11-1];
+    FidoArea32View[Idx3+Arg11-1] := FidoArea32View[Num+word(Arg11)-1];
+    FidoArea32View[Num+word(Arg11)-1] := Addr;
     Idx3 := Idx3-Idx;
   end;
 
 
 begin
-  FileArea15 := -1;
+  FileArea20 := -1;
   for CallArea4 := Arg11 to Arg do begin
-    case PhonArea18 of
+    case PhonArea17 of
       2: begin
-        if PFields(DialArea27View[CallArea4])^.f=0 then begin
-          PFields2(DialArea27View[CallArea4])^.f := 'ÿ';
+        if PFields(FidoArea32View[CallArea4])^.f=0 then begin
+          PFields2(FidoArea32View[CallArea4])^.f := 'ÿ';
         end;
       end;
       4: begin
-        if PFields3(DialArea27View[CallArea4])^.f=0 then begin
-          PFields4(DialArea27View[CallArea4])^.f := 'ÿ';
+        if PFields3(FidoArea32View[CallArea4])^.f=0 then begin
+          PFields4(FidoArea32View[CallArea4])^.f := 'ÿ';
         end;
       end;
       8: begin
-        if PFields5(DialArea27View[CallArea4])^.f=0 then begin
-          PFields6(DialArea27View[CallArea4])^.f := 'ÿ';
+        if PFields5(FidoArea32View[CallArea4])^.f=0 then begin
+          PFields6(FidoArea32View[CallArea4])^.f := 'ÿ';
         end;
       end;
       9: begin
-        if PFields7(DialArea27View[CallArea4])^.f=0 then begin
-          PFields8(DialArea27View[CallArea4])^.f := 'ÿ';
+        if PFields7(FidoArea32View[CallArea4])^.f=0 then begin
+          PFields8(FidoArea32View[CallArea4])^.f := 'ÿ';
         end;
       end;
       10: begin
-        if PFields9(DialArea27View[CallArea4])^.f=0 then begin
-          PFields10(DialArea27View[CallArea4])^.f := 'ÿ';
+        if PFields9(FidoArea32View[CallArea4])^.f=0 then begin
+          PFields10(FidoArea32View[CallArea4])^.f := 'ÿ';
         end;
       end;
     end;
@@ -63,9 +63,9 @@ begin
       Idx3 := Idx2-Idx;
       while Idx3>0 do begin
         Num := Idx3+Idx;
-        case PhonArea18 of
+        case PhonArea17 of
           2: begin
-            if UpdateApmiApmo4(PFields11(DialArea27View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields11(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields11(FidoArea32View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields11(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -73,7 +73,7 @@ begin
             end;
           end;
           3: begin
-            if UpdateApmiApmo4(PFields11(DialArea27View[Idx3+Arg11-1])^.f)>=UpdateApmiApmo4(PFields11(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields11(FidoArea32View[Idx3+Arg11-1])^.f)>=UpdateApmiApmo4(PFields11(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -81,7 +81,7 @@ begin
             end;
           end;
           4: begin
-            if UpdateApmiApmo4(PFields12(DialArea27View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields12(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields12(FidoArea32View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields12(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -89,7 +89,7 @@ begin
             end;
           end;
           5: begin
-            if UpdateApmiApmo4(PFields12(DialArea27View[Idx3+Arg11-1])^.f)>=UpdateApmiApmo4(PFields12(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields12(FidoArea32View[Idx3+Arg11-1])^.f)>=UpdateApmiApmo4(PFields12(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -97,21 +97,21 @@ begin
             end;
           end;
           6: begin
-            if PFields13(DialArea27View[Idx3+Arg11-1])^.f>=PFields13(DialArea27View[Num+word(Arg11)-1])^.f then begin
+            if PFields13(FidoArea32View[Idx3+Arg11-1])^.f>=PFields13(FidoArea32View[Num+word(Arg11)-1])^.f then begin
               Idx3 := 0;
             end else begin
               UpperPhoneSrt;
             end;
           end;
           7: begin
-            if PFields14(DialArea27View[Idx3+Arg11-1])^.f>=PFields14(DialArea27View[Num+word(Arg11)-1])^.f then begin
+            if PFields14(FidoArea32View[Idx3+Arg11-1])^.f>=PFields14(FidoArea32View[Num+word(Arg11)-1])^.f then begin
               Idx3 := 0;
             end else begin
               UpperPhoneSrt;
             end;
           end;
           8: begin
-            if UpdateApmiApmo4(PFields15(DialArea27View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields15(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields15(FidoArea32View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields15(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -119,7 +119,7 @@ begin
             end;
           end;
           9: begin
-            if UpdateApmiApmo4(PFields16(DialArea27View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields16(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields16(FidoArea32View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields16(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -127,7 +127,7 @@ begin
             end;
           end;
           10: begin
-            if UpdateApmiApmo4(PFields17(DialArea27View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields17(DialArea27View[Num+
+            if UpdateApmiApmo4(PFields17(FidoArea32View[Idx3+Arg11-1])^.f)<=UpdateApmiApmo4(PFields17(FidoArea32View[Num+
   word(Arg11)-1])^.f) then begin
               Idx3 := 0;
             end else begin
@@ -135,21 +135,21 @@ begin
             end;
           end;
           11: begin
-            if PFields18(DialArea27View[Idx3+Arg11-1])^.f<=PFields18(DialArea27View[Num+word(Arg11)-1])^.f then begin
+            if PFields18(FidoArea32View[Idx3+Arg11-1])^.f<=PFields18(FidoArea32View[Num+word(Arg11)-1])^.f then begin
               Idx3 := 0;
             end else begin
               UpperPhoneSrt;
             end;
           end;
           12: begin
-            if PFields19(DialArea27View[Idx3+Arg11-1])^.f<=PFields19(DialArea27View[Num+word(Arg11)-1])^.f then begin
+            if PFields19(FidoArea32View[Idx3+Arg11-1])^.f<=PFields19(FidoArea32View[Num+word(Arg11)-1])^.f then begin
               Idx3 := 0;
             end else begin
               UpperPhoneSrt;
             end;
           end;
           13: begin
-            if PFields20(DialArea27View[Idx3+Arg11-1])^.f>=PFields20(DialArea27View[Num+word(Arg11)-1])^.f then begin
+            if PFields20(FidoArea32View[Idx3+Arg11-1])^.f>=PFields20(FidoArea32View[Num+word(Arg11)-1])^.f then begin
               Idx3 := 0;
             end else begin
               UpperPhoneSrt;
@@ -161,30 +161,30 @@ begin
     Idx := Idx div 2;
   end;
   for CallArea4 := Arg11 to Arg do begin
-    case PhonArea18 of
+    case PhonArea17 of
       2: begin
-        if PFields2(DialArea27View[CallArea4])^.f='ÿ' then begin
-          PFields(DialArea27View[CallArea4])^.f := 0;
+        if PFields2(FidoArea32View[CallArea4])^.f='ÿ' then begin
+          PFields(FidoArea32View[CallArea4])^.f := 0;
         end;
       end;
       4: begin
-        if PFields4(DialArea27View[CallArea4])^.f='ÿ' then begin
-          PFields3(DialArea27View[CallArea4])^.f := 0;
+        if PFields4(FidoArea32View[CallArea4])^.f='ÿ' then begin
+          PFields3(FidoArea32View[CallArea4])^.f := 0;
         end;
       end;
       8: begin
-        if PFields6(DialArea27View[CallArea4])^.f='ÿ' then begin
-          PFields5(DialArea27View[CallArea4])^.f := 0;
+        if PFields6(FidoArea32View[CallArea4])^.f='ÿ' then begin
+          PFields5(FidoArea32View[CallArea4])^.f := 0;
         end;
       end;
       9: begin
-        if PFields8(DialArea27View[CallArea4])^.f='ÿ' then begin
-          PFields7(DialArea27View[CallArea4])^.f := 0;
+        if PFields8(FidoArea32View[CallArea4])^.f='ÿ' then begin
+          PFields7(FidoArea32View[CallArea4])^.f := 0;
         end;
       end;
       10: begin
-        if PFields10(DialArea27View[CallArea4])^.f='ÿ' then begin
-          PFields9(DialArea27View[CallArea4])^.f := 0;
+        if PFields10(FidoArea32View[CallArea4])^.f='ÿ' then begin
+          PFields9(FidoArea32View[CallArea4])^.f := 0;
         end;
       end;
     end;
@@ -195,10 +195,10 @@ end;
 procedure ShowPhoneSrtMenu;
 
 begin
-  UpdateWindows;
+  WinPickUpdateWinPick17;
   { Save the screen for the dialogue. }
-  OpenWindow(50, 2, char(78), char(16), UserArea31, UserArea32, 3, 2, HostArea11, ' Sort menu ');
-  UserArea95 := UserArea32;
+  OpenWindow(50, 2, char(78), char(16), UserArea26, UserArea28, 3, 2, UserArea27, ' Sort menu ');
+  UserArea76 := UserArea28;
   WriteAt(2, 1, 'Set Range (    -    )');
   WriteAt(2, 2, 'Names ascending');
   WriteAt(2, 3, 'Names descending');
@@ -212,19 +212,19 @@ begin
   WriteAt(2, 11, 'Color');
   WriteAt(2, 12, 'Name to use');
   WriteAt(2, 13, 'Baudrate');
-  UserArea95 := UserArea33;
+  UserArea76 := SetuArea17;
   WriteAt(13, 1, NumberField(CallArea14, 4));
   WriteAt(18, 1, LongStr(CallArea15));
   SetHelpTopic('PHONEBOO.HLP', '^hS^n');                              { Select help for this screen. }
   repeat
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    LastKey := PickItem(1, 13, PhonArea18, ord(UserArea34), 1, 0, 0);
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    LastKey := PickItem(1, 13, PhonArea17, ord(ModeArea38), 1, 0, 0);
     if LastKey<>27 then begin
-      if PhonArea18=1 then begin
-        UserArea95 := UserArea33;
-        SetuArea12 := DrawWinPick5(13, 1, ord(UserArea33), SetuArea20, 4, 500, CallArea14Count);
-        if SetuArea12<>27 then begin
-          SetuArea12 := DrawWinPick5(18, 1, ord(UserArea33), SetuArea20, 4, 500, CallArea15);
+      if PhonArea17=1 then begin
+        UserArea76 := SetuArea17;
+        UserArea12 := DrawWinPick5(13, 1, ord(SetuArea17), SetuArea18, 4, 500, CallArea14Count);
+        if UserArea12<>27 then begin
+          UserArea12 := DrawWinPick5(18, 1, ord(SetuArea17), SetuArea18, 4, 500, CallArea15);
         end;
         if CallArea15>PbFiArea3 then begin
           CallArea15 := PbFiArea3;
@@ -232,7 +232,7 @@ begin
         if CallArea14>CallArea15 then begin
           CallArea14 := CallArea15;
         end;
-        UserArea95 := UserArea33;
+        UserArea76 := SetuArea17;
         WriteAt(13, 1, NumberField(CallArea14, 4));
         WriteAt(18, 1, PadRight(LongStr(CallArea15), 4));
         LastKey := 0;                                                 { Check the keyboard input. }
@@ -245,7 +245,7 @@ begin
     end;
   until LastKey=27;
   CloseWindow;
-  UpdateWindows2;
+  WinPickUpdateWinPick18;
   LastKey := 0;                                                       { Check the keyboard input. }
 end;
 

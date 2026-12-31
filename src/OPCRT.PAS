@@ -29,7 +29,7 @@ begin
     and ax,$30
     cmp ax,$30
     jne @Branch1
-    mov dx,$3BA
+    mov dx,offset OpCrArea
     in al,dx
     and al,$80
     mov ah,al
@@ -52,11 +52,11 @@ end;
 function GetAdapterType: byte;
 
 begin
-  if (OpCrArea22<>0) or not CheckMono then begin
+  if (OpCrArea23<>0) or not CheckMono then begin
     GetAdapterType := 0;
-  end else if OpCrArea22=0 then begin
+  end else if OpCrArea23=0 then begin
     asm
-      mov dx,$3BA
+      mov dx,offset OpCrArea
       in al,dx
       mov ah,al
       and ah,$70
@@ -83,12 +83,12 @@ procedure SetMonoCursor(Arg: byte); assembler;
     xor ah,1
     mov cl,5
     shl ah,cl
-    mov al,byte ptr OpCrArea6
+    mov al,byte ptr OpCrArea7
     and al,$1F
     or ah,al
-    mov byte ptr OpCrArea6,ah
+    mov byte ptr OpCrArea7,ah
     mov al,$17
-    mov dx,$3B4
+    mov dx,offset FaxDArea4
     out dx,ax
   end;
 
@@ -96,16 +96,16 @@ procedure SetMonoCursor(Arg: byte); assembler;
 procedure OpCrtUpdateOpCrt32;
 
 begin
-  OpCrArea37 := ptr(BiosSeg, 96);
-  move(PByte(ptr(OpCrArea10, 65514))^, OpCrArea40, 6);                { Copy the data to the destination. }
-  move(PByte(ptr(OpCrArea10, 45056))^, OpCrArea41, 6);
+  OpCrArea39 := ptr(BiosSeg, 96);
+  move(PByte(ptr(OpCrArea11, 65514))^, OpCrArea41, 6);                { Copy the data to the destination. }
+  move(PByte(ptr(OpCrArea11, 45056))^, OpCrArea42, 6);
 end;
 
 
 procedure FlushScreen;
 
 begin
-  if (DgroArea206<>0) and ((cseg<>OpCrArea45) and (OpCrArea45<>OpCrArea36)) then begin
+  if (DgroArea341<>0) and ((cseg<>OpCrArea46) and (OpCrArea46<>OpCrArea37)) then begin
     writeln(StdOutput, 'CRT/OPCRT conflict');
     halt(1);
   end;
@@ -128,8 +128,8 @@ var
 
 begin
   assign(Temp3, '');                                                  { Associate the file with its DOS name. }
-  OpCrArea36 := Num;
-  if OpCrArea45<>OpCrArea36 then begin
+  OpCrArea37 := Num;
+  if OpCrArea46<>OpCrArea37 then begin
     FlushScreen;
   end;
 end;
@@ -139,7 +139,7 @@ procedure OpCrtUpdateOpCrt33;
 
 begin
   ExitAddress := OpCrArea38;
-  SetCBreak(OpCrArea31);                                              { Set DOS break checking. }
+  SetCBreak(OpCrArea32);                                              { Set DOS break checking. }
 end;
 
 
@@ -157,31 +157,31 @@ begin
   SetOpCrt;
   DirectVideo := 1;
   CheckSnow := 0;
-  GetCBreak(OpCrArea31);                                              { Read the DOS break setting. }
+  GetCBreak(OpCrArea32);                                              { Read the DOS break setting. }
   SetCBreak(0);
   OpCrArea38 := ExitAddress;
   ExitAddress := longint(@OpCrtUpdateOpCrt33);
-  OpCrArea39 := OpCrArea40View='COMPAQ';
-  if OpCrArea41View='Zenith' then begin
-    OpCrArea39 := true;
+  OpCrArea40 := OpCrArea41View='COMPAQ';
+  if OpCrArea42View='Zenith' then begin
+    OpCrArea40 := true;
   end;
   OpCrtUpdateOpCrt35;
   port[97] := port[97] and 252;
-  if OpCrArea24=3 then begin
+  if OpCrArea25=3 then begin
     SetMonoCursor(1);
   end;
-  OpCrtUpdateOpCrt34(OpCrArea44);
-  reset(OpCrArea44File);                                              { Open an existing file. }
+  OpCrtUpdateOpCrt34(OpCrArea45);
+  reset(OpCrArea45File);                                              { Open an existing file. }
   OpCrtUpdateOpCrt34(StdOutputValue);
   rewrite(StdOutput);
-  case PWord(OpCrArea37)^ of
+  case PWord(OpCrArea39)^ of
     1543: begin
-      if OpCrArea17=7 then begin
-        PWord(OpCrArea37)^ := 2828;
+      if OpCrArea18=7 then begin
+        PWord(OpCrArea39)^ := 2828;
       end;
     end;
     103: begin
-      PWord(OpCrArea37)^ := 1543;
+      PWord(OpCrArea39)^ := 1543;
     end;
   end;
 end;

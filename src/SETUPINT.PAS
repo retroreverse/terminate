@@ -121,18 +121,18 @@ var
 
 
   begin
-    if (SetuArea97=0) or (SetuArea98<>92) and (SetuArea99<>58) then begin
-      Temp10 := StarArea15+SetuArea97View;
+    if (SetuArea95=0) or (SetuArea96<>92) and (SetuArea97<>58) then begin
+      Temp10 := StarArea19+SetuArea95View;
     end else begin
-      Temp10 := SetuArea97View;
+      Temp10 := SetuArea95View;
     end;
     { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-30, 1, char(CentreCol+30), char(25), ProtArea11, ProtArea12, 3, 0, char(0), '');
+    OpenWindow(CentreCol-30, 1, char(CentreCol+30), char(25), ProtArea10, NodeArea11, 3, 0, char(0), '');
     fillchar(Temp11.f, 24, 0);
-    WriteColourAt(1, 0, ProtArea11, ModeArea3+RepeatChar(32, 57)+ModeArea2);
-    WriteAt(1, 24, ModeArea3+RepeatChar(32, 57)+ModeArea2);
-    WriteColourAt(2, 0, ScrArea13, ' Description                  Helpfile       Found  Size');
-    UserArea95 := ProtArea12;
+    WriteColourAt(1, 0, ProtArea10, HostArea4+RepeatChar(32, 57)+HostArea3);
+    WriteAt(1, 24, HostArea4+RepeatChar(32, 57)+HostArea3);
+    WriteColourAt(2, 0, ScrArea17, ' Description                  Helpfile       Found  Size');
+    UserArea76 := NodeArea11;
     WriteAt(3, 1, 'Terminal mode');
     WriteAt(3, 2, 'Terminate configuration');
     WriteAt(3, 3, 'Screen and Colors');
@@ -157,19 +157,19 @@ var
     WriteAt(3, 22, 'International information');
     WriteAt(3, 23, 'End of manual / Credits');
     WriteAt(3, 24, 'View compiled manual');
-    SetuArea12 := 0;
+    UserArea12 := 0;
     for CallArea4 := 1 to 24 do begin
       WriteAt(32, ord(CallArea4Ch), ClearColor(ord(CallArea4Ch)));
       { Start the directory search. }
-      FindFirst(Temp10+ClearColor(ord(CallArea4Ch)), 32, PbSeArea409);
+      FindFirst(Temp10+ClearColor(ord(CallArea4Ch)), 32, PbSeArea408);
       WriteAt(48, ord(CallArea4Ch), YesNo(DosStatus=0));
       Temp12.f[CallArea4] := DosStatus=0;
       if DosStatus=0 then begin
-        inc(SetuArea12);
-        WriteAt(54, ord(CallArea4Ch), NumberField(NodeArea13 div 1024, 3)+'k');
+        inc(UserArea12);
+        WriteAt(54, ord(CallArea4Ch), NumberField(NodeArea16 div 1024, 3)+'k');
       end;
     end;
-    if SetuArea12=0 then begin
+    if UserArea12=0 then begin
       TermKeysUpdateTermKeys19('No help files available in '+Temp10, 1);
       ScreSaveGetScreSave;
       LastKey := 0;                                                   { Check the keyboard input. }
@@ -187,26 +187,26 @@ var
           CnstArea2View[CallArea4] := Temp12.f[CallArea4];
         end;
         ModeArea := 1;
-        ModeArea36 := 315;
+        ModeArea35 := 315;
         { Check the keyboard input. }
-        LastKey := PickItem(1, 24, Temp13.f, ord(UserArea34), 32, 43, 2);
+        LastKey := PickItem(1, 24, Temp13.f, ord(ModeArea38), 32, 43, 2);
         if LastKey=315 then begin
-          OpenWindow(CentreCol-17, 5, char(CentreCol+17), char(15), UserArea31, UserArea32, 3, 1, HostArea11,
+          OpenWindow(CentreCol-17, 5, char(CentreCol+17), char(15), UserArea26, UserArea28, 3, 1, UserArea27,
   ' Color codes in helpfiles ');
           WriteAt(2, 2, '^n   Normal text color');
-          ColourRect(7, 2, 32, 2, ord(UserArea32));
+          ColourRect(7, 2, 32, 2, ord(UserArea28));
           WriteAt(2, 3, '^h   Highlighted text color');
-          ColourRect(7, 3, 32, 3, ord(UserArea33));
+          ColourRect(7, 3, 32, 3, ord(SetuArea17));
           WriteAt(2, 4, '^b   Bold text color');
-          ColourRect(7, 4, 32, 4, ord(ModeArea39));
+          ColourRect(7, 4, 32, 4, ord(ModeArea37));
           WriteAt(2, 5, '^r   Menu bar color');
-          ColourRect(7, 5, 32, 5, ord(UserArea34));
+          ColourRect(7, 5, 32, 5, ord(ModeArea38));
           WriteAt(2, 6, '^m   Menu color');
-          ColourRect(7, 6, 32, 6, ord(UserArea31));
+          ColourRect(7, 6, 32, 6, ord(UserArea26));
           WriteAt(2, 7, '^t   Menu head color');
-          ColourRect(7, 7, 32, 7, ord(HostArea11));
+          ColourRect(7, 7, 32, 7, ord(UserArea27));
           WriteAt(2, 8, '^f   Toggle flash/blink');
-          ColourRect(7, 8, 32, 8, ord(UserArea32) or 128);
+          ColourRect(7, 8, 32, 8, ord(UserArea28) or 128);
           ScreSaveGetScreSave;
           CloseWindow;
           LastKey := 0;                                               { Check the keyboard input. }
@@ -234,9 +234,9 @@ var
     Value10: integer;
 
   begin
-    ColourRect(1, SetuArea7, 78, SetuArea7, ord(UserArea34));
+    ColourRect(1, SetuArea7, 78, SetuArea7, ord(ModeArea38));
     UpdateOpCrt5(1, SetuArea7);
-    UserArea95 := UserArea31;
+    UserArea76 := UserArea26;
     ProcessWindows(79, 2, 79, Idx2-1, 177);
     Num := Idx2-1-1;
     if Idx div 10<>0 then begin
@@ -249,7 +249,7 @@ var
     end;
     PutCellChar(79, Value10+1+1, char(254));
     { Display the text with its screen attribute. }
-    WriteColourAt(55, ord(ScreenRows)-1, HostArea11, NumberField(SetuArea6, 4));
+    WriteColourAt(55, ord(ScreenRows)-1, UserArea27, NumberField(SetuArea6, 4));
   end;
 
 
@@ -278,22 +278,22 @@ var
     't']) then begin
           case PCharArray2(PFields6(Addr)^.f[Arg14].a)^[Num+1] of
             #110: begin
-              Letter := UserArea32;
+              Letter := UserArea28;
             end;
             #109: begin
-              Letter := UserArea31;
+              Letter := UserArea26;
             end;
             #104: begin
-              Letter := UserArea33;
+              Letter := SetuArea17;
             end;
             #98: begin
-              Letter := ModeArea39;
+              Letter := ModeArea37;
             end;
             #116: begin
-              Letter := HostArea11;
+              Letter := UserArea27;
             end;
             #114: begin
-              Letter := UserArea34;
+              Letter := ModeArea38;
             end;
             #102: begin
               Letter := char(ord(Letter) xor 128);
@@ -306,7 +306,7 @@ var
           WriteColourAt(Value12, ArgView, Letter, PCharArray2(PFields6(Addr)^.f[Arg14].a)^[Num]);
         end;
       end;
-      WriteColourAt(Value12+1, ArgView, UserArea32, RepeatChar(32, 78-Value12));
+      WriteColourAt(Value12+1, ArgView, UserArea28, RepeatChar(32, 78-Value12));
     end;
   end;
 
@@ -348,7 +348,7 @@ var
       SetupIntlUpdateSetupIntl11;
     end else if SetuArea6>1 then begin
       SetupIntlUpdateSetupIntl2(SetuArea7Index, SetuArea6);
-      DispatchWindows(2, 1, 1, 78, ord(ScreenRows)-1-1, 1, ord(UserArea32));
+      DispatchWindows(2, 1, 1, 78, ord(ScreenRows)-1-1, 1, ord(UserArea28));
       dec(SetuArea6);
       SetupIntlUpdateSetupIntl2(SetuArea7Index, SetuArea6);
       SetupIntlUpdateSetupIntl11;
@@ -369,7 +369,7 @@ var
         SetupIntlUpdateSetupIntl11;
       end else begin
         SetupIntlUpdateSetupIntl2(SetuArea7Index, SetuArea6);
-        DispatchWindows(1, 1, 1, 78, ord(ScreenRows)-1-1, 1, ord(UserArea32));
+        DispatchWindows(1, 1, 1, 78, ord(ScreenRows)-1-1, 1, ord(UserArea28));
         inc(SetuArea6);
         SetupIntlUpdateSetupIntl2(SetuArea7Index, SetuArea6);
         SetupIntlUpdateSetupIntl11;
@@ -517,26 +517,26 @@ var
   begin
     SetupIntlSetHelp := false;
     Idx := 0;
-    if (SetuArea97=0) or (SetuArea98<>92) and (SetuArea99<>58) then begin
-      Temp3 := StarArea15+SetuArea97View+SetuArea3;
+    if (SetuArea95=0) or (SetuArea96<>92) and (SetuArea97<>58) then begin
+      Temp3 := StarArea19+SetuArea95View+SetuArea3;
     end else begin
-      Temp3 := SetuArea97View+SetuArea3;
+      Temp3 := SetuArea95View+SetuArea3;
     end;
-    FindFirst(Temp3, 32, PbSeArea409);                                { Start the directory search. }
+    FindFirst(Temp3, 32, PbSeArea408);                                { Start the directory search. }
     if DosStatus<>0 then begin
-      Temp3 := StarArea15+SetuArea3;
+      Temp3 := StarArea19+SetuArea3;
     end;
     assign(Temp8, Temp3);
-    settextbuf(Temp8, PbFiArea19, 4096);
+    settextbuf(Temp8, FidoArea43, 4096);
     reset(Temp8);
     if ioresult=0 then begin
-      Letter := UserArea32;
+      Letter := UserArea28;
       TermKeysUpdateTermKeys18('Loading helpfile');
       { Check for the end of the file. }
       while not eof(Temp8) and ((Idx<2000) and (maxavail>10000)) do begin
         inc(Idx);
         readln(Temp8, Temp14);
-        if (PbSeArea5=850) or (HostArea23<>0) then begin
+        if (PbSeArea5=850) or (UserArea41<>0) then begin
           SetupIntlUpdateSetupIntl7(Temp14, 255);
         end;
         getmem(PFields6(Addr)^.f[Idx].a, Value13+1);
@@ -557,27 +557,27 @@ var
           Value7 := GetStrUtil12('^f', PString(PFields6(Addr)^.f[Idx].a)^);
           if (Value>Value3) and ((Value>Value2) and ((Value>Value4) and ((Value>Value5) and ((Value>Value6) and (
     Value>Value7))))) then begin
-            Letter := UserArea33;
+            Letter := SetuArea17;
           end else if (Value3>Value) and ((Value3>Value2) and ((Value3>Value4) and ((Value3>Value5) and ((Value3>Value6)
   and (
     Value3>Value7))))) then begin
-            Letter := ModeArea39;
+            Letter := ModeArea37;
           end else if (Value2>Value) and ((Value2>Value3) and ((Value2>Value4) and ((Value2>Value5) and ((Value2>Value6)
   and (
     Value2>Value7))))) then begin
-            Letter := UserArea32;
+            Letter := UserArea28;
           end else if (Value4>Value) and ((Value4>Value3) and ((Value4>Value2) and ((Value4>Value5) and ((Value4>Value6)
   and (
     Value4>Value7))))) then begin
-            Letter := HostArea11;
+            Letter := UserArea27;
           end else if (Value5>Value) and ((Value5>Value3) and ((Value5>Value4) and ((Value5>Value2) and ((Value5>Value6)
   and (
     Value5>Value7))))) then begin
-            Letter := UserArea31;
+            Letter := UserArea26;
           end else if (Value6>Value) and ((Value6>Value3) and ((Value6>Value4) and ((Value6>Value2) and ((Value6>Value5)
   and (
     Value6>Value7))))) then begin
-            Letter := UserArea34;
+            Letter := ModeArea38;
           end else if (Value7>Value) and ((Value7>Value3) and ((Value7>Value4) and ((Value7>Value2) and ((Value7>Value5)
   and (
     Value7>Value6))))) then begin
@@ -592,7 +592,7 @@ var
         TermKeysUpdateTermKeys19('Help file to big, max '+LongStr(2000)+' lines', 1);
       end;
       close(Temp8);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
       if Idx=0 then begin
         TermKeysUpdateTermKeys19('Empty helpfile : '+SetuArea3, 1);
       end else begin
@@ -613,14 +613,14 @@ var
     if SetuArea6>Idx then begin
       SetuArea6 := Idx;
     end;
-    FidoArea9 := false;
+    FidoArea18 := false;
     if SetuArea11Value<>0 then begin
       for CallArea4 := SetuArea6 to Idx do begin
         { Locate the text in the string. }
         if pos(SetuArea11, UpdateApmiApmo4(PString(PFields6(Addr)^.f[CallArea4].a)^))<>0 then begin
           SetuArea6 := CallArea4;
           CallArea4 := Idx;
-          FidoArea9 := true;
+          FidoArea18 := true;
         end;
       end;
     end;
@@ -629,11 +629,11 @@ var
         if pos(SetuArea5View, UpdateApmiApmo4(PString(PFields6(Addr)^.f[CallArea4].a)^))<>0 then begin
           SetuArea6 := CallArea4;
           CallArea4 := Idx;
-          FidoArea9 := true;
+          FidoArea18 := true;
         end;
       end;
     end;
-    if FidoArea9 then begin
+    if FidoArea18 then begin
       SetupIntlGetSetupIntl := true;
       if Idx<=Idx2 then begin
         SetuArea7Index := SetuArea6;
@@ -684,8 +684,8 @@ var
   begin
     SetupIntlWriteKey := true;
     writeln(text(Arg15), Arg14);                                      { Finish the output line. }
-    NodeArea7 := ioresult;
-    if NodeArea7=159 then begin
+    NodeArea8 := ioresult;
+    if NodeArea8=159 then begin
       TermKeysUpdateTermKeys18('OUT OF PAPER, PRESS ANY KEY TO CONTINUE, ESC TO ABORT');
       LastKey := ScreSaveGetScreSave;
       CloseWindow;
@@ -717,17 +717,17 @@ var
       end;
     end;
     Temp16 := 'PRN';
-    SetuArea12 := TermKeysGetTermKeys30(Temp16, 'Printer', 20, SetuArea);
-    if SetuArea12<>27 then begin
+    UserArea12 := TermKeysGetTermKeys30(Temp16, 'Printer', 20, SetuArea);
+    if UserArea12<>27 then begin
       assign(Temp18, Temp16);
       LastKey := 0;                                                   { Check the keyboard input. }
       repeat
         rewrite(Temp18);
-        NodeArea7 := ioresult;
-        if (NodeArea7<>0) and not ConfirmChoice('Printer not online, try again ?', 0, 0) then begin
+        NodeArea8 := ioresult;
+        if (NodeArea8<>0) and not ConfirmChoice('Printer not online, try again ?', 0, 0) then begin
           exit;
         end;
-      until NodeArea7=0;
+      until NodeArea8=0;
       if Num=2 then begin
         Idx3 := 1;
         Num2 := Idx;
@@ -750,10 +750,10 @@ var
         end;
         CloseWindow;
         writeln(Temp18, chr(12));                                     { Finish the output line. }
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
       end;
       close(Temp18);
-      NodeArea7 := ioresult;
+      NodeArea8 := ioresult;
     end;
   end;
 
@@ -767,19 +767,19 @@ var
       getmem(Addr, 10000);
       if SetupIntlSetHelp then begin
         Idx2 := ord(ScreenRows)-1-1;
-        OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea31, UserArea32, 3, 0, HostArea11, '');
+        OpenWindow(CentreCol-39, 1, char(CentreCol+40), ScreenRows, UserArea26, UserArea28, 3, 0, UserArea27, '');
         SetupIntlUpdateSetupIntl11;
-        UserArea95 := UserArea31;
-        Letter := UserArea32;
+        UserArea76 := UserArea26;
+        Letter := UserArea28;
         PutCellChar(79, 1, char(30));
         PutCellChar(79, Value9, char(31));
-        PbFiArea2 := ModeArea3+' '+SetuArea3+' '+ModeArea2;
+        PbFiArea2 := HostArea4+' '+SetuArea3+' '+HostArea3;
         WriteAt(79-ord(PbFiArea2Ch), ord(ScreenRows)-1, PbFiArea2);
-        WriteAt(2, ord(ScreenRows)-1, ModeArea3+' F=Find   N=Next   E=Edit   F1,L=Load   P=Print '+ModeArea2);
-        WriteAt(53, ord(ScreenRows)-1, ModeArea3+'      '+ModeArea2);
-        ColourRect(3, ord(ScreenRows)-1, 50, ord(ScreenRows)-1, ord(HostArea11));
-        ColourRect(54, ord(ScreenRows)-1, 59, ord(ScreenRows)-1, ord(HostArea11));
-        ColourRect(80-ord(PbFiArea2Ch), ord(ScreenRows)-1, 77, ord(ScreenRows)-1, ord(HostArea11));
+        WriteAt(2, ord(ScreenRows)-1, HostArea4+' F=Find   N=Next   E=Edit   F1,L=Load   P=Print '+HostArea3);
+        WriteAt(53, ord(ScreenRows)-1, HostArea4+'      '+HostArea3);
+        ColourRect(3, ord(ScreenRows)-1, 50, ord(ScreenRows)-1, ord(UserArea27));
+        ColourRect(54, ord(ScreenRows)-1, 59, ord(ScreenRows)-1, ord(UserArea27));
+        ColourRect(80-ord(PbFiArea2Ch), ord(ScreenRows)-1, 77, ord(ScreenRows)-1, ord(UserArea27));
         RunWindows4;
         if (SetuArea4<>0) or (SetuArea5<>0) then begin
           SetuArea6Count := 65537;
@@ -806,8 +806,44 @@ var
           end;
           SetupIntlUpdateSetupIntl11;
         end;
+        if ScriArea=0 then begin
+          SetuArea11Value := 0;
+        end;
         repeat
-          LastKey := GetWinPick10(ScreSaveGetScreSave);               { Check the keyboard input. }
+          if WinPArea8<>0 then begin
+            MouseDrvUpdateMouseDrv16;
+          end;
+          while not GetMouseDrv3 and not GetScreSave do begin
+            ScrArea15;
+            TaskEnvUpdateTaskEnv5;
+          end;
+          if GetScreSave then begin
+            LastKey := GetWinPick10(ScreSaveGetScreSave);             { Check the keyboard input. }
+          end else if GetMouseDrv then begin
+            LastKey := GetMouseDrv2;
+          end;
+          if LastKey=60928 then begin
+            LastKey := 27;
+          end else if LastKey=61184 then begin
+            if ord(FileArea28)<=ord(ScreenRows) shr 1 then begin
+              LastKey := 329;
+            end else if FileArea28<ScreenRows then begin
+              LastKey := 337;                                         { Check the keyboard input. }
+            end else if FileArea27<=#13 then begin
+              LastKey := 70;
+            end else if FileArea27<=#22 then begin
+              LastKey := 78;
+            end else if FileArea27<=#31 then begin
+              LastKey := 69;
+            end else if FileArea27<='+' then begin
+              LastKey := 315;
+            end else if FileArea27<='3' then begin
+              LastKey := 80;                                          { Check the keyboard input. }
+            end;
+          end;
+          if WinPArea8<>0 then begin
+            MouseDrvUpdateMouseDrv17;
+          end;
           StartClock(6);
           case LastKey of
             76, 315: begin
@@ -861,13 +897,13 @@ var
               end;
             end;
             318, 70: begin
-              UserArea6 := 1;
+              SetuArea8 := 1;
               PbFiArea2 := SetuArea11;
-              SetuArea12 := TermKeysGetTermKeys30(PbFiArea2, 'Forward search, Enter keyword to find', 39, SetuArea);
+              UserArea12 := TermKeysGetTermKeys30(PbFiArea2, 'Forward search, Enter keyword to find', 39, SetuArea);
               SetuArea11 := copy(PbFiArea2, 1, 20);                   { Extract the required part of the string. }
-              UserArea6 := 0;
+              SetuArea8 := 0;
               SetuArea5 := 0;
-              if (SetuArea12<>27) and (SetuArea12<>65535) then begin
+              if (UserArea12<>27) and (UserArea12<>65535) then begin
                 SetupIntlGetSetupIntl;
               end;
             end;
@@ -891,14 +927,14 @@ var
 
 
 begin
-  Value8 := UserArea6;
-  UserArea6 := 0;
+  Value8 := SetuArea8;
+  SetuArea8 := 0;
   Temp5 := SetuArea3;
-  Total := UserArea17;
-  UserArea17 := longint(@UpdateWinPick);
-  Total2 := SetuArea14;
-  SetuArea14 := longint(@GetWinPick);
-  move(ModeArea12, Temp6, 25);                                        { Copy the data to the destination. }
+  Total := ModeArea12;
+  ModeArea12 := longint(@WinPickUpdateWinPick16);
+  Total2 := SetuArea13;
+  SetuArea13 := longint(@WinPickGetWinPick18);
+  move(ModeArea13, Temp6, 25);                                        { Copy the data to the destination. }
   repeat
     SetupIntlUpdateFind;
     if LastKey=69 then begin
@@ -909,11 +945,11 @@ begin
     end;
   until LastKey<>69;
   LastKey := 0;                                                       { Check the keyboard input. }
-  UserArea17 := Total;
-  SetuArea14 := Total2;
+  ModeArea12 := Total;
+  SetuArea13 := Total2;
   SetuArea3 := Temp5;
-  move(Temp6, ModeArea12, 25);
-  UserArea6 := Value8;
+  move(Temp6, ModeArea13, 25);
+  SetuArea8 := Value8;
 end;
 
 end.

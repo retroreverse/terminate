@@ -97,10 +97,10 @@ begin
       FieldValue9 := 0;
       FieldData := KermitLocalView;
       FieldValue10 := 32;
-      FieldValue11 := DgroArea85;
+      FieldValue11 := DgroArea114;
       FieldValue7 := 1;
       FieldValue12 := 0;
-      FieldWord4 := DgroArea86;
+      FieldWord4 := DgroArea116;
       FieldWord5 := KermArea2;
     end;
   end;
@@ -110,7 +110,7 @@ end;
 procedure InitKermit(var Arg8; Arg5: longint);
 
 begin
-  ApKermitSetStatus(byte(Arg8), Arg5, KermitLocalView, ExtPArea21);
+  ApKermitSetStatus(byte(Arg8), Arg5, KermitLocalView, ExtPArea24);
 end;
 
 
@@ -124,14 +124,14 @@ var
   ArgView5: TFields3 absolute Arg4;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   with PView7(@Arg7)^ do begin
     FieldCount2 := 0;
   end;
   ApAbsPclSetStatus(Total, pointer(Arg6), Arg5);
   if PortStatus=0 then begin
     if not GetSmalHel3(pointer(Arg7), 290) then begin
-      CompArea5(Arg6, 8);
+      CompArea6(Arg6, 8);
       FreeApAbsPcl4(Total);
     end else begin
       with PView8(pointer(Arg7))^ do begin
@@ -158,9 +158,9 @@ begin
           FieldValue13 := KermitStatesView[ArgView5.f-48];
         end;
         if not GetSmalHel3(FieldValue15, 1024) or not GetSmalHel3(FieldValue16, 1024) then begin
-          CompArea5(Arg6, 8);
+          CompArea6(Arg6, 8);
         end else if not AllocateApKermit2(pointer(Arg7)) then begin
-          CompArea5(Arg6, 8);
+          CompArea6(Arg6, 8);
         end else begin
           exit;
         end;
@@ -192,7 +192,7 @@ begin
   with PView16(Arg4)^ do begin
     with PView15(FieldPtr6)^ do begin
       if Arg5>1024 then begin
-        CompArea5(FieldCount7, 18904);
+        CompArea6(FieldCount7, 18904);
       end else begin
         FreeApKermit2(Arg4);
         if Arg5>0 then begin
@@ -210,7 +210,7 @@ begin
           FieldWord9 := 80;
         end;
         if not AllocateApKermit2(Arg4) then begin
-          CompArea5(FieldCount7, 8);
+          CompArea6(FieldCount7, 8);
         end;
       end;
     end;
@@ -252,23 +252,23 @@ begin
         49: begin
           Num := FieldValue25;
           Num2 := byte(ToChar(char((Num shr 6+Num) and 63)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
         end;
         50: begin
           Num := FieldWord12;
           Num2 := byte(ToChar(char(Num shr 6 and 63)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
           Num2 := byte(ToChar(char(Num and 63)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
         end;
         51: begin
           Num := FieldWord13;
           Num2 := byte(ToChar(char(Num shr 12 and 15)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
           Num2 := byte(ToChar(char(Num shr 6 and 63)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
           Num2 := byte(ToChar(char(Num and 63)));
-          FaxCArea35(FieldCount9, Num2);
+          FaxCArea30(FieldCount9, Num2);
         end;
       end;
     end;
@@ -281,7 +281,7 @@ var
   Num3: TByteArray8;
 
 begin
-  FaxCArea35(PLongint(PPointer(Arg4)^)^, ord(ToChar(char(Arg5))));
+  FaxCArea30(PLongint(PPointer(Arg4)^)^, ord(ToChar(char(Arg5))));
 end;
 
 
@@ -295,11 +295,11 @@ begin
     with PView21(FieldPtr9)^ do begin
       FieldCount10 := 0;
       FieldWord15 := 0;
-      FaxCArea35(FieldCount11, 1);
+      FaxCArea30(FieldCount11, 1);
       if Arg5<=96 then begin
         PutToChar(Arg8, ArgView6);
         PutToChar(Arg8, FieldValue29);
-        FaxCArea35(FieldCount11, Arg4);
+        FaxCArea30(FieldCount11, Arg4);
         SetApKermit5(Arg8, ord(ToChar(char(ArgView6))));
         SetApKermit5(Arg8, ord(ToChar(char(FieldValue29))));
         SetApKermit5(Arg8, Arg4);
@@ -307,7 +307,7 @@ begin
         dec(Arg5, 2);
         PutToChar(Arg8, 0);
         PutToChar(Arg8, FieldValue29);
-        FaxCArea35(FieldCount11, Arg4);
+        FaxCArea30(FieldCount11, Arg4);
         Value := 32;
         inc(Value, ord(ToChar(char(FieldValue29))));
         inc(Value, Arg4);
@@ -343,7 +343,7 @@ begin
     end;
     ApComUpdateApCom12(pointer(FieldCount12), byte(Arg8), Arg4, Num);
     if (PortStatus<>0) or (Num<>Arg4) then begin
-      CompArea5(FieldCount12, 12921);
+      CompArea6(FieldCount12, 12921);
     end else begin
       for Num4 := 1 to Arg4 do begin
         SetApKermit5(Arg10, TItems(Arg8)[Num4]);
@@ -358,7 +358,7 @@ procedure RunApKermit(Arg5: pointer);
 begin
   with PView25(Arg5)^ do begin
     with PView24(FieldPtr10)^ do begin
-      FaxCArea35(FieldCount13, FieldValue30);
+      FaxCArea30(FieldCount13, FieldValue30);
     end;
   end;
 end;
@@ -374,7 +374,7 @@ begin
     with PView27(FieldPtr11)^ do begin
       with PView26(@FieldValue33)^ do begin
         for Num2 := 1 to FieldValue31 do begin
-          FaxCArea35(FieldCount14, FieldValue32);
+          FaxCArea30(FieldCount14, FieldValue32);
         end;
       end;
     end;
@@ -439,7 +439,7 @@ var
 begin
   with PView33(PPointer(Arg5)^)^ do begin
     SetApKermit18(Arg5);
-    CompArea5(FieldCount15, 9902);
+    CompArea6(FieldCount15, 9902);
   end;
 end;
 
@@ -550,13 +550,13 @@ var
 begin
   with PView38(Arg5)^ do begin
     with PView37(FieldPtr18)^ do begin
-      UpdateApMisc(9938);
+      ApMiscUpdateApMisc(9938);
       if FieldValue44<>0 then begin
         FieldCount20 := FieldCount22;
         FieldWord25 := FieldWord26;
       end;
-      while (CompArea4(FieldCount21)<>0) and (FieldValue44<>7) do begin
-        CompArea3(FieldCount21, Value);
+      while (CompArea5(FieldCount21)<>0) and (FieldValue44<>7) do begin
+        CompArea4(FieldCount21, Value);
         if PortStatus<>0 then begin
           exit;
         end;
@@ -613,14 +613,14 @@ begin
             SetApKermit5(Arg5, Value);
             Value := byte(UnChar(char(Value)));
             if Value<>FieldValue45 then begin
-              CompArea5(FieldCount21, 19915);
+              CompArea6(FieldCount21, 19915);
             end;
             inc(FieldIndex, 2);
           end;
         end;
       end;
       if FieldValue44=7 then begin
-        UpdateApMisc(9937);
+        ApMiscUpdateApMisc(9937);
         if FieldValue47<>0 then begin
           dec(FieldIndex, KermitIdleView[FieldValue48-48]);
         end else begin
@@ -630,7 +630,7 @@ begin
           FieldIndex := 0;
         end;
       end else begin
-        UpdateApMisc(9938);
+        ApMiscUpdateApMisc(9938);
         FieldCount22 := FieldCount20;
         FieldWord26 := FieldWord25;
       end;
@@ -977,7 +977,7 @@ var
 begin
   with PView63(Arg5)^ do begin
     with PView62(FieldPtr28)^ do begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       if (GetApKermit20(Arg5, FieldValue67, GetApKermit21(Arg5)) or (GetApKermit21(Arg5)=FieldWord34)) and (GetApKermit20(
   Arg5, GetApKermit22(Arg5),
     FieldValue67) or (GetApKermit22(Arg5)=FieldWord34)) then begin
@@ -1039,8 +1039,8 @@ begin
             if FieldValue71<>0 then begin
               RunApKermit9(Arg5, Value4);
             end else begin
-              UpdateApMisc(2930);
-              CompArea5(FieldCount29, 2930);
+              ApMiscUpdateApMisc(2930);
+              CompArea6(FieldCount29, 2930);
               exit;
             end;
           end;
@@ -1094,8 +1094,8 @@ begin
       end else begin
         FieldValue76 := 49;
       end;
-      while CompArea4(FieldCount31)<>0 do begin
-        CompArea3(FieldCount31, Value);
+      while CompArea5(FieldCount31)<>0 do begin
+        CompArea4(FieldCount31, Value);
         case FieldValue78 of
           0: begin
             PItems(FieldPtr33)^[FieldWord38] := Value;
@@ -1111,9 +1111,9 @@ begin
               Num4 := FieldValue74;
               Num4 := (Num4 shr 6+Num4) and 63;
               if FieldValue79<>Num4 then begin
-                CompArea5(FieldCount31, 9915);
+                CompArea6(FieldCount31, 9915);
               end else begin
-                UpdateApMisc(9954);
+                ApMiscUpdateApMisc(9954);
               end;
               exit;
             end else begin
@@ -1126,9 +1126,9 @@ begin
               Num4 := FieldCount30 shr 6 and 63;
               Num5 := FieldCount30 and 63;
               if (FieldValue79<>Num4) or (FieldValue80<>Num5) then begin
-                CompArea5(FieldCount31, 9915);
+                CompArea6(FieldCount31, 9915);
               end else begin
-                UpdateApMisc(9954);
+                ApMiscUpdateApMisc(9954);
               end;
               exit;
             end else begin
@@ -1141,15 +1141,15 @@ begin
             Num5 := FieldWord39 shr 6 and 63;
             Num3 := FieldWord39 and 63;
             if (FieldValue79<>Num4) or ((FieldValue80<>Num5) or (FieldValue81<>Num3)) then begin
-              CompArea5(FieldCount31, 9915);
+              CompArea6(FieldCount31, 9915);
             end else begin
-              UpdateApMisc(9954);
+              ApMiscUpdateApMisc(9954);
             end;
             exit;
           end;
         end;
       end;
-      UpdateApMisc(9955);
+      ApMiscUpdateApMisc(9955);
       FieldCount32 := FieldCount30;
     end;
     FieldWord40 := FieldWord39;
@@ -1192,12 +1192,12 @@ begin
         PutToChar(Arg5, FieldValue86);
         PutToChar(Arg5, FieldValue87);
         PutToChar(Arg5, FieldValue88);
-        FaxCArea35(FieldCount33, ord(Ctl(char(FieldValue89))));
+        FaxCArea30(FieldCount33, ord(Ctl(char(FieldValue89))));
         PutToChar(Arg5, FieldValue90);
-        FaxCArea35(FieldCount33, FieldValue91);
-        FaxCArea35(FieldCount33, FieldValue92);
-        FaxCArea35(FieldCount33, FieldValue93);
-        FaxCArea35(FieldCount33, FieldValue94);
+        FaxCArea30(FieldCount33, FieldValue91);
+        FaxCArea30(FieldCount33, FieldValue92);
+        FaxCArea30(FieldCount33, FieldValue93);
+        FaxCArea30(FieldCount33, FieldValue94);
         PutToChar(Arg5, FieldValue95);
         PutToChar(Arg5, FieldValue85);
         PutToChar(Arg5, FieldWord43 div 95);
@@ -1292,7 +1292,7 @@ var
 begin
   with PView84(Arg5)^ do begin
     with PView83(FieldPtr42)^ do begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       FieldValue99 := 0;
       FieldValue100 := 0;
       FieldData25 := KermitRemote;
@@ -1358,7 +1358,7 @@ begin
         end;
       end;
       if Temp>1 then begin
-        FieldWord53 := DgroArea87;
+        FieldWord53 := DgroArea117;
       end else begin
         FieldWord53 := KermArea2;
       end;
@@ -1367,7 +1367,7 @@ begin
         FieldValue110 := Value6;
         FieldWord52 := Num9;
         if not AllocateApKermit2(Arg5) then begin
-          CompArea5(FieldCount35, 8);
+          CompArea6(FieldCount35, 8);
         end;
       end;
     end;
@@ -1393,17 +1393,17 @@ begin
       SetApKermit5(Arg5, ord(ToChar(char(PFields4(FieldPtr45)^.f))));
       PutToChar(Arg5, PFields12(FieldPtr45)^.f);
       SetApKermit5(Arg5, ord(ToChar(char(PFields12(FieldPtr45)^.f))));
-      FaxCArea35(FieldCount36, ord(Ctl(char(PFields13(FieldPtr45)^.f))));
+      FaxCArea30(FieldCount36, ord(Ctl(char(PFields13(FieldPtr45)^.f))));
       SetApKermit5(Arg5, ord(Ctl(char(PFields13(FieldPtr45)^.f))));
       PutToChar(Arg5, PFields14(FieldPtr45)^.f);
       SetApKermit5(Arg5, ord(ToChar(char(PFields14(FieldPtr45)^.f))));
-      FaxCArea35(FieldCount36, PFields15(FieldPtr45)^.f);
+      FaxCArea30(FieldCount36, PFields15(FieldPtr45)^.f);
       SetApKermit5(Arg5, PFields15(FieldPtr45)^.f);
-      FaxCArea35(FieldCount36, PFields16(FieldPtr45)^.f);
+      FaxCArea30(FieldCount36, PFields16(FieldPtr45)^.f);
       SetApKermit5(Arg5, PFields16(FieldPtr45)^.f);
-      FaxCArea35(FieldCount36, PFields3(FieldPtr45)^.f);
+      FaxCArea30(FieldCount36, PFields3(FieldPtr45)^.f);
       SetApKermit5(Arg5, PFields3(FieldPtr45)^.f);
-      FaxCArea35(FieldCount36, PFields17(FieldPtr45)^.f);
+      FaxCArea30(FieldCount36, PFields17(FieldPtr45)^.f);
     end;
     SetApKermit5(Arg5, PFields17(FieldPtr45)^.f);
     PutToChar(Arg5, PFields18(FieldPtr45)^.f);
@@ -1501,7 +1501,7 @@ begin
   with PView94(Arg5)^ do begin
     with PView93(FieldPtr50)^ do begin
       if (FieldValue124<>0) and (FieldWord62>FieldWord63) then begin
-        UpdateApMisc(9908);
+        ApMiscUpdateApMisc(9908);
       end else begin
         with PView92(@FieldValue125)^ do begin
           Num := FieldWord62;
@@ -1600,7 +1600,7 @@ begin
         FieldCount43 := 0;
         FieldWord68 := 0;
         FieldCount44 := 0;
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         FieldData30(Arg5);
         if PortStatus=0 then begin
           FieldValue133 := 1;
@@ -1614,11 +1614,11 @@ begin
         end else if PortStatus=9911 then begin
           FieldValue131 := 1;
           ApKermitCopyData5(Arg5, 'Not allowed to overwrite existing file');
-          UpdateApMisc(9911);
+          ApMiscUpdateApMisc(9911);
         end else begin
           FieldWord72 := PortStatus;
           ApKermitCopyData5(Arg5, 'Error opening or writing file');
-          UpdateApMisc(FieldWord72);
+          ApMiscUpdateApMisc(FieldWord72);
         end;
       end;
     end;
@@ -1633,7 +1633,7 @@ begin
     with PView97(FieldPtr55)^ do begin
       PFields19(FieldPtr54)^.f := 1;
       FieldValue139 := 0;
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       FieldWord73 := 0;
       FieldValue142 := 0;
       FieldValue143 := 0;
@@ -1663,9 +1663,9 @@ function ApKermitSetStatusProtocol(Arg5: pointer): byte;
 begin
   with PView100(Arg5)^ do begin
     with PView99(FieldPtr57)^ do begin
-      UpdateApMisc(FieldWord82);
+      ApMiscUpdateApMisc(FieldWord82);
       if (PortStatus<>9902) and GetApKermit14(Arg5) then begin
-        UpdateApMisc(9902);
+        ApMiscUpdateApMisc(9902);
         NewTimer(FieldValue153, KermArea);                            { Start the timeout. }
         FieldValue154 := 29;
       end;
@@ -1678,7 +1678,7 @@ begin
         FieldValue151 := 0;
       end;
       if FieldValue154 in [22, 24, 26] then begin
-        if CompArea4View3(FieldPtr56)<>0 then begin
+        if CompArea5View3(FieldPtr56)<>0 then begin
           ApKermitSetStatus2(Arg5);
           case PortStatus of
             0, 9938, 9937: begin
@@ -1692,14 +1692,14 @@ begin
           if ApKermitCheckStatus2(Arg5) then begin
             FieldValue154 := 30;
           end else begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
           end;
         end else begin
-          UpdateApMisc(9938);
+          ApMiscUpdateApMisc(9938);
         end;
       end;
       if FieldValue154 in [23, 25, 27] then begin
-        if CompArea4View3(FieldPtr56)<>0 then begin
+        if CompArea5View3(FieldPtr56)<>0 then begin
           ApKermitSetStatus5(Arg5);
           case PortStatus of
             0, 9955, 9954: begin
@@ -1715,10 +1715,10 @@ begin
           if ApKermitCheckStatus2(Arg5) then begin
             FieldValue154 := 30;
           end else begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
           end;
         end else begin
-          UpdateApMisc(9955);
+          ApMiscUpdateApMisc(9955);
         end;
       end;
       case FieldValue154 of
@@ -1856,18 +1856,18 @@ begin
                   end else begin
                     FieldWord82 := PortStatus;
                     SetApKermit18(Arg5);
-                    UpdateApMisc(FieldWord82);
+                    ApMiscUpdateApMisc(FieldWord82);
                     FieldValue154 := 30;
                   end;
                 end;
                 90: begin
                   if (FieldWord85>1) and (PByte(FieldPtr58)^=68) then begin
                     FieldValue154 := 30;
-                    UpdateApMisc(9902);
+                    ApMiscUpdateApMisc(9902);
                   end else begin
                     ApKermitSetStatus4(Arg5);
                     FieldData34(Arg5);
-                    UpdateApMisc(0);
+                    ApMiscUpdateApMisc(0);
                     FieldData35(Arg5, 1);
                     FieldValue159 := 0;
                     SetApKermit20(Arg5, FieldValue158);
@@ -1910,7 +1910,7 @@ begin
         end;
         30: begin
           if PortStatus=0 then begin
-            UpdateApMisc(9902);
+            ApMiscUpdateApMisc(9902);
           end;
           FieldData36(Arg5);
           if FieldValue161<>0 then begin
@@ -1929,7 +1929,7 @@ begin
     end;
     case PortStatus of
       9937, 9938, 9954, 9955: begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
     FieldWord82 := PortStatus;
@@ -1977,7 +1977,7 @@ begin
       FieldValue163 := 1;
       FieldWord87 := 0;
       PFields19(FieldPtr59)^.f := 1;
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       FieldWord88 := 0;
       FieldValue166 := 0;
       FieldValue167 := 0;
@@ -2005,9 +2005,9 @@ function ApKermitSetStatus10(Arg5: pointer): byte;
 begin
   with PView105(Arg5)^ do begin
     with PView104(FieldPtr62)^ do begin
-      UpdateApMisc(FieldWord99);
+      ApMiscUpdateApMisc(FieldWord99);
       if (PortStatus<>9902) and GetApKermit14(Arg5) then begin
-        UpdateApMisc(9902);
+        ApMiscUpdateApMisc(9902);
         NewTimer(FieldValue176, KermArea);                            { Start the timeout. }
         FieldValue177 := 18;
       end;
@@ -2020,21 +2020,21 @@ begin
         FieldValue173 := 0;
       end;
       if FieldValue177 in [1, 5, 9, 12, 15] then begin
-        if CompArea4View3(FieldPtr61)<>0 then begin
+        if CompArea5View3(FieldPtr61)<>0 then begin
           ApKermitSetStatus2(Arg5);
         end else if TimerExpired(FieldData48) then begin
           FieldValue173 := 1;
           if ApKermitCheckStatus2(Arg5) then begin
             FieldValue177 := 19;
           end else begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
           end;
         end else begin
-          UpdateApMisc(9938);
+          ApMiscUpdateApMisc(9938);
         end;
       end;
       if FieldValue177 in [2, 6, 10, 13, 16] then begin
-        if CompArea4View3(FieldPtr61)<>0 then begin
+        if CompArea5View3(FieldPtr61)<>0 then begin
           ApKermitSetStatus5(Arg5);
           case PortStatus of
             0, 9955, 9954: begin
@@ -2050,10 +2050,10 @@ begin
           if ApKermitCheckStatus2(Arg5) then begin
             FieldValue177 := 19;
           end else begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
           end;
         end else begin
-          UpdateApMisc(9955);
+          ApMiscUpdateApMisc(9955);
         end;
       end;
       case FieldValue177 of
@@ -2221,7 +2221,7 @@ begin
             FieldValue177 := 9;
             NewTimer(FieldValue176, FieldWord94);                     { Start the timeout. }
           end else if TimerExpired(FieldData48) then begin
-            CompArea5View4(FieldPtr61, 2923);
+            CompArea6View4(FieldPtr61, 2923);
             FieldValue177 := 19;
           end;
         end;
@@ -2286,7 +2286,7 @@ begin
         11: begin
           FieldValue173 := 1;
           FieldData47(Arg5);
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           FieldData46(Arg5, 5);
           FieldValue183 := 0;
           FieldIndex2 := 0;
@@ -2316,7 +2316,7 @@ begin
                   FieldWord95 := 0;
                   if FieldData42(Arg5, FieldData43)=0 then begin
                     FieldValue177 := 14;
-                    UpdateApMisc(0);
+                    ApMiscUpdateApMisc(0);
                   end else begin
                     SetApKermit2(Arg5);
                     FieldData43 := UpdateApmiApmo4(FieldData43);
@@ -2407,7 +2407,7 @@ begin
         end;
         19: begin
           if PortStatus=0 then begin
-            UpdateApMisc(9902);
+            ApMiscUpdateApMisc(9902);
           end;
           FieldData47(Arg5);
           FieldData46(Arg5, 6);
@@ -2423,7 +2423,7 @@ begin
     end;
     case PortStatus of
       9937, 9938, 9954, 9955: begin
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
       end;
     end;
     FieldWord99 := PortStatus;

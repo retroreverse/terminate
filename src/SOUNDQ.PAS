@@ -27,22 +27,22 @@ implementation
 procedure SetSoundQ;
 
 begin
-  with PView(@CnstArea154View[SounArea12])^ do begin
+  with PView(@CnstArea156View[SounArea13])^ do begin
     if SounArea<=1 then begin
       SounArea := 0;
       if SounArea3<>0 then begin
         SounArea3 := 0;
         SoundQUpdateSoundQ20;
       end;
-      if SounArea12<>SounArea13 then begin
+      if SounArea13<>SounArea14 then begin
         if FieldWord<>0 then begin
           RunSoundQ3(FieldWord);
           SounArea3 := 1;
         end;
         SounArea := FieldIndex;
-        inc(SounArea12);
-        if SounArea12>120 then begin
-          SounArea12 := 1;
+        inc(SounArea13);
+        if SounArea13>120 then begin
+          SounArea13 := 1;
         end;
       end;
     end else begin
@@ -51,7 +51,7 @@ begin
   end;
   asm
     pushf
-    call dword ptr SounArea7
+    call dword ptr SounArea8
   end;
 end;
 
@@ -65,7 +65,7 @@ begin
     Arg3 := 20;
   end;
   if Arg>=1 then begin
-    if SounArea12=SounArea13 then begin
+    if SounArea13=SounArea14 then begin
       SounArea4 := -1;
     end;
     if StarArea2 and 2<>0 then begin
@@ -73,10 +73,10 @@ begin
         RunSoundQ3(Arg3);
         PollSoundTmr(Arg);
         SoundQUpdateSoundQ20;
-      end else if (SounArea6<>0) and ((SounArea10=0) or (SounArea9=0)) then begin
-        UpdateTaskEnv(ArgView);
+      end else if (SounArea7<>0) and ((SounArea11=0) or (SounArea10=0)) then begin
+        TaskEnvUpdateTaskEnv4(ArgView);
       end else if Arg3=SounArea4 then begin
-        if SounArea5=SounArea12 then begin
+        if SounArea5=SounArea13 then begin
           asm
             cli
           end;
@@ -85,20 +85,20 @@ begin
             sti
           end;
         end else begin
-          inc(SounArea9View[SounArea5].a, Arg);
+          inc(SounArea10View[SounArea5].a, Arg);
         end;
       end else begin
-        while (pred(SounArea12)=SounArea13) or (SounArea13=120) and (SounArea12=1) do begin
+        while (pred(SounArea13)=SounArea14) or (SounArea14=120) and (SounArea13=1) do begin
         end;
-        with PView2(@CnstArea154View[SounArea13])^ do begin
+        with PView2(@CnstArea156View[SounArea14])^ do begin
           FieldIndex2 := Arg3;
           FieldIndex3 := Arg;
         end;
         SounArea4 := Arg3;
-        SounArea5 := SounArea13;
-        inc(SounArea13);
-        if SounArea13>120 then begin
-          SounArea13 := 1;
+        SounArea5 := SounArea14;
+        inc(SounArea14);
+        if SounArea14>120 then begin
+          SounArea14 := 1;
         end;
       end;
     end;
@@ -109,7 +109,7 @@ end;
 procedure SetSoundQ2;
 
 begin
-  SounArea13 := SounArea12;
+  SounArea14 := SounArea13;
   SounArea := 0;
   SoundQUpdateSoundQ20;
 end;
@@ -118,10 +118,10 @@ end;
 function GetSoundQ: integer;
 
 begin
-  if SounArea13>=SounArea12 then begin
-    GetSoundQ := SounArea13-SounArea12;
+  if SounArea14>=SounArea13 then begin
+    GetSoundQ := SounArea14-SounArea13;
   end else begin
-    GetSoundQ := 120-SounArea12+SounArea13;
+    GetSoundQ := 120-SounArea13+SounArea14;
   end;
 end;
 
@@ -138,10 +138,10 @@ end;
 procedure SoundQSetVector;
 
 begin
-  if SounArea6=0 then begin
-    SetIntVec(28, SounArea7Count);                                    { Set the interrupt vector. }
+  if SounArea7=0 then begin
+    SetIntVec(28, SounArea8Count);                                    { Set the interrupt vector. }
     SoundQUpdateSoundQ20;
-    ExitAddress := SounArea8;
+    ExitAddress := SounArea9;
     SounArea2 := 0;
   end;
 end;
@@ -152,23 +152,23 @@ procedure SoundQSetVector2(Arg: byte);
 begin
   if Arg<>0 then begin
     SounArea2 := 1;
-    if SounArea6=0 then begin
-      fillchar(SounArea11, 480, 1);                                   { Initialise the work area. }
+    if SounArea7=0 then begin
+      fillchar(SounArea12, 480, 1);                                   { Initialise the work area. }
+      SounArea14 := 1;
       SounArea13 := 1;
-      SounArea12 := 1;
       if longint(@SoundQSetVector)=ExitAddress then begin
         exit;
       end;
-      SounArea8 := ExitAddress;
-      GetIntVec(28, SounArea7Count);
+      SounArea9 := ExitAddress;
+      GetIntVec(28, SounArea8Count);
       ExitAddress := longint(@SoundQSetVector);
       SetIntVec(28, longint(@SetSoundQ));
     end;
   end else begin
-    if (SounArea2<>0) and (SounArea6=0) then begin
-      SetIntVec(28, SounArea7Count);                                  { Set the interrupt vector. }
+    if (SounArea2<>0) and (SounArea7=0) then begin
+      SetIntVec(28, SounArea8Count);                                  { Set the interrupt vector. }
       UpdateOpCrt13;
-      ExitAddress := SounArea8;
+      ExitAddress := SounArea9;
     end;
     SounArea2 := 0;
   end;
@@ -191,7 +191,7 @@ begin
     if (Arg2=3) and (Arg3<7) then begin
       inc(Value, 12);
     end;
-    ScanSoundQ(DgroArea116View[Value], Arg);
+    ScanSoundQ(DgroArea155View[Value], Arg);
   end else begin
     ScanSoundQ(32767, Arg);
   end;
@@ -267,7 +267,7 @@ var
   Temp: TFields3 absolute Num;
 
 begin
-  if SounArea9<>0 then begin
+  if SounArea10<>0 then begin
     if Arg<1 then begin
       Arg := 1;
     end;
@@ -314,7 +314,7 @@ end;
 procedure RunSoundQ2;
 
 begin
-  if SounArea9=0 then begin
+  if SounArea10=0 then begin
     exit;
   end;
   ProcessSoundQ(184, 0, OplPorts);
@@ -325,7 +325,7 @@ procedure RunSoundQ3(Arg: word);
 
 begin
   if Arg<>32767 then begin
-    if (SounArea9<>0) and (SounArea10<>0) then begin
+    if (SounArea10<>0) and (SounArea11<>0) then begin
       DispatchSoundQ(Arg);
     end else begin
       UpdateOpCrt12(Arg);
@@ -337,7 +337,7 @@ end;
 procedure SoundQUpdateSoundQ20;
 
 begin
-  if (SounArea9<>0) and (SounArea10<>0) then begin
+  if (SounArea10<>0) and (SounArea11<>0) then begin
     RunSoundQ2;
   end else begin
     UpdateOpCrt13;
@@ -358,9 +358,9 @@ end;
 procedure SetSoundQ4;
 
 begin
-  SounArea9 := byte(GetSoundQ3(OplPorts));
-  SounArea10 := 1;
-  if SounArea9<>0 then begin
+  SounArea10 := byte(GetSoundQ3(OplPorts));
+  SounArea11 := 1;
+  if SounArea10<>0 then begin
     ProcessSoundQ2(OplPorts);
   end;
 end;

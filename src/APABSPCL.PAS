@@ -18,7 +18,7 @@ procedure SetLogFileProc(Arg7: pointer; Arg4: pointer);
 procedure SetAcceptFileFunc(Arg7: pointer; Arg4: pointer);
 procedure SetBackgroundProc(Arg7: pointer; Arg4: pointer);
 procedure SetHandshakeWait(Arg7: pointer; Arg5: word; Arg4: word);
-procedure UpdateApAbsPcl(Arg5: pointer; Arg4: byte);
+procedure ApAbsPclUpdateApAbsPcl19(Arg5: pointer; Arg4: byte);
 procedure ApAbsPclUpdateApAbsPcl20(Arg7: pointer; Arg4: longint);
 function GetFilename(Arg4: pointer): TStr79;
 function GetPathname(Arg4: pointer): TStr79;
@@ -38,10 +38,10 @@ procedure ShowFirstStatus(Arg4: pointer);
 procedure ShowLastStatus(Arg4: pointer);
 procedure ResetStatus(Arg4: pointer);
 function ApAbsPclReadBlock(Arg9: pointer; Arg7: TStr79; Arg4: pointer): longint;
-procedure UpdateApAbsPcl2(Arg6: word; Arg7: word; Arg5: word; Arg4: word);
-procedure UpdateApAbsPcl3(Arg7: word; Arg5: word; Arg4: word);
-function GetApAbsPcl2(Arg5: word; Arg4: word): byte;
-procedure UpdateApAbsPcl4(Arg5: word; Arg4: word);
+procedure ApAbsPclUpdateApAbsPcl21(Arg6: word; Arg7: word; Arg5: word; Arg4: word);
+procedure ApAbsPclUpdateApAbsPcl22(Arg7: word; Arg5: word; Arg4: word);
+function ApAbsPclGetApAbsPcl8(Arg5: word; Arg4: word): byte;
+procedure ApAbsPclUpdateApAbsPcl23(Arg5: word; Arg4: word);
 function ApAbsPclFindFile(Arg7: pointer; Arg4: pointer): byte;
 function ApAbsPclSetStatus4(Arg7: pointer; var Arg4): boolean;
 procedure ApAbsPclAssignFile4(Arg4: pointer);
@@ -64,17 +64,17 @@ implementation
 procedure ApAbsPclSetStatus(var Arg6; Arg5: pointer; Arg4: word);
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if not GetSmalHel3(pointer(Arg6), 561) then begin
-    CompArea5(Arg5, 8);
+    CompArea6(Arg5, 8);
   end else begin
     with PView(pointer(Arg6))^ do begin
       if not GetSmalHel3(FieldValue, 8192) then begin
         UpdateSmalHel3(pointer(Arg6), 561);
-        CompArea5(FieldPtr, 8);
+        CompArea6(FieldPtr, 8);
       end else begin
         FieldPtr := Arg5;
-        FieldCount := longint(@UpdateApAbsPcl2);
+        FieldCount := longint(@ApAbsPclUpdateApAbsPcl21);
         FieldCount2 := 655542;
         FieldWord := 128;
         FieldValue2 := 0;
@@ -91,9 +91,9 @@ begin
         FieldCount8 := longint(@ApAbsPclFindFile);
         FieldValue8 := 0;
         FieldWord2 := Arg4;
-        FieldCount9 := longint(@UpdateApAbsPcl3);
-        FieldCount10 := longint(@GetApAbsPcl2);
-        FieldCount11 := longint(@UpdateApAbsPcl4);
+        FieldCount9 := longint(@ApAbsPclUpdateApAbsPcl22);
+        FieldCount10 := longint(@ApAbsPclGetApAbsPcl8);
+        FieldCount11 := longint(@ApAbsPclUpdateApAbsPcl23);
         FieldValue9 := 0;
         FieldValue10 := 0;
         FieldWord3 := PFields(FieldPtr)^.f div 10;
@@ -157,12 +157,12 @@ end;
 procedure ApAbsPclSetStatus2(Arg6: pointer; var Arg5; Arg4: word);
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if GetSmalHel3(pointer(Arg5), Arg4) then begin
     fillchar(PByte(pointer(Arg5))^, Arg4, 0);                         { Initialise the work area. }
     PFields7(PPointer(Arg6)^)^.f := Arg4;
   end else begin
-    CompArea5View8(PLongint(PPointer(Arg6)^)^, 8);
+    CompArea6View8(PLongint(PPointer(Arg6)^)^, 8);
   end;
 end;
 
@@ -181,12 +181,12 @@ var
   ArgView2: TFields8 absolute Arg4;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   with PView2(PPointer(Arg9)^)^ do begin
     for Temp := 0 to FieldWord8-1 do begin
       if PByteArray2(Arg7)^[Temp]=0 then begin
         if FieldWord8<=longint(Temp)+word(ArgView)+1 then begin
-          CompArea5View8(FieldCount19, 10008);
+          CompArea6View8(FieldCount19, 10008);
           exit;
         end else begin
           if Temp<>0 then begin
@@ -200,7 +200,7 @@ begin
       end;
     end;
   end;
-  CompArea5View8(PLongint(PPointer(Arg9)^)^, 9921);
+  CompArea6View8(PLongint(PPointer(Arg9)^)^, 9921);
 end;
 
 
@@ -267,7 +267,7 @@ begin
 end;
 
 
-procedure UpdateApAbsPcl(Arg5: pointer; Arg4: byte);
+procedure ApAbsPclUpdateApAbsPcl19(Arg5: pointer; Arg4: byte);
 
 begin
   PFields13(PPointer(Arg5)^)^.f := Arg4;
@@ -499,21 +499,21 @@ var
   Temp4: TFields24 absolute Temp3;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   if pointer(ArgView)=nil then begin
     ArgView := 2147483647;
   end;
   if not GetSmalHel3(Addr, 8192) then begin
-    CompArea5View8(PLongint(PPointer(Arg9)^)^, 10008);
+    CompArea6View8(PLongint(PPointer(Arg9)^)^, 10008);
   end else begin
-    Letter := FaxArea8;
-    FaxArea8 := ApMiscGetApMisc3;
+    Letter := FaxArea12;
+    FaxArea12 := ApMiscGetApMisc3;
     assign(Temp4, Arg7);                                              { Associate the file with its DOS name. }
     reset(Temp4, 1);
-    FaxArea8 := Letter;
+    FaxArea12 := Letter;
     Num6 := ioresult;
     if Num6<>0 then begin
-      CompArea5View8(PLongint(PPointer(Arg9)^)^, Num6+10000);
+      CompArea6View8(PLongint(PPointer(Arg9)^)^, Num6+10000);
     end else begin
       Total3 := -1;
       Total2 := 0;
@@ -542,26 +542,26 @@ begin
 end;
 
 
-procedure UpdateApAbsPcl2(Arg6: word; Arg7: word; Arg5: word; Arg4: word);
+procedure ApAbsPclUpdateApAbsPcl21(Arg6: word; Arg7: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateApAbsPcl3(Arg7: word; Arg5: word; Arg4: word);
+procedure ApAbsPclUpdateApAbsPcl22(Arg7: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-function GetApAbsPcl2(Arg5: word; Arg4: word): byte;
+function ApAbsPclGetApAbsPcl8(Arg5: word; Arg4: word): byte;
 
 begin
-  GetApAbsPcl2 := 1;
+  ApAbsPclGetApAbsPcl8 := 1;
 end;
 
 
-procedure UpdateApAbsPcl4(Arg5: word; Arg4: word);
+procedure ApAbsPclUpdateApAbsPcl23(Arg5: word; Arg4: word);
 
 begin
 end;
@@ -570,17 +570,17 @@ end;
 function ApAbsPclFindFile(Arg7: pointer; Arg4: pointer): byte;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   with PView12(PPointer(Arg7)^)^ do begin
     if FieldValue15=0 then begin
-      CompArea5View8(FieldCount26, 9916);
-      UpdateApMisc(9916);
+      CompArea6View8(FieldCount26, 9916);
+      ApMiscUpdateApMisc(9916);
       ApAbsPclFindFile := 0;
     end else begin
       if FieldValue16<>0 then begin
         FindFirst(FieldText3, 39, FieldValue17);                      { Start the directory search. }
         if DosStatus=18 then begin
-          CompArea5View8(FieldCount26, 9906);
+          CompArea6View8(FieldCount26, 9906);
           PByte(Arg4)^ := 0;
           ApAbsPclFindFile := 0;
           exit;
@@ -593,7 +593,7 @@ begin
       if DosStatus<>0 then begin
         case DosStatus of
           3: begin
-            CompArea5View8(FieldCount26, 9905);
+            CompArea6View8(FieldCount26, 9905);
           end;
         end;
         PByte(Arg4)^ := 0;
@@ -615,7 +615,7 @@ var
   Value: byte absolute Temp6;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   with PView13(PPointer(Arg7)^)^ do begin
     if PByteArray2(FieldPtr2)^[FieldWord20]=0 then begin
       ApAbsPclSetStatus4 := false;
@@ -640,7 +640,7 @@ begin
           exit;
         end;
       end;
-      CompArea5View8(FieldCount27, 9921);
+      CompArea6View8(FieldCount27, 9921);
       ApAbsPclSetStatus4 := false;
       byte(Arg4) := 0;
     end;
@@ -655,21 +655,21 @@ var
 
 begin
   with PView14(PPointer(Arg4)^)^ do begin
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     if FieldValue18<>0 then begin
       exit;
     end;
     if FieldValue19=0 then begin
-      CompArea5View8(FieldCount28, 2);
+      CompArea6View8(FieldCount28, 2);
     end else begin
-      FieldCh := FaxArea8;
-      FaxArea8 := ApMiscGetApMisc3;
+      FieldCh := FaxArea12;
+      FaxArea12 := ApMiscGetApMisc3;
       assign(FieldData2, FieldText5);                                 { Associate the file with its DOS name. }
       reset(FieldData2, 1);
-      FaxArea8 := FieldCh;
+      FaxArea12 := FieldCh;
       Num8 := ioresult;
       if Num8<>0 then begin
-        CompArea5View8(FieldCount28, Num8+0);
+        CompArea6View8(FieldCount28, Num8+0);
       end else begin
         FieldCount29 := filesize(FieldData2);
         FieldCount30 := FieldCount29;
@@ -708,7 +708,7 @@ var
   Temp7: word;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   with PView16(PPointer(Arg9)^)^ do begin
     if FieldCount34>FieldCount35 then begin
       FieldCount35 := FieldCount34;
@@ -727,7 +727,7 @@ begin
       blockread(FieldData4, PByteArray2(FieldPtr3)^[Temp5], Temp6, Num7);
       Temp7 := ioresult;
       if Temp7<>0 then begin
-        CompArea5View8(FieldCount38, Temp7+0);
+        CompArea6View8(FieldCount38, Temp7+0);
         ApAbsPclReadBlock2 := 1;
         word(Arg4) := 0;
         exit;
@@ -738,7 +738,7 @@ begin
       if Num7<Temp6 then begin
         FieldCount39 := Temp5+Num7;
         { Initialise the work area. }
-        fillchar(PByteArray2(FieldPtr3)^[FieldWord21], 8192-FieldCount39, DgroArea103);
+        fillchar(PByteArray2(FieldPtr3)^[FieldWord21], 8192-FieldCount39, DgroArea142);
         inc(FieldCount39, FieldCount37);
         FieldValue24 := 1;
       end else begin
@@ -807,16 +807,16 @@ var
 
 begin
   with PView17(PPointer(Arg4)^)^ do begin
-    FieldCh2 := FaxArea8;
-    FaxArea8 := ApMiscGetApMisc3;
+    FieldCh2 := FaxArea12;
+    FaxArea12 := ApMiscGetApMisc3;
     assign(FieldData5, FieldData6);                                   { Associate the file with its DOS name. }
     reset(FieldData5, 1);
-    FaxArea8 := FieldCh2;
+    FaxArea12 := FieldCh2;
     Num := ioresult;
     if (Num<>0) and (Num<>2) then begin
-      CompArea5View8(FieldCount40, Num+0);
+      CompArea6View8(FieldCount40, Num+0);
     end else if (Num=0) and (FieldValue25=0) then begin
-      CompArea5View8(FieldCount40, 19911);
+      CompArea6View8(FieldCount40, 19911);
     end else begin
       close(FieldData5);
       if ioresult=0 then begin                                        { Check the file operation. }
@@ -825,21 +825,21 @@ begin
         FSplit(FieldData6, Temp14, Temp15, Temp);
         Temp16.f := 36;
         FieldData6 := Temp14+Temp15+Temp;
-        CompArea5View8(FieldCount40, 19910);
+        CompArea6View8(FieldCount40, 19910);
       end;
       ApAbsPclSetStatus5(Arg4, false, false);
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       assign(FieldData5, FieldData6);                                 { Associate the file with its DOS name. }
       rewrite(FieldData5, 1);
       Num := ioresult;
       if Num<>0 then begin
-        CompArea5View8(FieldCount40, Num+0);
+        CompArea6View8(FieldCount40, Num+0);
       end else begin
         FieldCount41 := 0;
         FieldCount42 := 0;
         FieldCount43 := FieldCount41+8192;
         FieldValue26 := 1;
-        UpdateApMisc(0);
+        ApMiscUpdateApMisc(0);
         exit;
       end;
     end;
@@ -863,10 +863,10 @@ begin
       blockwrite(FieldData7, PByte(FieldPtr4)^, Num8, Num2);          { Write the buffered data. }
       Num3 := ioresult;
       if Num3<>0 then begin
-        CompArea5View8(FieldCount46, Num3+0);
+        CompArea6View8(FieldCount46, Num3+0);
       end;
       if Num8<>Num2 then begin
-        CompArea5View8(FieldCount46, 101);
+        CompArea6View8(FieldCount46, 101);
       end;
       close(FieldData7);
       if ioresult<>0 then begin
@@ -895,7 +895,7 @@ var
     with PView19(PPointer(Arg6)^)^ do begin
       if FlagIsSet(FieldWord22, 4) then begin                         { Test the selected bits. }
         IntOff;
-        UartArea38(FieldPtr5, Temp17, Flag);
+        UartArea39(FieldPtr5, Temp17, Flag);
         if FlagIsSet(PFields25(FieldPtr5)^.f, 2) and FlagIsSet(PFields26(FieldPtr5)^.f, 32) then begin
           Value3 := 1;
           Flag2 := not Flag;
@@ -915,16 +915,16 @@ var
         SetRTS(FieldPtr5, Value3=0);
       end;
     end;
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
   end;
 
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   RunApAbsPcl4 := 1;
   with PView20(PPointer(Arg6)^)^ do begin
     if FieldValue28=0 then begin
-      CompArea5View8(FieldCount47, 103);
+      CompArea6View8(FieldCount47, 103);
     end else begin
       if FieldCount48<FieldCount49 then begin
         if FieldCount48>FieldCount50 then begin
@@ -933,11 +933,11 @@ begin
           ApAbsPclWriteBlock3;
           Num7 := ioresult;
           if Num7<>0 then begin
-            CompArea5View8(FieldCount47, Num7+0);
+            CompArea6View8(FieldCount47, Num7+0);
             exit;
           end;
           if Temp5<>Temp6 then begin
-            CompArea5View8(FieldCount47, 101);
+            CompArea6View8(FieldCount47, 101);
             exit;
           end;
         end else begin
@@ -946,7 +946,7 @@ begin
           seek(FieldData9, FieldCount48);                             { Position the file before the next transfer. }
           Num7 := ioresult;
           if Num7<>0 then begin
-            CompArea5View8(FieldCount47, Num7+0);
+            CompArea6View8(FieldCount47, Num7+0);
             exit;
           end;
         end;
@@ -956,11 +956,11 @@ begin
         ApAbsPclWriteBlock3;
         Num7 := ioresult;                                             { Check the file operation. }
         if Num7<>0 then begin
-          CompArea5View8(FieldCount47, Num7+0);
+          CompArea6View8(FieldCount47, Num7+0);
           exit;
         end;
         if Temp5<>Temp6 then begin
-          CompArea5View8(FieldCount47, 101);
+          CompArea6View8(FieldCount47, 101);
           exit;
         end;
         FieldCount50 := FieldCount48;
@@ -986,11 +986,11 @@ begin
   with PView21(PPointer(Arg7)^)^ do begin
     Num8 := PortStatus;
     if (PortStatus=9938) or (PortStatus=9937) then begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
     end;
     FieldData10(Arg7, ArgView3, ArgView2);
   end;
-  UpdateApMisc(Num8);
+  ApMiscUpdateApMisc(Num8);
 end;
 
 
@@ -1052,7 +1052,7 @@ begin
         exit;
       end;
       val(ArgView2[Idx], Total4, Num12);                              { Read the number and return the error position. }
-      Total5 := Total4*CnstArea120View[Num11]+Total5;
+      Total5 := Total4*CnstArea122View[Num11]+Total5;
       inc(Num11);
     end;
     OctalStr2Long := Total5;

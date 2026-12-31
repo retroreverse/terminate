@@ -208,14 +208,14 @@ type
   PView43 = ^TView43;
 var FaxQArea2: word;
 var FaxQArea3: word;
-var DgroArea33: word;
-var FaxArea8: char;
+var DgroArea76: word;
+var FaxArea12: char;
 var LineEnd: byte;
-var DgroArea27: word;
+var DgroArea66: word;
 var FaxQArea: word;
-var DgroArea28: word;
+var OpCrArea: word;
 procedure Intr(Arg: byte; var Arg2);
-procedure UpdateApMisc(Arg2: word);
+procedure ApMiscUpdateApMisc(Arg2: word);
 function GetSmalHel3(var Arg3; Arg2: word): boolean;
 procedure FaxDataSetStatus(var Arg; Arg2: TStr20);
 function PortStatus: word;
@@ -236,7 +236,7 @@ function FlagIsSet(f, m: word): boolean;
 implementation
 procedure Intr(Arg: byte; var Arg2);
 begin end;
-procedure UpdateApMisc(Arg2: word);
+procedure ApMiscUpdateApMisc(Arg2: word);
 begin end;
 function GetSmalHel3(var Arg3; Arg2: word): boolean;
 begin end;

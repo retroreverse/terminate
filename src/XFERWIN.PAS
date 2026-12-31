@@ -29,20 +29,20 @@ var
 
 begin
   { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(18), ProtArea11, ProtArea12, 3, 1, ScrArea13,
+  OpenWindow(CentreCol-38, 4, char(CentreCol+38), char(18), ProtArea10, NodeArea11, 3, 1, ScrArea17,
   ' Download manager ');
   RunWindows4;
-  WriteColourAt(2, 1, ProtArea11, 'Current download directory');
+  WriteColourAt(2, 1, ProtArea10, 'Current download directory');
   WriteAt(2, 4, 'Filename:               Wildcard:               Files:     Kb:');
   WriteAt(2, 7, 'Move:');
   WriteAt(2, 9, 'To:');
   WriteAt(2, 11, 'Result:');
-  Flag := ExtPArea26;
+  Flag := ExtPArea29;
   if Flag=0 then begin
     Flag := 1;
   end;
   { Display the text with its screen attribute. }
-  WriteColourAt(2, 2, ProtArea12, copy(FExpand(CnstArea23View[Flag]), 1, 55));
+  WriteColourAt(2, 2, NodeArea11, copy(FExpand(CnstArea23View[Flag]), 1, 55));
   LastKey := 0;
   CallArea5 := 0;
   PbFiArea := 0;
@@ -64,19 +64,19 @@ begin
         if Temp6.f=Temp7.f then begin
           assign(ImpoArea12, Temp);                                   { Associate the file with its DOS name. }
           rename(ImpoArea12, Temp2);
-          NodeArea7 := ioresult;
-          WriteAt(2, 12, PadRight(FormatDialogsError(NodeArea7), 40));
+          NodeArea8 := ioresult;
+          WriteAt(2, 12, PadRight(FormatDialogsError(NodeArea8), 40));
         end else begin
-          FileArea13 := 0;
+          FileArea18 := 0;
           DialArea7 := false;
-          NodeArea7 := 0;
+          NodeArea8 := 0;
           if RunDialogs(Temp, Temp2, pointer(Total), 1) then begin
             assign(ImpoArea12, Temp);
             erase(ImpoArea12);                                        { Remove the file from disk. }
-            NodeArea7 := ioresult;
+            NodeArea8 := ioresult;
           end;
           CloseWindow;
-          WriteAt(2, 12, PadRight(FormatDialogsError(NodeArea7), 40));
+          WriteAt(2, 12, PadRight(FormatDialogsError(NodeArea8), 40));
         end;
       end else begin
         WriteAt(36, 4, 'Same as path');
@@ -90,7 +90,7 @@ begin
     WriteAt(30, 14, ' Press any key ');
     LastKey := ScreSaveGetScreSave;
   end else begin
-    ScanMenuFmt(PbSeArea55*10);
+    ScanMenuFmt(PbSeArea56*10);
   end;
   WinPickUpdateWinPick20;
   CloseWindow;
@@ -100,7 +100,7 @@ end;
 procedure XferWinUpdateError;
 
 begin
-  if (SetuArea100<>0) and not RunExternalProgram('', SetuArea100Text, 0, 0, 1) then begin
+  if (SetuArea98<>0) and not RunExternalProgram('', SetuArea98Text, 0, 0, 1) then begin
     TermKeysUpdateTermKeys19('Error running after download program', 1);
   end;
 end;
@@ -109,7 +109,7 @@ end;
 procedure XferWinUpdateError2;
 
 begin
-  if (SetuArea101<>0) and not RunExternalProgram('', SetuArea101Text, 0, 0, 1) then begin
+  if (SetuArea99<>0) and not RunExternalProgram('', SetuArea99Text, 0, 0, 1) then begin
     TermKeysUpdateTermKeys19('Error running after upload program', 1);
   end;
 end;
@@ -123,32 +123,32 @@ var
 
 begin
   Flag := PbFiAreaValue;
-  Value := ExtPArea26;
+  Value := ExtPArea29;
   if Value=0 then begin
     Value := 1;
   end;
-  XferArea5 := 0;
+  XferArea7 := 0;
   { Start the directory search. }
-  FindFirst(ExpandEnv(CnstArea23View[Value])+'*.*', 32, PbSeArea409);
+  FindFirst(ExpandEnv(CnstArea23View[Value])+'*.*', 32, PbSeArea408);
   while DosStatus=0 do begin
-    inc(XferArea5, NodeArea13);
-    FindNext(PbSeArea409);
+    inc(XferArea7, NodeArea16);
+    FindNext(PbSeArea408);
   end;
   if (CnstArea46View[Arg12].a<>0) and (CnstArea23View2[Value].a<>0) then begin
-    HostArea55 := 0;
+    PbSeArea417 := 0;
     if not ChangeFaxTabl(CnstArea23View[Value]) then begin
       TermKeysUpdateTermKeys19('Could not change to download directory', 1);
     end;
   end else begin
-    HostArea55View := CnstArea23View[Value];
+    PbSeArea417View := CnstArea23View[Value];
   end;
   StartClock(5);                                                      { Mark the start of the interval. }
   PbFiArea2 := chr(0);
-  if (pos(':', CnstArea61View[Arg12].a)=0) and ((pos('\', CnstArea61View[Arg12].a)=0) and (SetuArea92<>0)) then begin
-    if pos(':', SetuArea92View)=0 then begin
-      PbFiArea2Text := StarArea15+SetuArea92View;
+  if (pos(':', CnstArea61View[Arg12].a)=0) and ((pos('\', CnstArea61View[Arg12].a)=0) and (SetuArea90<>0)) then begin
+    if pos(':', SetuArea90View)=0 then begin
+      PbFiArea2Text := StarArea19+SetuArea90View;
     end else begin
-      PbFiArea2Text := SetuArea92View;
+      PbFiArea2Text := SetuArea90View;
     end;
   end;
   ImpoArea3 := 0;
@@ -157,38 +157,38 @@ begin
     end;
   end;
   if pos('.BAT', CnstArea61View[Arg12].a)=0 then begin                { Locate the text in the string. }
-    Flag2 := RunExternalProgram(PbFiArea2Text+CnstArea61View[Arg12].a, CnstArea64View[Arg12].a+' '+HostArea55View+
+    Flag2 := RunExternalProgram(PbFiArea2Text+CnstArea61View[Arg12].a, CnstArea64View[Arg12].a+' '+PbSeArea417View+
   ImpoArea3Text, 0, 0, 1);
   end else begin
     Flag2 := RunExternalProgram(GetEnv('COMSPEC')+' /C '+PbFiArea2Text+CnstArea61View[Arg12].a, ' '+
   CnstArea64View[Arg12].a+' '+
-    HostArea55View+ImpoArea3Text, 0, 0, 1);
+    PbSeArea417View+ImpoArea3Text, 0, 0, 1);
   end;
   if Flag2 then begin
     CallArea6 := ElapsedSecs(5)-2;
     TermKeysUpdateTransfer(2);
     CallArea7 := 0;
     { Start the directory search. }
-    FindFirst(ExpandEnv(CnstArea23View[Value])+'*.*', 32, PbSeArea409);
+    FindFirst(ExpandEnv(CnstArea23View[Value])+'*.*', 32, PbSeArea408);
     while DosStatus=0 do begin
-      inc(CallArea7, NodeArea13);
-      FindNext(PbSeArea409);
+      inc(CallArea7, NodeArea16);
+      FindNext(PbSeArea408);
     end;
-    XferArea5 := CallArea7-XferArea5;
-    if (XferArea5<=0) or (CallArea6<=1) then begin
+    XferArea7 := CallArea7-XferArea7;
+    if (XferArea7<=0) or (CallArea6<=1) then begin
       TermKeysUpdateTermKeys19('Nothing downloaded', 1);
     end else begin
-      if (FidoArea8<>0) and (FileArea15<>(-1)) then begin
-        inc(PFields7(DialArea27View[FileArea15])^.f, XferArea5 div 1024);
+      if (FidoArea16<>0) and (FileArea20<>(-1)) then begin
+        inc(PFields7(FidoArea32View[FileArea20])^.f, XferArea7 div 1024);
       end;
-      TermKeysUpdateTermKeys18('External download complete ('+LongStr(XferArea5 div 1024)+'k, cps: '+LongStr(XferArea5
+      TermKeysUpdateTermKeys18('External download complete ('+LongStr(XferArea7 div 1024)+'k, cps: '+LongStr(XferArea7
   div CallArea6)+
     ')');
       PbFiArea2 := chr(0);
-      if DialArea23 div 10>0 then begin
-        PbFiArea2Text := ' ('+NumberField(XferArea5 div CallArea6*100 div (DialArea23 div 10), 3)+'%)';
+      if DialArea21 div 10>0 then begin
+        PbFiArea2Text := ' ('+NumberField(XferArea7 div CallArea6*100 div (DialArea21 div 10), 3)+'%)';
       end;
-      RunTermEng3('Download  : External      Size:'+NumberField(XferArea5, 8)+' cps:'+NumberField(XferArea5 div CallArea6,
+      RunTermEng3('Download  : External      Size:'+NumberField(XferArea7, 8)+' cps:'+NumberField(XferArea7 div CallArea6,
   5)+
     ExpandEnv(PbFiArea2Text));
       ScanMenuFmt(200);
@@ -196,10 +196,10 @@ begin
       CloseWindow;
     end;
     TermEngClearBuffer;
-    ExtPArea2 := XferArea7;
-    UpdateEscape(ProtArea43);
+    ExtPArea2 := XferArea9;
+    UpdateEscape(ProtArea41);
     XferWinUpdateError;
-    if ExtPArea26=0 then begin
+    if ExtPArea29=0 then begin
       XferWinSetDownload2(0);
     end;
   end;
@@ -233,8 +233,8 @@ begin
     Temp9 := copy(Arg12, Num, Num2);
     if Value2<>0 then begin
       if (Temp11.f<>92) and (Temp12.f<>58) then begin
-        Temp9 := StarArea15+Temp9;
-        insert(StarArea15, Arg12, Num);                               { Insert the text at the requested position. }
+        Temp9 := StarArea19+Temp9;
+        insert(StarArea19, Arg12, Num);                               { Insert the text at the requested position. }
       end;
       XferWinWriteWrite := Arg12;
       assign(Temp13, Temp9);
@@ -247,18 +247,18 @@ begin
         SetFileList(ExtPArea, longint(XferArea));
         while ApAbsPclSetStatus4(ExtPArea, Temp10) do begin
           writeln(Temp13, Temp10);                                    { Finish the output line. }
-          FindFirst(Temp10, 32, PbSeArea409);
+          FindFirst(Temp10, 32, PbSeArea408);
           if DosStatus=0 then begin
-            inc(XferArea5, NodeArea13);
+            inc(XferArea7, NodeArea16);
           end;
         end;
         ProtHelpUpdateProtHelp2(ExtPArea);
         close(Temp13);
         if ioresult=0 then begin
         end;
-        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, HostArea);
-        HostArea := 79;
-        ApAbsPclSetStatus2(ExtPArea, XferArea, HostArea);
+        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, XferArea2);
+        XferArea2 := 79;
+        ApAbsPclSetStatus2(ExtPArea, XferArea, XferArea2);
       end else begin
         TermKeysUpdateTermKeys19('Could not write to listfile: '+Temp9, 1);
       end;
@@ -273,29 +273,29 @@ var
   ArgView4: TByteArray81 absolute Arg9;
 
 begin
-  if (FileArea15<>(-1)) and (FidoArea8<>0) then begin
-    inc(PFields11(DialArea27View[FileArea15])^.f, Arg11 div 1024);
+  if (FileArea20<>(-1)) and (FidoArea16<>0) then begin
+    inc(PFields11(FidoArea32View[FileArea20])^.f, Arg11 div 1024);
   end;
   if Arg12>1 then begin
-    XferArea4 := Arg11 div Arg12;
+    XferArea6 := Arg11 div Arg12;
   end else begin
-    XferArea4 := 0;
+    XferArea6 := 0;
   end;
-  if DialArea23 div 10>1 then begin
-    XferArea3 := XferArea4*100 div (DialArea23 div 10);
+  if DialArea21 div 10>1 then begin
+    XferArea5 := XferArea6*100 div (DialArea21 div 10);
   end else begin
-    XferArea3 := 1;
+    XferArea5 := 1;
   end;
-  if XferArea3>999 then begin
-    XferArea3 := 999;
+  if XferArea5>999 then begin
+    XferArea5 := 999;
   end;
   CallArea4 := ArgView3;
   while (CallArea4>0) and not (ArgView4[CallArea4] in [58, 92]) do begin
     dec(CallArea4);
   end;
   delete(Arg9, 1, CallArea4);                                         { Remove characters from the string. }
-  PbFiArea2Text := 'Upload    : '+PadRight(Arg9, 13)+' Size: '+LongStr(Arg11)+', '+LongStr(XferArea4)+' CPS, '+
-    LongStr(XferArea3)+'%';
+  PbFiArea2Text := 'Upload    : '+PadRight(Arg9, 13)+' Size: '+LongStr(Arg11)+', '+LongStr(XferArea6)+' CPS, '+
+    LongStr(XferArea5)+'%';
   RunTermEng3(ExpandEnv(PbFiArea2Text));
 end;
 
@@ -305,28 +305,28 @@ var
   Flag: boolean;
 
 begin
-  XferArea5 := 0;
+  XferArea7 := 0;
   PbFiArea2Text := XferWinWriteWrite(CnstArea63View[Arg12].a);
   UpdateProtHelp(ExtPArea, longint(EngArea8));
   PFields9(PPointer(ExtPArea)^)^.f := 1;
   PFields10(PPointer(ExtPArea)^)^.f := 0;
   SetNextFileFunc(ExtPArea, @ApAbsPclSetStatus4);
   SetFileList(ExtPArea, longint(XferArea));
-  FidoArea9 := false;
+  FidoArea18 := false;
   while ApAbsPclSetStatus4(ExtPArea, ImpoArea3Text) do begin
     ImpoArea3Text := ExpandEnv(ImpoArea3Text);
-    if not FidoArea9 and (CnstArea47View[Arg12].a<>0) then begin
-      HostArea55View := ApmiApmoGetApmiApmo8(ImpoArea3Text);
-      if not ChangeFaxTabl(HostArea55View) then begin
+    if not FidoArea18 and (CnstArea47View[Arg12].a<>0) then begin
+      PbSeArea417View := ApmiApmoGetApmiApmo8(ImpoArea3Text);
+      if not ChangeFaxTabl(PbSeArea417View) then begin
         TermKeysUpdateTermKeys19('Could not change to upload path', 1);
       end;
-      FidoArea9 := true;
+      FidoArea18 := true;
     end;
-    FindFirst(ImpoArea3Text, 32, PbSeArea409);                        { Start the directory search. }
+    FindFirst(ImpoArea3Text, 32, PbSeArea408);                        { Start the directory search. }
     if DosStatus=0 then begin
-      inc(XferArea5, NodeArea13);
+      inc(XferArea7, NodeArea16);
     end;
-    if (CnstArea47View[Arg12].a<>0) and ((HostArea55View=ApmiApmoGetApmiApmo8(ImpoArea3Text)) and (ord(PbFiArea2)+length(
+    if (CnstArea47View[Arg12].a<>0) and ((PbSeArea417View=ApmiApmoGetApmiApmo8(ImpoArea3Text)) and (ord(PbFiArea2)+length(
   ApmiApmoGetApmiApmo6(
     ImpoArea3Text))+1<255)) then begin
       PbFiArea2Text := PbFiArea2Text+' '+ApmiApmoGetApmiApmo6(ImpoArea3Text);
@@ -336,11 +336,11 @@ begin
   end;
   ProtHelpUpdateProtHelp2(ExtPArea);
   ImpoArea3 := 0;
-  if not GetStrUtil8([58, 92], CnstArea61View[Arg12].a) and (SetuArea92<>0) then begin
-    if pos(':', SetuArea92View)=0 then begin                          { Locate the text in the string. }
-      ImpoArea3Text := StarArea15+SetuArea92View;
+  if not GetStrUtil8([58, 92], CnstArea61View[Arg12].a) and (SetuArea90<>0) then begin
+    if pos(':', SetuArea90View)=0 then begin                          { Locate the text in the string. }
+      ImpoArea3Text := StarArea19+SetuArea90View;
     end else begin
-      ImpoArea3Text := SetuArea92View;
+      ImpoArea3Text := SetuArea90View;
     end;
   end;
   StartClock(5);
@@ -354,16 +354,16 @@ begin
     if CallArea6<=0 then begin
       CallArea6 := 1;
     end;
-    if (XferArea5 div CallArea6<DialArea23 div 10*2) and (CallArea6>2) then begin
-      XferWinUpdateSize('External', XferArea5, CallArea6);
+    if (XferArea7 div CallArea6<DialArea21 div 10*2) and (CallArea6>2) then begin
+      XferWinUpdateSize('External', XferArea7, CallArea6);
       TermKeysUpdateTransfer(2);
-      TermKeysUpdateTermKeys18('External upload complete ('+LongStr(XferArea5 div 1024)+' Kb, CPS: '+LongStr(XferArea5
+      TermKeysUpdateTermKeys18('External upload complete ('+LongStr(XferArea7 div 1024)+' Kb, CPS: '+LongStr(XferArea7
   div CallArea6)+
     ')');
       ScanMenuFmt(200);
       WinPickUpdateWinPick20;
       CloseWindow;
-      UpdateEscape(ProtArea43);
+      UpdateEscape(ProtArea41);
     end else begin
       TermKeysUpdateTermKeys19('Nothing uploaded', 1);
     end;
@@ -384,20 +384,20 @@ var
 
   begin
     { Display the text with its screen attribute. }
-    WriteColourAt(30, ord(ScreenRows)-1, EngArea48, PadRight(PbFiArea2Text, 50));
-    UserArea95 := KeysArea11;
+    WriteColourAt(30, ord(ScreenRows)-1, EngArea50, PadRight(PbFiArea2Text, 50));
+    UserArea76 := KeysArea9;
     Total2 := 0;
     assign(ImpoArea12, ExpandEnv(Arg14));
     reset(ImpoArea12, 1);
     if ioresult=0 then begin
       {$I+}while not eof(ImpoArea12) and (LastKey<>27) do begin{$I-}
-        {$I+}blockread(ImpoArea12, PbFiArea19, 4096, Num4); {$I-}
+        {$I+}blockread(ImpoArea12, FidoArea43, 4096, Num4); {$I-}
         for Num3 := 1 to Num4 do begin
           InfoArea4 := CnstArea89View[Num3];
           if Flag and (InfoArea4 in [#0..#8, #11..#12, #14..#32]) then begin
             InfoArea4 := chr(32);
           end;
-          if ProtArea24<>0 then begin
+          if ProtArea22<>0 then begin
             InfoArea4 := char(ord(InfoArea4) and 127);
           end;
           inc(Total2, 1);
@@ -412,56 +412,56 @@ var
               {$I+}close(ImpoArea12); {$I-}
               exit;
             end;
-            if (ProtArea25<>#0) and (TermEngGetTermEng9(HostArea7) and (HostArea7=ProtArea25)) then begin
+            if (ProtArea23<>#0) and (TermEngGetTermEng9(HostArea12) and (HostArea12=ProtArea23)) then begin
               TermKeysUpdateTransfer(3);
               TermKeysUpdateTermKeys19('Transfer aborted by remote', 1);
               LastKey := 27;                                          { Check the keyboard input. }
               {$I+}close(ImpoArea12); {$I-}
               exit;
             end;
-            UserArea95 := EngArea48;
+            UserArea76 := EngArea50;
             WriteNumberAt(8, ord(ScreenRows)-1, Total2);
-            UserArea95 := KeysArea11;
+            UserArea76 := KeysArea9;
           end;
           PbFiArea2Text := InfoArea4;
           if InfoArea4=#13 then begin
-            if ProtArea30=1 then begin
+            if ProtArea28=1 then begin
               PbFiArea2 := chr(0);
-            end else if ProtArea30=2 then begin
+            end else if ProtArea28=2 then begin
               PbFiArea2Text := #13#10;
             end;
           end;
           if InfoArea4=#10 then begin
-            if ProtArea31=1 then begin
+            if ProtArea29=1 then begin
               PbFiArea2 := chr(0);
-            end else if ProtArea31=2 then begin
+            end else if ProtArea29=2 then begin
               PbFiArea2Text := #13#10;
             end;
           end;
-          if (ProtArea28<>0) and ((UserArea16=#13) or (UserArea16=#10)) then begin
-            WaitTicks(ProtArea28*10);
+          if (ProtArea26<>0) and ((HostArea11=#13) or (HostArea11=#10)) then begin
+            WaitTicks(ProtArea26*10);
+          end;
+          if ProtArea25<>0 then begin
+            if not (InfoArea4 in [#10, #13]) then begin
+              PbSeArea417 := 0;
+            end else if (PbFiArea2Text=#13) and (PbSeArea417View=#13#10) then begin
+              PbFiArea2Text := ' '#13;
+            end else if (InfoArea4=#13) and (PbSeArea417=0) then begin
+              PbSeArea417View := #13;
+              InfoArea4 := chr(0);
+            end else if (InfoArea4=#10) and (PbSeArea417View=#13) then begin
+              PbSeArea417View := #13#10;
+              InfoArea4 := chr(0);
+            end;
+          end;
+          for UserArea12 := 1 to ord(PbFiArea2) do begin
+            FaxCArea30(EngArea8, ord(PbFiArea2View[UserArea12]));
+            if ProtArea24<>0 then begin
+              {$I+}write(StdOutput, TrimChars(PbFiArea2View[UserArea12], [7])); {$I-}
+            end;
           end;
           if ProtArea27<>0 then begin
-            if not (InfoArea4 in [#10, #13]) then begin
-              HostArea55 := 0;
-            end else if (PbFiArea2Text=#13) and (HostArea55View=#13#10) then begin
-              PbFiArea2Text := ' '#13;
-            end else if (InfoArea4=#13) and (HostArea55=0) then begin
-              HostArea55View := #13;
-              InfoArea4 := chr(0);
-            end else if (InfoArea4=#10) and (HostArea55View=#13) then begin
-              HostArea55View := #13#10;
-              InfoArea4 := chr(0);
-            end;
-          end;
-          for SetuArea12 := 1 to ord(PbFiArea2) do begin
-            FaxCArea35(EngArea8, ord(PbFiArea2View[SetuArea12]));
-            if ProtArea26<>0 then begin
-              {$I+}write(StdOutput, TrimChars(PbFiArea2View[SetuArea12], [7])); {$I-}
-            end;
-          end;
-          if ProtArea29<>0 then begin
-            WaitTicks(ProtArea29*10);
+            WaitTicks(ProtArea27*10);
           end;
         end;
       end;
@@ -475,36 +475,36 @@ var
 begin
   if EngArea8<>nil then begin
     SetHelpTopic('TERMINAT.HLP', '^hPageUp^n');                       { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    ExtPArea2 := XferArea7;
-    if ModemEdGetModemEd4(XferArea2, ' Select upload protocol ', 1)<>27 then begin
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    ExtPArea2 := XferArea9;
+    if ModemEdGetModemEd4(XferArea4, ' Select upload protocol ', 1)<>27 then begin
       if XferArea=nil then begin
         ChangeFileMgr(0);
       end;
       if (XferArea<>nil) and (LastKey=27) then begin
-        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, HostArea);
+        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, XferArea2);
       end else if (XferArea<>nil) and (LastKey<>27) then begin
-        case XferArea2 of
+        case XferArea4 of
           3: begin
             CallArea4 := ShowDialogs('ASCII transfer', 'Upload', 'Send/View', 3, 1);
             if CallArea4=1 then begin
               ExtProtoUpdateExtProto10(longint(EngArea8), 0, 8, 0, '');
             end else if CallArea4=2 then begin
               Flag := ConfirmChoice('Strip characters below ASCII 32', 0, 1);
-              assign(PbFiArea18, ExpandEnv(XferArea6));               { Associate the file with its DOS name. }
-              {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
-              OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea31, KeysArea11, 6, 0, HostArea11,
+              assign(PbFiArea18, ExpandEnv(XferArea8));               { Associate the file with its DOS name. }
+              {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
+              OpenWindow(1, 1, ScreenCols, ScreenRows, UserArea26, KeysArea9, 6, 0, UserArea27,
   ' ASCII transfer in progress, ESC to abort ');
               UpdateOpCrt10;
-              WriteColourAt(1, ord(ScreenRows)-1, EngArea48, PadRight(' Char #        Sending file: ', 80));
-              HostArea55View := #13#10;
+              WriteColourAt(1, ord(ScreenRows)-1, EngArea50, PadRight(' Char #        Sending file: ', 80));
+              PbSeArea417View := #13#10;
               LastKey := 0;
               UpdateProtHelp(ExtPArea, longint(EngArea8));
               PFields9(PPointer(ExtPArea)^)^.f := 1;
               PFields10(PPointer(ExtPArea)^)^.f := 0;
               SetNextFileFunc(ExtPArea, @ApAbsPclSetStatus4);
               SetFileList(ExtPArea, longint(XferArea));
-              FidoArea9 := false;
+              FidoArea18 := false;
               { Check the keyboard input. }
               while ApAbsPclSetStatus4(ExtPArea, ImpoArea3Text) and (LastKey<>27) do begin
                 XferWinCloseTransfer(ImpoArea3Text);
@@ -514,47 +514,47 @@ begin
                 TermKeysUpdateTransfer(2);
               end;
               CloseWindow;
-              EngArea34 := 0;
+              EngArea36 := 0;
             end;
           end;
           1..10: begin
-            case XferArea2 of
+            case XferArea4 of
               1: begin
-                FileArea14 := chr(6);
+                FileArea19 := chr(6);
               end;
               2: begin
-                FileArea14 := chr(10);
+                FileArea19 := chr(10);
                 PutString(EngArea8, 'ZAP');
               end;
               4: begin
-                FileArea14 := chr(0);
+                FileArea19 := chr(0);
               end;
               5: begin
-                FileArea14 := chr(2);
+                FileArea19 := chr(2);
               end;
               6: begin
-                FileArea14 := chr(3);
+                FileArea19 := chr(3);
               end;
               7: begin
-                FileArea14 := chr(4);
+                FileArea19 := chr(4);
               end;
               8: begin
-                FileArea14 := chr(5);
+                FileArea19 := chr(5);
               end;
               9: begin
-                FileArea14 := chr(7);
+                FileArea19 := chr(7);
               end;
               10: begin
-                FileArea14 := chr(9);
+                FileArea19 := chr(9);
               end;
             end;
-            ExtProtoUpdateExtProto10(longint(EngArea8), 0, ord(FileArea14), 0, '');
+            ExtProtoUpdateExtProto10(longint(EngArea8), 0, ord(FileArea19), 0, '');
           end;
           11..22: begin
-            UpdateUpload(XferArea2);
+            UpdateUpload(XferArea4);
           end;
         end;
-        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, HostArea);
+        ApAbsPclUpdateApAbsPcl18(longint(ExtPArea), XferArea, XferArea2);
       end;
     end;
   end;
@@ -566,27 +566,27 @@ procedure XferWinWriteDownload;
 begin
   if EngArea8<>nil then begin
     SetHelpTopic('TERMINAT.HLP', '^hPageDown^n');                     { Select help for this screen. }
-    UserArea17 := longint(@SetupIntlUpdateSetupIntl15);
-    ExtPArea2 := XferArea7;
-    if ModemEdGetModemEd4(XferArea2, ' Select download protocol ', 0)<>27 then begin
-      case XferArea2 of
+    ModeArea12 := longint(@SetupIntlUpdateSetupIntl15);
+    ExtPArea2 := XferArea9;
+    if ModemEdGetModemEd4(XferArea4, ' Select download protocol ', 0)<>27 then begin
+      case XferArea4 of
         3: begin
-          if SessArea6 then begin
+          if SessArea7 then begin
             TermKeysUpdateTermKeys19('Quit chatmode first', 1);
-          end else if TermKeysGetTermKeys31(XferArea6, ' Enter filename to recieve in ', 0) then begin
+          end else if TermKeysGetTermKeys31(XferArea8, ' Enter filename to recieve in ', 0) then begin
             CallArea4 := ShowDialogs('ASCII transfer', 'Download', 'Receive/view', 3, 1);
             if CallArea4=1 then begin
-              HostArea2 := XferArea6;
+              XferArea3 := XferArea8;
               ExtProtoUpdateExtProto10(longint(EngArea8), 1, 8, 0, '');
             end else if CallArea4=2 then begin
-              assign(PbFiArea18, ExpandEnv(XferArea6));               { Associate the file with its DOS name. }
-              {$I+}settextbuf(PbFiArea18, PbFiArea19, 4096); {$I-}
-              if TermKeysSetClose2(PbFiArea18Value, ExpandEnv(XferArea6)) then begin
+              assign(PbFiArea18, ExpandEnv(XferArea8));               { Associate the file with its DOS name. }
+              {$I+}settextbuf(PbFiArea18, FidoArea43, 4096); {$I-}
+              if TermKeysSetClose2(PbFiArea18Value, ExpandEnv(XferArea8)) then begin
                 {$I+}writeln(PbFiArea18, CentreText('ASCII download '+MenuFmtGetMenuFmt6+' '+MenuFmtReadTime2, 40)); {$I-}
                 {$I+}writeln(PbFiArea18, RepeatChar(ord(CallArea16), 79)+#13#10); {$I-}
                 EngArea9 := 0;
                 EngArea15 := 1;
-                if not SessArea12 then begin
+                if not SessArea13 then begin
                   TermKeysUpdateTermKeys20('Press ESC to stop ASCII download', 30, 1);
                 end;
               end;
@@ -594,47 +594,46 @@ begin
           end;
         end;
         1..10: begin
-          if (XferArea2 in [4..6]) and not TermKeysGetTermKeys31(HostArea2Value, ' Enter filename to download ', 0) then
-  begin
+          if (XferArea4 in [4..6]) and not TermKeysGetTermKeys31(XferArea3, ' Enter filename to download ', 0) then begin
             exit;
           end;
-          case XferArea2 of
+          case XferArea4 of
             1: begin
-              FileArea14 := chr(6);
+              FileArea19 := chr(6);
             end;
             2: begin
-              FileArea14 := chr(10);
+              FileArea19 := chr(10);
             end;
             4: begin
-              FileArea14 := chr(0);
+              FileArea19 := chr(0);
             end;
             5: begin
-              FileArea14 := chr(2);
+              FileArea19 := chr(2);
             end;
             6: begin
-              FileArea14 := chr(3);
+              FileArea19 := chr(3);
             end;
             7: begin
-              FileArea14 := chr(4);
+              FileArea19 := chr(4);
             end;
             8: begin
-              FileArea14 := chr(5);
+              FileArea19 := chr(5);
             end;
             9: begin
-              FileArea14 := chr(7);
+              FileArea19 := chr(7);
             end;
             10: begin
-              FileArea14 := chr(9);
+              FileArea19 := chr(9);
             end;
           end;
-          ExtProtoUpdateExtProto10(longint(EngArea8), 1, ord(FileArea14), 0, '');
+          ExtProtoUpdateExtProto10(longint(EngArea8), 1, ord(FileArea19), 0, '');
         end;
         11..22: begin
-          if CnstArea62View[XferArea2].a<>0 then begin
-            if TermKeysGetTermKeys31(FileArea11, ' Enter file(s) to download ', 0) then begin
+          if CnstArea62View[XferArea4].a<>0 then begin
+            if TermKeysGetTermKeys31(FileArea16, ' Enter file(s) to download ', 0) then begin
             end;
           end;
-          XferWinUpdateDownload(XferArea2);
+          XferWinUpdateDownload(XferArea4);
         end;
       end;
     end;

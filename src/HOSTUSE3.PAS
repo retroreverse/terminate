@@ -5,31 +5,40 @@ interface
 uses Imports;
 type
   TObjectView = object x: array[0..304] of byte;
-    constructor InitHostUser2(Arg: TStr79);
+    constructor InitHostUser(Arg4: TStr79);
   end;
   PObjectView = ^TObjectView;
-function GetHostUser3(Arg2: byte; var Arg3): TStr50;
-procedure HostUserUpdateHostUser(Arg2: byte; var Arg3);
-function GetHostUser2(Arg3: byte): TStr50;
+function HostUserGetHostUser(Arg2: byte; var Arg): TStr50;
+procedure HostUserUpdateHostUser(Arg2: byte; var Arg);
+function HostUserGetKeyboard(Arg: byte): TStr50;
 implementation
-constructor TObjectView.InitHostUser2(Arg: TStr79);
+constructor TObjectView.InitHostUser(Arg4: TStr79);
 begin end;
-function GetHostUser3(Arg2: byte; var Arg3): TStr50;
+function HostUserGetHostUser(Arg2: byte; var Arg): TStr50;
 begin end;
-procedure HostUserUpdateHostUser(Arg2: byte; var Arg3);
+procedure HostUserUpdateHostUser(Arg2: byte; var Arg);
 begin end;
 
-function GetHostUser2(Arg3: byte): TStr50;
+function HostUserGetKeyboard(Arg: byte): TStr50;
 var
   Addr: pointer;
+  Temp: TByteArray1;
+  Temp2: TStr8;
 
 begin
+  if UserArea62<>0 then begin
+    Temp2 := ShowDialogsPassword(' Keyboard locked ');
+    if Temp2<>GetStrUtil13(UserArea62View, pointer(656511)) then begin
+      TermKeysUpdateTermKeys19('Contact your Administrator/Supervisor', 1);
+      exit;
+    end;
+  end;
   Addr := nil;
-  Addr := new(PObjectView, InitHostUser2(HostArea27+'T-USERS.BBS'));
+  Addr := new(PObjectView, InitHostUser(HostArea29+'T-USERS.BBS'));
   if Addr=nil then begin
     exit;
   end;
-  GetHostUser2 := GetHostUser3(Arg3, PByte(Addr)^);
+  HostUserGetKeyboard := HostUserGetHostUser(Arg, PByte(Addr)^);
   HostUserUpdateHostUser(1, PByte(Addr)^);
 end;
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Terminate 4.00 from named Pascal units, TASM objects and libraries."""
+"""Build Terminate 5.00 from named Pascal units, TASM objects and libraries."""
 
 from pathlib import Path
 import sys, os, re, json, struct, shutil, hashlib, argparse, collections, multiprocessing
@@ -403,10 +403,10 @@ def main():
     out, own = link(L, lib, m)
     open(a.out, "wb").write(out)
     sha = hashlib.sha256(out).hexdigest()
-    same = sha == release.ARCHIVES["4.00"][2]
+    same = sha == release.ARCHIVES["5.00"][2]
     wrong = L.wrong
     if not a.noref:
-        ref = release.reference("4.00", Path(OUT, "installer"), a.target)
+        ref = release.reference("5.00", Path(OUT, "installer"), a.target)
         Path(OUT, "REFERENCE.EXE").write_bytes(ref)
         if out != ref:
             wrong.append(

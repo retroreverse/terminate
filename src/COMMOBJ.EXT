@@ -83,12 +83,12 @@ type
   PObjectView3 = ^TObjectView3;
 var ScreenCols: char;
 var EngArea8: pointer;
-var UserArea95: char;
+var UserArea76: char;
 var StdOutput: text;
 var ErrTArea: boolean;
 var ScreenRows: char;
-var UserArea40: byte;
-var UserArea40View: TStr30;
+var CfgArea5: byte;
+var CfgArea5View: TStr30;
 var CnstArea35View: TItems;
 var CnstArea35View2: TItems2;
 procedure DispatchWindows(Arg6: byte; Arg7: byte; Arg: byte; Arg2: byte; Arg8: byte; Arg9: byte; Arg10: byte);

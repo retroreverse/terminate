@@ -3,179 +3,28 @@
 unit PbServ;
 interface
 uses Imports;
-procedure UpdatePbServ;
-procedure UpdatePbServ2;
 procedure PbServUpdatePbServ4;
 procedure PbServUpdatePbServ2;
 procedure PbServUpdatePbServ5;
 procedure PbServUpdateModem2;
 procedure PbServClearPbServ;
-procedure PbServCloseClose3(Arg5: TStr12; Arg7: TStr40; Arg9: TStr40; Arg11: TStr40; Arg3: TStr40; Arg4: TStr40);
+procedure PbServCloseClose3(Arg7: TStr12; Arg8: TStr40; Arg9: TStr40; Arg10: TStr40; Arg4: TStr40; Arg3: TStr40);
 function PbServGetPbServ: boolean;
-procedure PbServWriteName2(Arg4: byte);
+procedure PbServWriteName2(Arg3: byte);
 implementation
-
-procedure UpdatePbServ;
-var
-  Temp: byte;
-  Value: byte;
-  Temp2: TByteArray2346;
-  Temp3: TFields2 absolute Temp2;
-  Temp4: TItems4 absolute Temp2;
-  Temp5: TFields5 absolute Temp2;
-  Temp6: TFields7 absolute Temp2;
-
-  procedure UpdatePbServ3(Arg15: TStr79; Arg16: TStr79; Arg17: byte);
-  var
-    Temp7: TStr79;
-    Value2: byte absolute Temp7;
-
-  begin
-    inc(Value);
-    if Arg17<>0 then begin
-      Temp7 := FSearch(Arg15+'.EXE', GetEnv('PATH'));
-      if Value2=0 then begin
-        Temp7 := FSearch(Arg15+'.COM', GetEnv('PATH'));
-      end;
-    end else begin
-      Temp7 := FSearch(Arg15, GetEnv('PATH'));
-    end;
-    Temp3.f[Value].a := Arg16;
-    if Value2<>0 then begin
-      inc(Temp);
-      Temp4[Value].a := true;
-      if Value2+5>47 then begin
-        Temp7 := FaxTablGetFaxTabl2(Temp7);
-      end;
-      Temp5.f[Value].a := Temp7+' !E!M';
-    end else begin
-      Temp5.f[Value].a := Arg15;
-    end;
-  end;
-
-
-begin
-  Value := 0;
-  fillchar(Temp2, 2346, 0);                                           { Initialise the work area. }
-  Temp := 0;
-  UpdatePbServ3('Q.EXE', '-N@LINE', 0);
-  UpdatePbServ3('EDIT', '', 1);
-  UpdatePbServ3('AEDIT.EXE', '', 0);
-  UpdatePbServ3('A.EXE', '/L@LINE', 0);
-  UpdatePbServ3('B.EXE', '-g@LINE', 0);
-  UpdatePbServ3('BR.EXE', '', 0);
-  UpdatePbServ3('BREEZE.EXE', '', 0);
-  UpdatePbServ3('CEDIT.EXE', '', 0);
-  UpdatePbServ3('E.EXE', '-N@LINE', 0);
-  UpdatePbServ3('ED.EXE', '/SL-@LINE', 0);
-  UpdatePbServ3('EW.EXE', '', 0);
-  UpdatePbServ3('EZQUOTE.COM', '', 0);
-  UpdatePbServ3('ME.EXE', '/L@LINE', 0);
-  UpdatePbServ3('MEIBM.EXE', '', 0);
-  UpdatePbServ3('MVE.EXE', '-@LINE', 0);
-  UpdatePbServ3('NCEDIT.EXE', '', 0);
-  UpdatePbServ3('SE.EXE', '', 0);
-  UpdatePbServ3('SEDIT.EXE', '', 0);
-  UpdatePbServ3('TED.EXE', '', 0);
-  UpdatePbServ3('VDE.EXE', '', 0);
-  UpdatePbServ3('VED.EXE', '', 0);
-  UpdatePbServ3('SIMON.COM', '', 0);
-  UpdatePbServ3('TOOLBOX.EXE', '', 0);
-  { Save the screen for the dialogue. }
-  OpenWindow(CentreCol-39, 1, char(CentreCol+40), char(Value+1+1), UserArea31, UserArea32, 3, 0, HostArea11,
-  ' Select editor ');
-  UserArea95 := UserArea31;
-  WriteAt(7, 0, UserArea8);
-  ProcessWindows(7, 1, 7, 23, ord(UserArea12));
-  WriteAt(7, 24, UserArea9);
-  for CallArea4 := 1 to 23 do begin
-    WriteColourAt(2, ord(CallArea4Ch), UserArea32, YesNo(Temp4[CallArea4].a));
-    WriteColourAt(9, ord(CallArea4Ch), UserArea33, Temp5.f[CallArea4].a);
-    WriteColourAt(55, ord(CallArea4Ch), UserArea33, Temp3.f[CallArea4].a);
-  end;
-  if Temp=0 then begin
-    TermKeysUpdateTermKeys20('No predefined editors found', 30, 1);
-  end else begin
-    FileArea14 := chr(1);
-    repeat
-      SetuArea9 := 0;
-      for CallArea4 := 1 to Value do begin
-        CnstArea2View[CallArea4] := Temp4[CallArea4].a;
-      end;
-      { Check the keyboard input. }
-      LastKey := PickItem(1, Value, FileArea14, ord(UserArea34), 1, 6, 0);
-      if LastKey<>27 then begin
-        if Temp6.f[ord(FileArea14)].a+5>47 then begin
-          Temp5.f[ord(FileArea14)].a := FaxTablGetFaxTabl2(Temp5.f[ord(FileArea14)].a);
-        end;
-        PbSeArea129 := Temp5.f[ord(FileArea14)].a;
-        PbSeArea131 := Temp3.f[ord(FileArea14)].a;
-      end;
-    until (LastKey=27) or (LastKey=13);
-  end;
-  CloseWindow;
-  LastKey := 0;                                                       { Check the keyboard input. }
-end;
-
-
-procedure UpdatePbServ2;
-var
-  Temp: byte;
-  Temp8: TByteArray517;
-  Temp9: TFields9 absolute Temp8;
-  Temp10: TItems6 absolute Temp8;
-
-begin
-  fillchar(Temp8, 516, 0);                                            { Initialise the work area. }
-  Temp := 0;
-  FindFirst('TLAN_???', 48, PbSeArea409);
-  while (DosStatus=0) and (Temp<12) do begin
-    if ord(FileArea43) and 16=16 then begin
-      inc(Temp);
-      Temp9.f[Temp].a := LeadingNumber(copy(HostArea53, 6, 3));
-      assign(PbFiArea18, HostArea53+'\LANGUAGE.TXT');
-      reset(PbFiArea18);
-      if ioresult=0 then begin
-        {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-        {$I+}close(PbFiArea18); {$I-}
-        Temp10[Temp].a := copy(PbFiArea2, 1, 40);                     { Extract the required part of the string. }
-      end else begin
-        Temp10[Temp].a := copy(GetCountry5(Temp9.f[Temp].a), 1, 40);
-      end;
-    end;
-    FindNext(PbSeArea409);
-  end;
-  if Temp=0 then begin
-    TermKeysUpdateTermKeys19('No manual paths found (TLAN_???\)', 1);
-  end else begin
-    UpdateWindows;
-    { Save the screen for the dialogue. }
-    OpenWindow(CentreCol-30, 2, char(CentreCol+30), char(Temp+3), UserArea31, UserArea32, 3, 1, HostArea11,
-  ' Select manual path ');
-    for SetuArea12 := 1 to Temp do begin
-      WriteAt(2, SetuArea12Value, PadRight(Temp10[SetuArea12].a, 41)+'TLAN_'+ZeroPad(Temp9.f[SetuArea12].a, 3)+'\');
-    end;
-    FileArea14 := chr(1);
-    LastKey := PickItem(1, Temp, FileArea14, ord(UserArea34), 1, 0, 0);
-    CloseWindow;
-    UpdateWindows2;
-    if LastKey=13 then begin
-      SetuArea97 := 'TLAN_'+ZeroPad(Temp9.f[ord(FileArea14)].a, 3)+'\';
-    end;
-  end;
-end;
-
 
 procedure PbServUpdatePbServ4;
 
 begin
-  PbSeArea385 := LongStr(PbSeArea56)+'-';
-  if PbSeArea56Value in [31..32, 39, 44, 46, 49, 61, 64] then begin
-    PbSeArea386 := '0';
-  end else if PbSeArea56=351 then begin
-    PbSeArea386 := '0';
-  end else if PbSeArea56=358 then begin
-    PbSeArea386 := '9';
+  PbSeArea384 := LongStr(PbSeArea57)+'-';
+  if PbSeArea57Value in [1] then begin
+    PbSeArea385 := '1-';
+  end else if PbSeArea57Value in [31..32, 39, 44, 46, 49, 61, 64] then begin
+    PbSeArea385 := '0';
+  end else if PbSeArea57=351 then begin
+    PbSeArea385 := '0';
+  end else if PbSeArea57=358 then begin
+    PbSeArea385 := '9';
   end;
 end;
 
@@ -185,24 +34,28 @@ var
   Value: TByteArray1;
 
 begin
-  if PbSeArea56=44 then begin
-    FidoArea9 := ConfirmChoice('Are you using Mercury/ACC for international and long distance calls', 0, 0);
-    if FidoArea9 then begin
-      SetuArea12 := ord(ShowDialogs5('Which service do you use          ', 'Mercury  131 Pincode service',
-    'Mercury  132 Residential service', 'ACC 1601 service', 'None of these', 0, 1));
-      if SetuArea12Value in [1..2] then begin
-        PbSeArea91 := 'Mercury';
-        PbSeArea92 := PbSeArea92+' 132 ';
+  if PbSeArea57=44 then begin
+    FidoArea18 := ConfirmChoice('Do you use Mercury/ACC/Colt for international and long distance calls', 0, 0);
+    if FidoArea18 then begin
+      UserArea12 := ord(DialogsGetDialogs24('Which service do you use          ', 'Mercury  131 Pincode service',
+    'Mercury  132 Residential service', 'ACC 1601 service', 'Colt 1690 service', 'None of these', 0, 5));
+      if UserArea12Ch in [#1..#2] then begin
         PbSeArea93 := 'Mercury';
+        PbSeArea94 := PbSeArea94+' 132 ';
+        PbSeArea95 := 'Mercury';
         PbFiArea2 := '0000000000';
         { Check the keyboard input. }
         LastKey := TermKeysGetTermKeys30(PbFiArea2, 'Pincode', 16, SetuArea);
-        PbSeArea94 := PbSeArea94+' 131,'+PbFiArea2+' ';
-        PbSeArea387 := ' 131,'+PbFiArea2+' ';
-      end else if SetuArea12=3 then begin
-        PbSeArea91 := 'ACC';
-        PbSeArea92 := PbSeArea92+' 1601 ';
-        PbSeArea387 := ' 1601 ';
+        PbSeArea96 := PbSeArea96+' 131,'+PbFiArea2+' ';
+        PbSeArea386 := ' 131,'+PbFiArea2+' ';
+      end else if UserArea12=3 then begin
+        PbSeArea93 := 'ACC';
+        PbSeArea94 := PbSeArea94+' 1601 ';
+        PbSeArea386 := ' 1601 ';
+      end else if UserArea12=4 then begin
+        PbSeArea93 := 'Colt';
+        PbSeArea94 := PbSeArea94+' 1690 ';
+        PbSeArea386 := ' 1690 ';
       end;
     end;
   end;
@@ -213,65 +66,65 @@ end;
 procedure PbServUpdatePbServ5;
 
 begin
-  SetuArea42 := 0;
+  SetuArea40 := 0;
+  SetuArea41 := 0;
+  ExtPArea38 := 1;
+  EngArea52 := true;
+  SetuArea42 := 1;
   SetuArea43 := 0;
-  ExtPArea35 := 1;
-  EngArea50 := true;
-  SetuArea44 := 1;
-  SetuArea45 := 0;
-  SetuArea46 := 0;
-  SetuArea47 := 1;
-  SetuArea48 := 1;
-  StarArea42 := 1;
+  SetuArea44 := 0;
+  SetuArea45 := 1;
+  SetuArea46 := 1;
+  StarArea44 := 1;
+  SetuArea47 := 0;
+  SetuArea48 := 0;
   SetuArea49 := 0;
-  SetuArea50 := 0;
+  SetuArea50 := 1;
   SetuArea51 := 0;
+  DialArea39 := 0;
   SetuArea52 := 1;
   SetuArea53 := 0;
-  DialArea42 := 0;
-  SetuArea54 := 1;
+  DialArea40 := 0;
+  SetuArea54 := 0;
   SetuArea55 := 0;
-  DialArea43 := 0;
   SetuArea56 := 0;
-  SetuArea57 := 0;
-  SetuArea58 := 0;
+  SetuArea57 := 1;
+  StarArea45 := 1;
+  SetuArea58 := 1;
   SetuArea59 := 1;
-  StarArea43 := 1;
   SetuArea60 := 1;
-  SetuArea61 := 1;
+  SetuArea61 := 0;
   SetuArea62 := 1;
-  SetuArea63 := 0;
-  SetuArea64 := 1;
-  SetuArea65 := 1;
-  SetuArea66 := true;
-  SetuArea67 := true;
+  SetuArea63 := 1;
+  SetuArea64 := true;
+  SetuArea65 := true;
+  SetuArea66 := 0;
+  SetuArea67 := 0;
+  EngArea53 := 0;
   SetuArea68 := 0;
   SetuArea69 := 0;
-  EngArea51 := 0;
-  SetuArea70 := 0;
+  PbSeArea82 := 1;
+  SetuArea70 := 1;
   SetuArea71 := 0;
-  PbSeArea81 := 1;
-  SetuArea72 := 1;
+  SetuArea72 := 0;
   SetuArea73 := 0;
-  SetuArea74 := 0;
-  SetuArea75 := 0;
+  SetuArea74 := true;
+  SetuArea75 := true;
   SetuArea76 := true;
-  SetuArea77 := true;
-  SetuArea78 := true;
-  SetuArea79 := 1;
-  SetuArea80 := 0;
-  SetuArea81 := ScrArea3>=6;
-  SetuArea82 := 1;
-  FidoArea17 := 1;
+  SetuArea77 := 1;
+  SetuArea78 := 0;
+  SetuArea79 := ScrArea5>=6;
+  SetuArea80 := 1;
+  FidoArea33 := 1;
+  SetuArea81 := 1;
+  SetuArea82 := 0;
   SetuArea83 := 1;
-  SetuArea84 := 0;
+  FileArea30 := 1;
+  PbSeArea83 := true;
+  SetuArea84 := 1;
   SetuArea85 := 1;
-  FileArea23 := 1;
-  PbSeArea82 := true;
+  IemsArea12 := 0;
   SetuArea86 := 1;
-  SetuArea87 := 1;
-  SetuArea88 := 0;
-  SetuArea89 := 1;
 end;
 
 
@@ -303,39 +156,39 @@ begin
     CnstAreaView[CallArea4].a := 'Async Modem COM'+LongStr(CallArea4)+' 8N1';
     CnstArea5View[CallArea4].a := CallArea4Ch;
   end;
-  PbSeArea23 := 5;
-  PbSeArea24 := 1;
-  PbSeArea25 := 'ISDN CAPI 1.1';
-  PbSeArea26 := 64000;
-  PbSeArea27 := 671096832;
-  PbSeArea28 := 0;
-  PbSeArea29 := 3;
-  PbSeArea30 := 1;
-  PbSeArea31 := 'ISDN-device (cFos)';
-  PbSeArea32 := 64000;
-  PbSeArea34 := 134221824;
-  PbSeArea35 := 0;
-  PbSeArea33 := 0;
-  PbSeArea36 := 3;
-  PbSeArea37 := 1;
-  PbSeArea38 := 'Fossil';
-  PbSeArea39 := 38400;
-  PbSeArea40 := 134221824;
-  PbSeArea41 := 0;
-  PbSeArea42 := 2;
-  PbSeArea43 := chr(1);
-  PbSeArea44 := 'Interrupt 14h';
-  PbSeArea46 := 134219776;
-  PbSeArea45 := 9600;
-  PbSeArea48 := 'Fax device';
-  PbSeArea47 := CnstArea5View[ord(ImpoArea4)].a;
-  PbSeArea49 := 19200;
-  PbSeArea51 := 'Async Modem COM2 7E1';
-  PbSeArea50 := CnstArea5View[ord(ImpoArea4)].a;
-  PbSeArea52 := ImpoArea4View[ord(ImpoArea4)].a;
-  PbSeArea53 := 7;
-  PbSeArea54 := 69;
-  ProtArea46 := 1;
+  PbSeArea24 := 5;
+  PbSeArea25 := 1;
+  PbSeArea26 := 'ISDN CAPI 1.1';
+  PbSeArea27 := 64000;
+  PbSeArea28 := 671096832;
+  PbSeArea29 := 0;
+  PbSeArea30 := 3;
+  PbSeArea31 := 1;
+  PbSeArea32 := 'ISDN-device (cFos)';
+  PbSeArea33 := 64000;
+  PbSeArea35 := 134221824;
+  PbSeArea36 := 0;
+  PbSeArea34 := 0;
+  PbSeArea37 := 3;
+  PbSeArea38 := 1;
+  PbSeArea39 := 'Fossil';
+  PbSeArea40 := 38400;
+  PbSeArea41 := 134221824;
+  PbSeArea42 := 0;
+  PbSeArea43 := 2;
+  PbSeArea44 := chr(1);
+  PbSeArea45 := 'Interrupt 14h';
+  PbSeArea47 := 134219776;
+  PbSeArea46 := 9600;
+  PbSeArea49 := 'Fax device';
+  PbSeArea48 := CnstArea5View[ord(ImpoArea4)].a;
+  PbSeArea50 := 19200;
+  PbSeArea52 := 'Async Modem COM2 7E1';
+  PbSeArea51 := CnstArea5View[ord(ImpoArea4)].a;
+  PbSeArea53 := ImpoArea4View[ord(ImpoArea4)].a;
+  PbSeArea54 := 7;
+  PbSeArea55 := 69;
+  ProtArea44 := 1;
 end;
 
 
@@ -343,7 +196,7 @@ procedure PbServClearPbServ;
 
 begin
   fillchar(PbSeArea224, 39, 0);                                       { Initialise the work area. }
-  ModeArea52 := chr(1);
+  ModeArea51 := chr(1);
   PbSeArea224 := 1;
   for CallArea4 := 1 to 8 do begin
     with PView2(@CnstArea9View[CallArea4].a)^ do begin
@@ -357,7 +210,7 @@ begin
       FieldValue19 := 1;
       FieldValue20 := 1;
     end;
-    UserArea74View[CallArea4].a := 1;
+    HostArea62View[CallArea4].a := 1;
   end;
   PbSeArea225 := 1;
   PbSeArea226 := 7;
@@ -443,56 +296,56 @@ begin
   PbSeArea296 := 1;
   PbSeArea300 := 1;
   PbSeArea301 := 1;
-  UserArea40 := 'PRN';
-  UserArea37 := 1;
-  UserArea38 := 1;
-  UserArea39 := 'PRN';
+  CfgArea5 := 'PRN';
+  CfgArea2 := 1;
+  CfgArea3 := 1;
+  CfgArea4 := 'PRN';
 end;
 
 
-procedure PbServCloseClose3(Arg5: TStr12; Arg7: TStr40; Arg9: TStr40; Arg11: TStr40; Arg3: TStr40; Arg4: TStr40);
+procedure PbServCloseClose3(Arg7: TStr12; Arg8: TStr40; Arg9: TStr40; Arg10: TStr40; Arg4: TStr40; Arg3: TStr40);
 
 begin
-  assign(PbSeArea417, PhonArea17+Arg5);                               { Associate the file with its DOS name. }
-  reset(PbSeArea417, 2000);
+  assign(PbSeArea416, PhonArea16+Arg7);                               { Associate the file with its DOS name. }
+  reset(PbSeArea416, 2000);
   if ioresult<>0 then begin
     SetDialogs;
   end else begin
-    read(PbSeArea417View, PbSeArea410);
-    NodeArea7 := ioresult;
-    close(PbSeArea417);
-    NodeArea7 := ioresult;
+    read(PbSeArea416View, PbSeArea409);
+    NodeArea8 := ioresult;
+    close(PbSeArea416);
+    NodeArea8 := ioresult;
   end;
   if SetuArea10=187 then begin
     for CallArea4 := 1 to 4 do begin
       { Extract the required part of the string. }
       CnstArea34View[CallArea4] := TrimRight(copy(GetKeyTables(ord(CallArea4Ch), 0)+'^M', 1, 40));
     end;
-    CallArea4 := pos('/', PbSeArea411);
+    CallArea4 := pos('/', PbSeArea410);
     if CallArea4<>0 then begin
-      delete(PbSeArea411, CallArea4, 255);
+      delete(PbSeArea410, CallArea4, 255);
     end;
-    PbSeArea411 := TrimRight(PbSeArea411);
+    PbSeArea410 := TrimRight(PbSeArea410);
   end else begin
     if ImpoArea9<>0 then begin
-      PbSeArea411 := copy(ImpoArea9View, 1, 38)+'^M';
+      PbSeArea410 := copy(ImpoArea9View, 1, 38)+'^M';
     end;
-    PbSeArea412 := PbSeArea353+'^M';
+    PbSeArea411 := PbSeArea353+'^M';
   end;
-  if Arg7<>'@' then begin
-    PbSeArea413 := Arg7+'^M';
-    PbSeArea414 := Arg9+'^M';
+  if Arg8<>'@' then begin
+    PbSeArea412 := Arg8+'^M';
+    PbSeArea413 := Arg9+'^M';
   end;
-  if Arg11<>'0,0' then begin
-    PbSeArea415 := Arg11+'^M';
-    PbSeArea416 := Arg3+'^M';
+  if Arg10<>'0,0' then begin
+    PbSeArea414 := Arg10+'^M';
+    PbSeArea415 := Arg4+'^M';
   end;
-  rewrite(PbSeArea417, 2000);                                         { Start a new file. }
+  rewrite(PbSeArea416, 2000);                                         { Start a new file. }
   if ioresult=0 then begin
-    write(PbSeArea417View, PbSeArea410);
-    NodeArea7 := ioresult;
-    close(PbSeArea417);
-    NodeArea7 := ioresult;
+    write(PbSeArea416View, PbSeArea409);
+    NodeArea8 := ioresult;
+    close(PbSeArea416);
+    NodeArea8 := ioresult;
   end;
 end;
 
@@ -500,61 +353,61 @@ end;
 function PbServGetPbServ: boolean;
 var
   Value: TByteArray1;
-  Temp11: TByteArray62;
-  Temp12: TByteArray62;
-  Temp13: TByteArray62;
+  Temp: TByteArray62;
+  Temp2: TByteArray62;
+  Temp3: TByteArray62;
   Total: longint;
-  Temp14: TStr3;
+  Temp4: TStr3;
+  Value2: byte;
   Value3: byte;
-  Value4: byte;
   Letter: char;
-  Temp15: TStr60 absolute Temp11;
-  Temp16: TStr60 absolute Temp12;
-  Temp17: TStr60 absolute Temp13;
-  Temp18: TStr61 absolute Temp12;
-  Temp19: TStr61 absolute Temp11;
-  Temp20: TStr61 absolute Temp13;
-  Temp21: TFields19 absolute Temp14;
-  Value5: byte absolute Temp14;
+  Temp5: TStr60 absolute Temp;
+  Temp6: TStr60 absolute Temp2;
+  Temp7: TStr60 absolute Temp3;
+  Temp8: TStr61 absolute Temp2;
+  Temp9: TStr61 absolute Temp;
+  Temp10: TStr61 absolute Temp3;
+  Temp11: TFields9 absolute Temp4;
+  Value4: byte absolute Temp4;
 
   function PbServWriteWrite2: boolean;
   var
-    Temp22: TByteArray1;
-    Temp23: string;
-    Value6: byte;
-    Value7: byte absolute Temp23;
+    Temp12: TByteArray1;
+    Temp13: string;
+    Value5: byte;
+    Value6: byte absolute Temp13;
 
   begin
     PbServWriteWrite2 := false;
-    Value7 := 0;
-    StartClock(1);                                                    { Mark the start of the interval. }
     Value6 := 0;
+    StartClock(1);                                                    { Mark the start of the interval. }
+    Value5 := 0;
     UpdateOpCrt5(15, 1);
-    UserArea95 := UserArea32;
+    UserArea76 := UserArea28;
     LastKey := 0;
-    while (ElapsedSecs(1)<4) and ((pos('OK', Temp23)=0) and (LastKey<>27)) do begin
+    while (ElapsedSecs(1)<4) and ((pos('OK', Temp13)=0) and (LastKey<>27)) do begin
       if GetScreSave then begin
         LastKey := ScreSaveGetScreSave;
       end;
-      if word(Value6)<ElapsedSecs(1) then begin
-        Value6 := ElapsedSecs(1);
+      if word(Value5)<ElapsedSecs(1) then begin
+        Value5 := ElapsedSecs(1);
         {$I+}write(StdOutput, chr(46)); {$I-}
       end;
-      while CompArea4(EngArea8)<>0 do begin
-        CompArea3(EngArea8, InfoArea4);
-        Temp23 := Temp23+InfoArea4;
+      while CompArea5(EngArea8)<>0 do begin
+        CompArea4(EngArea8, InfoArea4);
+        Temp13 := Temp13+InfoArea4;
       end;
     end;
-    if pos('OK', Temp23)<>0 then begin                                { Locate the text in the string. }
+    if pos('OK', Temp13)<>0 then begin                                { Locate the text in the string. }
       PbServWriteWrite2 := true;
     end;
   end;
 
 
-  function GetPbServ(Arg17: byte): longint;
+  function GetPbServ(Arg15: byte): longint;
 
   begin
-    case Arg17 of
+    case Arg15 of
       1: begin
         GetPbServ := 300;
       end;
@@ -589,39 +442,39 @@ var
   end;
 
 
-  function PbServGetModem(Arg17: char): byte;
+  function PbServGetModem(Arg15: char): byte;
 
   begin
     PbServGetModem := 0;
-    TermEngUpdateTermEng30(Arg17);
+    TermEngUpdateTermEng30(Arg15);
     ModeArea6 := 1200;
     ReportTermEngAddress(0);
     { Display the text with its screen attribute. }
-    WriteColourAt(2, 1, UserArea32, 'Scanning COM'+LongStr(word(ord(Arg17)))+'        ');
+    WriteColourAt(2, 1, UserArea28, 'Scanning COM'+LongStr(word(ord(Arg15)))+'        ');
     if PortResult=0 then begin
       TermEngWriteWrite10('ATS0=0'#13, 0);
       if PbServWriteWrite2 then begin
-        WriteColourAt(36, ord(Arg17)+1+1, UserArea33, 'Modem found');
-        FaxClassSetStatus7(FaxRArea6, FaxRArea21, longint(EngArea8));
-        if (FaxRArea6<>nil) and FaxClassCopyText2(FaxRArea6, Value, Temp15, Temp16, Temp17, 1) then begin
-          WriteColourAt(14, 11, UserArea33, PadRight(Temp18, 60));
-          WriteAt(14, 12, PadRight(Temp19, 60));
-          WriteAt(14, 13, PadRight(Temp20, 60));
-          if FaxClassGetFaxClass22(FaxRArea6, Temp21.f, Value5, Value3, 0) then begin
+        WriteColourAt(36, ord(Arg15)+1+1, SetuArea17, 'Modem found');
+        FaxClassSetStatus7(FaxRArea7, FaxRArea22, longint(EngArea8));
+        if (FaxRArea7<>nil) and FaxClassCopyText2(FaxRArea7, Value, Temp5, Temp6, Temp7, 1) then begin
+          WriteColourAt(14, 11, SetuArea17, PadRight(Temp8, 60));
+          WriteAt(14, 12, PadRight(Temp9, 60));
+          WriteAt(14, 13, PadRight(Temp10, 60));
+          if FaxClassGetFaxClass22(FaxRArea7, Temp11.f, Value4, Value2, 0) then begin
             PbFiArea2Ch := chr(0);
-            if Temp21.f<>0 then begin
+            if Temp11.f<>0 then begin
               PbFiArea2 := '1 ';
             end;
-            if Value5<>0 then begin
+            if Value4<>0 then begin
               PbFiArea2 := PbFiArea2+'2 ';
             end;
-            if Value3<>0 then begin
+            if Value2<>0 then begin
               PbFiArea2 := PbFiArea2+'2.0';
             end;
             WriteAt(14, 14, PbFiArea2);
           end;
         end;
-        FreeFaxClass2(FaxRArea6);
+        FreeFaxClass2(FaxRArea7);
         Total := 1200;
         ReportDialogsCarrier2(1);
         WaitTicks(25);
@@ -633,7 +486,7 @@ var
           TermEngWriteWrite10('ATS0=0'#13, 0);
           if PbServWriteWrite2 then begin
             { Display the text with its screen attribute. }
-            WriteColourAt(14, 15, UserArea33, LongStr(ModeArea6)+'   ');
+            WriteColourAt(14, 15, SetuArea17, LongStr(ModeArea6)+'   ');
             Total := ModeArea6;
           end else begin
             CallArea4 := 10;
@@ -643,8 +496,8 @@ var
         PbSeArea6 := 1;
         if ConfirmChoice('Use this modem as default device', 0, 1) then begin
           PbServGetPbServ := true;
-          ImpoArea4 := Arg17;
-          ImpoArea4View[ord(Arg17)].a := Total;
+          ImpoArea4 := Arg15;
+          ImpoArea4View[ord(Arg15)].a := Total;
           PbSeArea6 := 0;
           if ConfirmChoice('Select modem from list', 0, 1) then begin
             ModemCfgAllocBufferKey;
@@ -654,11 +507,11 @@ var
         PbSeArea6 := 0;
       end else begin
         { Display the text with its screen attribute. }
-        WriteColourAt(36, ord(Arg17)+1+1, UserArea33, 'No response');
+        WriteColourAt(36, ord(Arg15)+1+1, SetuArea17, 'No response');
       end;
       RunTermEng7;
     end else if PortResult=8906 then begin
-      WriteColourAt(36, ord(Arg17)+1+1, UserArea33, 'UART chip not found');
+      WriteColourAt(36, ord(Arg15)+1+1, SetuArea17, 'UART chip not found');
     end;
     if LastKey=27 then begin
       TermKeysUpdateTermKeys19('Aborted', 1);
@@ -677,23 +530,23 @@ begin
       RunIrqProbe(PbFiArea2, 255);
       for CallArea4 := 1 to 4 do begin
         if PbFiArea2View[CallArea4]<>#0 then begin
-          HostArea25View[CallArea4].a := PbFiArea2View[CallArea4];
+          UserArea43View[CallArea4].a := PbFiArea2View[CallArea4];
           ImpoArea4View2[CallArea4].a := ord(PbFiArea2View[CallArea4])+8;
         end;
       end;
     end;
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     { Save the screen for the dialogue. }
-    OpenWindow(2, 6, char(78), char(22), UserArea31, UserArea32, 3, 1, HostArea11, ' Modem auto installation ');
-    WriteColourAt(0, 2, UserArea31, '√'+RepeatChar(ord(ProtArea), 75)+'¥');
-    WriteAt(0, 7, '√'+RepeatChar(ord(ProtArea), 75)+'¥');
-    WriteAt(0, 10, '√'+RepeatChar(ord(ProtArea), 75)+'¥');
-    ProcessWindows(12, 3, 12, 15, ord(UserArea12));
+    OpenWindow(2, 6, char(78), char(22), UserArea26, UserArea28, 3, 1, UserArea27, ' Modem auto installation ');
+    WriteColourAt(0, 2, UserArea26, '√'+RepeatChar(ord(UserArea10), 75)+'¥');
+    WriteAt(0, 7, '√'+RepeatChar(ord(UserArea10), 75)+'¥');
+    WriteAt(0, 10, '√'+RepeatChar(ord(UserArea10), 75)+'¥');
+    ProcessWindows(12, 3, 12, 15, ord(DialArea4));
     WriteAt(12, 2, '¬');
     WriteAt(12, 7, '¡');
     WriteAt(12, 10, '¬');
-    WriteAt(12, 16, UserArea9);
-    WriteColourAt(2, 11, UserArea32, 'Chip');
+    WriteAt(12, 16, ModeArea3);
+    WriteColourAt(2, 11, UserArea28, 'Chip');
     WriteAt(2, 12, 'Model');
     WriteAt(2, 13, 'Revision');
     WriteAt(2, 14, 'Fax class');
@@ -702,87 +555,87 @@ begin
     WriteAt(2, 9, 'using baudrates above 19200');
     for CallArea4 := 1 to 4 do begin
       { Display the text with its screen attribute. }
-      WriteColourAt(2, CallArea4+1+1, UserArea32, 'COM'+LongStr(CallArea4));
-      WriteColourAt(14, CallArea4+1+1, UserArea33, 'Address $'+VideHelpGetVideHelp2(HostArea23View[CallArea4].a)+' IRQ '+
+      WriteColourAt(2, CallArea4+1+1, UserArea28, 'COM'+LongStr(CallArea4));
+      WriteColourAt(14, CallArea4+1+1, SetuArea17, 'Address $'+VideHelpGetVideHelp2(UserArea41View[CallArea4].a)+' IRQ '+
   LongStr(word(ord(
-    HostArea25View[CallArea4].a))));
+    UserArea43View[CallArea4].a))));
     end;
-    Value4 := PbServGetModem(char(4));
-    if Value4=0 then begin
-      Value4 := PbServGetModem(char(2));
+    Value3 := PbServGetModem(char(4));
+    if Value3=0 then begin
+      Value3 := PbServGetModem(char(2));
     end;
-    if Value4=0 then begin
-      Value4 := PbServGetModem(char(3));
+    if Value3=0 then begin
+      Value3 := PbServGetModem(char(3));
     end;
-    if Value4=0 then begin
-      Value4 := PbServGetModem(char(1));
+    if Value3=0 then begin
+      Value3 := PbServGetModem(char(1));
     end;
-    WinPArea14 := false;
+    WinPArea18 := false;
     { Display the text with its screen attribute. }
-    WriteColourAt(1, ord(ScreenRows), ModeArea39, PadRight('Press any key', ord(ScreenCols)));
+    WriteColourAt(1, ord(ScreenRows), ModeArea37, PadRight('Press any key', ord(ScreenCols)));
     ScreSaveGetScreSave;
     LastKey := 0;
     CloseWindow;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
   end;
 end;
 
 
-procedure PbServWriteName2(Arg4: byte);
+procedure PbServWriteName2(Arg3: byte);
 var
-  Temp: shortint;
+  Temp14: shortint;
   Value: byte;
 
 begin
   Value := 0;
-  if Arg4=0 then begin
+  if Arg3=0 then begin
     StartupReadKeyError;
   end;
-  fillchar(KeysArea31, 21482, 0);                                     { Initialise the work area. }
+  fillchar(KeysArea29, 22000, 0);                                     { Initialise the work area. }
   PbSeArea13 := 'BBC';
-  StarArea37 := KeysArea5;
-  GetDate(CallArea2, CallArea3, StarArea25, PhonArea);
-  UserArea94 := CallArea2;
-  PbFiArea20 := CallArea3;
-  PbFiArea21 := StarArea25;
-  KeysArea33 := DateToDays(UserArea94View);
-  KeysArea25 := KeysArea33;
-  StarArea38 := KeysArea25;
+  StarArea40 := FidoArea15;
+  GetDate(CallArea2, CallArea3, PhonArea, PhonArea2);
+  UserArea75 := CallArea2;
+  PbFiArea19 := CallArea3;
+  PbFiArea20 := PhonArea;
+  KeysArea31 := DateToDays(UserArea75View);
+  KeysArea23 := KeysArea31;
+  PbSeArea14 := KeysArea23;
   ProtoMsgUpdateProtoMsg28(7);
-  PbSeArea56 := PbSeArea7;
-  HostArea16 := 0;
-  HostArea17 := WindArea=1;
-  EngArea49 := 0;
+  PbSeArea57 := PbSeArea7;
+  UserArea33 := 0;
+  UserArea34 := WindArea=1;
+  EngArea51 := 0;
   if TaskArea<=0 then begin
-    HostArea18 := 1;
+    UserArea35 := 1;
   end;
-  HostArea19 := 'UTILS\BLANKER.EXE';
-  DialArea28 := 42;
-  PbSeArea18 := 20;
-  DialArea32 := 3;
-  PbSeArea14 := 'Tseng 4000    100x40';
-  PbSeArea15 := 'XGA           132x25';
-  PbSeArea16 := 'Reset          80x25';
-  PbSeArea17 := '132 columns   132x25';
-  ProtArea23 := chr(177);
+  UserArea36 := 'UTILS\BLANKER.EXE';
+  DialArea25 := 42;
+  PbSeArea19 := 20;
+  DialArea29 := 3;
+  PbSeArea15 := 'Tseng 4000    100x40';
+  PbSeArea16 := 'XGA           132x25';
+  PbSeArea17 := 'Reset          80x25';
+  PbSeArea18 := '132 columns   132x25';
+  ProtArea21 := chr(177);
   if TaskArea=2 then begin
-    HostArea23 := 1;
+    UserArea41 := 1;
     WindowsUpdateWindows47(850);
   end;
   PbServUpdatePbServ5;
-  DialArea40 := 8;
-  FileArea33 := true;
-  if Arg4=0 then begin
+  DialArea37 := 8;
+  FileArea40 := true;
+  if Arg3=0 then begin
     if WindArea=0 then begin
-      FileArea14 := chr(2);
+      FileArea19 := chr(2);
     end else begin
-      FileArea14 := chr(1);
+      FileArea19 := chr(1);
     end;
     repeat
-      FileArea14 := ShowDialogs5('Select video display adaptor / blind support', 'Color / VGA-Mono',
-    'LCD/composite/black & white', 'Monochrome', 'Blind support', 0, ord(FileArea14));
-    until FileArea14<>#0;
-    case FileArea14 of
+      FileArea19 := ShowDialogs5('Select video display adaptor / blind support', 'Color / VGA-Mono',
+    'LCD/composite/black & white', 'Monochrome', 'Blind support', 0, ord(FileArea19));
+    until FileArea19<>#0;
+    case FileArea19 of
       #1: begin
         ProtoMsgUpdateProtoMsg28(1);
       end;
@@ -800,74 +653,74 @@ begin
       end;
       #4: begin
         Value := 1;
-        ExtPArea23 := 1;
+        ExtPArea26 := 1;
         for CallArea4 := 1 to 16 do begin
           CnstArea41View[CallArea4].a := 7;
         end;
       end;
     end;
-    UpdateMouseDrv2;
-    DialArea2 := 0;
-    UserArea95 := chr(7);
+    MouseDrvUpdateMouseDrv17;
+    WinPArea8 := 0;
+    UserArea76 := chr(7);
     UpdateOpCrt10;
     RunWindows4;
-    PbSeArea55 := 25;
+    PbSeArea56 := 25;
     TermKeysUpdateTermKeys20('Try ''TERMINAT ?'' for all commandline switches', 50, 1);
     WinPickUpdateWinPick20;
     CallArea4 := GetCountry4(PbSeArea7);
     if CallArea4<>0 then begin
-      FidoArea9 := false;
+      FidoArea18 := false;
       if PbSeArea7=1 then begin
-        FidoArea9 := ConfirmChoice('Are you living in USA or Canada ?', 0, 0);
-        if FidoArea9 then begin
+        FidoArea18 := ConfirmChoice('Are you living in USA or Canada ?', 0, 0);
+        if FidoArea18 then begin
           TermKeysUpdateTermKeys19('Installing with defaults for USA and Canada', 1);
         end;
       end else if PbSeArea7=49 then begin
-        SetuArea12 := ord(ShowDialogs2('Which country are you living in', 'Germany', 'Austria', 'Other country', 0, 1));
-        if (SetuArea12=1) or (SetuArea12=2) then begin
-          if SetuArea12=2 then begin
-            PbSeArea56 := 43;
+        UserArea12 := ord(ShowDialogs2('Which country are you living in', 'Germany', 'Austria', 'Other country', 0, 1));
+        if (UserArea12=1) or (UserArea12=2) then begin
+          if UserArea12=2 then begin
+            PbSeArea57 := 43;
             PbSeArea7 := 43;
           end;
           CallArea4 := GetCountry4(PbSeArea7);
-          FidoArea9 := true;
+          FidoArea18 := true;
           TermKeysUpdateTermKeys19('Installing with defaults for: '+GetCountry9(CallArea4), 1);
         end;
       end else if PbSeArea7=44 then begin
-        SetuArea12 := ord(ShowDialogs2('Which country are you living in', 'Great Britain / UK', 'Ireland / Eire',
+        UserArea12 := ord(ShowDialogs2('Which country are you living in', 'Great Britain / UK', 'Ireland / Eire',
   'Other country',
     0, 1));
-        if (SetuArea12=1) or (SetuArea12=2) then begin
-          if SetuArea12=2 then begin
-            PbSeArea56 := 353;
+        if (UserArea12=1) or (UserArea12=2) then begin
+          if UserArea12=2 then begin
+            PbSeArea57 := 353;
             PbSeArea7 := 353;
           end;
           CallArea4 := GetCountry4(PbSeArea7);
-          FidoArea9 := true;
+          FidoArea18 := true;
           TermKeysUpdateTermKeys19('Installing with defaults for: '+GetCountry9(CallArea4), 1);
         end;
-      end else if PbSeArea56=61 then begin
-        FileArea14 := ShowDialogs2('Which country are you living in', 'Australia', 'New Zealand', 'Other country', 1, 1);
-        if FileArea14=#2 then begin
-          PbSeArea56 := 64;
+      end else if PbSeArea57=61 then begin
+        FileArea19 := ShowDialogs2('Which country are you living in', 'Australia', 'New Zealand', 'Other country', 1, 1);
+        if FileArea19=#2 then begin
+          PbSeArea57 := 64;
         end;
-        FidoArea9 := FileArea14<>#3;
+        FidoArea18 := FileArea19<>#3;
       end else begin
-        FidoArea9 := ConfirmChoice('You are living in '''+GetCountry9(CallArea4)+''' right ?', 0, 1);
-        if FidoArea9 then begin
+        FidoArea18 := ConfirmChoice('You are living in '''+GetCountry9(CallArea4)+''' right ?', 0, 1);
+        if FidoArea18 then begin
           TermKeysUpdateTermKeys19('Installing with defaults for: '+GetCountry9(CallArea4), 1);
         end;
       end;
-      if not FidoArea9 then begin
-        UserArea95 := StarArea7;
+      if not FidoArea18 then begin
+        UserArea76 := StarArea8;
         PositionWindows2;
         {$I+}writeln(StdOutput, 'The first time you run Terminate you must install COUNTRY in CONFIG.SYS.'); {$I-}
         {$I+}writeln(StdOutput, 'A lot of the setup information is taken from COUNTRY.SYS, just install'); {$I-}
-        {$I+}writeln(StdOutput, 'in your CONFIG.SYS, boot, run Terminate once, remove CONNTRY again, boot.'); {$I-}
+        {$I+}writeln(StdOutput, 'in your CONFIG.SYS, boot, run Terminate once, remove COUNTRY again, boot.'); {$I-}
         {$I+}writeln(StdOutput, 'Remember COUNTRY does not take up any memory in your computer, but just'); {$I-}
         {$I+}writeln(StdOutput, 'replaces the currency, decimalpoints, time-seperators etc.'); {$I-}
         {$I+}writeln(StdOutput, 'Terminate will determine which international dialprefixes depending on the'); {$I-}
-        {$I+}writeln(StdOutput, 'country code, that is another reason, why this is so important.'); {$I-}
+        {$I+}writeln(StdOutput, 'country code.'); {$I-}
         {$I+}writeln(StdOutput, #10'Example for Denmark in CONFIG.SYS:'); {$I-}
         {$I+}writeln(StdOutput, #10'COUNTRY = 45,,C:\DOS\COUNTRY.SYS'); {$I-}
         {$I+}writeln(StdOutput, #10'45 is the Country code the same as your country dial code'); {$I-}
@@ -882,31 +735,31 @@ begin
     end;
     ProtoMsgUpdateProtoMsg27(1);
     { Save the screen for the dialogue. }
-    OpenWindow(2, 6, char(56), char(20), UserArea31, UserArea32, 3, 1, HostArea11, ' New configuration ');
-    UserArea95 := UserArea32;
+    OpenWindow(2, 6, char(56), char(20), UserArea26, UserArea28, 3, 1, UserArea27, ' New configuration ');
+    UserArea76 := UserArea28;
     WriteAt(2, 2, 'Welcome to Terminate, the final terminal program');
     WriteAt(2, 5, 'Defaults have been generated');
     WriteAt(2, 10, 'Please do not get confused over all the commands,');
     WriteAt(2, 11, 'options, features, terms. Generally if you do not');
     WriteAt(2, 12, 'understand an option, do NOT change it.');
   end;
-  for Temp := 0 to 7 do begin
-    HostArea23View[Temp+1].a := CnstArea42View[Temp];
-    HostArea25View[Temp+1].a := CnstArea43View[Temp];
-    ImpoArea4View2[Temp+1].a := CnstArea44View[Temp];
+  for Temp14 := 0 to 7 do begin
+    UserArea41View[Temp14+1].a := CnstArea42View[Temp14];
+    UserArea43View[Temp14+1].a := CnstArea43View[Temp14];
+    ImpoArea4View2[Temp14+1].a := CnstArea44View[Temp14];
   end;
-  if StarArea21 then begin
+  if StarArea25 then begin
     { Save the screen for the dialogue. }
     OpenWindow(1, 1, ScreenCols, ScreenRows, char(7), char(7), 0, 0, char(0), '');
     RunWindows4;
-    UserArea95 := chr(7);
+    UserArea76 := chr(7);
     WriteAt(1, 1, 'Some PS/2 machines will hang if you try to access a comport that does not exist');
     WriteAt(1, 2, 'If your PS/2 machine hangs, remove TERMINAT.CFG or use the commandline switch');
     WriteAt(1, 3, '/CONFIG.    Type ''TERMINAT ?'' to see all commandline options.');
     WriteAt(1, 4, 'Read ERRORS.DOC if you have problems. A common problem for PS/2 owners is');
     WriteAt(1, 5, 'forgetting to exclude memory regions when using a memory manager.');
     WriteAt(1, 6, 'Try DEVICE = C:\QEMM\QEMM386.SYS RAM X=B000-FFFF and you will know if it''s QEMM!');
-    UserArea95 := chr(9);
+    UserArea76 := chr(9);
     WriteAt(CentreCol-24, ord(ScreenRows)-10, '‹‹‹‹‹‹‹‹‹  ‹‹‹‹‹‹‹‹‹‹‹‹‹   ‹‹‹‹‹‹‹       ‹‹‹‹‹‹‹');
     WriteAt(CentreCol-24, ord(ScreenRows)-9, '‹‹‹‹‹‹‹‹‹  ‹‹‹‹‹‹‹‹‹‹‹‹‹‹  ‹‹‹‹‹‹‹‹     ‹‹‹‹‹‹‹‹');
     WriteAt(CentreCol-24, ord(ScreenRows)-8, '  ‹‹‹‹‹      ‹‹‹‹‹   ‹‹‹‹‹  ‹‹‹‹‹‹‹‹   ‹‹‹‹‹‹‹‹');
@@ -921,139 +774,140 @@ begin
     CallArea4 := ShowDialogs('IBM PS/2 detected, choose default setup for COM3 & COM4',
     'COM3: $03E8,4,$0C  COM4: $02E8,3,$0B ', 'COM3: $3220,3,$0B  COM4: $3228,3,$0B ', 1, 1);
     if CallArea4=2 then begin
-      PbSeArea19 := PbSeArea;
-      PbSeArea22 := PbSeArea2;
-      PbSeArea20 := PbSeArea3;
-      PbSeArea21 := PbSeArea4;
+      PbSeArea20 := PbSeArea;
+      PbSeArea23 := PbSeArea2;
+      PbSeArea21 := PbSeArea3;
+      PbSeArea22 := PbSeArea4;
     end;
     CloseWindow;
   end;
   PbServUpdateModem2;
-  SetuArea21 := 0;
-  UserArea36 := 1048576030;
+  SetuArea19 := 0;
+  UserArea44 := 1048576030;
   if not GetXmsDrv and not DetectEms then begin
     SwapMode := 0;
   end else begin
     SwapMode := 1;
   end;
-  SetuArea23 := PbSeArea12;
-  SetuArea24 := 30;
-  SetuArea25 := #13;
-  SetuArea26 := 250000;
-  FileArea22 := chr(254);
-  SetuArea27 := chr(176);
-  SetuArea28 := 15;
-  PbSeArea55 := 15;
-  SetuArea29 := 64;
-  ScrArea15 := '.';
+  SetuArea21 := PbSeArea12;
+  SetuArea22 := 30;
+  SetuArea23 := #13;
+  SetuArea24 := 250000;
+  FileArea29 := chr(254);
+  SetuArea25 := chr(176);
+  SetuArea26 := 15;
+  PbSeArea56 := 15;
+  SetuArea27 := 64;
+  ScrArea19 := '.';
   if CpuPArea13<>0 then begin
-    ScrArea15 := PbSeArea9;
+    ScrArea19 := PbSeArea9;
   end;
-  PbSeArea57 := ',';
+  PbSeArea58 := ',';
   if CpuPArea12<>0 then begin
-    PbSeArea57 := PbSeArea8;
+    PbSeArea58 := PbSeArea8;
   end;
-  DialArea41 := '-';
+  DialArea38 := '-';
   if CpuPArea14<>0 then begin
-    DialArea41 := PbSeArea10;
+    DialArea38 := PbSeArea10;
   end;
-  ProtArea22 := ':';
+  ProtArea20 := ':';
   if CpuPArea15<>0 then begin
-    ProtArea22 := PbSeArea11;
+    ProtArea20 := PbSeArea11;
   end;
   CallArea16 := chr(196);
-  ScrArea16 := -1;
-  PbSeArea58 := -1;
+  ScrArea20 := -1;
+  PbSeArea59 := -1;
+  SetuArea35 := 1;
+  SetuArea36 := 3;
   SetuArea37 := 1;
   SetuArea38 := 3;
-  SetuArea39 := 1;
-  SetuArea40 := 3;
-  PbSeArea59 := 'Help';
-  PbSeArea60 := '@HELP';
-  PbSeArea61 := 'Tutr';
-  PbSeArea62 := 'C:\T-TUTOR\T-TUTOR.BAT !M!CD';
-  PbSeArea63 := 'FmtA';
-  PbSeArea64 := 'Format A:';
-  PbSeArea65 := 'zAdd';
-  PbSeArea66 := 'Pkzip -a !Q @!@listfile.txt !M';
-  PbSeArea67 := 'zMov';
-  PbSeArea68 := 'Pkzip -m !Q @!@listfile.txt !M';
-  PbSeArea69 := 'zUnp';
-  PbSeArea70 := 'PkUnzip !F !D2\ !M';
-  PbSeArea71 := 'VPic';
-  PbSeArea72 := 'VPIC !F !M';
-  PbSeArea73 := 'Pack';
-  PbSeArea74 := 'SHEZ !F !M';
-  PbSeArea75 := 'Blnk';
-  PbSeArea76 := 'UTILS\BLANKER';
-  PbSeArea77 := 'NCD';
-  PbSeArea78 := 'NCD !M';
-  PbSeArea79 := 'DEFRAG !M';
-  PbSeArea80 := 'SCANDISK !M';
-  PbSeArea83 := 'Default';
-  for CallArea4 := 2 to 5 do begin
+  PbSeArea60 := 'Help';
+  PbSeArea61 := '@HELP';
+  PbSeArea62 := 'Tutr';
+  PbSeArea63 := 'C:\T-TUTOR\T-TUTOR.BAT !M!CD';
+  PbSeArea64 := 'FmtA';
+  PbSeArea65 := 'Format A:';
+  PbSeArea66 := 'zAdd';
+  PbSeArea67 := 'Pkzip -a !Q @!@listfile.txt !M';
+  PbSeArea68 := 'zMov';
+  PbSeArea69 := 'Pkzip -m !Q @!@listfile.txt !M';
+  PbSeArea70 := 'zUnp';
+  PbSeArea71 := 'PkUnzip !F !D2\ !M';
+  PbSeArea72 := 'VPic';
+  PbSeArea73 := 'VPIC !F !M';
+  PbSeArea74 := 'Pack';
+  PbSeArea75 := 'SHEZ !F !M';
+  PbSeArea76 := 'Blnk';
+  PbSeArea77 := 'UTILS\BLANKER';
+  PbSeArea78 := 'NCD';
+  PbSeArea79 := 'NCD !M';
+  PbSeArea80 := 'DEFRAG !M';
+  PbSeArea81 := 'SCANDISK !M';
+  PbSeArea84 := 'Default';
+  for CallArea4 := 2 to 10 do begin
     CnstArea24View[CallArea4].a := 'Definable';
   end;
   ImpoArea5 := 'ATZ^M';
-  PbSeArea84 := 'ATZ^M~~~AT S7=60 S0=0 V1 X4^M';
-  PbSeArea85 := 'AT&C1&D2S0=0S7=60V1X4Z^M';
-  PbSeArea86 := 'ATS0=0Q0E1X4^M';
-  PbSeArea87 := 'ATE1X1Q0V1S7=60^M';
-  PbSeArea88 := 'cFos';
-  PbSeArea89 := 'AT&F X6 &D2&W^M';
+  PbSeArea85 := 'ATZ^M~~~AT S7=60 S0=0 V1 X4^M';
+  PbSeArea86 := 'AT&C1&D2S0=0S7=60V1X4Z^M';
+  PbSeArea87 := 'ATS0=0Q0E1X4^M';
+  PbSeArea88 := 'ATE1X1Q0V1S7=60^M';
+  PbSeArea89 := 'cFos';
+  PbSeArea90 := 'AT&F X6 &D2&W^M';
+  PbSeArea91 := 'AT&F1S54=64S6=2&W^M';
   for CallArea4 := 1 to 10 do begin
     CnstArea12View[CallArea4].a := 'ATDT';
   end;
-  PbSeArea90 := 'Default';
-  PbSeArea91 := 'Definable';
-  PbSeArea92 := 'ATDT0W';
-  PbSeArea93 := 'ISDN CAPI 1.1';
-  PbSeArea94 := 'ATB0D';
-  PbSeArea95 := 'Force 14400';
-  PbSeArea96 := 'Disable VFC';
-  PbSeArea97 := 'Disable V34';
-  PbSeArea98 := 'Disable V42b';
-  PbSeArea99 := 'Disable MNP5';
-  PbSeArea101 := 'ATDP';
-  PbSeArea100 := 'Pulse';
-  PbSeArea103 := 'ATB3D';
-  PbSeArea102 := 'ISDN bundling';
-  PbSeArea104 := GetCountry6(PbSeArea56);
+  PbSeArea92 := 'Default';
+  PbSeArea93 := 'Definable';
+  PbSeArea94 := 'ATDT0W';
+  PbSeArea95 := 'ISDN CAPI 1.1';
+  PbSeArea96 := 'ATB0D';
+  PbSeArea97 := 'Force 14400';
+  PbSeArea98 := 'Disable VFC';
+  PbSeArea99 := 'Disable V34';
+  PbSeArea100 := 'Disable V42b';
+  PbSeArea101 := 'Disable MNP5';
+  PbSeArea103 := 'ATDP';
+  PbSeArea102 := 'Pulse';
+  PbSeArea105 := 'ATB3D';
+  PbSeArea104 := 'ISDN bundling';
+  PbSeArea106 := GetCountry6(PbSeArea57);
   for CallArea4 := 1 to 3 do begin
-    PbSeArea104View[CallArea4].a := '^M';
+    PbSeArea106View[CallArea4].a := '^M';
   end;
-  PbSeArea105 := 'Default';
-  PbSeArea106 := 'Voice';
-  PbSeArea107 := ';,,,,,H^M';
-  PbSeArea108 := 0;
-  DialArea44 := 'CONNECT';
-  PbSeArea109 := 'NO CARRIER';
-  PbSeArea110 := 'BUSY';
-  PbSeArea111 := 'VOICE';
-  PbSeArea112 := 'NO DIAL';
-  PbSeArea113 := 'NO ANSWER';
-  PbSeArea114 := 'BLACKLIST';
-  ModeArea43 := 100;
-  ModeArea44 := '^M~~~+++~~~ATH0^M';
-  ModeArea45 := 'RING^M';
-  ModeArea46 := 'OK^M';
-  DialArea45 := '^M~^M~';
-  DialArea46 := 131117;
-  DialArea47 := 60;
-  ModeArea47 := '~ATA^M';
-  ModeArea48 := '~~~+++~~~';
-  ModeArea49 := 'ATO^M';
-  ModeArea50 := chr(0);
-  FindFirst('DOWNLOAD\*.*', 63, PbSeArea409);                         { Start the directory search. }
+  PbSeArea107 := 'Default';
+  PbSeArea108 := 'Voice';
+  PbSeArea109 := ';,,,,,H^M';
+  PbSeArea110 := 0;
+  DialArea41 := 'CONNECT';
+  PbSeArea111 := 'NO CARRIER';
+  PbSeArea112 := 'BUSY';
+  PbSeArea113 := 'VOICE';
+  PbSeArea114 := 'NO DIAL';
+  PbSeArea115 := 'NO ANSWER';
+  PbSeArea116 := 'BLACKLIST';
+  ModeArea42 := 100;
+  ModeArea43 := '^M~~~+++~~~ATH0^M';
+  ModeArea44 := 'RING^M';
+  ModeArea45 := 'OK^M';
+  DialArea42 := '^M~^M~';
+  DialArea43 := 131117;
+  DialArea44 := 60;
+  ModeArea46 := '~ATA^M';
+  ModeArea47 := '~~~+++~~~';
+  ModeArea48 := 'ATO^M';
+  ModeArea49 := chr(0);
+  FindFirst('DOWNLOAD\*.*', 63, PbSeArea408);                         { Start the directory search. }
   if DosStatus<>3 then begin
     for CallArea4 := 1 to 8 do begin
       CnstArea23View[CallArea4] := 'DOWNLOAD\';
     end;
-    PbSeArea115 := 'DOWNLOAD\PICTURES\';
-    PbSeArea116 := 'DOWNLOAD\SOUND\';
+    PbSeArea117 := 'DOWNLOAD\PICTURES\';
+    PbSeArea118 := 'DOWNLOAD\SOUND\';
   end;
-  PbSeArea118 := 'DOWNLOAD\PICTURES\';
-  PbSeArea120 := 'DOWNLOAD\SOUND\';
+  PbSeArea120 := 'DOWNLOAD\PICTURES\';
+  PbSeArea122 := 'DOWNLOAD\SOUND\';
   for CallArea4 := 3 to 10 do begin
     CnstArea45View[CallArea4].a := 'DOWNLOAD\';
   end;
@@ -1063,78 +917,78 @@ begin
   for CallArea4 := 17 to 19 do begin
     CnstArea45View[CallArea4].a := 'DOWNLOAD\';
   end;
-  PbSeArea117 := '*PICTURES';
-  PbSeArea119 := '*SOUND';
-  PbSeArea121 := '*MAIL';
-  PbSeArea122 := '*.TIC';
-  PbSeArea123 := '*.QW?';
-  PbSeArea124 := '*.OP?';
-  PbSeArea125 := 'NODE*.*';
-  PbSeArea126 := 'Z?-DIFF.*';
-  PbSeArea127 := '*ARCHIVE';
-  PbSeArea128 := '*.*';
-  SetuArea91 := 'UPLOAD\';
-  ScriArea5 := 'SCRIPT\';
-  SetuArea92 := 'PROTOCOL\';
-  FindFirst('CAPTURE\*.*', 63, PbSeArea409);                          { Start the directory search. }
+  PbSeArea119 := '*PICTURES';
+  PbSeArea121 := '*SOUND';
+  PbSeArea123 := '*MAIL';
+  PbSeArea124 := '*.TIC';
+  PbSeArea125 := '*.QW?';
+  PbSeArea126 := '*.OP?';
+  PbSeArea127 := 'NODE*.*';
+  PbSeArea128 := 'Z?-DIFF.*';
+  PbSeArea129 := '*ARCHIVE';
+  PbSeArea130 := '*.*';
+  SetuArea88 := 'UPLOAD\';
+  ScriArea6 := 'SCRIPT\';
+  SetuArea90 := 'PROTOCOL\';
+  FindFirst('CAPTURE\*.*', 63, PbSeArea408);                          { Start the directory search. }
   if DosStatus<>3 then begin
-    SetuArea93 := 'CAPTURE\';
+    SetuArea91 := 'CAPTURE\';
   end;
-  SetuArea108 := 'TERMINAT.';
-  DialArea48 := 'TERMINAT.LOG';
-  FindFirst('PHONE\*.*', 63, PbSeArea409);
+  SetuArea107 := 'TERMINAT.';
+  DialArea45 := 'TERMINAT.LOG';
+  FindFirst('PHONE\*.*', 63, PbSeArea408);
   if DosStatus<>3 then begin
-    PhonArea17 := 'PHONE\';
+    PhonArea16 := 'PHONE\';
   end;
-  SetuArea95 := 'TERMINAT.SWP';
-  FindFirst('UTILS\*.*', 63, PbSeArea409);                            { Start the directory search. }
+  SetuArea93 := 'TERMINAT.SWP';
+  FindFirst('UTILS\*.*', 63, PbSeArea408);                            { Start the directory search. }
   if DosStatus<>3 then begin
-    SetuArea96 := 'UTILS\';
+    SetuArea94 := 'UTILS\';
   end;
-  assign(PbFiArea18, SetuArea96+'UPLOAD.TXT');
+  assign(PbFiArea18, SetuArea94+'UPLOAD.TXT');
   reset(PbFiArea18);
   if ioresult<>0 then begin
     rewrite(PbFiArea18);
     if ioresult=0 then begin
       CallArea4 := 0;
-      FindFirst('GIVEAWAY\*.*', 32, PbSeArea409);                     { Start the directory search. }
+      FindFirst('GIVEAWAY\*.*', 32, PbSeArea408);                     { Start the directory search. }
       while (DosStatus=0) and (CallArea4<20) do begin
         inc(CallArea4);
-        writeln(PbFiArea18, 'GIVEAWAY\'+HostArea53);
-        FindNext(PbSeArea409);
+        writeln(PbFiArea18, 'GIVEAWAY\'+FileArea51);
+        FindNext(PbSeArea408);
       end;
     end;
   end;
   close(PbFiArea18);
-  NodeArea7 := ioresult;
-  FindFirst('MANUAL\*.*', 63, PbSeArea409);                           { Start the directory search. }
+  NodeArea8 := ioresult;
+  FindFirst('MANUAL\*.*', 63, PbSeArea408);                           { Start the directory search. }
   if DosStatus<>3 then begin
-    SetuArea97 := 'MANUAL\';
+    SetuArea95 := 'MANUAL\';
   end;
-  SetuArea104 := 'DANBBS.REP';
-  FindFirst(PhonArea17+'AVATAR.KBD', 32, PbSeArea409);
+  SetuArea103 := 'DANBBS.REP';
+  FindFirst(PhonArea16+'AVATAR.KBD', 32, PbSeArea408);
   if DosStatus=2 then begin
     SetDialogs;
-    assign(PbSeArea417, PhonArea17+'AVATAR.KBD');
-    rewrite(PbSeArea417, 2000);
+    assign(PbSeArea416, PhonArea16+'AVATAR.KBD');
+    rewrite(PbSeArea416, 2000);
     if ioresult=0 then begin                                          { Check the file operation. }
-      write(PbSeArea417View, PbSeArea410);
-      close(PbSeArea417);
-      NodeArea7 := ioresult;
+      write(PbSeArea416View, PbSeArea409);
+      close(PbSeArea416);
+      NodeArea8 := ioresult;
     end;
   end;
-  ProtArea26 := 1;
-  ProtArea25 := chr(24);
-  ProtArea27 := 1;
-  ProtArea34 := 1;
+  ProtArea24 := 1;
+  ProtArea23 := chr(24);
+  ProtArea25 := 1;
+  ProtArea32 := 1;
+  ProtArea33 := 1;
   ProtArea35 := 1;
-  ProtArea37 := 1;
-  ProtArea40 := 'rz'#13'**'#24;
-  ProtArea41 := 1;
-  ProtArea42 := 0;
-  ProtArea43 := 10;
+  ProtArea38 := 'rz'#13'**'#24;
+  ProtArea39 := 1;
+  ProtArea40 := 0;
+  ProtArea41 := 10;
   for CallArea4 := 1 to 10 do begin
-    ProtArea43View[CallArea4].a := true;
+    ProtArea41View[CallArea4].a := true;
   end;
   PbSeArea132 := 90;
   PbSeArea133 := 80;
@@ -1180,12 +1034,12 @@ begin
   PbSeArea167 := 'handshake on port !P speed !B sz';
   PbSeArea166 := 90;
   PbSeArea169 := 'rz'#13'**'#24;
-  PbSeArea170 := 'PD Zmodem';
+  PbSeArea170 := 'PD Zmodem 8k';
   PbSeArea171 := 'A Mandrella protocol';
-  PbSeArea172 := 'LYNX.EXE';
-  PbSeArea175 := 'R /!B /!P /R /S /H';
-  PbSeArea174 := 'S /!B /!P /R /S /H';
-  PbSeArea173 := 76;
+  PbSeArea172 := 'ZM.EXE';
+  PbSeArea175 := '-b!B -c!P -8 rz !0!M';
+  PbSeArea174 := '-b!B -c!P -8 sz @!@UPLOAD.LST!M';
+  PbSeArea173 := 80;
   PbSeArea176 := 'Zmodem GIFLINK';
   PbSeArea177 := 'View GIF pictures while transfering';
   PbSeArea178 := 'GIFLINK.EXE';
@@ -1234,23 +1088,24 @@ begin
   PbSeArea221 := '!M !E /r /p:!P /s:!B /d:!0 /u';
   PbSeArea220 := 33;
   PbSeArea223 := 'SMODEM'#24;
-  ProtArea44 := 1;
-  ProtArea45 := 1;
+  ProtArea42 := 1;
+  ProtArea43 := 1;
   PbServClearPbServ;
-  UserArea41 := 'ATS0=0^M';
-  UserArea44 := GetDialogs;
-  HostArea26 := true;
-  HostArea27 := 'HOST\';
-  UserArea43 := 'DOWNLOAD\';
-  UserArea42 := 'UPLOAD\';
+  HostArea30 := 'ATS0=0^M';
+  HostArea33 := GetDialogs;
   HostArea28 := 1;
-  UserArea45 := 1;
-  HostArea29 := 5;
-  UserArea48 := 1;
-  UserArea49 := 'RCVFAX 2 /p:1 /r:0 /w:c:\terminat\fax';
-  UserArea50 := 2;
-  UserArea51 := 78;
-  UserArea52 := 60;
+  HostArea29 := 'HOST\';
+  HostArea32 := 'DOWNLOAD\';
+  HostArea31 := 'UPLOAD\';
+  HostArea34 := 1;
+  HostArea35 := 1;
+  HostArea36 := 5;
+  HostArea41 := 'BGFAX /fco c:\ 2 q';
+  HostArea103 := 1;
+  HostArea42 := 2;
+  HostArea43 := chr(78);
+  HostArea44 := 60;
+  HostArea99 := 'Free';
   for CallArea4 := 1 to 3 do begin
     CnstArea48View[CallArea4].a := 'Free';
   end;
@@ -1260,10 +1115,20 @@ begin
   PbSeArea305 := 'HOST\DOOR.BAT !P !B !H !I !M';
   PbSeArea306 := 'Cleanup';
   PbSeArea307 := 'HOST\CLEANUP.BAT !M';
-  UserArea73 := 1;
-  UserArea75 := 1;
-  UserArea55 := 50;
-  UserArea56 := 90;
+  HostArea61 := 1;
+  HostArea63 := 1;
+  HostArea83 := chr(5);
+  HostArea84 := 550;
+  HostArea85 := 60;
+  HostArea86 := 1;
+  HostArea87 := 30;
+  HostArea88 := 'ATS0=0^M';
+  HostArea96 := '~ATA^M';
+  HostArea97 := 1;
+  HostArea98 := ModeArea44;
+  HostArea95 := 'T-EVENT';
+  UserArea45 := 50;
+  UserArea46 := 90;
   PbSeArea308 := 'PLEASE ENTER YOUR FULL NAME';
   PbSeArea309 := 'WHAT IS YOUR NAME';
   PbSeArea310 := 'WHAT IS YOUR FIRST AND LAST NAME';
@@ -1315,14 +1180,14 @@ begin
   PbSeArea351 := '!D3!13!13!13!D3C!13!D3CSF!13!W!N!P';
   PbSeArea337 := 'Run script from miniscript';
   PbSeArea352 := '!S"DEMO"';
-  IemsArea11 := chr(1);
-  SessArea15 := true;
-  UserArea57 := 10;
-  UserArea64 := 'TERMINATE Mail System';
-  PbSeArea353 := GetCountry5(PbSeArea56);
+  IemsArea13 := chr(1);
+  SessArea18 := true;
+  UserArea47 := 10;
+  HostArea51 := 'TERMINATE Mail System';
+  PbSeArea353 := GetCountry5(PbSeArea57);
   PbSeArea354 := 0;
   randomize;
-  PbSeArea358 := 7274732;
+  PbSeArea358 := 17105150;
   PbSeArea359 := 9999;
   PbSeArea360 := 'Guest';
   PbSeArea361 := 'Guest';
@@ -1332,10 +1197,10 @@ begin
     PbSeArea366 := 'Gast';
     PbSeArea367 := 'Gast';
   end;
-  SetuArea12 := GetCountry7(PbSeArea7);
+  UserArea12 := GetCountry7(PbSeArea7);
   for CallArea4 := 1 to 12 do begin
     with PView3(@CnstArea32View[CallArea4].a)^ do begin
-      FieldWord := SetuArea12;
+      FieldWord := UserArea12;
       FieldValue21 := 1;
       FieldValue22 := 1;
       FieldValue23 := 1;
@@ -1349,109 +1214,113 @@ begin
   PbSeArea362 := 0;
   PbSeArea365 := 0;
   PbSeArea373 := 0;
-  if (PbSeArea56=49) or ((PbSeArea56=44) or (PbSeArea56=45)) then begin
-    PbSeArea374 := 'COST-'+ZeroPad(PbSeArea56, 3)+'.CST';
+  if (PbSeArea57=49) or ((PbSeArea57=44) or (PbSeArea57=45)) then begin
+    PbSeArea374 := 'COST-'+ZeroPad(PbSeArea57, 3)+'.CST';
   end else begin
     PbSeArea374 := 'COST-001.CST';
   end;
-  HostArea31 := 'COST-045.CST';
-  HostArea32 := 'COST-049.CST';
-  FindFirst(PbSeArea374, 32, PbSeArea409);                            { Start the directory search. }
+  UserArea49 := 'COST-045.CST';
+  UserArea50 := 'COST-049.CST';
+  FindFirst(PbSeArea374, 32, PbSeArea408);                            { Start the directory search. }
   if DosStatus<>0 then begin
-    FindFirst(SetuArea96+PbSeArea374, 32, PbSeArea409);
+    FindFirst(SetuArea94+PbSeArea374, 32, PbSeArea408);
     if DosStatus<>0 then begin
       PbSeArea373 := 0;
     end;
   end;
-  FaxCArea26 := 0;
-  FidoArea20 := 1;
-  HostArea33 := 1;
-  HostArea34 := 1;
+  FaxCArea22 := 0;
+  FidoArea35 := 1;
+  UserArea51 := 1;
+  UserArea52 := 1;
   if PbSeArea7=972 then begin
     CallArea17 := 'á"ô';
   end else begin
     CallArea17 := CpuPArea11;
   end;
   PbSeArea375 := CpuPArea19;
-  HostArea36 := '$';
-  HostArea37 := 0;
-  HostArea40 := 12;
-  if PbSeArea56=31 then begin
+  UserArea54 := '$';
+  UserArea55 := 0;
+  UserArea58 := 12;
+  if PbSeArea57=31 then begin
     PbSeArea375 := 2;
     PbSeArea376 := 15;
     PbSeArea377 := 15;
-  end else if PbSeArea56=44 then begin
+  end else if PbSeArea57=44 then begin
     PbSeArea375 := 4;
-  end else if PbSeArea56=45 then begin
+  end else if PbSeArea57=45 then begin
     PbSeArea375 := 3;
-    HostArea38 := 125;
-  end else if PbSeArea56=49 then begin
+    UserArea56 := 125;
+  end else if PbSeArea57=49 then begin
     PbSeArea375 := 2;
     PbSeArea377 := 12;
     PbSeArea376 := 12;
   end;
-  XferArea6 := 'TERMINAT.ASC';
-  SetuArea110 := 'PKZIP -m -3 !M';
-  SetuArea111 := 'PKUNZIP !M';
-  ScrArea18 := 'TERMINAT.HIS';
+  XferArea8 := 'TERMINAT.ASC';
+  SetuArea109 := 'PKZIP -m -3 !M';
+  SetuArea110 := 'PKUNZIP !M';
+  ScrArea22 := 'TERMINAT.HIS';
   for CallArea4 := 1 to 8 do begin
     with PView4(@CnstArea49View[CallArea4])^ do begin
       FieldValue29 := 1;
       FieldValue30 := 1;
     end;
   end;
-  PbSeArea378 := 'DAN BBS';
-  PbSeArea379 := '43430063';
-  if PbSeArea7<>45 then begin
-    PbSeArea380 := 0;
-    PbSeArea379 := PbSeArea104+'45 43430063';
+  PbSeArea378 := 'TEAM TERMINATE';
+  if PbSeArea7=44 then begin
+    PbSeArea379 := '01662 252228';
+  end else if PbSeArea7=49 then begin
+    PbSeArea379 := '0228 7669912';
+  end else if PbSeArea7=45 then begin
+    PbSeArea379 := '43430062';
+  end else begin
+    PbSeArea379 := PbSeArea106+'45 43430062';
   end;
-  FidoArea22 := 1;
-  UserArea70 := 1;
-  UserArea61 := 1;
-  UserArea71 := 1;
-  UserArea63 := 'IN\';
-  NodeArea10 := 'OUT\ZONE\';
-  PbSeArea381 := 'TERMAIL\NODELIST.*';
-  ImpoArea11 := 'TERMAIL\TER-NODE.*';
-  if PbSeArea56=45 then begin
-    PbSeArea383 := 'DK-POINT.LST';
-    PbSeArea382 := 1;
+  FidoArea37 := 1;
+  HostArea58 := 1;
+  EmsiArea2 := 1;
+  HostArea59 := 1;
+  HostArea50 := 'IN\';
+  NodeArea13 := 'OUT\ZONE\';
+  PbSeArea380 := 'TERMAIL\NODELIST\NODELIST.*';
+  ImpoArea11 := 'TERMAIL\NODELIST\TER-NODE.*';
+  PbSeArea381 := 1;
+  if PbSeArea57=49 then begin
+    PbSeArea382 := 'TERMAIL\NODELIST\POINT24.*';
   end;
-  PbSeArea384 := 'TERMAIL\Z'+LongStr(FidoArea19)+'-LIST.*';
-  for CallArea4 := 1 to 2 do begin
-    CnstArea25View[CallArea4].a := true;
+  if PbSeArea57=45 then begin
+    PbSeArea382 := 'TERMAIL\NODELIST\DK-POINT.LST';
   end;
-  FidoArea23 := 'PASSWORD.TXT';
+  PbSeArea383 := 'TERMAIL\Z'+LongStr(NodeArea12)+'-LIST.*';
+  HostArea52 := 'PASSWORD.TXT';
   PbServUpdatePbServ4;
-  PbSeArea388 := 'ISDNC';
-  PbSeArea389 := 'ISDNB';
-  PbSeArea390 := 'ISDNA';
-  PbSeArea391 := 'V34';
-  PbSeArea392 := 'VFC';
-  PbSeArea393 := 'V32T';
-  PbSeArea394 := 'PEP';
-  PbSeArea395 := 'H16';
-  PbSeArea396 := 'H14';
-  PbSeArea397 := 'HST';
-  PbSeArea398 := 'ZYX';
-  PbSeArea399 := 'V32B';
-  PbSeArea400 := 'V32';
-  PbSeArea401 := '*';
+  PbSeArea387 := 'ISDNC';
+  PbSeArea388 := 'ISDNB';
+  PbSeArea389 := 'ISDNA';
+  PbSeArea390 := 'V34';
+  PbSeArea391 := 'VFC';
+  PbSeArea392 := 'V32T';
+  PbSeArea393 := 'PEP';
+  PbSeArea394 := 'H16';
+  PbSeArea395 := 'H14';
+  PbSeArea396 := 'HST';
+  PbSeArea397 := 'ZYX';
+  PbSeArea398 := 'V32B';
+  PbSeArea399 := 'V32';
+  PbSeArea400 := '*';
   for CallArea4 := 1 to 16 do begin
-    CnstArea50View[CallArea4].a := 1;
+    CnstArea50View[CallArea4].a := chr(1);
   end;
   for CallArea4 := 1 to 10 do begin
     CnstArea51View[CallArea4].a := 1;
     CnstArea52View[CallArea4].a := 100;
   end;
-  UserArea65 := true;
-  FidoArea24 := 3;
-  UserArea66 := 'TERMAIL\TM.EXE !M !E';
-  UserArea67 := 'TERMAIL\TM.EXE /TOSS !M !E';
-  UserArea68 := 'TERMAIL\TM.EXE /SCAN !M !E';
-  FidoArea25 := '2:236/111';
-  FileArea29 := 'DANHOME.EXE';
+  HostArea53 := true;
+  FidoArea38 := 3;
+  HostArea54 := 'TERMAIL\TM.EXE !M !E';
+  HostArea55 := 'TERMAIL\TM.EXE /TOSS !M !E';
+  HostArea56 := 'TERMAIL\TM.EXE /SCAN !M !E';
+  FidoArea39 := '2:254/261';
+  FileArea36 := 'DANHOME.EXE';
   PbFiArea4 := 'LODB.TXT';
   PbFiArea5 := 1;
   PbFiArea6 := 30;
@@ -1467,17 +1336,17 @@ begin
   FaxVArea4 := 1;
   FaxVArea5 := 9600;
   FaxVArea8 := 48;
-  FaxRArea21 := 'TERMINATE';
+  FaxRArea22 := 'TERMINATE';
   FaxVArea16 := 1;
-  FaxRArea22 := 3;
+  FaxRArea24 := 3;
   FaxVArea15 := 60;
-  FaxDArea5 := 60;
-  FaxPArea6 := 60;
+  FaxDArea8 := 60;
+  FaxRArea23 := 60;
   FaxVArea9 := 1728;
   FaxVArea12 := 0;
   FaxVArea13 := 60;
   FaxVArea11 := 60;
-  case StarArea11 of
+  case StarArea12 of
     1: begin
       PbFiArea2 := ' LITE';
     end;
@@ -1488,88 +1357,90 @@ begin
     PbFiArea2Ch := chr(0);
   end;
   FaxVArea10 := 'Page $P of $N, Via Terminate'+PbFiArea2+' $V:  $D  $T,  Sender:  $I';
-  FaxRArea29 := 'FAX\FAXPRINT.BAT !M';
-  FindFirst('FAX\*.*', 63, PbSeArea409);                              { Start the directory search. }
+  FaxRArea31 := 'FAX\FAXPRINT.BAT !M';
+  FindFirst('FAX\*.*', 63, PbSeArea408);                              { Start the directory search. }
   if DosStatus<>3 then begin
-    FaxCArea32 := 'FAX\';
+    FaxCArea28 := 'FAX\';
   end;
-  FindFirst('FAX\IN\*.*', 63, PbSeArea409);
+  FindFirst('FAX\IN\*.*', 63, PbSeArea408);
   if DosStatus<>3 then begin
-    FaxRArea24 := 'FAX\IN\';
+    FaxRArea26 := 'FAX\IN\';
   end;
-  FindFirst('FAX\OUT\*.*', 63, PbSeArea409);
+  FindFirst('FAX\OUT\*.*', 63, PbSeArea408);
   if DosStatus<>3 then begin
     FaxVArea18 := 'FAX\OUT\';
   end;
   FaxVArea20 := 'FAXSHOW';
   if (PbSeArea5=850) or ((PbSeArea5=857) or ((PbSeArea5=860) or ((PbSeArea5=863) or (PbSeArea5=865)))) then begin
-    PbSeArea402 := 'T-'+LongStr(PbSeArea5)+'.FNT';
+    PbSeArea401 := 'T-'+LongStr(PbSeArea5)+'.FNT';
   end else begin
-    PbSeArea402 := 'T-437.FNT';
+    PbSeArea401 := 'T-437.FNT';
   end;
-  if PbSeArea56=90 then begin
-    PbSeArea402 := 'T-857.FNT';
+  if PbSeArea57=90 then begin
+    PbSeArea401 := 'T-857.FNT';
   end;
-  if PbSeArea56=972 then begin
-    PbSeArea402 := 'HEBREW.FNT';
+  if PbSeArea57=972 then begin
+    PbSeArea401 := 'HEBREW.FNT';
   end;
-  PbSeArea403 := 0;
+  PbSeArea402 := 0;
   FaxVArea19 := 'LOGO.PCX';
-  FaxRArea25 := 'COVER.TXT';
-  FaxRArea26 := 'TERMINAT';
-  FaxCArea28 := 'MULTI.LST';
-  FaxCArea29 := 'MULTIFAX.TXT';
-  FaxCArea30 := 'COVER.TXT';
-  FaxCArea31 := 60;
-  FaxRArea27 := 1;
-  FaxRArea28 := 'PRN';
-  FaxRArea30 := 1;
-  FaxRArea31 := false;
-  FaxRArea32 := false;
-  FaxRArea33 := 1;
-  PbSeArea404 := 68;
-  PbSeArea405 := 'DEMO';
-  PbSeArea406 := 'PreScription demo';
-  fillchar(PbSeArea408, ofs(ScrArea24)-ofs(PbSeArea408), 1);          { Initialise the work area. }
-  FileArea30 := chr(1);
-  FileArea31 := chr(1);
-  FileArea32 := false;
+  FaxRArea27 := 'COVER.TXT';
+  FaxRArea28 := 'TERMINAT';
+  FaxCArea24 := 'MULTI.LST';
+  FaxCArea25 := 'MULTIFAX.TXT';
+  FaxCArea26 := 'COVER.TXT';
+  FaxCArea27 := 60;
+  FaxRArea29 := 1;
+  FaxRArea30 := 'PRN';
+  FaxRArea32 := 1;
+  FaxRArea33 := false;
+  FaxRArea34 := false;
+  FaxRArea35 := 1;
+  PbSeArea403 := 68;
+  PbSeArea404 := 'DEMO';
+  PbSeArea405 := 'PreScription demo';
+  fillchar(PbSeArea407, ofs(ScrArea28)-ofs(PbSeArea407), 1);          { Initialise the work area. }
+  FileArea37 := chr(1);
+  FileArea38 := chr(1);
+  FileArea39 := false;
   ShellDirectory := '\';
-  FileArea36 := '\';
-  FileArea38 := 1000000;
-  FileArea40 := true;
+  FileArea43 := '\';
+  FileArea45 := 1000000;
+  FileArea47 := true;
   ZoneArea := -1;
   ZoneArea3 := -1;
-  UserArea58 := 21914;
-  FileArea26 := 'FILELIST\';
+  UserArea48 := 21914;
+  FileArea33 := 'FILELIST\';
   mkdir('FILELIST');
-  NodeArea7 := ioresult;                                              { Check the file operation. }
+  NodeArea8 := ioresult;                                              { Check the file operation. }
+  HostArea71 := 1;
+  HostArea72 := 'OKFILE.TXT';
   if Value<>0 then begin
-    PbSeArea81 := 0;
-    SetuArea42 := 1;
-    ExtPArea23 := 1;
-    DgroArea137 := 1;
-    PbSeArea82 := false;
-    ZmodArea7 := false;
-    StarArea26 := 0;
-    OpCrArea11 := 1;
-    HostArea16 := 1;
+    PbSeArea82 := 0;
+    SetuArea40 := 1;
+    ExtPArea26 := 1;
+    DgroArea262 := 1;
+    PbSeArea83 := false;
+    ZmodArea9 := false;
+    StarArea29 := 0;
+    OpCrArea12 := 1;
+    UserArea33 := 1;
     EngArea4 := true;
-    HostArea14 := true;
+    UserArea31 := true;
     if ConfirmChoice('Do you want keyclicks', 0, 0) then begin
-      DgroArea127 := 1;
-      SetuArea46 := 1;
+      DgroArea252 := 1;
+      SetuArea44 := 1;
     end;
-    DialArea40 := 0;
-    FileArea33 := false;
-    FileArea22 := chr(42);
+    DialArea37 := 0;
+    FileArea40 := false;
+    FileArea29 := chr(42);
     RunWindows3;
-    UpdateWindows;
+    WinPickUpdateWinPick17;
     TFaxUpdateTFax(CentreCol-25, ord(ScreenRows) shr 1-1-1);
     TFaxUpdateTFax(CentreCol+5, ord(ScreenRows) shr 1-1-1);
-    UserArea95 := chr(7);
+    UserArea76 := chr(7);
     WriteAt(1, 1, 'We hope that Terminate will be your eyes to the world. Read next lines');
-    WriteAt(1, 2, 'To make things a little easier for you to setup, everything is allready');
+    WriteAt(1, 2, 'To make things a little easier for you to setup, everything is already');
     WriteAt(1, 3, 'changed to best performance. Terminate has been developed together with');
     WriteAt(1, 4, 'several blind people, who all have got the changes that they requested.');
     WriteAt(1, 5, 'Please if you have any suggestions that particular can help blind people');
@@ -1578,7 +1449,7 @@ begin
     UpdateOpCrt5(1, 1);
     ScreSaveGetScreSave;
     WinPickUpdateWinPick20;
-    UpdateWindows2;
+    WinPickUpdateWinPick18;
     if ShowDialogs(PadRight('Color palette', 70), 'Blind palette or press cursor down',
     'Monochrome palette or press cursor up', 1, 1)=1 then begin
       ProtoMsgUpdateProtoMsg28(14);
@@ -1587,19 +1458,19 @@ begin
     end;
     TermKeysUpdateTermKeys20('REMEMBER TO READ DOCS\BLIND.DOC before you start', 30, 1);
   end;
-  PbSeArea129 := 'Q.EXE !M!E';
-  PbSeArea131 := '-N@LINE';
-  PbSeArea130 := '@LIST';
-  if Arg4=0 then begin
-    UpdatePbServ2;
+  SetuArea89 := 'Q.EXE !M!E';
+  SetuArea102 := '-N@LINE';
+  PbSeArea131 := '@LIST';
+  if Arg3=0 then begin
+    TermCfgClearSelect;
     ImpoArea4 := chr(255);
-    if pos('/NOIMPORT ', StarArea47)=0 then begin                     { Locate the text in the string. }
+    if pos('/NOIMPORT ', StarArea49)=0 then begin                     { Locate the text in the string. }
       ImportPBReadBlockPassword;
     end;
-    if Arg4=0 then begin
-      PbSeArea129Value := 0;
-      UpdatePbServ;
-      if PbSeArea129Value=0 then begin
+    if Arg3=0 then begin
+      SetuArea89Value := 0;
+      TermCfgUpdateTermCfg6;
+      if SetuArea89Value=0 then begin
         PbFiArea2 := FSearch('Q.EXE', GetEnv('PATH'));
         if PbFiArea2Ch=#0 then begin
           PbFiArea2 := FSearch('EDIT.COM', GetEnv('PATH'));
@@ -1615,9 +1486,9 @@ begin
         end;
         PbFiArea2 := PbFiArea2+' !E!M';
         if pos('Q.EXE', PbFiArea2)=0 then begin                       { Locate the text in the string. }
-          PbSeArea131Value := 0;
+          SetuArea102Value := 0;
         end;
-        PbSeArea129 := PbFiArea2;
+        SetuArea89 := PbFiArea2;
       end;
     end;
     if (ImpoArea4=#255) or ((ImpoArea4<#1) or (ImpoArea4>#10)) then begin
@@ -1633,20 +1504,20 @@ begin
         PbFiArea := 2;
         for CallArea4 := 1 to 3 do begin
           CnstArea53View[CallArea4].a := ImpoArea4;
-          CnstArea50View[CallArea4].a := 3;
+          CnstArea50View[CallArea4].a := chr(3);
         end;
       end else begin
         ImpoArea4 := chr(1);
       end;
-      FidoArea9 := false;
+      FidoArea18 := false;
       if TaskArea<>0 then begin
         PbFiArea := 2;
       end;
       if ShowDialogs('Default device installation                     ', 'Autodetect modem on port COM1-COM4',
     'UART, CAPI, ISDN, Fossil, Int 14h, Digiboard', 0, PbFiAreaValue)=1 then begin
-        FidoArea9 := PbServGetPbServ;
+        FidoArea18 := PbServGetPbServ;
       end;
-      if not FidoArea9 then begin
+      if not FidoArea18 then begin
         ModemEdUpdateSetup(ord(ScreenCols)-31, ImpoArea4);
       end;
       if PortArea=0 then begin
@@ -1662,7 +1533,7 @@ begin
     'Yes, with channel bundling it might slow down the transfer',
     'No, I can always press I to toggle INFO while transfering', 1, 1);
           if CallArea4=1 then begin
-            PbSeArea82 := false;
+            PbSeArea83 := false;
           end;
         end;
         LastKey := 0;                                                 { Check the keyboard input. }
@@ -1674,11 +1545,11 @@ begin
         RunTermEng7;
       end;
     end;
-    PbSeArea43 := CnstArea5View[ord(ImpoArea4)].a;
-    PbSeArea45 := ImpoArea4View[ord(ImpoArea4)].a;
-    PbSeArea47 := CnstArea5View[ord(ImpoArea4)].a;
+    PbSeArea44 := CnstArea5View[ord(ImpoArea4)].a;
+    PbSeArea46 := ImpoArea4View[ord(ImpoArea4)].a;
+    PbSeArea48 := CnstArea5View[ord(ImpoArea4)].a;
     PbServUpdatePbServ2;
-    FileArea39 := ImpoArea4View[ord(ImpoArea4)].a div 10;
+    FileArea46 := ImpoArea4View[ord(ImpoArea4)].a div 10;
     if SetuArea10=187 then begin
       ImpoArea9View := TrimRight(GetKeyTables(1, 0));
     end;
@@ -1694,12 +1565,12 @@ begin
         TermKeysUpdateSelect2(ImpoArea9);
       end;
     until ImpoArea9<>0;
-    PbSeArea407 := copy(ImpoArea9View, 1, 36);                        { Extract the required part of the string. }
+    PbSeArea406 := copy(ImpoArea9View, 1, 36);                        { Extract the required part of the string. }
     PbFiArea2 := PbSeArea353;
     repeat
       TermKeysGetTermKeys30(PbSeArea353, 'City, State or City, Country', 40, SetuArea);
       if PbFiArea2=PbSeArea353 then begin
-        TermKeysUpdateTermKeys20('PLEASE enter CITY,STATE or CITY,COUNTRY', 25, 1);
+        TermKeysUpdateTermKeys20('PLEASE enter CITY, STATE or CITY, COUNTRY', 25, 1);
       end;
     until PbFiArea2<>PbSeArea353;
     repeat
@@ -1707,23 +1578,23 @@ begin
   65..90, 97..122]);
     until PbSeArea354<>0;
     if PbSeArea368<>0 then begin
-      HostArea55 := PbSeArea368View;
+      PbSeArea417 := PbSeArea368View;
     end else begin
-      HostArea55 := '@';
+      PbSeArea417 := '@';
     end;
-    NodeArea14 := 0;
+    NodeArea17 := 0;
     if ConfirmChoice('Do you have an Internet address', 0, 0) then begin
       { Check the keyboard input. }
-      LastKey := TermKeysGetTermKeys30(HostArea55, 'Internet address, RETURN=None/Accept (example: bo@serwiz.thegap.com)',
-  70, SetuArea);
-      if HostArea55<>'@' then begin
-        PbSeArea368View := copy(HostArea55, 1, 50);
-        LastKey := TermKeysGetTermKeys30(NodeArea14, 'Internet password', 70, SetuArea);
-        PbSeArea370 := copy(NodeArea14View, 1, 24);
+      LastKey := TermKeysGetTermKeys30(PbSeArea417,
+  'Internet address, RETURN=None/Accept (example: bo@serwiz.thegap.com)', 70, SetuArea);
+      if PbSeArea417<>'@' then begin
+        PbSeArea368View := copy(PbSeArea417, 1, 50);
+        LastKey := TermKeysGetTermKeys30(NodeArea17, 'Internet password', 70, SetuArea);
+        PbSeArea370 := copy(NodeArea17View, 1, 24);
       end;
     end;
     PbSeArea418 := '0,0';
-    ProtArea53 := 0;
+    FidoArea44 := 0;
     if ConfirmChoice('Do you have an CompuServe address', 0, 0) then begin
       { Check the keyboard input. }
       LastKey := TermKeysGetTermKeys30(PbSeArea418, 'CompuServe address, RETURN=None/Accept (example: 100332,3335)', 70,
@@ -1732,104 +1603,112 @@ begin
         PbSeArea355 := LeadingNumber(StrUtilGetStrUtil52(PbSeArea418, 1));
         PbSeArea356 := LeadingNumber(StrUtilGetStrUtil52(PbSeArea418, 2));
         PbSeArea371 := copy(PbSeArea418, 1, 50);
-        LastKey := TermKeysGetTermKeys30(ProtArea53, 'CompuServe password', 70, SetuArea);
-        PbSeArea372 := copy(ProtArea53View, 1, 24);
+        LastKey := TermKeysGetTermKeys30(FidoArea44, 'CompuServe password', 70, SetuArea);
+        PbSeArea372 := copy(FidoArea44View, 1, 24);
       end;
     end;
-    FidoArea29 := TermKeysGetTermKeys9(FidoArea19View);
+    PbSeArea419 := TermKeysGetTermKeys9(NodeArea12View);
     if ConfirmChoice('Do you have an Fidonet address', 0, 0) then begin
       { Check the keyboard input. }
-      LastKey := TermKeysGetTermKeys30(FidoArea29, 'Fidonet-style address, RETURN=None/Accept (example: 2:236/111.9999)',
+      LastKey := TermKeysGetTermKeys30(PbSeArea419, 'Fidonet-style address, RETURN=None/Accept (example: 2:254/261.9999)',
   70, SetuArea);
     end;
-    ClearTermKeys(FidoArea29, FidoArea19);
+    ClearTermKeys(PbSeArea419, NodeArea12);
     for CallArea4 := 1 to 5 do begin
       CnstArea54View[CallArea4] := copy(CnstArea54View[CallArea4], 1, 40);
     end;
-    PbServCloseClose3('ANSI.KBD', HostArea55, NodeArea14View, PbSeArea418, ProtArea53View, FidoArea29);
-    PbServCloseClose3('AVATAR.KBD', HostArea55, NodeArea14View, PbSeArea418, ProtArea53View, FidoArea29);
-    PbServCloseClose3('VT100.KBD', HostArea55, NodeArea14View, PbSeArea418, ProtArea53View, FidoArea29);
-    DialogsUpdateDigits(UserArea58, ' Birthday (when were you born) ');
+    PbServCloseClose3('ANSI.KBD', PbSeArea417, NodeArea17View, PbSeArea418, FidoArea44View, PbSeArea419);
+    PbServCloseClose3('AVATAR.KBD', PbSeArea417, NodeArea17View, PbSeArea418, FidoArea44View, PbSeArea419);
+    PbServCloseClose3('VT100.KBD', PbSeArea417, NodeArea17View, PbSeArea418, FidoArea44View, PbSeArea419);
+    DialogsUpdateDigits(UserArea48, ' Birthday (when were you born) ');
     ShowImportPB2;
     assign(PbFiArea18, 'TERMAIL\TM.CFG');                             { Associate the file with its DOS name. }
-    assign(FidoArea28, 'TERMAIL\TM.NEW');
+    assign(FidoArea42, 'TERMAIL\TM.NEW');
     reset(PbFiArea18);
     if ioresult=0 then begin
-      rewrite(FidoArea28);
+      rewrite(FidoArea42);
       if ioresult=0 then begin
-        if ExtPArea23<>0 then begin
-          {$I+}writeln(FidoArea28, #13#10'% Inserted by Terminate installation'#13#10'BlindSupport'#13#10#13#10); {$I-}
+        if ExtPArea26<>0 then begin
+          {$I+}writeln(FidoArea42, #13#10'% Inserted by Terminate installation'#13#10'BlindSupport'#13#10#13#10); {$I-}
         end;
         {$I+}while not eof(PbFiArea18) do begin{$I-}
           {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
           if (UpdateApmiApmo4(WordAt(PbFiArea2, 1))='USER') and (WordAt(PbFiArea2, 2)='1') then begin
-            {$I+}writeln(FidoArea28, PbFiArea2); {$I-}
+            {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
             {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-            {$I+}writeln(FidoArea28, 'Name        '+ImpoArea9View); {$I-}
+            {$I+}writeln(FidoArea42, 'Name        '+ImpoArea9View); {$I-}
             {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-            FidoArea31 := FidoArea19View;
-            {$I+}writeln(FidoArea28, 'Address     '+TermKeysGetTermKeys9(FidoArea31)); {$I-}
+            FidoArea46 := NodeArea12View;
+            {$I+}writeln(FidoArea42, 'Address     '+TermKeysGetTermKeys9(FidoArea46)); {$I-}
             {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-            CallArea4 := FidoArea34;
-            FidoArea34 := 0;
-            {$I+}writeln(FidoArea28, 'Route-To    '+TermKeysGetTermKeys9(FidoArea31)); {$I-}
-            FidoArea34 := CallArea4;
+            CallArea4 := FidoArea49;
+            FidoArea49 := 0;
+            {$I+}writeln(FidoArea42, 'Route-To    '+TermKeysGetTermKeys9(FidoArea46)); {$I-}
+            FidoArea49 := CallArea4;
             for CallArea4 := 1 to 6 do begin
               {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
-              {$I+}writeln(FidoArea28, PbFiArea2); {$I-}
+              {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
             end;
             {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
             if (PbSeArea368=0) or (PbSeArea369=64) then begin
-              PbFiArea2 := ReplaceChars(ImpoArea9View, [32], 95)+'@p'+LongStr(FidoArea34)+'.f'+LongStr(FidoArea33)+'.n'+
-    LongStr(FidoArea32)+'.z'+LongStr(FidoArea31Word)+'.fidonet.org';
+              PbFiArea2 := ReplaceChars(ImpoArea9View, [32], 95)+'@p'+LongStr(FidoArea49)+'.f'+LongStr(FidoArea48)+'.n'+
+    LongStr(FidoArea47)+'.z'+LongStr(FidoArea46Word)+'.fidonet.org';
             end else begin
               PbFiArea2 := PbSeArea368View;
             end;
-            {$I+}writeln(FidoArea28, 'ReplyAddr   '+PbFiArea2); {$I-}
+            {$I+}writeln(FidoArea42, 'ReplyAddr   '+PbFiArea2); {$I-}
           end else if UpdateApmiApmo4(WordAt(PbFiArea2, 1))='EDITOR' then begin
-            {$I+}writeln(FidoArea28, 'Editor      '+WordAt(PbSeArea129, 1)+' @FILE'); {$I-}
+            {$I+}writeln(FidoArea42, 'Editor      '+WordAt(SetuArea89, 1)+' @FILE'); {$I-}
             {$I+}readln(PbFiArea18, PbFiArea2); {$I-}
             PbFiArea2 := 'LineCommand';
-            if PbSeArea131Value=0 then begin
+            if SetuArea102Value=0 then begin
               PbFiArea2 := '% '+PbFiArea2;
             end else begin
-              PbFiArea2 := PbFiArea2+' '+PbSeArea131;
+              PbFiArea2 := PbFiArea2+' '+SetuArea102;
             end;
-            {$I+}writeln(FidoArea28, PbFiArea2); {$I-}
+            {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
           end else if UpdateApmiApmo4(WordAt(PbFiArea2, 1))='REALTIME24' then begin
             if MenuArea then begin
-              {$I+}writeln(FidoArea28, PbFiArea2); {$I-}
+              {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
             end else begin
-              {$I+}writeln(FidoArea28, '% RealTime24'); {$I-}
+              {$I+}writeln(FidoArea42, '% '+PbFiArea2); {$I-}
             end;
+          end else if (ExtPArea26<>0) and (UpdateApmiApmo4(WordAt(PbFiArea2, 1))='QUOTESTYLE') then begin
+            {$I+}writeln(FidoArea42, 'QuoteStyle 0'); {$I-}
+          end else if (PbSeArea7=972) and (PbFiArea2='% KeepSoftReturns') then begin
+            delete(PbFiArea2, 1, 2);                                  { Remove characters from the string. }
+            {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
+          end else if (PbSeArea7=972) and (PbFiArea2='% NoEchoUppercase') then begin
+            delete(PbFiArea2, 1, 2);
+            {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
           end else begin
-            {$I+}writeln(FidoArea28, PbFiArea2); {$I-}
+            {$I+}writeln(FidoArea42, PbFiArea2); {$I-}
           end;
         end;
-        close(FidoArea28);                                            { Release the file handle. }
-        NodeArea7 := ioresult;
+        close(FidoArea42);
+        NodeArea8 := ioresult;                                        { Check the file operation. }
       end;
       close(PbFiArea18);
-      NodeArea7 := ioresult;
-      if NodeArea7=0 then begin
+      NodeArea8 := ioresult;
+      if NodeArea8=0 then begin
         erase(PbFiArea18View);
-        rename(FidoArea28View, 'TERMAIL\TM.CFG');
-        NodeArea7 := ioresult;
+        rename(FidoArea42View, 'TERMAIL\TM.CFG');
+        NodeArea8 := ioresult;
       end;
     end;
-    PbSeArea130 := '@LIST';
-    UserArea7 := 0;
+    PbSeArea131 := '@LIST';
+    UserArea6 := 0;
     PbSeArea357 := 'Secret';
     repeat
       TermKeysGetTermKeys30(PbSeArea357, 'Default password', 24, SetuArea);
     until DialogsAllocBufferPassword(PbSeArea357, 24, 1) and (PbSeArea357Value<>0);
-    UserArea7 := 1;
-    KeysArea39 := GetStrUtil13(ImpoArea9View, ptr(0, 666));
+    UserArea6 := 1;
+    KeysArea37 := GetStrUtil13(ImpoArea9View, ptr(0, 666));
     CloseWindow;
     RunWindows3;
   end else begin
     ImpoArea4 := chr(1);
-    assign(StarArea44, 'UPGRADE.CFG');                                { Associate the file with its DOS name. }
+    assign(StarArea46, 'UPGRADE.CFG');                                { Associate the file with its DOS name. }
   end;
   TermKeysSetWrite(0);
 end;

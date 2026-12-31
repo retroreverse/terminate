@@ -362,11 +362,11 @@ var
   Total2: longint;
 
 begin
-  with regs(CostArea), textrec(Arg2) do begin
+  with regs(CostArea2), textrec(Arg2) do begin
     CostCompGetCostComp5 := 0;
     if mode<>$D7B1 then exit;
     ax := $4201; bx := handle; cx := 0; dx := 0;
-    MsDos(CostArea);
+    MsDos(CostArea2);
     if odd(flags) then exit;
     long(Total2).hi := dx; long(Total2).lo := ax;
     dec(Total2, bufend);
@@ -374,7 +374,7 @@ begin
     if (Total2>=0) and (Total2<bufend) then bufpos := Total2
     else begin
       ax := $4200; bx := handle; cx := long(Arg).hi; dx := long(Arg).lo;
-      MsDos(CostArea);
+      MsDos(CostArea2);
       if odd(flags) then exit;
       bufend := 0;
       bufpos := 0;
@@ -394,31 +394,31 @@ begin
     if FieldWord7=55216 then begin
       CostCompGetCostComp6 := -1;
     end else begin
-      CostAreaWord := 16897;
-      CostArea2 := FieldWord8;
-      CostArea3 := 0;
+      CostArea2Word := 16897;
+      CostArea3 := FieldWord8;
       CostArea4 := 0;
-      MsDos(CostAreaWord);
-      if odd(CostArea6) then begin
+      CostArea5 := 0;
+      MsDos(CostArea2Word);
+      if odd(CostArea7) then begin
         CostCompGetCostComp6 := -1;
       end else begin
-        Num2 := CostArea4;
-        Total := CostAreaWord;
-        CostAreaWord := 16898;
-        CostArea2 := FieldWord8;
-        CostArea3 := 0;
+        Num2 := CostArea5;
+        Total := CostArea2Word;
+        CostArea2Word := 16898;
+        CostArea3 := FieldWord8;
         CostArea4 := 0;
-        MsDos(CostAreaWord);
-        if odd(CostArea6) then begin
+        CostArea5 := 0;
+        MsDos(CostArea2Word);
+        if odd(CostArea7) then begin
           CostCompGetCostComp6 := -1;
         end else begin
-          CostCompGetCostComp6 := CostAreaWord+longint(CostArea4) shl 16;
-          CostAreaWord := 16896;
-          CostArea2 := FieldWord8;
-          CostArea3 := Num2;
-          CostArea4 := Total;
-          MsDos(CostAreaWord);
-          if odd(CostArea6) then begin
+          CostCompGetCostComp6 := CostArea2Word+longint(CostArea5) shl 16;
+          CostArea2Word := 16896;
+          CostArea3 := FieldWord8;
+          CostArea4 := Num2;
+          CostArea5 := Total;
+          MsDos(CostArea2Word);
+          if odd(CostArea7) then begin
             CostCompGetCostComp6 := -1;
           end;
         end;
@@ -439,16 +439,16 @@ begin
     if FieldWord9=55216 then begin
       CostCompGetCostComp7 := -1;
     end else begin
-      CostAreaWord := 16897;
-      CostArea2 := FieldWord10;
-      CostArea3 := 0;
+      CostArea2Word := 16897;
+      CostArea3 := FieldWord10;
       CostArea4 := 0;
-      MsDos(CostAreaWord);
-      if odd(CostArea6) then begin
+      CostArea5 := 0;
+      MsDos(CostArea2Word);
+      if odd(CostArea7) then begin
         CostCompGetCostComp7 := -1;
       end else begin
-        Temp.f := CostArea4;
-        Num13 := CostAreaWord;
+        Temp.f := CostArea5;
+        Num13 := CostArea2Word;
         if FieldWord9=55218 then begin
           inc(Total, FieldWord11);
         end else if FieldWord12<>0 then begin
@@ -476,11 +476,11 @@ begin
   end else begin
     inc(ArgView);
     ArgView5[ArgView] := 0;
-    CostAreaWord := 17152;
-    CostArea5 := sseg;
-    CostArea4 := ofs(ArgView8.f);
-    MsDos(CostAreaWord);
-    CostCompGetCostComp8 := not odd(CostArea6) and (CostArea3 and 24=0);
+    CostArea2Word := 17152;
+    CostArea6 := sseg;
+    CostArea5 := ofs(ArgView8.f);
+    MsDos(CostArea2Word);
+    CostCompGetCostComp8 := not odd(CostArea7) and (CostArea4 and 24=0);
   end;
 end;
 

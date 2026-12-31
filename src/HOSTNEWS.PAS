@@ -54,16 +54,16 @@ var
 
 begin
   StartClock(6);                                                      { Mark the start of the interval. }
-  assign(Temp9, HostArea27+'NEWS.TXT');
+  assign(Temp9, HostArea29+'NEWS.TXT');
   reset(Temp9);
   if ioresult=0 then begin
-    assign(Temp10, HostArea27+'NEWS.ANS');
+    assign(Temp10, HostArea29+'NEWS.ANS');
     erase(Temp11);
     if ioresult<>0 then begin
     end;
     rewrite(Temp10);
     if ioresult=0 then begin
-      assign(Temp12, HostArea27+'NEWS.ASC');                          { Associate the file with its DOS name. }
+      assign(Temp12, HostArea29+'NEWS.ASC');                          { Associate the file with its DOS name. }
       erase(Temp13);
       if ioresult<>0 then begin
       end;
@@ -169,14 +169,14 @@ begin
         {$I+}close(Temp12); {$I-}
         if ioresult=0 then begin
         end;
-        FindFirst(HostArea27+'NEWS.TXT', 32, PbSeArea409);
+        FindFirst(HostArea29+'NEWS.TXT', 32, PbSeArea408);
         reset(Temp10);
-        SetFTime(Temp3, HostArea52);
+        SetFTime(Temp3, HostArea104);
         {$I+}close(Temp10); {$I-}
         reset(Temp12);                                                { Open an existing file. }
-        SetFTime(Temp2, HostArea52);
+        SetFTime(Temp2, HostArea104);
         close(Temp12);
-        NodeArea7 := ioresult;
+        NodeArea8 := ioresult;
         while ElapsedSecs(6)<1 do begin
         end;
         CloseWindow;
@@ -197,7 +197,7 @@ var
   Temp16: TFields absolute Temp15;
 
 begin
-  assign(Temp16, HostArea27+'NEWS.TXT');                              { Associate the file with its DOS name. }
+  assign(Temp16, HostArea29+'NEWS.TXT');                              { Associate the file with its DOS name. }
   reset(Temp16, 128);
   if ioresult=0 then begin
     GetFTime(Temp15, Total);
@@ -206,14 +206,14 @@ begin
     close(Temp16);
     if ioresult=0 then begin
       Value8 := 0;
-      if not GetFaxTabl(HostArea27+'NEWS.ANS') or not GetFaxTabl(HostArea27+'NEWS.ASC') then begin
+      if not GetFaxTabl(HostArea29+'NEWS.ANS') or not GetFaxTabl(HostArea29+'NEWS.ASC') then begin
         Value8 := 1;
       end;
       if Value8=0 then begin
-        FindFirst(HostArea27+'NEWS.ANS', 32, PbSeArea409);            { Start the directory search. }
-        Total3 := HostArea52;
-        FindFirst(HostArea27+'NEWS.ASC', 32, PbSeArea409);
-        Total2 := HostArea52;
+        FindFirst(HostArea29+'NEWS.ANS', 32, PbSeArea408);            { Start the directory search. }
+        Total3 := HostArea104;
+        FindFirst(HostArea29+'NEWS.ASC', 32, PbSeArea408);
+        Total2 := HostArea104;
         if (Total3<>Total) or (Total2<>Total) then begin
           Value8 := 1;
         end;

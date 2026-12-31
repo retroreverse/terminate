@@ -10,7 +10,7 @@ procedure UartPortUpdateUartPort3(Arg7: pointer; Arg8: byte; Arg9: longint; Arg1
   longint; Arg4:
     word);
 procedure UartPortUpdateUartPort30(var Arg4);
-procedure UpdateUartPort(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort31(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 function GetUartPort(Arg3: longint; var Arg4): boolean;
 procedure UartPortUpdateUartPort6(Arg10: pointer; Arg6: pointer; Arg3: byte; Arg5: shortint; Arg4: shortint);
 procedure UartPortUpdateUartPort7(Arg7: pointer; Arg12: pointer; Arg10: pointer; Arg6: pointer; Arg5: pointer; Arg4:
@@ -29,10 +29,10 @@ procedure UartPortUpdateUartPort15(Arg5: pointer; Arg4: byte);
 function UartPortGetUartPort2(Arg4: pointer): boolean;
 function UartPortGetUartPort3(Arg4: pointer): boolean;
 procedure UartPortUpdateUartPort35(Arg4: pointer);
-procedure UpdateUartPort2(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateUartPort3(Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateUartPort4(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
-procedure UpdateUartPort5(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort36(Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort37(Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort38(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort39(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 procedure UartPortUpdateUartPort21(Arg5: pointer; Arg4: word);
 function UartPortGetUartPort8(Arg4: pointer): byte;
 function UartPortGetUartPort9(Arg4: pointer): byte;
@@ -44,7 +44,7 @@ procedure UartPortUpdateUartPort24(Arg6: pointer; Arg3: byte; Arg5: byte; Arg4: 
 procedure UartPortUpdateUartPort25(Arg8: pointer; Arg9: pointer; Arg11: pointer; Arg3: pointer; Arg4: pointer);
 procedure UartPortUpdateUartPort40(Arg3: pointer; Arg5: byte; Arg4: byte);
 procedure UartPortUpdateUartPort27;
-procedure UpdateUartPort6;
+procedure UartPortUpdateUartPort41;
 implementation
 
 procedure UartPortUpdateUartPort29(var Arg4);
@@ -58,11 +58,11 @@ procedure UartPortUpdateUartPort(Arg4: pointer);
 
 begin
   with PView(Arg4)^ do begin
-    UartArea7 := 3;
-    UartArea12 := FieldData;
-    UartPortUpdateUartPort29(UartArea6);
-    FieldValue := UartArea6;
-    FieldValue2 := UartArea7;
+    UartArea8 := 3;
+    UartArea13 := FieldData;
+    UartPortUpdateUartPort29(UartArea7);
+    FieldValue := UartArea7;
+    FieldValue2 := UartArea8;
   end;
 end;
 
@@ -75,14 +75,14 @@ var
 
 begin
   PortResult := 0;
-  UartArea7 := 6;
-  UartArea6 := 1;
-  UartArea12 := Arg3;
-  UartArea10 := 255;
-  UartPortUpdateUartPort29(UartArea6);
-  if UartArea10=255 then begin
+  UartArea8 := 6;
+  UartArea7 := 1;
+  UartArea13 := Arg3;
+  UartArea11 := 255;
+  UartPortUpdateUartPort29(UartArea7);
+  if UartArea11=255 then begin
     PortResult := 8900;
-  end else if UartArea7=255 then begin
+  end else if UartArea8=255 then begin
     PortResult := 2960;
   end;
   if PortResult=0 then begin
@@ -110,22 +110,22 @@ begin
           FieldValue5 := 0;
           FieldValue6 := 0;
           FieldValue7 := 0;
-          FieldValue8 := DgroArea200;
-          FieldValue9 := DgroArea201;
+          FieldValue8 := DgroArea332;
+          FieldValue9 := DgroArea333;
           FieldValue10 := 0;
           FieldValue11 := 0;
           FieldValue12 := 0;
           FieldValue13 := 0;
-          FieldWord := EngArea46 or DgroArea12;
+          FieldWord := EngArea48 or DgroArea13;
           FieldValue14 := 0;
           FieldValue15 := 0;
           FieldValue16 := 1;
           FieldValue17 := 0;
           FieldValue18 := 0;
           FieldCount := longint(@UartPortUpdateUartPort30);
-          FieldCount2 := longint(@UpdateApPort);
+          FieldCount2 := longint(@ApPortUpdateApPort48);
           FieldCount3 := 0;
-          FieldCount4 := longint(@GetApPort7);
+          FieldCount4 := longint(@ApPortGetApPort7);
           FieldValue19 := 0;
           FieldValue20 := 0;
           FieldCount5 := 0;
@@ -142,20 +142,20 @@ begin
           FieldCount11 := 0;
           FieldCount12 := 0;
           FieldCount13 := 0;
-          UartArea7 := 27;
-          UartArea12 := FieldData2;
-          UartArea6 := 0;
-          UartArea8 := 0;
-          UartPortUpdateUartPort29(UartArea6);
-          if UartArea13<>255 then begin
-            FieldWord4 := UartArea8;
+          UartArea8 := 27;
+          UartArea13 := FieldData2;
+          UartArea7 := 0;
+          UartArea9 := 0;
+          UartPortUpdateUartPort29(UartArea7);
+          if UartArea14<>255 then begin
+            FieldWord4 := UartArea9;
           end;
-          UartArea7 := 27;
-          UartArea12 := FieldData2;
-          UartArea6 := 1;
-          UartPortUpdateUartPort29(UartArea6);
-          if UartArea13<>255 then begin
-            FieldWord2 := UartArea8;
+          UartArea8 := 27;
+          UartArea13 := FieldData2;
+          UartArea7 := 1;
+          UartPortUpdateUartPort29(UartArea7);
+          if UartArea14<>255 then begin
+            FieldWord2 := UartArea9;
           end;
           if not GetSmalHel3(FieldCount5, UartArea) then begin
             PortResult := 8;
@@ -165,14 +165,14 @@ begin
             FieldCount14 := FieldCount5;
             FieldCount7 := FieldCount5;
             inc(FieldWord6, UartArea);
-            UartArea7 := 32;
-            UartArea12 := FieldData2;
-            if UartArea15 and 32768=32768 then begin
-              UartArea6 := 1;
+            UartArea8 := 32;
+            UartArea13 := FieldData2;
+            if UartArea16 and 32768=32768 then begin
+              UartArea7 := 1;
             end else begin
-              UartArea6 := 0;
+              UartArea7 := 0;
             end;
-            UartPortUpdateUartPort29(UartArea6);
+            UartPortUpdateUartPort29(UartArea7);
           end;
         end;
       end;
@@ -197,10 +197,10 @@ begin
       end;
       FieldWord7 := Arg4 or 4096;
       if FieldWord7 and 16384=16384 then begin
-        UartArea7 := 30;
-        UartArea12 := FieldData3;
-        UartArea8 := 0;
-        UartPortUpdateUartPort29(UartArea6);
+        UartArea8 := 30;
+        UartArea13 := FieldData3;
+        UartArea9 := 0;
+        UartPortUpdateUartPort29(UartArea7);
       end;
     end;
   end;
@@ -225,7 +225,7 @@ begin
 end;
 
 
-procedure UpdateUartPort(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort31(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -301,39 +301,39 @@ procedure UartPortUpdateUartPort6(Arg10: pointer; Arg6: pointer; Arg3: byte; Arg
 
 begin
   PortResult := 0;
-  UartArea7 := 4;
-  UartArea12 := PFields2(Arg10)^.f;
-  UartArea6 := 0;
+  UartArea8 := 4;
+  UartArea13 := PFields2(Arg10)^.f;
+  UartArea7 := 0;
   case Arg3 of
     0: begin
-      UartArea9 := 0;
+      UartArea10 := 0;
     end;
     1: begin
-      UartArea9 := 1;
+      UartArea10 := 1;
     end;
     2: begin
-      UartArea9 := 2;
+      UartArea10 := 2;
     end;
   else
     UartPortUpdateUartPort21(Arg10, 8904);
     exit;
   end;
-  UartArea8Value := Arg4-1;
-  UartArea11 := Arg5-5;
+  UartArea9Value := Arg4-1;
+  UartArea12 := Arg5-5;
   if Arg6=nil then begin
-    if GetUartPort(PFields3(Arg10)^.f, UartArea10) then begin
+    if GetUartPort(PFields3(Arg10)^.f, UartArea11) then begin
     end;
-  end else if not GetUartPort(longint(Arg6), UartArea10) then begin
+  end else if not GetUartPort(longint(Arg6), UartArea11) then begin
     UartPortUpdateUartPort21(Arg10, 8903);
     exit;
   end;
-  UartPortUpdateUartPort29(UartArea6);
-  if UartArea7=255 then begin
+  UartPortUpdateUartPort29(UartArea7);
+  if UartArea8=255 then begin
     UartPortUpdateUartPort21(Arg10, 12960);
   end else begin
     with PView5(Arg10)^ do begin
-      FieldValue24 := UartArea7;
-      FieldValue25 := UartArea6;
+      FieldValue24 := UartArea8;
+      FieldValue25 := UartArea7;
       if Arg6<>nil then begin
         FieldPtr := Arg6;
       end;
@@ -351,13 +351,13 @@ procedure UartPortUpdateUartPort7(Arg7: pointer; Arg12: pointer; Arg10: pointer;
 begin
   with PView6(Arg7)^ do begin
     if Arg4<>0 then begin
-      UartArea7 := 12;
-      UartArea12 := FieldData6;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 12;
+      UartArea13 := FieldData6;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg7, 12960);
       end else begin
-        case UartArea9 of
+        case UartArea10 of
           0: begin
             FieldValue27 := 0;
           end;
@@ -368,9 +368,9 @@ begin
             FieldValue27 := 2;
           end;
         end;
-        FieldValue28 := UartArea8Value+1;
-        FieldValue29 := UartArea11+5;
-        case UartArea10Value of
+        FieldValue28 := UartArea9Value+1;
+        FieldValue29 := UartArea12+5;
+        case UartArea11Value of
           2: begin
             FieldCount15 := 300;
           end;
@@ -416,22 +416,22 @@ procedure UartPortUpdateUartPort8(Arg3: pointer; Arg5: byte; Arg4: byte);
 
 begin
   with PView7(Arg3)^ do begin
-    UartArea7 := 5;
-    UartArea12 := FieldData7;
-    UartArea6 := 1;
-    UartArea8Value := 0;
+    UartArea8 := 5;
+    UartArea13 := FieldData7;
+    UartArea7 := 1;
+    UartArea9Value := 0;
     FieldValue30 := 0;
     if Arg5<>0 then begin
-      UartArea8Value := 1;
+      UartArea9Value := 1;
       FieldValue30 := 1;
     end;
     if Arg4<>0 then begin
-      UartArea8Value := UartArea8Value or 2;
+      UartArea9Value := UartArea9Value or 2;
       FieldValue30 := FieldValue30 or 2;
     end;
-    UartPortUpdateUartPort29(UartArea6);
-    FieldValue31 := UartArea7;
-    FieldValue32 := UartArea6;
+    UartPortUpdateUartPort29(UartArea7);
+    FieldValue31 := UartArea8;
+    FieldValue32 := UartArea7;
   end;
 end;
 
@@ -440,15 +440,15 @@ procedure UartPortUpdateUartPort9(Arg11: pointer; Arg3: pointer; Arg4: pointer);
 
 begin
   with PView8(Arg11)^ do begin
-    UartArea7 := 5;
-    UartArea12 := FieldData8;
-    UartArea6 := 0;
-    UartPortUpdateUartPort29(UartArea6);
-    FieldValue33 := UartArea7;
-    FieldValue34 := UartArea6;
+    UartArea8 := 5;
+    UartArea13 := FieldData8;
+    UartArea7 := 0;
+    UartPortUpdateUartPort29(UartArea7);
+    FieldValue33 := UartArea8;
+    FieldValue34 := UartArea7;
   end;
-  PBoolean(Arg3)^ := UartArea8Value and 1=1;
-  PBoolean(Arg4)^ := UartArea8Value and 2=2;
+  PBoolean(Arg3)^ := UartArea9Value and 1=1;
+  PBoolean(Arg4)^ := UartArea9Value and 2=2;
 end;
 
 
@@ -456,13 +456,13 @@ function UartPortGetUartPort(Arg4: pointer): boolean;
 
 begin
   with PView9(Arg4)^ do begin
-    UartArea7 := 3;
-    UartArea12 := FieldData9;
-    UartPortUpdateUartPort29(UartArea6);
-    FieldValue35 := UartArea6;
-    FieldValue36 := UartArea7;
+    UartArea8 := 3;
+    UartArea13 := FieldData9;
+    UartPortUpdateUartPort29(UartArea7);
+    FieldValue35 := UartArea7;
+    FieldValue36 := UartArea8;
   end;
-  UartPortGetUartPort := odd(UartArea7);
+  UartPortGetUartPort := odd(UartArea8);
 end;
 
 
@@ -474,14 +474,14 @@ var
 
   begin
     with PView10(Arg4)^ do begin
-      UartArea7 := 15;
-      UartArea14 := FieldWord9;
-      UartArea8 := FieldWord10;
-      UartArea10 := Temp;
-      UartArea12 := FieldData10;
-      UartPortUpdateUartPort29(UartArea6);
-      inc(FieldWord11, UartArea6Word);
-      inc(FieldWord10, UartArea6Word);
+      UartArea8 := 15;
+      UartArea15 := FieldWord9;
+      UartArea9 := FieldWord10;
+      UartArea11 := Temp;
+      UartArea13 := FieldData10;
+      UartPortUpdateUartPort29(UartArea7);
+      inc(FieldWord11, UartArea7Word);
+      inc(FieldWord10, UartArea7Word);
       if FieldCount16=FieldCount17 then begin
         FieldCount16 := FieldCount18;
       end;
@@ -516,15 +516,15 @@ procedure UartPortUpdateUartPort12(Arg3: pointer; var Arg4);
 
 begin
   with PView12(Arg3)^ do begin
-    UartArea7 := 2;
-    UartArea12 := FieldData11;
-    UartPortUpdateUartPort29(UartArea6);
-    if UartArea7 and 128=128 then begin
+    UartArea8 := 2;
+    UartArea13 := FieldData11;
+    UartPortUpdateUartPort29(UartArea7);
+    if UartArea8 and 128=128 then begin
       byte(Arg4) := 255;
       UartPortUpdateUartPort21(Arg3, 12922);
     end else begin
-      byte(Arg4) := UartArea6;
-      FieldValue37 := UartArea7;
+      byte(Arg4) := UartArea7;
+      FieldValue37 := UartArea8;
       if FieldValue37 and 14<>0 then begin
         if FieldValue37 and 2=2 then begin
           PortResult := 2901;
@@ -585,15 +585,15 @@ begin
     UartPortUpdateUartPort21(Arg6, 18904);
   end else begin
     with PView14(Arg6)^ do begin
-      UartArea7 := 8;
-      UartArea12 := FieldData12;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 8;
+      UartArea13 := FieldData12;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg6, 2922);
       end else begin
         PortResult := 0;
-        FieldValue39 := UartArea7;
-        byte(Arg5) := UartArea6;
+        FieldValue39 := UartArea8;
+        byte(Arg5) := UartArea7;
       end;
     end;
   end;
@@ -645,17 +645,17 @@ procedure UartPortUpdateUartPort15(Arg5: pointer; Arg4: byte);
 begin
   PortResult := 0;
   with PView16(Arg5)^ do begin
-    UartArea7 := 1;
-    UartArea12 := FieldData13;
-    UartArea6 := Arg4;
-    UartPortUpdateUartPort29(UartArea6);
-    if UartArea7=255 then begin
+    UartArea8 := 1;
+    UartArea13 := FieldData13;
+    UartArea7 := Arg4;
+    UartPortUpdateUartPort29(UartArea7);
+    if UartArea8=255 then begin
       UartPortUpdateUartPort21(Arg5, 12960);
-    end else if UartArea7 and 128=128 then begin
+    end else if UartArea8 and 128=128 then begin
       UartPortUpdateUartPort21(Arg5, 12921);
     end else begin
-      FieldValue40 := UartArea7;
-      FieldValue41 := UartArea6;
+      FieldValue40 := UartArea8;
+      FieldValue41 := UartArea7;
     end;
   end;
 end;
@@ -678,13 +678,13 @@ function UartPortGetUartPort3(Arg4: pointer): boolean;
 
 begin
   with PView18(Arg4)^ do begin
-    UartArea7 := 3;
-    UartArea12 := FieldData14;
-    UartPortUpdateUartPort29(UartArea6);
-    FieldValue42 := UartArea6;
-    FieldValue43 := UartArea7;
+    UartArea8 := 3;
+    UartArea13 := FieldData14;
+    UartPortUpdateUartPort29(UartArea7);
+    FieldValue42 := UartArea7;
+    FieldValue43 := UartArea8;
   end;
-  UartPortGetUartPort3 := UartArea7 and 64=64;
+  UartPortGetUartPort3 := UartArea8 and 64=64;
 end;
 
 
@@ -692,33 +692,33 @@ procedure UartPortUpdateUartPort35(Arg4: pointer);
 
 begin
   with PView19(Arg4)^ do begin
-    UartArea7 := 7;
-    UartArea12 := FieldData15;
+    UartArea8 := 7;
+    UartArea13 := FieldData15;
   end;
-  UartArea6 := 0;
-  UartPortUpdateUartPort29(UartArea6);
+  UartArea7 := 0;
+  UartPortUpdateUartPort29(UartArea7);
 end;
 
 
-procedure UpdateUartPort2(Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort36(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateUartPort3(Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort37(Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateUartPort4(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort38(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
 
 
-procedure UpdateUartPort5(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
+procedure UartPortUpdateUartPort39(Arg6: word; Arg3: word; Arg5: word; Arg4: word);
 
 begin
 end;
@@ -729,7 +729,7 @@ procedure UartPortUpdateUartPort21(Arg5: pointer; Arg4: word);
 begin
   PortResult := Arg4;
   with PView20(Arg5)^ do begin
-    if longint(@UpdateApPort)<>FieldCount25 then begin
+    if longint(@ApPortUpdateApPort48)<>FieldCount25 then begin
       FieldData16(FieldCount26, Arg4);
       if FieldValue44<>0 then begin
         PortResult := PortResult mod 10000;
@@ -771,16 +771,16 @@ begin
         UartPortUpdateUartPort21(Arg11, 18904);
         exit;
       end;
-      UartArea7 := 28;
-      UartArea12 := FieldData17;
-      UartArea6 := 2;
-      UartArea8 := Arg3;
-      UartPortUpdateUartPort29(UartArea6);
-      UartArea7 := 28;
-      UartArea12 := FieldData17;
-      UartArea6 := 1;
-      UartArea8 := Arg5;
-      UartPortUpdateUartPort29(UartArea6);
+      UartArea8 := 28;
+      UartArea13 := FieldData17;
+      UartArea7 := 2;
+      UartArea9 := Arg3;
+      UartPortUpdateUartPort29(UartArea7);
+      UartArea8 := 28;
+      UartArea13 := FieldData17;
+      UartArea7 := 1;
+      UartArea9 := Arg5;
+      UartPortUpdateUartPort29(UartArea7);
       Value := 0;
       if Arg4 and 1=1 then begin
         Value := Value or 1;
@@ -794,12 +794,12 @@ begin
       if Arg4 and 8=8 then begin
         Value := Value or 16;
       end;
-      UartArea7 := 30;
-      UartArea12 := FieldData17;
-      UartArea9 := 0;
-      UartArea8Value := Value;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 30;
+      UartArea13 := FieldData17;
+      UartArea10 := 0;
+      UartArea9Value := Value;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg11, 12960);
         FieldValue45 := 0;
       end else begin
@@ -807,12 +807,12 @@ begin
         FieldValue46 := 0;
       end;
     end else begin
-      UartArea7 := 30;
-      UartArea12 := FieldData17;
-      UartArea9 := 0;
-      UartArea8Value := 0;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 30;
+      UartArea13 := FieldData17;
+      UartArea10 := 0;
+      UartArea9Value := 0;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg11, 12960);
       end;
       FieldValue45 := 0;
@@ -847,30 +847,30 @@ begin
           UartPortUpdateUartPort21(Arg11, 18904);
           exit;
         end;
-        UartArea7 := 28;
-        UartArea12 := FieldData18;
-        UartArea6 := 2;
-        UartArea8 := Arg3;
-        UartPortUpdateUartPort29(UartArea6);
-        UartArea7 := 28;
-        UartArea12 := FieldData18;
-        UartArea6 := 1;
-        UartArea8 := Arg5;
-        UartPortUpdateUartPort29(UartArea6);
+        UartArea8 := 28;
+        UartArea13 := FieldData18;
+        UartArea7 := 2;
+        UartArea9 := Arg3;
+        UartPortUpdateUartPort29(UartArea7);
+        UartArea8 := 28;
+        UartArea13 := FieldData18;
+        UartArea7 := 1;
+        UartArea9 := Arg5;
+        UartPortUpdateUartPort29(UartArea7);
       end;
       if FlagIsSet(Arg4, 2) then begin                                { Test the selected bits. }
-        UartArea9 := 1;
+        UartArea10 := 1;
       end else begin
-        UartArea9 := 0;
+        UartArea10 := 0;
       end;
       if FlagIsSet(Arg4, 1) then begin
-        UartArea9 := UartArea9 or 2;
+        UartArea10 := UartArea10 or 2;
       end;
-      UartArea7 := 30;
-      UartArea12 := FieldData18;
-      UartArea8Value := 0;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 30;
+      UartArea13 := FieldData18;
+      UartArea9Value := 0;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg11, 12960);
         FieldValue47 := 0;
       end else begin
@@ -878,10 +878,10 @@ begin
         FieldValue48 := 0;
       end;
     end else begin
-      UartArea7 := 30;
-      UartArea12 := FieldData18;
-      UartArea8 := 0;
-      UartPortUpdateUartPort29(UartArea6);
+      UartArea8 := 30;
+      UartArea13 := FieldData18;
+      UartArea9 := 0;
+      UartPortUpdateUartPort29(UartArea7);
       FieldValue47 := 0;
     end;
   end;
@@ -907,19 +907,19 @@ begin
   PortResult := 0;
   with PView23(Arg6)^ do begin
     if Arg4<>0 then begin
-      UartArea7 := 23;
-      UartArea12 := FieldData19;
-      UartArea6 := 1;
-      UartPortUpdateUartPort29(UartArea6);
+      UartArea8 := 23;
+      UartArea13 := FieldData19;
+      UartArea7 := 1;
+      UartPortUpdateUartPort29(UartArea7);
     end;
     if Arg3<>Arg5 then begin
-      UartArea7 := 30;
-      UartArea12 := FieldData19;
-      UartArea9 := 2;
-      UartArea10Value := Arg3;
-      UartArea11 := Arg5;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 30;
+      UartArea13 := FieldData19;
+      UartArea10 := 2;
+      UartArea11Value := Arg3;
+      UartArea12 := Arg5;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg6, 12960);
       end;
     end;
@@ -931,11 +931,11 @@ procedure UartPortUpdateUartPort25(Arg8: pointer; Arg9: pointer; Arg11: pointer;
 
 begin
   with PView24(Arg8)^ do begin
-    UartArea7 := 10;
-    UartArea12 := FieldData20;
+    UartArea8 := 10;
+    UartArea13 := FieldData20;
   end;
-  UartPortUpdateUartPort29(UartArea6);
-  if UartArea13=255 then begin
+  UartPortUpdateUartPort29(UartArea7);
+  if UartArea14=255 then begin
     UartPortUpdateUartPort21(Arg8, 12960);
     with PView25(Arg3)^ do begin
       FieldWord25 := 0;
@@ -944,13 +944,13 @@ begin
       FieldWord26 := 0;
     end;
   end else begin
-    PWord(Arg3)^ := UartArea6Word;
+    PWord(Arg3)^ := UartArea7Word;
     PWord(Arg9)^ := PFields9(Arg8)^.f-PWord(Arg3)^;
   end;
-  UartArea7 := 18;
-  UartArea12 := PFields2(Arg8)^.f;
-  UartPortUpdateUartPort29(UartArea6);
-  if UartArea13=255 then begin
+  UartArea8 := 18;
+  UartArea13 := PFields2(Arg8)^.f;
+  UartPortUpdateUartPort29(UartArea7);
+  if UartArea14=255 then begin
     UartPortUpdateUartPort21(Arg8, 12960);
     with PView27(Arg4)^ do begin
       FieldWord27 := 0;
@@ -959,7 +959,7 @@ begin
       FieldWord28 := 0;
     end;
   end else begin
-    PWord(Arg11)^ := UartArea6Word;
+    PWord(Arg11)^ := UartArea7Word;
     PWord(Arg4)^ := PFields10(Arg8)^.f-PWord(Arg11)^;
   end;
 end;
@@ -970,10 +970,10 @@ procedure UartPortUpdateUartPort40(Arg3: pointer; Arg5: byte; Arg4: byte);
 begin
   with PView29(Arg3)^ do begin
     if Arg5<>0 then begin
-      UartArea7 := 16;
-      UartArea12 := PFields2(Arg3)^.f;
-      UartPortUpdateUartPort29(UartArea6);
-      if UartArea7=255 then begin
+      UartArea8 := 16;
+      UartArea13 := PFields2(Arg3)^.f;
+      UartPortUpdateUartPort29(UartArea7);
+      if UartArea8=255 then begin
         UartPortUpdateUartPort21(Arg3, 12960);
       end;
       if FlagIsSet(PFields4(Arg3)^.f, 4096) then begin                { Test the selected bits. }
@@ -983,10 +983,10 @@ begin
     end;
   end;
   if Arg4<>0 then begin
-    UartArea7 := 17;
-    UartArea12 := PFields2(Arg3)^.f;
-    UartPortUpdateUartPort29(UartArea6);
-    if UartArea7=255 then begin
+    UartArea8 := 17;
+    UartArea13 := PFields2(Arg3)^.f;
+    UartPortUpdateUartPort29(UartArea7);
+    if UartArea8=255 then begin
       UartPortUpdateUartPort21(Arg3, 12960);
     end;
   end;
@@ -996,41 +996,41 @@ end;
 procedure UartPortUpdateUartPort27;
 
 begin
-  UartArea34 := longint(@UartPortUpdateUartPort3);
-  UartArea35 := longint(@UartPortUpdateUartPort2);
-  UartArea36 := longint(@UartPortUpdateUartPort30);
-  ComArea2 := longint(@UartPortUpdateUartPort6);
-  UartArea37 := longint(@UartPortUpdateUartPort7);
-  FaxCArea34 := longint(@UartPortUpdateUartPort8);
-  UartArea38 := longint(@UartPortUpdateUartPort9);
-  CompArea3 := longint(@UartPortUpdateUartPort14);
-  UartArea39 := longint(@UartPortUpdateUartPort34);
-  FaxCArea35 := longint(@UartPortUpdateUartPort15);
-  CompArea4 := longint(@UartPortGetUartPort2);
-  UartArea40 := longint(@UartPortGetUartPort3);
-  UartArea41 := longint(@UartPortUpdateUartPort35);
-  ComArea4 := longint(@UpdateUartPort2);
-  UartArea42 := longint(@UpdateUartPort3);
-  UartArea43 := longint(@UpdateUartPort4);
-  UartArea44 := longint(@UpdateUartPort5);
-  CompArea5 := longint(@UartPortUpdateUartPort21);
-  UartArea45 := longint(@UartPortGetUartPort8);
-  UartArea46 := longint(@UartPortGetUartPort9);
-  UartArea47 := longint(@UartPortUpdateUartPort22);
-  UartArea48 := longint(@UartPortGetUartPort10);
-  ComArea5 := longint(@UartPortUpdateUartPort23);
-  UartArea49 := longint(@UartPortGetUartPort11);
-  UartArea50 := longint(@UartPortUpdateUartPort24);
-  ComArea6 := longint(@UartPortUpdateUartPort25);
-  ComArea7 := longint(@UartPortUpdateUartPort40);
-  UartArea51 := longint(@UpdateUartPort);
+  UartArea35 := longint(@UartPortUpdateUartPort3);
+  UartArea36 := longint(@UartPortUpdateUartPort2);
+  UartArea37 := longint(@UartPortUpdateUartPort30);
+  ComArea3 := longint(@UartPortUpdateUartPort6);
+  UartArea38 := longint(@UartPortUpdateUartPort7);
+  ExtPArea39 := longint(@UartPortUpdateUartPort8);
+  UartArea39 := longint(@UartPortUpdateUartPort9);
+  CompArea4 := longint(@UartPortUpdateUartPort14);
+  UartArea40 := longint(@UartPortUpdateUartPort34);
+  FaxCArea30 := longint(@UartPortUpdateUartPort15);
+  CompArea5 := longint(@UartPortGetUartPort2);
+  UartArea41 := longint(@UartPortGetUartPort3);
+  UartArea42 := longint(@UartPortUpdateUartPort35);
+  ComArea5 := longint(@UartPortUpdateUartPort36);
+  UartArea43 := longint(@UartPortUpdateUartPort37);
+  UartArea44 := longint(@UartPortUpdateUartPort38);
+  UartArea45 := longint(@UartPortUpdateUartPort39);
+  CompArea6 := longint(@UartPortUpdateUartPort21);
+  UartArea46 := longint(@UartPortGetUartPort8);
+  UartArea47 := longint(@UartPortGetUartPort9);
+  UartArea48 := longint(@UartPortUpdateUartPort22);
+  UartArea49 := longint(@UartPortGetUartPort10);
+  ComArea6 := longint(@UartPortUpdateUartPort23);
+  UartArea50 := longint(@UartPortGetUartPort11);
+  UartArea51 := longint(@UartPortUpdateUartPort24);
+  ComArea7 := longint(@UartPortUpdateUartPort25);
+  ComArea8 := longint(@UartPortUpdateUartPort40);
+  UartArea52 := longint(@UartPortUpdateUartPort31);
 end;
 
 
-procedure UpdateUartPort6;
+procedure UartPortUpdateUartPort41;
 
 begin
-  UartArea52 := longint(@UartPortUpdateUartPort15);
+  UartArea53 := longint(@UartPortUpdateUartPort15);
 end;
 
 end.

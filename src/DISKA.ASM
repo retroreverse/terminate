@@ -5,11 +5,11 @@ code    segment byte public
 code    ends
 data    segment word public
         extrn   CostLimit:byte
-        extrn   CostArea7:word
         extrn   CostArea8:word
         extrn   CostArea9:word
         extrn   CostArea10:word
         extrn   CostArea11:word
+        extrn   CostArea12:word
         extrn   DosStatus:word
 data    ends
 code    segment byte public
@@ -79,16 +79,16 @@ Branch11:
         je Branch9
 Branch10:
         les ax,dword ptr ss:[bx+0Ah]
-        mov word ptr CostArea7,ax
-        mov word ptr CostArea8,es
+        mov word ptr CostArea8,ax
+        mov word ptr CostArea9,es
         mov ax,word ptr ss:[bx+8]
-        mov word ptr CostArea9,ax
-        les ax,dword ptr ss:[bx+4]
         mov word ptr CostArea10,ax
-        mov word ptr CostArea11,es
+        les ax,dword ptr ss:[bx+4]
+        mov word ptr CostArea11,ax
+        mov word ptr CostArea12,es
         mov cx,0FFFFh
         mov ax,word ptr ss:[bx+0Eh]
-        mov bx,offset CostArea7
+        mov bx,offset CostArea8
         jmp short Branch12
 Branch9:
         mov ax,word ptr ss:[bx+0Eh]

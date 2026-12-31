@@ -112,11 +112,11 @@ type
   TStr2 = string[2];
   TStr4 = string[4];
   TByteArray2 = array[0..1] of byte;
-var DgroArea29: word;
-var DgroArea41: word;
-var FaxRArea9: string;
+var DgroArea72: word;
+var DgroArea84: word;
+var FaxRArea10: string;
 function GetSmalHel3(var Arg6; Arg7: word): boolean;
-procedure UpdateApMisc(Arg7: word);
+procedure ApMiscUpdateApMisc(Arg7: word);
 procedure UpdateSmalHel3(var Arg6; Arg7: word);
 function UpdateApmiApmo4(const Arg7: string): string;
 function UpdateApmiApmo2(Arg7: byte): char;
@@ -128,7 +128,7 @@ function CostCompGetCostComp8(Arg7: string): boolean;
 implementation
 function GetSmalHel3(var Arg6; Arg7: word): boolean;
 begin end;
-procedure UpdateApMisc(Arg7: word);
+procedure ApMiscUpdateApMisc(Arg7: word);
 begin end;
 procedure UpdateSmalHel3(var Arg6; Arg7: word);
 begin end;

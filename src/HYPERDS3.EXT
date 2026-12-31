@@ -3,5 +3,6 @@
 unit Imports;
 interface
 var HypeArea: byte;
+var HypeArea2: word;
 implementation
 end.

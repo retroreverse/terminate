@@ -511,7 +511,7 @@ begin
     StrUtilGetStrUtil50 := Arg3;
   end else begin
     delete(Arg3, Arg, 255);                                           { Remove characters from the string. }
-    StrUtilGetStrUtil50 := Arg3+#16;
+    StrUtilGetStrUtil50 := Arg3+DgroArea283;
   end;
 end;
 
@@ -855,7 +855,7 @@ begin
     end;
   end;
   if Temp16 xor (-1161942338)<>Arg then begin
-    StarArea9 := 1;
+    StarArea10 := 1;
   end;
   GetStrUtil14 := Arg2;
 end;
@@ -960,7 +960,7 @@ function RunStrUtil(Arg: word): word; assembler;
     mov ax,word ptr StrUArea2
     mov bx,word ptr StrUArea3
     mov cx,ax
-    mul word ptr DgroArea153
+    mul word ptr DgroArea284
     shl cx,1
     shl cx,1
     shl cx,1
@@ -1072,17 +1072,17 @@ var
 
 begin
   Temp12 := NumberField(Arg, 8);
-  if WinPArea17<>0 then begin
+  if WinPArea21<>0 then begin
     Num := 1;
-    for Num5 := 1 to WinPArea17 do begin
+    for Num5 := 1 to WinPArea21 do begin
       Num := 10*Num;
     end;
     if Num<=Arg then begin
       delete(Temp12, 1, 1);                                           { Remove characters from the string. }
-      insert(WinPArea15, Temp12, 8-WinPArea17);
+      insert(WinPArea19, Temp12, 8-WinPArea21);
     end else begin
       delete(Temp12, 1, 2);
-      insert('0'+WinPArea15, Temp12, 7-WinPArea17);
+      insert('0'+WinPArea19, Temp12, 7-WinPArea21);
       for Idx := 5 to 8 do begin
         if Temp13[Idx]=32 then begin
           Temp13[Idx] := 48;
@@ -1090,7 +1090,7 @@ begin
       end;
     end;
   end;
-  if WinPArea15Value=0 then begin
+  if WinPArea19Value=0 then begin
     Temp12 := Temp12+' ';
   end;
   StrUtilDeleteText4 := Temp12;

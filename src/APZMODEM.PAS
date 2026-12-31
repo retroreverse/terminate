@@ -7,7 +7,7 @@ procedure InitZmodem(var Arg7; Arg4: longint);
 procedure ApZmodemSetStatus(var Arg5; Arg6: longint; Arg4: word);
 procedure FreeApZmodem2(var Arg4);
 procedure SetFileMgmtOptions(Arg5: pointer; Arg7: byte; Arg6: byte; Arg4: byte);
-procedure UpdateApZmodem(Arg6: pointer; Arg4: byte);
+procedure ApZmodemUpdateApZmodem27(Arg6: pointer; Arg4: byte);
 procedure SetApZmodem2(Arg6: pointer; Arg4: shortint);
 procedure UpdateBlockCheck(Arg6: pointer; Arg4: byte);
 procedure SendBlockCheck(Arg4: pointer);
@@ -47,7 +47,7 @@ implementation
 procedure InitZmodem(var Arg7; Arg4: longint);
 
 begin
-  ApZmodemSetStatus(byte(Arg7), Arg4, ExtPArea21);
+  ApZmodemSetStatus(byte(Arg7), Arg4, ExtPArea24);
 end;
 
 
@@ -56,13 +56,15 @@ var
   Temp: longint;
 
 begin
-  UpdateApMisc(0);
-  ZmodArea2 := 0;
+  ApMiscUpdateApMisc(0);
+  ZmodArea4 := 0;
+  ZmodArea5 := 0;
+  ZmodArea := 1;
   ZmodArea3 := 0;
   ApAbsPclSetStatus(Temp, pointer(Arg6), Arg4);
   if PortStatus=0 then begin
     if not GetSmalHel3(pointer(Arg5), 115) then begin
-      CompArea5(Arg6, 8);
+      CompArea6(Arg6, 8);
       FreeApAbsPcl4(Temp);
     end else begin
       PLongint(pointer(Arg5))^ := Temp;
@@ -70,22 +72,22 @@ begin
         with PView2(FieldPtr2)^ do begin
           FieldData := byte(FlagIsSet(Arg4, 32768));                  { Test the selected bits. }
           with PView(FieldPtr)^ do begin
-            if (FieldValue<>0) and (DgroArea97View[FieldData]+30>FieldWord) then begin
-              UpdateApMisc(19936);
+            if (FieldValue<>0) and (ZmodemWindowsView[FieldData]+30>FieldWord) then begin
+              ApMiscUpdateApMisc(19936);
               FreeApAbsPcl4(Temp);
-            end else if not GetSmalHel3(FieldValue6, DgroArea96View[FieldData]) or not GetSmalHel3(FieldValue7,
-  DgroArea97View[FieldData]) then
+            end else if not GetSmalHel3(FieldValue6, DgroArea134View[FieldData]) or not GetSmalHel3(FieldValue7,
+  ZmodemWindowsView[FieldData]) then
     begin
-              UpdateSmalHel3(FieldValue6, DgroArea96View[FieldData]);
-              UpdateSmalHel3(FieldValue7, DgroArea97View[FieldData]);
+              UpdateSmalHel3(FieldValue6, DgroArea134View[FieldData]);
+              UpdateSmalHel3(FieldValue7, ZmodemWindowsView[FieldData]);
               FreeApAbsPcl4(Temp);
-              CompArea5(Arg6, 8);
+              CompArea6(Arg6, 8);
             end else begin
               FieldValue2 := 6;
               FieldValue3 := 1;
               FieldCount := 0;
               FieldCount5 := 0;
-              if DgroArea90<>0 then begin
+              if DgroArea129<>0 then begin
                 FieldValue4 := 4;
                 FieldValue8 := 1;
                 FieldValue9 := 1;
@@ -97,13 +99,13 @@ begin
               FieldCount2 := 0;
               FieldValue10 := 0;
               FieldData := 0;
-              FieldWord2 := DgroArea96View[FieldData];
+              FieldWord2 := DgroArea134View[FieldData];
               fillchar(FieldValue11, 32, 0);                          { Initialise the work area. }
               FieldValue12 := 5;
               FieldValue13 := 0;
               FieldValue5 := 0;
-              FieldWord3 := DgroArea95;
-              FieldWord4 := DgroArea94;
+              FieldWord3 := DgroArea133;
+              FieldWord4 := DgroArea132;
               FieldWord5 := 2184;
               FieldCount3 := longint(@ApZmodemAssignFile);
               FieldCount4 := longint(@ApZmodemWriteBlock);
@@ -111,8 +113,8 @@ begin
               FieldWord6 := 0;
               FieldValue15 := 0;
               FieldValue16 := 0;
-              FieldWord7 := DgroArea91;
-              FieldValue17 := DgroArea92;
+              FieldWord7 := FidoArea12;
+              FieldValue17 := DgroArea130;
               FieldValue18 := 0;
             end;
           end;
@@ -127,8 +129,8 @@ procedure FreeApZmodem2(var Arg4);
 
 begin
   with PView4(pointer(Arg4))^ do begin
-    UpdateSmalHel3(FieldValue19, DgroArea96View[FieldData2]);
-    UpdateSmalHel3(FieldValue20, DgroArea97View[FieldData2]);
+    UpdateSmalHel3(FieldValue19, DgroArea134View[FieldData2]);
+    UpdateSmalHel3(FieldValue20, ZmodemWindowsView[FieldData2]);
   end;
   FreeApAbsPcl4(PByte(pointer(Arg4))^);
   UpdateSmalHel3(pointer(Arg4), 115);
@@ -152,7 +154,7 @@ begin
 end;
 
 
-procedure UpdateApZmodem(Arg6: pointer; Arg4: byte);
+procedure ApZmodemUpdateApZmodem27(Arg6: pointer; Arg4: byte);
 
 begin
   PFields(Arg6)^.f := Arg4;
@@ -166,7 +168,7 @@ begin
     with PView6(FieldPtr3)^ do begin
       if FlagIsSet(FieldWord8, 32768) then begin                      { Test the selected bits. }
         FieldData3 := Arg4;
-        FieldWord9 := DgroArea96View[Arg4];
+        FieldWord9 := DgroArea134View[Arg4];
       end;
     end;
   end;
@@ -253,7 +255,7 @@ begin
     PutString(pointer(FieldCount10), #24#24#24#24#24#24#24#24#8#8#8#8#8#8#8#8#8#8);
     ApComUpdateApCom13(pointer(FieldCount10), 1);
   end;
-  UpdateApMisc(9902);
+  ApMiscUpdateApMisc(9902);
 end;
 
 
@@ -264,7 +266,7 @@ var
 begin
   with PView15(PPointer(Arg4)^)^ do begin
     ApZmodemSetStatus2(Arg4);
-    CompArea5(FieldCount11, 9902);
+    CompArea6(FieldCount11, 9902);
   end;
 end;
 
@@ -289,17 +291,17 @@ begin
   with PView17(Arg7)^ do begin
     with PView16(FieldPtr8)^ do begin
       repeat
-        if CompArea4(FieldCount12)<>0 then begin
-          CompArea3(FieldCount12, byte(Arg4));
+        if CompArea5(FieldCount12)<>0 then begin
+          CompArea4(FieldCount12, byte(Arg4));
         end else begin
-          UpdateApMisc(2922);
+          ApMiscUpdateApMisc(2922);
         end;
       until not (byte(Arg4) in [17, 19]) or (PortStatus<>0);
       byte(Arg4) := byte(Arg4) and 127;
       if byte(Arg4)=24 then begin
         inc(FieldValue28);
         if FieldValue28>=5 then begin
-          CompArea5(FieldCount12, 9902);
+          CompArea6(FieldCount12, 9902);
         end;
       end else begin
         FieldValue28 := 0;
@@ -322,7 +324,7 @@ begin
       while FieldData5[Num]<>0 do begin
         case FieldData5[Num] of
           221: begin
-            UartArea41(FieldCount13);
+            UartArea42(FieldCount13);
           end;
           222: begin
             NewTimer(Addr, 18);                                       { Start the timeout. }
@@ -330,7 +332,7 @@ begin
             until TimerExpired(Temp3);
           end;
         else
-          FaxCArea35(FieldCount13, FieldData5[Num]);
+          FaxCArea30(FieldCount13, FieldData5[Num]);
           if PortStatus<>0 then begin
             exit;
           end;
@@ -346,8 +348,8 @@ procedure PutCharHex(Arg6: pointer; Arg4: byte);
 
 begin
   with PView20(PPointer(Arg6)^)^ do begin
-    FaxCArea35(FieldCount14, ZmodArea6View[Arg4 shr 4]);
-    FaxCArea35(FieldCount14, ZmodArea6View[byte(Arg4 and 15)]);
+    FaxCArea30(FieldCount14, ZmodArea8View[Arg4 shr 4]);
+    FaxCArea30(FieldCount14, ZmodArea8View[byte(Arg4 and 15)]);
   end;
 end;
 
@@ -379,11 +381,11 @@ begin
       Num := FieldWord13;
       PutCharHex(Arg6, Temp4.f);
       PutCharHex(Arg6, Value3);
-      FaxCArea35(FieldCount16, 13);
+      FaxCArea30(FieldCount16, 13);
       Temp := 138;
-      FaxCArea35(FieldCount16, Temp);
+      FaxCArea30(FieldCount16, Temp);
       if (Arg4<>8) and (Arg4<>3) then begin
-        FaxCArea35(FieldCount16, 17);
+        FaxCArea30(FieldCount16, 17);
       end;
     end;
     FieldValue30 := Arg4;
@@ -400,7 +402,7 @@ begin
       FieldValue31 := 0;
       if FieldValue32<>0 then begin
       end else begin
-        CompArea3(FieldCount17, byte(Arg4));
+        CompArea4(FieldCount17, byte(Arg4));
         case byte(Arg4) of
           17, 19, 145, 147: begin
             FieldValue31 := 1;
@@ -409,7 +411,7 @@ begin
           24: begin
             inc(FieldValue33);
             if FieldValue33>5 then begin
-              CompArea5(FieldCount17, 9902);
+              CompArea6(FieldCount17, 9902);
               exit;
             end;
           end;
@@ -418,28 +420,28 @@ begin
           exit;
         end;
       end;
-      if CompArea4(FieldCount17)<>0 then begin
+      if CompArea5(FieldCount17)<>0 then begin
         FieldValue32 := 0;
-        CompArea3(FieldCount17, byte(Arg4));
+        CompArea4(FieldCount17, byte(Arg4));
         if byte(Arg4)=24 then begin
           inc(FieldValue33);
           if FieldValue33=5 then begin
-            CompArea5(FieldCount17, 9902);
+            CompArea6(FieldCount17, 9902);
           end;
         end else begin
           FieldValue33 := 0;
           case byte(Arg4) of
             104: begin
-              UpdateApMisc(9925);
+              ApMiscUpdateApMisc(9925);
             end;
             105: begin
-              UpdateApMisc(9928);
+              ApMiscUpdateApMisc(9928);
             end;
             106: begin
-              UpdateApMisc(9927);
+              ApMiscUpdateApMisc(9927);
             end;
             107: begin
-              UpdateApMisc(9926);
+              ApMiscUpdateApMisc(9926);
             end;
             108: begin
               byte(Arg4) := 127;
@@ -470,17 +472,17 @@ procedure RunApZmodem3(Arg7: pointer; var Arg4);
     with PView26(Arg7)^ do begin
       with PView25(FieldPtr12)^ do begin
         ApZmodemFindText := 0;
-        CompArea3(FieldCount18, Letter);
+        CompArea4(FieldCount18, Letter);
         if Letter=#24 then begin
           inc(FieldValue34);
           if FieldValue34>=5 then begin
-            CompArea5(FieldCount18, 9902);
+            CompArea6(FieldCount18, 9902);
             exit;
           end;
         end else begin
           FieldValue34 := 0;
         end;
-        Value4 := pos(Letter, ZmodArea6);                             { Locate the text in the string. }
+        Value4 := pos(Letter, ZmodArea8);                             { Locate the text in the string. }
       end;
     end;
     if Value4<>0 then begin
@@ -501,7 +503,7 @@ begin
       end else begin
         FieldValue36 := ApZmodemFindText shl 4;
       end;
-      if CompArea4(FieldCount19)<>0 then begin
+      if CompArea5(FieldCount19)<>0 then begin
         FieldValue35 := 0;
         FieldValue36 := FieldValue36+ApZmodemFindText;
         byte(Arg4) := FieldValue36;
@@ -521,7 +523,7 @@ begin
   with PView30(Arg4)^ do begin
     with PView29(FieldPtr14)^ do begin
       ApZmodemCheckStatus := false;
-      if CompArea4(FieldCount20)<>0 then begin
+      if CompArea5(FieldCount20)<>0 then begin
         RunApZmodem3(Arg4, Num);
         if (FieldValue37=0) and (PortStatus<>9902) then begin
           if FieldData7=0 then begin
@@ -540,7 +542,7 @@ begin
             end;
             6: begin
               if not VerifyBlockCheck(Arg4) then begin
-                CompArea5(FieldCount20, 19915);
+                CompArea6(FieldCount20, 19915);
                 inc(FieldWord14);
                 FieldValue40 := 0;
               end else begin
@@ -564,7 +566,7 @@ begin
   with PView32(Arg6)^ do begin
     with PView31(FieldPtr15)^ do begin
       ApZmodemCheckStatus2 := false;
-      if CompArea4(FieldCount22)<>0 then begin
+      if CompArea5(FieldCount22)<>0 then begin
         ApZmodemSetStatus8(Arg6, Num);
         if (FieldValue41<>0) or (FieldValue42<>0) then begin
           exit;
@@ -589,7 +591,7 @@ begin
             6: begin
               if FieldValue43=0 then begin
                 if not VerifyBlockCheck(Arg6) then begin
-                  CompArea5(FieldCount22, 19915);
+                  CompArea6(FieldCount22, 19915);
                   inc(FieldWord15);
                   FieldValue45 := 0;
                 end else begin
@@ -599,7 +601,7 @@ begin
             end;
             8: begin
               if not VerifyBlockCheck(Arg6) then begin
-                CompArea5(FieldCount22, 19915);
+                CompArea6(FieldCount22, 19915);
                 inc(FieldWord15);
                 FieldValue45 := 0;
               end else begin
@@ -622,8 +624,8 @@ var
 begin
   with PView34(Arg4)^ do begin
     with PView33(FieldPtr16)^ do begin
-      UpdateApMisc(9938);
-      while CompArea4(FieldCount24)<>0 do begin
+      ApMiscUpdateApMisc(9938);
+      while CompArea5(FieldCount24)<>0 do begin
         case FieldValue46 of
           0, 1, 2: begin
             ApZmodemSetStatus7(Arg4, Value);
@@ -632,7 +634,7 @@ begin
             end;
           end;
         end;
-        UpdateApMisc(9938);
+        ApMiscUpdateApMisc(9938);
         case FieldValue46 of
           0: begin
             if Value=42 then begin
@@ -700,7 +702,7 @@ begin
           end;
         end;
         if FieldValue46=6 then begin
-          UpdateApMisc(9937);
+          ApMiscUpdateApMisc(9937);
           case FieldValue52 of
             9, 3, 10, 11: begin
               FieldCount25 := FieldCount26;
@@ -726,7 +728,7 @@ begin
   with PView36(Arg8)^ do begin
     with PView35(FieldPtr17)^ do begin
       ApZmodemSetStatus9 := false;
-      while CompArea4(FieldCount27)<>0 do begin
+      while CompArea5(FieldCount27)<>0 do begin
         if (FieldWord19=0) and (FieldValue54=0) then begin
           if FieldValue55<>0 then begin
             FieldCount28 := -1;
@@ -748,7 +750,7 @@ begin
               0: begin
                 inc(FieldWord19);
                 if FieldWord19>FieldWord16 then begin
-                  CompArea5(FieldCount27, 19907);
+                  CompArea6(FieldCount27, 19907);
                   inc(FieldWord17);
                   inc(FieldWord18);
                   ApZmodemSetStatus9 := true;
@@ -767,7 +769,7 @@ begin
             else
               inc(FieldWord19);
               if FieldWord19>FieldWord16 then begin
-                CompArea5(FieldCount27, 19907);
+                CompArea6(FieldCount27, 19907);
                 inc(FieldWord17);
                 inc(FieldWord18);
                 ApZmodemSetStatus9 := true;
@@ -782,9 +784,9 @@ begin
               if not VerifyBlockCheck(Arg8) then begin
                 inc(FieldWord18);
                 inc(FieldWord17);
-                CompArea5(FieldCount27, 19915);
+                CompArea6(FieldCount27, 19915);
               end else begin
-                UpdateApMisc(FieldWord20);
+                ApMiscUpdateApMisc(FieldWord20);
               end;
               ApZmodemSetStatus9 := true;
               exit;
@@ -874,7 +876,7 @@ begin
     end;
     dec(Idx);
     Value5 := Value6;
-    if (Value5=0) or (ZmodArea2>0) then begin
+    if (Value5=0) or (ZmodArea4>0) then begin
       exit;
     end;
     Idx := 1;
@@ -886,7 +888,7 @@ begin
     end;
     dec(Idx);
     Value5 := Value6;
-    if (Value5=0) or (ZmodArea2>0) then begin
+    if (Value5=0) or (ZmodArea4>0) then begin
       exit;
     end;
     Idx := 1;
@@ -899,9 +901,9 @@ begin
     dec(Idx);
     Value5 := Value6;
     if Value5<>0 then begin
-      val(Temp5, ZmodArea2, Num3);                                    { Read the number and return the error position. }
+      val(Temp5, ZmodArea4, Num3);                                    { Read the number and return the error position. }
       if Num3<>0 then begin
-        ZmodArea2 := 0;
+        ZmodArea4 := 0;
       end;
     end else begin
       exit;
@@ -917,9 +919,9 @@ begin
   dec(Idx);
   Value5 := Value6;
   if Value5<>0 then begin
-    val(Temp5, ZmodArea3, Num3);                                      { Read the number and return the error position. }
+    val(Temp5, ZmodArea5, Num3);                                      { Read the number and return the error position. }
     if Num3<>0 then begin
-      ZmodArea3 := 0;
+      ZmodArea5 := 0;
     end;
   end;
 end;
@@ -941,20 +943,20 @@ var
 begin
   with PView40(Arg4)^ do begin
     with PView39(FieldPtr21)^ do begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
       Flag := FieldValue61 and 128=128;
       Value7 := FieldValue61 and 7;
       if FieldValue62<>0 then begin
         FieldValue63 := FieldValue63 or 3;
       end;
-      FieldCh := FaxArea8;
-      FaxArea8 := ApMiscGetApMisc3;
+      FieldCh := FaxArea12;
+      FaxArea12 := ApMiscGetApMisc3;
       assign(FieldData12, FieldText2);                                { Associate the file with its DOS name. }
       reset(FieldData12, 1);
-      FaxArea8 := FieldCh;
+      FaxArea12 := FieldCh;
       Num := ioresult;
       if (Num<>0) and (Num<>2) then begin
-        CompArea5(FieldCount32, Num+0);
+        CompArea6(FieldCount32, Num+0);
       end else begin
         Value2 := Num=0;
         if Value2 then begin
@@ -972,7 +974,7 @@ begin
         end else begin
           FieldCount34 := 0;
           if Flag and not Value2 then begin
-            UpdateApMisc(9932);
+            ApMiscUpdateApMisc(9932);
             goto Branch;
           end;
           Total3 := 0;
@@ -980,7 +982,7 @@ begin
           case Value7 of
             1: begin
               if Value2 and ((FieldCount35<=Total2) and (FieldCount33<=Num4)) then begin
-                UpdateApMisc(9933);
+                ApMiscUpdateApMisc(9933);
                 goto Branch;
               end;
             end;
@@ -993,19 +995,19 @@ begin
             end;
             6: begin
               if Value2 and ((FieldCount35=Total2) and (FieldCount33=Num4)) then begin
-                UpdateApMisc(9933);
+                ApMiscUpdateApMisc(9933);
                 goto Branch;
               end;
             end;
             7: begin
               if Value2 then begin
-                UpdateApMisc(9933);
+                ApMiscUpdateApMisc(9933);
                 goto Branch;
               end;
             end;
             2, 5: begin
               if Value2 and (FieldCount35<=Total2) then begin
-                UpdateApMisc(9933);
+                ApMiscUpdateApMisc(9933);
                 goto Branch;
               end;
             end;
@@ -1020,7 +1022,7 @@ begin
         end;
         Num := ioresult;
         if Num<>0 then begin
-          CompArea5(FieldCount32, Num+0);
+          CompArea6(FieldCount32, Num+0);
         end else begin
           FieldCount36 := Total4;
           FieldCount37 := Total4;
@@ -1054,9 +1056,9 @@ begin
       blockwrite(FieldData13, PByte(FieldPtr22)^, Num, Temp);         { Write the buffered data. }
       Num2 := ioresult;
       if (Num2<>0) or (Num<>Temp) then begin
-        CompArea5(FieldCount42, Num2+0);
+        CompArea6(FieldCount42, Num2+0);
       end;
-      if DgroArea89=0 then begin
+      if DgroArea128=0 then begin
         Addr := ApAbsPclPackDate(FieldCount43);
         SetFTime(FieldValue65, longint(Addr));
       end;
@@ -1081,7 +1083,7 @@ begin
       if Value2<>0 then begin
         FieldWord23 := PortStatus;
         ApZmodemSetStatus2(Arg4);
-        UpdateApMisc(FieldWord23);
+        ApMiscUpdateApMisc(FieldWord23);
       end else begin
         inc(FieldCount44, FieldWord22);
         dec(FieldCount45, FieldWord22);
@@ -1110,7 +1112,7 @@ begin
     FieldValue70 := 0;
     FieldWord25 := 0;
   end;
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
 end;
 
 
@@ -1124,9 +1126,9 @@ var
 begin
   with PView47(Arg4)^ do begin
     with PView46(FieldPtr28)^ do begin
-      UpdateApMisc(FieldWord32);
+      ApMiscUpdateApMisc(FieldWord32);
       if (FieldWord32<>9902) and GetApZmodem(Arg4) then begin
-        UpdateApMisc(9902);
+        ApMiscUpdateApMisc(9902);
         FieldValue75 := 33;
       end;
       { Test for timeout. }
@@ -1136,26 +1138,26 @@ begin
         FieldValue71 := 0;
       end;
       if FieldValue75 in [19, 26, 29] then begin
-        if CompArea4View4(FieldPtr27)<>0 then begin
+        if CompArea5View4(FieldPtr27)<>0 then begin
           ApZmodemSetStatus3(Arg4);
           if PortStatus=9902 then begin
             FieldValue75 := 33;
           end;
         end else if TimerExpired(FieldData22) then begin
-          UpdateApMisc(2923);
+          ApMiscUpdateApMisc(2923);
         end else begin
-          UpdateApMisc(9938);
+          ApMiscUpdateApMisc(9938);
         end;
       end;
       case FieldValue75 of
         17: begin
-          if ZmodArea7 then begin
+          if ZmodArea9 then begin
             writeln(StdOutput, 'Request file');                       { Finish the output line. }
           end;
           FieldValue76 := 0;
           FieldCount53 := 0;
           FieldValue77 := 39;
-          NewTimer(FieldValue78, word(DgroArea104));
+          NewTimer(FieldValue78, word(DgroArea143));
           FieldValue75 := 18;
         end;
         18: begin
@@ -1167,8 +1169,8 @@ begin
           end;
         end;
         22: begin
-          if CompArea4View4(FieldPtr27)<>0 then begin
-            CompArea3View3(FieldPtr27, Total);
+          if CompArea5View4(FieldPtr27)<>0 then begin
+            CompArea4View3(FieldPtr27, Total);
             inc(FieldWord33);
             if FieldWord33=2 then begin
               FieldValue75 := 23;
@@ -1184,7 +1186,7 @@ begin
           end;
         end;
         23: begin
-          if CompArea4View4(FieldPtr27)<>0 then begin
+          if CompArea5View4(FieldPtr27)<>0 then begin
             if ApZmodemSetStatus9(Arg4, PByte(FieldPtr29)^, Temp12.f, Temp) then begin
               if PortStatus=9915 then begin
                 FieldValue75 := 17;
@@ -1216,7 +1218,7 @@ begin
         19: begin
           case PortStatus of
             9937: begin
-              if ZmodArea7 then begin
+              if ZmodArea9 then begin
                 writeln(StdOutput, 'Wait file ');
               end;
               case FieldValue83 of
@@ -1271,14 +1273,14 @@ begin
               if FieldWord28<FieldWord30 then begin
                 FieldValue75 := 17;
               end else begin
-                CompArea5View5(FieldPtr27, 19934);
+                CompArea6View5(FieldPtr27, 19934);
                 FieldValue75 := 35;
               end;
             end;
           end;
         end;
         20: begin
-          if CompArea4View4(FieldPtr27)<>0 then begin
+          if CompArea5View4(FieldPtr27)<>0 then begin
             if ApZmodemSetStatus9(Arg4, PByte(FieldPtr29)^, Temp12.f, Temp) then begin
               if PortStatus=9915 then begin
                 FieldValue75 := 17;
@@ -1299,7 +1301,7 @@ begin
           end;
         end;
         25: begin
-          if ZmodArea7 then begin
+          if ZmodArea9 then begin
             writeln(StdOutput, 'Start file');
           end;
           ApZmodemUpdateApZmodem28(Arg4);
@@ -1308,7 +1310,7 @@ begin
             FieldValue79 := 5;
             FieldData17(Arg4, 3);
             FieldValue75 := 17;
-            UpdateApMisc(9933);
+            ApMiscUpdateApMisc(9933);
             FieldValue71 := 1;
             goto Branch2;
           end;
@@ -1326,7 +1328,7 @@ begin
           else
             FieldWord32 := PortStatus;
             ApZmodemSetStatus2(Arg4);
-            UpdateApMisc(FieldWord32);
+            ApMiscUpdateApMisc(FieldWord32);
             FieldValue75 := 33;
             goto Branch2;
           end;
@@ -1335,7 +1337,7 @@ begin
           FieldValue92 := 1;
         end;
         24: begin
-          if ZmodArea7 then begin
+          if ZmodArea9 then begin
             writeln(StdOutput, 'Synchronize');                        { Finish the output line. }
           end;
           FlushInBuffer(longint(FieldPtr27));
@@ -1359,9 +1361,9 @@ begin
                   if FieldCount48<>FieldCount54 then begin
                     inc(FieldWord28);
                     inc(FieldWord29);
-                    if FieldWord28>ZmodArea5 then begin
+                    if FieldWord28>ZmodArea7 then begin
                       ApZmodemSetStatus2(Arg4);
-                      CompArea5View5(FieldPtr27, 9920);
+                      CompArea6View5(FieldPtr27, 9920);
                       FieldValue75 := 33;
                       goto Branch2;
                     end;
@@ -1379,9 +1381,9 @@ begin
                   FieldCount52 := ElapsedTime(FieldData20);
                   inc(FieldWord29);
                   inc(FieldWord28);
-                  if FieldWord28>ZmodArea5 then begin
+                  if FieldWord28>ZmodArea7 then begin
                     ApZmodemSetStatus2(Arg4);
-                    CompArea5View5(FieldPtr27, 9920);
+                    CompArea6View5(FieldPtr27, 9920);
                     FieldValue75 := 33;
                   end else begin
                     FieldValue75 := 24;
@@ -1393,15 +1395,15 @@ begin
                 11: begin
                   PFields6(FieldPtr28)^.f := 1;
                   FieldCount52 := ElapsedTime(FieldData20);
-                  UpdateApMisc(9908);
+                  ApMiscUpdateApMisc(9908);
                   FieldValue75 := 30;
                 end;
               else
                 inc(FieldWord29);
                 inc(FieldWord28);
-                if FieldWord28>ZmodArea5 then begin
+                if FieldWord28>ZmodArea7 then begin
                   ApZmodemSetStatus2(Arg4);
-                  CompArea5View5(FieldPtr27, 9920);
+                  CompArea6View5(FieldPtr27, 9920);
                   FieldValue75 := 33;
                   goto Branch2;
                 end;
@@ -1412,13 +1414,13 @@ begin
             9938: begin
             end;
             9915, 2923: begin
-              if ZmodArea7 then begin
+              if ZmodArea9 then begin
                 writeln(StdOutput, 'Request file');                   { Finish the output line. }
               end;
               inc(FieldWord28);
               inc(FieldWord29);
               if FieldWord28>FieldWord30 then begin
-                CompArea5View5(FieldPtr27, 9934);
+                CompArea6View5(FieldPtr27, 9934);
                 FieldValue75 := 33;
               end else begin
                 FieldValue75 := 24;
@@ -1427,21 +1429,21 @@ begin
           end;
         end;
         27: begin
-          if CompArea4View4(FieldPtr27)<>0 then begin
+          if CompArea5View4(FieldPtr27)<>0 then begin
             NewTimer(FieldValue78, FieldWord27);                      { Start the timeout. }
-            if ZmodArea<>0 then begin
-              if ZmodArea7 then begin
+            if ZmodArea2<>0 then begin
+              if ZmodArea9 then begin
                 writeln(StdOutput, 'Skip file');
               end;
               FieldValue79 := 5;
               FieldData17(Arg4, 3);
               FieldValue75 := 17;
               FieldData21(Arg4);
-              ZmodArea := 0;
+              ZmodArea2 := 0;
               FlushInBuffer(longint(FieldPtr27));
               goto Branch2;
             end else if ApZmodemSetStatus9(Arg4, PByte(FieldPtr29)^, Temp12.f, Temp) then begin
-              if ZmodArea7 then begin
+              if ZmodArea9 then begin
                 writeln(StdOutput, 'Received block');                 { Finish the output line. }
               end;
               FieldWord32 := PortStatus;
@@ -1486,16 +1488,16 @@ begin
                   end;
                 end;
               else
-                if FieldWord28<ZmodArea5 then begin
+                if FieldWord28<ZmodArea7 then begin
                   ApZmodemStartTimer(Arg4);
                   FieldValue75 := 24;
                 end else begin
-                  CompArea5View5(FieldPtr27, 9929);
+                  CompArea6View5(FieldPtr27, 9929);
                   FieldValue75 := 33;
                 end;
               end;
               if PortStatus<>0 then begin
-                UpdateApMisc(FieldWord32);
+                ApMiscUpdateApMisc(FieldWord32);
               end;
               FieldValue71 := 1;
               FieldWord34 := 0;
@@ -1505,7 +1507,7 @@ begin
             end;
           end else if TimerExpired(FieldData22) then begin
             inc(FieldWord28);
-            if FieldWord28<ZmodArea5 then begin
+            if FieldWord28<ZmodArea7 then begin
               ApZmodemStartTimer(Arg4);
               inc(FieldWord29);
               inc(FieldWord28);
@@ -1521,11 +1523,11 @@ begin
               if FieldValue83 in [11] then begin
                 PFields6(FieldPtr28)^.f := 1;
                 FieldCount52 := ElapsedTime(FieldData20);
-                UpdateApMisc(9908);
+                ApMiscUpdateApMisc(9908);
                 ApAbsPclSetStatus5(Arg4, false, false);
                 FieldWord32 := PortStatus;
                 FieldData21(Arg4);
-                UpdateApMisc(FieldWord32);
+                ApMiscUpdateApMisc(FieldWord32);
                 if PortStatus=9908 then begin
                   FieldData17(Arg4, 1);
                 end else begin
@@ -1535,9 +1537,9 @@ begin
               end else begin
                 inc(FieldWord29);
                 inc(FieldWord28);
-                if FieldWord28>ZmodArea5 then begin
+                if FieldWord28>ZmodArea7 then begin
                   ApZmodemSetStatus2(Arg4);
-                  CompArea5View5(FieldPtr27, 9920);
+                  CompArea6View5(FieldPtr27, 9920);
                   FieldValue75 := 33;
                   goto Branch2;
                 end;
@@ -1551,7 +1553,7 @@ begin
               inc(FieldWord28);
               inc(FieldWord29);
               if FieldWord28>FieldWord30 then begin
-                CompArea5View5(FieldPtr27, 9934);
+                CompArea6View5(FieldPtr27, 9934);
                 FieldValue75 := 33;
               end else begin
                 FieldValue75 := 24;
@@ -1561,11 +1563,11 @@ begin
         end;
         30: begin
           if FieldCount48=FieldCount54 then begin
-            if ZmodArea7 then begin
+            if ZmodArea9 then begin
               writeln(StdOutput, 'End of file');                      { Finish the output line. }
             end;
             FieldData21(Arg4);
-            UpdateApMisc(FieldWord32);
+            ApMiscUpdateApMisc(FieldWord32);
             if PortStatus=9908 then begin
               FieldData17(Arg4, 1);
             end else begin
@@ -1578,14 +1580,16 @@ begin
         end;
         31: begin
           FieldCount53 := FieldCount48;
-          ProcessApZmodem(Arg4, 8);
+          if FidoArea11<>0 then begin
+            ProcessApZmodem(Arg4, 8);
+          end;
           FieldValue75 := 32;
           NewTimer(FieldValue78, FieldWord35);                        { Start the timeout. }
           FieldValue93 := 0;
         end;
         32: begin
-          if CompArea4View4(FieldPtr27)<>0 then begin
-            CompArea3View3(FieldPtr27, Total);
+          if CompArea5View4(FieldPtr27)<>0 then begin
+            CompArea4View3(FieldPtr27, Total);
             if Total=79 then begin
               inc(FieldValue93);
               if FieldValue93=2 then begin
@@ -1602,13 +1606,13 @@ begin
           end;
         end;
         33: begin
-          if ZmodArea7 then begin
+          if ZmodArea9 then begin
             writeln(StdOutput, 'Receive error');                      { Finish the output line. }
           end;
           if FieldValue74<>0 then begin
             FieldWord32 := PortStatus;
             FieldData21(Arg4);
-            UpdateApMisc(FieldWord32);
+            ApMiscUpdateApMisc(FieldWord32);
             FieldData17(Arg4, 2);
           end;
           FieldValue75 := 35;
@@ -1645,7 +1649,7 @@ Branch2:
       end;
     end;
     if (PortStatus=9937) or (PortStatus=9938) then begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
     end;
     if FieldValue80=6 then begin
       FieldValue80 := 0;
@@ -1685,7 +1689,7 @@ begin
   with PView50(Arg6)^ do begin
     with PView49(FieldPtr30)^ do begin
       if (FieldValue95<>0) and (Arg4 and 96=0) then begin
-        FaxCArea35(FieldCount55, 24);
+        FaxCArea30(FieldCount55, 24);
         FieldValue96 := Arg4 xor 64;
       end else if Arg4 and 17=0 then begin
         FieldValue96 := Arg4;
@@ -1694,19 +1698,19 @@ begin
         Num := FieldValue96 and 127;
         case Arg4 of
           17, 19, 16, 145, 147, 144, 24: begin
-            FaxCArea35(FieldCount55, 24);
+            FaxCArea30(FieldCount55, 24);
             FieldValue96 := Arg4 xor 64;
           end;
         else
           if (Value=13) and (Num=64) then begin
-            FaxCArea35(FieldCount55, 24);
+            FaxCArea30(FieldCount55, 24);
             FieldValue96 := Arg4 xor 64;
           end else begin
             FieldValue96 := Arg4;
           end;
         end;
       end;
-      FaxCArea35(FieldCount55, FieldValue96);
+      FaxCArea30(FieldCount55, FieldValue96);
     end;
   end;
 end;
@@ -1720,8 +1724,8 @@ begin
   with PView52(Arg6)^ do begin
     with PView51(FieldPtr31)^ do begin
       FieldValue97 := FieldValue98;
-      FaxCArea35(FieldCount56, 42);
-      FaxCArea35(FieldCount56, 24);
+      FaxCArea30(FieldCount56, 42);
+      FaxCArea30(FieldCount56, 24);
       if FieldValue97<>0 then begin
         ApZmodemUpdateApZmodem29(Arg6, 67);
         FieldCount57 := -1;
@@ -1828,11 +1832,11 @@ begin
         ApComUpdateApCom12(pointer(FieldCount60), PByte(FieldPtr35)^, FieldWord37, Num);
       end;
       UpdateBlockCheck(Arg4, FieldValue105);
-      FaxCArea35(FieldCount60, 24);
-      FaxCArea35(FieldCount60, FieldValue105);
+      FaxCArea30(FieldCount60, 24);
+      FaxCArea30(FieldCount60, FieldValue105);
       SendBlockCheck(Arg4);
       if FieldValue105=107 then begin
-        FaxCArea35(FieldCount60, 17);
+        FaxCArea30(FieldCount60, 17);
       end;
       inc(FieldCount61, FieldWord38);
       inc(FieldCount62, FieldWord38);
@@ -1901,9 +1905,9 @@ begin
         move(Temp20.f, PItems2(FieldPtr39)^[Value9+1], Value10);
         Value9 := Value9+Value10;
       end;
-      if ZmodArea3>0 then begin
-        str(ZmodArea2, Temp17);                                       { Convert the number to text. }
-        str(ZmodArea3, Temp18);
+      if ZmodArea5>0 then begin
+        str(ZmodArea4, Temp17);                                       { Convert the number to text. }
+        str(ZmodArea5, Temp18);
         Temp17 := ' 0 0 '+Temp17+' '+Temp18;
       end else begin
         Temp17 := ' 0 0';
@@ -1938,7 +1942,7 @@ begin
     FieldValue117 := 0;
     FieldWord44 := 0;
   end;
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
 end;
 
 
@@ -1951,9 +1955,9 @@ var
 begin
   with PView66(Arg4)^ do begin
     with PView65(FieldPtr43)^ do begin
-      UpdateApMisc(FieldWord52);
+      ApMiscUpdateApMisc(FieldWord52);
       if (PortStatus<>9902) and GetApZmodem(Arg4) then begin
-        UpdateApMisc(9902);
+        ApMiscUpdateApMisc(9902);
         FieldValue121 := 14;
       end;
       { Test for timeout. }
@@ -1963,7 +1967,7 @@ begin
         end;
         ApAbsPclSetStatus5(Arg4, false, false);
         if FieldValue121=10 then begin
-          Num4 := ZmodArea4;
+          Num4 := ZmodArea6;
         end else begin
           Num4 := FieldWord45;
         end;
@@ -1972,22 +1976,22 @@ begin
       end;
       case FieldValue121 of
         1, 4, 11, 13, 7, 8: begin
-          if CompArea4View4(FieldPtr42)<>0 then begin
+          if CompArea5View4(FieldPtr42)<>0 then begin
             ApZmodemSetStatus3(Arg4);
             if PortStatus=9902 then begin
               FieldValue121 := 14;
             end;
           end else if TimerExpired(FieldData33) then begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
           end else begin
-            UpdateApMisc(9938);
+            ApMiscUpdateApMisc(9938);
           end;
         end;
       end;
       case FieldValue121 of
         0: begin
           FieldValue123 := 0;
-          move(ZmodemReceive, FieldValue124, 4);                      { Copy the data to the destination. }
+          move(ZmodemReceive, FieldValue124, 4);                        { Copy the data to the destination. }
           ApZmodemStartTimer(Arg4);
           fillchar(FieldValue124, 32, 0);
           FieldCount73 := 0;
@@ -2024,7 +2028,7 @@ begin
               inc(FieldWord46);
               inc(FieldWord48);
               if FieldWord46>FieldWord49 then begin
-                CompArea5View5(FieldPtr42, 9934);
+                CompArea6View5(FieldPtr42, 9934);
                 FieldValue121 := 14;
               end else begin
                 ProcessApZmodem(Arg4, 0);
@@ -2087,18 +2091,18 @@ begin
                   end;
                 end;
                 5: begin
-                  if ZmodArea7 then begin
+                  if ZmodArea9 then begin
                     writeln(StdOutput, 'Skip file');                  { Finish the output line. }
                   end;
-                  UpdateApMisc(9930);
+                  ApMiscUpdateApMisc(9930);
                   ApAbsPclSetStatus5(Arg4, false, false);
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   ApAbsPclCloseFile(Arg4);
                   FieldData30(Arg4, 7);
                   FieldValue121 := 2;
                 end;
                 9: begin
-                  if ZmodArea7 then begin
+                  if ZmodArea9 then begin
                     writeln(StdOutput, 'Position');                   { Finish the output line. }
                   end;
                   FieldCount70 := FieldCount74;
@@ -2115,7 +2119,7 @@ begin
               inc(FieldWord46);
               inc(FieldWord48);
               if FieldWord46>FieldWord49 then begin
-                CompArea5View5(FieldPtr42, 2923);
+                CompArea6View5(FieldPtr42, 2923);
                 FieldValue121 := 14;
               end else begin
                 ProcessApZmodem2(Arg4, 4);
@@ -2126,7 +2130,7 @@ begin
           end;
         end;
         5: begin
-          if ZmodArea7 then begin
+          if ZmodArea9 then begin
             writeln(StdOutput, 'Start transmit');
           end;
           FieldWord54 := 0;
@@ -2140,8 +2144,8 @@ begin
             inc(FieldWord55);
             if FieldWord55>4 then begin
               FieldValue134 := 0;
-              if DgroArea96View[FieldData34]>FieldWord50 then begin
-                FieldWord50 := DgroArea96View[FieldData34];
+              if DgroArea134View[FieldData34]>FieldWord50 then begin
+                FieldWord50 := DgroArea134View[FieldData34];
               end;
             end;
           end;
@@ -2150,7 +2154,7 @@ begin
           if PortStatus<>0 then begin
             FieldWord52 := PortStatus;
             ApZmodemSetStatus2(Arg4);
-            UpdateApMisc(FieldWord52);
+            ApMiscUpdateApMisc(FieldWord52);
             FieldValue121 := 14;
             goto Branch3;
           end;
@@ -2173,7 +2177,7 @@ begin
           case PortStatus of
             9938: begin
               if (EngArea3<>0) or (FieldWord57+30<OutBuffFree(longint(FieldPtr42))) then begin
-                if ZmodArea7 then begin
+                if ZmodArea9 then begin
                   writeln(StdOutput, 'Transmit block');
                 end;
                 SetApZmodem3(Arg4);
@@ -2192,11 +2196,11 @@ begin
             9937: begin
               case FieldValue127 of
                 16, 7: begin
-                  CompArea5View5(FieldPtr42, 9902);
+                  CompArea6View5(FieldPtr42, 9902);
                   FieldValue121 := 14;
                 end;
                 9: begin
-                  if ZmodArea7 then begin
+                  if ZmodArea9 then begin
                     writeln(StdOutput, 'Position');                   { Finish the output line. }
                   end;
                   inc(FieldWord48);
@@ -2214,10 +2218,14 @@ begin
                 3: begin
                 end;
                 5, 1: begin
+                  if ZmodArea9 then begin
+                    writeln(StdOutput, 'Skip file');                  { Finish the output line. }
+                  end;
+                  FieldValue121 := 11;
                 end;
               else
-                if ZmodArea7 then begin
-                  writeln(StdOutput, 'ZNak');                         { Finish the output line. }
+                if ZmodArea9 then begin
+                  writeln(StdOutput, 'ZNak');
                 end;
                 ProcessApZmodem2(Arg4, 6);
               end;
@@ -2226,8 +2234,8 @@ begin
               ProcessApZmodem2(Arg4, 6);
             end;
             2923: begin
-              if TimerExpired(FieldData33) then begin
-                CompArea5View5(FieldPtr42, 2921);
+              if TimerExpired(FieldData33) then begin                 { Test for timeout. }
+                CompArea6View5(FieldPtr42, 2921);
                 FieldValue121 := 14;
               end;
             end;
@@ -2238,7 +2246,7 @@ begin
             9937: begin
               case FieldValue127 of
                 16, 7: begin
-                  CompArea5View5(FieldPtr42, 9902);
+                  CompArea6View5(FieldPtr42, 9902);
                   FieldValue121 := 14;
                 end;
                 3: begin
@@ -2263,7 +2271,7 @@ begin
             end;
             9915, 2923: begin
               inc(FieldWord48);
-              if FieldWord46>ZmodArea5 then begin
+              if FieldWord46>ZmodArea7 then begin
                 FieldValue121 := 14;
               end else begin
                 FieldValue121 := 5;
@@ -2276,7 +2284,7 @@ begin
           ProcessApZmodem2(Arg4, 11);
           NewTimer(FieldValue125, FieldWord51);                       { Start the timeout. }
           FieldValue121 := 10;
-          NewTimer(FieldValue119, ZmodArea4);
+          NewTimer(FieldValue119, ZmodArea6);
         end;
         10: begin
           if OutBuffUsed(longint(FieldPtr42))=0 then begin
@@ -2284,7 +2292,7 @@ begin
             FieldValue126 := 0;
             NewTimer(FieldValue125, FieldWord58);
           end else if TimerExpired(FieldData33) then begin
-            UpdateApMisc(2923);
+            ApMiscUpdateApMisc(2923);
             FieldValue121 := 14;
           end;
         end;
@@ -2293,7 +2301,7 @@ begin
             9937: begin
               case FieldValue127 of
                 16, 7: begin
-                  CompArea5View5(FieldPtr42, 9902);
+                  CompArea6View5(FieldPtr42, 9902);
                   FieldValue121 := 14;
                 end;
                 9: begin
@@ -2312,7 +2320,7 @@ begin
                 end;
                 5, 1: begin
                   ApAbsPclCloseFile(Arg4);
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   FieldData30(Arg4, 5);
                   FieldValue121 := 2;
                 end;
@@ -2325,7 +2333,7 @@ begin
             9915, 2923: begin
               inc(FieldWord46);
               inc(FieldWord48);
-              if FieldWord46>ZmodArea5 then begin
+              if FieldWord46>ZmodArea7 then begin
                 FieldValue121 := 14;
               end else begin
                 FieldValue121 := 9;
@@ -2335,7 +2343,7 @@ begin
         end;
         12: begin
           FieldCount73 := FieldCount70;
-          if ExtPArea20<>0 then begin
+          if ExtPArea23<>0 then begin
             ProcessApZmodem(Arg4, 8);
             NewTimer(FieldValue125, FieldWord58);                     { Start the timeout. }
           end;
@@ -2344,18 +2352,18 @@ begin
           FieldValue126 := 0;
         end;
         13: begin
-          if ExtPArea20=0 then begin
-            FieldValue121 := 15;
+          if ExtPArea23=0 then begin
+            FieldValue121 := 16;
             PortResult := 0;
           end else begin
             case PortStatus of
               9937: begin
                 if FieldValue127 in [8] then begin
-                  FaxCArea35View2(FieldPtr42, 79);
-                  FaxCArea35View2(FieldPtr42, 79);
+                  FaxCArea30View2(FieldPtr42, 79);
+                  FaxCArea30View2(FieldPtr42, 79);
                   FieldValue121 := 15;
                 end else begin
-                  UpdateApMisc(0);
+                  ApMiscUpdateApMisc(0);
                   FieldValue121 := 15;
                 end;
               end;
@@ -2363,7 +2371,7 @@ begin
               end;
               9915, 2923: begin
                 FieldValue121 := 15;
-                UpdateApMisc(0);
+                ApMiscUpdateApMisc(0);
               end;
             end;
           end;
@@ -2382,7 +2390,7 @@ begin
           PFields5(FieldPtr42)^.f := 0;
           FieldValue121 := 16;
           if (PortStatus=0) and (FieldValue128=0) then begin
-            UpdateApMisc(9906);
+            ApMiscUpdateApMisc(9906);
           end;
           FieldValue122 := 0;
         end;
@@ -2401,7 +2409,7 @@ Branch3:
       end;
     end;
     if (PortStatus=9937) or (PortStatus=9938) then begin
-      UpdateApMisc(0);
+      ApMiscUpdateApMisc(0);
     end;
     if FieldValue126=6 then begin
       FieldValue126 := 0;
@@ -2420,10 +2428,20 @@ begin
       if PortStatus<>0 then begin
         exit;
       end;
-      FieldValue136 := 0;
+      if ZmodArea3<>0 then begin
+        FieldValue137 := 12;
+      end else if ZmodArea<>0 then begin
+        FieldValue137 := 0;
+        ZmodArea := 0;
+      end else begin
+        FieldValue137 := 2;
+      end;
       repeat
         FieldData35(Arg4);
       until ApZmodemSetStatusFile2(Arg4)=2;
+      if ZmodArea=0 then begin
+        FieldValue136 := 0;
+      end;
       ShowLastStatus(Arg4);
       PFields5(FieldPtr45)^.f := 0;
     end;

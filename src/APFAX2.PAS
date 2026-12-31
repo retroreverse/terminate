@@ -19,11 +19,11 @@ var
 
 begin
   with pjob(Arg)^ do with a^, b^ do begin
-    mode := FaxArea8;
-    FaxArea8 := $40;
+    mode := FaxArea12;
+    FaxArea12 := $40;
     assign(f, name);                                                  { Associate the file with its DOS name. }
     reset(f, 1);
-    FaxArea8 := mode;
+    FaxArea12 := mode;
     Num := ioresult;
     if Num=0 then begin
       blockread(f, head, 128);

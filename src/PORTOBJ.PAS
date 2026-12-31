@@ -19,8 +19,8 @@ type
     destructor UpdatePortObj2;
   end;
 procedure UpdatePortObj(var Arg7; Arg10: word; Arg6: byte);
-procedure UpdatePortObj3(Arg7: byte; var Arg6);
-procedure UpdatePortObj4(Arg11: byte; Arg12: byte; Arg8: byte; Arg9: byte; Arg7: byte; var Arg6);
+procedure PortObjUpdatePortObj(Arg7: byte; var Arg6);
+procedure PortObjUpdatePortObj2(Arg11: byte; Arg12: byte; Arg8: byte; Arg9: byte; Arg7: byte; var Arg6);
 procedure PortObjUpdatePortObj3(var Arg13; var Arg14; var Arg11; var Arg8; var Arg7; var Arg6);
 procedure PortObjUpdatePortObj4(var Arg6);
 procedure PortObjUpdatePortObj5(Arg7: shortint; var Arg6);
@@ -43,7 +43,7 @@ procedure PortObjUpdatePortObj19(var Arg6);
 procedure PortObjUpdatePortObj20(var Arg6);
 procedure PortObjUpdatePortObj21(var Arg6);
 procedure PortObjUpdatePortObj22(var Arg6);
-procedure UpdatePortObj5(var Arg6);
+procedure PortObjUpdatePortObj23(var Arg6);
 function PortObjGetPortObj(Arg7: string; var Arg6): boolean;
 procedure PortObjUpdatePortObj24(var Arg6);
 procedure UppercasePortObj(var Arg6);
@@ -81,13 +81,13 @@ begin
 end;
 
 
-procedure UpdatePortObj3(Arg7: byte; var Arg6);
+procedure PortObjUpdatePortObj(Arg7: byte; var Arg6);
 
 begin
 end;
 
 
-procedure UpdatePortObj4(Arg11: byte; Arg12: byte; Arg8: byte; Arg9: byte; Arg7: byte; var Arg6);
+procedure PortObjUpdatePortObj2(Arg11: byte; Arg12: byte; Arg8: byte; Arg9: byte; Arg7: byte; var Arg6);
 
 begin
 end;
@@ -391,7 +391,7 @@ begin
     end;
     80: begin
       if TFields7(Arg6).f=1 then begin
-        UpdatePortObj5(byte(Arg6));
+        PortObjUpdatePortObj23(byte(Arg6));
         TFields36(Arg6).f := 10;
         exit;
       end;
@@ -1084,7 +1084,7 @@ begin
 end;
 
 
-procedure UpdatePortObj5(var Arg6);
+procedure PortObjUpdatePortObj23(var Arg6);
 
 begin
   TFields41(Arg6).f := 0;

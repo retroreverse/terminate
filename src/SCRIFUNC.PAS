@@ -85,6 +85,8 @@ begin
         ScriFuncGetCarrier := 60702;
       end else if Arg='FINDNEXTTIME' then begin
         ScriFuncGetCarrier := 60703;
+      end else if Arg='FREEMEM' then begin
+        ScriFuncGetCarrier := 61300;
       end;
     end;
     71: begin
@@ -155,6 +157,8 @@ begin
         ScriFuncGetCarrier := 60100;
       end else if Arg='SHIFTPRESSED' then begin
         ScriFuncGetCarrier := 60203;
+      end else if Arg='STACKFREE' then begin
+        ScriFuncGetCarrier := 61301;
       end;
     end;
     87: begin

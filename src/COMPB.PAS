@@ -42,7 +42,7 @@ procedure CompBUpdateCompB21(Arg5: pointer);
 procedure CompBUpdateCompB22(Arg5: pointer);
 function CompBGetPacket(Arg5: pointer): byte;
 procedure CompBUpdateCompB23(Arg5: pointer);
-procedure UpdateCompB2(Arg6: word; Arg5: word);
+procedure CompBUpdateCompB24(Arg6: word; Arg5: word);
 implementation
 
 function GetCompB(Arg5: longint): string;
@@ -67,7 +67,7 @@ procedure UpdateCompB(Arg6: pointer; Arg5: byte);
 begin
   with PView2(Arg6)^ do begin
     with PView(FieldPtr)^ do begin
-      FaxCArea35(FieldCount, Arg5);
+      FaxCArea30(FieldCount, Arg5);
     end;
     inc(FieldCount2, 1);
   end;
@@ -92,7 +92,7 @@ procedure CompBUpdateCompB(Arg6: pointer; Arg5: byte);
   function CompBGetCompB3(Arg10: byte; Arg11: word): word;
 
   begin
-    CompBGetCompB3 := CnstArea116View[(Arg11 shr 8 xor Arg10) and 255] xor Arg11 shl 8;
+    CompBGetCompB3 := CnstArea118View[(Arg11 shr 8 xor Arg10) and 255] xor Arg11 shl 8;
   end;
 
 
@@ -230,15 +230,15 @@ begin
       FieldValue11 := 0;
       if FieldValue12<>0 then begin
       end else begin
-        CompArea3(FieldCount5, byte(Arg5));
+        CompArea4(FieldCount5, byte(Arg5));
         if byte(Arg5)<>16 then begin
           exit;
         end;
       end;
       FieldValue11 := 1;
-      if CompArea4(FieldCount5)<>0 then begin
+      if CompArea5(FieldCount5)<>0 then begin
         FieldValue12 := 0;
-        CompArea3(FieldCount5, byte(Arg5));
+        CompArea4(FieldCount5, byte(Arg5));
         if byte(Arg5)<96 then begin
           byte(Arg5) := byte(Arg5) and 31;
         end else begin
@@ -260,17 +260,17 @@ begin
   CompBGetCompB4 := false;
   with PView20(Arg5)^ do begin
     with PView19(FieldPtr9)^ do begin
-      if CompArea4(FieldCount6)<>0 then begin
+      if CompArea5(FieldCount6)<>0 then begin
         NewTimer(FieldValue16, FieldWord11);                          { Start the timeout. }
       end;
       if TimerExpired(FieldData4) then begin
-        CompArea5(FieldCount6, 12923);
+        CompArea6(FieldCount6, 12923);
         CompBGetCompB4 := true;
       end else begin
         case FieldValue17 of
           0: begin
-            if CompArea4(FieldCount6)<>0 then begin
-              CompArea3(FieldCount6, Num);
+            if CompArea5(FieldCount6)<>0 then begin
+              CompArea4(FieldCount6, Num);
               case Num of
                 16: begin
                   FieldValue17 := 1;
@@ -282,8 +282,8 @@ begin
             end;
           end;
           1: begin
-            if CompArea4(FieldCount6)<>0 then begin
-              CompArea3(FieldCount6, Num);
+            if CompArea5(FieldCount6)<>0 then begin
+              CompArea4(FieldCount6, Num);
               case Num of
                 66: begin
                   FieldValue17 := 2;
@@ -304,8 +304,8 @@ begin
               NewTimer(FieldValue13, 1);                              { Start the timeout. }
               FieldCount7 := 2;
             end;
-            if CompArea4(FieldCount6)<>0 then begin
-              CompArea3(FieldCount6, Num);
+            if CompArea5(FieldCount6)<>0 then begin
+              CompArea4(FieldCount6, Num);
               if Num in [5] then begin
                 FieldValue17 := 8;
               end else begin
@@ -321,7 +321,7 @@ begin
             end;
           end;
           3: begin
-            if CompArea4(FieldCount6)<>0 then begin
+            if CompArea5(FieldCount6)<>0 then begin
               CompBUpdateCompB8(Arg5, Num);
               if FieldValue19<>0 then begin
                 exit;
@@ -333,7 +333,7 @@ begin
             end;
           end;
           4: begin
-            while CompArea4(FieldCount6)<>0 do begin
+            while CompArea5(FieldCount6)<>0 do begin
               CompBUpdateCompB8(Arg5, Num);
               if FieldValue19<>0 then begin
                 exit;
@@ -349,7 +349,7 @@ begin
             end;
           end;
           5: begin
-            if CompArea4(FieldCount6)<>0 then begin
+            if CompArea5(FieldCount6)<>0 then begin
               CompBUpdateCompB8(Arg5, Num);
               if FieldValue19<>0 then begin
                 exit;
@@ -364,7 +364,7 @@ begin
             end;
           end;
           6: begin
-            if CompArea4(FieldCount6)<>0 then begin
+            if CompArea5(FieldCount6)<>0 then begin
               CompBUpdateCompB8(Arg5, Num);
               if FieldValue19<>0 then begin
                 exit;
@@ -376,18 +376,18 @@ begin
           end;
           7: begin
             if FieldWord17<>FieldWord14 then begin
-              CompArea5(FieldCount6, 19915);
+              CompArea6(FieldCount6, 19915);
               FieldValue15 := 1;
               FieldValue17 := 9;
             end else if FieldValue20=70 then begin
               FieldValue17 := 10;
             end else if FieldWord15=FieldWord18 then begin
-              CompArea5(FieldCount6, 19903);
+              CompArea6(FieldCount6, 19903);
               FieldValue15 := 1;
               FieldValue17 := 8;
             end else if FieldWord15<>FieldWord19 then begin
               if CompBGetCompB(FieldWord19)<>integer(FieldWord15) then begin
-                CompArea5(FieldCount6, 19904);
+                CompArea6(FieldCount6, 19904);
                 FieldValue15 := 1;
                 FieldValue17 := 0;
               end else begin
@@ -442,7 +442,7 @@ begin
   with PView22(Arg5)^ do begin
     with PView21(FieldPtr11)^ do begin
       CompBGetCompB5 := false;
-      if (CompArea4(FieldCount9)<>0) and (FieldValue27=0) then begin
+      if (CompArea5(FieldCount9)<>0) and (FieldValue27=0) then begin
         NewTimer(FieldValue28, FieldWord21);                          { Start the timeout. }
       end;
       if TimerExpired(FieldData5) and (FieldValue29<>13) then begin
@@ -450,8 +450,8 @@ begin
       end;
       case FieldValue29 of
         0: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             case Temp2 of
               16: begin
                 FieldValue29 := 1;
@@ -466,8 +466,8 @@ begin
           end;
         end;
         1: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             FieldValue30 := Temp2;
             case Temp2 of
               48..57: begin
@@ -484,7 +484,7 @@ begin
                 FieldValue29 := 13;
               end;
               59: begin
-                CompArea5(FieldCount9, 19986);
+                CompArea6(FieldCount9, 19986);
                 FieldValue25 := 1;
                 FieldValue29 := 0;
               end;
@@ -500,7 +500,7 @@ begin
           FieldValue29 := 4;
         end;
         4: begin
-          if CompArea4(FieldCount9)<>0 then begin
+          if CompArea5(FieldCount9)<>0 then begin
             if CompBGetCompB4(Arg5) then begin
               if PortStatus=0 then begin
                 FieldWord22 := 0;
@@ -514,8 +514,8 @@ begin
           end;
         end;
         5: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             if Temp2=3 then begin
               CompBUpdateCompB8(Arg5, Temp2);
               if FieldValue33<>0 then begin
@@ -529,13 +529,13 @@ begin
           end;
         end;
         6: begin
-          if CompArea4(FieldCount9)<>0 then begin
+          if CompArea5(FieldCount9)<>0 then begin
             CompBUpdateCompB8(Arg5, Temp2);
             FieldValue29 := 7;
           end;
         end;
         7: begin
-          if CompArea4(FieldCount9)<>0 then begin
+          if CompArea5(FieldCount9)<>0 then begin
             CompBUpdateCompB8(Arg5, Temp2);
             if FieldValue33<>0 then begin
               FieldValue29 := 8;
@@ -545,7 +545,7 @@ begin
           end;
         end;
         8: begin
-          if CompArea4(FieldCount9)<>0 then begin
+          if CompArea5(FieldCount9)<>0 then begin
             CompBUpdateCompB8(Arg5, Temp2);
             FieldValue29 := 0;
           end;
@@ -562,7 +562,7 @@ begin
             FieldValue29 := 0;
             exit;
           end else if (FieldIndex3=FieldData6[CompBGetCompB2(Arg5, FieldWord24)].a) and (FieldWord25=2) then begin
-            CompArea5(FieldCount9, 19904);
+            CompArea6(FieldCount9, 19904);
             dec(FieldWord25, 2);
             FieldWord24 := CompBGetCompB2(Arg5, FieldWord24);
             FieldWord24 := CompBGetCompB2(Arg5, FieldWord24);
@@ -586,7 +586,7 @@ begin
           FieldValue34 := 0;
         end;
         10: begin
-          CompArea5(FieldCount9, 12923);
+          CompArea6(FieldCount9, 12923);
           FieldValue25 := 1;
           FieldValue29 := 13;
           NewTimer(FieldValue28, FieldWord21);                        { Start the timeout. }
@@ -602,16 +602,16 @@ begin
           FieldValue29 := 0;
         end;
         14: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             if Temp2=16 then begin
               FieldValue29 := 15;
             end;
           end;
         end;
         15: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             case Temp2 of
               66: begin
                 if FieldValue27<>0 then begin
@@ -627,16 +627,16 @@ begin
           end;
         end;
         16: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             if Temp2=16 then begin
               FieldValue29 := 17;
             end;
           end;
         end;
         17: begin
-          if CompArea4(FieldCount9)<>0 then begin
-            CompArea3(FieldCount9, Temp2);
+          if CompArea5(FieldCount9)<>0 then begin
+            CompArea4(FieldCount9, Temp2);
             case Temp2 of
               66: begin
                 if FieldValue27<>0 then begin
@@ -655,7 +655,7 @@ begin
           inc(FieldWord22);
           inc(FieldWord23);
           if (FieldWord22>10) or (FieldValue27<>0) then begin
-            CompArea5(FieldCount9, 19920);
+            CompArea6(FieldCount9, 19920);
             CompBGetCompB5 := true;
             exit;
           end;
@@ -742,27 +742,27 @@ begin
       FieldValue38 := 0;
       FieldValue36 := 0;
       Value2 := 0;
-      FieldCh := FaxArea8;
-      FaxArea8 := ApMiscGetApMisc3;
+      FieldCh := FaxArea12;
+      FaxArea12 := ApMiscGetApMisc3;
       assign(FieldData7, FieldData8);                                 { Associate the file with its DOS name. }
       reset(FieldData7, 1);
-      FaxArea8 := FieldCh;
+      FaxArea12 := FieldCh;
       Num2 := ioresult;
       if (Num2<>0) and (Num2<>2) then begin
-        CompArea5(FieldCount10, Num2+0);
+        CompArea6(FieldCount10, Num2+0);
       end else begin
         if Num2=0 then begin
           FieldData9(Arg5);
           case FieldValue37 of
             0: begin
-              CompArea5(FieldCount10, 19911);
+              CompArea6(FieldCount10, 19911);
               goto Branch;
             end;
             3: begin
               FieldValue38 := 1;
             end;
             1: begin
-              CompArea5(FieldCount10, 19910);
+              CompArea6(FieldCount10, 19910);
             end;
             2: begin
               Value2 := 1;
@@ -770,7 +770,7 @@ begin
           end;
         end;
         if FieldValue38<>0 then begin
-          CompArea5(FieldCount10, 19989);
+          CompArea6(FieldCount10, 19989);
           ApAbsPclSetStatus5(Arg5, false, false);
           NewTimer(Temp7, 1);                                         { Start the timeout. }
           Total := filesize(FieldData7);
@@ -786,7 +786,7 @@ begin
                 NewTimer(Temp7, 1);                                   { Start the timeout. }
                 UpdateCompB(Arg5, 16);
                 UpdateCompB(Arg5, 59);
-                CompArea5(FieldCount10, 19989);
+                CompArea6(FieldCount10, 19989);
                 ApAbsPclSetStatus5(Arg5, false, false);
               end;
             until (Num2=0) or (ioresult<>0);
@@ -798,7 +798,7 @@ begin
           CompBUpdateCompB6(Arg5, 84, Value3+1);
           if not CompBGetCompB7(Arg5) then begin
           end;
-          CompArea5(FieldCount10, 19990);
+          CompArea6(FieldCount10, 19990);
           ApAbsPclSetStatus5(Arg5, false, false);
           FieldCount11 := Total;
           FieldCount12 := Total;
@@ -807,9 +807,9 @@ begin
           FieldCount15 := Total;
           FieldCount16 := FieldCount14+8192;
           seek(FieldData7, Total);                                    { Position the file before the next transfer. }
-          UpdateApMisc(ioresult);
+          ApMiscUpdateApMisc(ioresult);
           if PortStatus<>0 then begin
-            UpdateApMisc(PortStatus+10000);
+            ApMiscUpdateApMisc(PortStatus+10000);
             goto Branch;
           end;
           FieldValue36 := 1;
@@ -822,15 +822,15 @@ begin
             FSplit(FieldData8, Temp4, Temp5, Temp6);
             Temp11.f := 36;
             FieldData8 := Temp4+Temp5+Temp6;
-            CompArea5(FieldCount10, 19910);
+            CompArea6(FieldCount10, 19910);
           end;
           ApAbsPclSetStatus5(Arg5, false, false);
-          UpdateApMisc(0);
+          ApMiscUpdateApMisc(0);
           assign(FieldData7, FieldData8);                             { Associate the file with its DOS name. }
           rewrite(FieldData7, 1);
           Num2 := ioresult;
           if Num2<>0 then begin
-            CompArea5(FieldCount10, Num2+0);
+            CompArea6(FieldCount10, Num2+0);
           end else begin
             CompBUpdateCompB3(Arg5);
             FieldCount12 := 0;
@@ -856,7 +856,7 @@ end;
 procedure CompBUpdateCompB9(var Arg4; Arg5: longint);
 
 begin
-  CompBUpdateCompB10(byte(Arg4), Arg5, ExtPArea21);
+  CompBUpdateCompB10(byte(Arg4), Arg5, ExtPArea24);
 end;
 
 
@@ -866,11 +866,11 @@ var
   Temp3: longint;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   ApAbsPclSetStatus(Temp3, pointer(Arg6), Arg5);
   if PortStatus=0 then begin
     if not GetSmalHel3(pointer(Arg9), 389) then begin
-      CompArea5(Arg6, 8);
+      CompArea6(Arg6, 8);
       FreeApAbsPcl4(Temp3);
     end else begin
       PLongint(pointer(Arg9))^ := Temp3;
@@ -884,21 +884,21 @@ begin
           FieldCount22 := 0;
           case FieldWord29 of
             0..30: begin
-              CompArea2 := 1;
+              CompArea3 := 1;
             end;
             31..120: begin
-              CompArea2 := 4;
+              CompArea3 := 4;
             end;
           else
-            CompArea2 := 16;
+            CompArea3 := 16;
           end;
-          FieldWord33 := DgroArea74;
+          FieldWord33 := DgroArea101;
           FieldWord30 := 546;
-          FieldCount23 := longint(@UpdateCompB2);
+          FieldCount23 := longint(@CompBUpdateCompB24);
           FieldValue41 := 0;
           FieldValue42 := 0;
-          FieldWord31 := DgroArea75;
-          FieldWord32 := DgroArea76;
+          FieldWord31 := DgroArea103;
+          FieldWord32 := DgroArea104;
           FieldCount18 := longint(@CompBSetClose);
         end;
         FieldFlag := not GetSmalHel3(FieldValue43, 2048);
@@ -909,7 +909,7 @@ begin
         end;
         if FieldFlag then begin
           CompBUpdateCompB11(pointer(Arg9));
-          CompArea5(Arg6, 8);
+          CompArea6(Arg6, 8);
         end;
       end;
     end;
@@ -1013,12 +1013,12 @@ begin
     with PView35(@FieldData15[FieldWord43])^ do begin
       PByte(FieldPtr17)^ := 1;
       PFields(FieldPtr17)^.f := 2;
-      PFields5(FieldPtr17)^.f := CompArea2;
+      PFields5(FieldPtr17)^.f := CompArea3;
       PFields6(FieldPtr17)^.f := 1;
       PFields7(FieldPtr17)^.f := 1;
       PFields8(FieldPtr17)^.f := 0;
       move(FieldValue51, PFields9(FieldPtr17)^.f, 8);                 { Copy the data to the destination. }
-      PFields10(FieldPtr17)^.f := CompArea;
+      PFields10(FieldPtr17)^.f := CompArea2;
       PFields11(FieldPtr17)^.f := 0;
       PFields12(FieldPtr17)^.f := 1;
     end;
@@ -1057,10 +1057,10 @@ begin
       end else begin
         FieldValue58 := 1;
       end;
-      if FieldValue59<CompArea2 then begin
+      if FieldValue59<CompArea3 then begin
         FieldValue60 := FieldValue59;
       end else begin
-        FieldValue60 := CompArea2;
+        FieldValue60 := CompArea3;
       end;
       if FieldValue60=0 then begin
         FieldValue60 := 4;
@@ -1074,10 +1074,10 @@ begin
       if FieldValue62>0 then begin
         FieldValue52 := 3;
       end;
-      if FieldValue63<CompArea then begin
+      if FieldValue63<CompArea2 then begin
         FieldValue64 := FieldValue63;
       end else begin
-        FieldValue64 := CompArea;
+        FieldValue64 := CompArea2;
       end;
       if FieldValue65<0 then begin
         FieldValue66 := FieldValue65;
@@ -1133,12 +1133,12 @@ begin
         end;
       else
         CompBUpdateCompB7(Arg5, 'NUnimplemented Transfer Function');
-        CompArea5(FieldCount29, 19914);
+        CompArea6(FieldCount29, 19914);
       end;
       NewTimer(FieldValue71, 1);                                      { Start the timeout. }
       if (PFields(FieldPtr21)^.f<>65) and (PFields(FieldPtr21)^.f<>66) then begin
         CompBUpdateCompB7(Arg5, 'NUnimplemented File Type');
-        CompArea5(FieldCount29, 19914);
+        CompArea6(FieldCount29, 19914);
       end;
       FieldValue72 := 0;
       Num := 2;
@@ -1156,7 +1156,7 @@ begin
             end;
             ShowLastStatus(Arg5);
             FieldData19(Arg5, 2);
-            UpdateApMisc(19911);
+            ApMiscUpdateApMisc(19911);
             exit;
           end;
           FieldCount30 := 0;
@@ -1164,7 +1164,7 @@ begin
         1: begin
           FieldData19(Arg5, 0);
           if FieldData21(Arg5)=0 then begin
-            CompArea5(FieldCount29, 19919);
+            CompArea6(FieldCount29, 19919);
             FieldValue73 := 1;
             CompBUpdateCompB7(Arg5, 'AFile rejected');
             if not CompBGetCompB7(Arg5) then begin
@@ -1177,7 +1177,7 @@ begin
               end;
               ShowLastStatus(Arg5);
               FieldData19(Arg5, 2);
-              UpdateApMisc(19911);
+              ApMiscUpdateApMisc(19911);
               exit;
             end;
           end;
@@ -1235,8 +1235,8 @@ begin
             Value6 := 1;
           end;
           1: begin
-            if CompArea4View2(FieldPtr23)<>0 then begin
-              CompArea3View2(FieldPtr23, Value);
+            if CompArea5View2(FieldPtr23)<>0 then begin
+              CompArea4View2(FieldPtr23, Value);
               if Value=66 then begin
                 NewTimer(FieldValue77, FieldWord50);
                 Value6 := 2;
@@ -1248,8 +1248,8 @@ begin
             end;
           end;
           2: begin
-            if CompArea4View2(FieldPtr23)<>0 then begin
-              CompArea3View2(FieldPtr23, Value);
+            if CompArea5View2(FieldPtr23)<>0 then begin
+              CompArea4View2(FieldPtr23, Value);
               if FieldValue76=3 then begin
                 FieldWord51 := 65535;
               end else begin
@@ -1263,8 +1263,8 @@ begin
             end;
           end;
           3: begin
-            if CompArea4View2(FieldPtr23)<>0 then begin
-              CompArea3View2(FieldPtr23, Value);
+            if CompArea5View2(FieldPtr23)<>0 then begin
+              CompArea4View2(FieldPtr23, Value);
               case Value of
                 43: begin
                   CompBUpdateCompB13(Arg8);
@@ -1305,10 +1305,10 @@ var
 begin
   with PView47(PPointer(Arg5)^)^ do begin
     Num := PortStatus;
-    CompArea5(FieldCount32, 9902);
+    CompArea6(FieldCount32, 9902);
   end;
   if Num<>2926 then begin
-    UpdateApMisc(Num);
+    ApMiscUpdateApMisc(Num);
   end;
 end;
 
@@ -1344,18 +1344,18 @@ begin
         Temp13.f := 36;
         FieldData25 := Temp4+Temp5+Temp6;
         assign(FieldData24, FieldData25);
-        CompArea5(FieldCount33, 19910);
+        CompArea6(FieldCount33, 19910);
       end;
       rewrite(FieldData24, 1);
       Num2 := ioresult;
       if Num2<>0 then begin
         FieldValue80 := 0;
-        CompArea5(FieldCount33, Num2+10000);
+        CompArea6(FieldCount33, Num2+10000);
         ApAbsPclSetStatus5(Arg5, false, false);
         CompBUpdateCompB7(Arg5, 'CCannot create file');
       end else begin
         FieldCount34 := 0;
-        CompArea5(FieldCount33, 19992);
+        CompArea6(FieldCount33, 19992);
         ApAbsPclSetStatus5(Arg5, false, false);
         FieldValue82 := 0;
         FieldCount37 := 0;
@@ -1380,7 +1380,7 @@ begin
       PFields13(FieldPtr26)^.f := 1;
     end;
     FieldValue84 := 11;
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     FieldWord54 := 0;
     FieldWord55 := 0;
   end;
@@ -1392,7 +1392,7 @@ function CompBReadUser(Arg5: pointer): byte;
 begin
   with PView57(Arg5)^ do begin
     with PView56(FieldPtr31)^ do begin
-      UpdateApMisc(FieldWord64);
+      ApMiscUpdateApMisc(FieldWord64);
       case FieldWord64 of
         9902, 9919: begin
         end;
@@ -1402,7 +1402,7 @@ begin
             FieldValue87 := 20;
           end else begin
             CompBUpdateCompB7(Arg5, 'AAborted by user');
-            UpdateApMisc(9902);
+            ApMiscUpdateApMisc(9902);
             FieldValue87 := 18;
           end;
           FieldValue85 := 1;
@@ -1411,7 +1411,7 @@ begin
       { Test for timeout. }
       if (FieldValue85<>0) or TimerExpired(FieldData26) then begin
         if FieldWord65<>0 then begin
-          UpdateApMisc(FieldWord65);
+          ApMiscUpdateApMisc(FieldWord65);
         end;
         FieldCount39 := ElapsedTime(FieldData27);
         ApAbsPclSetStatus5(Arg5, false, false);
@@ -1520,7 +1520,7 @@ begin
         end;
         19: begin
           if CompBGetCompB5(Arg5) then begin
-            UpdateApMisc(FieldWord65);
+            ApMiscUpdateApMisc(FieldWord65);
             FieldValue85 := 1;
             FieldValue87 := 20;
           end;
@@ -1528,7 +1528,7 @@ begin
         20: begin
           FieldWord64 := PortStatus;
           FieldData29(Arg5);
-          UpdateApMisc(FieldWord64);
+          ApMiscUpdateApMisc(FieldWord64);
           if PortStatus=0 then begin
             FieldData30(Arg5, 5);
           end else begin
@@ -1584,7 +1584,7 @@ begin
       FieldValue91 := 0;
     end;
     FieldValue92 := 0;
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     FieldWord69 := 0;
     FieldWord70 := 0;
   end;
@@ -1604,7 +1604,7 @@ var
 begin
   with PView62(Arg5)^ do begin
     with PView61(FieldPtr36)^ do begin
-      UpdateApMisc(FieldWord75);
+      ApMiscUpdateApMisc(FieldWord75);
       case FieldWord75 of
         9902, 9919: begin
         end;
@@ -1614,7 +1614,7 @@ begin
             FieldValue95 := 9;
           end else begin
             CompBUpdateCompB7(Arg5, 'AAborted by user');
-            UpdateApMisc(9902);
+            ApMiscUpdateApMisc(9902);
             FieldValue95 := 7;
           end;
           FieldValue93 := 1;
@@ -1623,7 +1623,7 @@ begin
       { Test for timeout. }
       if (FieldValue93<>0) or TimerExpired(FieldData34) then begin
         if FieldWord76<>0 then begin
-          UpdateApMisc(FieldWord76);
+          ApMiscUpdateApMisc(FieldWord76);
         end;
         ApAbsPclSetStatus5(Arg5, false, false);
         NewTimer(FieldValue94, FieldWord71);
@@ -1636,8 +1636,8 @@ begin
           FieldValue95 := 1;
         end;
         1: begin
-          if CompArea4View2(FieldPtr35)<>0 then begin
-            CompArea3View2(FieldPtr35, Value7);
+          if CompArea5View2(FieldPtr35)<>0 then begin
+            CompArea4View2(FieldPtr35, Value7);
             if Value7=16 then begin
               FieldValue95 := 2;
             end else begin
@@ -1648,8 +1648,8 @@ begin
           end;
         end;
         2: begin
-          if CompArea4View2(FieldPtr35)<>0 then begin
-            CompArea3View2(FieldPtr35, Value7);
+          if CompArea5View2(FieldPtr35)<>0 then begin
+            CompArea4View2(FieldPtr35, Value7);
             if Value7=66 then begin
               FieldValue95 := 3;
               FieldValue97 := 0;
@@ -1683,7 +1683,7 @@ begin
               if FieldValue100<>0 then begin
                 Num5 := PortStatus;
                 CompBUpdateCompB7(Arg5, 'EWrite failure');
-                UpdateApMisc(Num5);
+                ApMiscUpdateApMisc(Num5);
                 FieldValue93 := 1;
                 FieldValue95 := 7;
               end else begin
@@ -1727,24 +1727,24 @@ begin
                   FieldValue95 := 1;
                 end;
               else
-                CompArea5View2(FieldPtr35, 19914);
+                CompArea6View2(FieldPtr35, 19914);
                 CompBUpdateCompB7(Arg5, 'NInvalid T Packet');
                 FieldValue95 := 7;
               end;
             end;
             70: begin
-              CompArea5View2(FieldPtr35, 19988);
+              CompArea6View2(FieldPtr35, 19988);
               CompBUpdateCompB3(Arg5);
               FieldValue95 := 9;
             end;
           else
-            CompArea5View2(FieldPtr35, 19914);
+            CompArea6View2(FieldPtr35, 19914);
             CompBUpdateCompB7(Arg5, 'NUnknown packet type');
             FieldValue95 := 7;
           end;
         end;
         6: begin
-          CompArea5View2(FieldPtr35, 12923);
+          CompArea6View2(FieldPtr35, 12923);
           inc(FieldWord73);
           inc(FieldWord74);
           if FieldWord73>10 then begin
@@ -1762,7 +1762,7 @@ begin
         end;
         8: begin
           if CompBGetCompB5(Arg5) then begin
-            UpdateApMisc(FieldWord76);
+            ApMiscUpdateApMisc(FieldWord76);
             FieldValue93 := 1;
             FieldValue95 := 9;
           end;
@@ -1771,7 +1771,7 @@ begin
           FieldWord75 := PortStatus;
           Total2 := FieldCount47;
           FieldData37(Arg5);
-          UpdateApMisc(FieldWord75);
+          ApMiscUpdateApMisc(FieldWord75);
           FieldCount47 := Total2;
           if PortStatus<>0 then begin
             FieldData38(Arg5, 2);
@@ -1822,7 +1822,7 @@ begin
 end;
 
 
-procedure UpdateCompB2(Arg6: word; Arg5: word);
+procedure CompBUpdateCompB24(Arg6: word; Arg5: word);
 
 begin
 end;

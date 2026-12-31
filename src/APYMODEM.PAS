@@ -19,7 +19,7 @@ var
   ArgView: byte absolute Arg4;
 
 begin
-  ApYmodemSetStatus(byte(Arg9), Arg7, Arg6, ArgView, ExtPArea21);
+  ApYmodemSetStatus(byte(Arg9), Arg7, Arg6, ArgView, ExtPArea24);
 end;
 
 
@@ -28,17 +28,17 @@ var
   Total: longint;
 
 begin
-  UpdateApMisc(0);
+  ApMiscUpdateApMisc(0);
   pointer(Arg10) := nil;
   ApAbsPclSetStatus(Total, pointer(Arg5), Arg4);
   if PortStatus=0 then begin
     if not GetSmalHel3(pointer(Arg10), 135) then begin
       FreeApAbsPcl4(Total);
-      CompArea5(Arg5, 8);
+      CompArea6(Arg5, 8);
     end else if not GetSmalHel3(PFields(pointer(Arg10))^.f, 1024) then begin
       FreeApAbsPcl4(Total);
       UpdateSmalHel3(pointer(Arg10), 135);
-      CompArea5(Arg5, 8);
+      CompArea6(Arg5, 8);
     end else if not GetSmalHel3(PFields2(pointer(Arg10))^.f, 1029) then begin
       FreeApAbsPcl4(Total);
       UpdateSmalHel3(PFields(pointer(Arg10))^.f, 1024);
@@ -50,10 +50,10 @@ begin
           FieldValue6 := Arg7;
           Set1KMode(pointer(Arg10), Arg7);
           FieldValue7 := 91;
-          FieldValue8 := DgroArea98;
+          FieldValue8 := DgroArea137;
           FieldValue9 := 1;
-          FieldWord := DgroArea100;
-          FieldWord2 := DgroArea101;
+          FieldWord := DgroArea139;
+          FieldWord2 := DgroArea140;
           FieldValue := 3;
           FieldValue2 := 1;
           FieldValue10 := Arg6;
@@ -95,9 +95,9 @@ begin
       PFields3(FieldPtr2)^.f := 1;
     end;
     ResetStatus(Arg4);
-    UpdateApMisc(9909);
+    ApMiscUpdateApMisc(9909);
     ShowFirstStatus(Arg4);
-    UpdateApMisc(0);
+    ApMiscUpdateApMisc(0);
     FieldValue14 := 0;
   end;
 end;
@@ -154,7 +154,7 @@ begin
           end;
         end;
         1: begin
-          if CompArea4(FieldPtr5)<>0 then begin
+          if CompArea5(FieldPtr5)<>0 then begin
             if ApXmodemSetStatus10(Arg4) then begin
               NewTimer(FieldValue18, 1);                              { Start the timeout. }
               NewTimer(FieldValue23, FieldWord8);
@@ -218,7 +218,7 @@ begin
               FieldWord12 := 0;
               FieldWord13 := 1;
             end else begin
-              CompArea5View6(FieldPtr5, PortStatus);
+              CompArea6View6(FieldPtr5, PortStatus);
               ShowLastStatus(Arg4);
               FieldValue22 := 11;
               PFields3(FieldPtr5)^.f := 0;
@@ -246,7 +246,7 @@ begin
           end;
         end;
         5: begin
-          if CompArea4(FieldPtr5)<>0 then begin
+          if CompArea5(FieldPtr5)<>0 then begin
             if FieldValue24<>0 then begin
               FieldValue22 := 6;
             end else if ApXmodemSetStatus3(Arg4) then begin
@@ -321,9 +321,9 @@ begin
           end;
         end;
         10: begin
-          if (CompArea4(FieldPtr5)<>0) or TimerExpired(FieldData7) then begin
-            if CompArea4(FieldPtr5)<>0 then begin
-              CompArea3(FieldPtr5, Temp4);
+          if (CompArea5(FieldPtr5)<>0) or TimerExpired(FieldData7) then begin
+            if CompArea5(FieldPtr5)<>0 then begin
+              CompArea4(FieldPtr5, Temp4);
             end;
             FieldValue22 := 11;
             ShowLastStatus(Arg4);
@@ -454,13 +454,13 @@ begin
           FieldValue43 := 0;
           Num := 128;
           FieldWord18 := 0;
-          NewTimer(FieldValue44, word(DgroArea104));
+          NewTimer(FieldValue44, word(DgroArea143));
           FieldValue42 := 13;
         end;
         13: begin
           if TimerExpired(FieldData12) then begin                     { Test for timeout. }
             FieldValue45 := GetHandshakeChar(Arg4);
-            FaxCArea35(FieldPtr12, FieldValue45);
+            FaxCArea30(FieldPtr12, FieldValue45);
             FieldValue46 := 0;
             FieldValue47 := 0;
             FieldValue42 := 14;
@@ -469,7 +469,7 @@ begin
           end;
         end;
         14: begin
-          if CompArea4(FieldPtr12)<>0 then begin
+          if CompArea5(FieldPtr12)<>0 then begin
             FieldValue42 := 15;
           end else if TimerExpired(FieldData12) then begin
             if ApYmodemAssignFile then begin
@@ -480,13 +480,13 @@ begin
                 FieldValue45 := 21;
                 FieldWord23 := 3;
               end;
-              FaxCArea35(FieldPtr12, FieldValue45);
+              FaxCArea30(FieldPtr12, FieldValue45);
               NewTimer(FieldValue44, FieldWord19);                    { Start the timeout. }
             end;
           end;
         end;
         15: begin
-          if CompArea4(FieldPtr12)<>0 then begin
+          if CompArea5(FieldPtr12)<>0 then begin
             if ApXmodemSetStatus13(Arg4, Letter) then begin
               case Letter of
                 #1, #2: begin
@@ -516,9 +516,9 @@ begin
                   FieldValue47 := 0;
                   inc(FieldValue46);
                   if FieldValue46=1 then begin
-                    FaxCArea35(FieldPtr12, 21);
+                    FaxCArea30(FieldPtr12, 21);
                   end else begin
-                    FaxCArea35(FieldPtr12, 6);
+                    FaxCArea30(FieldPtr12, 6);
                     FieldValue42 := 21;
                   end;
                 end;
@@ -534,9 +534,9 @@ begin
           end;
         end;
         16: begin
-          if CompArea4(FieldPtr12)<>0 then begin
-            while (CompArea4(FieldPtr12)<>0) and (FieldWord21+FieldWord23>FieldWord24) do begin
-              CompArea3(FieldPtr12, Letter);
+          if CompArea5(FieldPtr12)<>0 then begin
+            while (CompArea5(FieldPtr12)<>0) and (FieldWord21+FieldWord23>FieldWord24) do begin
+              CompArea4(FieldPtr12, Letter);
               inc(FieldWord24);
               PItems2(FieldPtr14)^[FieldWord24] := Letter;
             end;
@@ -619,10 +619,10 @@ begin
             end else begin
               FieldPtr15 := pointer(OctalStr2Long(Temp13));
               if FieldPtr15=nil then begin
-                CompArea5View6(FieldPtr12, 19913);
+                CompArea6View6(FieldPtr12, 19913);
                 FieldPtr15 := nil;
                 FieldData11(Arg4, 0, 0);
-                UpdateApMisc(0);
+                ApMiscUpdateApMisc(0);
               end;
             end;
             FieldCount8 := 0;
@@ -659,8 +659,8 @@ begin
                     truncate(Temp16);
                     Num3 := ioresult;
                     if Num3<>0 then begin
-                      CompArea5View6(FieldPtr12, Num3+10000);
-                      UpdateApMisc(0);
+                      CompArea6View6(FieldPtr12, Num3+10000);
+                      ApMiscUpdateApMisc(0);
                     end;
                   end;
                 end;
@@ -669,8 +669,8 @@ begin
                   SetFTime(Temp12, longint(FieldPtr15));              { Set the file date and time. }
                   Num3 := ioresult;
                   if Num3<>0 then begin
-                    CompArea5View6(FieldPtr12, Num3+10000);
-                    UpdateApMisc(0);
+                    CompArea6View6(FieldPtr12, Num3+10000);
+                    ApMiscUpdateApMisc(0);
                   end;
                 end;
               end;

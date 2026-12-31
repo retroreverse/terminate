@@ -37,7 +37,7 @@ begin
     ScreSaveGetScreSave := ScreArea2View[ScreArea2];
     dec(ScreArea2);
   end else begin
-    if DgroArea128<>0 then begin
+    if DgroArea253<>0 then begin
       Temp2.f := 0;
       Intr(22, Value);                                                { Call the Keyboard BIOS. }
       if Value=0 then begin
@@ -47,38 +47,53 @@ begin
       end;
     end else begin
       repeat
-        StarArea32;
+        StarArea35;
         if ioresult=0 then begin
         end;
-        while not GetScreSave do begin
-          ScrArea11;
+        while not GetScreSave and not GetMouseDrv do begin
+          ScrArea15;
           TaskEnvUpdateTaskEnv5;
         end;
-        if ExtendedKeyboard then begin
-          Temp2.f := 16;
-          Intr(22, Value);                                            { Call the Keyboard BIOS. }
-          ScreArea := Temp2.f*256+Value;
+        if GetMouseDrv then begin
+          Num := GetMouseDrv2;
         end else begin
-          ScreArea := UpdateOpCrt2;
-        end;
-        if (ScreAreaValue=0) or (ScreAreaValue=224) then begin
-          Num := DgroArea125+256;
-        end else begin
-          Num := ScreAreaValue;
-        end;
-        if (SessArea<>0) and (ScreAreaValue=224) then begin
-          ScreArea := ScreArea and 65280;
-        end;
-        if (Num=293) and (FileArea10<>0) then begin
-          RunWinPick3;
-          Num := 56832;
-        end else if (Num=27) and GetWinPick4 then begin
-          StarArea33;
-          Num := 0;
+          if ExtendedKeyboard then begin
+            Temp2.f := 16;
+            Intr(22, Value);                                          { Call the Keyboard BIOS. }
+            ScreArea := Temp2.f*256+Value;
+            if Value=0 then begin
+              Num := Temp2.f+256;
+            end else if Value=224 then begin
+              if Temp2.f=0 then begin
+                Num := Value;
+              end else begin
+                Num := Temp2.f+256;
+              end;
+              if SessArea<>0 then begin
+                ScreArea := ScreArea and 65280;
+              end;
+            end else begin
+              Num := Value;
+            end;
+          end else begin
+            ScreArea := UpdateOpCrt2;
+            if ScreAreaValue=0 then begin
+              Num := DgroArea250+256;
+            end else begin
+              Num := ScreAreaValue;
+            end;
+          end;
+          if (Num=293) and (FileArea10<>0) then begin
+            RunWinPick3;
+            Num := 56832;
+          end else if (Num=27) and GetWinPick4 then begin
+            StarArea36;
+            Num := 0;
+          end;
         end;
       until Num<>56832;
     end;
-    if DgroArea127<>0 then begin
+    if DgroArea252<>0 then begin
       UpdateOpCrt12(500);
       UpdateOpCrt11(8);
       UpdateOpCrt13;

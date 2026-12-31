@@ -16,17 +16,17 @@ begin
   while Temp and 1=0 do begin
     case Temp of
       6: begin
-        FileArea14 := char(port[PbFiArea+5]);
+        FileArea19 := char(port[PbFiArea+5]);
       end;
       4, 12: begin
-        FileArea14 := char(port[PbFiArea]);
+        FileArea19 := char(port[PbFiArea]);
       end;
       2: begin
-        FidoArea9 := true;
+        FidoArea18 := true;
         port[PbFiArea+1] := 0;                                        { Access the hardware port. }
       end;
       0: begin
-        FileArea14 := char(port[PbFiArea+6]);
+        FileArea19 := char(port[PbFiArea+6]);
       end;
     end;
     Temp := port[PbFiArea+1+1];
@@ -163,7 +163,7 @@ var
     port[PbFiArea+1] := Temp3.f;
     IntOn;
     Value6 := 0;
-    Value6 := IrqOffsets or DgroArea25 or IrqCascade;
+    Value6 := IrqOffsets or DgroArea63 or IrqCascade;
     port[PbFiArea+3] := Value6;
   end;
 
@@ -178,12 +178,12 @@ begin
     IrqProbeWriteLine;
   end;
   for Temp := 0 to 7 do begin
-    UartArea34(Total2, Temp, 2400, 0, 8, 1, 1024, 1024, 0);
+    UartArea35(Total2, Temp, 2400, 0, 8, 1, 1024, 1024, 0);
     if PortResult=0 then begin
       if ClassifyUart(GetBaseAddr(pointer(Total2)), 0)=4 then begin
         SetFifoBuffering(GetBaseAddr(pointer(Total2)), false, 0);
       end;
-      UartArea36(Total2);
+      UartArea37(Total2);
     end;
     PbFiArea := CnstArea42View[Temp];
     if UartTest1(PbFiArea) and UartTest2(PbFiArea) then begin
@@ -193,11 +193,11 @@ begin
       end;
       Value := 0;
       for Value3 := 2 to 7 do begin
-        FidoArea9 := false;
+        FidoArea18 := false;
         IrqProbeSetVector(Value3);
         DispatchIrqProbe2(Value3);
         SetIrqProbe;
-        if FidoArea9 then begin
+        if FidoArea18 then begin
           if byte(Arg12)=0 then begin
             writeln(StdOutput, ' uses IRQ ', word(Value3));           { Finish the output line. }
           end else begin

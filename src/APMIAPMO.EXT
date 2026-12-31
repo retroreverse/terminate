@@ -11,11 +11,11 @@ type
   TByteArray38 = array[0..37] of byte;
   TCallBack = function: word;
   TCharSet = set of 0..255;
-var miApArea: TCharSet;
-var miApArea2: TByteArray38;
+var miApArea2: TCharSet;
+var miApArea3: TByteArray38;
 var DosUpper: TByteArray38;
-var miApArea3: TCallBack;
-var miApArea3Ptr: pointer;
-var FaxCArea35View4: TByteArray2;
+var miApArea4: TCallBack;
+var miApArea4Ptr: pointer;
+var FaxCArea30View4: TByteArray2;
 implementation
 end.
