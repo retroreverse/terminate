@@ -1,632 +1,672 @@
 { Swap to EMS, XMS or disk while the child runs. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O-,R-,S-,V-,X+}
+{$O-,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ExecSwap;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure SetExecSwap2;
-function ExecSwapFindText(Arg: integer; Arg2: integer; Arg3: TStr79): boolean;
-function ExecSwapCopyText(Arg4: string; Arg5: byte; Arg2: pointer; Arg3: TStr79): integer;
-function RunExecSwap2(Arg6: string; Arg3: byte): integer;
+function ExecSwapFindText(Arg: longint; Arg2: TStr79): byte;
+function ExecSwapCopyText(Arg: string; Arg2: byte; Arg3: pointer; Arg4: TStr79): word;
+function RunExecSwap2(Arg: string; Arg2: byte): word;
 procedure SetExecSwap4;
-procedure FreeEmsPages(Arg3: integer);
+procedure SetSwapMessages(Arg: byte);
 function EmsInstalled: byte;
-function EmsPageFrame: integer;
-function AllocEmsPages(Arg3: integer): integer;
-procedure SetSwapMessages(Arg3: byte);
-procedure SwapAndExec(var Arg2; var Arg3);
+function EmsPageFrame: word;
+function AllocEmsPages(Arg: word): word;
+procedure FreeEmsPages(Arg: word);
 implementation
-uses Config, XmsDrv;
+uses Dos, Overlay, TermCnst, TermVars, XmsDrv;
 type
-  NbiQ=procedure(Arg7: byte; Arg8: integer);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Buf2: array[1..65000] of byte);
-    1: (Total: longint);
-    2: (Val: byte);
-    3: (Temp: NbiQ);
-    4: (Filler: array[1..1] of byte; Val2: byte);
-    5: (Filler2: array[1..1] of byte; Temp2: char) end;
-  TVariantFieldRec=record case word of 0: (ItemValue: byte);
-    1: (Filler3: array[1..8] of byte; ItemValue2: byte);
-    2: (Filler4: array[1..13] of byte; ItemIndex: integer);
-    3: (Filler5: array[1..15] of byte; ItemValue3: byte);
-    4: (Filler6: array[1..15] of byte; ItemIndex2: integer);
-    5: (Filler7: array[1..22] of byte; ItemValue4: byte);
-    6: (Filler8: array[1..23] of byte; ItemValue5: byte) end;
-  TVariantFieldRec2=record case word of 0: (Filler9: array[1..1] of byte; ItemValue6: byte);
-    1: (Filler10: array[1..2] of byte; ItemIndex3: integer);
-    2: (Filler11: array[1..16] of byte; ItemIndex4: integer);
-    3: (Filler12: array[1..18] of byte; ItemValue7: byte) end;
-  TVariantFieldRec3=record case word of 0: (Filler13: array[1..1] of byte; ItemValue8: byte);
-    1: (Filler14: array[1..6] of byte; ItemWord: word);
-    2: (Filler15: array[1..14] of byte; ItemWord2: word) end;
-  TVariantFieldRec4=record case word of 0: (Filler16: array[1..1] of byte; ItemValue9: byte);
-    1: (Filler17: array[1..2] of byte; ItemIndex5: integer);
-    2: (Filler18: array[1..16] of byte; ItemIndex6: integer) end;
-  TVariantFieldRec5=record case word of 0: (Temp3: TByteArray20);
-    1: (Val3: byte);
-    2: (Buf3: array[1..20] of byte);
-    3: (Filler19: array[1..1] of byte; Val4: byte);
-    4: (Filler20: array[1..2] of byte; Idx: integer);
-    5: (Filler21: array[1..4] of byte; Idx2: integer);
-    6: (Filler22: array[1..6] of byte; Num7: word);
-    7: (Filler23: array[1..14] of byte; Num8: word) end;
-  TVariantFieldRec6=record case word of 0: (Val5: byte);
-    1: (Temp4: TByteArray20);
-    2: (Idx3: integer);
-    3: (Buf4: array[1..20] of byte);
-    4: (Filler24: array[1..1] of byte; Val3: byte);
-    5: (Filler25: array[1..2] of byte; Idx4: integer);
-    6: (Filler26: array[1..4] of byte; Idx5: integer);
-    7: (Filler27: array[1..6] of byte; Num9: word);
-    8: (Filler28: array[1..14] of byte; Num10: word);
-    9: (Filler29: array[1..18] of byte; Val6: byte) end;
-  TVariantFieldRec7=record case word of 0: (Temp5: TByteArray20);
-    1: (Num11: word);
-    2: (Val7: byte);
-    3: (Buf5: array[1..22] of byte);
-    4: (Filler30: array[1..1] of byte; Val8: byte);
-    5: (Filler31: array[1..2] of byte; Idx6: integer);
-    6: (Filler32: array[1..6] of byte; Val9: byte);
-    7: (Filler33: array[1..10] of byte; Idx7: integer);
-    8: (Filler34: array[1..14] of byte; Idx8: integer);
-    9: (Filler35: array[1..16] of byte; Idx3: integer) end;
-  TVariantFieldRec8=record case word of 0: (Temp6: TByteArray20);
-    1: (Idx9: integer);
-    2: (Buf6: array[1..20] of byte);
-    3: (Filler36: array[1..2] of byte; Idx10: integer) end;
-  TVariantFieldRec9=record case word of 0: (Temp6: TByteArray20);
-    1: (Idx9: integer);
-    2: (Buf7: array[1..20] of byte);
-    3: (Filler37: array[1..2] of byte; Idx10: integer);
-    4: (Filler38: array[1..4] of byte; Idx11: integer) end;
-  POctet=^byte;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
+  THandler=procedure(Arg5: byte; Arg: word);
+  TFields=record case byte of 0: (Buf190: array[0..21] of byte; Val: byte); 1: (Buf191: array[0..14] of byte;
+Val2: byte); 2: (Buf192: array[0..22] of byte; Val3: byte); 3: (Buf193: array[0..14] of byte; Num6: word); 4: (Val4:
+  byte);
+5: (Buf194: array[0..7] of byte; Val5: byte); 6: (Buf195: array[0..12] of byte; Num7: word) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf190: array[0..0] of byte; Val6: byte); 1: (Buf191: array[0..15] of byte; Num8:
+  word);
+ 2: (Buf192: array[0..1] of byte; Num9: word); 3: (Buf193: array[0..17] of byte; Val7: byte) end;
+  PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf196: array[0..0] of byte; Val8: byte); 1: (Buf197: array[0..13] of byte; Num10:
+  word);
+2: (Buf198: array[0..5] of byte; Num11: word) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf199: array[0..0] of byte; Val9: byte); 1: (Buf200: array[0..15] of byte; Num12:
+  word);
+ 2: (Buf201: array[0..1] of byte; Num13: word) end; PFields4=^TFields4;
+  TDataFields=record case byte of 0: (z: array[1..4] of byte); 1: (v: THandler) end;
 var
-  MainFlagValue: byte absolute MainFlag;
-  MainFlag2Value: byte absolute MainFlag2;
-  ExecFlagValue: byte absolute ExecFlag;
-  MainFlag3Value: byte absolute MainFlag3;
-  MainFlag4Value: byte absolute MainFlag4;
-  MainFlag5Value: byte absolute MainFlag5;
-  SwapToEmsValue: byte absolute SwapToEms;
-  SwapToDiskValue: byte absolute SwapToDisk;
-  SwapToXmsValue: byte absolute SwapToXms;
-  ExecNum2Value: byte absolute ExecNum2;
-  ExecNum4Value: byte absolute ExecNum4;
-  ExecBufValue: byte absolute ExecBuf;
-  Idx12: integer absolute HeapPtr;
-  Idx13: integer absolute PrefixSeg;
-  ExecNum2Index: integer absolute ExecNum2;
-  ExecNum3Index: integer absolute ExecNum3;
-  ExecNum4Index: integer absolute ExecNum4;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  Branch: longint absolute HeapPtr;
-  Branch2: longint absolute HeapEnd;
+  ExecFlag3Word: word absolute ExecFlag3;
+  Slot2: longint absolute HeapPtr;
+  Slot3: pointer absolute HeapPtr;
+  Slot4: longint absolute HeapEnd;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  SwapSizeCount: longint absolute SwapSize;
-  ExecBuf2Count: longint absolute ExecBuf2;
+  Slot5: pointer absolute ExitProc;
+  Slot6: word absolute PrefixSeg;
+  SwapSize: longint absolute SwapBytes;                           { Amount to swap }
+  ExecNumValue: byte absolute ExecNum;
+  ExecFlag4Word: word absolute ExecFlag4;
+  ExecFlag5View: TStr80 absolute ExecFlag5;
   XmsDNumCount: longint absolute XmsDNum;
-  SwapToDiskFlag: boolean absolute SwapToDisk;
-  Addr: pointer absolute HeapPtr;
-  Addr2: pointer absolute ExitProc;
-  ExecFlag2View: TStr80 absolute ExecFlag2;
-  ExecNumWord: word absolute ExecNum;
-  vHeapPtr: record case byte of
-    0: (Buf8: array[1..2] of byte; Idx14: integer);
-  end absolute HeapPtr;
+  DosStatus: word absolute DosError;                              { DOS result code }
+{$L EXECSWAP}
+{$F-}
+procedure SetExecSwap(Arg: word); forward;
+function GetExecSwap(var Arg): byte; forward;
+function RunExecSwap(Arg: byte; var Arg2): byte; forward;
+function GetExecSwap2(Arg: byte): byte; forward;
+function GetExecSwap3(Arg: longint): byte; forward;
+procedure SwapAndExec; forward;
+function LinearAddress(Arg: longint; Arg2: pointer): longint; forward;
 {$F+}
-{$F-}procedure SetExecSwap(Arg9: integer); forward; {$F+}
-{$F-}function GetExecSwap(var Arg9): boolean; forward; {$F+}
-{$F-}function RunExecSwap(Arg6: byte; var Arg9): byte; forward; {$F+}
-{$F-}function GetExecSwap2(Arg9: byte): boolean; forward; {$F+}
-{$F-}function GetExecSwap3(Arg9: longint): boolean; forward; {$F+}
-procedure FreeEmsPages(Arg3: integer); external;
-{$F-}function LinearAddress(Arg6: longint; Arg9: pointer): longint; external; {$F+}
-function EmsInstalled: byte; external;
-function EmsPageFrame: integer; external;
-function AllocEmsPages(Arg3: integer): integer; external;
-procedure SetSwapMessages(Arg3: byte); external;
-procedure SwapAndExec(var Arg2; var Arg3); external;
-{ Dos ver. }
-function DosVer: word; inline($B4/$30/$CD/$21/$86/$C4);
-{ Default drive. }
-function DefaultDrive: char; inline($B4/$19/$CD/$21/$04/$41);
 {$F-}
 { Set the swap information. }
-procedure SetExecSwap(Arg9: integer);
-var Temp7: TVariantFieldRec5;
+procedure SetExecSwap(Arg: word);
+var
+  Buf202: array[1..6] of byte;
+  Num14: word absolute Buf202;
+  Buf203: array[1..8] of byte;
+  Num15: word absolute Buf203;
+  Buf204: array[1..2] of byte;
+  Num16: word absolute Buf204;
+  Buf205: array[1..2] of byte;
+  Num17: word absolute Buf205;
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
+  Temp: TByteArray20 absolute Val12;
 begin
-  Temp7.Val4 := 62;
-  Temp7.Idx := Arg9;
-  msdos(Registers(Temp7.Temp3));
-  Temp7.Val4 := 67;
-  Temp7.Val3 := 1;
-  Temp7.Idx2 := 0;
-  Temp7.Num8 := dseg;
-  Temp7.Num7 := ofs(ExecBufValue);
-  msdos(Registers(Temp7.Temp3));
-  Temp7.Val4 := 65;
-  msdos(Registers(Temp7.Temp3));
+  Val11 := 62;
+  Num17 := Arg;
+  msdos(Registers(Temp));
+  Val11 := 67;
+  Val13 := 1;
+  Num16 := 0;
+  Num14 := dseg;
+  Num15 := ofs(ExecFlag6);
+  msdos(Registers(Temp));
+  Val11 := 65;
+  msdos(Registers(Temp));
 end;
 {$F+}
 { Set the swap information. }
 procedure SetExecSwap2;
 begin
-  if (SwapToEmsValue<>0) then
-  begin
-    FreeEmsPages(ExecNum2Index);
-    SwapToEmsValue := 0;
-  end
-  else
-  begin
-    if (SwapToXmsValue<>0) then
-    begin
-      if (GetXmsDrv4(ExecNum2Index)=0) then
-        SwapToXmsValue := 0;
-    end
-    else
-    begin
-      if (SwapToDiskValue<>0) then
-      begin
-        SetExecSwap(ExecNum4Index);
-        SwapToDiskValue := 0;
+  if SwapToEms<>0 then begin
+    FreeEmsPages(ExecNum);
+    SwapToEms := 0;
+  end else begin
+    if SwapToXms<>0 then begin
+      if GetXmsDrv4(ExecNum)=0 then begin
+        SwapToXms := 0;
+      end;
+    end else begin
+      if SwapToDisk<>0 then begin
+        SetExecSwap(ExecFlag4Word);
+        SwapToDisk := 0;
       end;
     end;
   end;
 end;
 {$F-}
 { Return the swap information. }
-function GetExecSwap(var Arg9): boolean;
-var Temp8: TVariantFieldRec6;
+function GetExecSwap(var Arg): byte;
+var
+  Val14: byte;
+  Val15: byte;
+  Val16: byte absolute Val15;
+  Val17: byte;
+  Val18: array[1..2] of byte;
+  Val19: byte;
+  Num18: word absolute Val19;
+  Val20: byte;
+  Buf206: array[1..6] of byte;
+  Val21: byte;
+  Num19: word absolute Val21;
+  Val22: byte;
+  Val23: byte;
+  Num20: word absolute Val23;
+  Buf207: byte;
+  Val10: byte;
+  Num21: word absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
+  Val24: byte;
+  Val25: byte absolute Val24;
+  Total8: longint absolute Val24;
+  Num22: word absolute Val24;
+  Temp2: TByteArray20 absolute Val24;
 begin
-  GetExecSwap := false;
-  Temp8.Val3 := 67;
-  Temp8.Val5 := 1;
-  Temp8.Idx5 := 0;
-  Temp8.Num10 := dseg;
-  Temp8.Num9 := ofs(ExecBufValue);
-  msdos(Registers(Temp8.Temp4));
-  Temp8.Val3 := 60;
-  if (MainFlag3Value<>0) then
-    Temp8.Idx5 := 6
-  else
-    Temp8.Idx5 := 0;
-  msdos(Registers(Temp8.Temp4));
-  if odd(Temp8.Val6) then exit;
-  if (DosVer>=768) then
-  begin
-    Temp8.Idx4 := Temp8.Idx3;
-    Temp8.Val3 := 62;
-    msdos(Registers(Temp8.Temp4));
-    if odd(Temp8.Val6) then exit;
-    Temp8.Idx3 := 15762;
-    msdos(Registers(Temp8.Temp4));
-    if odd(Temp8.Val6) then exit;
+  GetExecSwap := 0;
+  Val13 := 67;
+  Val25 := 1;
+  Num20 := 0;
+  Num18 := dseg;
+  Num19 := ofs(ExecFlag6);
+  msdos(Registers(Temp2));
+  Val13 := 60;
+  if MainFlag2<>0 then begin
+    Num20 := 6;
+  end else begin
+    Num20 := 0;
   end;
-  integer(Arg9) := Temp8.Idx3;
-  GetExecSwap := true;
+  msdos(Registers(Temp2));
+  if odd(Val16) then begin
+    exit;
+  end;
+  asm
+    mov ah,$30
+    int $21
+    xchg ah,al
+    cmp ax,$300
+    jb @StepB
+    mov ax,Num22
+    mov Num21,ax
+    mov Val13,$3E
+    lea di,Total8
+    push ss
+    push di
+    call far ptr MsDos
+    mov al,Val16
+    shr al,1
+    jae @StepA
+    jmp @DoneC
+  @StepA: mov Num22,$3D92
+    lea di,Total8
+    push ss
+    push di
+    call far ptr MsDos
+    mov al,Val16
+    shr al,1
+    jae @StepB
+    jmp @DoneC
+  @StepB: mov ax,Num22
+    les di,Arg
+    mov word ptr es:[di],ax
+    mov @Result,1
+  @DoneC:
+  end;
 end;
 {$F+}
 {$F-}
 { Call the swap information. }
-function RunExecSwap(Arg6: byte; var Arg9): byte;
-var Val10: byte;
-  Val11: byte;
-  Val12: byte;
-  Idx15: integer;
-  Addr3: pointer;
-  Addr4: pointer;
-  Total2: longint absolute Addr4;
-  Temp9: boolean;
-  Val13: byte absolute Temp9;
-  Temp10: TVariantFieldRec7;
-  Temp11: char absolute Arg6;
-{$F-}
+function RunExecSwap(Arg: byte; var Arg2): byte;
+var
+  Val26: byte;
+  Val27: byte absolute Val26;
+  Val15: byte;
+  Val16: byte absolute Val15;
+  Val28: byte;
+  Val29: byte absolute Val28;
+  Buf202: array[1..2] of byte;
+  Num14: word absolute Buf202;
+  Buf208: array[1..4] of byte;
+  Addr: pointer absolute Buf208;
+  Buf203: array[1..4] of byte;
+  Total9: longint absolute Buf203;
+  Addr2: pointer absolute Buf203;
+  Val21: byte;
+  Val30: byte absolute Val21;
+  Val14: byte;
+  Val17: array[1..4] of byte;
+  Val24: byte;
+  Num22: word absolute Val24;
+  Val18: byte;
+  Val31: byte;
+  Num23: word absolute Val31;
+  Val20: byte;
+  Buf206: array[1..2] of byte;
+  Val32: byte;
+  Num24: word absolute Val32;
+  Val22: byte;
+  Buf207: array[1..2] of byte;
+  Val33: byte;
+  Val34: byte absolute Val33;
+  Val35: byte;
+  Buf209: array[1..2] of byte;
+  Val36: byte;
+  Num25: word absolute Val36;
+  Val37: byte;
+  Val38: byte absolute Val37;
+  Val39: byte;
+  Val40: byte absolute Val39;
+  Num26: word absolute Val39;
+  Temp3: TByteArray20 absolute Val39;
   { Initialise the work area. }
-  function ExecSwapCallDos: boolean;
-  var Temp12: TVariantFieldRec8;
+  function ExecSwapCallDos: byte;
+  var
+    Val14: byte;
+    Val17: array[1..16] of byte;
+    Val41: byte;
+    Num27: word absolute Val41;
+    Val18: byte;
+    Val42: byte;
+    Val43: byte absolute Val42;
+    Num28: word absolute Val42;
+    Temp4: TByteArray20 absolute Val42;
   begin
-    fillchar(Temp12.Temp6, 20, 0);
-    Temp12.Idx9 := 5376;
-    intr(47, Registers(Temp12.Temp6));
-    ExecSwapCallDos := (Temp12.Idx10<>0);
+    fillchar(Val43, 20, 0);
+    Num28 := 5376;
+    intr(47, Registers(Temp4));
+    ExecSwapCallDos := byte(Num27<>0);
   end;
-{$F+}
-{$F-}
   { Initialise the work area. }
-  function ExecSwapCallDos2(Addr5: byte): boolean;
-  var Temp12: TVariantFieldRec9;
-    Temp13: char absolute Addr5;
+  function ExecSwapCallDos2(Addr3: byte): byte;
+  var
+    Val14: byte;
+    Val17: array[1..14] of byte;
+    Val44: byte;
+    Num29: word absolute Val44;
+    Val18: byte;
+    Val41: byte;
+    Num27: word absolute Val41;
+    Val20: byte;
+    Val42: byte;
+    Val43: byte absolute Val42;
+    Num28: word absolute Val42;
+    Temp4: TByteArray20 absolute Val42;
   begin
-    fillchar(Temp12.Temp6, 20, 0);
-    Temp12.Idx9 := 5387;
-    Temp12.Idx11 := (ord(upcase(Temp13)) - 65);
-    intr(47, Registers(Temp12.Temp6));
-    ExecSwapCallDos2 := ((Temp12.Idx9<>0) and (word(Temp12.Idx10)=44461));
+    fillchar(Val43, 20, 0);
+    Num28 := 5387;
+    Num29 := (byte(upcase(chr(Addr3)))) - 65;
+    intr(47, Registers(Temp4));
+    ExecSwapCallDos2 := byte((Num28<>0) and (Num27=44461));
   end;
-{$F+}
 begin
   RunExecSwap := 10;
-  byte(Arg9) := Arg6;
-  Temp11 := upcase(Temp11);
-  case Arg6 of
-    65..90:
-      Val11 := (Arg6 - 65);
-  else
+  byte(Arg2) := Arg;
+  Arg := byte(upcase(chr(Arg)));
+  if Arg in [65..90] then begin
+    Val16 := Arg - 65;
+  end else begin
     exit;
   end;
-  Temp9 := ExecSwapCallDos;
-  Val10 := hi(DosVer);
-  Temp10.Val8 := 50;
-  Temp10.Val9 := (Val11 + 1);
-  msdos(Registers(Temp10.Temp5));
-  if (Temp10.Val7<>255) then
-    Addr3 := ptr(Temp10.Idx8, Temp10.Idx6)
-  else
-  begin
-    Temp10.Num11 := 61185;
-    Temp10.Idx3 := 0;
-    Temp10.Idx7 := 0;
-    msdos(Registers(Temp10.Temp5));
-    Addr4 := ptr(Temp10.Idx3, Temp10.Idx7);
-    if (Total2<>0) then
-    begin
-      if ((PDataView(Addr4)^.Buf2[(Val11 + 1)] and 3)<>0) then
-        RunExecSwap := 11
-      else
-      begin
-        if ((Val13<>0) and ExecSwapCallDos2(Arg6)) then
+  Val30 := ExecSwapCallDos;
+  asm
+    mov ah,$30
+    int $21
+    xchg ah,al
+    mov al,ah
+    mov Val27,al
+  end;
+  Val38 := 50;
+  Val34 := Val16 + 1;
+  msdos(Registers(Temp3));
+  if Val40<>255 then begin
+    Addr := ptr(Num23, Num25);
+  end else begin
+    Num26 := 61185;
+    Num22 := 0;
+    Num24 := 0;
+    msdos(Registers(Temp3));
+    Addr2 := ptr(Num22, Num24);
+    if Total9<>0 then begin
+      if ((POctetAt0(Total9)^[Val16 + 1]) and 3)<>0 then begin
+        RunExecSwap := 11;
+      end else begin
+        if (Val30<>0) and (ExecSwapCallDos2(Arg)<>0) then begin
           RunExecSwap := 12;
+        end;
       end;
       exit;
     end;
   end;
-  with PVariant(Addr3)^ do
-  begin
-    if (Val10<4) then
-    begin
-      Val12 := ItemValue4;
-      Idx15 := ItemValue3;
-    end
-    else
-    begin
-      Val12 := ItemValue5;
-      Idx15 := ItemIndex2;
+  with PFields(Addr)^ do begin
+    if Val27<4 then begin
+      Val29 := Val;
+      Num14 := Val2;
+    end else begin
+      Val29 := Val3;
+      Num14 := Num6;
     end;
-    if (ItemValue<>Val11) then
-    begin
+    if Val4<>Val16 then begin
       RunExecSwap := 8;
-      byte(Arg9) := (ItemValue + 65);
-      exit;
-    end;
-    if (ItemValue2=1) then
-    begin
-      RunExecSwap := 7;
-      exit;
-    end;
-    if (Val12=248) then
-    begin
-      RunExecSwap := 6;
-      exit;
-    end;
-    if ((Val12>=252) and (Idx15<>2)) then
-    begin
-      RunExecSwap := 5;
-      exit;
-    end;
-    if (Val12>=249) then
-    begin
-      case ItemIndex of
-        355:
-          RunExecSwap := 0;
-        714, 1423:
-          RunExecSwap := 1;
-        2372:
-          RunExecSwap := 2;
-      else
-        RunExecSwap := 4;
-      end;
-      exit;
-    end;
-    if ((Val12=240) and (ItemIndex=2848)) then
-    begin
-      RunExecSwap := 3;
-      exit;
-    end;
-  end;
-  if ((Val13<>0) and ExecSwapCallDos2(Arg6)) then
-    RunExecSwap := 12
-  else
-    RunExecSwap := 9;
-end;
-{$F+}
-{$F-}
-{ Return the swap information. }
-function GetExecSwap2(Arg9: byte): boolean;
-var Val10: byte;
-  Temp14: shortint absolute Val10;
-  Val11: byte;
-begin
-  repeat
-    Val10 := RunExecSwap(Arg9, Val11);
-    Arg9 := Val11;
-  until (Val10<>8);
-  case Temp14 of
-    0..4:
-      GetExecSwap2 := true;
-  else
-    GetExecSwap2 := false;
-  end;
-end;
-{$F+}
-{$F-}
-{ Return the swap information. }
-function GetExecSwap3(Arg9: longint): boolean;
-var Buf9: array[1..2] of byte;
-  Val11: byte absolute Buf9;
-  Num12: word;
-  Val14: byte absolute Num12;
-  Idx16: integer;
-  Num13: word absolute Idx16;
-begin
-  if ((MainFlag5Value=0) and (XmsDNumCount<>0)) then
-  begin
-    Idx16 := ((Arg9 + 1023) div 1024);
-    if (GetXmsDrv2(Val11, Val14)=0) then
-      GetExecSwap3 := (Num12>=Num13)
-    else
-      GetExecSwap3 := false;
-  end
-  else
-    GetExecSwap3 := false;
-end;
-{$F+}
-{ Locate the text in the string. }
-function ExecSwapFindText(Arg: integer; Arg2: integer; Arg3: TStr79): boolean;
-var Idx17: integer;
-  Temp15: char;
-  Val15: byte absolute Temp15;
-  Buf10: array[1..6] of byte;
-  Idx18: integer absolute Buf10;
-  Temp16: TDataView absolute Arg3;
-  ParamView: TDataView absolute Arg2;
-begin
-  ExecSwapFindText := false;
-  if ((SwapToEmsValue<>0) or (SwapToDiskValue<>0)) then exit;
-  if (SwapToXmsValue=0) then
-  begin
-    SwapSizeCount := LinearAddress(ParamView.Total, @SetSwapMessages);
-    if (SwapSizeCount<=0) then exit;
-    if ((MainFlagValue<>0) and ((EmsInstalled<>0) and (not GetExecSwap3(SwapSizeCount)))) then
-    begin
-      ExecNum3Index := EmsPageFrame;
-      if (ExecNum3Index<>0) then
-      begin
-        Idx17 := (((SwapSizeCount + 16384) - 1) div 16384);
-        ExecNum2Index := AllocEmsPages(Idx17);
-        if (word(ExecNum2Index)<>65535) then
-        begin
-          SwapToEmsValue := 1;
-          if (MainFlag2Value<>0) then
-            SetSwapMessages(0);
-          ExecSwapFindText := true;
-          exit;
+      byte(Arg2) := Val4 + 65;
+    end else begin
+      if Val5=1 then begin
+        RunExecSwap := 7;
+      end else begin
+        if Val29=248 then begin
+          RunExecSwap := 6;
+        end else begin
+          if (Val29>=252) and (Num14<>2) then begin
+            RunExecSwap := 5;
+          end else begin
+            if Val29>=249 then begin
+              case Num7 of
+                355: begin
+                  RunExecSwap := 0;
+                end;
+                714, 1423: begin
+                  RunExecSwap := 1;
+                end;
+                2372: begin
+                  RunExecSwap := 2;
+                end;
+                else begin
+                  RunExecSwap := 4;
+                end;
+              end;
+            end else begin
+              if (Val29=240) and (Num7=2848) then begin
+                RunExecSwap := 3;
+              end else begin
+                if (Val30<>0) and (ExecSwapCallDos2(Arg)<>0) then begin
+                  RunExecSwap := 12;
+                end else begin
+                  RunExecSwap := 9;
+                end;
+              end;
+            end;
+          end;
         end;
       end;
     end;
-    if ((MainFlag4Value<>0) and GetXmsDrv) then
-    begin
-      Idx18 := ((SwapSizeCount + 1023) div 1024);
-      if (GetXmsDrv3(Idx18, ExecNum2Value)=0) then
-      begin
-        SwapToXmsValue := 1;
-        if (MainFlag2Value<>0) then
-          SetSwapMessages(0);
-        ExecSwapFindText := true;
-        exit;
-      end;
+  end;
+end;
+{$F+}
+{$F-}
+{ Return the swap information. }
+function GetExecSwap2(Arg: byte): byte;
+var
+  Val26: byte;
+  Val27: byte absolute Val26;
+  Temp5: shortint absolute Val26;
+  Val15: byte;
+  Val16: byte absolute Val15;
+begin
+  repeat
+    Val27 := RunExecSwap(Arg, Val16);
+    Arg := Val16;
+  until Val27<>8;
+  case Temp5 of
+    0..4: begin
+      GetExecSwap2 := 1;
     end;
-    if (Temp16.Val<>0) then
-    begin
-      ExecFlag2View := Arg3+#0;
-      if (pos(':', Arg3)=2) then
-        Temp15 := upcase(Temp16.Temp2)
-      else
-        Temp15 := DefaultDrive;
-      SwapToDiskFlag := (((ExecFlagValue<>0) or (not GetExecSwap2(Val15))) and ((diskfree((Val15 - 64))>SwapSizeCount)
-  and GetExecSwap(ExecNum4Value)));
-      if (SwapToDiskValue<>0) then
-        ExecSwapFindText := true;
+    else begin
+      GetExecSwap2 := 0;
     end;
   end;
 end;
-{ Run the child program. }
-function ExecSwapCopyText(Arg4: string; Arg5: byte; Arg2: pointer; Arg3: TStr79): integer;
-var Temp17: TStr127;
-  Val16: byte absolute Temp17;
-  Temp18: TStr127;
-  Val17: byte absolute Temp18;
-  Total3: longint;
-  Idx19: integer;
-  Num14: word absolute Idx19;
-  Idx20: integer;
-  ParamView2: longint absolute Arg2;
-  Temp19: TDataView absolute Arg4;
-  ParamView: TDataView absolute Arg2;
+{$F+}
+{$F-}
+{ Return the swap information. }
+function GetExecSwap3(Arg: longint): byte;
+var
+  Val14: byte;
+  Val15: byte;
+  Val16: byte absolute Val15;
+  Val17: byte;
+  Val45: byte;
+  Val46: byte absolute Val45;
+  Num30: word absolute Val45;
+  Val18: byte;
+  Val19: byte;
+  Num18: word absolute Val19;
 begin
-  if (not ExecSwapFindText(vHeapPtr.Idx14, Idx12, Arg3)) then
-    ExecSwapCopyText := (-5)
-  else
-  begin
-    if (Temp19.Val=0) then
-      Arg5 := 1;
-    Val17 := 0;
-    if (Arg5=0) then
-    begin
-      Idx20 := pos(' ', Arg4);
-      if (Idx20=0) then
-        Temp17 := Arg4
-      else
-      begin
-        Temp18 := copy(Arg4, Idx20, Temp19.Val);
-        Temp17 := copy(Arg4, 1, (Idx20 - 1));
+  if (MainFlag4=0) and (XmsDNumCount<>0) then begin
+    Num18 := (Arg + 1023) div 1024;
+    if GetXmsDrv2(Val16, Val46)=0 then begin
+      GetExecSwap3 := byte(Num30>=Num18);
+    end else begin
+      GetExecSwap3 := 0;
+    end;
+  end else begin
+    GetExecSwap3 := 0;
+  end;
+end;
+{$F+}
+{ Locate the text in the string. }
+function ExecSwapFindText(Arg: longint; Arg2: TStr79): byte;
+var
+  Val14: byte;
+  Val47: byte;
+  Num31: word absolute Val47;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Buf210: array[1..6] of byte;
+  Num32: word absolute Buf210;
+begin
+  ExecSwapFindText := 0;
+  if (SwapToEms<>0) or (SwapToDisk<>0) then begin
+  end else begin
+    if SwapToXms=0 then begin
+      SwapSize := LinearAddress(Arg, @SetSwapMessages);
+      if SwapSize<=0 then begin
+      end else begin
+        if (MainFlag<>0) and (EmsInstalled<>0) and (GetExecSwap3(SwapSize)=0) then begin
+          ExecNum2 := EmsPageFrame;
+          if ExecNum2<>0 then begin
+            Num31 := ((SwapSize + 16384) - 1) div 16384;
+            ExecNum := AllocEmsPages(Num31);
+            if ExecNum<>65535 then begin
+              SwapToEms := 1;
+              if ExecFlag<>0 then begin
+                SetSwapMessages(0);
+              end;
+              ExecSwapFindText := 1;
+              exit;
+            end;
+          end;
+        end;
+        if (MainFlag3<>0) and (GetXmsDrv<>0) then begin
+          Num32 := (SwapSize + 1023) div 1024;
+          if GetXmsDrv3(Num32, ExecNumValue)=0 then begin
+            SwapToXms := 1;
+            if ExecFlag<>0 then begin
+              SetSwapMessages(0);
+            end;
+            ExecSwapFindText := 1;
+            exit;
+          end;
+        end;
+        if (TOctetView15(Arg2).v)<>0 then begin
+          ExecFlag5View := Arg2+#0;
+          if pos(':', Arg2)=2 then begin
+            Val49 := byte(upcase(chr(TOctetView16(Arg2).v)));
+          end else begin
+            asm
+              mov ah,$19
+              int $21
+              add al,$41
+              mov Val49,al
+            end;
+          end;
+          SwapToDisk := byte(((ExecFlag2<>0) or (GetExecSwap2(Val49)=0)) and (diskfree(Val49 - 64)>SwapSize) and (
+  GetExecSwap(
+ExecFlag4)<>0));
+          if SwapToDisk<>0 then begin
+            ExecSwapFindText := 1;
+          end;
+        end;
       end;
-    end
-    else
-    begin
-      Temp17 := getenv('COMSPEC');
-      if (Temp19.Val<>0) then
-        Temp18 := '/C '+Arg4;
     end;
-    if (ParamView2<>0) then
-      ParamView.Temp(0, 0);
-    if (Temp19.Val=0) then
-    begin
-      Idx19 := ((LinearAddress(Branch2, @SetSwapMessages) shr 4) - 1);
-      if (ParamView2<>0) then
-        ParamView.Temp(1, ((Num14 - 240) shr 6));
+  end;
+end;
+{ Check the DOS return code. }
+function ExecSwapCopyText(Arg: string; Arg2: byte; Arg3: pointer; Arg4: TStr79): word;
+var
+  Buf211: array[1..128] of byte;
+  Total10: longint absolute Buf211;
+  Temp6: TStr127 absolute Buf211;
+  Buf212: array[1..128] of byte;
+  Val50: byte absolute Buf212;
+  Total11: longint absolute Buf212;
+  Temp7: TStr127 absolute Buf212;
+  Buf213: array[1..4] of byte;
+  Total12: longint absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Num33: word absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Num34: word absolute Buf215;
+begin
+  if ExecSwapFindText(Slot2, Arg4)=0 then begin
+    ExecSwapCopyText := 65531;
+  end else begin
+    if (TOctetView5(Arg).v)=0 then begin
+      Arg2 := 1;
     end;
-    Total3 := Branch2;
-    Branch2 := Branch;
+    Val50 := 0;
+    if Arg2=0 then begin
+      Num34 := pos(' ', Arg);
+      if Num34=0 then begin
+        Temp6 := Arg;
+      end else begin
+        Temp7 := copy(Arg, Num34, TOctetView5(Arg).v);
+        Temp6 := copy(Arg, 1, Num34 - 1);
+      end;
+    end else begin
+      Temp6 := getenv('COMSPEC');
+      if (TOctetView5(Arg).v)<>0 then begin
+        Temp7 := '/C '+Arg;
+      end;
+    end;
+    if longint(Arg3)<>0 then begin
+      TDataFields(Arg3).v(0, 0);
+    end;
+    if (TOctetView5(Arg).v)=0 then begin
+      Num33 := (LinearAddress(Slot4, @SetSwapMessages) shr 4) - 1;
+      if longint(Arg3)<>0 then begin
+        TDataFields(Arg3).v(1, (Num33 - 240) shr 6);
+      end;
+    end;
+    Total12 := Slot4;
+    Slot4 := Slot2;
     swapvectors;
-    SwapAndExec(Val16, Val17);                                          { Run the child program. }
+    asm
+      lea di,Total10
+      push ss
+      push di
+      lea di,Total11
+      push ss
+      push di
+      push cs
+      call SwapAndExec
+    end;
     swapvectors;
-    Branch2 := Total3;
-    if (ParamView2<>0) then
-    begin
-      if ((Temp19.Val<>0) or (DosStatus<>0)) then
-        ParamView.Temp(2, 0);
-      ParamView.Temp(3, 0);
+    Slot4 := Total12;
+    if longint(Arg3)<>0 then begin
+      if ((TOctetView5(Arg).v)<>0) or (DosStatus<>0) then begin
+        TDataFields(Arg3).v(2, 0);
+      end;
+      TDataFields(Arg3).v(3, 0);
     end;
     ExecSwapCopyText := DosStatus;
     SetExecSwap2;
   end;
 end;
 { Call the swap information. }
-function RunExecSwap2(Arg6: string; Arg3: byte): integer;
-var Buf11: array[1..12] of byte;
-  Val18: byte absolute Buf11;
-  Addr6: pointer absolute Buf11;
-  Idx21: integer;
-  Val19: byte absolute Idx21;
-  Idx22: integer;
-  Num15: word absolute Idx22;
-  Idx23: integer;
-  Val20: byte absolute Idx23;
-  Total4: longint;
-  Idx24: integer;
-  Temp20: TStr127;
-  Temp21: string absolute Temp20;
-  Temp22: TStr127;
-  Val21: byte absolute Temp22;
-  Temp23: string absolute Temp22;
-  Temp24: TByteArray20;
-  Temp25: TVariantFieldRec2 absolute Temp24;
-  Temp26: TVariantFieldRec3 absolute Temp24;
-  Temp27: TVariantFieldRec4 absolute Temp24;
-  Temp28: TDataView absolute Arg6;
+function RunExecSwap2(Arg: string; Arg2: byte): word;
+var Buf216: array[1..12] of byte; Val51: byte absolute Buf216; Addr4: pointer absolute Buf216; Buf217: array[1..2] of
+  byte;
+  Val52: byte absolute Buf217; Num35: word absolute Buf217; Buf218: array[1..2] of byte; Num36: word absolute Buf218;
+  Buf219: array[1..2] of byte; Val53: byte absolute Buf219; Num37: word absolute Buf219; Buf220: array[1..4] of byte;
+  Total13: longint absolute Buf220; Buf221: array[1..2] of byte; Num38: word absolute Buf221; Buf222: array[1..128] of
+  byte;
+  Temp8: TStr127 absolute Buf222; Buf223: array[1..128] of byte; Val54: byte absolute Buf223; Temp9: TStr127 absolute
+  Buf223;
+ Buf224: array[1..20] of byte; Val55: byte absolute Buf224; Temp10: TByteArray20 absolute Buf224;
 {$F-}
   { Return the swap information. }
-  function GetExecSwap4(var Addr5): boolean;
+  function GetExecSwap4(var Addr3): byte;
   begin
-    with Temp25 do
-    begin
-      ItemValue6 := 74;
-      ItemIndex4 := Idx13;
-      ItemIndex3 := integer(Addr5);
-      msdos(Registers(Temp24));
-      integer(Addr5) := ItemIndex3;
-      GetExecSwap4 := (not odd(ItemValue7));
+    with PFields2(@Val55)^ do begin
+      Val6 := 74;
+      Num8 := Slot6;
+      Num9 := word(Addr3);
+      msdos(Registers(Temp10));
+      word(Addr3) := Num9;
+      GetExecSwap4 := byte(not (odd(Val7)));
     end;
   end;
 {$F+}
 {$F-}
   { Set the swap information. }
-  procedure SetExecSwap3(Addr5: pointer);
+  procedure SetExecSwap3(Addr3: pointer);
   begin
-    with Temp26 do
-    begin
-      ItemValue8 := 26;
-      ItemWord2 := seg(Addr5^);
-      ItemWord := ofs(POctet(Addr5)^);
+    with PFields3(@Val55)^ do begin
+      Val8 := 26;
+      Num10 := seg(Addr3^);
+      Num11 := ofs(Addr3^);
     end;
-    msdos(Registers(Temp24));
+    msdos(Registers(Temp10));
   end;
 {$F+}
 {$F-}
   { Check the DOS return code. }
-  procedure ExecSwapCopyText2(var Addr5);
+  procedure ExecSwapCopyText2(var Addr3);
   begin
-    with Temp27 do
-    begin
-      ItemValue9 := 47;
-      msdos(Registers(Temp24));
-      pointer(Addr5) := ptr(ItemIndex6, ItemIndex5);
+    with PFields4(@Val55)^ do begin
+      Val9 := 47;
+      msdos(Registers(Temp10));
+      pointer(Addr3) := ptr(Num12, Num13);
     end;
   end;
 {$F+}
 begin
-  Idx21 := integer(memw[(Idx13 - 1): 3]);
-  Idx22 := ((LinearAddress(Branch2, Addr) shr 4) - 1);
-  Idx23 := (Idx21 - Idx22);
-  if ((Num15>0) and ((ExecNumWord shr 4)>Num15)) then
-    RunExecSwap2 := (-4)
-  else
-  begin
-    if (not GetExecSwap4(Val20)) then
-      RunExecSwap2 := (-2)
-    else
-    begin
-      Total4 := Branch2;
-      Branch2 := Branch;
-      if (Temp28.Val=0) then
-        Arg3 := 1;
-      Val21 := 0;
-      if (Arg3=0) then
-      begin
-        Idx24 := pos(' ', Arg6);
-        if (Idx24=0) then
-          Temp20 := Arg6
-        else
-        begin
-          Temp22 := copy(Arg6, Idx24, Temp28.Val);
-          Temp20 := copy(Arg6, 1, (Idx24 - 1));
-        end;
-      end
-      else
-      begin
-        Temp20 := getenv('COMSPEC');
-        if (Temp28.Val<>0) then
-          Temp22 := '/C '+Arg6;
+  Num35 := memw[Slot6 - 1: 3];
+  Num36 := (LinearAddress(Slot4, Slot3) shr 4) - 1;
+  Num37 := Num35 - Num36;
+  if (Num36>0) and ((ExecFlag3Word shr 4)>Num36) then begin
+    RunExecSwap2 := 65532;
+  end else begin
+    if GetExecSwap4(Val53)=0 then begin
+      RunExecSwap2 := 65534;
+    end else begin
+      Total13 := Slot4;
+      Slot4 := Slot2;
+      if (TOctetView5(Arg).v)=0 then begin
+        Arg2 := 1;
       end;
-      ExecSwapCopyText2(Val18);
+      Val54 := 0;
+      if Arg2=0 then begin
+        Num38 := pos(' ', Arg);
+        if Num38=0 then begin
+          Temp8 := Arg;
+        end else begin
+          Temp9 := copy(Arg, Num38, TOctetView5(Arg).v);
+          Temp8 := copy(Arg, 1, Num38 - 1);
+        end;
+      end else begin
+        Temp8 := getenv('COMSPEC');
+        if (TOctetView5(Arg).v)<>0 then begin
+          Temp9 := '/C '+Arg;
+        end;
+      end;
+      ExecSwapCopyText2(Val51);
       swapvectors;
-      exec(Temp21, Temp23);
+      exec(Temp8, Temp9);
       swapvectors;
-      SetExecSwap3(Addr6);
-      if (not GetExecSwap4(Val19)) then
-        RunExecSwap2 := (-3)
-      else
-      begin
-        Branch2 := Total4;
+      SetExecSwap3(Addr4);
+      if GetExecSwap4(Val52)=0 then begin
+        RunExecSwap2 := 65533;
+      end else begin
+        Slot4 := Total13;
         RunExecSwap2 := DosStatus;
       end;
     end;
   end;
 end;
-{ Install the service routine. }
+{ Set the swap information. }
 procedure SetExecSwap4;
 begin
-  ExitAddress := ExecBuf2Count;
+  ExitAddress := ExecTotal;
   SetExecSwap2;
 end;
-{$L ExecSwap.OBJ}
+{$F-}
+procedure SwapAndExec; external;
+{$F+}
+procedure SetSwapMessages(Arg: byte); external;
+function EmsInstalled: byte; external;
+{$F-}
+function LinearAddress(Arg: longint; Arg2: pointer): longint; external;
+{$F+}
+function EmsPageFrame: word; external;
+function AllocEmsPages(Arg: word): word; external;
+procedure FreeEmsPages(Arg: word); external;
 begin
-  SwapToEmsValue := 0;
-  SwapToXmsValue := 0;
-  SwapToDiskValue := 0;
-  SwapSizeCount := 0;
-  ExecBuf2Count := ExitAddress;
-  Addr2 := @SetExecSwap4;
+  SwapToEms := 0;
+  SwapToXms := 0;
+  SwapToDisk := 0;
+  SwapSize := 0;
+  ExecTotal := ExitAddress;
+  Slot5 := @SetExecSwap4;
 end.

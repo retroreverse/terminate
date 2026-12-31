@@ -1,69 +1,45 @@
-"""Run TPC.EXE (BP 7.0/7.01) headless under emu2.  compile(dir, main, opts) -> log text"""
+"""Headless TPC runner (emu2); toolchains are copied into a scratch workdir, never modified."""
 
 import os
-import pathlib
 import shutil
 import subprocess
+from pathlib import Path
 
-EMU = os.environ.get(
-    "EMU2",
-    str(pathlib.Path(__file__).resolve().parents[2] / "terminate-142/tools/bin/emu2"),
-)
-TC = os.environ.get("T142_TC") or str(
-    pathlib.Path.home() / "uhome/DOS/Borland Turbo Pascal 7.01 (3.5-720k)/BP/BIN"
-)
+ROOT = os.environ.get("DEDOS_WORKSPACE", str(Path(__file__).resolve().parents[4]))
+EMU = os.environ.get("EMU2", ROOT + "/tools/emu2/emu2")
+HOMES = {"tp700": ROOT + "/toolchains/tp700"}
 
 
-def prep(d, tc=None):
-    d = pathlib.Path(d).resolve()
-    d.mkdir(parents=True, exist_ok=True)
-    for f in ("TPC.EXE", "TURBO.TPL"):
-        if not (d / f).exists():
-            shutil.copy(pathlib.Path(tc or TC) / f, d / f)
-    return d
-
-
-def compile(d, main, opts=("/GD", "/B"), tc=None, timeout=300):
-    d = prep(d, tc)
-    env = dict(os.environ, EMU2_DEFAULT_DRIVE="C", EMU2_DRIVE_C=str(d))
-    r = subprocess.run(
-        [EMU, "TPC.EXE", *opts, main],
-        cwd=d,
+def run(wd, prog, args, timeout=300):
+    env = dict(
+        os.environ,
+        EMU2_DRIVE_C=wd,
+        EMU2_CWD="C:\\",
+        EMU2_DEFAULT_DRIVE="C:",
+        EMU2_PROGNAME="C:\\" + prog.upper(),
+    )
+    p = subprocess.run(
+        [EMU, os.path.join(wd, prog)] + args,
+        cwd=wd,
         env=env,
         stdin=subprocess.DEVNULL,
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
         timeout=timeout,
     )
-    log = (r.stdout + r.stderr).decode("cp437")
-    if "Too many find-first DTA areas opened" not in log:
-        return log
+    return p.stdout.decode("cp437", "replace")
 
-    # Some emu2 builds run out of search slots on large uses lists.
-    # Give that TPC invocation the same files and options under DOSBox.
-    output = d / "TPC.LOG"
-    output.unlink(missing_ok=True)
-    conf = d / "tpc.conf"
-    conf.write_text(
-        f"""[dosbox]
-startup_verbosity=quiet
-[cpu]
-cpu_cycles=max
-[mixer]
-nosound=true
-[autoexec]
-mount c "{d}"
-c:
-TPC.EXE {' '.join(opts)} {main} > TPC.LOG
-exit
-"""
-    )
-    subprocess.run(
-        ["dosbox-staging", "--noprimaryconf", "--nolocalconf", "-conf", str(conf)],
-        cwd=d,
-        env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=True,
-        timeout=timeout,
-    )
-    return output.read_text(encoding="cp437")
+
+def setup(wd, tc):
+    os.makedirs(wd, exist_ok=True)
+    for n in ("TPC.EXE", "TURBO.TPL"):
+        s = os.path.join(HOMES[tc], n)
+        t = os.path.join(wd, n)
+        if not os.path.exists(t):
+            shutil.copyfile(s, t)
+
+
+def compile_(wd, src, opts=("/B", "/GD"), tc="tp700"):
+    setup(wd, tc)
+    out = run(wd, "TPC.EXE", list(opts) + [src])
+    return ("bytes code" in out and "Error " not in out), out

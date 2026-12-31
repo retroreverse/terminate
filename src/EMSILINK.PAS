@@ -1,675 +1,617 @@
 { EMSI mailer handshake. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit EmsiLink;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure EmsiLinkWriteLine(Arg: string);
-function RunEmsiLink(var Arg2: openstring; var Arg3; var Arg4; var Arg5; var Arg6; var Arg7; var Arg8; Arg: byte):
-  boolean;
+function RunEmsiLink(var Arg; var Arg2; var Arg3; var Arg4; var Arg5; var Arg6; Arg7: byte; var Arg8): byte;
+function GetEmsiLink(Arg: byte): string;
+procedure ScanEmsiLink;
 implementation
-uses NodeList, Iemsi, FileTime, TermUtil, LoginMac, ApCom, ApMisc, Windows, MenuFmt, StrUtil, HexTools;
+uses Dos, Overlay, TermCnst, TermVars, TermUtil, Iemsi, FileTime, TermEng, ApCom, Windows, MenuFmt, StrUtil, HexTools,
+  ApMisc;
 type
-  Temp=array[0..65519] of byte;
-  NlB=function(Arg9: longint): byte;
-  TWriteProc=procedure(Arg9: longint; Arg10: byte);
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock1902=record case byte of 0: (f: integer); 1: (x: array[1..190] of byte) end;
-  TBlock1903=record case byte of 0: (f: TByteArray8); 1: (x: array[1..190] of byte) end;
-  TBlock4=record case byte of 0: (f: byte); 1: (x: array[1..4] of byte) end;
-  TBlock56=record case byte of 0: (f: byte); 1: (x: array[1..56] of byte) end;
-  TDataFile=file of byte;
-  Temp2=array[1..20] of char;
-  Temp3=array[1..60] of char;
-  TDataView=record case word of 0: (Val: byte);
-    1: (Buf2: array[1..65000] of char);
-    2: (Buf3: array[1..65000] of byte) end;
-  TVariantFieldRec=record case word of 0: (ItemCount: longint);
-    1: (Filler: array[1..4] of byte; ItemIndex: integer);
-    2: (Filler2: array[1..6] of byte; ItemIndex2: integer);
-    3: (Filler3: array[1..8] of byte; ItemIndex3: integer);
-    4: (Filler4: array[1..9] of byte; ItemBuffer: array[0..120] of byte);
-    5: (Filler5: array[1..69] of byte; ItemBuffer2: array[0..60] of byte);
-    6: (Filler6: array[1..90] of byte; ItemIndex4: integer);
-    7: (Filler7: array[1..92] of byte; ItemIndex5: integer);
-    8: (Filler8: array[1..94] of byte; ItemIndex6: integer);
-    9: (Filler9: array[1..96] of byte; ItemIndex7: integer);
-    10: (Filler10: array[1..97] of byte; ItemBuffer3: array[0..32] of byte);
-    11: (Filler11: array[1..114] of byte; ItemIndex8: integer) end;
-  TVariantFieldRec2=record case word of 0: (Idx: integer);
-    1: (Num7: word);
-    2: (Val2: byte);
-    3: (Buf4: array[1..3] of byte);
-    4: (Filler12: array[1..1] of byte; Val3: byte) end;
-  TVariantFieldRec3=record case word of 0: (Temp4: TByteArray130);
-    1: (Temp5: TVariantFieldRec);
-    2: (Val4: byte);
-    3: (Buf5: array[1..130] of byte);
-    4: (Filler13: array[1..4] of byte; Val5: byte);
-    5: (Filler14: array[1..6] of byte; Num8: word);
-    6: (Filler15: array[1..8] of byte; Num9: word);
-    7: (Filler16: array[1..10] of byte; Temp6: Temp3);
-    8: (Filler17: array[1..70] of byte; Temp7: Temp2);
-    9: (Filler18: array[1..90] of byte; Num10: word);
-    10: (Filler19: array[1..92] of byte; Num11: word);
-    11: (Filler20: array[1..94] of byte; Num12: word);
-    12: (Filler21: array[1..96] of byte; Num13: word);
-    13: (Filler22: array[1..96] of byte; Idx2: integer);
-    14: (Filler23: array[1..114] of byte; Idx3: integer);
-    15: (Filler24: array[1..128] of byte; Idx4: integer) end;
-  POctet=^byte;
-  PString=^string;
-  PDataView=^TDataView;
+  TBlock1=record case byte of 0: (p: array[0..0] of byte; v: TStr25) end; PField=^TBlock1;
+  TFields=record case byte of 0: (Val: byte); 1: (Buf190: array[0..0] of byte; Buf191: array[1..2] of record v: byte;
+ f: array[1..25] of byte end); 2: (Buf192: array[0..0] of byte; Buf193: array[1..2] of TStr25) end;
+  PFields=^TFields;
+  TFields2=record case byte of 0: (Total8: longint); 1: (Buf190: array[0..3] of byte; Num6: word); 2: (Buf192:
+  array[0..5] of
+byte; Num7: word); 3: (Buf194: array[0..7] of byte; Num8: word); 4: (Buf195: array[0..8] of byte; Buf196: array[0..1] of
+byte); 5: (Buf197: array[0..68] of byte; Buf198: array[0..1] of byte); 6: (Buf199: array[0..89] of byte; Num9: word); 7: (
+  Buf200: array[0..91] of byte; Num10: word); 8: (Buf201: array[0..93] of byte; Num11: word); 9: (Buf202: array[0..95] of
+  byte;
+Num12: word); 10: (Buf203: array[0..96] of byte; Buf204: array[0..1] of byte); 11: (Buf205: array[0..113] of byte;
+Num13: word) end; PFields2=^TFields2;
 var
-  UILong2View: NlB absolute UILong2;
-  UILongView: TWriteProc absolute UILong;
-  UserBuf24Buffer: array[0..343] of TBlock190 absolute UserBuf24;
-  UserBuf27Buffer: array[0..343] of TBlock190 absolute UserBuf27;
-  ImpoNumBuffer3: array[0..343] of TBlock1902 absolute ImpoNum;
-  ImpoFlag3Buffer: array[0..343] of TBlock1902 absolute ImpoFlag3;
-  KeysFlag12Buffer: array[0..343] of TBlock1902 absolute KeysFlag12;
-  FidoNum6Buffer: array[0..343] of TBlock1902 absolute FidoNum6;
-  ImpoNumBuffer: array[0..343] of TBlock1903 absolute ImpoNum;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  MonthAbbrevBuffer: array[0..16379] of TBlock4 absolute MonthAbbrev;
-  UserFlag19Buffer: array[0..1169] of TBlock56 absolute UserFlag19;
-  EmsiBufValue: byte absolute EmsiBuf;
-  EmsiNum2Value: byte absolute EmsiNum2;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag46Value: byte absolute ConfFlag46;
-  UserFlag20Value: byte absolute UserFlag20;
-  InfoFlag109Value: byte absolute InfoFlag109;
-  InfoFlag114Value: byte absolute InfoFlag114;
-  InfoFlag115Value: byte absolute InfoFlag115;
-  UserBuf46Value: byte absolute UserBuf46;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  DialFlag34Value: byte absolute DialFlag34;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  FileFlag15Value: byte absolute FileFlag15;
-  InfoBuf213Value: byte absolute InfoBuf213;
-  MainFlag18Value: byte absolute MainFlag18;
-  DialFlag34Ch: char absolute DialFlag34;
-  LastKeyIndex: integer absolute LastKey;
-  EmsiNumIndex: integer absolute EmsiNum;
-  SwapBytesIndex: integer absolute SwapBytes;
-  DialNum3Index: integer absolute DialNum3;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  EmsiFlagIndex: integer absolute EmsiFlag;
-  EmsiNum3Index: integer absolute EmsiNum3;
-  HostNum3Index: integer absolute HostNum3;
-  EmsiNum4Index: integer absolute EmsiNum4;
-  EmsiNum5Index: integer absolute EmsiNum5;
-  EmsiNum6Index: integer absolute EmsiNum6;
-  EmsiNum7Index: integer absolute EmsiNum7;
-  InfoNum24Index: integer absolute InfoNum24;
-  InfoNum25Index: integer absolute InfoNum25;
-  PhonNum9Index: integer absolute PhonNum9;
-  SwapBytesCount: longint absolute SwapBytes;
-  HostNum2Count: longint absolute HostNum2;
-  ConfLong2Count: longint absolute ConfLong2;
-  InfoFlag169Flag: boolean absolute InfoFlag169;
-  FidoLong2Ptr: pointer absolute FidoLong2;
-  SwapBytesPtr: pointer absolute SwapBytes;
-  EmsiBufView: TStr10 absolute EmsiBuf;
-  BlankFieldText: string absolute BlankField;
-  EmsiBufText: string absolute EmsiBuf;
-  DialFlag22Text: string absolute DialFlag22;
-  InfoFlag29Text: string absolute InfoFlag29;
-  InfoBuf213View: TStr79 absolute InfoBuf213;
-  InfoBuf184Text: string absolute InfoBuf184;
-  UserBuf28Text: string absolute UserBuf28;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  InfoBuf213Text: string absolute InfoBuf213;
-  EmsiNumWord: word absolute EmsiNum;
-  ConfNum7Word: word absolute ConfNum7;
-  EmsiFlagWord: word absolute EmsiFlag;
-  EmsiNum3Word: word absolute EmsiNum3;
-  HostNum3Word: word absolute HostNum3;
-  EmsiNum4Word: word absolute EmsiNum4;
-  EmsiNum5Word: word absolute EmsiNum5;
-  EmsiNum6Word: word absolute EmsiNum6;
-  EmsiNum7Word: word absolute EmsiNum7;
-  InfoNum24Word: word absolute InfoNum24;
-  InfoNum25Word: word absolute InfoNum25;
-  PhonNum9Word: word absolute PhonNum9;
-  InfoNum26Word: word absolute InfoNum26;
-  EmsiNum3View: TByteArray12 absolute EmsiNum3;
-{$F+}
-function GetEmsiLink(Arg: byte): string; forward;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
+  EmsiTotalPtr: pointer absolute EmsiTotal;
+  IemsTotalPtr: pointer absolute IemsTotal;
+  EmsiAreaValue: byte absolute EmsiArea;
+  EngTotalPtr: pointer absolute EngTotal;
+  DialFlag11View: TStr1 absolute DialFlag11;
+  ZoneFlagView: TStr1 absolute ZoneFlag;
+  Slot26: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf5;
+  UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
+  InfoBuf11View: TStr40 absolute InfoBuf11;
+  InfoFlag78View: TStr40 absolute InfoFlag78;
+  Slot130: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf9;
+  UserBuf9Buffer: array[0..1] of TStr189 absolute UserBuf9;
+  Slot44: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoBuf;
+  Slot21: array[0..1] of record v: TByteArray8; f: array[1..182] of byte end absolute ImpoBuf;
+  Slot45: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoFlag5;
+  Slot46: array[0..1] of record v: word; f: array[1..188] of byte end absolute KeysFlag18;
+  Slot47: array[0..1] of record v: word; f: array[1..188] of byte end absolute FidoBuf3;
+  Slot95: array[0..1] of record v: byte; f: array[1..55] of byte end absolute UserFlag32;
+  EmsiFlag5Word: word absolute EmsiFlag5;
+  EmsiNum2View: TByteArray12 absolute EmsiNum2;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIFlag45Text: string absolute UIFlag45;
+  InfoArea191Value: byte absolute InfoArea191;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
 { Write a line of text. }
 procedure EmsiLinkWriteLine(Arg: string);
-var Temp8: TDataView absolute Arg;
 begin
-  if (Temp8.Val<>0) then
-  begin
-    MainFlag18Value := ConfFlag35Value;
+  if (TOctetView5(Arg).v)<>0 then begin
+    UserFlag51 := SetuFlag33;
     Arg := ReplaceChars(Arg, [95], 32);
-    RunTermUtil2(Arg);
-    writeln(#13+MenuFmtReadDate+' '+MenuFmtReadTime2+' '+Arg);
-    MainFlag18Value := ConfFlag36Value;
+    RunTermEng3(Arg);
+    writeln(output, #13+MenuFmtReadDate+' '+MenuFmtReadTime2+' '+Arg);
+    UserFlag51 := SetuFlag34;
   end;
 end;
 { Get emsi link. }
 function GetEmsiLink(Arg: byte): string;
-var Val6: byte;
-  Temp9: string;
-  Val7: byte absolute Temp9;
+var
+  Buf206: array[1..256] of byte;
+  Val2: byte absolute Buf206;
+  Temp: string absolute Buf206;
 begin
-  Val7 := 0;
-  inc(ConfNum7Index);
-  Val6 := 0;
-  while ((PDataView(FidoLong2Ptr)^.Buf3[ConfNum7Index]<>Arg) and ((PDataView(FidoLong2Ptr)^.Buf3[ConfNum7Index]<>0) and (
-  Val6<254))) do
-  begin
-    Temp9 := Temp9+PDataView(FidoLong2Ptr)^.Buf2[ConfNum7Index];
-    inc(ConfNum7Index);
-    inc(Val6);
+  Val2 := 0;
+  inc(FileNum19);
+  while ((POctetAt0(IemsTotal)^[FileNum19])<>Arg) and ((POctetAt0(IemsTotal)^[FileNum19])<>0) do begin
+    if Val2<255 then begin
+      Temp := Temp+chr(POctetAt0(IemsTotal)^[FileNum19]);
+    end;
+    inc(FileNum19);
   end;
-  inc(ConfNum7Index);
-  GetEmsiLink := GetStrUtil15(Temp9);
+  inc(FileNum19);
+  GetEmsiLink := GetStrUtil15(Temp);
+end;
+{ Scan emsi link. }
+procedure ScanEmsiLink;
+var
+  Buf206: array[1..256] of byte;
+  Val2: byte absolute Buf206;
+begin
+  Val2 := 0;
+  inc(FileNum19);
+  while not ((POctetAt0(IemsTotal)^[FileNum19]) in [0, 125]) do begin
+    with PFields(EmsiTotalPtr)^ do begin
+      if Val<20 then begin
+        inc(Val);
+        while not ((POctetAt0(IemsTotal)^[FileNum19]) in [0, 32, 64, 125]) do begin
+          if Buf191[Val].v<25 then begin
+            Buf193[Val] := Buf193[Val]+chr(POctetAt0(IemsTotal)^[FileNum19]);
+          end;
+          inc(FileNum19);
+        end;
+        if (POctetAt0(IemsTotal)^[FileNum19])=64 then begin
+          while not ((POctetAt0(IemsTotal)^[FileNum19]) in [0, 32, 125]) do begin
+            inc(FileNum19);
+          end;
+        end;
+      end;
+    end;
+    if (POctetAt0(IemsTotal)^[FileNum19])<>125 then begin
+      inc(FileNum19);
+    end;
+  end;
+  inc(FileNum19);
 end;
 { Run emsi link. }
-function RunEmsiLink(var Arg2: openstring; var Arg3; var Arg4; var Arg5; var Arg6; var Arg7; var Arg8; Arg: byte):
-  boolean;
-label Branch, Branch2, Branch3, Branch4, Branch5, Branch6, Branch7, Branch8;
-var Temp10: TVariantFieldRec2;
-  Num14: word;
-  Idx5: integer absolute Num14;
-  Num15: word;
-  Idx6: integer absolute Num15;
-  Num16: word;
-  Idx7: integer absolute Num16;
-  Num17: word;
-  Temp11: TVariantFieldRec3;
+function RunEmsiLink(var Arg; var Arg2; var Arg3; var Arg4; var Arg5; var Arg6; Arg7: byte; var Arg8): byte;
+var
+  Val3: byte;
+  Val4: byte;
+  Val5: byte absolute Val4;
+  Val6: byte;
+  Val7: byte absolute Val6;
+  Num14: word absolute Val6;
+  Buf207: array[1..2] of byte;
+  Num15: word absolute Buf207;
+  Buf208: array[1..2] of byte;
+  Num16: word absolute Buf208;
+  Buf209: array[1..2] of byte;
+  Num17: word absolute Buf209;
+  Buf210: array[1..2] of byte;
+  Num18: word absolute Buf210;
+  Buf211: array[1..2] of byte;
+  Num19: word absolute Buf211;
+  Buf212: array[1..14] of byte;
+  Num20: word absolute Buf212;
+  Buf213: array[1..18] of byte;
+  Num21: word absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Num22: word absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Num23: word absolute Buf215;
+  Buf216: array[1..2] of byte;
+  Num24: word absolute Buf216;
+  Buf217: array[1..20] of byte;
+  Temp2: TCharArray20 absolute Buf217;
+  Buf218: array[1..60] of byte;
+  Temp3: TCharArray60 absolute Buf218;
+  Buf219: array[1..2] of byte;
+  Num25: word absolute Buf219;
+  Buf220: array[1..2] of byte;
+  Num26: word absolute Buf220;
+  Buf221: array[1..2] of byte;
+  Val8: byte absolute Buf221;
+  Buf222: array[1..4] of byte;
+  Val9: byte absolute Buf222; label Branch, Branch2, Branch3, Branch4, Branch5, Branch6, Branch7, Branch8;
   { Mark the start of the interval. }
   procedure EmsiLinkReadDateError;
   begin
-    fillchar(Temp11.Temp4, 130, 0);
-    with Temp11.Temp5 do
-    begin
-      ItemCount := 65647;
-      if (UserFlag20Value<>0) then
-      begin
-        ItemIndex := 105;
-        ItemIndex2 := 0;
-        ItemIndex3 := 61;
-      end
-      else
-      begin
-        ItemIndex := 255;
-        ItemIndex2 := StrUtilParseNumber(copy(BlankFieldText, 1, 2));
-        ItemIndex3 := StrUtilParseNumber(copy(BlankFieldText, (pos('.', BlankFieldText) + 1), 2));
+    fillchar(Val9, 130, 0);
+    with PFields2(@Val9)^ do begin
+      Total8 := 65647;
+      if EmsiFlag3<>0 then begin
+        Num6 := 105;
+        Num7 := 0;
+        Num8 := 61;
+      end else begin
+        Num6 := 255;
+        Num7 := LeadingNumber(copy(UtilArea, 1, 2));
+        Num8 := LeadingNumber(copy(UtilArea, pos('.', UtilArea) + 1, 2));
       end;
-      FileFlag15Text := GetStrUtil13('KÛ'#26'í„'#3'éü'#15'¡˚â,'#20'“', 5445);
-      for ConfNum7Word := 1 to FileFlag15Value do
-        ItemBuffer[ConfNum7Index] := FileFlag15Buffer[ConfNum7Index];
-      FileFlag15Text := PString(@UserBuf24Buffer[ConfFlag46Value].f)^;
-      delete(FileFlag15Text, 20, 255);
-      for ConfNum7Word := 1 to FileFlag15Value do
-        ItemBuffer2[ConfNum7Index] := FileFlag15Buffer[ConfNum7Index];
-      ItemIndex4 := ImpoNumBuffer3[ConfFlag46Value].f;
-      ItemIndex5 := ImpoFlag3Buffer[ConfFlag46Value].f;
-      ItemIndex6 := KeysFlag12Buffer[ConfFlag46Value].f;
-      ItemIndex7 := FidoNum6Buffer[ConfFlag46Value].f;
-      for ConfNum7Word := 1 to byte(Arg8) do
-        ItemBuffer3[ConfNum7Index] := Temp(Arg8)[ConfNum7Index];
-      if (InfoFlag109Value<>0) then
-      begin
-        ItemIndex8 := 8;
-        byte(Arg6) := 9;
-      end
-      else
-      begin
-        ItemIndex8 := 4;
-        byte(Arg6) := 6;
+      ImpoFlag7Text := GetStrUtil13('KÛ'#26'í„'#3'éü'#15'¡˚â,'#20'“', 5445);
+      for FileNum19 := 1 to ImpoFlag7 do begin
+        Buf196[FileNum19] := ImpoFlag7Buffer[FileNum19];
       end;
+      ImpoFlag7Text := UserBuf5Buffer[FidoFlag13];
+      delete(ImpoFlag7Text, 20, 255);
+      for FileNum19 := 1 to ImpoFlag7 do begin
+        Buf198[FileNum19] := ImpoFlag7Buffer[FileNum19];
+      end;
+      Num9 := Slot44[FidoFlag13].v;
+      Num10 := Slot45[FidoFlag13].v;
+      Num11 := Slot46[FidoFlag13].v;
+      Num12 := Slot47[FidoFlag13].v;
+      for FileNum19 := 1 to byte(Arg6) do begin
+        Buf204[FileNum19] := TOctetAt0(Arg6)[FileNum19];
+      end;
+      if (EmsiFlag4<>0) and (DialTotal5>2400) then begin
+        Num13 := 8;
+        byte(Arg4) := 10;
+      end else begin
+        Num13 := 4;
+        byte(Arg4) := 6;
+      end;
+      Num14 := 0;
+      UIAddr2View(EngTotal, 31);
+      for FileNum19 := 0 to 127 do begin
+        Num14 := UpdateCrc(mem[seg(Val5): ofs(Val9) + FileNum19], Num14);
+        UIAddr2View(EngTotal, mem[sseg: ofs(Val9) + FileNum19]);
+      end;
+      Num14 := UpdateCrc(0, Num14);
+      Num14 := UpdateCrc(0, Num14);
+      UIAddr2View(EngTotal, Val5);
+      UIAddr2View(EngTotal, Val7);
     end;
-    Temp10.Idx := 0;
-    UILongView(SwapBytesCount, 31);
-    for ConfNum7Index := 0 to 127 do
-    begin
-      Temp10.Idx := UpdateCrc(mem[seg(Temp10.Num7): (ofs(Temp11.Val4) + word(ConfNum7Index))], Temp10.Idx);
-      UILongView(SwapBytesCount, mem[sseg: (ofs(Temp11.Val4) + word(ConfNum7Index))]);
-    end;
-    Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-    Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-    UILongView(SwapBytesCount, Temp10.Val3);
-    UILongView(SwapBytesCount, Temp10.Val2);
   end;
 begin
-  RunEmsiLink := false;
-  byte(Arg3) := 0;
-  byte(Arg4) := 0;
-  byte(Arg2[0]) := 0;
+  RunEmsiLink := 0;
+  byte(Arg) := 0;
+  byte(Arg2) := 0;
+  longint(Arg8) := 0;
   StartClock(8);                                                        { Mark the start of the interval. }
-  while ((UILong2View(SwapBytesCount)=0) and (GetApCom3(DialNum3Index, SwapBytesIndex) and (ElapsedSecs(8)<5))) do
-  begin
-    UILongView(SwapBytesCount, 13);
+  while (UIAddr3View(EngTotal)=0) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(8)<5) do begin
+    UIAddr2View(EngTotal, 13);
     WaitTicks(25);
   end;
-  InfoFlag169Flag := IemsiReadKey(EmsiBufValue, 4);
-  if GetApCom3(DialNum3Index, SwapBytesIndex) then
-  begin
-    if (((copy(EmsiBufText, 1, 2)<>'**') and (UserBuf46Value=0)) or (UserBuf46Value=2)) then
-    begin
-      UILongView(SwapBytesCount, 241);
+  FidoFlag23 := IemsiReadKey(EmsiArea, 4);
+  if GetApCom3(EngTotal)<>0 then begin
+    if ((copy(EmsiArea, 1, 2)<>'**') and (UserFlag38=0)) or (UserFlag38=2) then begin
+      UIAddr2View(EngTotal, 241);
       StartClock(8);
-      DialFlag34Value := 0;
+      ImpoFlag6 := 0;
       repeat
-        TermUtilCopyData(DialFlag34Value);
-      until ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or ((ElapsedSecs(8)>=5) or (DialFlag34Value=5)));
-      if ((ElapsedSecs(8)>=5) or (not GetApCom3(DialNum3Index, SwapBytesIndex))) then
-      begin
+        TermEngCopyData(ImpoFlag6);
+      until (GetApCom3(EngTotal)=0) or (ElapsedSecs(8)>=5) or (ImpoFlag6=5);
+      if (ElapsedSecs(8)>=5) or (GetApCom3(EngTotal)=0) then begin
         EmsiLinkWriteLine('No response, aborting');
         exit;
       end;
-      if (DialFlag34Value<>5) then
-      begin
+      if ImpoFlag6<>5 then begin
         EmsiLinkWriteLine('Bad response, aborting');
         exit;
       end;
-      EmsiNum2Value := 0;
-      DialFlag34Value := 0;
+      EmsiFlag2 := 0;
+      ImpoFlag6 := 0;
       repeat
         EmsiLinkWriteLine('Yoohoo');
         EmsiLinkReadDateError;
         StartClock(8);                                                  { Mark the start of the interval. }
-        while ((UILong2View(SwapBytesCount)=0) and (GetApCom3(DialNum3Index, SwapBytesIndex) and (ElapsedSecs(8)<5))) do
-        begin
+        while (UIAddr3View(EngTotal)=0) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(8)<5) do begin
         end;
-        inc(EmsiNum2Value);
-        TermUtilCopyData(DialFlag34Value);
-      until ((EmsiNum2Value>3) or ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or (DialFlag34Value=6)));
-      if (EmsiNum2Value>3) then exit;
+        inc(EmsiFlag2);
+        TermEngCopyData(ImpoFlag6);
+      until (EmsiFlag2>3) or (GetApCom3(EngTotal)=0) or (ImpoFlag6=6);
+      if EmsiFlag2>3 then begin
+        exit;
+      end;
       StartClock(8);
       repeat
-        TermUtilCopyData(DialFlag34Value);
-      until ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or ((ElapsedSecs(8)>5) or (DialFlag34Value=241)));
-      if (DialFlag34Value<>241) then exit;
-      UILongView(SwapBytesCount, 5);
-      EmsiNum2Value := 0;
-      while true do
-      begin
+        TermEngCopyData(ImpoFlag6);
+      until (GetApCom3(EngTotal)=0) or (ElapsedSecs(8)>5) or (ImpoFlag6=241);
+      if ImpoFlag6<>241 then begin
+        exit;
+      end;
+      UIAddr2View(EngTotal, 5);
+      EmsiFlag2 := 0;
+      while true do begin
         StartClock(8);
         repeat
-          TermUtilCopyData(DialFlag34Value);
-        until ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or ((ElapsedSecs(8)>5) or (DialFlag34Value=31)));
-        if (DialFlag34Value<>31) then exit;
-        EmsiLinkWriteLine('2U2');
-        StartClock(8);
-        for ConfNum7Index := 0 to 129 do
-        begin
-Branch:
-          if ((not TermUtilCopyData(DialFlag34Value)) and (GetApCom3(DialNum3Index, SwapBytesIndex) and (ElapsedSecs(
-  8)<10))) then goto Branch;
-          mem[sseg: (ofs(Temp11.Val4) + word(ConfNum7Index))] := DialFlag34Value;
-          if ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or (ElapsedSecs(8)>10)) then
-            ConfNum7Index := 127;
+          TermEngCopyData(ImpoFlag6);
+        until (GetApCom3(EngTotal)=0) or (ElapsedSecs(8)>5) or (ImpoFlag6=31);
+        if ImpoFlag6<>31 then begin
+          exit;
         end;
-        Temp10.Idx := 0;
-        for ConfNum7Index := 0 to 127 do
-          Temp10.Idx := UpdateCrc(mem[sseg: (ofs(Temp11.Val4) + word(ConfNum7Index))], Temp10.Idx);
-        Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-        Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-        if (swap(Temp11.Idx4)=word(Temp10.Idx)) then
-        begin
-          UILongView(SwapBytesCount, 6);
-          Arg2 := LongStr(Temp11.Num10)+':'+LongStr(Temp11.Num11)+'/'+LongStr(Temp11.Num12);
-          if (Temp11.Idx2<>0) then
-            Arg2 := Arg2+'.'+LongStr(Temp11.Num13);
-          if ((word(Temp11.Idx3) and 32768)<>32768) then
-          begin
-            byte(Arg4) := 1;
+        EmsiLinkWriteLine('2U2');
+        StartClock(8);                                                  { Mark the start of the interval. }
+        for FileNum19 := 0 to 129 do begin
+          while (TermEngCopyData(ImpoFlag6)=0) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(8)<10) do begin
+          end;
+          mem[sseg: ofs(Val9) + FileNum19] := ImpoFlag6;
+          if (GetApCom3(EngTotal)=0) or (ElapsedSecs(8)>10) then begin
+            FileNum19 := 127;
+          end;
+        end;
+        Num14 := 0;
+        for FileNum19 := 0 to 127 do begin
+          Num14 := UpdateCrc(mem[sseg: ofs(Val9) + FileNum19], Num14);
+        end;
+        Num14 := UpdateCrc(0, Num14);
+        Num14 := UpdateCrc(0, Num14);
+        if swap(Num19)=Num14 then begin
+          UIAddr2View(EngTotal, 6);
+          POctetAt03(EmsiTotal)^ := 1;
+          PField(EmsiTotal)^.v := LongStr(Num24)+':'+LongStr(Num23)+'/'+LongStr(Num22);
+          if Num21<>0 then begin
+            PField(EmsiTotal)^.v := PText255At1(EmsiTotal)^.v+'.'+LongStr(Num21);
+          end;
+          if (Num20 and 32768)<>32768 then begin
+            byte(Arg2) := 1;
             EmsiLinkWriteLine('Remote requested to hold filerequests');
           end;
-          EmsiLinkWriteLine('Productcode: '+HexOctet(Temp11.Val5)+', Version: '+LongStr(Temp11.Num8)+'.'+LongStr(
-  Temp11.Num9));
-          FileFlag15Text := Temp11.Temp6;
-          delete(FileFlag15Text, pos(#0, FileFlag15Text), 255);
-          EmsiLinkWriteLine('System: '+FileFlag15Text);
-          FileFlag15Text := Temp11.Temp7;
-          delete(FileFlag15Text, pos(#0, FileFlag15Text), 255);
-          EmsiLinkWriteLine('Sysop: '+FileFlag15Text);
-          RunEmsiLink := true;
+          EmsiLinkWriteLine('Productcode: '+HexOctet(Val8)+', Version: '+LongStr(Num26)+'.'+LongStr(Num25));
+          ImpoFlag7Text := Temp3;
+          delete(ImpoFlag7Text, pos(#0, ImpoFlag7Text), 255);
+          EmsiLinkWriteLine('System: '+ImpoFlag7Text);
+          ImpoFlag7Text := Temp2;
+          delete(ImpoFlag7Text, pos(#0, ImpoFlag7Text), 255);
+          EmsiLinkWriteLine('Sysop: '+ImpoFlag7Text);
+          RunEmsiLink := 1;
           break;
         end;
         EmsiLinkWriteLine('Bad CRC, retrying');
-        UILongView(SwapBytesCount, 63);
-        inc(EmsiNum2Value);
-        if (EmsiNum2Value>4) then
-        begin
+        UIAddr2View(EngTotal, 63);
+        inc(EmsiFlag2);
+        if EmsiFlag2>4 then begin
           exit;
           break;
         end;
       end;
-    end
-    else
-    begin
-      if (UserBuf46Value<>2) then
-      begin
-        if (EmsiBufText<>'**EMSI_REQ') then
-        begin
+    end else begin
+      if UserFlag38<>2 then begin
+        if EmsiArea<>'**EMSI_REQ' then begin
           repeat
-            InfoFlag169Flag := IemsiReadKey(EmsiBufValue, 20);
-          until ((InfoFlag169Value=0) or (EmsiBufText='**EMSI_REQ'));
+            FidoFlag23 := IemsiReadKey(EmsiArea, 20);
+          until (FidoFlag23=0) or (EmsiArea='**EMSI_REQ');
         end;
-        if (EmsiBufText='**EMSI_REQ') then
-        begin
-          PutString(SwapBytesPtr, '**EMSI_INQC816'#13);
-          EmsiNum2Value := 0;
+        if EmsiArea='**EMSI_REQ' then begin
+          PutString(EngTotalPtr, '**EMSI_INQC816'#13);
+          EmsiFlag2 := 0;
           StartClock(7);                                                { Mark the start of the interval. }
-Branch2:
-          EmsiLinkWriteLine('Transmitting EMSI Handshake');
-          EmsiNumIndex := 0;
-          fillchar(POctet(FidoLong2Ptr)^, 2048, 0);
-          ProcessIemsi(GetStrUtil13('ÓP%H*Ùqw∏P'#24'è–uW'#1'™h[ó', 444));
-          if (InfoFlag115Value<>0) then
-          begin
-            ConfNum7Index := ConfFlag46Value;
-            ProcessIemsi(FormatTermUtil3(ImpoNumBuffer[ConfNum7Index].f)+' ');
-            for ConfNum8Index := 1 to 10 do
-            begin
-              if ((ConfNum8Index<>ConfNum7Index) and (not GetTermUtil6(ImpoNumBuffer[ConfNum8Index].f))) then
-                ProcessIemsi(FormatTermUtil3(ImpoNumBuffer[ConfNum8Index].f)+' ');
+            Branch: ;
+            EmsiLinkWriteLine('Transmitting EMSI Handshake');
+            EmsiNum := 0;
+            fillchar(IemsTotalPtr^, 2048, 0);
+            ProcessIemsi(GetStrUtil13('ÓP%H*Ùqw∏P'#24'è–uW'#1'™h[ó', 444));
+            if FidoFlag20<>0 then begin
+              FileNum19 := FidoFlag13;
+              ProcessIemsi(FormatTermUtil3(Slot21[FileNum19].v)+' ');
+              for SetuNum5 := 1 to 10 do begin
+                if (SetuNum5<>FileNum19) and (GetTermUtil6(Slot21[SetuNum5].v)=0) then begin
+                  ProcessIemsi(FormatTermUtil3(Slot21[SetuNum5].v)+' ');
+                end;
+              end;
+              dec(EmsiNum);
+            end else begin
+              ProcessIemsi(FormatTermUtil3(Slot21[FidoFlag13].v));
             end;
-            dec(EmsiNumIndex);
-          end
-          else
-            ProcessIemsi(FormatTermUtil3(ImpoNumBuffer[ConfFlag46Value].f));
-          ProcessIemsi('}{'+string(Arg8));
-          FormatLoginMac;
-          if (InfoFlag114Value<>0) then
-            FileFlag16Text := ',PUA'
-          else
-            FileFlag16Text := ',NPU';
-          if (InfoFlag109Value<>0) then
-            InfoBuf213View := 'ZAP,'
-          else
-            InfoBuf213Value := 0;
-          if (UserFlag20Value<>0) then
-          begin
-            if (InfoFlag109Value<>0) then
-              InfoBuf213View := 'ZAP'
-            else
-              InfoBuf213View := 'ZMO';
-            ProcessIemsi('}{8N1'+FileFlag16Text+'}{'+InfoBuf213Text+'}{69}{Portal of Power}{0.61}');
-          end
-          else
-            ProcessIemsi('}{8N1'+FileFlag16Text+'}{'+InfoBuf213Text+'ZMO,ARC,XMA,FNC}{FF}{'+GetStrUtil14('÷ªn'#127'ÎçdÚî',
-  50189, (
-  -1161939681))+'}{'+StrUtilCopyText7(BlankFieldText)+'}');
-          if (UserFlag20Value<>0) then
-            ProcessIemsi('{}{IDENT}{')
-          else
-            ProcessIemsi('{'+FileFlag15Text+'}{IDENT}{');
-          if (UserBuf27Buffer[ConfFlag46Value].f<>0) then
-            ProcessIemsi('['+StrUtilCopyText7(PString(@UserBuf27Buffer[ConfFlag46Value].f)^)+']')
-          else
-          begin
-            if (UserFlag20Value<>0) then
-              ProcessIemsi('['+StrUtilCopyText7(PString(@UserBuf24Buffer[ConfFlag46Value].f)^)+']')
-            else
-              ProcessIemsi('['+GetStrUtil13('KÛ'#26'í„'#3'éü'#15'¡˚â,'#20'“', 5445)+']');
-          end;
-          if (UserBuf24Buffer[ConfFlag46Value].f=0) then
-            ConfNum7Index := 1
-          else
-            ConfNum7Index := ConfFlag46Value;
-          ProcessIemsi('['+StrUtilCopyText7(InfoBuf184Text)+']'+'['+StrUtilCopyText7(PString(
-  @UserBuf24Buffer[ConfNum7Index].f)^)+']'+'['+StrUtilCopyText7(UserBuf28Text)+']'+
-  '['+LongStr(ConfLong2Count)+']'+'[XA]}');
-          if (UserFlag20Value=0) then
-          begin
-            getdate(EmsiNum3Word, HostNum3Word, EmsiNum4Word, ConfNum7Word);
-            gettime(EmsiNum5Word, EmsiNum6Word, EmsiNum7Word, ConfNum7Word);
-            packtime(DateTime(EmsiNum3View), HostNum2Count);
-            ProcessIemsi('{TRX#}{['+EncodeFileTime(HostNum2Count)+']}');
-          end;
-          FileFlag15Text := HexWord((EmsiNumIndex - 14));
-          for ConfFlag48Value := 1 to 4 do
-            PDataView(FidoLong2Ptr)^.Buf3[(ConfFlag48Value + 10)] := FileFlag15Buffer[ConfFlag48Value];
-          Temp10.Idx := 0;
-          for EmsiFlagWord := 3 to EmsiNumWord do
-            Temp10.Idx := UpdateCrc(PDataView(FidoLong2Ptr)^.Buf3[EmsiFlagIndex], Temp10.Idx);
-          Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-          Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-          ProcessIemsi(HexWord(Temp10.Idx)+#13);
-          for EmsiFlagWord := 1 to EmsiNumWord do
-            UILongView(SwapBytesCount, PDataView(FidoLong2Ptr)^.Buf3[EmsiFlagIndex]);
-          inc(EmsiNum2Value);
-          if (EmsiNum2Value>6) then
-            EmsiLinkWriteLine('To many retries, terminating')
-          else
-          begin
-            StartClock(8);                                              { Mark the start of the interval. }
-Branch3:
-            EmsiFlagIndex := (20 - ElapsedSecs(7));
-            if (EmsiFlagWord>(60 - ElapsedSecs(8))) then
-              EmsiFlagIndex := (60 - ElapsedSecs(8));
-            if IemsiReadKey(EmsiBufValue, EmsiFlagWord) then
-            begin
-              if (EmsiBufText='**EMSI_REQ') then
-                goto Branch3
-              else
-              begin
-                if (EmsiBufText='**EMSI_ACK') then
-                  goto Branch4
-                else
-                  goto Branch2;
+            ProcessIemsi('}{'+string(Arg6));
+            FormatTermUtil4;
+            if FidoFlag19<>0 then begin
+              UIFlag45Text := ',PUA';
+            end else begin
+              UIFlag45Text := ',NPU';
+            end;
+            if EmsiFlag4<>0 then begin
+              InfoArea191 := 'ZAP,';
+            end else begin
+              InfoArea191Value := 0;
+            end;
+            if EmsiFlag3<>0 then begin
+              if EmsiFlag4<>0 then begin
+                InfoArea191 := 'ZAP';
+              end else begin
+                InfoArea191 := 'ZMO';
+              end;
+              ProcessIemsi('}{8N1'+UIFlag45Text+'}{'+InfoArea191+'}{69}{Portal of Power}{0.61}');
+            end else begin
+              ProcessIemsi('}{8N1'+UIFlag45Text+'}{'+InfoArea191+'ZMO,ARC,XMA,FNC}{FF}{'+GetStrUtil14('÷ªn'#127'ÎçdÚî',
+  50189,
+-1161939681)+'}{'+StrUtilCopyText7(UtilArea)+'}');
+            end;
+            if EmsiFlag3<>0 then begin
+              ProcessIemsi('{}{IDENT}{');
+            end else begin
+              ProcessIemsi('{'+ImpoFlag7Text+'}{IDENT}{');
+            end;
+            if Slot130[FidoFlag13].v<>0 then begin
+              ProcessIemsi('['+StrUtilCopyText7(UserBuf9Buffer[FidoFlag13])+']');
+            end else begin
+              if EmsiFlag3<>0 then begin
+                ProcessIemsi('['+StrUtilCopyText7(UserBuf5Buffer[FidoFlag13])+']');
+              end else begin
+                ProcessIemsi('['+GetStrUtil13('KÛ'#26'í„'#3'éü'#15'¡˚â,'#20'“', 5445)+']');
               end;
             end;
-            if (LastKeyIndex=27) then
-              EmsiLinkWriteLine('Aborted')
-            else
-            begin
-              if (not GetApCom3(DialNum3Index, SwapBytesIndex)) then
-                EmsiLinkWriteLine('Carrier lost, possible password error')
-              else
-              begin
-                if (ElapsedSecs(7)>60) then
-                  EmsiLinkWriteLine('Timeout, terminating')
-                else
-                begin
-                  if (ElapsedSecs(8)>20) then goto Branch2;
-Branch4:
-                  EmsiNum2Value := 0;
-                  StartClock(7);                                        { Mark the start of the interval. }
-                  StartClock(8);
-Branch5:
-                  while true do
-                  begin
-                    inc(EmsiNum2Value);
-                    if (EmsiNum2Value>6) then
-                    begin
-                      EmsiLinkWriteLine('To many retries, terminating');
-                      exit;
-                    end;
-                    if (EmsiNum2Value>1) then
-                    begin
-                      EmsiLinkWriteLine('Retrying');
-                      PutString(SwapBytesPtr, '**EMSI_NAKEEC3'#13);
-                    end
-                    else
-                      goto Branch7;
-Branch6:
-                    StartClock(7);
-Branch7:
-                    while true do
-                    begin
-                      EmsiFlagIndex := (20 - ElapsedSecs(7));
-                      if (EmsiFlagWord>(60 - ElapsedSecs(8))) then
-                        EmsiFlagIndex := (60 - ElapsedSecs(8));
-                      if IemsiReadKey(EmsiBufValue, EmsiFlagWord) then
-                      begin
-                        if (EmsiBufText='**EMSI_HBT') then
-                        begin
-                          EmsiLinkWriteLine('Server requested more time');
-                          goto Branch6;
-                        end
-                        else
-                        begin
-                          if (EmsiBufText='**EMSI_DAT') then break;
-                        end;
+            if Slot26[FidoFlag13].v=0 then begin
+              FileNum19 := 1;
+            end else begin
+              FileNum19 := FidoFlag13;
+            end;
+            ProcessIemsi('['+StrUtilCopyText7(InfoBuf11View)+']'+'['+StrUtilCopyText7(UserBuf5Buffer[FileNum19])+']'+'['+
+  StrUtilCopyText7(
+InfoFlag78View)+']'+'['+LongStr(ConfTotal5)+']'+'[XA]}');
+            if EmsiFlag3=0 then begin
+              getdate(EmsiNum2, HostNum, EmsiNum3, FileNum19);          { Read the system date. }
+              gettime(EmsiNum4, EmsiNum5, EmsiNum6, FileNum19);
+              packtime(DateTime(EmsiNum2View), CallTotal3);
+              ProcessIemsi('{TRX#}{['+EncodeFileTime(CallTotal3)+']}');
+            end;
+            ImpoFlag7Text := HexWord(EmsiNum - 14);
+            for PhonFlag40 := 1 to 4 do begin
+              POctetAt0(IemsTotal)^[PhonFlag40 + 10] := ImpoFlag7Buffer[PhonFlag40];
+            end;
+            Num14 := 0;
+            for EmsiFlag5Word := 3 to EmsiNum do begin
+              Num14 := UpdateCrc(POctetAt0(IemsTotal)^[EmsiFlag5Word], Num14);
+            end;
+            Num14 := UpdateCrc(0, Num14);
+            Num14 := UpdateCrc(0, Num14);
+            ProcessIemsi(HexWord(Num14)+#13);
+            for EmsiFlag5Word := 1 to EmsiNum do begin
+              UIAddr2View(EngTotal, POctetAt0(IemsTotal)^[EmsiFlag5Word]);
+            end;
+            inc(EmsiFlag2);
+            if EmsiFlag2>6 then begin
+              EmsiLinkWriteLine('To many retries, terminating');
+              exit;
+            end;
+            StartClock(8);
+            Branch2: ;
+              EmsiFlag5Word := 20 - ElapsedSecs(7);
+              if EmsiFlag5Word>(60 - ElapsedSecs(8)) then begin
+                EmsiFlag5Word := 60 - ElapsedSecs(8);
+              end;
+              if IemsiReadKey(EmsiArea, EmsiFlag5Word)<>0 then begin
+                if EmsiArea='**EMSI_REQ' then goto Branch2 else
+                if EmsiArea='**EMSI_ACK' then goto Branch3 else goto Branch;
+              end;
+            if LastKey=27 then begin
+              EmsiLinkWriteLine('Aborted');
+              exit;
+            end;
+            if GetApCom3(EngTotal)=0 then begin
+              EmsiLinkWriteLine('Carrier lost, possible password error');
+              exit;
+            end;
+            if ElapsedSecs(7)>60 then begin
+              EmsiLinkWriteLine('Timeout, terminating');
+              exit;
+            end;
+            if ElapsedSecs(8)>20 then goto Branch;
+          Branch3: ;
+          EmsiFlag2 := 0;
+          StartClock(7);                                                { Mark the start of the interval. }
+          StartClock(8);
+            Branch4: ;
+            inc(EmsiFlag2);
+            if EmsiFlag2>6 then begin
+              EmsiLinkWriteLine('To many retries, terminating');
+              exit;
+            end;
+            if EmsiFlag2>1 then begin
+              EmsiLinkWriteLine('Retrying');
+              PutString(EngTotalPtr, '**EMSI_NAKEEC3'#13);
+            end else begin
+              goto Branch6;
+            end;
+              Branch5: ;
+              StartClock(7);
+              Branch6: ;
+              EmsiFlag5Word := 20 - ElapsedSecs(7);
+              if EmsiFlag5Word>(60 - ElapsedSecs(8)) then begin
+                EmsiFlag5Word := 60 - ElapsedSecs(8);
+              end;
+              if IemsiReadKey(EmsiArea, EmsiFlag5Word)<>0 then begin
+                if EmsiArea='**EMSI_HBT' then begin
+                  EmsiLinkWriteLine('Server requested more time');
+                  goto Branch5;
+                end else if EmsiArea='**EMSI_DAT' then goto Branch7;
+              end;
+              if LastKey=27 then begin
+                EmsiLinkWriteLine('Aborted');
+                exit;
+              end;
+              if GetApCom3(EngTotal)=0 then begin
+                EmsiLinkWriteLine('Carrier lost, possible password error');
+                exit;
+              end;
+              if ElapsedSecs(8)>60 then begin
+                EmsiLinkWriteLine('Timeout, terminating');
+                exit;
+              end;
+              if ElapsedSecs(7)>20 then goto Branch4;
+              goto Branch6;
+            Branch7: ;
+            EmsiLinkWriteLine('Receiving EMSI handshake');
+            EmsiNum := 0;
+            fillchar(IemsTotalPtr^, 2048, 0);
+            ProcessIemsi('EMSI_DAT');
+            EmsiAreaValue := 0;
+            StartClock(7);                                              { Mark the start of the interval. }
+            while (EmsiAreaValue<4) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(7)<20) do begin
+              if TermEngCopyData(ImpoFlag6)<>0 then begin
+                EmsiArea := EmsiArea+chr(ImpoFlag6);
+              end;
+            end;
+            EmsiFlag5Word := HexToLong(EmsiArea) + 4;
+            ProcessIemsi(EmsiArea);
+            for FileNum19 := 1 to EmsiFlag5Word do begin
+              while (TermEngCopyData(ImpoFlag6)=0) and (GetApCom3(EngTotal)<>0) and (ElapsedSecs(7)<20) do begin
+              end;
+              inc(EmsiNum);
+              POctetAt0(IemsTotal)^[EmsiNum] := ImpoFlag6;
+              if (GetApCom3(EngTotal)=0) or (ElapsedSecs(7)>20) or (EmsiNum>=2048) then begin
+                FileNum19 := EmsiFlag5Word;
+              end;
+            end;
+            ImpoFlag7 := 0;
+            for FileNum19 := EmsiNum - 3 to EmsiNum do begin
+              ImpoFlag7Text := ImpoFlag7Text+chr(POctetAt0(IemsTotal)^[FileNum19]);
+            end;
+            Num14 := 0;
+            for EmsiFlag5Word := 1 to EmsiNum - 4 do begin
+              Num14 := UpdateCrc(POctetAt0(IemsTotal)^[EmsiFlag5Word], Num14);
+            end;
+            Num14 := UpdateCrc(0, Num14);
+            Num14 := UpdateCrc(0, Num14);
+            if Num14=HexToLong(ImpoFlag7Text) then begin
+              PutString(EngTotalPtr, '**EMSI_ACKA490'#13);
+              PutString(EngTotalPtr, '**EMSI_ACKA490'#13);
+              goto Branch8;
+            end else begin
+              EmsiLinkWriteLine('CRC-error');
+            end;
+            goto Branch4;
+          Branch8: ;
+          assign(FidoStream, 'DEBUG.TXT');
+          append(FidoStream);
+          if ioresult<>0 then begin
+            {$I+}rewrite(FidoStream); {$I-}
+          end;
+          {$I+}writeln(FidoStream, '---- '+MenuFmtReadDate+' '+MenuFmtReadTime3+' ----'); {$I-}
+          for FileNum19 := 1 to EmsiNum do begin
+            {$I+}write(FidoStream, chr(POctetAt0(IemsTotal)^[FileNum19])); {$I-}
+          end;
+          {$I+}writeln(FidoStream, #13#10'------------------------------------'); {$I-}
+          {$I+}close(FidoStream); {$I-}
+          FileNum19 := 13;
+          while FileNum19<EmsiNum do begin
+            ImpoFlag7Text := GetEmsiLink(125);
+            if ImpoFlag7Text='EMSI' then begin
+              ScanEmsiLink;
+              for PhonNum3 := 1 to POctetAt03(EmsiTotal)^ do begin
+                EmsiLinkWriteLine(PText25At1(EmsiTotal)^.v[PhonNum3]);
+              end;
+              ImpoFlag7Text := GetEmsiLink(125);
+              ImpoFlag7Text := GetEmsiLink(125)+','+GetEmsiLink(125);
+              EmsiLinkWriteLine(ImpoFlag7Text);
+              ImpoFlag7Text := ImpoFlag7Text+',';
+              if pos('JAN,', ImpoFlag7Text)<>0 then begin
+                EmsiLinkWriteLine('Woouw, the other end is able of doing JANUS');
+              end;
+              if pos('HYD,', ImpoFlag7Text)<>0 then begin
+                EmsiLinkWriteLine('Terminate will soon also support HydraCom');
+              end;
+              if pos('ZAP,', ImpoFlag7Text)<>0 then begin
+                byte(Arg4) := 10;
+              end else begin
+                if pos('ZMO,', ImpoFlag7Text)<>0 then begin
+                  byte(Arg4) := 6;
+                end else begin
+                  EmsiLinkWriteLine('Remote does not support ZedZap or Zmodem');
+                  PositionWindows;
+                  exit;
+                end;
+              end;
+              if pos('HAT,', ImpoFlag7Text)<>0 then begin
+                byte(Arg) := 1;
+                byte(Arg2) := 1;
+                EmsiLinkWriteLine('Remote requested to hold all traffic');
+              end;
+              if pos('HXT,', ImpoFlag7Text)<>0 then begin
+                byte(Arg) := 1;
+                EmsiLinkWriteLine('Remote requested to hold compressed mail');
+              end;
+              if pos('HRQ,', ImpoFlag7Text)<>0 then begin
+                byte(Arg2) := 1;
+                EmsiLinkWriteLine('Remote requested to hold filerequests');
+              end;
+              if pos('NRQ,', ImpoFlag7Text)<>0 then begin
+                byte(Arg2) := 1;
+                EmsiLinkWriteLine('Remote says no requests in this event');
+              end;
+              EmsiLinkWriteLine('('+GetEmsiLink(125)+') '+GetEmsiLink(125)+' '+GetEmsiLink(125)+' '+GetEmsiLink(125));
+            end else begin
+              if ImpoFlag7Text='IDENT' then begin
+                inc(FileNum19);
+                EmsiLinkWriteLine(GetEmsiLink(93));
+                EmsiLinkWriteLine(GetEmsiLink(93));
+                EmsiLinkWriteLine('Sysop: '+GetEmsiLink(93));
+                EmsiLinkWriteLine('Phone: '+GetEmsiLink(93));
+                EmsiLinkWriteLine('Baud : '+GetEmsiLink(93));
+                EmsiLinkWriteLine('Flags: '+GetEmsiLink(93));
+                inc(FileNum19);
+                ImpoFlag7Text := UpperString(GetEmsiLink(125));
+                if ImpoFlag7Text='TRX#' then begin
+                  inc(FileNum19);
+                  ImpoFlag7Text := GetEmsiLink(93);
+                  unpacktime(DecodeFileTime(ImpoFlag7Text), DateTime(EmsiNum2View));
+                  EmsiLinkWriteLine('Transaction time: '+ZeroPad(EmsiNum3, 2)+DialFlag11View+MonthAbbrevBuffer[HostNum]+
+  DialFlag11View+
+LongStr(EmsiNum2)+' '+ZeroPad(EmsiNum4, 2)+ZoneFlagView+ZeroPad(EmsiNum5, 2)+ZoneFlagView+ZeroPad(EmsiNum6, 2));
+                  if (byte(Arg3)<>0) and ((Slot95[word(Arg5)].v)<>0) then begin
+                    gettime(Num15, Num16, Num17, Num18);                { Read the system clock. }
+                    getdate(CallNum, CallNum2, StarNum2, PhonNum4);
+                    if (EmsiNum2<>CallNum) or (HostNum<>CallNum2) or (EmsiNum3<>StarNum2) or (EmsiNum4<>Num15) or (
+EmsiNum5<>Num16) or (EmsiNum6<>Num17) then begin
+                      longint(Arg8) := ElapsedSecs(1);
+                      setdate(EmsiNum2, HostNum, EmsiNum3);
+                      settime(EmsiNum4, EmsiNum5, EmsiNum6, 0);
+                      if ElapsedSecs(1)<longint(Arg8) then begin
+                        longint(Arg8) := (ElapsedSecs(1) * (-1)) + longint(Arg8);
+                      end else begin
+                        longint(Arg8) := (ElapsedSecs(1) - longint(Arg8)) * (-1);
                       end;
-                      if (LastKeyIndex=27) then
-                      begin
-                        EmsiLinkWriteLine('Aborted');
-                        exit;
-                      end;
-                      if (not GetApCom3(DialNum3Index, SwapBytesIndex)) then
-                      begin
-                        EmsiLinkWriteLine('Carrier lost, possible password error');
-                        exit;
-                      end;
-                      if (ElapsedSecs(8)>60) then
-                      begin
-                        EmsiLinkWriteLine('Timeout, terminating');
-                        exit;
-                      end;
-                      if (ElapsedSecs(7)>20) then goto Branch5;
+                      EmsiLinkWriteLine('Time syncronized with Boss');
                     end;
-                    EmsiLinkWriteLine('Receiving EMSI handshake');
-                    EmsiNumIndex := 0;
-                    fillchar(POctet(FidoLong2Ptr)^, 2048, 0);
-                    ProcessIemsi('EMSI_DAT');
-                    EmsiBufValue := 0;
-                    StartClock(7);                                      { Mark the start of the interval. }
-                    while ((EmsiBufValue<4) and (GetApCom3(DialNum3Index, SwapBytesIndex) and (ElapsedSecs(7)<20))) do
-                    begin
-                      if TermUtilCopyData(DialFlag34Value) then
-                        EmsiBufView := EmsiBufText+DialFlag34Ch;
-                    end;
-                    EmsiFlagIndex := (HexToLong(EmsiBufText) + 4);
-                    ProcessIemsi(EmsiBufText);
-                    for ConfNum7Word := 1 to EmsiFlagWord do
-                    begin
-Branch8:
-                      if ((not TermUtilCopyData(DialFlag34Value)) and (GetApCom3(DialNum3Index, SwapBytesIndex) and (
-  ElapsedSecs(7)<20))) then goto Branch8;
-                      inc(EmsiNumIndex);
-                      PDataView(FidoLong2Ptr)^.Buf3[EmsiNumIndex] := DialFlag34Value;
-                      if ((not GetApCom3(DialNum3Index, SwapBytesIndex)) or ((ElapsedSecs(7)>20) or (EmsiNumWord>=2048)))
-  then
-                        ConfNum7Index := EmsiFlagIndex;
-                    end;
-                    FileFlag15Value := 0;
-                    for ConfNum7Word := (EmsiNumWord - 3) to EmsiNumWord do
-                      FileFlag15Text := FileFlag15Text+PDataView(FidoLong2Ptr)^.Buf2[ConfNum7Index];
-                    Temp10.Idx := 0;
-                    for EmsiFlagWord := 1 to (EmsiNumWord - 4) do
-                      Temp10.Idx := UpdateCrc(PDataView(FidoLong2Ptr)^.Buf3[EmsiFlagIndex], Temp10.Idx);
-                    Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-                    Temp10.Idx := UpdateCrc(0, Temp10.Idx);
-                    if (Temp10.Num7=HexToLong(FileFlag15Text)) then
-                    begin
-                      PutString(SwapBytesPtr, '**EMSI_ACKA490'#13);
-                      PutString(SwapBytesPtr, '**EMSI_ACKA490'#13);
-                      break;
-                    end
-                    else
-                      EmsiLinkWriteLine('CRC-error');
                   end;
-                  ConfNum7Index := 13;
-                  while (ConfNum7Word<EmsiNumWord) do
-                  begin
-                    FileFlag15Text := GetEmsiLink(125);
-                    if (FileFlag15Text='EMSI') then
-                    begin
-                      Arg2 := GetEmsiLink(125);
-                      EmsiLinkWriteLine(Arg2);
-                      FileFlag15Text := GetEmsiLink(125);
-                      FileFlag15Text := GetEmsiLink(125)+','+GetEmsiLink(125);
-                      EmsiLinkWriteLine(FileFlag15Text);
-                      FileFlag15Text := FileFlag15Text+',';
-                      if (pos('JAN,', FileFlag15Text)<>0) then
-                        EmsiLinkWriteLine('Woouw, the other end is able of doing JANUS');
-                      if (pos('HYD,', FileFlag15Text)<>0) then
-                        EmsiLinkWriteLine('Terminate will soon also support HydraCom');
-                      if (pos('ZAP,', FileFlag15Text)<>0) then
-                        byte(Arg6) := 9
-                      else
-                      begin
-                        if (pos('ZMO,', FileFlag15Text)<>0) then
-                          byte(Arg6) := 6
-                        else
-                        begin
-                          EmsiLinkWriteLine('Remote does not support ZedZap or Zmodem');
-                          PositionWindows;
-                          exit;
-                        end;
-                      end;
-                      if (pos('HAT,', FileFlag15Text)<>0) then
-                      begin
-                        byte(Arg3) := 1;
-                        byte(Arg4) := 1;
-                        EmsiLinkWriteLine('Remote requested to hold all traffic');
-                      end;
-                      if (pos('HXT,', FileFlag15Text)<>0) then
-                      begin
-                        byte(Arg3) := 1;
-                        EmsiLinkWriteLine('Remote requested to hold compressed mail');
-                      end;
-                      if (pos('HRQ,', FileFlag15Text)<>0) then
-                      begin
-                        byte(Arg4) := 1;
-                        EmsiLinkWriteLine('Remote requested to hold filerequests');
-                      end;
-                      if (pos('NRQ,', FileFlag15Text)<>0) then
-                      begin
-                        byte(Arg4) := 1;
-                        EmsiLinkWriteLine('Remote says no requests in this event');
-                      end;
-                      EmsiLinkWriteLine('('+GetEmsiLink(125)+') '+GetEmsiLink(125)+' '+GetEmsiLink(125)+' '+GetEmsiLink(
-  125));
-                    end
-                    else
-                    begin
-                      if (FileFlag15Text='IDENT') then
-                      begin
-                        inc(ConfNum7Index);
-                        EmsiLinkWriteLine(GetEmsiLink(93));
-                        EmsiLinkWriteLine(GetEmsiLink(93));
-                        EmsiLinkWriteLine('Sysop: '+GetEmsiLink(93));
-                        EmsiLinkWriteLine('Phone: '+GetEmsiLink(93));
-                        EmsiLinkWriteLine('Baud : '+GetEmsiLink(93));
-                        EmsiLinkWriteLine('Flags: '+GetEmsiLink(93));
-                        inc(ConfNum7Index);
-                        FileFlag15Text := UpperString(GetEmsiLink(125));
-                        if (FileFlag15Text='TRX#') then
-                        begin
-                          inc(ConfNum7Index);
-                          FileFlag15Text := GetEmsiLink(93);
-                          unpacktime(DecodeFileTime(FileFlag15Text), DateTime(EmsiNum3View));
-                          EmsiLinkWriteLine('Transaction time: '+ZeroPad(EmsiNum4Word, 2)+DialFlag22Text+PString(
-  @MonthAbbrevBuffer[HostNum3Index].f)^+DialFlag22Text+
-  LongStr(EmsiNum3Word)+' '+ZeroPad(EmsiNum5Word, 2)+InfoFlag29Text+ZeroPad(EmsiNum6Word, 2)+InfoFlag29Text+ZeroPad(
-  EmsiNum7Word, 2));
-                          if ((byte(Arg5)<>0) and (UserFlag19Buffer[integer(Arg7)].f<>0)) then
-                          begin
-                            gettime(Num14, Num15, Num16, Num17);        { Read the system clock. }
-                            getdate(InfoNum24Word, PhonNum9Word, InfoNum25Word, InfoNum26Word);
-                            if ((EmsiNum3Index<>InfoNum24Index) or ((HostNum3Index<>PhonNum9Index) or ((
-  EmsiNum4Index<>InfoNum25Index) or ((EmsiNum5Index<>Idx5) or ((EmsiNum6Index<>Idx6)
-  or (EmsiNum7Index<>Idx7)))))) then
-                            begin
-                              setdate(EmsiNum3Index, HostNum3Index, EmsiNum4Index);
-                              settime(EmsiNum5Index, EmsiNum6Index, EmsiNum7Index, 0);
-                              EmsiLinkWriteLine('Time syncronized with Boss');
-                            end;
-                          end;
-                        end
-                        else
-                          EmsiLinkWriteLine('No transaction number presented');
-                      end;
-                    end;
-                  end;
-                  RunEmsiLink := true;
+                end else begin
+                  EmsiLinkWriteLine('No transaction number presented');
                 end;
               end;
             end;
           end;
+          RunEmsiLink := 1;
         end;
       end;
     end;

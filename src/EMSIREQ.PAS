@@ -1,220 +1,182 @@
 { IEMSI / EMSI request. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit EmsiReq;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure ReportEmsiReqPassword;
 implementation
-uses Iemsi, TermUtil, LoginMac, Windows, MenuFmt, StrUtil, OpCrt;
-type
-  NlB=function(Arg: longint): byte;
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock41=record case byte of 0: (f: array[0..40] of byte); 1: (x: array[1..41] of byte) end;
-  TBlock412=record case byte of 0: (f: array[0..40] of char); 1: (x: array[1..41] of byte) end;
-  TBlock413=record case byte of 0: (f: byte); 1: (x: array[1..41] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Filler: array[1..78] of byte; Temp: string);
-    1: (Filler2: array[1..78] of byte; Val: byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, TermUtil, TermEng, Windows, MenuFmt, StrUtil, OpCrt;
 var
-  UILong2View: NlB absolute UILong2;
-  UserBuf24Buffer: array[0..343] of TBlock190 absolute UserBuf24;
-  UserBuf26Buffer: array[0..343] of TBlock190 absolute UserBuf26;
-  UserBuf21Buffer: array[0..1597] of TBlock413 absolute UserBuf21;
-  UserBuf22Buffer: array[0..1597] of TBlock413 absolute UserBuf22;
-  EmsiBuf2Buffer: array[0..1597] of TBlock413 absolute EmsiBuf2;
-  EmsiBuf2Buffer3: array[0..1597] of TBlock41 absolute EmsiBuf2;
-  EmsiBuf2Buffer4: array[0..1597] of TBlock412 absolute EmsiBuf2;
-  PhonBuf9Buffer: array[0..16379] of pointer absolute PhonBuf9;
-  DialFlagValue: byte absolute DialFlag;
-  InfoFlag100Value: byte absolute InfoFlag100;
-  InfoFlag101Value: byte absolute InfoFlag101;
-  UIFlag36Value: byte absolute UIFlag36;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  DialFlag37Value: byte absolute DialFlag37;
-  DialFlag45Value: byte absolute DialFlag45;
-  DialNum15Value: byte absolute DialNum15;
-  EmsiFlagCh: char absolute EmsiFlag;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  EmsiFlagIndex: integer absolute EmsiFlag;
-  FidoNum7Index: integer absolute FidoNum7;
-  SwapBytesCount: longint absolute SwapBytes;
-  StarFlag6Text: string absolute StarFlag6;
-  FileFlag15Text: string absolute FileFlag15;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  EmsiFlagWord: word absolute EmsiFlag;
-{$F+}
+  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
+  KeysFlag11Text: string absolute KeysFlag11;
+  Slot107: array[0..1] of record v: byte; f: array[1..40] of byte end absolute EmsiBuf;
+  EmsiBufBuffer: array[0..1] of TStr40 absolute EmsiBuf;
+  Slot108: array[0..1] of record v: byte; f: array[1..40] of byte end absolute EmsiBuf2;
+  EmsiBuf2Buffer: array[0..1] of TStr40 absolute EmsiBuf2;
+  EmsiBuf3Buffer2: array[0..1] of array[0..40] of byte absolute EmsiBuf3;
+  Slot109: array[0..1] of record v: byte; f: array[1..40] of byte end absolute EmsiBuf3;
+  EmsiBuf3Buffer: array[0..1] of TStr40 absolute EmsiBuf3;
+  UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
+  Slot105: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf7;
+  UserBuf7Buffer: array[0..1] of TStr189 absolute UserBuf7;
+  EmsiFlag5Word: word absolute EmsiFlag5;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
 { Mark the start of the interval. }
 procedure ReportEmsiReqPassword;
-var Val2: byte;
-  Temp2: TStr1;
-  Temp3: string absolute Temp2;
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Buf190: array[1..3] of byte;
+  Temp: TStr1 absolute Buf190;
 begin
-  if (ElapsedSecs(6)<1) then exit;
-  StartClock(6);
-  Val2 := EmsiBuf2Buffer[DialNum15Value].f;
-  if ((InfoFlag101Value<ElapsedSecs(1)) or ((Val2=0) or (word(FidoNum7Index)=65535))) then
-    DialNum15Value := 0
-  else
-  begin
-    if ((DialFlagValue=0) and (pos('**EMSI_REQA77E'#13, UpperString(StarFlag6Text))<>0)) then
-    begin
-      UpperTermUtilDial(#27#27, 0);
-      TermUtilClearBuffer;
-      DialFlagValue := 1;
-      ShowTermUtil('EMSI request sending 2 escapes');
-      WaitTicks(75);
-      CloseWindow;
-    end;
-    if ((InfoFlag100Value * 10)>ElapsedTicks(1)) then exit;
-    if (pos('!I', UpperString(PString(@EmsiBuf2Buffer[DialNum15Value].f)^))<>0) then
-      DialFlag37Value := 0;
-    while (DialFlag45Value<=(Val2 - 1)) do
-    begin
-      WaitTicks(2);
-      if ((UILong2View(SwapBytesCount)<>0) or (KeyReady<>0)) then exit;
-      if ((EmsiBuf2Buffer3[DialNum15Value].f[(DialFlag45Value + 1)]=33) and (DialFlag45Value<(Val2 - 1))) then
-      begin
-        case byte(upcase(EmsiBuf2Buffer4[DialNum15Value].f[(DialFlag45Value + 2)])) of
-          33:
-          begin
-            UpperTermUtilDial('!', 0);
-            inc(DialFlag45Value, 2);
+  if ElapsedSecs(6)<1 then begin
+  end else begin
+    StartClock(6);
+    Val2 := Slot109[EmsiFlag7].v;
+    if (UserFlag14<ElapsedSecs(1)) or (Val2=0) or (KeysPosn=(-1)) then begin
+      EmsiFlag7 := 0;
+    end else begin
+      if (EmsiFlag=0) and ((pos('**EMSI_REQA77E'#13, UpperString(KeysFlag11Text)))<>0) then begin
+        UpperTermEngDial(#27#27, 0);
+        TermEngClearBuffer;
+        EmsiFlag := 1;
+        ShowTermUtil('EMSI request sending 2 escapes');
+        WaitTicks(75);
+        CloseWindow;
+      end;
+      if (UserFlag13 * 10)>ElapsedTicks(1) then begin
+      end else begin
+        if (pos('!I', UpperString(EmsiBuf3Buffer[EmsiFlag7])))<>0 then begin
+          KeysFlag24 := 0;
+        end;
+        while EmsiFlag6<=(Val2 - 1) do begin
+          WaitTicks(2);
+          if (UIAddr3View(EngTotal)<>0) or (KeyReady<>0) then begin
+            exit;
           end;
-          69:
-          begin
-            if (DialFlagValue=0) then
-            begin
-              DialFlagValue := 1;
-              ShowTermUtil('Escaping');
-              UpperTermUtilDial(#13#13#27'~'#27'~'#27'~', 0);
-              TermUtilClearBuffer;
-              CloseWindow;
-              repeat
-                UpperTermUtilDial(#27'~'#27'~', 0);
-              until ((UILong2View(SwapBytesCount)<>0) or ((KeyReady<>0) or (((InfoFlag100Value * 10) + 50)<ElapsedTicks(
-  1))));
-              inc(DialFlag45Value, 2);
-            end
-            else
-              inc(DialFlag45Value, 2);
-          end;
-          68:
-          begin
-            ConfNum8Index := (DialFlag45Value + 3);
-            ConfNum7Index := 0;
-            while ((EmsiBuf2Buffer3[DialNum15Value].f[ConfNum8Index] in [48..57]) and ((Val2>ConfNum8Word) and (
-  ConfNum7Word<2))) do
-            begin
-              inc(ConfNum8Index);
-              inc(ConfNum7Index);
-            end;
-            if (ConfNum7Index=0) then
-              EmsiFlagIndex := 1
-            else
-              EmsiFlagIndex := StrUtilParseNumber(copy(PString(@EmsiBuf2Buffer[DialNum15Value].f)^, (DialFlag45Value + 3),
-  ConfNum7Index));
-            inc(DialFlag45Value, (ConfNum7Index + 2));
-            ScanMenuFmt((EmsiFlagWord * 100));
-          end;
-          87:
-          begin
-            FileFlag15Text := UpperString(StarFlag6Text);
-            InfoFlag169Value := 0;
-            for ConfNum7Index := 1 to 20 do
-            begin
-              if ((UserBuf21Buffer[ConfNum7Index].f<>0) and (pos(PString(@UserBuf21Buffer[ConfNum7Index].f)^,
-  FileFlag15Text)<>0)) then
-                InfoFlag169Value := 1;
-            end;
-            if (InfoFlag169Value<>0) then
-            begin
-              inc(DialFlag45Value, 2);
-              TermUtilClearBuffer;
-            end
-            else
-              exit;
-          end;
-          78:
-          begin
-            Temp2 := GetLoginMac;
-            WaitTicks(10);
-            UpperTermUtilDial(PString(@UserBuf24Buffer[UIFlag36Value].f)^+Temp3+#13, 1);
-            inc(DialFlag45Value, 2);
-          end;
-          70:
-          begin
-            ConfNum7Index := pos(' ', PString(@UserBuf24Buffer[UIFlag36Value].f)^);
-            WaitTicks(10);
-            UpperTermUtilDial(copy(PString(@UserBuf24Buffer[UIFlag36Value].f)^, 1, (ConfNum7Index - 1))+#13, 1);
-            inc(DialFlag45Value, 2);
-          end;
-          76:
-          begin
-            ConfNum7Index := pos(' ', PString(@UserBuf24Buffer[UIFlag36Value].f)^);
-            WaitTicks(10);
-            UpperTermUtilDial(copy(PString(@UserBuf24Buffer[UIFlag36Value].f)^, (ConfNum7Index + 1), 255)+#13, 1);
-            inc(DialFlag45Value, 2);
-          end;
-          80:
-          begin
-            InfoFlag169Value := 0;
-            FileFlag15Text := UpperString(StarFlag6Text);
-            for ConfNum7Index := 1 to 20 do
-            begin
-              if ((UserBuf22Buffer[ConfNum7Index].f<>0) and (pos(PString(@UserBuf22Buffer[ConfNum7Index].f)^,
-  FileFlag15Text)<>0)) then
-                InfoFlag169Value := 1;
-            end;
-            if (InfoFlag169Value<>0) then
-            begin
-              TermUtilClearBuffer;
-              WaitTicks(10);
-              if (PDataView(PhonBuf9Buffer[FidoNum7Index])^.Val<>0) then
-                UpperTermUtilDial(PDataView(PhonBuf9Buffer[FidoNum7Index])^.Temp+#13, 1)
-              else
-              begin
-                if (UserBuf26Buffer[UIFlag36Value].f<>0) then
-                  UpperTermUtilDial(PString(@UserBuf26Buffer[UIFlag36Value].f)^+#13, 1)
-                else
-                  ShowErrorMessage('No default password defined', 1);
+          if ((EmsiBuf3Buffer2[EmsiFlag7][EmsiFlag6 + 1])=33) and (EmsiFlag6<(Val2 - 1)) then begin
+            case byte(upcase(chr(EmsiBuf3Buffer2[EmsiFlag7][EmsiFlag6 + 2]))) of
+              33: begin
+                UpperTermEngDial('!', 0);
+                inc(EmsiFlag6, 2);
               end;
-              inc(DialFlag45Value, 2);
-            end
-            else
-              exit;
-          end;
-          73:
-            inc(DialFlag45Value, 2);
-          48..57:
-          begin
-            ConfNum8Index := (DialFlag45Value + 2);
-            ConfNum7Index := 1;
-            while ((EmsiBuf2Buffer3[DialNum15Value].f[(ConfNum8Index + 1)] in [48..57]) and ((Val2>ConfNum8Word) and (
-  ConfNum7Word<3))) do
-            begin
-              inc(ConfNum8Index);
-              inc(ConfNum7Index);
+              69: begin
+                if EmsiFlag=0 then begin
+                  EmsiFlag := 1;
+                  ShowTermUtil('Escaping');
+                  UpperTermEngDial(#13#13#27'~'#27'~'#27'~', 0);
+                  TermEngClearBuffer;
+                  CloseWindow;
+                  repeat
+                    UpperTermEngDial(#27'~'#27'~', 0);
+                  until (UIAddr3View(EngTotal)<>0) or (KeyReady<>0) or (((UserFlag13 * 10) + 50)<ElapsedTicks(1));
+                  inc(EmsiFlag6, 2);
+                end else begin
+                  inc(EmsiFlag6, 2);
+                end;
+              end;
+              68: begin
+                SetuNum5 := EmsiFlag6 + 3;
+                FileNum19 := 0;
+                while (EmsiBuf3Buffer2[EmsiFlag7][SetuNum5] in [48..57]) and (Val2>SetuNum5) and (FileNum19<2) do begin
+                  inc(SetuNum5);
+                  inc(FileNum19);
+                end;
+                if FileNum19=0 then begin
+                  EmsiFlag5Word := 1;
+                end else begin
+                  EmsiFlag5Word := LeadingNumber(copy(EmsiBuf3Buffer[EmsiFlag7], EmsiFlag6 + 3, FileNum19));
+                end;
+                inc(EmsiFlag6, byte(FileNum19 + 2));
+                ScanMenuFmt(100 * EmsiFlag5Word);
+              end;
+              87: begin
+                ImpoFlag7Text := UpperString(KeysFlag11Text);
+                FidoFlag23 := 0;
+                for FileNum19 := 1 to 20 do begin
+                  if (Slot107[FileNum19].v<>0) and (pos(EmsiBufBuffer[FileNum19], ImpoFlag7Text)<>0) then begin
+                    FidoFlag23 := 1;
+                  end;
+                end;
+                if FidoFlag23<>0 then begin
+                  inc(EmsiFlag6, 2);
+                  TermEngClearBuffer;
+                end else begin
+                  exit;
+                end;
+              end;
+              78: begin
+                Temp := GetTermUtil8;
+                WaitTicks(10);
+                UpperTermEngDial(UserBuf5Buffer[KeysFlag17]+Temp+#13, 1);
+                inc(EmsiFlag6, 2);
+              end;
+              70: begin
+                FileNum19 := pos(' ', UserBuf5Buffer[KeysFlag17]);
+                WaitTicks(10);
+                UpperTermEngDial(copy(UserBuf5Buffer[KeysFlag17], 1, FileNum19 - 1)+#13, 1);
+                inc(EmsiFlag6, 2);
+              end;
+              76: begin
+                FileNum19 := pos(' ', UserBuf5Buffer[KeysFlag17]);
+                WaitTicks(10);
+                UpperTermEngDial(copy(UserBuf5Buffer[KeysFlag17], FileNum19 + 1, 255)+#13, 1);
+                inc(EmsiFlag6, 2);
+              end;
+              80: begin
+                FidoFlag23 := 0;
+                ImpoFlag7Text := UpperString(KeysFlag11Text);
+                for FileNum19 := 1 to 20 do begin
+                  if (Slot108[FileNum19].v<>0) and (pos(EmsiBuf2Buffer[FileNum19], ImpoFlag7Text)<>0) then begin
+                    FidoFlag23 := 1;
+                  end;
+                end;
+                if FidoFlag23<>0 then begin
+                  TermEngClearBuffer;
+                  WaitTicks(10);
+                  if (POctetAt78(DialTotalBuffer[KeysPosn])^.v)<>0 then begin
+                    UpperTermEngDial(PText255At78(DialTotalBuffer[KeysPosn])^.v+#13, 1);
+                  end else begin
+                    if Slot105[KeysFlag17].v<>0 then begin
+                      UpperTermEngDial(UserBuf7Buffer[KeysFlag17]+#13, 1);
+                    end else begin
+                      ShowErrorMessage('No default password defined', 1);
+                    end;
+                  end;
+                  inc(EmsiFlag6, 2);
+                end else begin
+                  exit;
+                end;
+              end;
+              73: begin
+                inc(EmsiFlag6, 2);
+              end;
+              48..57: begin
+                SetuNum5 := EmsiFlag6 + 2;
+                FileNum19 := 1;
+                while ((EmsiBuf3Buffer2[EmsiFlag7][SetuNum5 + 1]) in [48..57]) and (Val2>SetuNum5) and (FileNum19<3) do
+begin
+                  inc(SetuNum5);
+                  inc(FileNum19);
+                end;
+                EmsiFlag5Word := LeadingNumber(copy(EmsiBuf3Buffer[EmsiFlag7], EmsiFlag6 + 2, FileNum19));
+                inc(EmsiFlag6, byte(FileNum19 + 1));
+                if EmsiFlag5Word<256 then begin
+                  UpperTermEngDial(chr(EmsiFlag5), 1);
+                end;
+              end;
             end;
-            EmsiFlagIndex := StrUtilParseNumber(copy(PString(@EmsiBuf2Buffer[DialNum15Value].f)^, (DialFlag45Value + 2),
-  ConfNum7Index));
-            inc(DialFlag45Value, (ConfNum7Index + 1));
-            if (EmsiFlagWord<256) then
-              UpperTermUtilDial(EmsiFlagCh, 1);
+          end else begin
+            UpperTermEngDial(chr(EmsiBuf3Buffer2[EmsiFlag7][EmsiFlag6 + 1]), 1);
+            inc(EmsiFlag6);
           end;
         end;
-      end
-      else
-      begin
-        UpperTermUtilDial(EmsiBuf2Buffer4[DialNum15Value].f[(DialFlag45Value + 1)], 1);
-        inc(DialFlag45Value);
+        if EmsiFlag6>=Val2 then begin
+          EmsiFlag7 := 0;
+        end;
       end;
     end;
-    if (DialFlag45Value>=Val2) then
-      DialNum15Value := 0;
   end;
 end;
 end.

@@ -1,680 +1,606 @@
 { Transfer control, disk-space checks, hang-up. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit ExtProto;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure ExtProtoFindFileDownload(Arg: byte);
 procedure ReportExtProtoError;
 procedure ReportExtProtoError2;
 procedure ExtProtoFindFileDownload2(Arg: byte);
 procedure RunExtProto;
 procedure ExtProtoAssignFileDownload;
+procedure FormatExtProtoUpload(Arg: TStr80; Arg2: longint; Arg3: longint);
 implementation
-uses FileMgr, TermMain, Config, TermHelp, Dialogs, TermUtil, FileAttr, XferWin, ApAscii, ApAbsPcl, ApCom, FileUtil,
-  StrCase, WinPick, KeyInput, Windows, MenuFmt, StrUtil, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, Config, TermHelp, Dialogs, TermUtil, TermEng, FileMgr, FileAttr, XferWin,
+  FileUtil, ApAscii, ApAbsPcl, ApCom, WinPick, KeyInput, Windows, MenuFmt, StrUtil, StrCase, OpCrt;
 type
-  TWriteProc=procedure(Arg2: longint; Arg3: byte);
-  TBlock263=record case byte of 0: (f: byte); 1: (x: array[1..263] of byte) end;
-  TBlock2632=record case byte of 0: (f: string); 1: (x: array[1..263] of byte) end;
-  TBlock47=record case byte of 0: (f: byte); 1: (x: array[1..47] of byte) end;
-  TBlock60=record case byte of 0: (f: byte); 1: (x: array[1..60] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Val: byte);
-    1: (Buf2: array[0..79] of byte);
-    2: (Filler: array[1..233] of byte; Total: longint);
-    3: (Filler2: array[1..237] of byte; Total2: longint);
-    4: (Filler3: array[1..249] of byte; Val2: byte);
-    5: (Filler4: array[1..254] of byte; Idx: integer) end;
-  TVariantFieldRec=record case word of 0: (Temp: TStr79);
-    1: (Temp2: TStr80);
-    2: (Buf3: array[1..81] of byte);
-    3: (Filler5: array[1..1] of byte; Val3: byte) end;
-  TVariantFieldRec2=record case word of 0: (Temp3: TStr79);
-    1: (Temp4: TStr79);
-    2: (Buf4: array[1..80] of byte);
-    3: (Filler6: array[1..1] of byte; Val4: byte) end;
-  TVariantFieldRec3=record case word of 0: (Temp5: TByteArray43);
-    1: (Buf5: array[1..312] of byte);
-    2: (Filler7: array[1..26] of byte; Total3: longint);
-    3: (Filler8: array[1..30] of byte; Temp6: string) end;
-  YP=^pointer;
-  PString=^string;
-  PDataView=^TDataView;
+  TDataFields=record case byte of 0: (z: array[1..81] of byte); 1: (v: array[0..1] of byte) end;
 var
-  UILongView: TWriteProc absolute UILong;
-  UIFlag40Buffer: array[0..65519] of byte absolute UIFlag40;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  FileFlag15Buffer2: array[0..65519] of char absolute FileFlag15;
-  ProtFlag7Buffer: array[0..248] of TBlock263 absolute ProtFlag7;
-  InfoFlag68Buffer: array[0..248] of TBlock263 absolute InfoFlag68;
-  InfoFlag69Buffer: array[0..248] of TBlock263 absolute InfoFlag69;
-  ProtBuf4Buffer2: array[0..248] of TBlock2632 absolute ProtBuf4;
-  ProtBuf5Buffer2: array[0..248] of TBlock2632 absolute ProtBuf5;
-  ProtBuf6Buffer2: array[0..248] of TBlock2632 absolute ProtBuf6;
-  ConfBuf8Buffer: array[0..1393] of TBlock47 absolute ConfBuf8;
-  PhonBuf9Buffer: array[0..16379] of pointer absolute PhonBuf9;
-  SetuBuf15Buffer: array[0..1091] of TBlock60 absolute SetuBuf15;
-  SetuBuf16Buffer2: array[0..1091] of TBlock60 absolute SetuBuf16;
-  XferNumValue: byte absolute XferNum;
-  UtilBuf6Value: byte absolute UtilBuf6;
-  HostBuf3Value: byte absolute HostBuf3;
-  FidoLong3Value: byte absolute FidoLong3;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  HelpFlag2Value: byte absolute HelpFlag2;
-  HelpFlag3Value: byte absolute HelpFlag3;
-  MainFlag8Value: byte absolute MainFlag8;
-  MainFlag9Value: byte absolute MainFlag9;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  InfoFlag28Value: byte absolute InfoFlag28;
-  SetuFlag23Value: byte absolute SetuFlag23;
-  ConfFlag43Value: byte absolute ConfFlag43;
-  SetuBuf18Value: byte absolute SetuBuf18;
-  SetuBuf23Value: byte absolute SetuBuf23;
-  SetuBuf24Value: byte absolute SetuBuf24;
-  ProtFlag9Value: byte absolute ProtFlag9;
-  ProtFlag10Value: byte absolute ProtFlag10;
-  InfoFlag72Value: byte absolute InfoFlag72;
-  InfoFlag73Value: byte absolute InfoFlag73;
-  ProtFlag11Value: byte absolute ProtFlag11;
-  ProtFlag12Value: byte absolute ProtFlag12;
-  ProtFlag13Value: byte absolute ProtFlag13;
-  ProtFlag14Value: byte absolute ProtFlag14;
-  ProtFlag20Value: byte absolute ProtFlag20;
-  ProtFlag21Value: byte absolute ProtFlag21;
-  ExtPBufValue: byte absolute ExtPBuf;
-  DialBuf39Value: byte absolute DialBuf39;
-  HelpBuf8Value: byte absolute HelpBuf8;
-  ConfNum7Value: byte absolute ConfNum7;
-  UILong4Value: byte absolute UILong4;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  DialFlag34Value: byte absolute DialFlag34;
-  RegFFlag2Value: byte absolute RegFFlag2;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  FileFlag16Value: byte absolute FileFlag16;
-  InfoBuf213Value: byte absolute InfoBuf213;
-  KeysFlag14Value: byte absolute KeysFlag14;
-  UIFlag45Value: byte absolute UIFlag45;
-  DialFlag35Value: byte absolute DialFlag35;
-  DialFlag36Value: byte absolute DialFlag36;
-  KeysFlag20Value: byte absolute KeysFlag20;
-  DialFlag39Value: byte absolute DialFlag39;
-  ProtFlag22Value: byte absolute ProtFlag22;
-  StarFlag21Value: byte absolute StarFlag21;
-  KeysBuf3Value: byte absolute KeysBuf3;
-  MainFlag18Value: byte absolute MainFlag18;
-  DialFlag34Ch: char absolute DialFlag34;
-  ConfBuf10View: file absolute ConfBuf10;
-  FileNum3Index: integer absolute FileNum3;
-  LastKeyIndex: integer absolute LastKey;
-  SwapBytesIndex: integer absolute SwapBytes;
-  DialNum3Index: integer absolute DialNum3;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  UINum17Index: integer absolute UINum17;
-  HostNum2Index: integer absolute HostNum2;
-  ExtPNumIndex: integer absolute ExtPNum;
-  FidoNum7Index: integer absolute FidoNum7;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  SwapBytesCount: longint absolute SwapBytes;
-  ExtPLongCount: longint absolute ExtPLong;
-  ExtPLong2Count: longint absolute ExtPLong2;
-  ExtPLong3Count: longint absolute ExtPLong3;
-  HostLongCount: longint absolute HostLong;
-  FidoLong3Count: longint absolute FidoLong3;
-  HostNum2Count: longint absolute HostNum2;
-  PhonLong17Count: longint absolute PhonLong17;
-  DialLongCount: longint absolute DialLong;
-  UtilLong13Count: longint absolute UtilLong13;
-  HelpLong2Count: longint absolute HelpLong2;
-  ConfLong3Count: longint absolute ConfLong3;
-  SwapBytesPtr: pointer absolute SwapBytes;
-  FidoLong3Ptr: pointer absolute FidoLong3;
-  HelpBuf4Ptr: pointer absolute HelpBuf4;
-  SetuBuf18Text: string absolute SetuBuf18;
-  SetuBuf23Text: string absolute SetuBuf23;
-  SetuBuf24Text: string absolute SetuBuf24;
-  InfoBuf213View: TStr79 absolute InfoBuf213;
-  HostBuf3View: TStr80 absolute HostBuf3;
-  ExtPBufText: string absolute ExtPBuf;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  InfoBuf213Text: string absolute InfoBuf213;
-  ProgBuf2Text: string absolute ProgBuf2;
-  DialBuf39File: text absolute DialBuf39;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  UILong4Word: word absolute UILong4;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
-procedure FormatExtProtoUpload(Arg4: TStr80; Arg5: longint; Arg: longint); forward;
+  ConfFlagCount: longint absolute ConfFlag;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  XferAddrValue: byte absolute XferAddr;
+  XferAddrCount: longint absolute XferAddr;
+  HelpBufPtr: pointer absolute HelpBuf;
+  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
+  EngTotalPtr: pointer absolute EngTotal;
+  Slot55: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf7;
+  Slot57: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag6;
+  Slot34: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag7;
+  Slot35: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag8;
+  Slot58: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf8;
+  Slot60: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf9;
+  Slot144: array[0..1] of record v: byte; f: array[1..46] of byte end absolute ExtPBuf;
+  ExtPBufBuffer: array[0..1] of TStr46 absolute ExtPBuf;
+  SetuBuf7Buffer: array[0..1] of TStr59 absolute SetuBuf7;
+  SetuBuf8Buffer: array[0..1] of TStr59 absolute SetuBuf8;
+  ExtPAreaValue: byte absolute ExtPArea;
+  SetuFlag94Text: string absolute SetuFlag94;
+  SetuFlag95Text: string absolute SetuFlag95;
+  FidoStreamValue: byte absolute FidoStream;
+  UIFlag39Buffer: array[0..1] of byte absolute UIFlag39;
+  FileNum19Value: byte absolute FileNum19;
+  PhonNum3Value: byte absolute PhonNum3;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIFlag45Text: string absolute UIFlag45;
+  InfoArea191Value: byte absolute InfoArea191;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  ProgFlagView: TStr80 absolute ProgFlag;
+  KeysFlag30View: TStr80 absolute KeysFlag30;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Window for Download manager. }
 procedure ExtProtoFindFileDownload(Arg: byte);
-var Val5: byte;
-  Temp7: TVariantFieldRec;
-  Temp8: TVariantFieldRec2;
-  Temp9: TVariantFieldRec3;
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Buf190: array[1..78] of byte;
+  Val5: byte;
+  Val6: byte absolute Val5;
+  Val7: byte;
+  Temp: TStr79 absolute Val7;
+  Buf191: array[1..78] of byte;
+  Val8: byte;
+  Val9: byte absolute Val8;
+  Val10: byte;
+  Temp2: TStr79 absolute Val10;
+  Buf192: array[1..282] of byte;
+  Temp3: string absolute Buf192;
+  Buf193: array[1..4] of byte;
+  Total8: longint absolute Buf193;
+  Buf194: array[1..26] of byte;
+  Temp4: TByteArray43 absolute Buf194;
 begin
-  OpenWindow((CentreColValue - 38), 4, (CentreColValue + 38), 18, HelpFlag2Value, HelpFlag3Value, 3, 1, HelpFlag3Value,
-  ' Download manager ');
+  OpenWindow(CentreCol - 38, 4, CentreCol + 38, 18, InfoFlag14, InfoFlag15, 3, 1, InfoFlag15, ' Download manager ');
   RunWindows4;
-  WriteColourAt(2, 1, HelpFlag2Value, 'Current download directory');
+  WriteColourAt(2, 1, InfoFlag14, 'Current download directory');
   WriteAt(2, 4, 'Filename:               Wildcard:               Files:     Kb:');
   WriteAt(2, 7, 'Move:');
   WriteAt(2, 9, 'To:');
   WriteAt(2, 11, 'Result:');
-  WriteColourAt(2, 2, HelpFlag3Value, copy(fexpand(PString(@ConfBuf8Buffer[DialFlag39Value].f)^), 1, 55));
-  LastKeyIndex := 0;
-  HostNum2Count := 0;
-  UILong4Index := 0;
-  findfirst(fexpand(PString(@ConfBuf8Buffer[DialFlag39Value].f)^)+'*.*', 32, SearchRec(Temp9.Temp5));
-  while ((DosStatus=0) and (LastKeyIndex<>27)) do
-  begin
-    inc(UILong4Index);
-    inc(HostNum2Count, Temp9.Total3);
-    WriteAt(12, 4, PadRight(Temp9.Temp6, 12));
-    WriteAt(56, 4, NumberField(UILong4Word, 3));
-    WriteAt(64, 4, NumberField((HostNum2Count div 1024), 7));
-    Val5 := UpperXferWinMail(Temp9.Temp6);
-    if (Val5<>0) then
-    begin
-      Temp7.Temp := fexpand(PString(@ConfBuf8Buffer[DialFlag39Value].f)^)+Temp9.Temp6;
-      Temp8.Temp3 := fexpand(PString(@SetuBuf16Buffer2[Val5].f)^)+Temp9.Temp6;
-      if ((Temp7.Temp2<>Temp8.Temp4) and (not FileAttrAssignFile2(Temp7.Temp2, Temp8.Temp4, ConfNum7Value))) then
-      begin
-        WriteAt(36, 4, PadRight(PString(@SetuBuf15Buffer[Val5].f)^, 12));
-        WriteAt(2, 8, PadRight(copy(Temp7.Temp2, 1, 60), 60));
-        WriteAt(2, 10, PadRight(copy(Temp8.Temp4, 1, 60), 60));
-        if (Temp7.Val3=Temp8.Val4) then
-        begin
-          assign(ConfBuf10View, Temp7.Temp2);
-          rename(ConfBuf10View, Temp8.Temp4);
-          UINum17Index := ioresult;
-          WriteAt(2, 12, PadRight(FormatDialogsError(UINum17Index), 40));
-        end
-        else
-        begin
-          DialFlag35Value := 0;
-          DialFlag36Value := 0;
-          UINum17Index := 0;
-          if RunDialogs(Temp7.Temp2, Temp8.Temp4, Temp9.Total3, 1) then
-          begin
-            assign(ConfBuf10View, Temp7.Temp2);
-            erase(ConfBuf10View);
-            UINum17Index := ioresult;
+  Val2 := XferFlag20;
+  if Val2=0 then begin
+    Val2 := 1;
+  end;
+  WriteColourAt(2, 2, InfoFlag15, copy(fexpand(ExtPBufBuffer[Val2]), 1, 55));
+  LastKey := 0;
+  CallTotal3 := 0;
+  PhonNum3 := 0;
+  findfirst(fexpand(ExtPBufBuffer[Val2])+'*.*', 32, SearchRec(Temp4));  { Start the directory search. }
+  while (DosStatus=0) and (LastKey<>27) do begin
+    inc(PhonNum3);
+    inc(CallTotal3, Total8);
+    WriteAt(12, 4, PadRight(Temp3, 12));
+    WriteAt(56, 4, NumberField(PhonNum3, 3));
+    WriteAt(64, 4, NumberField(CallTotal3 div 1024, 7));
+    Val4 := UpperXferWinMail(Temp3);
+    if Val4<>0 then begin
+      Temp := fexpand(ExtPBufBuffer[Val2])+Temp3;
+      Temp2 := fexpand(SetuBuf8Buffer[Val4])+Temp3;
+      if (Temp<>Temp2) and (FileAttrAssignFile(Temp, Temp2, FileNum19Value)=0) then begin
+        WriteAt(36, 4, PadRight(SetuBuf7Buffer[Val4], 12));
+        WriteAt(2, 8, PadRight(copy(Temp, 1, 60), 60));
+        WriteAt(2, 10, PadRight(copy(Temp2, 1, 60), 60));
+        if Val6=Val9 then begin
+          assign(ImpoArea5, Temp);
+          rename(ImpoArea5, Temp2);
+          FidoNum3 := ioresult;
+          WriteAt(2, 12, PadRight(FormatDialogsError(FidoNum3), 40));
+        end else begin
+          FileFlag37 := 0;
+          DialFlag20 := 0;
+          FidoNum3 := 0;
+          if RunDialogs(Temp, Temp2, Total8, 1)<>0 then begin
+            assign(ImpoArea5, Temp);
+            erase(ImpoArea5);
+            FidoNum3 := ioresult;
           end;
           CloseWindow;
-          WriteAt(2, 12, PadRight(FormatDialogsError(UINum17Index), 40));
+          WriteAt(2, 12, PadRight(FormatDialogsError(FidoNum3), 40));
         end;
-      end
-      else
+      end else begin
         WriteAt(36, 4, 'Same as path');
-    end
-    else
+      end;
+    end else begin
       WriteAt(36, 4, 'Keep in path');
-    findnext(SearchRec(Temp9.Temp5));
+    end;
+    findnext(SearchRec(Temp4));
   end;
-  if (Arg<>0) then
-  begin
+  if Arg<>0 then begin
     WriteAt(30, 14, ' Press any key ');
-    LastKeyIndex := ReadKeyCode;
-  end
-  else
-    ScanMenuFmt((InfoFlag28Value * 10));
-  ScanWinPick;
+    LastKey := ReadKeyCode;
+  end else begin
+    ScanMenuFmt(InfoFlag40 * 10);
+  end;
+  ScanWinPick2;
   CloseWindow;
 end;
 { Report ext proto error. }
 procedure ReportExtProtoError;
 begin
-  if ((SetuBuf23Value<>0) and (not RunExternalProgram('', SetuBuf23Text, 0, 0, 1))) then
+  if (SetuFlag94<>0) and (RunExternalProgram('', SetuFlag94Text, 0, 0, 1)=0) then begin
     ShowErrorMessage('Error running after download program', 1);
+  end;
 end;
 { Report ext proto error. }
 procedure ReportExtProtoError2;
 begin
-  if ((SetuBuf24Value<>0) and (not RunExternalProgram('', SetuBuf24Text, 0, 0, 1))) then
+  if (SetuFlag95<>0) and (RunExternalProgram('', SetuFlag95Text, 0, 0, 1)=0) then begin
     ShowErrorMessage('Error running after upload program', 1);
+  end;
 end;
 { Start the directory search. }
 procedure ExtProtoFindFileDownload2(Arg: byte);
-var Val5: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Val11: byte;
+  Val12: byte absolute Val11;
 begin
-  Val5 := UILong4Value;
-  ExtPLong3Count := 0;
-  findfirst(ExpandEnv(PString(@ConfBuf8Buffer[DialFlag39Value].f)^)+'*.*', 32, SearchRec(ConfBuf11View));
-  while (DosStatus=0) do
-  begin
-    inc(ExtPLong3Count, HelpLong2Count);
-    findnext(SearchRec(ConfBuf11View));
+  Val2 := PhonNum3Value;
+  Val4 := XferFlag20;
+  if Val4=0 then begin
+    Val4 := 1;
   end;
-  if ((InfoFlag69Buffer[Arg].f<>0) and (ConfBuf8Buffer[DialFlag39Value].f<>0)) then
-  begin
-    InfoBuf213Value := 0;
-    if (not ChangeDirectory(PString(@ConfBuf8Buffer[DialFlag39Value].f)^)) then
+  ExtPTotal3 := 0;
+  findfirst(ExpandEnv(ExtPBufBuffer[Val4])+'*.*', 32, SearchRec(ConfBuf9View));
+  while DosStatus=0 do begin
+    inc(ExtPTotal3, HostTotal);
+    findnext(SearchRec(ConfBuf9View));
+  end;
+  if (Slot35[Arg].v<>0) and (Slot144[Val4].v<>0) then begin
+    InfoArea191Value := 0;
+    if ChangeDirectory(ExtPBufBuffer[Val4])=0 then begin
       ShowErrorMessage('Could not change to download directory', 1);
-  end
-  else
-    InfoBuf213View := PString(@ConfBuf8Buffer[DialFlag39Value].f)^;
-  StartClock(5);
-  FileFlag15Value := 0;
-  if ((pos(':', ProtBuf4Buffer2[Arg].f)=0) and ((pos('\', ProtBuf4Buffer2[Arg].f)=0) and (SetuBuf18Value<>0))) then
-  begin
-    if (pos(':', SetuBuf18Text)=0) then
-      FileFlag15Text := ProgBuf2Text+SetuBuf18Text
-    else
-      FileFlag15Text := SetuBuf18Text;
-  end;
-  FileFlag16Value := 0;
-  if (ProtFlag7Buffer[Arg].f<>0) then
-  begin
-    if ShowTermUtil3(FileFlag16Value, 'Enter filename', 0) then;
-  end;
-  if RunExternalProgram(FileFlag15Text+ProtBuf4Buffer2[Arg].f, ProtBuf6Buffer2[Arg].f+' '+InfoBuf213Text+FileFlag16Text,
-  0, 0, 1) then
-  begin
-    PhonLong17Count := (ElapsedSecs(5) - 2);
-    ShowTermUtilTransfer(2);
-    DialLongCount := 0;
-    findfirst(ExpandEnv(PString(@ConfBuf8Buffer[DialFlag39Value].f)^)+'*.*', 32, SearchRec(ConfBuf11View));
-    while (DosStatus=0) do
-    begin
-      inc(DialLongCount, HelpLong2Count);
-      findnext(SearchRec(ConfBuf11View));
     end;
-    ExtPLong3Count := (DialLongCount - ExtPLong3Count);
-    if ((ExtPLong3Count<=0) or (PhonLong17Count<=1)) then
-      ShowErrorMessage('Nothing downloaded', 1)
-    else
-    begin
-      if ((StarFlag21Value<>0) and (word(FidoNum7Index)<>65535)) then
-        inc(PDataView(PhonBuf9Buffer[FidoNum7Index])^.Total2, (ExtPLong3Count div 1024));
-      ShowTermUtil('External download complete ('+LongStr((ExtPLong3Count div 1024))+'k, cps: '+LongStr((ExtPLong3Count
-  div PhonLong17Count))+
-  ')');
-      FileFlag15Value := 0;
-      if ((ConfLong3Count div 10)>0) then
-        FileFlag15Text := ' ('+NumberField((((ExtPLong3Count div PhonLong17Count) * 100) div (ConfLong3Count div 10)), 3)+
-  '%)';
-      RunTermUtil2('Download  : External      Size:'+NumberField(ExtPLong3Count, 8)+' cps:'+NumberField((ExtPLong3Count
-  div PhonLong17Count), 5)+
-  ExpandEnv(FileFlag15Text));
+  end else begin
+    InfoArea191 := ExtPBufBuffer[Val4];
+  end;
+  StartClock(5);                                                        { Mark the start of the interval. }
+  ImpoFlag7 := 0;
+  if (pos(':', Slot55[Arg].v)=0) and (pos('\', Slot55[Arg].v)=0) and (ExtPAreaValue<>0) then begin
+    if pos(':', ExtPArea)=0 then begin
+      ImpoFlag7Text := ProgFlagView+ExtPArea;
+    end else begin
+      ImpoFlag7Text := ExtPArea;
+    end;
+  end;
+  UIFlag45 := 0;
+  if (Slot57[Arg].v<>0) and (ShowTermUtil3(UIFlag45Text, 'Enter filename', 0)<>0) then begin
+  end;
+  if pos('.BAT', Slot55[Arg].v)=0 then begin
+    Val12 := RunExternalProgram(ImpoFlag7Text+Slot55[Arg].v, Slot60[Arg].v+' '+InfoArea191+UIFlag45Text, 0, 0, 1);
+  end else begin
+    Val12 := RunExternalProgram(getenv('COMSPEC')+' /C '+ImpoFlag7Text+Slot55[Arg].v, ' '+Slot60[Arg].v+' '+
+InfoArea191+UIFlag45Text, 0, 0, 1);
+  end;
+  if Val12<>0 then begin
+    CallTotal4 := ElapsedSecs(5) - 2;
+    ShowTermUtilTransfer(2);
+    CallTotal5 := 0;
+    findfirst(ExpandEnv(ExtPBufBuffer[Val4])+'*.*', 32, SearchRec(ConfBuf9View));
+    while DosStatus=0 do begin
+      inc(CallTotal5, HostTotal);
+      findnext(SearchRec(ConfBuf9View));
+    end;
+    ExtPTotal3 := CallTotal5 - ExtPTotal3;
+    if (ExtPTotal3<=0) or (CallTotal4<=1) then begin
+      ShowErrorMessage('Nothing downloaded', 1);
+    end else begin
+      if (FidoFlag26<>0) and (KeysPosn<>(-1)) then begin
+        inc(PLongAt237(DialTotalBuffer[KeysPosn])^.v, ExtPTotal3 div 1024);
+      end;
+      ShowTermUtil('External download complete ('+LongStr(ExtPTotal3 div 1024)+'k, cps: '+LongStr(ExtPTotal3 div
+CallTotal4)+')');
+      ImpoFlag7 := 0;
+      if (DialTotal5 div 10)>0 then begin
+        ImpoFlag7Text := ' ('+NumberField(((ExtPTotal3 div CallTotal4) * 100) div (DialTotal5 div 10), 3)+'%)';
+      end;
+      RunTermEng3('Download  : External      Size:'+NumberField(ExtPTotal3, 8)+' cps:'+NumberField(ExtPTotal3 div
+  CallTotal4, 5)+
+ExpandEnv(ImpoFlag7Text));
       ScanMenuFmt(200);
-      ScanWinPick;
+      ScanWinPick2;
       CloseWindow;
     end;
-    TermUtilClearBuffer;
-    XferNumValue := ProtFlag21Value;
-    DrawXferWin(ProtFlag20Value);
+    TermEngClearBuffer;
+    XferFlag := ProtFlag31;
+    DrawXferWin(ProtFlag30);
     ReportExtProtoError;
-    if (ConfFlag43Value<>0) then
+    if XferFlag20=0 then begin
       ExtProtoFindFileDownload(0);
+    end;
   end;
-  UILong4Index := Val5;
+  PhonNum3 := Val2;
 end;
 { Remove characters from the string. }
-procedure FormatExtProtoUpload(Arg4: TStr80; Arg5: longint; Arg: longint);
-var ParamView: TDataView absolute Arg4;
+procedure FormatExtProtoUpload(Arg: TStr80; Arg2: longint; Arg3: longint);
 begin
-  if ((word(FidoNum7Index)<>65535) and (StarFlag21Value<>0)) then
-    inc(PDataView(PhonBuf9Buffer[FidoNum7Index])^.Total, (Arg5 div 1024));
-  if (Arg>1) then
-    ExtPLong2Count := (Arg5 div Arg)
-  else
-    ExtPLong2Count := 0;
-  if ((ConfLong3Count div 10)>1) then
-    ExtPLongCount := ((ExtPLong2Count * 100) div (ConfLong3Count div 10))
-  else
-    ExtPLongCount := 1;
-  if (ExtPLongCount>999) then
-    ExtPLongCount := 999;
-  ConfNum7Index := ParamView.Val;
-  while ((ConfNum7Word>0) and (not (ParamView.Buf2[ConfNum7Index] in [58, 92]))) do
-    dec(ConfNum7Index);
-  delete(Arg4, 1, ConfNum7Index);
-  FileFlag15Text := 'Upload    : '+PadRight(Arg4, 13)+' Size: '+LongStr(Arg5)+', '+LongStr(ExtPLong2Count)+' CPS, '+
-  LongStr(ExtPLongCount)+
-  '%';
-  RunTermUtil2(ExpandEnv(FileFlag15Text));
+  if (KeysPosn<>(-1)) and (FidoFlag26<>0) then begin
+    inc(PLongAt233(DialTotalBuffer[KeysPosn])^.v, Arg2 div 1024);
+  end;
+  if Arg3>1 then begin
+    ExtPTotal2 := Arg2 div Arg3;
+  end else begin
+    ExtPTotal2 := 0;
+  end;
+  if (DialTotal5 div 10)>1 then begin
+    ExtPTotal := (ExtPTotal2 * 100) div (DialTotal5 div 10);
+  end else begin
+    ExtPTotal := 1;
+  end;
+  if ExtPTotal>999 then begin
+    ExtPTotal := 999;
+  end;
+  FileNum19 := TOctetView17(Arg).v;
+  while (FileNum19>0) and (not ((TDataFields(Arg).v[FileNum19]) in [58, 92])) do begin
+    dec(FileNum19);
+  end;
+  delete(Arg, 1, FileNum19);
+  ImpoFlag7Text := 'Upload    : '+PadRight(Arg, 13)+' Size: '+LongStr(Arg2)+', '+LongStr(ExtPTotal2)+' CPS, '+LongStr(
+ExtPTotal)+'%';
+  RunTermEng3(ExpandEnv(ImpoFlag7Text));
 end;
 { Run ext proto. }
 procedure RunExtProto;
-  { Read the next block. }
-  procedure ExtProtoReadBlockTransfer(Temp10: TStr79);
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  { PageUp settings and help. }
+  procedure ExtProtoReadBlockTransfer(Temp5: TStr79);
   begin
-    WriteColourAt(30, (ScreenRowsValue - 1), MainFlag9Value, PadRight(FileFlag15Text, 50));
-    MainFlag18Value := MainFlag8Value;
-    HostNum2Count := 0;
-    assign(ConfBuf10View, ExpandEnv(Temp10));
-    reset(ConfBuf10View, 1);
-    if (ioresult=0) then
-    begin
-  {$I+}    while ((not eof(ConfBuf10View)) and (LastKeyIndex<>27)) do{$I-}
-      begin
-        {$I+}blockread(ConfBuf10View, HelpBuf8Value, 4096, UILong4Word); {$I-}
-        for ConfNum7Word := 1 to UILong4Word do
-        begin
-          DialFlag34Value := UIFlag40Buffer[ConfNum7Index];
-          if (ProtFlag9Value<>0) then
-            DialFlag34Value := (DialFlag34Value and 127);
-          inc(HostNum2Count, 1);
-          if ((HostNum2Count mod 100)=0) then
-          begin
-            if (KeyReady<>0) then
-              LastKeyIndex := ReadKeyCode;
-            if (LastKeyIndex=27) then
-            begin
+    WriteColourAt(30, ScreenRows - 1, InfoFlag16, PadRight(ImpoFlag7Text, 50));
+    UserFlag51 := SetuFlag30;
+    CallTotal3 := 0;
+    assign(ImpoArea5, ExpandEnv(Temp5));
+    reset(ImpoArea5, 1);
+    if ioresult=0 then begin
+      {$I+}while ((byte(eof(ImpoArea5)))=0) and (LastKey<>27) do begin{$I-}
+        {$I+}blockread(ImpoArea5, UIFlag40, 4096, PhonNum3); {$I-}
+        for FileNum19 := 1 to PhonNum3 do begin
+          ImpoFlag6 := UIFlag39Buffer[FileNum19];
+          if (Val2<>0) and (ImpoFlag6 in [0..8, 11..12, 14..32]) then begin
+            ImpoFlag6 := 32;
+          end;
+          if ProtFlag12<>0 then begin
+            ImpoFlag6 := ImpoFlag6 and 127;
+          end;
+          inc(CallTotal3, 1);
+          if (CallTotal3 mod 100)=0 then begin
+            if KeyReady<>0 then begin
+              LastKey := ReadKeyCode;
+            end;
+            if LastKey=27 then begin
               ShowTermUtilTransfer(3);
               ShowErrorMessage('Transfer aborted', 1);
-              LastKeyIndex := 27;
-              {$I+}close(ConfBuf10View); {$I-}
+              LastKey := 27;
+              {$I+}close(ImpoArea5); {$I-}
               exit;
             end;
-            if ((ProtFlag10Value<>0) and (TermUtilCopyData(RegFFlag2Value) and (RegFFlag2Value=ProtFlag10Value))) then
-            begin
+            if (ProtFlag13<>0) and (TermEngCopyData(HostFlag6)<>0) and (HostFlag6=ProtFlag13) then begin
               ShowTermUtilTransfer(3);
               ShowErrorMessage('Transfer aborted by remote', 1);
-              LastKeyIndex := 27;
-              {$I+}close(ConfBuf10View); {$I-}
+              LastKey := 27;
+              {$I+}close(ImpoArea5); {$I-}
               exit;
             end;
-            MainFlag18Value := MainFlag9Value;
-            WriteNumberAt(8, (ScreenRowsValue - 1), ExtPNumIndex, HostNum2Index);
-            MainFlag18Value := MainFlag8Value;
+            UserFlag51 := InfoFlag16;
+            WriteNumberAt(8, ScreenRows - 1, CallTotal3);
+            UserFlag51 := SetuFlag30;
           end;
-          FileFlag15Text := DialFlag34Ch;
-          if (DialFlag34Value=13) then
-          begin
-            if (ProtFlag13Value=1) then
-              FileFlag15Value := 0
-            else
-            begin
-              if (ProtFlag13Value=2) then
-                FileFlag15Text := #13#10;
+          ImpoFlag7Text := chr(ImpoFlag6);
+          if ImpoFlag6=13 then begin
+            if ProtFlag18=1 then begin
+              ImpoFlag7 := 0;
+            end else begin
+              if ProtFlag18=2 then begin
+                ImpoFlag7Text := #13#10;
+              end;
             end;
           end;
-          if (DialFlag34Value=10) then
-          begin
-            if (ProtFlag14Value=1) then
-              FileFlag15Value := 0
-            else
-            begin
-              if (ProtFlag14Value=2) then
-                FileFlag15Text := #13#10;
+          if ImpoFlag6=10 then begin
+            if ProtFlag19=1 then begin
+              ImpoFlag7 := 0;
+            end else begin
+              if ProtFlag19=2 then begin
+                ImpoFlag7Text := #13#10;
+              end;
             end;
           end;
-          if ((ProtFlag11Value<>0) and ((UIFlag43Value=13) or (UIFlag43Value=10))) then
-            WaitTicks((ProtFlag11Value * 10));
-          if (InfoFlag73Value<>0) then
-          begin
-            if (not (DialFlag34Value in [10, 13])) then
-              InfoBuf213Value := 0
-            else
-            begin
-              if ((FileFlag15Text=#13) and (InfoBuf213Text=#13#10)) then
-                FileFlag15Text := ' '#13
-              else
-              begin
-                if ((DialFlag34Value=13) and (InfoBuf213Value=0)) then
-                begin
-                  InfoBuf213View := #13;
-                  DialFlag34Value := 0;
-                end
-                else
-                begin
-                  if ((DialFlag34Value=10) and (InfoBuf213Text=#13)) then
-                  begin
-                    InfoBuf213View := #13#10;
-                    DialFlag34Value := 0;
+          if (ProtFlag16<>0) and ((FidoFlag24=13) or (FidoFlag24=10)) then begin
+            WaitTicks(ProtFlag16 * 10);
+          end;
+          if ProtFlag15<>0 then begin
+            if not (ImpoFlag6 in [10, 13]) then begin
+              InfoArea191Value := 0;
+            end else begin
+              if (ImpoFlag7Text=#13) and (InfoArea191=#13#10) then begin
+                ImpoFlag7Text := ' '#13;
+              end else begin
+                if (ImpoFlag6=13) and (InfoArea191Value=0) then begin
+                  InfoArea191 := #13;
+                  ImpoFlag6 := 0;
+                end else begin
+                  if (ImpoFlag6=10) and (InfoArea191=#13) then begin
+                    InfoArea191 := #13#10;
+                    ImpoFlag6 := 0;
                   end;
                 end;
               end;
             end;
           end;
-          for ConfNum8Word := 1 to FileFlag15Value do
-          begin
-            UILongView(SwapBytesCount, FileFlag15Buffer[ConfNum8Index]);
-            if (InfoFlag72Value<>0) then
-            begin
-              {$I+}write(TrimChars(FileFlag15Buffer2[ConfNum8Index], [7])); {$I-}
+          for SetuNum5 := 1 to ImpoFlag7 do begin
+            UIAddr2View(EngTotal, ImpoFlag7Buffer[SetuNum5]);
+            if ProtFlag14<>0 then begin
+              {$I+}write(output, TrimChars(chr(ImpoFlag7Buffer[SetuNum5]), [7])); {$I-}
             end;
           end;
-          if (ProtFlag12Value<>0) then
-            WaitTicks((ProtFlag12Value * 10));
+          if ProtFlag17<>0 then begin
+            WaitTicks(ProtFlag17 * 10);
+          end;
         end;
       end;
-      {$I+}close(ConfBuf10View); {$I-}
-    end
-    else
-      ShowErrorMessage('Could not open '+Temp10, 1);
+      {$I+}close(ImpoArea5); {$I-}
+    end else begin
+      ShowErrorMessage('Could not open '+Temp5, 1);
+    end;
   end;
 begin
-  if (SwapBytesCount<>0) then
-  begin
-    SetHelpTopic('TERMINAT.HLP', '^bPageUp^n');                         { Select help for this screen. }
-    HelpBuf4Ptr := @ShowContextHelp;
-    XferNumValue := ProtFlag21Value;
-    if (ShowConfigProtocol(ProtFlag22Value, ' Select upload protocol ')<>27) then
-    begin
-      FileMgrShowHelp(1);
-      if ((HostLongCount<>0) and (LastKeyIndex<>27)) then
-      begin
-        case ProtFlag22Value of
-          3:
-          begin
-            ConfNum7Index := ShowDialogs('Ascii transfer', 'Upload', 'Send/View', 3, 1);
-            if (ConfNum7Index=1) then
-              RunXferWin3(DialNum3Index, SwapBytesIndex, 0, 8, 0, '')
-            else
-            begin
-              if (ConfNum7Index=2) then
-              begin
-                assign(DialBuf39File, ExpandEnv(ExtPBufText));
-                {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-                OpenWindow(1, 1, ScreenColsValue, ScreenRowsValue, ConfFlag33Value, MainFlag8Value, 6, 0, ConfFlag34Value,
-  ' Ascii transfer in progress, ESC to abort ');
-                ClearWindow;
-                WriteColourAt(1, (ScreenRowsValue - 1), MainFlag9Value, PadRight(' Char #        Sending file: ', 80));
-                InfoBuf213View := #13#10;
-                LastKeyIndex := 0;
-                InitAscii(FidoLong3Value, DialNum3Index, SwapBytesIndex);
-                PDataView(YP(FidoLong3Ptr)^)^.Val2 := 1;
-                PDataView(YP(FidoLong3Ptr)^)^.Idx := 0;
-                SetNextFileFunc(FidoLong3Ptr, @ApAbsPclSetStatus4);
-                SetFileList(FidoLong3Ptr, HostLongCount);
-                InfoFlag169Value := 0;
-                while (ApAbsPclSetStatus4(FidoLong3Ptr, FileFlag16Value) and (LastKeyIndex<>27)) do
-                  ExtProtoReadBlockTransfer(FileFlag16Text);
-                FreeApAscii(FidoLong3Value);
-                if (LastKeyIndex<>27) then
+  if EngTotal<>0 then begin
+    SetHelpTopic('TERMINAT.HLP', '^hPageUp^n');                         { Select help for this screen. }
+    HelpBufPtr := @ShowContextHelp;
+    XferFlag := ProtFlag31;
+    if RunConfig5(ExtPFlag, ' Select upload protocol ', 1)<>27 then begin
+      if ConfFlagCount=0 then begin
+        FileMgrClearBuffer(0);
+      end;
+      if (ConfFlagCount<>0) and (LastKey=27) then begin
+        FreeApAbsPcl5(XferAddrCount, ConfFlag, FileNum2);
+      end else begin
+        if (ConfFlagCount<>0) and (LastKey<>27) then begin
+          case ExtPFlag of
+            3: begin
+              FileNum19 := ShowDialogs('ASCII transfer', 'Upload', 'Send/View', 3, 1);
+              if FileNum19=1 then begin
+                RunXferWin4(EngTotal, 0, 8, 0, '');
+              end else begin
+                if FileNum19=2 then begin
+                  Val2 := ConfirmChoice('Strip characters below ASCII 32', 0, 1);
+                  assign(FidoStream, ExpandEnv(ExtPArea2));
+                  {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+                  OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag30, 6, 0, SetuFlag32,
+' ASCII transfer in progress, ESC to abort ');
+                  ClearWindow;
+                  WriteColourAt(1, ScreenRows - 1, InfoFlag16, PadRight(' Char #        Sending file: ', 80));
+                  InfoArea191 := #13#10;
+                  LastKey := 0;
+                  InitAscii(XferAddrValue, EngTotal);
+                  POctetAt249(PLongAt0(XferAddrCount)^)^.v := 1;
+                  PWordAt254(PLongAt0(XferAddrCount)^)^.v := 0;
+                  SetNextFileFunc(XferAddr, @ApAbsPclSetStatus4);
+                  SetFileList(XferAddr, ConfFlagCount);
+                  FidoFlag23 := 0;
+                  while (ApAbsPclSetStatus4(XferAddr, UIFlag45Text)<>0) and (LastKey<>27) do begin
+                    ExtProtoReadBlockTransfer(UIFlag45Text);
+                  end;
+                  FreeApAscii2(XferAddrValue);
+                  if LastKey<>27 then begin
+                    ShowTermUtilTransfer(2);
+                  end;
+                  CloseWindow;
+                  EngFlag11 := 0;
+                end;
+              end;
+            end;
+            1..10: begin
+              case ExtPFlag of
+                1: begin
+                  PhonFlag40 := 6;
+                end;
+                2: begin
+                  PhonFlag40 := 10;
+                  PutString(EngTotalPtr, 'ZAP');
+                end;
+                4: begin
+                  PhonFlag40 := 0;
+                end;
+                5: begin
+                  PhonFlag40 := 2;
+                end;
+                6: begin
+                  PhonFlag40 := 3;
+                end;
+                7: begin
+                  PhonFlag40 := 4;
+                end;
+                8: begin
+                  PhonFlag40 := 5;
+                end;
+                9: begin
+                  PhonFlag40 := 7;
+                end;
+                10: begin
+                  PhonFlag40 := 9;
+                end;
+              end;
+              RunXferWin4(EngTotal, 0, PhonFlag40, 0, '');
+            end;
+            11..22: begin
+              ImpoFlag7Text := Slot58[ExtPFlag].v;
+              ExtPTotal3 := 0;
+              InitAscii(XferAddrValue, EngTotal);
+              POctetAt249(PLongAt0(XferAddrCount)^)^.v := 1;
+              PWordAt254(PLongAt0(XferAddrCount)^)^.v := 0;
+              SetNextFileFunc(XferAddr, @ApAbsPclSetStatus4);
+              SetFileList(XferAddr, ConfFlagCount);
+              FidoFlag23 := 0;
+              while ApAbsPclSetStatus4(XferAddr, UIFlag45Text)<>0 do begin
+                UIFlag45Text := ExpandEnv(UIFlag45Text);
+                if (FidoFlag23=0) and (Slot34[ExtPFlag].v<>0) then begin
+                  InfoArea191 := StrCaseCopyText5(UIFlag45Text);
+                  if ChangeDirectory(InfoArea191)=0 then begin
+                    ShowErrorMessage('Could not change to upload path', 1);
+                  end;
+                  FidoFlag23 := 1;
+                end;
+                findfirst(UIFlag45Text, 32, SearchRec(ConfBuf9View));   { Start the directory search. }
+                if DosStatus=0 then begin
+                  inc(ExtPTotal3, HostTotal);
+                end;
+                if (Slot34[ExtPFlag].v<>0) and (InfoArea191=StrCaseCopyText5(UIFlag45Text)) and (((ImpoFlag7 + (length(
+StrCaseCopyText3(UIFlag45Text)))) + 1)<255) then begin
+                  ImpoFlag7Text := ImpoFlag7Text+' '+StrCaseCopyText3(UIFlag45Text);
+                end else begin
+                  if ((ImpoFlag7 + UIFlag45) + 1)<255 then begin
+                    ImpoFlag7Text := ImpoFlag7Text+' '+UIFlag45Text;
+                  end;
+                end;
+              end;
+              FreeApAscii2(XferAddrValue);
+              UIFlag45 := 0;
+              if (GetStrUtil8([58, 92], Slot55[ExtPFlag].v)=0) and (ExtPAreaValue<>0) then begin
+                if pos(':', ExtPArea)=0 then begin
+                  UIFlag45Text := ProgFlagView+ExtPArea;
+                end else begin
+                  UIFlag45Text := ExtPArea;
+                end;
+              end;
+              StartClock(5);
+              if pos('.BAT', Slot55[ExtPFlag].v)=0 then begin
+                Val4 := RunExternalProgram(UIFlag45Text+Slot55[ExtPFlag].v, ImpoFlag7Text, 0, 0, 1);
+              end else begin
+                Val4 := RunExternalProgram(getenv('COMSPEC')+' /C '+UIFlag45Text+Slot55[ExtPFlag].v, ImpoFlag7Text, 0, 0,
+  1);
+              end;
+              if Val4<>0 then begin
+                CallTotal4 := ElapsedSecs(5) - 3;
+                if CallTotal4<=0 then begin
+                  CallTotal4 := 1;
+                end;
+                if ((ExtPTotal3 div CallTotal4)<((DialTotal5 div 10) * 2)) and (CallTotal4>2) then begin
+                  FormatExtProtoUpload('External', ExtPTotal3, CallTotal4);
                   ShowTermUtilTransfer(2);
-                CloseWindow;
-                UtilBuf6Value := 0;
+                  ShowTermUtil('External upload complete ('+LongStr(ExtPTotal3 div 1024)+' Kb, CPS: '+LongStr(
+ExtPTotal3 div CallTotal4)+')');
+                  ScanMenuFmt(200);
+                  ScanWinPick2;
+                  CloseWindow;
+                  DrawXferWin(ProtFlag30);
+                end else begin
+                  ShowErrorMessage('Nothing uploaded', 1);
+                end;
+                ReportExtProtoError2;
               end;
             end;
           end;
-          1..9:
-          begin
-            case ProtFlag22Value of
-              1:
-                ConfFlag48Value := 6;
-              2:
-              begin
-                ConfFlag48Value := 9;
-                PutString(SwapBytesPtr, 'ZAP');
-              end;
-              4:
-                ConfFlag48Value := 0;
-              5:
-                ConfFlag48Value := 2;
-              6:
-                ConfFlag48Value := 3;
-              7:
-                ConfFlag48Value := 4;
-              8:
-                ConfFlag48Value := 5;
-              9:
-                ConfFlag48Value := 7;
-            end;
-            RunXferWin3(DialNum3Index, SwapBytesIndex, 0, ConfFlag48Value, 0, '');
-          end;
-          10..21:
-          begin
-            FileFlag15Text := ProtBuf5Buffer2[ProtFlag22Value].f;
-            ExtPLong3Count := 0;
-            InitAscii(FidoLong3Value, DialNum3Index, SwapBytesIndex);
-            PDataView(YP(FidoLong3Ptr)^)^.Val2 := 1;
-            PDataView(YP(FidoLong3Ptr)^)^.Idx := 0;
-            SetNextFileFunc(FidoLong3Ptr, @ApAbsPclSetStatus4);
-            SetFileList(FidoLong3Ptr, HostLongCount);
-            InfoFlag169Value := 0;
-            while ApAbsPclSetStatus4(FidoLong3Ptr, FileFlag16Value) do
-            begin
-              FileFlag16Text := ExpandEnv(FileFlag16Text);
-              if ((InfoFlag169Value=0) and (InfoFlag68Buffer[ProtFlag22Value].f<>0)) then
-              begin
-                InfoBuf213View := StrCaseCopyText5(FileFlag16Text);
-                if (not ChangeDirectory(InfoBuf213Text)) then
-                  ShowErrorMessage('Could not change to upload path', 1);
-                InfoFlag169Value := 1;
-              end;
-              findfirst(FileFlag16Text, 32, SearchRec(ConfBuf11View));  { Start the directory search. }
-              if (DosStatus=0) then
-                inc(ExtPLong3Count, HelpLong2Count);
-              if ((InfoFlag68Buffer[ProtFlag22Value].f<>0) and ((InfoBuf213Text=StrCaseCopyText5(FileFlag16Text)) and (((
-  FileFlag15Value + length(StrCaseCopyText3(FileFlag16Text))) +
-  1)<255))) then
-                FileFlag15Text := FileFlag15Text+' '+StrCaseCopyText3(FileFlag16Text)
-              else
-              begin
-                if (((FileFlag15Value + FileFlag16Value) + 1)<255) then
-                  FileFlag15Text := FileFlag15Text+' '+FileFlag16Text;
-              end;
-            end;
-            FreeApAscii(FidoLong3Value);
-            FileFlag16Value := 0;
-            if ((not GetStrUtil8([58, 92], ProtBuf4Buffer2[ProtFlag22Value].f)) and (SetuBuf18Value<>0)) then
-            begin
-              if (pos(':', SetuBuf18Text)=0) then
-                FileFlag16Text := ProgBuf2Text+SetuBuf18Text
-              else
-                FileFlag16Text := SetuBuf18Text;
-            end;
-            StartClock(5);
-            if RunExternalProgram(FileFlag16Text+ProtBuf4Buffer2[ProtFlag22Value].f, FileFlag15Text, 0, 0, 1) then
-            begin
-              PhonLong17Count := (ElapsedSecs(5) - 3);
-              if (PhonLong17Count<=0) then
-                PhonLong17Count := 1;
-              if (((ExtPLong3Count div PhonLong17Count)<((ConfLong3Count div 10) * 2)) and (PhonLong17Count>2)) then
-              begin
-                FormatExtProtoUpload('External', ExtPLong3Count, PhonLong17Count);
-                ShowTermUtilTransfer(2);
-                ShowTermUtil('External upload complete ('+LongStr((ExtPLong3Count div 1024))+' Kb, CPS: '+LongStr((
-  ExtPLong3Count div
-  PhonLong17Count))+')');
-                ScanMenuFmt(200);
-                ScanWinPick;
-                CloseWindow;
-                DrawXferWin(ProtFlag20Value);
-              end
-              else
-                ShowErrorMessage('Nothing uploaded', 1);
-              ReportExtProtoError2;
-            end;
-          end;
+          FreeApAbsPcl5(XferAddrCount, ConfFlag, FileNum2);
         end;
-        FreeApAbsPcl2(FidoLong3Count, HostLongCount, FileNum3Index);
       end;
     end;
   end;
 end;
-{ Select help for this screen. }
+{ PageDown settings and help. }
 procedure ExtProtoAssignFileDownload;
 begin
-  if (SwapBytesCount<>0) then
-  begin
-    SetHelpTopic('TERMINAT.HLP', '^bPageDown^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    XferNumValue := ProtFlag21Value;
-    if (ShowConfigProtocol(ProtFlag22Value, ' Select download protocol ')<>27) then
-    begin
-      case ProtFlag22Value of
-        3:
-        begin
-          if (UIFlag45Value<>0) then
-            ShowErrorMessage('Quit chatmode first', 1)
-          else
-          begin
-            if ShowTermUtil3(ExtPBufValue, ' Enter filename to recieve in ', 0) then
-            begin
-              ConfNum7Index := ShowDialogs('Ascii transfer', 'Download', 'Receive/view', 3, 1);
-              if (ConfNum7Index=1) then
-              begin
-                HostBuf3View := ExtPBufText;
-                RunXferWin3(DialNum3Index, SwapBytesIndex, 1, 8, 0, '');
-              end
-              else
-              begin
-                if (ConfNum7Index=2) then
-                begin
-                  assign(DialBuf39File, ExpandEnv(ExtPBufText));
-                  {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-                  if TermUtilCreateFileCapture(DialBuf39Value) then
-                  begin
-                    {$I+}writeln(DialBuf39File, CentreText('Ascii download '+MenuFmtReadDate+' '+MenuFmtReadTime2, 40));
+  if EngTotal<>0 then begin
+    SetHelpTopic('TERMINAT.HLP', '^hPageDown^n');
+    HelpBufPtr := @ShowContextHelp;
+    XferFlag := ProtFlag31;
+    if RunConfig5(ExtPFlag, ' Select download protocol ', 0)<>27 then begin
+      case ExtPFlag of
+        3: begin
+          if KeysFlag22<>0 then begin
+            ShowErrorMessage('Quit chatmode first', 1);
+          end else begin
+            if ShowTermUtil3(ExtPArea2, ' Enter filename to recieve in ', 0)<>0 then begin
+              FileNum19 := ShowDialogs('ASCII transfer', 'Download', 'Receive/view', 3, 1);
+              if FileNum19=1 then begin
+                XferArea2 := ExtPArea2;
+                RunXferWin4(EngTotal, 1, 8, 0, '');
+              end else begin
+                if FileNum19=2 then begin
+                  assign(FidoStream, ExpandEnv(ExtPArea2));
+                  {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+                  if TermUtilCreateFileCapture(FidoStreamValue)<>0 then begin
+                    {$I+}writeln(FidoStream, CentreText('ASCII download '+MenuFmtReadDate+' '+MenuFmtReadTime2, 40));
   {$I-}
-                    {$I+}writeln(DialBuf39File, RepeatChar(SetuFlag23Value, 79)+#13#10); {$I-}
-                    UtilLong13Count := 0;
-                    KeysFlag14Value := 1;
-                    if (KeysFlag20Value=0) then
-                      TimeTermUtil('Press ESC to stop ascii download', 30, 1);
+                    {$I+}writeln(FidoStream, RepeatChar(CallFlag2, 79)+#13#10); {$I-}
+                    EngTotal3 := 0;
+                    EngFlag29 := 1;
+                    if KeysFlag25=0 then begin
+                      TimeTermUtil4('Press ESC to stop ASCII download', 30, 1);
+                    end;
                   end;
                 end;
               end;
             end;
           end;
         end;
-        1..9:
-        begin
-          case ProtFlag22Value of
-            4..6:
-            begin
-              if (not ShowTermUtil3(HostBuf3Value, ' Enter filename to download ', 0)) then exit;
+        1..10: begin
+          if (ExtPFlag in [4..6]) and (ShowTermUtil3(XferArea2, ' Enter filename to download ', 0)=0) then begin
+            exit;
+          end;
+          case ExtPFlag of
+            1: begin
+              PhonFlag40 := 6;
+            end;
+            2: begin
+              PhonFlag40 := 10;
+            end;
+            4: begin
+              PhonFlag40 := 0;
+            end;
+            5: begin
+              PhonFlag40 := 2;
+            end;
+            6: begin
+              PhonFlag40 := 3;
+            end;
+            7: begin
+              PhonFlag40 := 4;
+            end;
+            8: begin
+              PhonFlag40 := 5;
+            end;
+            9: begin
+              PhonFlag40 := 7;
+            end;
+            10: begin
+              PhonFlag40 := 9;
             end;
           end;
-          case ProtFlag22Value of
-            1:
-              ConfFlag48Value := 6;
-            2:
-              ConfFlag48Value := 9;
-            4:
-              ConfFlag48Value := 0;
-            5:
-              ConfFlag48Value := 2;
-            6:
-              ConfFlag48Value := 3;
-            7:
-              ConfFlag48Value := 4;
-            8:
-              ConfFlag48Value := 5;
-            9:
-              ConfFlag48Value := 7;
-          end;
-          RunXferWin3(DialNum3Index, SwapBytesIndex, 1, ConfFlag48Value, 0, '');
+          RunXferWin4(EngTotal, 1, PhonFlag40, 0, '');
         end;
-        10..21:
-        begin
-          if (ProtFlag7Buffer[ProtFlag22Value].f<>0) then
-          begin
-            if ShowTermUtil3(KeysBuf3Value, ' Enter file(s) to download ', 0) then;
+        11..22: begin
+          if (Slot57[ExtPFlag].v<>0) and ((ShowTermUtil3(KeysFlag30View, ' Enter file(s) to download ', 0))<>0) then begin
           end;
-          ExtProtoFindFileDownload2(ProtFlag22Value);
+          ExtProtoFindFileDownload2(ExtPFlag);
         end;
       end;
     end;

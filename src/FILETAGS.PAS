@@ -1,507 +1,419 @@
 { File tagging. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit FileTags;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure ShowFileTagsScreen;
 procedure RunFileTags5(Arg: byte);
+procedure DrawFileTags;
+procedure RunFileTags3(Arg: byte);
 implementation
-uses HostMode, TermHelp, Dialogs, TermUI, TermUtil, WinPick, KeyInput, TaskEnv, Windows, MouseDrv, MenuFmt, StrUtil,
-  OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, TermUI, TermUtil, TermEng, WinPick, KeyInput, TaskEnv,
+  Windows, MouseDrv, MenuFmt, StrUtil, OpCrt;
 type
-  TBlock13=record case byte of 0: (f: byte); 1: (x: array[1..13] of byte) end;
-  TBlock14=record case byte of 0: (f: byte); 1: (x: array[1..14] of byte) end;
-  TBlock142=record case byte of 0: (f: boolean); 1: (x: array[1..14] of byte) end;
-  TBlock143=record case byte of 0: (f: TStr12); 1: (x: array[1..14] of byte) end;
-  TBlock17=record case byte of 0: (f: byte); 1: (x: array[1..17] of byte) end;
-  TBlock172=record case byte of 0: (f: boolean); 1: (x: array[1..17] of byte) end;
-  TBlock173=record case byte of 0: (f: TStr12); 1: (x: array[1..17] of byte) end;
-  TBlock47=record case byte of 0: (f: byte); 1: (x: array[1..47] of byte) end;
-  TBlock82=record case byte of 0: (f: byte); 1: (x: array[1..82] of byte) end;
-  TBlock822=record case byte of 0: (f: boolean); 1: (x: array[1..82] of byte) end;
-  TBlock823=record case byte of 0: (f: TStr80); 1: (x: array[1..82] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Buf2: array[1..792] of TBlock82);
-    1: (Buf3: array[1..792] of TBlock822);
-    2: (Filler: array[1..1] of byte; Buf4: array[1..792] of TBlock82);
-    3: (Filler2: array[1..1] of byte; Buf5: array[1..792] of TBlock823);
-    4: (Filler3: array[1..1] of byte; Temp: string);
-    5: (Filler4: array[1..210] of byte; Temp2: string);
-    6: (Filler5: array[1..210] of byte; Val: byte) end;
-  TVariantFieldRec=record case word of 0: (Temp3: TByteArray1020);
-    1: (Buf6: array[1..1020] of byte);
-    2: (Buf7: array[1..60] of TBlock17);
-    3: (Buf8: array[1..60] of TBlock173);
-    4: (Filler6: array[1..14] of byte; Buf9: array[1..59] of TBlock17);
-    5: (Filler7: array[1..15] of byte; Buf10: array[1..59] of TBlock17) end;
-  TVariantFieldRec2=record case word of 0: (Val2: byte);
-    1: (Buf11: array[1..16] of byte);
-    2: (Filler8: array[1..1] of byte; Val3: byte);
-    3: (Filler9: array[1..1] of byte; Buf12: array[0..14] of byte) end;
-  POctet=^byte;
-  PString=^string;
-  PDataView=^TDataView;
+  TBlock0=array[1..2] of record v: byte; f: array[1..81] of byte end; PField=^TBlock0;
+TBlock02=TByteArray16; PField2=^TBlock02;
+  TBlock1=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of record v: TStr80; f: array[1..1] of byte end)
+end; PField3=^TBlock1;
+  TBlock12=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of TStr81) end; PField4=^TBlock12;
 var
-  FileBufBuffer: array[0..4679] of TBlock14 absolute FileBuf;
-  FileBuf2Buffer: array[0..4679] of TBlock14 absolute FileBuf2;
-  FileBuf2Buffer2: array[0..4679] of TBlock142 absolute FileBuf2;
-  FileBufBuffer2: array[0..4679] of TBlock143 absolute FileBuf;
-  FileBufBuffer3: array[0..4679] of TByteArray14 absolute FileBuf;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  FileFlag16Buffer: array[0..65519] of byte absolute FileFlag16;
-  FileFlag15Buffer2: array[0..65519] of char absolute FileFlag15;
-  ConfBuf8Buffer: array[0..1393] of TBlock47 absolute ConfBuf8;
-  PhonBuf9Buffer: array[0..16379] of pointer absolute PhonBuf9;
-  InfoFlagValue: byte absolute InfoFlag;
-  HelpFlagValue: byte absolute HelpFlag;
-  ConfFlag2Value: byte absolute ConfFlag2;
-  FileBuf2Value: byte absolute FileBuf2;
-  FileBuf3Value: byte absolute FileBuf3;
-  FileNum4Value: byte absolute FileNum4;
-  FileNum5Value: byte absolute FileNum5;
-  UtilBuf6Value: byte absolute UtilBuf6;
-  UINum16Value: byte absolute UINum16;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  FileFlag8Value: byte absolute FileFlag8;
-  InfoFlag6Value: byte absolute InfoFlag6;
-  HelpFlag2Value: byte absolute HelpFlag2;
-  HelpFlag3Value: byte absolute HelpFlag3;
-  MainFlag9Value: byte absolute MainFlag9;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  InfoFlag36Value: byte absolute InfoFlag36;
-  FileBuf11Value: byte absolute FileBuf11;
-  HelpBuf8Value: byte absolute HelpBuf8;
-  ConfNum7Value: byte absolute ConfNum7;
-  ConfNum8Value: byte absolute ConfNum8;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  ConfFlag49Value: byte absolute ConfFlag49;
-  StarFlag16Value: byte absolute StarFlag16;
-  StarFlag17Value: byte absolute StarFlag17;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  FileFlag16Value: byte absolute FileFlag16;
-  FileBuf14Value: byte absolute FileBuf14;
-  FidoBuf11Value: byte absolute FidoBuf11;
-  KeysFlag21Value: byte absolute KeysFlag21;
-  DialFlag38Value: byte absolute DialFlag38;
-  DialFlag39Value: byte absolute DialFlag39;
-  ConfFlag52Value: byte absolute ConfFlag52;
-  MainFlag18Value: byte absolute MainFlag18;
-  ConfFlag3Ch: char absolute ConfFlag3;
-  ConfFlag4Ch: char absolute ConfFlag4;
-  SetuFlag17Ch: char absolute SetuFlag17;
-  AllCharsView: TSB absolute AllChars;
-  LastKeyIndex: integer absolute LastKey;
-  FileNum4Index: integer absolute FileNum4;
-  FileNum5Index: integer absolute FileNum5;
-  ConfNum2Index: integer absolute ConfNum2;
-  ConfNum3Index: integer absolute ConfNum3;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UINum17Index: integer absolute UINum17;
-  FidoNum7Index: integer absolute FidoNum7;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  HostNum2Count: longint absolute HostNum2;
-  InfoFlag169Flag: boolean absolute InfoFlag169;
-  SetuFlag29Text: string absolute SetuFlag29;
-  InfoBuf64Text: string absolute InfoBuf64;
-  InfoFlag71Text: string absolute InfoFlag71;
-  FidoBuf11View2: TStr79 absolute FidoBuf11;
-  FileBuf11Text: string absolute FileBuf11;
-  UserBuf36Text: string absolute UserBuf36;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  FidoBuf11Text: string absolute FidoBuf11;
-  FidoFlag14Text: string absolute FidoFlag14;
-  DialBuf39File: text absolute DialBuf39;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
-procedure DrawFileTags; forward;
-procedure RunFileTags3(Arg: byte); forward;
+  AllCharsView: ZSet absolute AllChars;
+  ModemCharsView: ZSet absolute ModemChars;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  Slot126: array[0..1] of record v: byte; f: array[1..15] of byte end absolute FileBuf;
+  Slot127: array[0..1] of record v: TStr12; f: array[1..3] of byte end absolute FileBuf;
+  FileBufBuffer: array[0..1] of TStr15 absolute FileBuf;
+  FileBufBuffer2: array[0..1] of TByteArray16 absolute FileBuf;
+  FileFlag3Index: integer absolute FileFlag3;
+  FileFlag3Count: longint absolute FileFlag3;
+  Slot122: array[0..1] of record v: byte; f: array[1..15] of byte end absolute FidoFlag6;
+  Slot128: array[0..1] of record v: word; f: array[1..14] of byte end absolute FilePosn;
+  FilePosnValue: byte absolute FilePosn;
+  ConfNumCount: longint absolute ConfNum;
+  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
+  ExtPBufBuffer: array[0..1] of TStr46 absolute ExtPBuf;
+  FileFlag19View: TStr46 absolute FileFlag19;
+  UtilFlag6View: TStr46 absolute UtilFlag6;
+  FileNum19Value: byte absolute FileNum19;
+  SetuNum5Value: byte absolute SetuNum5;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIFlag45Buffer: array[0..1] of byte absolute UIFlag45;
+  UIFlag45Text: string absolute UIFlag45;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  FidoFlag27Text: string absolute FidoFlag27;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Display the text with its screen attribute. }
 procedure DrawFileTags;
 begin
-  MainFlag18Value := ConfFlag36Value;
-  WriteAt(15, 22, NumberField(FileBuf2Value, 3));
-  for ConfNum7Index := 1 to 23 do
-  begin
-    MainFlag18Value := ConfFlag36Value;
-    WriteAt(21, ConfNum7Value, PadRight(PString(@FileBufBuffer[(ConfNum7Index + 0)].f)^, 12));
-    WriteAt(36, ConfNum7Value, PadRight(PString(@FileBufBuffer[(ConfNum7Index + 23)].f)^, 12));
-    WriteAt(51, ConfNum7Value, PadRight(PString(@FileBufBuffer[(ConfNum7Index + 46)].f)^, 12));
-    WriteAt(66, ConfNum7Value, PadRight(PString(@FileBufBuffer[(ConfNum7Index + 69)].f)^, 12));
-    if (FileBuf2Buffer[(ConfNum7Index + 0)].f<>0) then
-      WriteColourAt(20, ConfNum7Value, ConfFlag37Value, SetuFlag17Ch)
-    else
-      WriteColourAt(20, ConfNum7Value, ConfFlag35Value, ' ');
-    if (FileBuf2Buffer[(ConfNum7Index + 23)].f<>0) then
-      WriteColourAt(35, ConfNum7Value, ConfFlag37Value, SetuFlag17Ch)
-    else
-      WriteColourAt(35, ConfNum7Value, ConfFlag35Value, ' ');
-    if (FileBuf2Buffer[(ConfNum7Index + 46)].f<>0) then
-      WriteColourAt(50, ConfNum7Value, ConfFlag37Value, SetuFlag17Ch)
-    else
-      WriteColourAt(50, ConfNum7Value, ConfFlag35Value, ' ');
-    if (FileBuf2Buffer[(ConfNum7Index + 69)].f<>0) then
-      WriteColourAt(65, ConfNum7Value, ConfFlag37Value, SetuFlag17Ch)
-    else
-      WriteColourAt(65, ConfNum7Value, ConfFlag35Value, ' ');
+  UserFlag51 := SetuFlag34;
+  WriteAt(15, 21, NumberField(FileFlag2, 3));
+  for FileNum19 := 1 to 23 do begin
+    UserFlag51 := SetuFlag34;
+    WriteAt(21, FileNum19Value, PadRight(FileBufBuffer[FileNum19 + 0], 12));
+    WriteAt(36, FileNum19Value, PadRight(FileBufBuffer[FileNum19 + 23], 12));
+    WriteAt(51, FileNum19Value, PadRight(FileBufBuffer[FileNum19 + 46], 12));
+    WriteAt(66, FileNum19Value, PadRight(FileBufBuffer[FileNum19 + 69], 12));
+    if (Slot122[FileNum19 + 0].v)<>0 then begin
+      WriteColourAt(20, FileNum19Value, FileFlag16, chr(FileFlag17));
+    end else begin
+      WriteColourAt(20, FileNum19Value, SetuFlag33, ' ');
+    end;
+    if (Slot122[FileNum19 + 23].v)<>0 then begin
+      WriteColourAt(35, FileNum19Value, FileFlag16, chr(FileFlag17));
+    end else begin
+      WriteColourAt(35, FileNum19Value, SetuFlag33, ' ');
+    end;
+    if (Slot122[FileNum19 + 46].v)<>0 then begin
+      WriteColourAt(50, FileNum19Value, FileFlag16, chr(FileFlag17));
+    end else begin
+      WriteColourAt(50, FileNum19Value, SetuFlag33, ' ');
+    end;
+    if (Slot122[FileNum19 + 69].v)<>0 then begin
+      WriteColourAt(65, FileNum19Value, FileFlag16, chr(FileFlag17));
+    end else begin
+      WriteColourAt(65, FileNum19Value, SetuFlag33, ' ');
+    end;
+  end;
+  if (FileFlag3Index=0) or (FilePosn=0) then begin
+    FileFlag3Count := 65557;
   end;
 end;
 { Run file tags. }
 procedure RunFileTags3(Arg: byte);
-var Buf13: array[1..22] of byte;
-  Val4: byte absolute Buf13;
-  Temp4: string absolute Buf13;
-  Val5: byte;
-  Idx: integer;
-  Num7: word absolute Idx;
-  Addr: pointer;
+var
+  Buf190: array[1..22] of byte;
+  Val: byte absolute Buf190;
+  Temp: string absolute Buf190;
+  Val2: byte;
+  Val3: byte absolute Val2;
+  Buf191: array[1..3] of byte;
+  Num6: word absolute Buf191;
+  Buf192: array[1..4] of byte;
+  Total8: longint absolute Buf192;
+  Addr: pointer absolute Buf192;
   { Run file tags. }
-  procedure RunFileTags2(Temp5: byte);
-  var Val6: byte;
-    Idx2: integer;
-    Val7: byte absolute Idx2;
-    Idx3: integer;
+  procedure RunFileTags2(Temp2: byte);
+  var
+    Val4: byte;
+    Val5: byte absolute Val4;
+    Buf193: array[1..3] of byte;
+    Val6: byte absolute Buf193;
+    Idx: integer absolute Buf193;
+    Buf194: array[1..2] of byte;
+    Idx2: integer absolute Buf194;
+    Val7: byte;
+    Val8: byte absolute Val7;
     { Write the text in the active window. }
-    procedure DrawFileTags2(RA: integer; Idx4: integer);
-    var bRA: byte absolute RA;
+    procedure DrawFileTags2(TCharArray1: word; Idx3: word);
     begin
-      if (PDataView(Addr)^.Buf2[Idx4].f<>0) then
-        MainFlag18Value := ConfFlag36Value
-      else
-        MainFlag18Value := ConfFlag35Value;
-      WriteAt(1, bRA, PadRight(PString(@PDataView(Addr)^.Buf4[Idx4].f)^, 80));
+      if (PField(Total8)^[Idx3].v)<>0 then begin
+        UserFlag51 := SetuFlag34;
+      end else begin
+        UserFlag51 := SetuFlag33;
+      end;
+      WriteAt(1, TFieldRec(TCharArray1).v, PadRight(PField4(Total8)^.v[Idx3], 80));
     end;
     { Process file tags. }
     procedure ProcessFileTags;
     begin
-      MainFlag18Value := ConfFlag35Value;
-      if (Idx3<1) then
-        Idx3 := 1
-      else
-      begin
-        if (longint(Idx3)>Num7) then
-          Idx3 := Idx;
-      end;
-      if (Idx2>Idx3) then
-        Idx2 := Idx3
-      else
-      begin
-        if (Val6<Idx2) then
-          Idx2 := Val6;
-      end;
-      if (Idx2<1) then
+      UserFlag51 := SetuFlag33;
+      if Idx2<1 then begin
         Idx2 := 1;
-      for ConfNum7Word := 1 to Val6 do
-      begin
-        if (Num7>=(longint((Idx3 - Idx2)) + ConfNum7Word)) then
-          DrawFileTags2(ConfNum7Index, integer((longint((Idx3 - Idx2)) + ConfNum7Word)))
-        else
-          ProcessWindows2(1, (ConfNum7Index + 1), 80, ConfNum7Value, ConfFlag35Value, 32);
+      end else begin
+        if Idx2>Num6 then begin
+          Idx2 := Num6;
+        end;
+      end;
+      if Idx>Idx2 then begin
+        Idx := Idx2;
+      end else begin
+        if Val5<Idx then begin
+          Idx := Val5;
+        end;
+      end;
+      if Idx<1 then begin
+        Idx := 1;
+      end;
+      for FileNum19 := 1 to Val5 do begin
+        if Num6>=((Idx2 - Idx) + FileNum19) then begin
+          DrawFileTags2(FileNum19, word((Idx2 - Idx) + FileNum19));
+        end else begin
+          ProcessWindows2(1, FileNum19 + 1, 80, FileNum19Value, SetuFlag33, 32);
+        end;
       end;
     end;
     { Run file tags. }
-    procedure RunFileTags(RA: integer; Idx4: integer);
-    var Idx5: integer;
-      Idx6: integer;
-      Idx7: integer;
-      Idx8: integer;
+    procedure RunFileTags(TCharArray1: integer; Idx3: integer);
+    var
+      Buf195: array[1..2] of byte;
+      Idx4: integer absolute Buf195;
+      Buf196: array[1..2] of byte;
+      Idx5: integer absolute Buf196;
+      Buf197: array[1..2] of byte;
+      Idx6: integer absolute Buf197;
+      Buf198: array[1..2] of byte;
+      Num7: word absolute Buf198;
       { Fold the text to upper case. }
-      procedure UpperFileTags(SA: integer; Idx9: integer);
+      procedure UpperFileTags(Num8: word; Num9: word);
       begin
-        FileFlag15Text := PString(@PDataView(Addr)^.Buf4[SA].f)^;
-        PDataView(Addr)^.Buf5[SA].f := PString(@PDataView(Addr)^.Buf4[Idx9].f)^;
-        PDataView(Addr)^.Buf5[Idx9].f := FileFlag15Text;
+        ImpoFlag7Text := PField4(Total8)^.v[Num8];
+        PField3(Total8)^.v[Num8].v := PField4(Total8)^.v[Num9];
+        PField3(Total8)^.v[Num9].v := ImpoFlag7Text;
       end;
     begin
-      Idx5 := ((Idx4 - RA) div 2);
-      Idx4 := ((Idx4 - RA) + 1);
-      while (Idx5>0) do
-      begin
-        for Idx6 := (Idx5 + 1) to Idx4 do
-        begin
-          Idx7 := (Idx6 - Idx5);
-          while (Idx7>0) do
-          begin
-            Idx8 := (Idx7 + Idx5);
-            if (UpperString(WordAt(PString(@PDataView(Addr)^.Buf4[((Idx7 + RA) - 1)].f)^, 1))<=UpperString(WordAt(PString(
-  @PDataView(
-  Addr)^.Buf4[((Idx8 + RA) - 1)].f)^, 1))) then
-              Idx7 := 0
-            else
-            begin
-              UpperFileTags(((Idx7 + RA) - 1), ((Idx8 + RA) - 1));
-              Idx7 := (Idx7 - Idx5);
+      Idx4 := (Idx3 - TCharArray1) div 2;
+      Idx3 := (Idx3 - TCharArray1) + 1;
+      while Idx4>0 do begin
+        for Idx5 := Idx4 + 1 to Idx3 do begin
+          Idx6 := Idx5 - Idx4;
+          while Idx6>0 do begin
+            Num7 := Idx6 + Idx4;
+            if UpperString(WordAt(PField4(Total8)^.v[(Idx6 + TCharArray1) - 1], 1))<=UpperString(WordAt(PField4(
+Total8)^.v[(Num7 + word(TCharArray1)) - 1], 1)) then begin
+              Idx6 := 0;
+            end else begin
+              UpperFileTags((Idx6 + TCharArray1) - 1, (Num7 + word(TCharArray1)) - 1);
+              Idx6 := Idx6 - Idx4;
             end;
           end;
         end;
-        Idx5 := (Idx5 div 2);
+        Idx4 := Idx4 div 2;
       end;
     end;
     { T   Filelist settings and help. }
     procedure FileTagsAllocBufferFiles;
     begin
-      if (longint(Idx3)<Num7) then
-      begin
-        if (Val6>Idx2) then
-        begin
+      if Idx2<Num6 then begin
+        if Val5>Idx then begin
+          inc(Idx);
           inc(Idx2);
-          inc(Idx3);
-        end
-        else
-        begin
-          DispatchWindows(1, 1, 1, 80, Val6, 1, ConfFlag35Value);
-          inc(Idx3);
-          DrawFileTags2(Idx2, Idx3);
+        end else begin
+          DispatchWindows(1, 1, 1, 80, Val5, 1, SetuFlag33);
+          inc(Idx2);
+          DrawFileTags2(Idx, Idx2);
         end;
       end;
     end;
   begin
-    if ((Num7>1) and (ConfirmChoice('Sort list', 0, 1)<>0)) then
-    begin
+    if (Num6>1) and (ConfirmChoice('Sort list', 0, 1)<>0) then begin
       ShowTermUtil('Sorting');
       StartClock(6);
-      RunFileTags(1, Idx);
+      RunFileTags(1, Num6);
       CloseWindow;
     end;
-    Val6 := (ScreenRowsValue - 1);
+    Val5 := ScreenRows - 1;
+    Idx := 1;
     Idx2 := 1;
-    Idx3 := 1;
-    OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), ScreenRowsValue, ConfFlag33Value, ConfFlag35Value, 0, 0,
-  ConfFlag34Value, '');
-    WriteColourAt(1, ScreenRowsValue, HelpFlag3Value, PadRight(
-  ' Space to choose,  Esc to Exit, +-* Tag.All, Total found: '+LongStr(Num7),
-  80));
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+    WriteColourAt(1, ScreenRows, InfoFlag15, PadRight(' Space to choose,  Esc to Exit, +-* Tag.All, Total found: '+
+  LongStr(
+Num6), 80));
     ProcessFileTags;
     repeat
-      MainFlag18Value := ConfFlag35Value;
-      ColourRect(1, Val7, length(WordAt(PString(@PDataView(Addr)^.Buf4[Idx3].f)^, 1)), Val7, ConfFlag39Value);
-      MoveCursor(1, Val7);
-      LastKeyIndex := ReadKeyCode;
+      UserFlag51 := SetuFlag33;
+      ColourRect(1, Val6, length(WordAt(PField4(Total8)^.v[Idx2], 1)), Val6, SetuFlag36);
+      MoveCursor(1, Val6);
+      LastKey := ReadKeyCode;
       SetHelpTopic('FILETAGG.HLP', '^hT   Filelist^n');                 { Select help for this screen. }
-      DrawFileTags2(Idx2, Idx3);
-      if (LastKeyIndex<>27) then
-      begin
-        case LastKeyIndex of
-          315:
+      DrawFileTags2(Idx, Idx2);
+      if LastKey<>27 then begin
+        case LastKey of
+          315: begin
             ShowContextHelp;
-          328:
-          begin
-            if (Idx2>1) then
-            begin
+          end;
+          328: begin
+            if Idx>1 then begin
+              dec(Idx);
               dec(Idx2);
-              dec(Idx3);
-            end
-            else
-            begin
-              if (Idx3>1) then
-              begin
-                DispatchWindows(2, 1, 1, 80, Val6, 1, ConfFlag35Value);
-                dec(Idx3);
-                DrawFileTags2(Idx2, Idx3);
+            end else begin
+              if Idx2>1 then begin
+                DispatchWindows(2, 1, 1, 80, Val5, 1, SetuFlag33);
+                dec(Idx2);
+                DrawFileTags2(Idx, Idx2);
               end;
             end;
           end;
-          336:
+          336: begin
             FileTagsAllocBufferFiles;
-          327:
-          begin
-            if (Idx3>1) then
-            begin
-              Idx2 := 1;
-              Idx3 := 1;
-              ProcessFileTags;
-            end;
           end;
-          335:
-          begin
-            if (longint(Idx3)<Num7) then
-            begin
-              if (Val6<Num7) then
-                Idx2 := Val6
-              else
-                Idx2 := Idx;
-              Idx3 := Idx;
-              ProcessFileTags;
-            end;
-          end;
-          329:
-          begin
-            if (Idx3>1) then
-            begin
-              dec(Idx3, Val6);
+          327: begin
+            if Idx2>1 then begin
+              Idx := 1;
               Idx2 := 1;
               ProcessFileTags;
             end;
           end;
-          337:
-          begin
-            if (longint(Idx3)<Num7) then
-            begin
-              Idx2 := Val6;
-              inc(Idx3, Val6);
+          335: begin
+            if Idx2<Num6 then begin
+              if Val5<Num6 then begin
+                Idx := Val5;
+              end else begin
+                Idx := Num6;
+              end;
+              Idx2 := Num6;
               ProcessFileTags;
             end;
           end;
-          43:
-          begin
-            if (Num7>0) then
-            begin
-              for ConfNum7Word := 1 to Num7 do
-                PDataView(Addr)^.Buf2[ConfNum7Index].f := 1;
+          329: begin
+            if Idx2>1 then begin
+              dec(Idx2, Val5);
+              Idx := 1;
               ProcessFileTags;
             end;
           end;
-          45:
-          begin
-            if (Num7>0) then
-            begin
-              for ConfNum7Word := 1 to Num7 do
-                PDataView(Addr)^.Buf2[ConfNum7Index].f := 0;
+          337: begin
+            if Idx2<Num6 then begin
+              Idx := Val5;
+              inc(Idx2, Val5);
               ProcessFileTags;
             end;
           end;
-          42:
-          begin
-            if (Num7>0) then
-            begin
-              for ConfNum7Word := 1 to Num7 do
-                PDataView(Addr)^.Buf3[ConfNum7Index].f := (PDataView(Addr)^.Buf2[ConfNum7Index].f=0);
+          43: begin
+            if Num6>0 then begin
+              for FileNum19 := 1 to Num6 do begin
+                PField(Total8)^[FileNum19].v := 1;
+              end;
               ProcessFileTags;
             end;
           end;
-          13, 32:
-          begin
-            PDataView(Addr)^.Buf3[Idx3].f := (PDataView(Addr)^.Buf2[Idx3].f=0);
-            DrawFileTags2(Idx2, Idx3);
-            if (InfoFlag36Value<>0) then
+          45: begin
+            if Num6>0 then begin
+              for FileNum19 := 1 to Num6 do begin
+                PField(Total8)^[FileNum19].v := 0;
+              end;
+              ProcessFileTags;
+            end;
+          end;
+          42: begin
+            if Num6>0 then begin
+              for FileNum19 := 1 to Num6 do begin
+                PField(Total8)^[FileNum19].v := byte((PField(Total8)^[FileNum19].v)=0);
+              end;
+              ProcessFileTags;
+            end;
+          end;
+          13, 32: begin
+            PField(Total8)^[Idx2].v := byte((PField(Total8)^[Idx2].v)=0);
+            DrawFileTags2(Idx, Idx2);
+            if FileFlag18<>0 then begin
               FileTagsAllocBufferFiles;
+            end;
           end;
         end;
       end;
-    until ((LastKeyIndex=27) or (LastKeyIndex=301));
-    if (Temp5<>0) then
-      FileFlag15Text := UserBuf36Text
-    else
-      FileFlag15Text := PString(@ConfBuf8Buffer[DialFlag39Value].f)^;
-    InfoFlag169Flag := TermUtilAssignFile2(FileFlag15Text+'FILES.BBS', 1);
-    for ConfNum7Word := 1 to Num7 do
-    begin
-      if (PDataView(Addr)^.Buf2[ConfNum7Index].f<>0) then
-      begin
-        inc(FileBuf2Value);
-        if (InfoFlag169Value<>0) then
-          writeln(DialBuf39File, PString(@PDataView(Addr)^.Buf4[ConfNum7Index].f)^);
-        StrUtilCopyText(FileBufBuffer2[FileBuf2Value].f, WordAt(PString(@PDataView(Addr)^.Buf4[ConfNum7Index].f)^, 1),
-  12);
-        if (Temp5<>0) then
-          FileBuf2Buffer[FileBuf2Value].f := 1
-        else
-          FileBuf2Buffer[FileBuf2Value].f := 0;
-      end;
-      if (FileBuf2Value=92) then
-        ConfNum7Index := Idx;
+    until (LastKey=27) or (LastKey=301);
+    Val8 := XferFlag20;
+    if Val8=0 then begin
+      Val8 := 1;
     end;
-    if (InfoFlag169Value<>0) then
-      close(DialBuf39File);
-    if (FileBuf2Value=92) then
-      ShowErrorMessage('Menu is full', 1);
+    if Temp2<>0 then begin
+      ImpoFlag7Text := UserArea15;
+    end else begin
+      ImpoFlag7Text := ExtPBufBuffer[Val8];
+    end;
+    FidoFlag23 := TermUtilAssignFile2(ImpoFlag7Text+'FILES.BBS', 1);
+    for FileNum19 := 1 to Num6 do begin
+      if (PField(Total8)^[FileNum19].v)<>0 then begin
+        inc(FileFlag2);
+        if FidoFlag23<>0 then begin
+          writeln(FidoStream, PField4(Total8)^.v[FileNum19]);
+        end;
+        StrUtilCopyText(Slot127[FileFlag2].v, WordAt(PField4(Total8)^.v[FileNum19], 1), 12);
+        if Temp2<>0 then begin
+          Slot122[FileFlag2].v := 1;
+        end else begin
+          Slot122[FileFlag2].v := 0;
+        end;
+      end;
+      if FileFlag2=92 then begin
+        FileNum19 := Num6;
+      end;
+    end;
+    if FidoFlag23<>0 then begin
+      close(FidoStream);
+    end;
+    if FileFlag2=92 then begin
+      ShowErrorMessage('Not room for all tagged files', 1);
+    end;
     CloseWindow;
   end;
 begin
-  if (maxavail<50000) then
-    ShowErrorMessage('Need more memory', 1)
-  else
-  begin
-    if ShowTermUtil3(FileBuf11Value, ' Filelist directory or filename, wildcards allowed (*,?)', 0) then
-    begin
-      FidoBuf11View2 := FileBuf11Text;
-      if RunTermUI5(FidoBuf11Value, 80, 1, 1) then
-      begin
-        Val4 := 0;
-        HelpFlagValue := 1;
-        ConfNum8Index := ShowTermUtil2(Val4, 'Keyword or wildcard', 21, AllCharsView);
-        HelpFlagValue := 0;
-        if ((ConfNum8Index<>27) and (word(ConfNum8Index)<>65535)) then
-        begin
+  if maxavail<50000 then begin
+    ShowErrorMessage('Need more memory', 1);
+  end else begin
+    if (ShowTermUtil3(FileArea4, ' Filelist directory or filename, wildcards allowed (*,?)', 0))<>0 then begin
+      FidoArea5 := FileArea4;
+      if RunTermUI5(FidoArea5, 80, 1, 1)<>0 then begin
+        Val := 0;
+        UserFlag := 1;
+        SetuNum5 := ShowTermUtil2(Val, 'Keyword or wildcard', 21, AllCharsView);
+        UserFlag := 0;
+        if (SetuNum5<>27) and (SetuNum5<>65535) then begin
           getmem(Addr, 41000);                                          { Allocate the work area. }
-          fillchar(POctet(Addr)^, 41000, 0);
-          if ((pos('*', Temp4)=0) and (pos('?', Temp4)=0)) then
-            Val5 := 0
-          else
-            Val5 := 1;
-          HostNum2Count := 0;
-          Idx := 0;
-          assign(DialBuf39File, FidoBuf11Text);
-          {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-          reset(DialBuf39File);
-          if (ioresult=0) then
-          begin
-            OpenWindow((CentreColValue - 39), 4, (CentreColValue + 40), 10, HelpFlag2Value, HelpFlag2Value, 3, 0,
-  HelpFlag3Value, ' Searching list, any key to stop ');
-            MainFlag18Value := HelpFlag2Value;
-            for ConfNum7Index := 1 to 5 do
-              WriteAt(11, ConfNum7Value, '³');
+          fillchar(Addr^, 41000, 0);
+          if (pos('*', Temp)=0) and (pos('?', Temp)=0) then begin
+            Val3 := 0;
+          end else begin
+            Val3 := 1;
+          end;
+          CallTotal3 := 0;
+          Num6 := 0;
+          assign(FidoStream, FidoArea5);
+          {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+          reset(FidoStream);
+          if ioresult=0 then begin
+            OpenWindow(CentreCol - 39, 4, CentreCol + 40, 10, InfoFlag14, InfoFlag14, 3, 0, InfoFlag15,
+' Searching list, any key to stop ');
+            UserFlag51 := InfoFlag14;
+            for FileNum19 := 1 to 5 do begin
+              WriteAt(11, FileNum19Value, '³');
+            end;
             WriteAt(11, 0, 'Ñ');
             WriteAt(11, 6, 'Ï');
             WriteAt(2, 1, 'Filelist');
-            if (Val5<>0) then
-              WriteAt(2, 2, 'Wildcard')
-            else
+            if Val3<>0 then begin
+              WriteAt(2, 2, 'Wildcard');
+            end else begin
               WriteAt(2, 2, 'Keyword');
+            end;
             WriteAt(2, 3, 'Lines');
             WriteAt(2, 4, 'Found');
             WriteAt(2, 5, 'Last');
-            MainFlag18Value := HelpFlag3Value;
-            WriteAt(13, 1, FileBuf11Text);
-            WriteAt(13, 2, Temp4);
-            InfoFlag169Value := 0;
-{$I+}            while ((not eof(DialBuf39File)) and ((InfoFlag169Value=0) and (Num7<500))) do{$I-}
-            begin
-              inc(HostNum2Count, 1);
-              if ((HostNum2Count mod 500)=0) then
-              begin
-                WriteAt(13, 3, LongStr(HostNum2Count));
-                WriteAt(13, 4, LongStr(Num7));
-                InfoFlag169Value := KeyReady;
+            UserFlag51 := InfoFlag15;
+            WriteAt(13, 1, FileArea4);
+            WriteAt(13, 2, Temp);
+            FidoFlag23 := 0;
+            {$I+}while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) and (Num6<500) do begin{$I-}
+              {$I+}inc(CallTotal3, 1); {$I-}
+              if (CallTotal3 mod 500)=0 then begin
+                WriteAt(13, 3, LongStr(CallTotal3));
+                WriteAt(13, 4, LongStr(Num6));
+                FidoFlag23 := KeyReady;
               end;
-              {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-              if (((WordAt(FileFlag15Text, 1)<>'') and ((Val5<>0) and RunStrUtil2(copy(WordAt(FileFlag15Text, 1), 1, 12),
-  Temp4))) or ((
-  Val5=0) and (pos(Temp4, UpperString(FileFlag15Text))<>0))) then
-              begin
-                inc(Idx);
-                StrUtilCopyText(PDataView(Addr)^.Buf5[Idx].f, TrimLeft(FileFlag15Text), 80);
-                WriteAt(13, 5, PadRight(copy(FileFlag15Text, 1, 64), 64));
+              {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+              if ((WordAt(ImpoFlag7Text, 1)<>'') and (Val3<>0) and ((RunStrUtil2(copy(WordAt(ImpoFlag7Text, 1), 1, 12),
+Temp))<>0)) or ((Val3=0) and ((pos(Temp, UpperString(ImpoFlag7Text)))<>0)) then begin
+                inc(Num6);
+                StrUtilCopyText(PField3(Total8)^.v[Num6].v, TrimLeft(ImpoFlag7Text), 80);
+                WriteAt(13, 5, PadRight(copy(ImpoFlag7Text, 1, 64), 64));
               end;
             end;
-            {$I+}close(DialBuf39File); {$I-}
-            if (Idx=500) then
+            {$I+}close(FidoStream); {$I-}
+            if Num6=500 then begin
               ShowErrorMessage('Maximum was reached ('+LongStr(500)+')', 1);
+            end;
             CloseWindow;
-            if (Idx=1) then
-            begin
-              inc(FileBuf2Value);
-              StrUtilCopyText(FileBufBuffer2[FileBuf2Value].f, WordAt(PDataView(Addr)^.Temp, 1), 13);
-              FileBuf2Buffer[FileBuf2Value].f := 0;
-            end
-            else
-            begin
-              if (Idx<>0) then
-                RunFileTags2(Arg)
-              else
+            if Num6=1 then begin
+              inc(FileFlag2);
+              StrUtilCopyText(Slot127[FileFlag2].v, WordAt(PText255At1(Total8)^.v, 1), 13);
+              Slot122[FileFlag2].v := 0;
+            end else begin
+              if Num6<>0 then begin
+                RunFileTags2(Arg);
+              end else begin
                 ShowErrorMessage('No files was found', 1);
+              end;
             end;
           end;
           freemem(Addr, 41000);                                         { Return the work area to the heap. }
@@ -510,770 +422,827 @@ begin
     end;
   end;
   DrawFileTags;
-  LastKeyIndex := 0;
+  LastKey := 0;
 end;
 { Save the screen for the dialogue. }
 procedure ShowFileTagsScreen;
-var Temp6: TVariantFieldRec;
-  Val8: byte;
-  Idx10: integer;
-  Temp7: TVariantFieldRec2;
-  Buf14: array[0..1926] of TBlock17 absolute Val8;
-  Buf15: array[0..1926] of TBlock17 absolute Idx10;
-  Buf16: array[0..1926] of TBlock172 absolute Val8;
+var
+  Buf199: array[1..1004] of byte; Buf200: array[1..2] of record v: byte; f: array[1..16] of byte end absolute Buf199;
+  Val9: byte; Buf201: array[1..2] of record v: byte; f: array[1..16] of byte end absolute Val9; Val10: byte absolute Val9;
+  Val11: byte; Buf202: array[1..2] of record v: byte; f: array[1..16] of byte end absolute Val11; Val12: byte absolute
+  Val11; Val13: byte; Buf203: array[1..2] of record v: byte; f: array[1..16] of byte end absolute Val13; Val14: byte
+  absolute Val13; Buf204: array[1..13] of byte; Buf205: array[1..2] of record v: byte; f: array[1..16] of byte end
+  absolute Buf204; Buf206: array[1..2] of record v: TStr12; f: array[1..4] of byte end absolute Buf204; Buf207:
+  array[1..2] of TStr16 absolute Buf204; Temp3: TStr12 absolute Buf204; Val15: byte; Val16: byte absolute Val15; Buf208:
+  array[1..3] of byte; Idx7: integer absolute Buf208; Buf209: array[1..14] of byte; Val17: byte; Buf210: array[0..1] of
+  byte absolute Val17; Val18: byte absolute Val17; Val19: byte; Val20: byte absolute Val19;
 begin
-  Temp7.Val2 := UINum16Value;
-  Idx10 := 1;
-  Val8 := 0;
-  fillchar(Temp6.Temp3, 1020, 0);
-  Temp7.Val3 := (ScreenRowsValue - 1);
-  if (Temp7.Val3>60) then
-    Temp7.Val3 := 60;
-  for ConfNum8Word := 1 to Temp7.Val3 do
-  begin
-    FileFlag15Value := 0;
-    for ConfNum7Word := (DialFlag38Value + 1) to ((ScreenColsValue - DialFlag38Value) - 15) do
-      FileFlag15Text := FileFlag15Text+chr(ReadCellChar(ConfNum7Value, ConfNum8Value));
-    for ConfNum7Word := 1 to FileFlag15Value do
-    begin
-      if (FileFlag15Buffer[ConfNum7Index]<32) then
-        FileFlag15Buffer[ConfNum7Index] := 0;
+  Val20 := WindFlag24;
+  Idx7 := 1;
+  Val16 := 0;
+  fillchar(Temp3, 1020, 0);
+  Val18 := ScreenRows - 1;
+  if Val18>60 then begin
+    Val18 := 60;
+  end;
+  for SetuNum5 := 1 to Val18 do begin
+    ImpoFlag7 := 0;
+    for FileNum19 := word(FileFlag39) + 1 to (word(ScreenCols) - FileFlag39) - 15 do begin
+      ImpoFlag7Text := ImpoFlag7Text+chr(ReadCellChar(FileNum19Value, SetuNum5Value));
     end;
-    ConfFlag48Value := pos('.', FileFlag15Text);
-    if (ConfFlag48Value<>0) then
-    begin
-      ConfFlag49Value := ConfFlag48Value;
-      while ((not (FileFlag15Buffer[ConfFlag48Value] in [32, 42])) and (ConfFlag48Value>0)) do
-        dec(ConfFlag48Value);
-      while ((not (FileFlag15Buffer[ConfFlag49Value] in [32, 42])) and (ConfFlag49Value<FileFlag15Value)) do
-        inc(ConfFlag49Value);
-      FileFlag16Text := copy(FileFlag15Text, (ConfFlag48Value + 1), ((ConfFlag49Value - ConfFlag48Value) - 1));
-      if ((pos('.', FileFlag16Text)<10) and ((pos('.', FileFlag16Text)>1) and ((FileFlag16Value<=13) and ((pos(#0,
-  FileFlag16Text)=0) and (((FileFlag16Value - pos('.',
-  FileFlag16Text))<=4) and (pos('..', FileFlag16Text)=0)))))) then
-      begin
-        inc(Val8);
-        Temp6.Buf8[Val8].f := copy(TrimChars(FileFlag16Text, [32, 42..43, 63]), 1, 12);
-        Buf15[Val8].f := ConfNum8Value;
-        Temp6.Buf9[Val8].f := ((ConfFlag48Value + 1) + DialFlag38Value);
-        Temp6.Buf10[Val8].f := ((ConfFlag49Value - 1) + DialFlag38Value);
-      end
-      else
-      begin
-        ConfFlag48Value := pos('.', FileFlag15Text);
-        ConfFlag49Value := 1;
-        while ((ConfFlag49Value<4) and (FileFlag15Buffer[(ConfFlag48Value + ConfFlag49Value)]<>32)) do
-          inc(ConfFlag49Value);
-        if (ConfFlag49Value<=4) then
-        begin
-          ConfFlag49Value := ((ConfFlag48Value + ConfFlag49Value) - 1);
-          while ((ConfFlag48Value>0) and (FileFlag15Buffer[(ConfFlag48Value - 1)]=32)) do
-            dec(ConfFlag48Value);
-          while ((ConfFlag48Value>0) and (FileFlag15Buffer[(ConfFlag48Value - 1)]<>32)) do
-            dec(ConfFlag48Value);
-          if (ConfFlag48Value=0) then
-            ConfFlag48Value := 1;
-          FileFlag16Text := copy(FileFlag15Text, ConfFlag48Value, ((ConfFlag49Value - ConfFlag48Value) + 1));
-          if (FileFlag16Value<=13) then
-          begin
-            inc(Val8);
-            Temp6.Buf8[Val8].f := TrimChars(FileFlag16Text, [32, 42..43, 63]);
-            Buf15[Val8].f := ConfNum8Value;
-            Temp6.Buf9[Val8].f := (ConfFlag48Value + DialFlag38Value);
-            Temp6.Buf10[Val8].f := (ConfFlag49Value + DialFlag38Value);
+    for FileNum19 := 1 to ImpoFlag7 do begin
+      if ImpoFlag7Buffer[FileNum19]<32 then begin
+        ImpoFlag7Buffer[FileNum19] := 0;
+      end;
+    end;
+    PhonFlag40 := pos('.', ImpoFlag7Text);
+    if PhonFlag40<>0 then begin
+      KeysFlag20 := PhonFlag40;
+      while (not (ImpoFlag7Buffer[PhonFlag40] in [32, 42])) and (PhonFlag40>0) do begin
+        dec(PhonFlag40);
+      end;
+      while (not (ImpoFlag7Buffer[KeysFlag20] in [32, 42])) and (KeysFlag20<ImpoFlag7) do begin
+        inc(KeysFlag20);
+      end;
+      UIFlag45Text := copy(ImpoFlag7Text, PhonFlag40 + 1, (KeysFlag20 - PhonFlag40) - 1);
+      if (pos('.', UIFlag45Text)<10) and (pos('.', UIFlag45Text)>1) and (UIFlag45<=13) and (pos(#0, UIFlag45Text)=0) and (
+  (
+UIFlag45 - pos('.', UIFlag45Text))<=4) and (pos('..', UIFlag45Text)=0) then begin
+        inc(Val16);
+        Buf206[Val16].v := copy(TrimChars(UIFlag45Text, [32, 42..43, 63]), 1, 12);
+        Buf203[Val16].v := SetuNum5Value;
+        Buf202[Val16].v := (PhonFlag40 + 1) + FileFlag39;
+        Buf201[Val16].v := (KeysFlag20 - 1) + FileFlag39;
+      end else begin
+        PhonFlag40 := pos('.', ImpoFlag7Text);
+        KeysFlag20 := 1;
+        while (KeysFlag20<4) and ((ImpoFlag7Buffer[PhonFlag40 + KeysFlag20])<>32) do begin
+          inc(KeysFlag20);
+        end;
+        if KeysFlag20<=4 then begin
+          KeysFlag20 := (PhonFlag40 + KeysFlag20) - 1;
+          while (PhonFlag40>0) and ((ImpoFlag7Buffer[PhonFlag40 - 1])=32) do begin
+            dec(PhonFlag40);
+          end;
+          while (PhonFlag40>0) and ((ImpoFlag7Buffer[PhonFlag40 - 1])<>32) do begin
+            dec(PhonFlag40);
+          end;
+          if PhonFlag40=0 then begin
+            PhonFlag40 := 1;
+          end;
+          UIFlag45Text := copy(ImpoFlag7Text, PhonFlag40, (KeysFlag20 - PhonFlag40) + 1);
+          if UIFlag45<=13 then begin
+            inc(Val16);
+            Buf206[Val16].v := TrimChars(UIFlag45Text, [32, 42..43, 63]);
+            Buf203[Val16].v := SetuNum5Value;
+            Buf202[Val16].v := PhonFlag40 + FileFlag39;
+            Buf201[Val16].v := KeysFlag20 + FileFlag39;
           end;
         end;
       end;
-    end
-    else
-    begin
-      if ((UIFlag43Value<>32) and (FileFlag15Value<>0)) then
-      begin
-        FileFlag16Text := PadRight(copy(FileFlag15Text, 1, 9), 9);
-        if (FileBuf14Value=32) then
-        begin
-          ConfFlag48Value := 1;
-          while ((ConfFlag48Value<9) and (FileFlag16Buffer[ConfFlag48Value]<>32)) do
-            inc(ConfFlag48Value);
-          if (pos(#0, FileFlag16Text)=0) then
-          begin
-            inc(Val8);
-            Temp6.Buf8[Val8].f := copy(FileFlag16Text, 1, (ConfFlag48Value - 1));
-            Buf15[Val8].f := ConfNum8Value;
-            Temp6.Buf9[Val8].f := (DialFlag38Value + 1);
-            Temp6.Buf10[Val8].f := ((ConfFlag48Value - 1) + DialFlag38Value);
+    end else begin
+      if (FidoFlag24<>32) and (ImpoFlag7<>0) then begin
+        UIFlag45Text := PadRight(copy(ImpoFlag7Text, 1, 9), 9);
+        if FileFlag35=32 then begin
+          PhonFlag40 := 1;
+          while (PhonFlag40<9) and (UIFlag45Buffer[PhonFlag40]<>32) do begin
+            inc(PhonFlag40);
+          end;
+          if pos(#0, UIFlag45Text)=0 then begin
+            inc(Val16);
+            Buf206[Val16].v := copy(UIFlag45Text, 1, PhonFlag40 - 1);
+            Buf203[Val16].v := SetuNum5Value;
+            Buf202[Val16].v := FileFlag39 + 1;
+            Buf201[Val16].v := (PhonFlag40 - 1) + FileFlag39;
           end;
         end;
       end;
     end;
   end;
-  if (Val8>0) then
-  begin
-    OpenWindow(1, ScreenRowsValue, ScreenColsValue, ScreenRowsValue, ConfFlag33Value, ConfFlag35Value, 0, 0,
-  ConfFlag34Value, '');
-    WriteColourAt(1, 1, MainFlag9Value, PadRight(' File tagger: Space Tag/Untag +/- Tag/Untag Tag.All  E Edit',
-  ScreenColsValue));
-    OpenWindow((ScreenColsValue - 14), 1, ScreenColsValue, (ScreenRowsValue - 1), ConfFlag33Value, ConfFlag35Value, 0, 0,
-  ConfFlag34Value, '');
-    MainFlag18Value := ConfFlag33Value;
-    for ConfNum7Word := 1 to (ScreenRowsValue - 1) do
-      WriteAt(1, ConfNum7Value, '³             ³');
-    UINum16Value := 0;
-    RunWindows4;
-    for ConfNum7Word := 1 to Val8 do
-    begin
-      for ConfNum8Word := 1 to FileBuf2Value do
-      begin
-        if (PString(@Temp6.Buf7[ConfNum7Index].f)^=PString(@FileBufBuffer[ConfNum8Index].f)^) then
-          Buf14[ConfNum7Index].f := 1;
-      end;
-    end;
-    MainFlag18Value := ConfFlag35Value;
-    for ConfNum7Word := 1 to Val8 do
-    begin
-      if (Buf14[ConfNum7Index].f<>0) then
-        WriteAt((ScreenColsValue - 12), Buf15[ConfNum7Index].f, PString(@Temp6.Buf7[ConfNum7Index].f)^);
-    end;
-    repeat
-      SetHelpTopic('FILETAGG.HLP', '');                                 { Select help for this screen. }
-      for ConfNum7Word := 1 to ((Temp6.Buf10[Idx10].f - Temp6.Buf9[Idx10].f) + 1) do
-      begin
-        Temp7.Buf12[ConfNum7Index] := ReadCellAttr(((Temp6.Buf9[Idx10].f + ConfNum7Index) - 1), Buf15[Idx10].f);
-        PutCellAttr(((Temp6.Buf9[Idx10].f + ConfNum7Index) - 1), Buf15[Idx10].f, ConfFlag39Value);
-      end;
-      MoveCursor((Temp6.Buf9[Idx10].f + 2), Buf15[Idx10].f);
-      MainFlag18Value := ConfFlag37Value;
-      WriteAt((ScreenColsValue - 13), Buf15[Idx10].f, #26);
-      if (InfoFlagValue<>0) then
-        RunMouseDrv;
-      while (not GetMouseDrv3) do
-        RunTaskEnv2;
-      if (KeyReady<>0) then
-        LastKeyIndex := ReadKeyCode
-      else
-        LastKeyIndex := GetMouseDrv2;
-      if (word(LastKeyIndex)=60928) then
-        LastKeyIndex := 27;
-      RunMouseDrv2;
-      for ConfNum7Word := 1 to ((Temp6.Buf10[Idx10].f - Temp6.Buf9[Idx10].f) + 1) do
-        PutCellAttr(((Temp6.Buf9[Idx10].f + ConfNum7Index) - 1), Buf15[Idx10].f, Temp7.Buf12[ConfNum7Index]);
-      MainFlag18Value := ConfFlag35Value;
-      WriteAt((ScreenColsValue - 13), Buf15[Idx10].f, ' ');
-      case LastKeyIndex of
-        315:
-          ShowContextHelp;
-        328:
-        begin
-          dec(Idx10);
-          if (Idx10<1) then
-            Idx10 := Val8;
-        end;
-        336:
-        begin
-          inc(Idx10);
-          if (Val8<Idx10) then
-            Idx10 := 1;
-        end;
-        327:
-          Idx10 := 1;
-        335:
-          Idx10 := Val8;
-        329:
-        begin
-          dec(Idx10, (word(ScreenRowsValue) div 2));
-          if (Idx10<1) then
-            Idx10 := 1;
-        end;
-        337:
-        begin
-          inc(Idx10, (word(ScreenRowsValue) div 2));
-          if (Val8<Idx10) then
-            Idx10 := Val8;
-        end;
-        69, 101:
-        begin
-          UINum16Value := 1;
-          ConfNum8Index := RunWinPick4(3, Buf15[Idx10].f, ConfFlag35Value, ConfFlag36Value, 12, Temp6.Buf8[Idx10].f,
-  AllCharsView);
-          LastKeyIndex := 0;
-          Buf16[Idx10].f := (Temp6.Buf7[Idx10].f<>0);
-          UINum16Value := 0;
-        end;
-        -4352, 13, 32:
-        begin
-          InfoFlag169Value := 0;
-          if (word(LastKeyIndex)=61184) then
-          begin
-            for ConfNum7Word := 1 to Val8 do
-            begin
-              if (Buf15[ConfNum7Index].f=FileFlag8Value) then
-              begin
-                Idx10 := ConfNum7Index;
-                InfoFlag169Value := 1;
-              end;
-            end;
-          end
-          else
-            InfoFlag169Value := 1;
-          if (InfoFlag169Value<>0) then
-          begin
-            Buf16[Idx10].f := (Buf14[Idx10].f=0);
-            MainFlag18Value := ConfFlag35Value;
-            if (Buf14[Idx10].f<>0) then
-              WriteAt((ScreenColsValue - 12), Buf15[Idx10].f, PString(@Temp6.Buf7[Idx10].f)^)
-            else
-              WriteAt((ScreenColsValue - 12), Buf15[Idx10].f, '            ');
-            if ((InfoFlag36Value<>0) and (word(LastKeyIndex)<>61184)) then
-            begin
-              inc(Idx10);
-              if (Val8<Idx10) then
-                Idx10 := 1;
-            end;
-          end;
-        end;
-        43:
-        begin
-          for ConfNum7Word := 1 to Val8 do
-          begin
-            Buf14[ConfNum7Index].f := 1;
-            WriteAt((ScreenColsValue - 12), Buf15[ConfNum7Index].f, PString(@Temp6.Buf7[ConfNum7Index].f)^);
-          end;
-        end;
-        45:
-        begin
-          for ConfNum7Word := 1 to Val8 do
-          begin
-            Buf14[ConfNum7Index].f := 0;
-            WriteAt((ScreenColsValue - 12), Buf15[ConfNum7Index].f, '            ');
-          end;
-        end;
-      end;
-    until ((LastKeyIndex=27) or (LastKeyIndex=301));
-    for ConfNum7Word := 1 to Val8 do
-    begin
-      if ((Buf14[ConfNum7Index].f<>0) and (FileBuf2Value<92)) then
-      begin
-        Temp6.Buf8[ConfNum7Index].f := TrimChars(PString(@Temp6.Buf7[ConfNum7Index].f)^, [32]);
-        InfoFlag169Value := 1;
-        for ConfNum8Word := 1 to FileBuf2Value do
-        begin
-          if (UpperString(PString(@Temp6.Buf7[ConfNum7Index].f)^)=UpperString(PString(@FileBufBuffer[ConfNum8Index].f)^))
-  then
-            InfoFlag169Value := 0;
-        end;
-        if (InfoFlag169Value<>0) then
-        begin
-          inc(FileBuf2Value);
-          FileBufBuffer2[FileBuf2Value].f := PString(@Temp6.Buf7[ConfNum7Index].f)^;
-        end;
-      end;
-    end;
-    CloseWindow;
-    CloseWindow;
-  end
-  else
+  if Val16=0 then begin
     ShowErrorMessage('No filenames identified on screen', 1);
-  UtilBuf6Value := 0;
-  RunTermUtil5(StarFlag16Value, StarFlag17Value);
-  UINum16Value := Temp7.Val2;
+    Val16 := 1;
+    Temp3 := '            ';
+    Val14 := 1;
+    Val12 := FileFlag39 + 1;
+    Val10 := FileFlag39 + 12;
+  end;
+  OpenWindow(1, ScreenRows, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  WriteColourAt(1, 1, InfoFlag16, PadRight('Tagger: Space Tag  +-* Tag all  E Edit  left/right+Shift to adjust size/line',
+ScreenCols));
+  OpenWindow(ScreenCols - 14, 1, ScreenCols, ScreenRows - 1, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  UserFlag51 := SetuFlag31;
+  for FileNum19 := 1 to word(ScreenRows) - 1 do begin
+    WriteAt(1, FileNum19Value, '³             ³');
+  end;
+  WindFlag24 := 0;
+  RunWindows4;
+  for FileNum19 := 1 to Val16 do begin
+    for SetuNum5 := 1 to FileFlag2 do begin
+      if UpperString(Buf207[FileNum19])=FileBufBuffer[SetuNum5] then begin
+        Buf200[FileNum19].v := 1;
+      end;
+    end;
+  end;
+  UserFlag51 := SetuFlag33;
+  for FileNum19 := 1 to Val16 do begin
+    if Buf200[FileNum19].v<>0 then begin
+      WriteAt(ScreenCols - 12, Buf203[FileNum19].v, Buf207[FileNum19]);
+    end;
+  end;
+  repeat
+    SetHelpTopic('FILETAGG.HLP', '');                                   { Select help for this screen. }
+    for FileNum19 := 1 to (word(Buf201[Idx7].v) - Buf202[Idx7].v) + 1 do begin
+      Buf210[FileNum19] := ReadCellAttr((Buf202[Idx7].v + FileNum19) - 1, Buf203[Idx7].v);
+      PutCellAttr((Buf202[Idx7].v + FileNum19) - 1, Buf203[Idx7].v, SetuFlag36);
+    end;
+    MoveCursor(Buf202[Idx7].v + 2, Buf203[Idx7].v);
+    UserFlag51 := FileFlag16;
+    WriteAt(ScreenCols - 13, Buf203[Idx7].v, #26);
+    if WinPFlag6<>0 then begin
+      RunMouseDrv15;
+    end;
+    while GetMouseDrv3=0 do begin
+      RunTaskEnv2;
+    end;
+    if KeyReady<>0 then begin
+      LastKey := ReadKeyCode;
+    end else begin
+      LastKey := GetMouseDrv2;
+    end;
+    if LastKey=60928 then begin
+      LastKey := 27;
+    end;
+    RunMouseDrv16;
+    for FileNum19 := 1 to (word(Buf201[Idx7].v) - Buf202[Idx7].v) + 1 do begin
+      PutCellAttr((Buf202[Idx7].v + FileNum19) - 1, Buf203[Idx7].v, Buf210[FileNum19]);
+    end;
+    UserFlag51 := SetuFlag33;
+    WriteAt(ScreenCols - 13, Buf203[Idx7].v, ' ');
+    case LastKey of
+      315: begin
+        ShowContextHelp;
+      end;
+      328: begin
+        if GetWinPick4<>0 then begin
+          if Buf203[Idx7].v>1 then begin
+            dec(Buf203[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end else begin
+          dec(Idx7);
+          if Idx7<1 then begin
+            Idx7 := Val16;
+          end;
+        end;
+      end;
+      336: begin
+        if GetWinPick4<>0 then begin
+          if Buf203[Idx7].v<(ScreenRows - 1) then begin
+            inc(Buf203[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end else begin
+          inc(Idx7);
+          if Val16<Idx7 then begin
+            Idx7 := 1;
+          end;
+        end;
+      end;
+      333: begin
+        if GetWinPick4<>0 then begin
+          if ((Buf201[Idx7].v - Buf202[Idx7].v) + 1)<12 then begin
+            inc(Buf201[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end else begin
+          if Buf202[Idx7].v<(((ScreenCols - 14) - (Buf201[Idx7].v - Buf202[Idx7].v)) - 1) then begin
+            inc(Buf202[Idx7].v);
+            inc(Buf201[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end;
+      end;
+      331: begin
+        if GetWinPick4<>0 then begin
+          if ((Buf201[Idx7].v - Buf202[Idx7].v) + 1)>1 then begin
+            dec(Buf201[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end else begin
+          if Buf202[Idx7].v>1 then begin
+            dec(Buf202[Idx7].v);
+            dec(Buf201[Idx7].v);
+            Buf205[Idx7].v := 0;
+            for FileNum19 := Buf202[Idx7].v to Buf201[Idx7].v do begin
+              Buf206[Idx7].v := Buf207[Idx7]+chr(ReadCellChar(FileNum19Value, Buf203[Idx7].v));
+            end;
+          end;
+        end;
+      end;
+      327: begin
+        Idx7 := 1;
+      end;
+      335: begin
+        Idx7 := Val16;
+      end;
+      329: begin
+        dec(Idx7, ScreenRows shr 1);
+        if Idx7<1 then begin
+          Idx7 := 1;
+        end;
+      end;
+      337: begin
+        inc(Idx7, ScreenRows shr 1);
+        if Val16<Idx7 then begin
+          Idx7 := Val16;
+        end;
+      end;
+      69, 101: begin
+        WindFlag24 := 1;
+        SetuNum5 := RunWinPick4(3, Buf203[Idx7].v, SetuFlag33, SetuFlag34, 12, Buf206[Idx7].v, AllCharsView);
+        LastKey := 0;
+        Buf200[Idx7].v := byte(Buf205[Idx7].v<>0);
+        WindFlag24 := 0;
+      end;
+      61184, 13, 32: begin
+        FidoFlag23 := 0;
+        if LastKey=61184 then begin
+          for FileNum19 := 1 to Val16 do begin
+            if Buf203[FileNum19].v=PhonFlag16 then begin
+              Idx7 := FileNum19;
+              FidoFlag23 := 1;
+            end;
+          end;
+        end else begin
+          FidoFlag23 := 1;
+        end;
+        if FidoFlag23<>0 then begin
+          Buf200[Idx7].v := byte(Buf200[Idx7].v=0);
+          UserFlag51 := SetuFlag33;
+          if Buf200[Idx7].v<>0 then begin
+            WriteAt(ScreenCols - 12, Buf203[Idx7].v, Buf207[Idx7]);
+          end else begin
+            WriteAt(ScreenCols - 12, Buf203[Idx7].v, '            ');
+          end;
+          if (FileFlag18<>0) and (LastKey<>61184) then begin
+            inc(Idx7);
+            if Val16<Idx7 then begin
+              Idx7 := 1;
+            end;
+          end;
+        end;
+      end;
+      43: begin
+        for FileNum19 := 1 to Val16 do begin
+          Buf200[FileNum19].v := 1;
+          WriteAt(ScreenCols - 12, Buf203[FileNum19].v, Buf207[FileNum19]);
+        end;
+      end;
+      45: begin
+        for FileNum19 := 1 to Val16 do begin
+          Buf200[FileNum19].v := 0;
+          WriteAt(ScreenCols - 12, Buf203[FileNum19].v, '            ');
+        end;
+      end;
+      42: begin
+        for FileNum19 := 1 to Val16 do begin
+          Buf200[FileNum19].v := byte(Buf200[FileNum19].v=0);
+          if Buf200[FileNum19].v<>0 then begin
+            WriteAt(ScreenCols - 12, Buf203[FileNum19].v, Buf207[FileNum19]);
+          end else begin
+            WriteAt(ScreenCols - 12, Buf203[FileNum19].v, '            ');
+          end;
+        end;
+      end;
+    end;
+  until (LastKey=27) or (LastKey=301);
+  for FileNum19 := 1 to Val16 do begin
+    if (Buf200[FileNum19].v<>0) and (FileFlag2<92) then begin
+      Buf206[FileNum19].v := UpperString(TrimChars(Buf207[FileNum19], [32]));
+      FidoFlag23 := 1;
+      for SetuNum5 := 1 to FileFlag2 do begin
+        if UpperString(Buf207[FileNum19])=UpperString(FileBufBuffer[SetuNum5]) then begin
+          FidoFlag23 := 0;
+        end;
+      end;
+      if FidoFlag23<>0 then begin
+        inc(FileFlag2);
+        Slot127[FileFlag2].v := Buf207[FileNum19];
+        if KeysPosn<>(-1) then begin
+          Slot128[FileFlag2].v := KeysPosn;
+        end;
+      end;
+    end else begin
+      if (Buf200[FileNum19].v<>0) and (FileFlag2>=92) then begin
+        ShowErrorMessage('Not room for all tagged files', 1);
+        FileNum19 := Val16;
+      end;
+    end;
+  end;
+  CloseWindow;
+  CloseWindow;
+  EngFlag11 := 0;
+  RunTermEng6(DialFlag17, DialFlag18);
+  WindFlag24 := Val20;
 end;
 { Run file tags. }
 procedure RunFileTags5(Arg: byte);
-var Val9: byte;
-  Idx11: integer;
-  Val10: byte absolute Idx11;
-  Idx12: integer;
+var
+  Val21: byte;
+  Val22: byte absolute Val21;
+  Buf211: array[1..3] of byte;
+  Val23: byte absolute Buf211;
+  Idx8: integer absolute Buf211;
+  Buf212: array[1..2] of byte;
+  Idx9: integer absolute Buf212;
   { Window for Magic list. }
-  function ShowFileTagsList(var Temp5: openstring): boolean;
-  var Temp8: TByteArray260;
-    Val11: byte;
-    Buf17: array[1..2519] of TBlock13 absolute Temp8;
-    Buf18: array[1..2519] of TStr12 absolute Temp8;
+  function ShowFileTagsList(var Temp2: openstring): byte;
+  var
+    Buf213: array[1..261] of byte;
+    Buf214: array[1..2] of TStr12 absolute Buf213;
+    Val24: byte absolute Buf213;
+    Val25: byte;
+    Val26: byte absolute Val25;
   begin
-    ShowFileTagsList := false;
-    fillchar(Temp8, 260, 0);
-    Val11 := 0;
-    if TermUtilAssignFile('MAGIC.TXT') then
-    begin
-  {$I+}    while ((Val11<20) and (not eof(DialBuf39File))) do{$I-}
-      begin
-        {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-        if ((FileFlag15Value<>0) and (UIFlag43Value<>37)) then
-        begin
-          inc(Val11);
-          Buf18[Val11] := copy(WordAt(FileFlag15Text, 1), 1, 12);
+    ShowFileTagsList := 0;
+    fillchar(Val24, 260, 0);
+    Val26 := 0;
+    if TermUtilAssignFile('MAGIC.TXT')<>0 then begin
+      {$I+}while (Val26<20) and ((byte(eof(FidoStream)))=0) do begin{$I-}
+        {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+        if (ImpoFlag7<>0) and (FidoFlag24<>37) then begin
+          inc(Val26);
+          Buf214[Val26] := copy(WordAt(ImpoFlag7Text, 1), 1, 12);
         end;
       end;
-      {$I+}close(DialBuf39File); {$I-}
-      OpenWindow((CentreColValue + 20), 3, (CentreColValue + 35), (Val11 + 4), ConfFlag33Value, ConfFlag35Value, 1, 0,
-  ConfFlag34Value, ' Magic list ');
-      WriteColourAt(3, (Val11 + 1), ConfFlag33Value, '´ E Edit Ã');
-      ColourRect(4, (Val11 + 1), 11, (Val11 + 1), ConfFlag34Value);
-      MainFlag18Value := ConfFlag35Value;
-      for ConfNum7Word := 1 to Val11 do
-        WriteAt(2, ConfNum7Value, PString(@Buf17[ConfNum7Index].f)^);
-      ConfFlag52Value := 1;
-      ConfFlag2Value := 1;
-      ConfNum2Index := 69;
-      ConfNum3Index := 101;
-      LastKeyIndex := PickItem(1, Val11, ConfFlag52Value, ConfFlag39Value, 1, 14, 0);
-      if (LastKeyIndex=13) then
-      begin
-        ShowFileTagsList := true;
-        Temp5 := PString(@Buf17[ConfFlag52Value].f)^;
-      end
-      else
-      begin
-        if ((LastKeyIndex=69) or (LastKeyIndex=101)) then
-          ReportDialogsEditor(InfoFlag71Text+'MAGIC.TXT');
+      {$I+}close(FidoStream); {$I-}
+      OpenWindow(CentreCol + 20, 3, CentreCol + 35, Val26 + 4, SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, ' Magic list ');
+      WriteColourAt(3, Val26 + 1, SetuFlag31, '´ E Edit Ã');
+      ColourRect(4, Val26 + 1, 11, Val26 + 1, SetuFlag32);
+      UserFlag51 := SetuFlag33;
+      for FileNum19 := 1 to Val26 do begin
+        WriteAt(2, FileNum19Value, Buf214[FileNum19]);
       end;
-      LastKeyIndex := 0;
+      ProtFlag40 := 1;
+      ConfFlag3 := 1;
+      ConfNumCount := 6619205;
+      LastKey := PickItem(1, Val26, ProtFlag40, SetuFlag36, 1, 14, 0);
+      if LastKey=13 then begin
+        ShowFileTagsList := 1;
+        Temp2 := Buf214[ProtFlag40];
+      end else begin
+        if (LastKey=69) or (LastKey=101) then begin
+          ReportDialogsEditor(UtilFlag6View+'MAGIC.TXT');
+        end;
+      end;
+      LastKey := 0;
       CloseWindow;
-    end
-    else
-    begin
-      if (ConfirmChoice('Create MAGIC.TXT in utility path', 0, 1)<>0) then
-        ReportDialogsEditor(InfoFlag71Text+'MAGIC.TXT');
+    end else begin
+      if ConfirmChoice('Create MAGIC.TXT in utility path', 0, 1)<>0 then begin
+        ReportDialogsEditor(UtilFlag6View+'MAGIC.TXT');
+      end;
     end;
   end;
   { Run file tags. }
-  procedure RunFileTags4;
-  var Idx13: integer;
-    Idx2: integer;
+  procedure RunFileTags6;
+  var
+    Buf215: array[1..2] of byte;
+    Idx10: integer absolute Buf215;
+    Buf193: array[1..2] of byte;
+    Idx: integer absolute Buf193;
     { Tag menu settings and help. }
-    procedure FileTagsFindFileEntry(var RC; var Idx4);
-    var Temp9: TByteArray14;
+    procedure FileTagsFindFileEntry(var TCharArray1; var Idx3);
+    var
+      Buf216: array[1..16] of byte;
+      Temp4: TByteArray16 absolute Buf216;
     begin
-      Temp9 := TByteArray14(RC);
-      TByteArray14(RC) := TByteArray14(Idx4);
-      TByteArray14(Idx4) := Temp9;
+      Temp4 := TByteArray16(TCharArray1);
+      TByteArray16(TCharArray1) := TByteArray16(Idx3);
+      TByteArray16(Idx3) := Temp4;
     end;
   begin
-    for Idx13 := 2 to FileBuf2Value do
-    begin
-      for Idx2 := FileBuf2Value downto Idx13 do
-      begin
-        if (PString(@FileBufBuffer[(Idx2 - 1)].f)^>PString(@FileBufBuffer[Idx2].f)^) then
-          FileTagsFindFileEntry(FileBufBuffer[Idx2].f, FileBufBuffer[(Idx2 - 1)].f);
+    for Idx10 := 2 to FileFlag2 do begin
+      for Idx := FileFlag2 downto Idx10 do begin
+        if FileBufBuffer[Idx - 1]>FileBufBuffer[Idx] then begin
+          FileTagsFindFileEntry(FileBufBuffer2[Idx], FileBufBuffer2[Idx - 1]);
+        end;
       end;
     end;
   end;
 begin
-  Val9 := KeysFlag21Value;
-  OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 25, ConfFlag33Value, ConfFlag35Value, 3, 0, ConfFlag34Value,
-  ' Tag menu ');
+  Val22 := EngFlag34;
+  EngFlag34 := 0;
+  OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Tag menu ');
   RunWindows4;
-  MainFlag18Value := ConfFlag33Value;
-  WriteAt(19, 0, ConfFlag3Ch);
-  WriteAt(34, 0, ConfFlag3Ch);
-  WriteAt(49, 0, ConfFlag3Ch);
-  WriteAt(64, 0, ConfFlag3Ch);
-  for Idx11 := 1 to 23 do
-    WriteAt(19, Val10, '³              ³              ³              ³');
-  WriteAt(19, 24, ConfFlag4Ch);
-  WriteAt(34, 24, ConfFlag4Ch);
-  WriteAt(49, 24, ConfFlag4Ch);
-  WriteAt(64, 24, ConfFlag4Ch);
+  UserFlag51 := SetuFlag31;
+  WriteAt(19, 0, chr(UserFlag3));
+  WriteAt(34, 0, chr(UserFlag3));
+  WriteAt(49, 0, chr(UserFlag3));
+  WriteAt(64, 0, chr(UserFlag3));
+  for Idx8 := 1 to 23 do begin
+    WriteAt(19, Val23, '³              ³              ³              ³');
+  end;
+  WriteAt(19, 24, chr(UserFlag4));
+  WriteAt(34, 24, chr(UserFlag4));
+  WriteAt(49, 24, chr(UserFlag4));
+  WriteAt(64, 24, chr(UserFlag4));
   WriteAt(0, 2, 'ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´');
-  MainFlag18Value := ConfFlag35Value;
+  UserFlag51 := SetuFlag33;
   WriteAt(4, 1, 'Tag options');
   WriteAt(2, 3, 'A Edit tagfile');
-  WriteAt(2, 4, 'C Clear Tag.All');
-  WriteAt(2, 5, 'D Delete ('+SetuFlag17Ch+')');
+  WriteAt(2, 4, 'C Clear All');
+  WriteAt(2, 5, 'D Delete ('+chr(FileFlag17)+')');
   WriteAt(2, 6, 'L Load tagfile');
   WriteAt(2, 7, 'S Save tagfile');
   WriteAt(2, 8, 'E Edit entry');
   WriteAt(2, 9, 'I Import dir');
   WriteAt(2, 10, 'T Filelist');
-  WriteAt(2, 11, 'M Magic');
-  WriteAt(2, 12, 'B Sort  U Unmark');
-  ColourRect(2, 3, 2, 12, ConfFlag37Value);
-  PutCellAttr(10, 12, ConfFlag37Value);
+  WriteAt(2, 11, 'M Magic G GenTag');
+  WriteAt(2, 12, 'B Sort  U Untag');
+  ColourRect(2, 3, 2, 12, FileFlag16);
+  ColourRect(10, 11, 10, 12, FileFlag16);
   WriteAt(2, 13, 'Del Remove entry');
-  ColourRect(2, 13, 4, 13, ConfFlag37Value);
+  ColourRect(2, 13, 4, 13, FileFlag16);
   WriteAt(2, 15, 'Space');
-  ColourRect(2, 15, 6, 15, ConfFlag37Value);
+  ColourRect(2, 15, 6, 15, FileFlag16);
   WriteAt(2, 17, 'Return');
-  ColourRect(2, 17, 7, 17, ConfFlag37Value);
-  if (Arg<>0) then
-  begin
-    WriteAt(2, 14, SetuFlag17Ch+'=Request');
-    PutCellAttr(2, 14, ConfFlag37Value);
+  ColourRect(2, 17, 7, 17, FileFlag16);
+  if Arg<>0 then begin
+    WriteAt(2, 14, chr(FileFlag17)+'=Request');
+    PutCellAttr(2, 14, FileFlag16);
     WriteAt(2, 16, 'Toggle request');
     WriteAt(2, 18, 'Accept request');
-    WriteAt(2, 19, '+-* Toggle Tag.All');
-    ColourRect(2, 19, 4, 19, ConfFlag37Value);
+    WriteAt(2, 19, '+-* Toggle All');
+    ColourRect(2, 19, 4, 19, FileFlag16);
     WriteAt(2, 20, 'Esc to abort');
-  end
-  else
-  begin
-    WriteAt(2, 14, SetuFlag17Ch+'=Sent');
-    ColourRect(2, 14, 2, 14, ConfFlag37Value);
+  end else begin
+    WriteAt(2, 14, chr(FileFlag17)+'=Sent');
+    ColourRect(2, 14, 2, 14, FileFlag16);
     WriteAt(2, 16, 'Send name+Space');
     WriteAt(2, 18, 'Send name+Return');
     WriteAt(2, 19, '+ Tag+13 - Tag+32');
-    PutCellAttr(2, 19, ConfFlag37Value);
-    PutCellAttr(11, 19, ConfFlag37Value);
+    PutCellAttr(2, 19, FileFlag16);
+    PutCellAttr(11, 19, FileFlag16);
     WriteAt(2, 20, 'Esc to exit');
   end;
-  ColourRect(2, 20, 4, 20, ConfFlag37Value);
-  WriteAt(2, 22, 'Tagged files');
+  ColourRect(2, 20, 4, 20, FileFlag16);
+  WriteAt(2, 21, 'Tagged files');
+  WriteAt(2, 22, 'Tagged from:');
   DrawFileTags;
-  ScanWinPick;
+  ScanWinPick2;
   repeat
-    for Idx11 := 0 to 11 do
-      PutCellAttr((FileNum4Index + Idx11), FileNum5Value, ConfFlag39Value);
-    MoveCursor(FileNum4Value, FileNum5Value);
-    LastKeyIndex := ReadKeyCode;
+    if FidoFlag26<>0 then begin
+      Idx8 := ((FileFlag3Index - 21) div 15) * 23;
+      Idx8 := Slot128[Idx8 + FilePosn].v;
+      if (Idx8=0) or (Idx8>PhonPosn) then begin
+        ImpoFlag7 := 0;
+      end else begin
+        ImpoFlag7Text := copy(PText255At2(DialTotalBuffer[Idx8])^.v, 1, 16);
+      end;
+      WriteColourAt(2, 23, SetuFlag34, PadRight(ImpoFlag7Text, 16));
+    end;
+    for Idx8 := 0 to 11 do begin
+      PutCellAttr(FileFlag3Index + Idx8, FilePosnValue, SetuFlag36);
+    end;
+    MoveCursor(FileFlag3, FilePosnValue);
+    LastKey := ReadKeyCode;
     SetHelpTopic('FILETAGG.HLP', '^hTag menu^n');                       { Select help for this screen. }
-    for Idx11 := 0 to 11 do
-      PutCellAttr((FileNum4Index + Idx11), FileNum5Value, ConfFlag36Value);
-    case LastKeyIndex of
-      315:
+    for Idx8 := 0 to 11 do begin
+      PutCellAttr(FileFlag3Index + Idx8, FilePosnValue, SetuFlag34);
+    end;
+    case LastKey of
+      315: begin
         ShowContextHelp;
-      328:
-      begin
-        dec(FileNum5Index);
-        if (FileNum5Index<1) then
-          FileNum5Index := 23;
       end;
-      336:
-      begin
-        inc(FileNum5Index);
-        if (FileNum5Index>23) then
-          FileNum5Index := 1;
+      328: begin
+        dec(FilePosn);
+        if FilePosn<1 then begin
+          FilePosn := 23;
+        end;
       end;
-      327:
-      begin
-        if (FileNum5Index=1) then
-          FileNum4Index := 21
-        else
-          FileNum5Index := 1;
+      336: begin
+        inc(FilePosn);
+        if FilePosn>23 then begin
+          FilePosn := 1;
+        end;
       end;
-      335:
-      begin
-        if (FileNum5Index=23) then
-          FileNum4Index := 66
-        else
-          FileNum5Index := 23;
+      327: begin
+        if FilePosn=1 then begin
+          FileFlag3Index := 21;
+        end else begin
+          FilePosn := 1;
+        end;
       end;
-      329:
-      begin
-        dec(FileNum5Index, 5);
-        if (FileNum5Index<1) then
-          FileNum5Index := 1;
+      335: begin
+        if FilePosn=23 then begin
+          FileFlag3Index := 66;
+        end else begin
+          FilePosn := 23;
+        end;
       end;
-      337:
-      begin
-        inc(FileNum5Index, 5);
-        if (FileNum5Index>23) then
-          FileNum5Index := 23;
+      329: begin
+        dec(FilePosn, 5);
+        if FilePosn<1 then begin
+          FilePosn := 1;
+        end;
       end;
-      331:
-      begin
-        dec(FileNum4Index, 15);
-        if (FileNum4Index<21) then
-          FileNum4Index := 66;
+      337: begin
+        inc(FilePosn, 5);
+        if FilePosn>23 then begin
+          FilePosn := 23;
+        end;
       end;
-      333:
-      begin
-        inc(FileNum4Index, 15);
-        if (FileNum4Index>66) then
-          FileNum4Index := 21;
+      331: begin
+        dec(FileFlag3Index, 15);
+        if FileFlag3Index<21 then begin
+          FileFlag3Index := 66;
+        end;
       end;
-      13, 32:
-      begin
-        if ((Arg=0) or (LastKeyIndex=32)) then
-        begin
-          Idx11 := (((FileNum4Index - 21) div 15) * 23);
-          if (FileBufBuffer[(Idx11 + FileNum5Index)].f<>0) then
-          begin
-            if (Arg=0) then
-            begin
-              if (LastKeyIndex=13) then
-                UpperTermUtilDial(PString(@FileBufBuffer[(Idx11 + FileNum5Index)].f)^+#13, 0)
-              else
-                UpperTermUtilDial(PString(@FileBufBuffer[(Idx11 + FileNum5Index)].f)^+' ', 0);
-              FileBuf2Buffer[(Idx11 + FileNum5Index)].f := 1;
-            end
-            else
-              FileBuf2Buffer2[(Idx11 + FileNum5Index)].f := (FileBuf2Buffer[(Idx11 + FileNum5Index)].f=0);
-            MainFlag18Value := ConfFlag37Value;
-            if (FileBuf2Buffer[(Idx11 + FileNum5Index)].f<>0) then
-              WriteAt((FileNum4Index - 1), FileNum5Value, SetuFlag17Ch)
-            else
-              WriteAt((FileNum4Index - 1), FileNum5Value, ' ');
+      333: begin
+        inc(FileFlag3Index, 15);
+        if FileFlag3Index>66 then begin
+          FileFlag3Index := 21;
+        end;
+      end;
+      13, 32: begin
+        if (Arg=0) or (LastKey=32) then begin
+          Idx8 := ((FileFlag3Index - 21) div 15) * 23;
+          if (Slot126[Idx8 + FilePosn].v)<>0 then begin
+            if Arg=0 then begin
+              if LastKey=13 then begin
+                UpperTermEngDial(FileBufBuffer[Idx8 + FilePosn]+#13, 0);
+              end else begin
+                UpperTermEngDial(FileBufBuffer[Idx8 + FilePosn]+' ', 0);
+              end;
+              Slot122[Idx8 + FilePosn].v := 1;
+            end else begin
+              Slot122[Idx8 + FilePosn].v := byte((Slot122[Idx8 + FilePosn].v)=0);
+            end;
+            UserFlag51 := FileFlag16;
+            if (Slot122[Idx8 + FilePosn].v)<>0 then begin
+              WriteAt(FileFlag3Index - 1, FilePosnValue, chr(FileFlag17));
+            end else begin
+              WriteAt(FileFlag3Index - 1, FilePosnValue, ' ');
+            end;
           end;
-          if (InfoFlag36Value<>0) then
-          begin
-            inc(FileNum5Index);
-            if (FileNum5Index>23) then
-            begin
-              FileNum5Index := 1;
-              inc(FileNum4Index, 15);
-              if (FileNum4Index>66) then
-                FileNum4Index := 21;
+          if FileFlag18<>0 then begin
+            inc(FilePosn);
+            if FilePosn>23 then begin
+              FilePosn := 1;
+              inc(FileFlag3Index, 15);
+              if FileFlag3Index>66 then begin
+                FileFlag3Index := 21;
+              end;
             end;
           end;
         end;
       end;
-      85, 117:
-      begin
-        Idx11 := (((FileNum4Index - 21) div 15) * 23);
-        FileBuf2Buffer[(Idx11 + FileNum5Index)].f := 0;
-        MainFlag18Value := ConfFlag37Value;
-        WriteAt((FileNum4Index - 1), FileNum5Value, ' ');
+      85, 117: begin
+        Idx8 := ((FileFlag3Index - 21) div 15) * 23;
+        Slot122[Idx8 + FilePosn].v := 0;
+        UserFlag51 := FileFlag16;
+        WriteAt(FileFlag3Index - 1, FilePosnValue, ' ');
       end;
-      67, 99:
-      begin
-        FileBuf2Value := 0;
-        fillchar(FileBuf2Value, 1289, 0);
+      67, 99: begin
+        FileFlag2 := 0;
+        fillchar(FileFlag2, 1477, 0);
         DrawFileTags;
       end;
-      42, 43, 45:
-      begin
-        if (Arg<>0) then
-        begin
-          case LastKeyIndex of
-            42:
-            begin
-              for Idx11 := 1 to FileBuf2Value do
-                FileBuf2Buffer2[Idx11].f := (FileBuf2Buffer[Idx11].f=0);
+      42, 43, 45: begin
+        if Arg<>0 then begin
+          case LastKey of
+            42: begin
+              for Idx8 := 1 to FileFlag2 do begin
+                Slot122[Idx8].v := byte(Slot122[Idx8].v=0);
+              end;
             end;
-            43:
-            begin
-              for Idx11 := 1 to FileBuf2Value do
-                FileBuf2Buffer[Idx11].f := 1;
+            43: begin
+              for Idx8 := 1 to FileFlag2 do begin
+                Slot122[Idx8].v := 1;
+              end;
             end;
-            45:
-            begin
-              for Idx11 := 1 to FileBuf2Value do
-                FileBuf2Buffer[Idx11].f := 0;
+            45: begin
+              for Idx8 := 1 to FileFlag2 do begin
+                Slot122[Idx8].v := 0;
+              end;
             end;
           end;
           DrawFileTags;
-        end
-        else
-        begin
-          if (LastKeyIndex<>42) then
-          begin
+        end else begin
+          if LastKey<>42 then begin
             ShowTermUtil('  ');
-            for Idx11 := 1 to FileBuf2Value do
-            begin
-              WriteAt(3, 2, NumberField(Idx11, 2));
-              if (LastKeyIndex=43) then
-                UpperTermUtilDial(PString(@FileBufBuffer[Idx11].f)^+#13, 0)
-              else
-                UpperTermUtilDial(PString(@FileBufBuffer[Idx11].f)^+' ', 0);
-              FileBuf2Buffer[Idx11].f := 1;
+            for Idx8 := 1 to FileFlag2 do begin
+              WriteAt(3, 2, NumberField(Idx8, 2));
+              if LastKey=43 then begin
+                UpperTermEngDial(FileBufBuffer[Idx8]+#13, 0);
+              end else begin
+                UpperTermEngDial(FileBufBuffer[Idx8]+' ', 0);
+              end;
+              Slot122[Idx8].v := 1;
               WaitTicks(10);
-              if (KeyReady<>0) then
-                Idx11 := FileBuf2Value;
+              if KeyReady<>0 then begin
+                Idx8 := FileFlag2;
+              end;
             end;
             CloseWindow;
             DrawFileTags;
-            ScanWinPick;
+            ScanWinPick2;
           end;
         end;
       end;
-      66, 98:
-      begin
-        RunFileTags4;
+      66, 98: begin
+        RunFileTags6;
         DrawFileTags;
       end;
-      68, 100:
-      begin
-        for Idx11 := 92 downto 1 do
-        begin
-          if (FileBuf2Buffer[Idx11].f<>0) then
-          begin
-            for Idx12 := Idx11 to 91 do
-              FileBufBuffer3[Idx12] := FileBufBuffer3[(Idx12 + 1)];
-            fillchar(FileBuf3Value, 14, 0);
-            dec(FileBuf2Value);
+      68, 100: begin
+        for Idx8 := 92 downto 1 do begin
+          if Slot122[Idx8].v<>0 then begin
+            for Idx9 := Idx8 to 91 do begin
+              FileBufBuffer2[Idx9] := FileBufBuffer2[Idx9 + 1];
+            end;
+            fillchar(FileFlag4, 16, 0);
+            dec(FileFlag2);
           end;
         end;
-        if (FileNum5Index=1) then
-          FileNum4Index := 21
-        else
-          FileNum5Index := 1;
-        DrawFileTags;
-      end;
-      69, 101:
-      begin
-        Idx11 := (((FileNum4Index - 21) div 15) * 23);
-        if ((Idx11 + FileNum5Index)>FileBuf2Value) then
-        begin
-          if ShowTermUtil3(FileBufBuffer[(FileBuf2Value + 1)].f, 'Edit entry', 1) then
-          begin
-            inc(FileBuf2Value);
-            FileBuf2Buffer[FileBuf2Value].f := Arg;
-          end;
-        end
-        else
-        begin
-          if ShowTermUtil3(FileBufBuffer[(Idx11 + FileNum5Index)].f, 'Edit entry', 1) then;
-          FileBuf2Buffer[(Idx11 + FileNum5Index)].f := Arg;
+        if FilePosn=1 then begin
+          FileFlag3Index := 21;
+        end else begin
+          FilePosn := 1;
         end;
         DrawFileTags;
       end;
-      77, 109:
-      begin
-        if (FileBuf2Value>=92) then
-          ShowErrorMessage('Menu is full', 1)
-        else
-        begin
-          if ShowFileTagsList(FileBufBuffer2[(FileBuf2Value + 1)].f) then
-          begin
-            inc(FileBuf2Value);
-            FileBuf2Buffer[FileBuf2Value].f := Arg;
+      69, 101: begin
+        Idx8 := ((FileFlag3Index - 21) div 15) * 23;
+        if (Idx8 + FilePosn)>FileFlag2 then begin
+          if ShowTermUtil3(FileBufBuffer2[FileFlag2 + 1], 'Edit entry', 1)<>0 then begin
+            inc(FileFlag2);
+            Slot122[FileFlag2].v := Arg;
+          end;
+        end else begin
+          if ShowTermUtil3(FileBufBuffer2[Idx8 + FilePosn], 'Edit entry', 1)<>0 then begin
+          end;
+          Slot122[Idx8 + FilePosn].v := Arg;
+        end;
+        DrawFileTags;
+      end;
+      77, 109: begin
+        if FileFlag2>=92 then begin
+          ShowErrorMessage('Menu is full', 1);
+        end else begin
+          if ShowFileTagsList(Slot127[FileFlag2 + 1].v)<>0 then begin
+            inc(FileFlag2);
+            Slot122[FileFlag2].v := Arg;
           end;
           DrawFileTags;
         end;
       end;
-      83, 115:
-      begin
-        if ((FidoNum7Index>0) and (PDataView(PhonBuf9Buffer[FidoNum7Index])^.Val<>0)) then
-          FileFlag15Text := InfoBuf64Text+PDataView(PhonBuf9Buffer[FidoNum7Index])^.Temp2+'.NOT'
-        else
-          FileFlag15Text := InfoFlag71Text+'TERMINAT.TAG';
-        if ShowTermUtil3(FileFlag15Value, ' Tag filename ', 0) then
-        begin
-          assign(DialBuf39File, FileFlag15Text);
-          reset(DialBuf39File);
-          UINum17Index := ioresult;
-          ConfFlag48Value := 0;
-          if (UINum17Index<>0) then
-          begin
-            rewrite(DialBuf39File);
-            UINum17Index := ioresult;
-          end
-          else
-          begin
-            UINum17Index := 99;
-            ConfFlag48Value := ShowDialogs2('File exists, select action', 'Append', 'Overwrite', 'Cancel', 3, 1);
-            if (ConfFlag48Value<3) then
-            begin
-              if (ConfFlag48Value=1) then
-                append(DialBuf39File)
-              else
-                rewrite(DialBuf39File);
-              UINum17Index := ioresult;
+      83, 115: begin
+        if (KeysPosn>0) and ((POctetAt210(DialTotalBuffer[KeysPosn])^.v)<>0) then begin
+          ImpoFlag7Text := PhonArea2+PText255At210(DialTotalBuffer[KeysPosn])^.v+'.NOT';
+        end else begin
+          ImpoFlag7Text := UtilFlag6View+'TERMINAT.TAG';
+        end;
+        if ShowTermUtil3(ImpoFlag7Text, ' Tag filename ', 0)<>0 then begin
+          assign(FidoStream, ImpoFlag7Text);
+          reset(FidoStream);
+          FidoNum3 := ioresult;
+          PhonFlag40 := 0;
+          if FidoNum3<>0 then begin
+            rewrite(FidoStream);
+            FidoNum3 := ioresult;
+          end else begin
+            FidoNum3 := 99;
+            PhonFlag40 := ShowDialogs2('File exists, select action', 'Append', 'Overwrite', 'Cancel', 3, 1);
+            if PhonFlag40<3 then begin
+              if PhonFlag40=1 then begin
+                append(FidoStream);
+              end else begin
+                rewrite(FidoStream);
+              end;
+              FidoNum3 := ioresult;
             end;
           end;
-          if (UINum17Index=0) then
-          begin
-            for Idx11 := 1 to FileBuf2Value do
-            begin
-              {$I+}writeln(DialBuf39File, PString(@FileBufBuffer[Idx11].f)^); {$I-}
+          if FidoNum3=0 then begin
+            for Idx8 := 1 to FileFlag2 do begin
+              {$I+}writeln(FidoStream, FileBufBuffer[Idx8]); {$I-}
             end;
-            {$I+}close(DialBuf39File); {$I-}
-          end
-          else
-          begin
-            if (UINum17Index<>99) then
+            {$I+}close(FidoStream); {$I-}
+          end else begin
+            if FidoNum3<>99 then begin
               ShowErrorMessage('Could not write tagfile', 1);
+            end;
           end;
         end;
       end;
-      286, 65, 97:
-      begin
-        if ((FidoNum7Index>0) and (PDataView(PhonBuf9Buffer[FidoNum7Index])^.Val<>0)) then
-          FileFlag15Text := InfoBuf64Text+PDataView(PhonBuf9Buffer[FidoNum7Index])^.Temp2+'.NOT'
-        else
-          FileFlag15Text := InfoFlag71Text+'TERMINAT.TAG';
-        if (ShowTermUtil3(FileFlag15Value, ' Tag filename ', 0) and ReportDialogsEditor(FileFlag15Text)) then
+      286, 65, 97: begin
+        if (KeysPosn>0) and ((POctetAt210(DialTotalBuffer[KeysPosn])^.v)<>0) then begin
+          ImpoFlag7Text := PhonArea2+PText255At210(DialTotalBuffer[KeysPosn])^.v+'.NOT';
+        end else begin
+          ImpoFlag7Text := UtilFlag6View+'TERMINAT.TAG';
+        end;
+        if (ShowTermUtil3(ImpoFlag7Text, ' Tag filename ', 0)<>0) and (ReportDialogsEditor(ImpoFlag7Text)<>0) then begin
           DrawFileTags;
+        end;
       end;
-      76, 108:
-      begin
-        if ((FidoNum7Index>0) and (PDataView(PhonBuf9Buffer[FidoNum7Index])^.Val<>0)) then
-          FileFlag15Text := InfoBuf64Text+PDataView(PhonBuf9Buffer[FidoNum7Index])^.Temp2+'.NOT'
-        else
-          FileFlag15Text := InfoFlag71Text+'TERMINAT.TAG';
-        if ShowTermUtil3(FileFlag15Value, ' Tag filename ', 0) then
-        begin
-          assign(DialBuf39File, FileFlag15Text);
-          reset(DialBuf39File);
-          if (ioresult=0) then
-          begin
-{$I+}            while ((not eof(DialBuf39File)) and (FileBuf2Value<92)) do{$I-}
-            begin
-              {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-              if ((FileFlag15Value<>0) and ((UIFlag43Value>32) and (not (UIFlag43Value in [37, 59])))) then
-              begin
-                inc(FileBuf2Value);
-                Idx11 := 1;
-                while ((FileFlag15Buffer[Idx11]<>32) and ((FileBufBuffer[FileBuf2Value].f<12) and (FileFlag15Value>=
-  Idx11))) do
-                begin
-                  FileBufBuffer2[FileBuf2Value].f := PString(@FileBufBuffer[FileBuf2Value].f)^+FileFlag15Buffer2[Idx11];
-                  inc(Idx11);
+      76, 108: begin
+        if (KeysPosn>0) and ((POctetAt210(DialTotalBuffer[KeysPosn])^.v)<>0) then begin
+          ImpoFlag7Text := PhonArea2+PText255At210(DialTotalBuffer[KeysPosn])^.v+'.NOT';
+        end else begin
+          ImpoFlag7Text := UtilFlag6View+'TERMINAT.TAG';
+        end;
+        if ShowTermUtil3(ImpoFlag7Text, ' Tag filename ', 0)<>0 then begin
+          assign(FidoStream, ImpoFlag7Text);
+          reset(FidoStream);
+          if ioresult=0 then begin
+            {$I+}while ((byte(eof(FidoStream)))=0) and (FileFlag2<92) do begin{$I-}
+              {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+              if (ImpoFlag7<>0) and (FidoFlag24>32) and (not (FidoFlag24 in [37, 59])) then begin
+                inc(FileFlag2);
+                Idx8 := 1;
+                while (ImpoFlag7Buffer[Idx8]<>32) and (Slot126[FileFlag2].v<12) and (ImpoFlag7>=Idx8) do begin
+                  Slot127[FileFlag2].v := FileBufBuffer[FileFlag2]+chr(ImpoFlag7Buffer[Idx8]);
+                  inc(Idx8);
                 end;
               end;
             end;
-            {$I+}close(DialBuf39File); {$I-}
+            {$I+}close(FidoStream); {$I-}
             DrawFileTags;
-          end
-          else
+          end else begin
             ShowErrorMessage('Could not read tagfile', 1);
+          end;
         end;
       end;
-      84, 116:
-      begin
-        if (InfoFlag6Value<>0) then
-          ShowDialogsConfiguration
-        else
+      84, 116: begin
+        if SetuFlag3<>0 then begin
+          ShowDialogsConfiguration;
+        end else begin
           RunFileTags3(Arg);
+        end;
       end;
-      339:
-      begin
-        if (FileBuf2Value>0) then
-        begin
-          Idx11 := ((((FileNum4Index - 21) div 15) * 23) + FileNum5Index);
-          for Idx12 := Idx11 to (FileBuf2Value - 1) do
-            FileBufBuffer3[Idx12] := FileBufBuffer3[(Idx12 + 1)];
-          FileBufBuffer[FileBuf2Value].f := 0;
-          FileBuf2Buffer[FileBuf2Value].f := 0;
-          dec(FileBuf2Value);
+      339: begin
+        if FileFlag2>0 then begin
+          Idx8 := (((FileFlag3Index - 21) div 15) * 23) + FilePosn;
+          for Idx9 := Idx8 to FileFlag2 - 1 do begin
+            FileBufBuffer2[Idx9] := FileBufBuffer2[Idx9 + 1];
+          end;
+          Slot126[FileFlag2].v := 0;
+          Slot122[FileFlag2].v := 0;
+          Slot128[FileFlag2].v := 0;
+          dec(FileFlag2);
           DrawFileTags;
         end;
       end;
-      73, 105:
-      begin
-        FileFlag15Text := SetuFlag29Text+'*.*';
-        HelpFlagValue := 1;
-        Idx12 := ShowTermUtil2(FileFlag15Value, 'Enter path+filename, wildcards allowed (*,?)', 70, AllCharsView);
-        HelpFlagValue := 0;
-        if (Idx12<>27) then
-        begin
-          if ((FileFlag15Value=0) or (FileFlag15Buffer[FileFlag15Value] in [58, 92])) then
-            FileFlag15Text := FileFlag15Text+'*.*';
-          findfirst(FileFlag15Text, 32, SearchRec(ConfBuf11View));      { Start the directory search. }
-          if (DosStatus=0) then
-          begin
-            while ((DosStatus=0) and (FileBuf2Value<92)) do
-            begin
-              inc(FileBuf2Value);
-              FileBufBuffer2[FileBuf2Value].f := FidoFlag14Text;
-              FileBuf2Buffer[FileBuf2Value].f := 0;
-              findnext(SearchRec(ConfBuf11View));
+      73, 105: begin
+        ImpoFlag7Text := FileFlag19View+'*.*';
+        UserFlag := 1;
+        Idx9 := ShowTermUtil2(ImpoFlag7Text, 'Enter path+filename, wildcards allowed (*,?)', 70, AllCharsView);
+        UserFlag := 0;
+        if Idx9<>27 then begin
+          if (ImpoFlag7=0) or (ImpoFlag7Buffer[ImpoFlag7] in [58, 92]) then begin
+            ImpoFlag7Text := ImpoFlag7Text+'*.*';
+          end;
+          findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));        { Start the directory search. }
+          if DosStatus=0 then begin
+            while (DosStatus=0) and (FileFlag2<92) do begin
+              inc(FileFlag2);
+              Slot127[FileFlag2].v := FidoFlag27Text;
+              Slot122[FileFlag2].v := 0;
+              findnext(SearchRec(ConfBuf9View));
             end;
-          end
-          else
+          end else begin
             ShowErrorMessage(FormatDialogsError(DosStatus), 1);
+          end;
           DrawFileTags;
+        end;
+      end;
+      71, 103: begin
+        UserFlag := 1;
+        Idx9 := ShowTermUtil2(FileArea5, 'Tagfile generator', 40, AllCharsView-ModemCharsView);
+        UserFlag := 0;
+        if Idx9=13 then begin
+          RunExternalProgram(FileArea5, '', 1, 0, 1);
         end;
       end;
     end;
-  until ((LastKeyIndex=27) or ((LastKeyIndex=301) or ((Arg<>0) and (LastKeyIndex=13))));
+  until (LastKey=27) or (LastKey=301) or ((Arg<>0) and (LastKey=13));
   CloseWindow;
   RunWindows3;
-  KeysFlag21Value := Val9;
+  EngFlag34 := Val22;
 end;
-begin
-  FileNum4Index := 21;
-  FileNum5Index := 1;
-  FileBuf2Value := 0;
-  fillchar(FileBuf2Value, 1289, 0);
 end.

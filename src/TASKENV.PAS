@@ -1,217 +1,193 @@
 { Multitasker detection. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit TaskEnv;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function GetTaskEnv(Arg: integer): TStr10;
-procedure RunTaskEnv(Arg: longint);
+uses TTypes;
+function GetTaskEnv(Arg: word): TStr10;
+procedure RunTaskEnv3(Arg: word; Arg2: word);
 procedure RunTaskEnv2;
 procedure TaskEnvCallDos;
 implementation
-uses Windows;
-type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Filler: array[1..2] of byte; Num7: word) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars;
 var
-  UINum14Value: byte absolute UINum14;
-  TaskFlagValue: byte absolute TaskFlag;
-  TaskFlag2Value: byte absolute TaskFlag2;
-  TaskFlag3Value: byte absolute TaskFlag3;
-  TaskFlag4Value: byte absolute TaskFlag4;
-  TaskFlag5Value: byte absolute TaskFlag5;
-  TaskBufValue: byte absolute TaskBuf;
-  InfoFlag171Value: byte absolute InfoFlag171;
-  UIFlag26Index: integer absolute UIFlag26;
-  TaskNumIndex: integer absolute TaskNum;
-  TaskFlagIndex: integer absolute TaskFlag;
-  TaskNum2Index: integer absolute TaskNum2;
-  TaskLongIndex: integer absolute TaskLong;
-  TaskLong2Index: integer absolute TaskLong2;
-  VideoSegIndex: integer absolute VideoSeg;
-  UIFlag26Word: word absolute UIFlag26;
-  TaskFlagWord: word absolute TaskFlag;
-  TaskFlagView: TByteArray20 absolute TaskFlag;
-{$F+}
+  UIFlag27Word: word absolute UIFlag27;
+  TaskFlag2Word: word absolute TaskFlag2;
+  TaskFlag2View: TByteArray20 absolute TaskFlag2;
 { Get task env. }
-function GetTaskEnv(Arg: integer): TStr10;
+function GetTaskEnv(Arg: word): TStr10;
 begin
   case Arg of
-    0:
+    0: begin
       GetTaskEnv := 'AT BIOS';
-    1:
+    end;
+    1: begin
       GetTaskEnv := 'OS/2';
-    2:
+    end;
+    2: begin
       GetTaskEnv := 'Windows';
-    3:
-      GetTaskEnv := 'DesqView';
-    4:
+    end;
+    3: begin
+      GetTaskEnv := 'DESQview';
+    end;
+    4: begin
       GetTaskEnv := 'TaskView';
-    5:
+    end;
+    5: begin
       GetTaskEnv := 'TopView';
-    6:
+    end;
+    6: begin
       GetTaskEnv := 'DoubleDos';
-    7:
+    end;
+    7: begin
       GetTaskEnv := 'Virtual';
-  else
-    GetTaskEnv[0] := chr(0);
+    end;
+    else begin
+      GetTaskEnv := '';
+    end;
   end;
 end;
 { Run task env. }
-procedure RunTaskEnv(Arg: longint);
-var Num8: word absolute Arg;
-  Temp: TDataView absolute Arg;
+procedure RunTaskEnv3(Arg: word; Arg2: word);
 begin
   asm
-    mov ax,4121
-    mov bx,word ptr [bp+8]
-    mov cx,word ptr Num8
-    int 21
-end;
+    mov ax,$1019
+    mov bx,Arg
+    mov cx,Arg2
+    int $15
+  end;
 end;
 { Run task env. }
 procedure RunTaskEnv2;
 begin
   asm
-    mov al,UINum14Value
+    mov al,TaskFlag
     cmp al,0
-    jne @1
+    jne @CompareA
     sti
-    int 28h
-    jmp @9
-@1: cmp al,1
-    jne @2
+    int $28
+    jmp @DoneH
+  @CompareA: cmp al,1
+    jne @CompareB
     sti
     xor dx,dx
     mov ax,1
     hlt
-    db 35h,0CAh
-    jmp @9
-@2: cmp al,2
-    je @3
+    xor ax,$EBCA
+    das
+  @CompareB: cmp al,2
+    je @StepC
     cmp al,7
-    jne @4
-@3: mov ax,1680h
-    int 2Fh
-    jmp @9
-@4: cmp al,3
-    je @5
+    jne @CompareD
+  @StepC: mov ax,$1680
+    int $2F
+    jmp @DoneH
+  @CompareD: cmp al,3
+    je @StepE
     cmp al,5
-    jne @6
-@5: mov ax,1000h
-    int 15h
-    jmp @9
-@6: cmp al,4
-    jne @7
-    jmp @9
-    jmp @9
-@7: cmp al,6
-    jne @9
-    mov ax,0FE01h
-    int 21h
-@9:
-end;
+    jne @CompareF
+  @StepE: mov ax,$1000
+    int $15
+    jmp @DoneH
+  @CompareF: cmp al,4
+    jne @CompareG
+    jmp @DoneH
+    jmp @DoneH
+  @CompareG: cmp al,6
+    jne @DoneH
+    mov ax,$FE01
+    int $21
+  @DoneH:
+  end;
 end;
 { Access the text display directly. }
 procedure TaskEnvCallDos;
 begin
-  if (lo(dosversion)>=20) then
-  begin
-    UINum14Value := 1;
-    UIFlag26Index := (((lo(dosversion) div 10) * 256) + hi(dosversion));
-  end
-  else
-  begin
-    TaskFlagIndex := 18048;
-    intr(47, Registers(TaskFlagView));
-    if (TaskFlagIndex=0) then
-      UINum14Value := 2
-    else
-    begin
-      TaskFlagIndex := 5642;
-      TaskNum2Index := 0;
-      intr(47, Registers(TaskFlagView));
-      if (TaskNum2Index<>0) then
-      begin
-        UINum14Value := 2;
-        UIFlag26Index := TaskNum2Index;
+  TaskFlag := 0;
+  if byte(dosversion)>=20 then begin
+    TaskFlag := 1;
+    UIFlag27Word := ((lo(dosversion) div 10) * 256) + hi(dosversion);
+  end else begin
+    TaskFlag2Word := 18048;
+    intr(47, Registers(TaskFlag2View));
+    if TaskFlag2Word=0 then begin
+      TaskFlag := 2;
+    end else begin
+      TaskFlag2Word := 5642;
+      TaskNum2 := 0;
+      intr(47, Registers(TaskFlag2View));
+      if TaskNum2<>0 then begin
+        TaskFlag := 2;
+        UIFlag27Word := TaskNum2;
         exit;
       end;
     end;
-    TaskFlag4Value := 68;
-    TaskFlag3Value := 69;
-    TaskBufValue := 83;
-    TaskFlag5Value := 81;
-    TaskFlagIndex := 11009;
-    intr(33, Registers(TaskFlagView));
-    if (TaskFlagValue<>255) then
-    begin
-      UINum14Value := 3;
-      InfoFlag171Value := 0;
-      TaskLong2Index := VideoSegIndex;
-      TaskFlag2Value := 254;
-      intr(16, Registers(TaskFlagView));
-      TaskNumIndex := TaskLong2Index;
-      if (TaskNumIndex<>0) then
-        VideoSegIndex := TaskNumIndex;
-      UIFlag26Index := TaskNum2Index;
-    end
-    else
-    begin
-      TaskFlagIndex := 4130;
-      TaskNum2Index := 0;
-      intr(21, Registers(TaskFlagView));
-      if (TaskNum2Index=1) then
-      begin
-        UINum14Value := 4;
-        InfoFlag171Value := 0;
+    TaskFlag5 := 68;
+    TaskFlag4 := 69;
+    TaskFlag7 := 83;
+    TaskFlag6 := 81;
+    TaskFlag2Word := 11009;
+    intr(33, Registers(TaskFlag2View));
+    if TaskFlag2<>255 then begin
+      TaskFlag := 3;
+      DirectVideo := 0;
+      TaskNum4 := VideoSeg;
+      TaskFlag3 := 254;
+      intr(16, Registers(TaskFlag2View));
+      TaskNum := TaskNum4;
+      if TaskNum<>0 then begin
+        VideoSeg := TaskNum;
+      end;
+      UIFlag27Word := TaskNum2;
+    end else begin
+      TaskFlag2Word := 4130;
+      TaskNum2 := 0;
+      intr(21, Registers(TaskFlag2View));
+      if TaskNum2=1 then begin
+        TaskFlag := 4;
+        DirectVideo := 0;
         exit;
-      end
-      else
-      begin
-        if (TaskNum2Index<>0) then
-        begin
-          UIFlag26Word := swap(TaskNum2Index);
-          UINum14Value := 5;
-          InfoFlag171Value := 0;
-          TaskFlag2Value := 254;
-          TaskLong2Index := VideoSegIndex;
-          TaskLongIndex := 0;
-          intr(16, Registers(TaskFlagView));
-          TaskLong2Index := VideoSegIndex;
+      end else begin
+        if TaskNum2<>0 then begin
+          UIFlag27Word := swap(TaskNum2);
+          TaskFlag := 5;
+          DirectVideo := 0;
+          TaskFlag3 := 254;
+          TaskNum4 := VideoSeg;
+          TaskNum3 := 0;
+          intr(16, Registers(TaskFlag2View));
+          TaskNum4 := VideoSeg;
           exit;
         end;
       end;
-      TaskFlagWord := 62464;
-      intr(33, Registers(TaskFlagView));
-      if (TaskFlagValue<>0) then
-      begin
-        UINum14Value := 6;
-        InfoFlag171Value := 0;
-        TaskFlag2Value := 252;
-        TaskLong2Index := 0;
-        intr(33, Registers(TaskFlagView));
-        if (TaskLong2Index<>0) then
-          VideoSegIndex := TaskLong2Index;
-      end
-      else
-      begin
+      TaskFlag2Word := 62464;
+      intr(33, Registers(TaskFlag2View));
+      if TaskFlag2<>0 then begin
+        TaskFlag := 6;
+        DirectVideo := 0;
+        TaskFlag3 := 252;
+        TaskNum4 := 0;
+        intr(33, Registers(TaskFlag2View));
+        if TaskNum4<>0 then begin
+          VideoSeg := TaskNum4;
+        end;
+      end else begin
         asm
-    mov ax,5760
-    int 47
-    cmp al,0
-    jne @339
-    mov byte ptr UINum14Value,7
-@339:
-end;
-        if (UINum14Value=7) then
+          mov ax,$1680
+          int $2F
+          cmp al,0
+          jne @DoneA
+          mov TaskFlag,7
+        @DoneA:
+        end;
+        if TaskFlag=7 then begin
           exit;
+        end;
       end;
     end;
   end;
 end;
 begin
-  UIFlag26Index := 0;
-  UINum14Value := 255;
-  TaskNumIndex := 0;
+  UIFlag27Word := 0;
+  TaskFlag := 255;
+  TaskNum := 0;
 end.

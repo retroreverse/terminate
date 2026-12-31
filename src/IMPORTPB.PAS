@@ -1,575 +1,509 @@
 { Import: Portal of Power, RemoteAccess, BinkleyTerm, Telix. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit ImportPB;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure ImportPBReadBlockPassword;
-procedure ShowImportPB;
+procedure ShowImportPB2;
 implementation
-uses SetupGen, TermUtil, StrCase, KeyInput, Windows, MenuFmt, StrUtil;
-type
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock1902=record case byte of 0: (f: integer); 1: (x: array[1..190] of byte) end;
-  TBlock1903=record case byte of 0: (f: TStr30); 1: (x: array[1..190] of byte) end;
-  TBlock26=record case byte of 0: (f: TStr20); 1: (x: array[1..26] of byte) end;
-  TBlock262=record case byte of 0: (f: TStr4); 1: (x: array[1..26] of byte) end;
-  TBlock56=record case byte of 0: (f: byte); 1: (x: array[1..56] of byte) end;
-  TBlock562=record case byte of 0: (f: longint); 1: (x: array[1..56] of byte) end;
-  TDataFile=file of byte;
-  Temp=array[1..24] of char;
-  Temp2=array[1..32] of char;
-  Temp3=array[1..9] of char;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, TermUtil, KeyInput, Windows, MenuFmt, StrUtil, StrCase;
 var
-  ImpoNumBuffer2: array[0..343] of TBlock190 absolute ImpoNum;
-  ImpoNumBuffer3: array[0..343] of TBlock1902 absolute ImpoNum;
-  ImpoFlag3Buffer: array[0..343] of TBlock1902 absolute ImpoFlag3;
-  KeysFlag12Buffer: array[0..343] of TBlock1902 absolute KeysFlag12;
-  FidoNum6Buffer: array[0..343] of TBlock1902 absolute FidoNum6;
-  UserBuf24Buffer3: array[0..343] of TBlock1903 absolute UserBuf24;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  UserBuf41Buffer: array[0..2519] of TBlock26 absolute UserBuf41;
-  UserBuf40Buffer: array[0..2519] of TBlock262 absolute UserBuf40;
-  UserBuf37Buffer: array[0..1423] of TStr45 absolute UserBuf37;
-  ConfFlag40Buffer: array[0..1169] of TBlock56 absolute ConfFlag40;
-  ConfFlag41Buffer: array[0..1169] of TBlock56 absolute ConfFlag41;
-  ConfNum4Buffer: array[0..1169] of TBlock56 absolute ConfNum4;
-  InfoFlag17Buffer: array[0..1169] of TBlock56 absolute InfoFlag17;
-  InfoFlag18Buffer: array[0..1169] of TBlock56 absolute InfoFlag18;
-  InfoBuf13Buffer: array[0..1169] of TBlock562 absolute InfoBuf13;
-  Val: byte absolute FileMode;
-  CentreColValue: byte absolute CentreCol;
-  HelpFlag2Value: byte absolute HelpFlag2;
-  HelpFlag3Value: byte absolute HelpFlag3;
-  InfoBuf13Value: byte absolute InfoBuf13;
-  ImpoBufValue: byte absolute ImpoBuf;
-  ImpoBuf2Value: byte absolute ImpoBuf2;
-  DialFlag30Value: byte absolute DialFlag30;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  DialFlag34Value: byte absolute DialFlag34;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  IrqPFlag2Value: byte absolute IrqPFlag2;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  UIFlag44Value: byte absolute UIFlag44;
-  ImpoFlag4Value: byte absolute ImpoFlag4;
-  ImpoFlag5Value: byte absolute ImpoFlag5;
-  ImpoBuf7Value: byte absolute ImpoBuf7;
-  InfoBuf213Value: byte absolute InfoBuf213;
-  ImpoFlag6Value: byte absolute ImpoFlag6;
-  ImpoFlag7Value: byte absolute ImpoFlag7;
-  ImpoBuf8Value: byte absolute ImpoBuf8;
-  MainFlag18Value: byte absolute MainFlag18;
-  DialFlag34Ch: char absolute DialFlag34;
-  ConfBuf10View: file absolute ConfBuf10;
-  LastKeyIndex: integer absolute LastKey;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  UINum17Index: integer absolute UINum17;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  HostNum2Count: longint absolute HostNum2;
-  ImpoNum2Count: longint absolute ImpoNum2;
-  HelpLong2Count: longint absolute HelpLong2;
-  InfoFlag169Flag: boolean absolute InfoFlag169;
-  InfoBuf195View: TStr16 absolute InfoBuf195;
-  InfoBuf48View: TStr20 absolute InfoBuf48;
-  InfoBuf49View: TStr20 absolute InfoBuf49;
-  InfoBuf50View: TStr20 absolute InfoBuf50;
-  InfoBuf51View: TStr20 absolute InfoBuf51;
-  UserBuf28View: TStr25 absolute UserBuf28;
-  FidoBuf6View: TStr25 absolute FidoBuf6;
-  ModeBuf15View: TStr30 absolute ModeBuf15;
-  ImpoFlag2View: TStr30 absolute ImpoFlag2;
-  ImpoBuf3View: TStr30 absolute ImpoBuf3;
-  ImpoBuf4View: TStr30 absolute ImpoBuf4;
-  ModeBuf22View: TStr30 absolute ModeBuf22;
-  InfoBuf185View: TStr30 absolute InfoBuf185;
-  InfoBuf184View: TStr40 absolute InfoBuf184;
-  UserBuf36View: TStr45 absolute UserBuf36;
-  UserBuf37View: TStr45 absolute UserBuf37;
-  ImpoBuf6View: TStr45 absolute ImpoBuf6;
-  UIBuf8View: TStr46 absolute UIBuf8;
-  SetuFlag29View: TStr46 absolute SetuFlag29;
-  ImpoFlagView: TStr50 absolute ImpoFlag;
-  ImpoFlagText: string absolute ImpoFlag;
-  ImpoFlag2Text: string absolute ImpoFlag2;
-  InfoBuf213View: TStr79 absolute InfoBuf213;
-  InfoFlag170View: TStr79 absolute InfoFlag170;
-  FidoBuf12View: TStr79 absolute FidoBuf12;
-  ImpoBuf5View: TStr8 absolute ImpoBuf5;
-  InfoBuf185Text: string absolute InfoBuf185;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  InfoBuf213Text: string absolute InfoBuf213;
-  FidoBuf12Text: string absolute FidoBuf12;
-  DialBuf39File: text absolute DialBuf39;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  UILong4Word: word absolute UILong4;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  Slot27: byte absolute FileMode;
+  Slot32: array[0..1] of record v: byte; f: array[1..3] of byte end absolute InfoFlag24;
+  Slot9: array[0..1] of record v: longint; f: array[1..52] of byte end absolute ImpoFlag;
+  Slot10: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag29;
+  Slot11: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag30;
+  Slot12: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfBuf6;
+  Slot41: array[0..1] of record v: byte; f: array[1..55] of byte end absolute InfoFlag26;
+  Slot42: array[0..1] of record v: byte; f: array[1..55] of byte end absolute InfoFlag27;
+  InfoFlag44View: TStr50 absolute InfoFlag44;
+  ImpoFlag3View: TStr30 absolute ImpoFlag3;
+  FileFlag19View: TStr46 absolute FileFlag19;
+  Slot43: array[0..1] of record v: TStr30; f: array[1..159] of byte end absolute UserBuf5;
+  InfoBuf11View: TStr40 absolute InfoBuf11;
+  InfoFlag78View: TStr40 absolute InfoFlag78;
+  Slot44: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoBuf;
+  ImpoBufBuffer: array[0..1] of TByteArray190 absolute ImpoBuf;
+  Slot45: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoFlag5;
+  Slot46: array[0..1] of record v: word; f: array[1..188] of byte end absolute KeysFlag18;
+  Slot47: array[0..1] of record v: word; f: array[1..188] of byte end absolute FidoBuf3;
+  NodeAreaBuffer: array[0..1] of TStr45 absolute NodeArea;
+  Slot48: array[0..1] of record v: TStr4; f: array[1..21] of byte end absolute UserBuf16;
+  Slot49: array[0..1] of record v: TStr20; f: array[1..5] of byte end absolute UserBuf17;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  ImpoFlag11Count: longint absolute ImpoFlag11;
+  UIFlag45Text: string absolute UIFlag45;
+  InfoArea191Value: byte absolute InfoArea191;
+  InfoFlag90View: TStr79 absolute InfoFlag90;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Start the directory search. }
 procedure ImportPBReadBlockPassword;
-var Temp4: Temp3;
-  Num7: word;
-  Idx: integer absolute Num7;
-  Num8: word;
-  Num9: word;
-  Num10: word;
-  Val2: byte absolute Num10;
-  Temp5: file;
-  Temp6: TDataFile absolute Temp5;
-  Buf2: array[1..34] of byte;
-  Temp7: Temp2 absolute Buf2;
-  Temp8: Temp;
-  Val3: byte absolute Temp8;
-  Temp9: file;
-  Temp10: TDataFile absolute Temp9;
-  Total: longint;
+var
+  Buf190: array[1..10] of byte;
+  Temp: TCharArray9 absolute Buf190;
+  Val: byte;
+  Buf191: array[0..1] of byte absolute Val;
+  Val2: byte;
+  Num6: word absolute Val2;
+  Buf192: array[1..2] of byte;
+  Num7: word absolute Buf192;
+  Buf193: array[1..2] of byte;
+  Num8: word absolute Buf193;
+  Buf194: array[1..2] of byte;
+  Val3: byte absolute Buf194;
+  Num9: word absolute Buf194;
+  Buf195: array[1..128] of byte;
+  Temp2: file absolute Buf195;
+  Temp3: FByte absolute Buf195;
+  Buf196: array[1..34] of byte;
+  Temp4: TCharArray32 absolute Buf196;
   Val4: byte;
-  Val5: byte;
+  Buf197: array[0..1] of byte absolute Val4;
+  Buf198: array[1..23] of byte;
+  Val5: byte absolute Buf198;
+  Temp5: TCharArray24 absolute Buf198;
   Val6: byte;
+  Buf199: array[0..1] of byte absolute Val6;
+  Buf200: array[1..127] of byte;
+  Temp6: file absolute Buf200;
+  Temp7: FByte absolute Buf200;
+  Buf201: array[1..4] of byte;
+  Total8: longint absolute Buf201;
   Val7: byte;
-  Temp11: boolean absolute Val7;
-  Val8: byte;
-  Temp12: boolean absolute Val8;
-  Buf3: array[1..32759] of byte absolute Temp4;
-  Buf4: array[1..32759] of byte absolute Buf2;
-  Buf5: array[1..32759] of byte absolute Temp8;
+  Val8: byte absolute Val7;
+  Val9: byte;
+  Val10: byte absolute Val9;
+  Val11: byte;
+  Val12: byte absolute Val11;
+  Val13: byte;
+  Val14: byte absolute Val13;
+  Val15: byte;
+  Val16: byte absolute Val15;
 begin
-  IrqPFlag2Value := 0;
-  FileFlag15Text := 'PORTAL.CFG';
-  findfirst(FileFlag15Text, 32, SearchRec(ConfBuf11View));              { Start the directory search. }
-  if ((DosStatus=0) and (HelpLong2Count=10240)) then
-  begin
-    ConfFlag48Value := Val;
-    Val := 192;
-    assign(ConfBuf10View, FileFlag15Text);
-    reset(ConfBuf10View, 1);
-    Val := ConfFlag48Value;
-    if (ioresult=0) then
-    begin
+  FileFlag33 := 0;
+  ImpoFlag7Text := 'PORTAL.CFG';
+  findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));                { Start the directory search. }
+  if (DosStatus=0) and (HostTotal=10240) then begin
+    PhonFlag40 := Slot27;
+    Slot27 := 192;
+    assign(ImpoArea5, ImpoFlag7Text);
+    reset(ImpoArea5, 1);
+    Slot27 := PhonFlag40;
+    if ioresult=0 then begin
       ShowErrorMessage('Importing from Portal of Power', 1);
-      {$I+}seek(ConfBuf10View, 162); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 45); {$I-}
-      UserBuf37View := GetStrCase(FileFlag15Text);
-      {$I+}seek(ConfBuf10View, 564); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 41); {$I-}
-      ImpoBuf6View := GetStrCase(FileFlag15Text)+'NODELIST.*';
-      {$I+}seek(ConfBuf10View, 646); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 80); {$I-}
-      for ConfNum7Index := 0 to 9 do
-      begin
-        ImpoNumBuffer3[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 0)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 1)] * 256));
-        ImpoFlag3Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 2)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 3)] * 256));
-        KeysFlag12Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 4)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 5)] * 256));
-        FidoNum6Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 6)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 7)] * 256));
+      {$I+}seek(ImpoArea5, 162); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 45); {$I-}
+      NodeArea := GetStrCase(ImpoFlag7Text);
+      {$I+}seek(ImpoArea5, 564); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 41); {$I-}
+      ImpoArea4 := GetStrCase(ImpoFlag7Text)+'NODELIST.*';
+      {$I+}seek(ImpoArea5, 646); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 80); {$I-}
+      for FileNum19 := 0 to 9 do begin
+        Slot44[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 0]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 1]) *
+  256);
+        Slot45[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 2]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 3]) *
+  256);
+        Slot46[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 4]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 5]) *
+  256);
+        Slot47[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 6]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 7]) *
+  256);
       end;
-      {$I+}seek(ConfBuf10View, 777); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 36); {$I-}
-      InfoBuf185View := FileFlag15Text;
-      {$I+}seek(ConfBuf10View, 798); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 41); {$I-}
-      InfoBuf184View := FileFlag15Text;
-      {$I+}seek(ConfBuf10View, 1149); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 45); {$I-}
-      UserBuf36View := GetStrCase(FileFlag15Text);
-      {$I+}seek(ConfBuf10View, 3465); {$I-}
-      {$I+}blockread(ConfBuf10View, FileFlag15Value, 3); {$I-}
-      if (FileFlag15Value<>0) then
-        InfoBuf13Value := FileFlag15Value;
-      HostNum2Count := UIFlag44Value;
-      HostNum2Count := (HostNum2Count * 256);
-      InfoBuf13Buffer[InfoBuf13Value].f := (UIFlag43Value + HostNum2Count);
-      IrqPFlag2Value := 1;
-      {$I+}close(ConfBuf10View); {$I-}
+      {$I+}seek(ImpoArea5, 777); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 36); {$I-}
+      InfoArea170 := ImpoFlag7Text;
+      {$I+}seek(ImpoArea5, 798); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 41); {$I-}
+      InfoBuf11View := ImpoFlag7Text;
+      {$I+}seek(ImpoArea5, 1149); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 45); {$I-}
+      UserArea15 := GetStrCase(ImpoFlag7Text);
+      {$I+}seek(ImpoArea5, 3465); {$I-}
+      {$I+}blockread(ImpoArea5, ImpoFlag7Text, 3); {$I-}
+      if ImpoFlag7<>0 then begin
+        ImpoFlag := ImpoFlag7;
+      end;
+      CallTotal3 := ImpoFlag8;
+      CallTotal3 := CallTotal3 * 256;
+      Slot9[ImpoFlag].v := FidoFlag24 + CallTotal3;
+      FileFlag33 := 1;
+      {$I+}close(ImpoArea5); {$I-}
     end;
   end;
-  if (getenv('FD')<>'') then
-  begin
-    FileFlag15Text := GetStrCase(getenv('FD'))+'SETUP.FD';
-    findfirst(FileFlag15Text, 32, SearchRec(ConfBuf11View));            { Start the directory search. }
-    if ((DosStatus=0) and (HelpLong2Count=14699)) then
-    begin
-      ConfFlag48Value := Val;
-      Val := 192;
-      assign(ConfBuf10View, FileFlag15Text);
-      reset(ConfBuf10View, 1);
-      Val := ConfFlag48Value;
-      if (ioresult=0) then
-      begin
+  if getenv('FD')<>'' then begin
+    ImpoFlag7Text := GetStrCase(getenv('FD'))+'SETUP.FD';
+    findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));              { Start the directory search. }
+    if (DosStatus=0) and (HostTotal=14699) then begin
+      PhonFlag40 := Slot27;
+      Slot27 := 192;
+      assign(ImpoArea5, ImpoFlag7Text);
+      reset(ImpoArea5, 1);
+      Slot27 := PhonFlag40;
+      if ioresult=0 then begin
         ShowErrorMessage('Importing from Frontdoor', 1);
-        {$I+}seek(ConfBuf10View, 476); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 3); {$I-}
-        InfoBuf13Value := UIFlag44Value;
-        case FileFlag15Value of
-          24:
-            InfoBuf13Buffer[InfoBuf13Value].f := 2400;
-          48:
-            InfoBuf13Buffer[InfoBuf13Value].f := 4800;
-          96:
-            InfoBuf13Buffer[InfoBuf13Value].f := 9600;
-          19:
-            InfoBuf13Buffer[InfoBuf13Value].f := 19200;
-          38:
-            InfoBuf13Buffer[InfoBuf13Value].f := 38400;
-        else
-          InfoBuf13Buffer[InfoBuf13Value].f := 1200;
+        {$I+}seek(ImpoArea5, 476); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 3); {$I-}
+        ImpoFlag := ImpoFlag8;
+        case ImpoFlag7 of
+          24: begin
+            Slot9[ImpoFlag].v := 2400;
+          end;
+          48: begin
+            Slot9[ImpoFlag].v := 4800;
+          end;
+          96: begin
+            Slot9[ImpoFlag].v := 9600;
+          end;
+          19: begin
+            Slot9[ImpoFlag].v := 19200;
+          end;
+          38: begin
+            Slot9[ImpoFlag].v := 38400;
+          end;
+          else begin
+            Slot9[ImpoFlag].v := 1200;
+          end;
         end;
-        {$I+}seek(ConfBuf10View, 9406); {$I-}
-        FileFlag15Value := 0;
+        {$I+}seek(ImpoArea5, 9406); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=50));
-        FidoBuf12View := GetStrCase(FileFlag15Text);
-        assign(Temp5, FidoBuf12Text+'PASSWORD.FD');
-        reset(Temp5, 18);
-        if (ioresult=0) then
-        begin
-          if TermUtilAssignFile2('PASSWORD.TXT', 1) then
-          begin
-            {$I+}writeln(DialBuf39File, #13#10'% Imported from Frontdoor '+MenuFmtReadDate+' '+MenuFmtReadTime2+#13#10);
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=50);
+        NodeArea2 := GetStrCase(ImpoFlag7Text);
+        assign(Temp2, NodeArea2+'PASSWORD.FD');
+        reset(Temp2, 18);
+        if ioresult=0 then begin
+          if TermUtilAssignFile2('PASSWORD.TXT', 1)<>0 then begin
+            {$I+}writeln(FidoStream, #13#10'% Imported from Frontdoor '+MenuFmtReadDate+' '+MenuFmtReadTime2+#13#10);
   {$I-}
-{$I+}            while (not eof(Temp5)) do{$I-}
-            begin
-              {$I+}read(Temp6, Val2); {$I-}
-              ConfNum7Index := 1;
-              while ((Buf3[(ConfNum7Index + 1)]<>0) and (ConfNum7Word<9)) do
-                inc(ConfNum7Index);
-              FileFlag16Text := Temp4;
-              if (Idx=0) then
-                FileFlag15Value := 0
-              else
-                FileFlag15Text := '.'+LongStr(Num7);
-              {$I+}writeln(DialBuf39File, PadRight(LongStr(Num10)+':'+LongStr(Num9)+'/'+LongStr(Num8)+FileFlag15Text, 20)+
-  ' '+
-  copy(FileFlag16Text, 1, ConfNum7Index)); {$I-}
+            {$I+}while (byte(eof(Temp2)))=0 do begin{$I-}
+              {$I+}read(Temp3, Val3); {$I-}
+              FileNum19 := 1;
+              while ((Buf191[FileNum19 + 1])<>0) and (FileNum19<9) do begin
+                inc(FileNum19);
+              end;
+              UIFlag45Text := Temp;
+              if Num6=0 then begin
+                ImpoFlag7 := 0;
+              end else begin
+                ImpoFlag7Text := '.'+LongStr(Num6);
+              end;
+              {$I+}writeln(FidoStream, PadRight(LongStr(Num9)+':'+LongStr(Num8)+'/'+LongStr(Num7)+
+ImpoFlag7Text, 20)+' '+copy(UIFlag45Text, 1, FileNum19)); {$I-}
             end;
-            {$I+}close(DialBuf39File); {$I-}
+            {$I+}close(FidoStream); {$I-}
           end;
-          {$I+}close(Temp5); {$I-}
+          {$I+}close(Temp2); {$I-}
         end;
-        assign(Temp9, FidoBuf12Text+'MODEM'+getenv('TASK')+'.FD');
-        reset(Temp9, 58);
-        if (ioresult=0) then
-        begin
-          ConfNum7Index := 0;
-{$I+}          while ((not eof(Temp9)) and (ConfNum7Word<5)) do{$I-}
-          begin
-            inc(ConfNum7Index);
-            {$I+}read(Temp10, Val3); {$I-}
-            ConfNum8Index := 1;
-            while ((Buf5[ConfNum8Index]<>0) and (ConfNum8Word<4)) do
-              inc(ConfNum8Index);
-            FileFlag16Text := Temp8;
-            UserBuf40Buffer[ConfNum7Index].f := copy(FileFlag16Text, 1, ConfNum8Index);
-            ConfNum8Index := 1;
-            while ((Buf4[ConfNum8Index]<>0) and (ConfNum8Word<20)) do
-              inc(ConfNum8Index);
-            FileFlag16Text := Temp7;
-            UserBuf41Buffer[ConfNum7Index].f := copy(FileFlag16Text, 1, ConfNum8Index);
+        assign(Temp6, NodeArea2+'MODEM'+getenv('TASK')+'.FD');
+        reset(Temp6, 58);
+        if ioresult=0 then begin
+          FileNum19 := 0;
+          {$I+}while ((byte(eof(Temp6)))=0) and (FileNum19<5) do begin{$I-}
+            {$I+}inc(FileNum19); {$I-}
+            {$I+}read(Temp7, Val5); {$I-}
+            SetuNum5 := 1;
+            while (Buf199[SetuNum5]<>0) and (SetuNum5<4) do begin
+              inc(SetuNum5);
+            end;
+            UIFlag45Text := Temp5;
+            Slot48[FileNum19].v := copy(UIFlag45Text, 1, SetuNum5);
+            SetuNum5 := 1;
+            while (Buf197[SetuNum5]<>0) and (SetuNum5<20) do begin
+              inc(SetuNum5);
+            end;
+            UIFlag45Text := Temp4;
+            Slot49[FileNum19].v := copy(UIFlag45Text, 1, SetuNum5);
           end;
         end;
-        {$I+}seek(ConfBuf10View, 9761); {$I-}
-        FileFlag15Value := 0;
+        {$I+}seek(ImpoArea5, 9761); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=50));
-        UserBuf36View := GetStrCase(FileFlag15Text);
-        {$I+}seek(ConfBuf10View, 9903); {$I-}
-        FileFlag15Value := 0;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=50);
+        UserArea15 := GetStrCase(ImpoFlag7Text);
+        {$I+}seek(ImpoArea5, 9903); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=50));
-        ImpoBuf6View := copy(GetStrCase(FileFlag15Text)+'NODELIST.*', 1, 50);
-        {$I+}seek(ConfBuf10View, 9976); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 80); {$I-}
-        for ConfNum7Index := 0 to 9 do
-        begin
-          ImpoNumBuffer3[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 0)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 1)] * 256));
-          ImpoFlag3Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 2)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 3)] * 256));
-          KeysFlag12Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 4)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 5)] * 256));
-          FidoNum6Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 6)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 7)] * 256));
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=50);
+        ImpoArea4 := copy(GetStrCase(ImpoFlag7Text)+'NODELIST.*', 1, 50);
+        {$I+}seek(ImpoArea5, 9976); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 80); {$I-}
+        for FileNum19 := 0 to 9 do begin
+          Slot44[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 0]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 1]) *
+  256);
+          Slot45[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 2]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 3]) *
+  256);
+          Slot46[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 4]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 5]) *
+  256);
+          Slot47[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 6]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 7]) *
+  256);
         end;
-        {$I+}seek(ConfBuf10View, 10069); {$I-}
-        FileFlag15Value := 0;
+        {$I+}seek(ImpoArea5, 10069); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=30));
-        InfoBuf185View := FileFlag15Text;
-        {$I+}seek(ConfBuf10View, 11337); {$I-}
-        FileFlag15Value := 0;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=30);
+        InfoArea170 := ImpoFlag7Text;
+        {$I+}seek(ImpoArea5, 11337); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=40));
-        InfoBuf184View := FileFlag15Text;
-        {$I+}seek(ConfBuf10View, 11377); {$I-}
-        FileFlag15Value := 0;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=40);
+        InfoBuf11View := ImpoFlag7Text;
+        {$I+}seek(ImpoArea5, 11377); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=20));
-        UserBuf28View := FileFlag15Text;
-        {$I+}seek(ConfBuf10View, 12332); {$I-}
-        FileFlag15Value := 0;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=20);
+        InfoFlag78View := copy(ImpoFlag7Text, 1, 41);
+        {$I+}seek(ImpoArea5, 12332); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=50));
-        UIBuf8View := GetStrCase(FileFlag15Text);
-        {$I+}seek(ConfBuf10View, 12392); {$I-}
-        FileFlag15Value := 0;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=50);
+        ModeArea13 := GetStrCase(ImpoFlag7Text);
+        {$I+}seek(ImpoArea5, 12392); {$I-}
+        ImpoFlag7 := 0;
         repeat
-          {$I+}blockread(ConfBuf10View, DialFlag34Value, 1); {$I-}
-          if (DialFlag34Value<>0) then
-            FileFlag15Text := FileFlag15Text+DialFlag34Ch;
-        until ((DialFlag34Value=0) or (FileFlag15Value=50));
-        SetuFlag29View := GetStrCase(FileFlag15Text);
-        {$I+}close(ConfBuf10View); {$I-}
-        IrqPFlag2Value := 1;
+          {$I+}blockread(ImpoArea5, ImpoFlag6, 1); {$I-}
+          if ImpoFlag6<>0 then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+          end;
+        until (ImpoFlag6=0) or (ImpoFlag7=50);
+        FileFlag19View := GetStrCase(ImpoFlag7Text);
+        {$I+}close(ImpoArea5); {$I-}
+        FileFlag33 := 1;
       end;
     end;
   end;
-  if (getenv('RA')<>'') then
-  begin
-    FileFlag15Text := GetStrCase(getenv('RA'))+'CONFIG.RA';
-    findfirst(FileFlag15Text, 32, SearchRec(ConfBuf11View));            { Start the directory search. }
-    if (DosStatus=0) then
-    begin
-      assign(ConfBuf10View, FileFlag15Text);
-      ConfFlag48Value := Val;
-      Val := 64;
-      reset(ConfBuf10View, 1);
-      Val := ConfFlag48Value;
-      if (ioresult=0) then
-      begin
-        if (HelpLong2Count=3186) then
-        begin
+  if getenv('RA')<>'' then begin
+    ImpoFlag7Text := GetStrCase(getenv('RA'))+'CONFIG.RA';
+    findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));              { Start the directory search. }
+    if DosStatus=0 then begin
+      assign(ImpoArea5, ImpoFlag7Text);
+      PhonFlag40 := Slot27;
+      Slot27 := 64;
+      reset(ImpoArea5, 1);
+      Slot27 := PhonFlag40;
+      if ioresult=0 then begin
+        if HostTotal=3186 then begin
           ShowErrorMessage('Importing from RemoteAccess 1.11', 1);
-          {$I+}seek(ConfBuf10View, 2); {$I-}
-          {$I+}blockread(ConfBuf10View, FileFlag15Value, 3); {$I-}
-          if (FileFlag15Value<>0) then
-            InfoBuf13Value := FileFlag15Value;
-          HostNum2Count := UIFlag44Value;
-          HostNum2Count := (HostNum2Count * 256);
-          InfoBuf13Buffer[InfoBuf13Value].f := (UIFlag43Value + HostNum2Count);
+          {$I+}seek(ImpoArea5, 2); {$I-}
+          {$I+}blockread(ImpoArea5, ImpoFlag7Text, 3); {$I-}
+          if ImpoFlag7<>0 then begin
+            ImpoFlag := ImpoFlag7;
+          end;
+          CallTotal3 := ImpoFlag8;
+          CallTotal3 := CallTotal3 * 256;
+          Slot9[ImpoFlag].v := FidoFlag24 + CallTotal3;
         end;
-        {$I+}seek(ConfBuf10View, 934); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 41); {$I-}
-        ImpoBuf6View := GetStrCase(FileFlag15Text)+'NODELIST.*';
-        {$I+}seek(ConfBuf10View, 1178); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 80); {$I-}
-        for ConfNum7Index := 0 to 9 do
-        begin
-          ImpoNumBuffer3[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 0)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 1)] * 256));
-          ImpoFlag3Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 2)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 3)] * 256));
-          KeysFlag12Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 4)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 5)] * 256));
-          FidoNum6Buffer[(ConfNum7Index + 1)].f := (FileFlag15Buffer[((ConfNum7Index * 8) + 6)] + (FileFlag15Buffer[((
-  ConfNum7Index * 8) + 7)] * 256));
+        {$I+}seek(ImpoArea5, 934); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 41); {$I-}
+        ImpoArea4 := GetStrCase(ImpoFlag7Text)+'NODELIST.*';
+        {$I+}seek(ImpoArea5, 1178); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 80); {$I-}
+        for FileNum19 := 0 to 9 do begin
+          Slot44[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 0]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 1]) *
+  256);
+          Slot45[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 2]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 3]) *
+  256);
+          Slot46[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 4]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 5]) *
+  256);
+          Slot47[FileNum19 + 1].v := (ImpoFlag7Buffer[(FileNum19 * 8) + 6]) + ((ImpoFlag7Buffer[(FileNum19 * 8) + 7]) *
+  256);
         end;
-        {$I+}seek(ConfBuf10View, 1374); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 36); {$I-}
-        InfoBuf185View := FileFlag15Text;
-        IrqPFlag2Value := 1;
-        {$I+}seek(ConfBuf10View, 2503); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 41); {$I-}
-        InfoBuf184View := FileFlag15Text;
-        {$I+}close(ConfBuf10View); {$I-}
+        {$I+}seek(ImpoArea5, 1374); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 36); {$I-}
+        InfoArea170 := ImpoFlag7Text;
+        FileFlag33 := 1;
+        {$I+}seek(ImpoArea5, 2503); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 41); {$I-}
+        InfoBuf11View := ImpoFlag7Text;
+        {$I+}close(ImpoArea5); {$I-}
       end;
-      if (HelpLong2Count=6331) then
-      begin
+      if HostTotal=6331 then begin
         ShowErrorMessage('Importing from RemoteAccess 2.0x', 1);
-        assign(ConfBuf10View, GetStrCase(getenv('RA'))+'MODEM.RA');
-        ConfFlag48Value := Val;
-        Val := 64;
-        reset(ConfBuf10View, 1);
-        Val := ConfFlag48Value;
-        if (ioresult=0) then
-        begin
-          {$I+}blockread(ConfBuf10View, FileFlag15Value, 12); {$I-}
-          InfoBuf13Value := FileFlag15Value;
-          InfoBuf13Buffer[InfoBuf13Value].f := (ImpoFlag5Value + (ImpoNum2Count * 256));
-          {$I+}close(ConfBuf10View); {$I-}
+        assign(ImpoArea5, GetStrCase(getenv('RA'))+'MODEM.RA');
+        PhonFlag40 := Slot27;
+        Slot27 := 64;
+        reset(ImpoArea5, 1);
+        Slot27 := PhonFlag40;
+        if ioresult=0 then begin
+          {$I+}blockread(ImpoArea5, ImpoFlag7Text, 12); {$I-}
+          ImpoFlag := ImpoFlag7;
+          Slot9[ImpoFlag].v := ImpoFlag10 + (ImpoFlag11Count * 256);
+          {$I+}close(ImpoArea5); {$I-}
         end;
       end;
     end;
   end;
-  if (getenv('SBBS')<>'') then
-  begin
-    FileFlag15Text := GetStrCase(getenv('SBBS'))+'CONFIG.BBS';
-    findfirst(FileFlag15Text, 32, SearchRec(ConfBuf11View));            { Start the directory search. }
-    if ((DosStatus=0) and (HelpLong2Count=9711)) then
-    begin
-      assign(ConfBuf10View, FileFlag15Text);
-      ConfFlag48Value := Val;
-      Val := 64;
-      reset(ConfBuf10View, 1);
-      Val := ConfFlag48Value;
-      if (ioresult=0) then
-      begin
+  if getenv('SBBS')<>'' then begin
+    ImpoFlag7Text := GetStrCase(getenv('SBBS'))+'CONFIG.BBS';
+    findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));              { Start the directory search. }
+    if (DosStatus=0) and (HostTotal=9711) then begin
+      assign(ImpoArea5, ImpoFlag7Text);
+      PhonFlag40 := Slot27;
+      Slot27 := 64;
+      reset(ImpoArea5, 1);
+      Slot27 := PhonFlag40;
+      if ioresult=0 then begin
         ShowErrorMessage('Importing from SuperBBS', 1);
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 4); {$I-}
-        if (FileFlag15Value<>0) then
-          InfoBuf13Value := FileFlag15Value;
-        HostNum2Count := ImpoFlag4Value;
-        HostNum2Count := (HostNum2Count * 256);
-        InfoBuf13Buffer[InfoBuf13Value].f := (UIFlag44Value + HostNum2Count);
-        {$I+}seek(ConfBuf10View, 766); {$I-}
-        {$I+}blockread(ConfBuf10View, FileFlag15Value, 36); {$I-}
-        InfoBuf185View := FileFlag15Text;
-        IrqPFlag2Value := 1;
-        {$I+}close(ConfBuf10View); {$I-}
-        assign(ConfBuf10View, GetStrCase(getenv('SBBS'))+'SCONFIG.BBS');
-        ConfFlag48Value := Val;
-        Val := 64;
-        reset(ConfBuf10View, 1);
-        Val := ConfFlag48Value;
-        if (ioresult=0) then
-        begin
-          seek(ConfBuf10View, 2250);
-          blockread(ConfBuf10View, FileFlag15Value, 41);                { Read the next block. }
-          InfoBuf184View := FileFlag15Text;
-          seek(ConfBuf10View, 2547);
-          blockread(ConfBuf10View, FileFlag15Value, 41);
-          ImpoBuf6View := GetStrCase(FileFlag15Text)+'NODELIST.*';
-          close(ConfBuf10View);
-          UINum17Index := ioresult;
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 4); {$I-}
+        if ImpoFlag7<>0 then begin
+          ImpoFlag := ImpoFlag7;
+        end;
+        CallTotal3 := ImpoFlag9;
+        CallTotal3 := CallTotal3 * 256;
+        Slot9[ImpoFlag].v := ImpoFlag8 + CallTotal3;
+        {$I+}seek(ImpoArea5, 766); {$I-}
+        {$I+}blockread(ImpoArea5, ImpoFlag7Text, 36); {$I-}
+        InfoArea170 := ImpoFlag7Text;
+        FileFlag33 := 1;
+        {$I+}close(ImpoArea5); {$I-}
+        assign(ImpoArea5, GetStrCase(getenv('SBBS'))+'SCONFIG.BBS');
+        PhonFlag40 := Slot27;
+        Slot27 := 64;
+        reset(ImpoArea5, 1);
+        Slot27 := PhonFlag40;
+        if ioresult=0 then begin
+          seek(ImpoArea5, 2250);
+          blockread(ImpoArea5, ImpoFlag7Text, 41);                      { Read the next block. }
+          InfoBuf11View := ImpoFlag7Text;
+          seek(ImpoArea5, 2547);
+          blockread(ImpoArea5, ImpoFlag7Text, 41);
+          ImpoArea4 := GetStrCase(ImpoFlag7Text)+'NODELIST.*';
+          close(ImpoArea5);
+          FidoNum3 := ioresult;
         end;
       end;
     end;
   end;
-  InfoFlag169Value := 0;
-  findfirst('BINKLEY.CFG', 32, SearchRec(ConfBuf11View));
-  if (DosStatus=0) then
-  begin
-    InfoFlag169Value := 1;
-    assign(DialBuf39File, 'BINKLEY.CFG');
-  end
-  else
-  begin
-    if (getenv('BINKLEY')<>'') then
-    begin
-      findfirst(GetStrCase(getenv('BINKLEY'))+'BINKLEY.CFG', 32, SearchRec(ConfBuf11View));
-      if (DosStatus=0) then
-      begin
-        InfoFlag169Value := 1;
-        assign(DialBuf39File, GetStrCase(getenv('BINKLEY'))+'BINKLEY.CFG');
-      end;
-    end
-    else
-    begin
-      if (getenv('BT')<>'') then
-      begin
-        findfirst(GetStrCase(getenv('BT'))+'BINKLEY.CFG', 32, SearchRec(ConfBuf11View));
-        if (DosStatus=0) then
-        begin
-          InfoFlag169Value := 1;
-          assign(DialBuf39File, GetStrCase(getenv('BT'))+'BINKLEY.CFG');
+  FidoFlag23 := 0;
+  findfirst('T-IMPORT.CFG', 32, SearchRec(ConfBuf9View));
+  if DosStatus=0 then begin
+    FidoFlag23 := 1;
+    assign(FidoStream, 'T-IMPORT.CFG');
+    if FidoFlag23<>0 then begin
+      ShowErrorMessage('Terminate auto configuration', 1);
+    end;
+  end else begin
+    findfirst('BINKLEY.CFG', 32, SearchRec(ConfBuf9View));
+    if DosStatus=0 then begin
+      FidoFlag23 := 1;
+      assign(FidoStream, 'BINKLEY.CFG');
+    end else begin
+      if getenv('BINKLEY')<>'' then begin
+        findfirst(GetStrCase(getenv('BINKLEY'))+'BINKLEY.CFG', 32, SearchRec(ConfBuf9View));
+        if DosStatus=0 then begin
+          FidoFlag23 := 1;
+          assign(FidoStream, GetStrCase(getenv('BINKLEY'))+'BINKLEY.CFG');
+        end;
+      end else begin
+        if getenv('BT')<>'' then begin
+          findfirst(GetStrCase(getenv('BT'))+'BINKLEY.CFG', 32, SearchRec(ConfBuf9View));
+          if DosStatus=0 then begin
+            FidoFlag23 := 1;
+            assign(FidoStream, GetStrCase(getenv('BT'))+'BINKLEY.CFG');
+          end;
         end;
       end;
     end;
-  end;
-  if (InfoFlag169Value<>0) then
-  begin
-    reset(DialBuf39File);
-    if (ioresult=0) then
-    begin
+    if FidoFlag23<>0 then begin
       ShowErrorMessage('Importing from BinkleyTerm', 1);
-      ConfNum8Index := 0;
-{$I+}      while (not eof(DialBuf39File)) do{$I-}
-      begin
-        {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-        if ((FileFlag15Value<>0) and (UIFlag43Value<>59)) then
-        begin
-          FileFlag16Text := UpperText(FileFlag15Text);
-          if (WordAt(FileFlag16Text, 1)='PORT') then
-            InfoBuf13Value := StrUtilParseNumber(WordAt(FileFlag16Text, 2))
-          else
-          begin
-            if (WordAt(FileFlag16Text, 1)='BAUD') then
-              InfoBuf13Buffer[InfoBuf13Value].f := StrUtilParseNumber(WordAt(FileFlag16Text, 2))
-            else
-            begin
-              if (WordAt(FileFlag16Text, 1)='SYSTEM') then
-                InfoBuf184View := copy(StrUtilCopyText6(FileFlag15Text, 7), 1, 41)
-              else
-              begin
-                if (WordAt(FileFlag16Text, 1)='SYSOP') then
-                begin
-                  InfoBuf185View := copy(StrUtilCopyText6(FileFlag15Text, 7), 1, 31);
-                  IrqPFlag2Value := 1;
-                end
-                else
-                begin
-                  if (WordAt(FileFlag16Text, 1)='NETFILE') then
-                    UserBuf36View := copy(WordAt(FileFlag16Text, 2), 1, 45)
-                  else
-                  begin
-                    if (WordAt(FileFlag16Text, 1)='HOLD') then
-                      UserBuf37View := copy(GetStrCase(WordAt(FileFlag16Text, 2)), 1, 45)
-                    else
-                    begin
-                      if (WordAt(FileFlag16Text, 1)='NODELIST') then
-                        ImpoBuf6View := copy(GetStrCase(WordAt(FileFlag16Text, 2))+'NODELIST.*', 1, 45)
-                      else
-                      begin
-                        if (WordAt(FileFlag16Text, 1)='BOSSPHONE') then
-                          FidoBuf6View := copy(WordAt(FileFlag16Text, 2), 1, 25)
-                        else
-                        begin
-                          if (WordAt(FileFlag16Text, 1)='BOSSPWD') then
-                            ImpoBuf5View := copy(WordAt(FileFlag16Text, 2), 1, 8)
-                          else
-                          begin
-                            if (WordAt(FileFlag16Text, 1)='BOSS') then
-                              InfoBuf195View := copy(WordAt(FileFlag16Text, 2), 1, 16)
-                            else
-                            begin
-                              if (WordAt(FileFlag16Text, 1)='INIT') then
-                              begin
-                                ImpoFlagView := copy(WordAt(FileFlag16Text, 2), 1, 50);
-                                if (ImpoBufValue=124) then
-                                  delete(ImpoFlagText, 1, 1);
-                              end
-                              else
-                              begin
-                                if (WordAt(FileFlag16Text, 1)='PREFIX') then
-                                begin
-                                  ImpoFlag2View := copy(WordAt(FileFlag16Text, 2), 1, 30);
-                                  if (ImpoBuf2Value=124) then
-                                    delete(ImpoFlag2Text, 1, 1);
-                                end
-                                else
-                                begin
-                                  if ((WordAt(FileFlag16Text, 1)='ADDRESS') and (ConfNum8Word<10)) then
-                                  begin
-                                    inc(ConfNum8Index);
-                                    TermUtilClearBuffer2(WordAt(FileFlag16Text, 2), ImpoNumBuffer2[ConfNum8Index].f);
+    end;
+  end;
+  if FidoFlag23<>0 then begin
+    reset(FidoStream);
+    if ioresult=0 then begin
+      SetuNum5 := 0;
+      {$I+}while (byte(eof(FidoStream)))=0 do begin{$I-}
+        {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+        if (ImpoFlag7<>0) and (FidoFlag24<>59) then begin
+          UIFlag45Text := UpperText(ImpoFlag7Text);
+          if WordAt(UIFlag45Text, 1)='PORT' then begin
+            ImpoFlag := word(LeadingNumber(WordAt(UIFlag45Text, 2)));
+          end else begin
+            if WordAt(UIFlag45Text, 1)='BAUD' then begin
+              Slot9[ImpoFlag].v := LeadingNumber(WordAt(UIFlag45Text, 2));
+            end else begin
+              if WordAt(UIFlag45Text, 1)='IRQ' then begin
+                Slot32[ImpoFlag].v := word(LeadingNumber(WordAt(UIFlag45Text, 2)));
+              end else begin
+                if WordAt(UIFlag45Text, 1)='SYSTEM' then begin
+                  InfoBuf11View := copy(StrUtilCopyText6(ImpoFlag7Text, 7), 1, 41);
+                end else begin
+                  if WordAt(UIFlag45Text, 1)='SYSOP' then begin
+                    InfoArea170 := copy(StrUtilCopyText6(ImpoFlag7Text, 7), 1, 31);
+                    FileFlag33 := 1;
+                  end else begin
+                    if WordAt(UIFlag45Text, 1)='NETFILE' then begin
+                      UserArea15 := copy(WordAt(UIFlag45Text, 2), 1, 45);
+                    end else begin
+                      if WordAt(UIFlag45Text, 1)='HOLD' then begin
+                        NodeArea := copy(GetStrCase(WordAt(UIFlag45Text, 2)), 1, 45);
+                      end else begin
+                        if WordAt(UIFlag45Text, 1)='NODELIST' then begin
+                          ImpoArea4 := copy(GetStrCase(WordAt(UIFlag45Text, 2))+'NODELIST.*', 1, 45);
+                        end else begin
+                          if WordAt(UIFlag45Text, 1)='BOSSPHONE' then begin
+                            InfoArea182 := copy(WordAt(UIFlag45Text, 2), 1, 25);
+                          end else begin
+                            if WordAt(UIFlag45Text, 1)='BOSSPWD' then begin
+                              ImpoArea3 := copy(WordAt(UIFlag45Text, 2), 1, 8);
+                            end else begin
+                              if WordAt(UIFlag45Text, 1)='BOSS' then begin
+                                InfoArea181 := copy(WordAt(UIFlag45Text, 2), 1, 16);
+                              end else begin
+                                if WordAt(UIFlag45Text, 1)='INIT' then begin
+                                  InfoFlag44View := copy(WordAt(UIFlag45Text, 2), 1, 50);
+                                  if ImpoFlag2=124 then begin
+                                    delete(InfoFlag44View, 1, 1);
+                                  end;
+                                end else begin
+                                  if WordAt(UIFlag45Text, 1)='PREFIX' then begin
+                                    ImpoFlag3View := copy(WordAt(UIFlag45Text, 2), 1, 30);
+                                    if ImpoFlag4=124 then begin
+                                      delete(ImpoFlag3View, 1, 1);
+                                    end;
+                                  end else begin
+                                    if (WordAt(UIFlag45Text, 1)='ADDRESS') and (SetuNum5<10) then begin
+                                      inc(SetuNum5);
+                                      TermUtilClearBuffer2(WordAt(UIFlag45Text, 2), ImpoBufBuffer[SetuNum5]);
+                                    end else begin
+                                      if WordAt(UIFlag45Text, 1)='EDITOR' then begin
+                                        InfoArea54 := copy(StrUtilCopyText6(ImpoFlag7Text, 7), 1, 47);
+                                      end else begin
+                                        if WordAt(UIFlag45Text, 1)='LISTER' then begin
+                                          InfoArea55 := copy(StrUtilCopyText6(ImpoFlag7Text, 7), 1, 47);
+                                        end;
+                                      end;
+                                    end;
                                   end;
                                 end;
                               end;
@@ -585,187 +519,144 @@ begin
           end;
         end;
       end;
-      close(DialBuf39File);
+      close(FidoStream);
     end;
   end;
-  InfoFlag169Value := 0;
-  findfirst('GOLDED.CFG', 32, SearchRec(ConfBuf11View));                { Start the directory search. }
-  if (DosStatus=0) then
-  begin
-    InfoFlag169Value := 1;
-    assign(DialBuf39File, 'GOLDED.CFG');
-  end
-  else
-  begin
-    if (getenv('GOLDED')<>'') then
-    begin
-      findfirst(GetStrCase(getenv('GOLDED'))+'GOLDED.CFG', 32, SearchRec(ConfBuf11View));
-      if (DosStatus=0) then
-      begin
-        InfoFlag169Value := 1;
-        assign(DialBuf39File, GetStrCase(getenv('GOLDED'))+'GOLDED.CFG');
+  FidoFlag23 := 0;
+  findfirst('GOLDED.CFG', 32, SearchRec(ConfBuf9View));                 { Start the directory search. }
+  if DosStatus=0 then begin
+    FidoFlag23 := 1;
+    assign(FidoStream, 'GOLDED.CFG');
+  end else begin
+    if getenv('GOLDED')<>'' then begin
+      findfirst(GetStrCase(getenv('GOLDED'))+'GOLDED.CFG', 32, SearchRec(ConfBuf9View));
+      if DosStatus=0 then begin
+        FidoFlag23 := 1;
+        assign(FidoStream, GetStrCase(getenv('GOLDED'))+'GOLDED.CFG');
       end;
     end;
   end;
-  if (InfoFlag169Value<>0) then
-  begin
-    reset(DialBuf39File);
-    if (ioresult=0) then
-    begin
+  if FidoFlag23<>0 then begin
+    reset(FidoStream);
+    if ioresult=0 then begin
       ShowErrorMessage('Importing from Golded', 1);
-      ConfNum7Index := 1;
-      ConfNum8Index := 0;
-      UILong4Index := 0;
-      InfoBuf213Value := 0;
-{$I+}      while (not eof(DialBuf39File)) do{$I-}
-      begin
-        {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-        if ((FileFlag15Value<>0) and (UIFlag43Value<>59)) then
-        begin
-          FileFlag16Text := UpperText(FileFlag15Text);
-          if ((WordAt(FileFlag16Text, 1)='USERNAME') and (UILong4Word<10)) then
-          begin
-            inc(UILong4Index);
-            UserBuf24Buffer3[UILong4Index].f := copy(StrUtilCopyText6(FileFlag15Text, 9), 1, 31);
-            IrqPFlag2Value := 1;
-          end
-          else
-          begin
-            if (((WordAt(FileFlag16Text, 1)='ADDRESS') or (WordAt(FileFlag16Text, 1)='AKA')) and (ConfNum8Word<10)) then
-            begin
-              inc(ConfNum8Index);
-              TermUtilClearBuffer2(WordAt(FileFlag16Text, 2), ImpoNumBuffer2[ConfNum8Index].f);
-            end
-            else
-            begin
-              if (WordAt(FileFlag16Text, 1)='NODEPATH') then
-                InfoBuf213View := GetStrCase(WordAt(FileFlag16Text, 2))
-              else
-              begin
-                if ((WordAt(FileFlag16Text, 1)='NODELIST') and (ConfNum7Word<3)) then
-                begin
-                  inc(ConfNum7Index);
-                  InfoFlag170View := ZeroPad(StrUtilParseNumber(StrCaseCopyText2(WordAt(FileFlag16Text, 2))), 3);
-                  if ((ImpoFlag6Value in [48..57]) and ((ImpoFlag7Value in [48..57]) and (ImpoBuf8Value in [48..57])))
-  then
-                    UserBuf37Buffer[ConfNum7Index] := copy(InfoBuf213Text+StrCaseCopyText4(WordAt(FileFlag16Text, 2))+
-  '.*', 1, 45)
-                  else
-                    UserBuf37Buffer[ConfNum7Index] := copy(InfoBuf213Text+WordAt(FileFlag16Text, 2), 1, 45);
+      FileNum19 := 1;
+      SetuNum5 := 0;
+      PhonNum3 := 0;
+      InfoArea191Value := 0;
+      {$I+}while (byte(eof(FidoStream)))=0 do begin{$I-}
+        {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+        if (ImpoFlag7<>0) and (FidoFlag24<>59) then begin
+          UIFlag45Text := UpperText(ImpoFlag7Text);
+          if (WordAt(UIFlag45Text, 1)='USERNAME') and (PhonNum3<10) then begin
+            inc(PhonNum3);
+            Slot43[PhonNum3].v := copy(StrUtilCopyText6(ImpoFlag7Text, 9), 1, 31);
+            FileFlag33 := 1;
+          end else begin
+            if ((WordAt(UIFlag45Text, 1)='ADDRESS') or (WordAt(UIFlag45Text, 1)='AKA')) and (SetuNum5<10) then begin
+              inc(SetuNum5);
+              TermUtilClearBuffer2(WordAt(UIFlag45Text, 2), ImpoBufBuffer[SetuNum5]);
+            end else begin
+              if WordAt(UIFlag45Text, 1)='NODEPATH' then begin
+                InfoArea191 := GetStrCase(WordAt(UIFlag45Text, 2));
+              end else begin
+                if (WordAt(UIFlag45Text, 1)='NODELIST') and (FileNum19<3) then begin
+                  inc(FileNum19);
+                  InfoFlag90View := ZeroPad(LeadingNumber(StrCaseCopyText2(WordAt(UIFlag45Text, 2))), 3);
+                  if (ImpoFlag13 in [48..57]) and (ImpoFlag14 in [48..57]) and (ImpoFlag15 in [48..57]) then begin
+                    NodeAreaBuffer[FileNum19] := copy(InfoArea191+StrCaseCopyText4(WordAt(UIFlag45Text, 2))+'.*', 1, 45);
+                  end else begin
+                    NodeAreaBuffer[FileNum19] := copy(InfoArea191+WordAt(UIFlag45Text, 2), 1, 45);
+                  end;
                 end;
               end;
             end;
           end;
         end;
       end;
-      close(DialBuf39File);
+      close(FidoStream);
     end;
   end;
-  assign(DialBuf39File, 'TELIX.CNF');
-  reset(DialBuf39File);
-  if (ioresult=0) then
-  begin
-    Total := 0;
-    Val4 := 0;
-    Val5 := 0;
-    Val6 := 32;
-    Val7 := 0;
-    Val8 := 1;
+  assign(FidoStream, 'TELIX.CNF');
+  reset(FidoStream);
+  if ioresult=0 then begin
+    Total8 := 0;
+    Val8 := 0;
+    Val10 := 0;
+    Val12 := 32;
+    Val14 := 0;
+    Val16 := 1;
     ShowErrorMessage('Importing from Telix', 1);
-    ConfNum7Index := 1;
-    ConfNum8Index := 0;
-    UILong4Index := 0;
-    InfoBuf213Value := 0;
-{$I+}    while (not eof(DialBuf39File)) do{$I-}
-    begin
-      {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-      if ((FileFlag15Value<>0) and (UIFlag43Value<>59)) then
-      begin
-        FileFlag16Text := UpperText(copy(FileFlag15Text, 1, (pos('=', FileFlag15Text) - 1)));
-        if (FileFlag16Text='MINIT') then
-          ImpoFlagView := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-        else
-        begin
-          if (FileFlag16Text='MHANG') then
-            ModeBuf22View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-          else
-          begin
-            if (FileFlag16Text='DPREF') then
-              ImpoFlag2View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-            else
-            begin
-              if (FileFlag16Text='DPREF2') then
-                ImpoBuf3View := copy(FileFlag15Text, 9, (FileFlag15Value - 9))
-              else
-              begin
-                if (FileFlag16Text='DPREF3') then
-                  ImpoBuf4View := copy(FileFlag15Text, 9, (FileFlag15Value - 9))
-                else
-                begin
-                  if (FileFlag16Text='CONNECT') then
-                    ModeBuf15View := copy(FileFlag15Text, 10, (FileFlag15Value - 10))
-                  else
-                  begin
-                    if (FileFlag16Text='BUSY1') then
-                      InfoBuf48View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-                    else
-                    begin
-                      if (FileFlag16Text='BUSY2') then
-                        InfoBuf49View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-                      else
-                      begin
-                        if (FileFlag16Text='BUSY3') then
-                          InfoBuf50View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-                        else
-                        begin
-                          if (FileFlag16Text='BUSY4') then
-                            InfoBuf51View := copy(FileFlag15Text, 8, (FileFlag15Value - 8))
-                          else
-                          begin
-                            if (FileFlag16Text='PORT') then
-                            begin
-                              InfoBuf13Value := StrUtilParseNumber(copy(FileFlag15Text, 6, 1));
-                              if (InfoBuf13Value=0) then
-                                InfoBuf13Value := 1;
-                            end
-                            else
-                            begin
-                              if (FileFlag16Text='BAUD') then
-                                Total := (StrUtilParseNumber(copy(FileFlag15Text, 6, 6)) * 10)
-                              else
-                              begin
-                                if (FileFlag16Text='DATA') then
-                                  Val4 := StrUtilParseNumber(copy(FileFlag15Text, 6, 1))
-                                else
-                                begin
-                                  if (FileFlag16Text='STOP') then
-                                    Val5 := StrUtilParseNumber(copy(FileFlag15Text, 6, 1))
-                                  else
-                                  begin
-                                    if (FileFlag16Text='PARITY') then
-                                      Val6 := ImpoBuf7Value
-                                    else
-                                    begin
-                                      if (FileFlag16Text='XONXOFF') then
-                                      begin
-                                        FileFlag16Text := UpperText(copy(FileFlag15Text, 9, 3));
-                                        Temp11 := (FileFlag16Text='ON');
-                                      end
-                                      else
-                                      begin
-                                        if (FileFlag16Text='CTSRTS') then
-                                        begin
-                                          FileFlag16Text := UpperText(copy(FileFlag15Text, 8, 3));
-                                          Temp12 := (FileFlag16Text='ON');
-                                        end
-                                        else
-                                        begin
-                                          if (FileFlag16Text='DTRHANG') then
-                                          begin
-                                            FileFlag16Text := UpperText(copy(FileFlag15Text, 9, 3));
-                                            InfoFlag169Flag := (FileFlag16Text='ON');
-                                            if (InfoFlag169Value=0) then
-                                              DialFlag30Value := 0;
+    FileNum19 := 1;
+    SetuNum5 := 0;
+    PhonNum3 := 0;
+    InfoArea191Value := 0;
+    {$I+}while (byte(eof(FidoStream)))=0 do begin{$I-}
+      {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+      if (ImpoFlag7<>0) and (FidoFlag24<>59) then begin
+        UIFlag45Text := UpperText(copy(ImpoFlag7Text, 1, pos('=', ImpoFlag7Text) - 1));
+        if UIFlag45Text='MINIT' then begin
+          InfoFlag44View := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+        end else begin
+          if UIFlag45Text='MHANG' then begin
+            ModeArea8 := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+          end else begin
+            if UIFlag45Text='DPREF' then begin
+              ImpoFlag3View := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+            end else begin
+              if UIFlag45Text='DPREF2' then begin
+                ImpoArea := copy(ImpoFlag7Text, 9, ImpoFlag7 - 9);
+              end else begin
+                if UIFlag45Text='DPREF3' then begin
+                  ImpoArea2 := copy(ImpoFlag7Text, 9, ImpoFlag7 - 9);
+                end else begin
+                  if UIFlag45Text='CONNECT' then begin
+                    DialArea29 := copy(ImpoFlag7Text, 10, ImpoFlag7 - 10);
+                  end else begin
+                    if UIFlag45Text='BUSY1' then begin
+                      ModeArea4 := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+                    end else begin
+                      if UIFlag45Text='BUSY2' then begin
+                        ModeArea5 := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+                      end else begin
+                        if UIFlag45Text='BUSY3' then begin
+                          ModeArea6 := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+                        end else begin
+                          if UIFlag45Text='BUSY4' then begin
+                            ModeArea7 := copy(ImpoFlag7Text, 8, ImpoFlag7 - 8);
+                          end else begin
+                            if UIFlag45Text='PORT' then begin
+                              ImpoFlag := word(LeadingNumber(copy(ImpoFlag7Text, 6, 1)));
+                              if ImpoFlag=0 then begin
+                                ImpoFlag := 1;
+                              end;
+                            end else begin
+                              if UIFlag45Text='BAUD' then begin
+                                Total8 := (LeadingNumber(copy(ImpoFlag7Text, 6, 6))) * 10;
+                              end else begin
+                                if UIFlag45Text='DATA' then begin
+                                  Val8 := word(LeadingNumber(copy(ImpoFlag7Text, 6, 1)));
+                                end else begin
+                                  if UIFlag45Text='STOP' then begin
+                                    Val10 := word(LeadingNumber(copy(ImpoFlag7Text, 6, 1)));
+                                  end else begin
+                                    if UIFlag45Text='PARITY' then begin
+                                      Val12 := ImpoFlag12;
+                                    end else begin
+                                      if UIFlag45Text='XONXOFF' then begin
+                                        UIFlag45Text := UpperText(copy(ImpoFlag7Text, 9, 3));
+                                        Val14 := byte(UIFlag45Text='ON');
+                                      end else begin
+                                        if UIFlag45Text='CTSRTS' then begin
+                                          UIFlag45Text := UpperText(copy(ImpoFlag7Text, 8, 3));
+                                          Val16 := byte(UIFlag45Text='ON');
+                                        end else begin
+                                          if UIFlag45Text='DTRHANG' then begin
+                                            UIFlag45Text := UpperText(copy(ImpoFlag7Text, 9, 3));
+                                            FidoFlag23 := byte(UIFlag45Text='ON');
+                                            if FidoFlag23=0 then begin
+                                              ModeFlag6 := 0;
+                                            end;
                                           end;
                                         end;
                                       end;
@@ -786,70 +677,96 @@ begin
         end;
       end;
     end;
-    if (Total<>0) then
-      InfoBuf13Buffer[InfoBuf13Value].f := Total;
-    if (Val4<>0) then
-      ConfFlag40Buffer[InfoBuf13Value].f := Val4;
-    if (Val5<>0) then
-      ConfNum4Buffer[InfoBuf13Value].f := Val5;
-    if (Val6<>32) then
-      ConfFlag41Buffer[InfoBuf13Value].f := Val6;
-    InfoFlag18Buffer[InfoBuf13Value].f := Val8;
-    InfoFlag17Buffer[InfoBuf13Value].f := Val7;
-    close(DialBuf39File);
+    if Total8<>0 then begin
+      Slot9[ImpoFlag].v := Total8;
+    end;
+    if Val8<>0 then begin
+      Slot10[ImpoFlag].v := Val8;
+    end;
+    if Val10<>0 then begin
+      Slot12[ImpoFlag].v := Val10;
+    end;
+    if Val12<>32 then begin
+      Slot11[ImpoFlag].v := Val12;
+    end;
+    Slot42[ImpoFlag].v := Val16;
+    Slot41[ImpoFlag].v := Val14;
+    close(FidoStream);
   end;
-  if (IrqPFlag2Value<>0) then
-    TimeTermUtil('Hello '+WordAt(InfoBuf185Text, 1)+' do you like intelligent programs', 30, 1);
+  if FileFlag33<>0 then begin
+    TimeTermUtil4('Hello '+WordAt(InfoArea170, 1)+' do you like intelligent programs', 30, 1);
+  end;
 end;
 { Window for WOOOUUWW. }
-procedure ShowImportPB;
+procedure ShowImportPB2;
 begin
-  FileFlag15Text := UpperText(InfoBuf185Text);
-  ConfNum7Index := 0;
-  if (pos(GetStrUtil14('˜¨V.jäm›'#5'\', 5132, (-1161937506)), FileFlag15Text)<>0) then
-    ConfNum7Index := 1
-  else
-  begin
-    if (pos(GetStrUtil14('¢kï'#10'ŒùBN[Á', 37154, (-1161940053)), FileFlag15Text)<>0) then
-      ConfNum7Index := 2
-    else
-    begin
-      if (pos(GetStrUtil14('∞q—-…¢û]*Ö?Òø±', 44759, (-1161950240)), FileFlag15Text)<>0) then
-        ConfNum7Index := 3
-      else
-      begin
-        if (pos(GetStrUtil14('®'#20#8']9ä8Mπ'#17'j', 85795, (-1161937621)), FileFlag15Text)<>0) then
-          ConfNum7Index := 4
-        else
-        begin
-          if (pos(GetStrUtil14('Ÿ¢Do'#255'fnâñ<J?ê≥F', 49650, (-1161951061)), FileFlag15Text)<>0) then
-            ConfNum7Index := 5;
+  ImpoFlag7Text := UpperText(InfoArea170);
+  FileNum19 := 0;
+  if (pos(GetStrUtil14('˜¨V.jäm›'#5'\', 5132, -1161937506), ImpoFlag7Text))<>0 then begin
+    FileNum19 := 1;
+  end else begin
+    if (pos(GetStrUtil14('¢kï'#10'ŒùBN[Á', 37154, -1161940053), ImpoFlag7Text))<>0 then begin
+      FileNum19 := 2;
+    end else begin
+      if (pos(GetStrUtil14('∞q—-…¢û]*Ö?Òø±', 44759, -1161950240), ImpoFlag7Text))<>0 then begin
+        FileNum19 := 3;
+      end else begin
+        if (pos(GetStrUtil14('®'#20#8']9ä8Mπ'#17'j', 85795, -1161937621), ImpoFlag7Text))<>0 then begin
+          FileNum19 := 4;
+        end else begin
+          if (pos(GetStrUtil14('Ÿ¢Do'#255'fnâñ<J?ê≥F', 49650, -1161951061), ImpoFlag7Text))<>0 then begin
+            FileNum19 := 5;
+          end else begin
+            if (pos(GetStrUtil14(#27'V6Q{ƒ'#255'»ÅªK'#26, 85025, -1161939284), ImpoFlag7Text))<>0 then begin
+              FileNum19 := 6;
+            end else begin
+              if ((pos(GetStrUtil14(#26't'#26#24'◊´', 15944, -1161943627), ImpoFlag7Text))<>0) and ((pos(GetStrUtil14(
+  #16'¡EU(',
+74354, -1161944996), ImpoFlag7Text))<>0) then begin
+                FileNum19 := 7;
+              end;
+            end;
+          end;
         end;
       end;
     end;
   end;
-  if (ConfNum7Index<>0) then
-  begin
-    OpenWindow((CentreColValue - 28), 6, (CentreColValue + 28), 13, HelpFlag2Value, HelpFlag2Value, 3, 1, (HelpFlag2Value
-  or 128), ' WOOOUUWW ');
-    MainFlag18Value := HelpFlag3Value;
-    WriteAt(5, 3, 'You are listed here as the author of');
-    case ConfNum7Index of
-      1:
-        FileFlag15Text := GetStrUtil14(''''#8'æià≠Wéh∫', 39784, (-1161950040));
-      2:
-        FileFlag15Text := GetStrUtil14('ú'#21'1.·', 69467, (-1161943652));
-      3:
-        FileFlag15Text := GetStrUtil14(#21'îE„Ù;', 7554, (-1161938522));
-      4:
-        FileFlag15Text := GetStrUtil14('∞¯¡Ø'#14#0'≥â', 27804, (-1161940061));
-      5:
-        FileFlag15Text := GetStrUtil14('x'#25'≠j+I5', 82227, (-1161936943));
+  if FileNum19<>0 then begin
+    OpenWindow(CentreCol - 38, 6, CentreCol + 38, 13, InfoFlag14, InfoFlag14, 3, 1, InfoFlag14 or 128, ' WOOOUUWW ');
+    UserFlag51 := InfoFlag15;
+    if FileNum19=7 then begin
+      UIFlag45 := 0;
+    end else begin
+      UIFlag45Text := 'You are listed here as a programmer of';
     end;
-    WriteAt(43, 3, FileFlag15Text);
+    case FileNum19 of
+      1: begin
+        ImpoFlag7Text := GetStrUtil14(''''#8'æià≠Wéh∫', 39784, -1161950040);
+      end;
+      2: begin
+        ImpoFlag7Text := GetStrUtil14('ú'#21'1.·', 69467, -1161943652);
+      end;
+      3: begin
+        ImpoFlag7Text := GetStrUtil14(#21'îE„Ù;', 7554, -1161938522);
+      end;
+      4: begin
+        ImpoFlag7Text := GetStrUtil14('∞¯¡Ø'#14#0'≥â', 27804, -1161940061);
+      end;
+      5: begin
+        ImpoFlag7Text := GetStrUtil14('x'#25'≠j+I5', 82227, -1161936943);
+      end;
+      6: begin
+        ImpoFlag7Text := GetStrUtil14('≤EP'#30#127'Çr.¿GÙ|ËÛÉ‚8„', 64572, -1161947643);
+      end;
+      7: begin
+        ImpoFlag7Text := GetStrUtil14(
+#26'°≥iœ«z”'#9'ñóc*8Mq™û.•sŒòDˆÌb'#19'`å¡LNL'#15'Ö6'#21')¨ßu'#255') )≠}n…'#5'ôÇ{r•+±a%'#17'ñ(}%', 85204, -1161915933);
+      end;
+    end;
+    WriteAt(5, 3, UIFlag45Text+ImpoFlag7Text);
     WriteAt(5, 4, 'Hope that you will find Terminate interesting');
     ReadKeyCode;
-    LastKeyIndex := 0;
+    LastKey := 0;
     CloseWindow;
   end;
 end;

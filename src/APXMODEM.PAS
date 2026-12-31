@@ -1,1535 +1,1279 @@
 { Xmodem block transfers. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApXmodem;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure RunApXmodem(var Arg; Arg2: integer; Arg3: integer; Arg4: byte; Arg5: byte);
-procedure FreeApXmodem(var Arg5);
-procedure Set1KMode(Arg4: pointer; Arg5: byte);
-procedure SetApXmodem(Arg4: pointer; Arg5: byte);
-procedure SendHandshakeChar(Arg4: pointer; Arg5: byte);
-function ApXmodemSetStatus6(Arg5: pointer): byte;
-procedure ApXmodemCheckStatus(Arg5: pointer);
-procedure SetApXmodem4(Arg5: pointer);
-function RunApXmodem2(Arg5: pointer): byte;
-procedure ApXmodemCheckStatus2(Arg5: pointer);
-procedure ProcessApXmodem(Arg: pointer; var Arg3; Arg4: integer; Arg5: byte);
-function GetHandshakeChar(Arg5: pointer): byte;
-procedure ApXmodemSetStatus4(Arg6: pointer; var Arg; var Arg3; var Arg5);
-procedure ApXmodemSetStatus(Arg5: pointer);
-function ApXmodemStartTimer(Arg5: pointer): boolean;
-function GetApXmodem(Arg5: pointer): boolean;
-function ApXmodemSetStatus3(Arg5: pointer): boolean;
-function ApXmodemSetStatus2(Arg5: pointer): boolean;
-function GetApXmodem3(Arg3: pointer; var Arg5): boolean;
+uses TTypes;
+procedure RunApXmodem(var Arg; Arg2: longint; Arg3: byte; Arg4: byte);
+procedure FreeApXmodem3(var Arg);
+procedure Set1KMode(Arg: pointer; Arg2: byte);
+procedure SetApXmodem5(Arg: pointer; Arg2: byte);
+procedure SendHandshakeChar(Arg: pointer; Arg2: byte);
+function ApXmodemSetStatus6(Arg: pointer): byte;
+procedure ApXmodemCheckStatus(Arg: pointer);
+procedure ApXmodemSetStatus14(Arg: pointer);
+function RunApXmodem2(Arg: pointer): byte;
+procedure ApXmodemCheckStatus2(Arg: pointer);
+procedure ProcessApXmodem(Arg: pointer; var Arg2; Arg3: word; Arg4: byte);
+function GetHandshakeChar(Arg: pointer): byte;
+procedure ApXmodemSetStatus4(Arg: pointer; var Arg2; var Arg3; var Arg4);
+procedure ApXmodemSetStatus(Arg: pointer);
+function ApXmodemStartTimer(Arg: pointer): byte;
+function ApXmodemSetStatus10(Arg: pointer): byte;
+function ApXmodemSetStatus3(Arg: pointer): byte;
+function ApXmodemSetStatus2(Arg: pointer): byte;
+function ApXmodemSetStatus13(Arg: pointer; var Arg2): byte;
+procedure ApXmodemSetStatus8(var Arg; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: word);
+procedure ApXmodemSetStatus9(Arg: pointer);
+procedure ApXmodemSetStatus11(Arg: pointer; Arg2: byte);
+function ApXmodemSetStatus12(Arg: pointer): byte;
+procedure ApXmodemSetStatus5(Arg: pointer);
 implementation
-uses ApAbsPcl, ApCom, ApTimer, ApMisc, HeapUtil, StrCase;
+uses Dos, Overlay, TermCnst, TermVars, ApAbsPcl, ApCom, ApTimer, ApMisc, HeapUtil, StrCase;
 type
-  NB=function: byte;
-  NlB=function(Arg7: longint): byte;
-  NlQ=procedure(Arg7: longint);
-  TWriteProc=procedure(Arg7: longint; Arg8: byte);
-  NliQ=procedure(Arg7: longint; Arg8: integer);
-  NlvB=function(Arg7: longint; var Arg8): byte;
-  TReadProc=procedure(Arg7: longint; var Arg8);
-  NlviB=function(Arg7: longint; var Arg8; Arg9: integer): byte;
-  NlvvB=function(Arg7: longint; var Arg8; var Arg9): byte;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Buf2: array[1..65000] of byte);
-    2: (Filler: array[1..1] of byte; Val: byte);
-    3: (Filler2: array[1..2] of byte; Val2: byte);
-    4: (Filler3: array[1..6] of byte; Val3: byte);
-    5: (Filler4: array[1..8] of byte; Num7: word);
-    6: (Filler5: array[1..107] of byte; Val4: byte);
-    7: (Filler6: array[1..120] of byte; Temp: NB) end;
-  TVariantFieldRec=record case word of 0: (ItemPtr: pointer);
-    1: (Filler7: array[1..5] of byte; ItemValue: byte);
-    2: (Filler8: array[1..6] of byte; ItemValue2: byte);
-    3: (Filler9: array[1..7] of byte; ItemValue3: byte);
-    4: (Filler10: array[1..8] of byte; ItemValue4: byte);
-    5: (Filler11: array[1..9] of byte; ItemValue5: byte);
-    6: (Filler12: array[1..11] of byte; ItemIndex: integer) end;
-  TVariantFieldRec2=record case word of 0: (ItemPtr2: pointer);
-    1: (Filler13: array[1..9] of byte; ItemValue6: byte);
-    2: (Filler14: array[1..15] of byte; ItemValue7: byte);
-    3: (Filler15: array[1..29] of byte; ItemIndex2: integer);
-    4: (Filler16: array[1..31] of byte; ItemIndex3: integer) end;
-  TVariantFieldRec3=record case word of 0: (ItemCount: longint);
-    1: (Filler17: array[1..29] of byte; ItemWord: word);
-    2: (Filler18: array[1..29] of byte; ItemIndex4: integer);
-    3: (Filler19: array[1..31] of byte; ItemIndex5: integer);
-    4: (Filler20: array[1..338] of byte; ItemCount2: longint);
-    5: (Filler21: array[1..342] of byte; ItemCount3: longint);
-    6: (Filler22: array[1..346] of byte; ItemIndex6: integer);
-    7: (Filler23: array[1..348] of byte; ItemIndex7: integer);
-    8: (Filler24: array[1..350] of byte; ItemField: TByteArray8);
-    9: (Filler25: array[1..358] of byte; ItemCount4: longint);
-    10: (Filler26: array[1..549] of byte; ItemCount5: longint) end;
-  TVariantFieldRec4=record case word of 0: (ItemPtr3: pointer);
-    1: (Filler27: array[1..4] of byte; ItemValue8: byte);
-    2: (Filler28: array[1..5] of byte; ItemValue9: byte);
-    3: (Filler29: array[1..7] of byte; ItemValue10: byte);
-    4: (Filler30: array[1..31] of byte; ItemIndex8: integer);
-    5: (Filler31: array[1..31] of byte; ItemWord2: word) end;
-  TVariantFieldRec5=record case word of 0: (ItemCount6: longint);
-    1: (ItemPtr4: pointer);
-    2: (Filler32: array[1..18] of byte; ItemCount7: longint);
-    3: (Filler33: array[1..18] of byte; ItemIndex9: integer);
-    4: (Filler34: array[1..18] of byte; ItemValue11: byte);
-    5: (Filler35: array[1..19] of byte; ItemValue12: byte);
-    6: (Filler36: array[1..22] of byte; ItemValue13: byte);
-    7: (Filler37: array[1..29] of byte; ItemIndex10: integer);
-    8: (Filler38: array[1..31] of byte; ItemValue14: byte);
-    9: (Filler39: array[1..346] of byte; ItemIndex11: integer);
-    10: (Filler40: array[1..346] of byte; ItemWord3: word) end;
-  TVariantFieldRec6=record case word of 0: (ItemPtr5: pointer);
-    1: (Filler41: array[1..13] of byte; ItemValue15: byte) end;
-  TVariantFieldRec7=record case word of 0: (ItemCount8: longint);
-    1: (Filler42: array[1..31] of byte; ItemIndex12: integer);
-    2: (Filler43: array[1..346] of byte; ItemIndex13: integer) end;
-  TVariantFieldRec8=record case word of 0: (ItemPtr6: pointer);
-    1: (Filler44: array[1..13] of byte; ItemValue16: byte) end;
-  TVariantFieldRec9=record case word of 0: (ItemCount9: longint);
-    1: (Filler45: array[1..346] of byte; ItemIndex14: integer);
-    2: (Filler46: array[1..348] of byte; ItemIndex15: integer) end;
-  TVariantFieldRec10=record case word of 0: (ItemPtr7: pointer);
-    1: (Filler47: array[1..9] of byte; ItemValue17: byte) end;
-  TVariantFieldRec11=record case word of 0: (ItemCount10: longint) end;
-  TVariantFieldRec12=record case word of 0: (Filler48: array[1..4] of byte; ItemValue18: byte);
-    1: (Filler49: array[1..22] of byte; ItemValue19: byte);
-    2: (Filler50: array[1..363] of byte; ItemValue20: byte);
-    3: (Filler51: array[1..366] of byte; ItemIndex16: integer);
-    4: (Filler52: array[1..368] of byte; ItemIndex17: integer) end;
-  TVariantFieldRec13=record case word of 0: (ItemPtr8: pointer);
-    1: (Filler53: array[1..14] of byte; ItemValue21: byte);
-    2: (Filler54: array[1..15] of byte; ItemValue22: byte) end;
-  TVariantFieldRec14=record case word of 0: (ItemCount11: longint);
-    1: (Filler55: array[1..346] of byte; ItemIndex18: integer) end;
-  TVariantFieldRec15=record case word of 0: (ItemIndex19: integer);
-    1: (ItemCount12: longint);
-    2: (Filler56: array[1..2] of byte; ItemIndex20: integer);
-    3: (Filler57: array[1..18] of byte; ItemCount13: longint);
-    4: (Filler58: array[1..18] of byte; ItemIndex21: integer);
-    5: (Filler59: array[1..18] of byte; ItemValue23: byte);
-    6: (Filler60: array[1..19] of byte; ItemValue24: byte);
-    7: (Filler61: array[1..22] of byte; ItemValue25: byte);
-    8: (Filler62: array[1..29] of byte; ItemWord4: word);
-    9: (Filler63: array[1..29] of byte; ItemIndex22: integer);
-    10: (Filler64: array[1..31] of byte; ItemIndex23: integer);
-    11: (Filler65: array[1..31] of byte; ItemValue26: byte);
-    12: (Filler66: array[1..338] of byte; ItemCount14: longint);
-    13: (Filler67: array[1..342] of byte; ItemCount15: longint);
-    14: (Filler68: array[1..346] of byte; ItemIndex24: integer);
-    15: (Filler69: array[1..348] of byte; ItemIndex25: integer);
-    16: (Filler70: array[1..350] of byte; ItemField2: TByteArray8);
-    17: (Filler71: array[1..358] of byte; ItemCount16: longint) end;
-  TVariantFieldRec16=record case word of 0: (ItemPtr9: pointer);
-    1: (Filler72: array[1..16] of byte; ItemValue27: byte) end;
-  TVariantFieldRec17=record case word of 0: (ItemCount17: longint);
-    1: (Filler73: array[1..23] of byte; ItemWord5: word);
-    2: (Filler74: array[1..25] of byte; ItemWord6: word);
-    3: (Filler75: array[1..27] of byte; ItemIndex26: integer);
-    4: (Filler76: array[1..27] of byte; ItemWord7: word) end;
-  TVariantFieldRec18=record case word of 0: (ItemPtr10: pointer);
-    1: (Filler77: array[1..25] of byte; ItemCount18: longint);
-    2: (Filler78: array[1..39] of byte; ItemValue28: byte) end;
-  TVariantFieldRec19=record case word of 0: (ItemPtr11: pointer);
-    1: (Filler79: array[1..22] of byte; ItemValue29: byte);
-    2: (Filler80: array[1..42] of byte; ItemValue30: byte);
-    3: (Filler81: array[1..122] of byte; ItemField3: NlvB);
-    4: (Filler82: array[1..249] of byte; ItemValue31: byte);
-    5: (Filler83: array[1..254] of byte; ItemIndex27: integer);
-    6: (Filler84: array[1..378] of byte; ItemValue32: byte) end;
-  TVariantFieldRec20=record case word of 0: (ItemPtr12: pointer);
-    1: (Filler85: array[1..6] of byte; ItemValue33: byte);
-    2: (Filler86: array[1..7] of byte; ItemValue34: byte);
-    3: (Filler87: array[1..8] of byte; ItemValue35: byte);
-    4: (Filler88: array[1..9] of byte; ItemValue36: byte);
-    5: (Filler89: array[1..11] of byte; ItemWord8: word);
-    6: (Filler90: array[1..15] of byte; ItemValue37: byte);
-    7: (Filler91: array[1..16] of byte; ItemValue38: byte);
-    8: (Filler92: array[1..16] of byte; ItemField4: TByteArray8);
-    9: (Filler93: array[1..24] of byte; ItemValue39: byte);
-    10: (Filler94: array[1..25] of byte; ItemValue40: byte);
-    11: (Filler95: array[1..25] of byte; ItemPtr13: pointer);
-    12: (Filler96: array[1..29] of byte; ItemIndex28: integer);
-    13: (Filler97: array[1..31] of byte; ItemIndex29: integer);
-    14: (Filler98: array[1..37] of byte; ItemIndex30: integer);
-    15: (Filler99: array[1..37] of byte; ItemValue41: byte);
-    16: (Filler100: array[1..37] of byte; ItemWord9: word);
-    17: (Filler101: array[1..39] of byte; ItemValue42: byte) end;
-  TVariantFieldRec21=record case word of 0: (ItemCount19: longint);
-    1: (ItemPtr14: pointer);
-    2: (ItemIndex31: integer);
-    3: (Filler102: array[1..2] of byte; ItemIndex32: integer);
-    4: (Filler103: array[1..27] of byte; ItemIndex33: integer);
-    5: (Filler104: array[1..29] of byte; ItemIndex34: integer);
-    6: (Filler105: array[1..29] of byte; ItemWord10: word);
-    7: (Filler106: array[1..31] of byte; ItemIndex35: integer);
-    8: (Filler107: array[1..35] of byte; ItemWord11: word);
-    9: (Filler108: array[1..42] of byte; ItemField5: TStr79);
-    10: (Filler109: array[1..42] of byte; ItemText: string);
-    11: (Filler110: array[1..326] of byte; ItemField6: TWriteProc);
-    12: (Filler111: array[1..346] of byte; ItemIndex36: integer);
-    13: (Filler112: array[1..346] of byte; ItemWord12: word);
-    14: (Filler113: array[1..348] of byte; ItemIndex37: integer);
-    15: (Filler114: array[1..350] of byte; ItemValue43: byte);
-    16: (Filler115: array[1..364] of byte; ItemWord13: word);
-    17: (Filler116: array[1..370] of byte; ItemValue44: byte);
-    18: (Filler117: array[1..370] of byte; ItemField7: TByteArray8);
-    19: (Filler118: array[1..378] of byte; ItemValue45: byte);
-    20: (Filler119: array[1..379] of byte; ItemWord14: word);
-    21: (Filler120: array[1..381] of byte; ItemField8: NlQ);
-    22: (Filler121: array[1..385] of byte; ItemField9: NlvvB);
-    23: (Filler122: array[1..389] of byte; ItemField10: NlQ);
-    24: (Filler123: array[1..549] of byte; ItemCount20: longint) end;
-  TVariantFieldRec22=record case word of 0: (ItemPtr15: pointer);
-    1: (Filler124: array[1..39] of byte; ItemValue46: byte) end;
-  TVariantFieldRec23=record case word of 0: (ItemPtr16: pointer);
-    1: (Filler125: array[1..4] of byte; ItemValue47: byte);
-    2: (Filler126: array[1..5] of byte; ItemValue48: byte);
-    3: (Filler127: array[1..9] of byte; ItemValue49: byte) end;
-  TVariantFieldRec24=record case word of 0: (Filler128: array[1..334] of byte; ItemField11: NlQ) end;
-  TVariantFieldRec25=record case word of 0: (ItemPtr17: pointer);
-    1: (Filler129: array[1..25] of byte; ItemCount21: longint);
-    2: (Filler130: array[1..39] of byte; ItemValue50: byte) end;
-  TVariantFieldRec26=record case word of 0: (ItemPtr18: pointer);
-    1: (Filler131: array[1..37] of byte; ItemValue51: byte);
-    2: (Filler132: array[1..378] of byte; ItemValue52: byte) end;
-  TVariantFieldRec27=record case word of 0: (ItemPtr19: pointer);
-    1: (Filler133: array[1..25] of byte; ItemValue53: byte);
-    2: (Filler134: array[1..39] of byte; ItemValue54: byte) end;
-  TVariantFieldRec28=record case word of 0: (ItemPtr20: pointer) end;
-  TVariantFieldRec29=record case word of 0: (ItemPtr21: pointer);
-    1: (Filler135: array[1..7] of byte; ItemValue55: byte) end;
-  TVariantFieldRec30=record case word of 0: (Filler136: array[1..346] of byte; ItemIndex38: integer);
-    1: (Filler137: array[1..346] of byte; ItemWord15: word);
-    2: (Filler138: array[1..348] of byte; ItemIndex39: integer) end;
-  TVariantFieldRec31=record case word of 0: (ItemPtr22: pointer);
-    1: (Filler139: array[1..6] of byte; ItemValue56: byte);
-    2: (Filler140: array[1..7] of byte; ItemValue57: byte);
-    3: (Filler141: array[1..9] of byte; ItemValue58: byte);
-    4: (Filler142: array[1..10] of byte; ItemValue59: byte);
-    5: (Filler143: array[1..14] of byte; ItemValue60: byte);
-    6: (Filler144: array[1..15] of byte; ItemValue61: byte);
-    7: (Filler145: array[1..16] of byte; ItemValue62: byte);
-    8: (Filler146: array[1..16] of byte; ItemField12: TByteArray8);
-    9: (Filler147: array[1..25] of byte; ItemValue63: byte);
-    10: (Filler148: array[1..25] of byte; ItemPtr23: pointer);
-    11: (Filler149: array[1..33] of byte; ItemIndex40: integer);
-    12: (Filler150: array[1..33] of byte; ItemWord16: word);
-    13: (Filler151: array[1..35] of byte; ItemIndex41: integer);
-    14: (Filler152: array[1..35] of byte; ItemWord17: word);
-    15: (Filler153: array[1..39] of byte; ItemValue64: byte) end;
-  TVariantFieldRec32=record case word of 0: (ItemCount22: longint);
-    1: (ItemIndex42: integer);
-    2: (Filler154: array[1..2] of byte; ItemIndex43: integer);
-    3: (Filler155: array[1..22] of byte; ItemValue65: byte);
-    4: (Filler156: array[1..23] of byte; ItemWord18: word);
-    5: (Filler157: array[1..29] of byte; ItemIndex44: integer);
-    6: (Filler158: array[1..29] of byte; ItemWord19: word);
-    7: (Filler159: array[1..31] of byte; ItemIndex45: integer);
-    8: (Filler160: array[1..42] of byte; ItemField13: TStr79);
-    9: (Filler161: array[1..42] of byte; ItemText2: string);
-    10: (Filler162: array[1..42] of byte; ItemValue66: byte);
-    11: (Filler163: array[1..326] of byte; ItemField14: TWriteProc);
-    12: (Filler164: array[1..330] of byte; ItemField15: NlB);
-    13: (Filler165: array[1..346] of byte; ItemIndex46: integer);
-    14: (Filler166: array[1..346] of byte; ItemWord20: word);
-    15: (Filler167: array[1..350] of byte; ItemValue67: byte);
-    16: (Filler168: array[1..363] of byte; ItemValue68: byte);
-    17: (Filler169: array[1..370] of byte; ItemValue69: byte);
-    18: (Filler170: array[1..370] of byte; ItemField16: TByteArray8);
-    19: (Filler171: array[1..378] of byte; ItemValue70: byte);
-    20: (Filler172: array[1..379] of byte; ItemWord21: word);
-    21: (Filler173: array[1..393] of byte; ItemField17: NlQ);
-    22: (Filler174: array[1..397] of byte; ItemField18: NlviB);
-    23: (Filler175: array[1..401] of byte; ItemField19: NlQ);
-    24: (Filler176: array[1..549] of byte; ItemCount23: longint) end;
-  TVariantFieldRec33=record case word of 0: (Filler177: array[1..334] of byte; ItemField20: NlQ) end;
-  TVariantFieldRec34=record case word of 0: (Filler178: array[1..4] of byte; ItemValue71: byte);
-    1: (Filler179: array[1..29] of byte; ItemIndex47: integer) end;
-  TVariantFieldRec35=record case word of 0: (ItemPtr24: pointer);
-    1: (Filler180: array[1..9] of byte; ItemValue72: byte) end;
-  TVariantFieldRec36=record case word of 0: (Filler181: array[1..22] of byte; ItemValue73: byte) end;
-  TVariantFieldRec37=record case word of 0: (ItemIndex48: integer);
-    1: (ItemCount24: longint);
-    2: (ItemPtr25: pointer);
-    3: (Filler182: array[1..2] of byte; ItemIndex49: integer);
-    4: (Filler183: array[1..29] of byte; ItemWord22: word);
-    5: (Filler184: array[1..364] of byte; ItemWord23: word) end;
-  TVariantFieldRec38=record case word of 0: (ItemPtr26: pointer);
-    1: (Filler185: array[1..9] of byte; ItemValue74: byte) end;
-  TVariantFieldRec39=record case word of 0: (ItemCount25: longint);
-    1: (Filler186: array[1..4] of byte; ItemValue75: byte);
-    2: (Filler187: array[1..22] of byte; ItemValue76: byte);
-    3: (Filler188: array[1..346] of byte; ItemIndex50: integer);
-    4: (Filler189: array[1..348] of byte; ItemIndex51: integer) end;
-  POctet=^byte;
-  YL=^longint;
-  YP=^pointer;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec2;
-  PVariant3=^TVariantFieldRec3;
-  PVariant4=^TVariantFieldRec4;
-  PVariant5=^TVariantFieldRec5;
-  PVariant6=^TVariantFieldRec6;
-  PVariant7=^TVariantFieldRec7;
-  PVariant8=^TVariantFieldRec8;
-  PVariant9=^TVariantFieldRec9;
-  PVariant10=^TVariantFieldRec10;
-  PVariant11=^TVariantFieldRec11;
-  PVariant12=^TVariantFieldRec12;
-  PVariant13=^TVariantFieldRec13;
-  PVariant14=^TVariantFieldRec14;
-  PVariant15=^TVariantFieldRec15;
-  PVariant16=^TVariantFieldRec16;
-  PVariant17=^TVariantFieldRec17;
-  PVariant18=^TVariantFieldRec18;
-  PVariant19=^TVariantFieldRec19;
-  PVariant20=^TVariantFieldRec20;
-  PVariant21=^TVariantFieldRec21;
-  PVariant22=^TVariantFieldRec22;
-  PVariant23=^TVariantFieldRec23;
-  PVariant24=^TVariantFieldRec24;
-  PVariant25=^TVariantFieldRec25;
-  PVariant26=^TVariantFieldRec26;
-  PVariant27=^TVariantFieldRec27;
-  PVariant28=^TVariantFieldRec28;
-  PVariant29=^TVariantFieldRec29;
-  PVariant30=^TVariantFieldRec30;
-  PVariant31=^TVariantFieldRec31;
-  PVariant32=^TVariantFieldRec32;
-  PVariant33=^TVariantFieldRec33;
-  PVariant34=^TVariantFieldRec34;
-  PVariant35=^TVariantFieldRec35;
-  PVariant36=^TVariantFieldRec36;
-  PVariant37=^TVariantFieldRec37;
-  PVariant38=^TVariantFieldRec38;
-  PVariant39=^TVariantFieldRec39;
+  TFields=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..4] of byte; Val: byte); 2: (Buf191: array[0..5] of
+byte; Val2: byte); 3: (Buf192: array[0..6] of byte; Val3: byte); 4: (Buf193: array[0..7] of byte; Val4: byte); 5: (
+  Buf194: array[0..10] of byte; Num6: word); 6: (Buf195: array[0..8] of byte; Val5: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf196: array[0..365] of byte; Num7: word); 1: (Buf197: array[0..367] of byte;
+Num8: word); 2: (Buf198: array[0..362] of byte; Val6: byte); 3: (Buf199: array[0..21] of byte; Val7: byte); 4: (
+  Buf200: array[0..3] of byte; Val8: byte) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..4] of byte; Val: byte); 2: (Buf191: array[0..3] of
+byte; Val9: byte); 3: (Buf192: array[0..8] of byte; Val5: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf196: array[0..3] of byte; Val8: byte); 1: (Buf197: array[0..28] of byte; Num9: word)
+end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..8] of byte; Val5: byte) end;
+  PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf196: array[0..21] of byte; Val7: byte) end; PFields6=^TFields6;
+  TFields7=record case byte of 0: (Total8: longint); 1: (Addr: pointer); 2: (Buf191: array[0..363] of byte; Num10: word);
+3: (Buf192: array[0..28] of byte; Num11: word) end; PFields7=^TFields7;
+  TFields8=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..8] of byte; Val5: byte) end;
+  PFields8=^TFields8;
+  TFields9=record case byte of 0: (Total9: longint); 1: (Buf197: array[0..345] of byte; Num12: word); 2: (
+  Buf198: array[0..347] of byte; Num13: word); 3: (Buf199: array[0..21] of byte; Val7: byte); 4: (Buf200: array[0..3] of
+  byte;
+Val8: byte) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..8] of byte; Val5: byte); 2: (Buf191:
+  array[0..15] of
+byte; Val10: byte); 3: (Buf192: array[0..29] of byte; Num14: word); 4: (Buf193: array[0..31] of byte; Num15: word) end;
+  PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf196: array[0..341] of byte; Total10: longint); 1: (Buf197: array[0..28] of byte;
+Num9: word); 2: (Buf198: array[0..337] of byte; Total11: longint); 3: (Buf199: array[0..357] of byte; Total12: longint);
+  4: (
+  Buf200: array[0..349] of byte; Temp: TByteArray8); 5: (Buf201: array[0..30] of byte; Num16: word); 6: (Buf202:
+  array[0..548] of byte;
+Total13: longint); 7: (Total9: longint); 8: (Buf203: array[0..345] of byte; Num12: word); 9: (Buf204: array[0..347] of
+  byte;
+Num13: word) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..6] of byte; Val3: byte); 2: (Buf191: array[0..4]
+  of
+byte; Val: byte); 3: (Buf192: array[0..3] of byte; Val9: byte); 4: (Buf193: array[0..31] of byte; Num15: word) end;
+  PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf196: array[0..345] of byte; Num12: word); 1: (Buf197: array[0..28] of byte;
+Num9: word); 2: (Total9: longint); 3: (Buf199: array[0..30] of byte; Val11: byte); 4: (Buf200: array[0..17] of byte;
+Total14: longint); 5: (Addr2: pointer); 6: (Buf202: array[0..21] of byte; Val7: byte); 7: (Buf205: array[0..28] of byte;
+Idx: integer); 8: (Buf203: array[0..17] of byte; Num17: word); 9: (Buf204: array[0..18] of byte; Val12: byte); 10: (
+  Buf206: array[0..17] of byte; Val13: byte) end; PFields13=^TFields13;
+  TFields14=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..13] of byte; Val14: byte) end;
+  PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf196: array[0..345] of byte; Num12: word); 1: (Buf197: array[0..30] of byte;
+Num16: word); 2: (Total9: longint) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..13] of byte; Val14: byte) end;
+  PFields16=^TFields16;
+  TFields17=record case byte of 0: (Total9: longint); 1: (Buf197: array[0..345] of byte; Num12: word); 2: (
+  Buf198: array[0..347] of byte; Num13: word) end; PFields17=^TFields17;
+  TFields18=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..8] of byte; Val5: byte) end;
+  PFields18=^TFields18;
+  TFields19=record case byte of 0: (Total9: longint) end; PFields19=^TFields19;
+  TFields20=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..14] of byte; Val15: byte); 2: (Buf191:
+  array[0..15]
+of byte; Val10: byte) end; PFields20=^TFields20;
+  TFields21=record case byte of 0: (Buf196: array[0..345] of byte; Num12: word); 1: (Total9: longint) end;
+  PFields21=^TFields21;
+  TFields22=record case byte of 0: (Addr: pointer) end; PFields22=^TFields22;
+  TFields23=record case byte of 0: (Buf196: array[0..345] of byte; Num12: word); 1: (Buf197: array[0..347] of byte;
+Num13: word); 2: (Total9: longint); 3: (Buf199: array[0..17] of byte; Total14: longint); 4: (Buf200: array[0..28] of byte;
+Num9: word); 5: (Buf201: array[0..21] of byte; Val7: byte); 6: (Buf202: array[0..17] of byte; Num17: word); 7: (
+  Buf205: array[0..18] of byte; Val12: byte); 8: (Buf203: array[0..17] of byte; Val13: byte); 9: (Buf204: array[0..30] of
+  byte;
+Num16: word); 10: (Buf206: array[0..30] of byte; Val11: byte); 11: (Buf207: array[0..341] of byte; Total10: longint); 12:
+  (
+  Buf208: array[0..337] of byte; Total11: longint); 13: (Buf209: array[0..357] of byte; Total12: longint); 14: (
+  Buf210: array[0..349] of byte; Temp: TByteArray8) end; PFields23=^TFields23;
+  TFields24=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..16] of byte; Val16: byte) end;
+  PFields24=^TFields24;
+  TFields25=record case byte of 0: (Buf196: array[0..22] of byte; Num18: word); 1: (Buf197: array[0..26] of byte;
+Num19: word); 2: (Buf198: array[0..24] of byte; Num20: word); 3: (Total9: longint) end; PFields25=^TFields25;
+  TFields26=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..39] of byte; Val17: byte) end;
+  PFields26=^TFields26;
+  TFields27=record case byte of 0: (Buf196: array[0..248] of byte; Val18: byte); 1: (Buf197: array[0..253] of byte;
+Num21: word); 2: (Total9: longint); 3: (Buf199: array[0..21] of byte; Val7: byte); 4: (Buf200: array[0..121] of byte;
+Temp2: TCallBack11); 5: (Buf201: array[0..41] of byte; Val19: byte); 6: (Buf202: array[0..377] of byte; Val20: byte) end;
+  PFields27=^TFields27;
+  TFields28=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..39] of byte; Val17: byte); 2: (Buf191:
+  array[0..24]
+of byte; Val21: byte); 3: (Buf192: array[0..7] of byte; Val4: byte); 4: (Buf193: array[0..16] of byte; Val16: byte); 5: (
+  Buf194: array[0..8] of byte; Val5: byte); 6: (Buf195: array[0..6] of byte; Val3: byte); 7: (Buf211: array[0..16] of
+  byte;
+Temp3: TByteArray8); 8: (Buf212: array[0..37] of byte; Num22: word); 9: (Buf213: array[0..29] of byte; Num14: word); 10: (
+  Buf214: array[0..31] of byte; Num15: word); 11: (Buf215: array[0..25] of byte; Addr3: pointer); 12: (Buf216:
+  array[0..37] of
+byte; Val22: byte); 13: (Buf217: array[0..5] of byte; Val2: byte); 14: (Buf218: array[0..15] of byte; Val10: byte); 15: (
+  Buf219: array[0..10] of byte; Num6: word) end; PFields28=^TFields28;
+  TFields29=record case byte of 0: (Buf196: array[0..369] of byte; Temp4: TByteArray8); 1: (Buf197: array[0..377] of byte;
+Val20: byte); 2: (Buf198: array[0..369] of byte; Val23: byte); 3: (Buf199: array[0..378] of byte; Num23: word); 4: (
+  Buf200: array[0..41] of byte; Temp5: TStr79); 5: (Buf201: array[0..41] of byte; Temp6: string); 6: (Buf202:
+  array[0..325] of
+byte; Temp7: TCallBack2); 7: (Buf205: array[0..380] of byte; Temp8: TCallBack6); 8: (Buf203: array[0..30] of byte;
+Num16: word); 9: (Total9: longint); 10: (Buf206: array[0..26] of byte; Num19: word); 11: (Buf207: array[0..349] of byte;
+Val24: byte); 12: (Buf208: array[0..34] of byte; Num24: word); 13: (Buf209: array[0..548] of byte; Total13: longint); 14:
+  (
+  Buf210: array[0..28] of byte; Num9: word); 15: (Buf220: array[0..345] of byte; Num12: word); 16: (Buf221: array[0..384]
+  of
+byte; Temp9: TCallBack16); 17: (Buf222: array[0..363] of byte; Num25: word); 18: (Buf223: array[0..347] of byte;
+Num13: word); 19: (Buf224: array[0..388] of byte; Temp10: TCallBack6) end; PFields29=^TFields29;
+  TFields30=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..39] of byte; Val17: byte) end;
+  PFields30=^TFields30;
+  TFields31=record case byte of 0: (Buf196: array[0..333] of byte; Temp11: TCallBack6) end; PFields31=^TFields31;
+  TFields32=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..39] of byte; Val17: byte) end;
+  PFields32=^TFields32;
+  TFields33=record case byte of 0: (Total9: longint); 1: (Buf197: array[0..36] of byte; Val25: byte); 2: (Buf198:
+  array[0..377]
+of byte; Val20: byte) end; PFields33=^TFields33;
+  TFields34=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..39] of byte; Val17: byte) end;
+  PFields34=^TFields34;
+  TFields35=record case byte of 0: (Total9: longint) end; PFields35=^TFields35;
+  TFields36=record case byte of 0: (Addr4: pointer); 1: (Buf225: array[0..6] of byte; Val26: byte) end;
+  PFields36=^TFields36;
+  TFields37=record case byte of 0: (Buf226: array[0..345] of byte; Num26: word); 1: (Buf227: array[0..347] of byte;
+Num27: word) end; PFields37=^TFields37;
+  TFields38=record case byte of 0: (Addr5: pointer); 1: (Buf228: array[0..39] of byte; Val27: byte); 2: (Buf229:
+  array[0..12]
+of byte; Val28: byte); 3: (Buf230: array[0..14] of byte; Val29: byte); 4: (Buf231: array[0..15] of byte; Val30: byte); 5:
+  (
+  Buf232: array[0..16] of byte; Val31: byte); 6: (Buf233: array[0..9] of byte; Val32: byte); 7: (Buf234: array[0..35] of
+  byte;
+Num28: word); 8: (Buf235: array[0..16] of byte; Temp12: TByteArray8); 9: (Buf236: array[0..8] of byte; Val33: byte); 10: (
+  Buf237: array[0..6] of byte; Val34: byte); 11: (Buf238: array[0..5] of byte; Val35: byte); 12: (Buf239: array[0..33] of
+  byte;
+Num29: word); 13: (Buf240: array[0..25] of byte; Total15: longint); 14: (Buf241: array[0..25] of byte; Addr6: pointer)
+  end;
+  PFields38=^TFields38;
+  TFields39=record case byte of 0: (Buf242: array[0..41] of byte; Val36: byte); 1: (Total16: longint); 2: (Buf243:
+  array[0..41]
+of byte; Temp13: string); 3: (Buf244: array[0..257] of byte; Val37: byte); 4: (Buf245: array[0..41] of byte; Temp14:
+  TStr79);
+ 5: (Buf246: array[0..257] of byte; Temp15: string); 6: (Buf247: array[0..325] of byte; Temp16: TCallBack2); 7: (
+  Buf248: array[0..329] of byte; Temp17: TCallBack3); 8: (Buf249: array[0..392] of byte; Temp18: TCallBack6); 9: (
+  Buf250: array[0..548] of byte; Total17: longint); 10: (Buf251: array[0..30] of byte; Num30: word); 11: (Buf252:
+  array[0..22] of
+byte; Num31: word); 12: (Buf253: array[0..21] of byte; Val38: byte); 13: (Buf254: array[0..345] of byte; Num32: word);
+  14: (
+  Buf255: array[0..349] of byte; Val39: byte); 15: (Buf256: array[0..28] of byte; Num33: word); 16: (Buf257:
+  array[0..362] of
+byte; Val40: byte); 17: (Buf258: array[0..396] of byte; Temp19: TCallBack17); 18: (Buf259: array[0..377] of byte;
+Val41: byte); 19: (Buf260: array[0..400] of byte; Temp20: TCallBack6); 20: (Buf261: array[0..369] of byte; Temp21:
+  TByteArray8);
+21: (Buf262: array[0..369] of byte; Val42: byte); 22: (Buf263: array[0..378] of byte; Num34: word) end;
+  PFields39=^TFields39;
+  TFields40=record case byte of 0: (Addr: pointer) end; PFields40=^TFields40;
+  TFields41=record case byte of 0: (Buf196: array[0..333] of byte; Temp11: TCallBack6) end; PFields41=^TFields41;
 var
-  UILong2View: NlB absolute UILong2;
-  UILongView: TWriteProc absolute UILong;
-  DigiLong3View: NliQ absolute DigiLong3;
-  RegFLongView: TReadProc absolute RegFLong;
-  XmodemRetriesBuffer: array[0..65519] of byte absolute XmodemRetries;
-  XmodemChecksBuffer: array[0..65519] of byte absolute XmodemChecks;
-  XmodemLimitsBuffer: array[0..65519] of byte absolute XmodemLimits;
-  YmodFlag2Value: byte absolute YmodFlag2;
-  XmodNum5Value: byte absolute XmodNum5;
-  XmodNumIndex: integer absolute XmodNum;
-  YmodNum2Index: integer absolute YmodNum2;
-  YmodemDelayIndex: integer absolute YmodemDelay;
-  XferLong6Index: integer absolute XferLong6;
-  DigiNum3Index: integer absolute DigiNum3;
-{$F+}
-procedure AllocateApXmodem(var Arg10; Arg: integer; Arg2: integer; Arg3: byte; Arg4: byte; Arg5: integer); forward;
-procedure SetApXmodem2(Arg5: pointer); forward;
-procedure SetApXmodem3(Arg4: pointer; Arg5: byte); forward;
-function GetApXmodem2(Arg5: pointer): boolean; forward;
-procedure ApXmodemSetStatus5(Arg5: pointer); forward;
+  XmodemRetriesBuffer: array[0..1] of byte absolute XmodemRetries;
+  XmodemChecksBuffer: array[0..1] of byte absolute XmodemChecks;
+  XmodemLimitsBuffer: array[0..1] of byte absolute XmodemLimits;
+  InfoAddrView: TCallBack absolute InfoAddr;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
+  FaxCAddr3View: TCallBack9 absolute FaxCAddr3;
 { Call the Xmodem block. }
-procedure RunApXmodem(var Arg; Arg2: integer; Arg3: integer; Arg4: byte; Arg5: byte);
+procedure RunApXmodem(var Arg; Arg2: longint; Arg3: byte; Arg4: byte);
 begin
-  AllocateApXmodem(Arg, Arg2, Arg3, Arg4, Arg5, XferLong6Index);
+  ApXmodemSetStatus8(Arg, Arg2, Arg3, Arg4, XferNum3);
 end;
-{ Allocate ap xmodem. }
-procedure AllocateApXmodem(var Arg10; Arg: integer; Arg2: integer; Arg3: byte; Arg4: byte; Arg5: integer);
-var Total2: longint;
-  Val5: byte absolute Total2;
-  ParamView: TDataView absolute Arg2;
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus8(var Arg; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: word);
+var
+  Buf264: array[1..4] of byte;
+  Val43: byte absolute Buf264;
+  Total18: longint absolute Buf264;
 begin
-  DigiNum3Index := 0;
-  longint(Arg10) := 0;
-  ApAbsPclSetStatus(Val5, ParamView.Total, Arg5);
-  if (DigiNum3Index=0) then
-  begin
-    if (not TryGetMem(Arg10, 40)) then
-    begin
-      FreeApAbsPcl(Val5);
-      DigiLong3View(ParamView.Total, 8);
-    end
-    else
-    begin
-      YL(pointer(Arg10))^ := Total2;
-      with PVariant(pointer(Arg10))^ do
-      begin
-        with PVariant12(ItemPtr)^ do
-        begin
-          ItemValue := Arg3;
-          ItemValue2 := 91;
-          ItemValue3 := YmodFlag2Value;
-          ItemValue4 := 1;
-          ItemIndex16 := YmodNum2Index;
-          ItemIndex17 := YmodemDelayIndex;
-          ItemIndex := XmodNumIndex;
-          ItemValue5 := Arg4;
-          if (ItemValue5<>0) then
-          begin
-            ItemValue20 := 0;
-            ItemValue := 1;
-            ItemIndex17 := 0;
+  SetPortStatus(0);
+  longint(Arg) := 0;
+  ApAbsPclSetStatus(Val43, Arg2, Arg5);
+  if PortStatus=0 then begin
+    if TryGetMem(Arg, 41)=0 then begin
+      FreeApAbsPcl4(Val43);
+      FaxCAddr3View(Arg2, 8);
+    end else begin
+      if (TryGetMem(POctetAt26(longint(Arg))^.v, 1029))=0 then begin
+        FreeApAbsPcl4(Val43);
+        ReleaseMem(Arg, 41);
+      end else begin
+        PLongAt0(longint(Arg))^ := Total18;
+        with PFields(pointer(Arg))^ do begin
+          with PFields2(Addr)^ do begin
+            Val := Arg3;
+            Val2 := 91;
+            Val3 := YmodFlag;
+            Val4 := 1;
+            Num7 := YmodNum;
+            Num8 := YmodNum2;
+            Num6 := XmodNum;
+            Val5 := Arg4;
+            if Val5<>0 then begin
+              Val6 := 0;
+              Val := 1;
+              Num8 := 0;
+            end;
+            Val7 := 3;
+            Val8 := 1;
           end;
-          ItemValue19 := 3;
-          ItemValue18 := 1;
+          Set1KMode(pointer(Arg), Val);
         end;
-        Set1KMode(pointer(Arg10), ItemValue);
       end;
     end;
   end;
 end;
 { Free ap xmodem. }
-procedure FreeApXmodem(var Arg5);
+procedure FreeApXmodem3(var Arg);
 begin
-  FreeApAbsPcl(POctet(pointer(Arg5))^);
-  ReleaseMem(Arg5, 40);
+  FreeApAbsPcl4(pointer(Arg)^);
+  ReleaseMem(POctetAt26(longint(Arg))^.v, 1029);
+  ReleaseMem(Arg, 41);
 end;
 { Set k mode. }
-procedure Set1KMode(Arg4: pointer; Arg5: byte);
-var Val6: byte;
-  Temp2: shortint absolute Val6;
+procedure Set1KMode(Arg: pointer; Arg2: byte);
+var
+  Val44: byte;
+  Val45: byte absolute Val44;
+  Temp22: shortint absolute Val44;
 begin
-  with PVariant23(Arg4)^ do
-  begin
-    with PVariant34(ItemPtr16)^ do
-    begin
-      case ItemValue71 of
-        0, 2, 3, 1:
-          Val6 := 1;
-      else
-        Val6 := 0;
+  with PFields3(Arg)^ do begin
+    with PFields4(Addr)^ do begin
+      case Val8 of
+        0, 2, 3, 1: begin
+          Val45 := 1;
+        end;
+        else begin
+          Val45 := 0;
+        end;
       end;
-      ItemValue48 := Arg5;
-      if (ItemValue48<>0) then
-      begin
-        ItemIndex47 := 1024;
-        ItemValue47 := 2;
-        if (ItemValue49<>0) then
-          ItemValue71 := XmodemRetriesBuffer[Temp2]
-        else
-          ItemValue71 := XmodemChecksBuffer[Temp2];
-      end
-      else
-      begin
-        ItemIndex47 := 128;
-        ItemValue47 := 1;
-        ItemValue71 := XmodemLimitsBuffer[Temp2];
+      Val := Arg2;
+      if Val<>0 then begin
+        Num9 := 1024;
+        Val9 := 2;
+        if Val5<>0 then begin
+          Val8 := XmodemRetriesBuffer[Temp22];
+        end else begin
+          Val8 := XmodemChecksBuffer[Temp22];
+        end;
+      end else begin
+        Num9 := 128;
+        Val9 := 1;
+        Val8 := XmodemLimitsBuffer[Temp22];
       end;
     end;
   end;
 end;
 { Set the Xmodem block. }
-procedure SetApXmodem(Arg4: pointer; Arg5: byte);
+procedure SetApXmodem5(Arg: pointer; Arg2: byte);
 begin
-  PDataView(Arg4)^.Val3 := Arg5;
+  POctetAt6(longint(Arg))^.v := Arg2;
 end;
 { Get handshake char. }
-function GetHandshakeChar(Arg5: pointer): byte;
+function GetHandshakeChar(Arg: pointer): byte;
 begin
-  with PVariant35(Arg5)^ do
-  begin
-    with PVariant36(ItemPtr24)^ do
-    begin
-      if (ItemValue72<>0) then
-      begin
+  with PFields5(Arg)^ do begin
+    with PFields6(Addr)^ do begin
+      if Val5<>0 then begin
         GetHandshakeChar := 71;
-        exit;
-      end;
-      if (ItemValue73=3) then
-      begin
-        GetHandshakeChar := 67;
-        exit;
+      end else begin
+        if Val7=3 then begin
+          GetHandshakeChar := 67;
+        end else begin
+          GetHandshakeChar := 21;
+        end;
       end;
     end;
   end;
-  GetHandshakeChar := 21;
 end;
 { Start the timeout. }
-procedure ApXmodemSetStatus(Arg5: pointer);
-var Temp3: TByteArray8;
-  Val7: byte absolute Temp3;
-  Num8: word;
-  Idx: integer absolute Num8;
-  Val8: byte;
-  Idx2: integer;
+procedure ApXmodemSetStatus(Arg: pointer);
+var
+  Val46: array[1..8] of byte;
+  Val47: byte absolute Val46;
+  Temp23: TByteArray8 absolute Val46;
+  Buf265: array[1..2] of byte;
+  Num35: word absolute Buf265;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val50: byte;
+  Val51: byte;
+  Num36: word absolute Val51;
 begin
-  with PVariant37(YP(Arg5)^)^ do
-  begin
-    Idx2 := DigiNum3Index;
-    FlushOutBuffer(ItemIndex49, ItemIndex48);
-    UILongView(ItemCount24, 24);
-    UILongView(ItemCount24, 24);
-    UILongView(ItemCount24, 24);
-    NewTimer(Val7, 3);
-    while ((DigiNum3Index=0) and ((OutBuffUsed(ItemCount24)<>0) and (not ApComCheckTimer(ItemPtr25, Temp3)))) do
-    begin
+  with PFields7(PPointerAt0(longint(Arg))^)^ do begin
+    Num36 := PortStatus;
+    FlushOutBuffer(Total8);
+    UIAddr2View(Total8, 24);
+    UIAddr2View(Total8, 24);
+    UIAddr2View(Total8, 24);
+    NewTimer(Val47, 3);
+    while (PortStatus=0) and (OutBuffUsed(Total8)<>0) and (ApComCheckTimer(Addr, Temp23)=0) do begin
     end;
-    Num8 := ((ItemWord22 div ItemWord23) * 18);
-    if (Idx=0) then
-      Idx := 9;
-    NewTimer(Val7, Num8);
+    if Num10=0 then begin
+      Num10 := 1;
+    end;
+    Num35 := (Num11 div Num10) * 18;
+    if Num35=0 then begin
+      Num35 := 9;
+    end;
+    NewTimer(Val47, Num35);                                             { Start the timeout. }
     repeat
-      if (UILong2View(ItemCount24)<>0) then
-        RegFLongView(ItemCount24, Val8);
-    until TimerExpired(Temp3);
+      if UIAddr3View(Total8)<>0 then begin
+        InfoAddrView(Total8, @Val49);
+      end;
+    until TimerExpired(Temp23)<>0;
   end;
-  if (Idx2=0) then
-    DigiNum3Index := 9902
-  else
-    DigiNum3Index := Idx2;
+  if Num36=0 then begin
+    SetPortStatus(9902);
+  end else begin
+    SetPortStatus(Num36);
+  end;
 end;
-{ Set the Xmodem block. }
-procedure SetApXmodem2(Arg5: pointer);
-var Idx3: integer;
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus9(Arg: pointer);
+var
+  Val52: array[1..2] of byte;
+  Num37: word absolute Val52;
 begin
-  Idx3 := DigiNum3Index;
-  ApXmodemSetStatus(Arg5);
-  DigiLong3View(YL(YP(Arg5)^)^, 9902);
-  ShowLastStatus(Arg5);
-  if (Idx3<>2926) then
-    DigiNum3Index := Idx3;
+  Num37 := PortStatus;
+  ApXmodemSetStatus(Arg);
+  FaxCAddr3View(PLongAt0(PLongAt0(longint(Arg))^)^, 9902);
+  ShowLastStatus(Arg);
+  if Num37<>2926 then begin
+    SetPortStatus(Num37);
+  end;
 end;
-{ Ap xmodem set status. }
-function ApXmodemSetStatus2(Arg5: pointer): boolean;
-var padL: array[1..8] of byte;
+{ Check the result of the port operation. }
+function ApXmodemSetStatus2(Arg: pointer): byte;
+var
+  Arg6: array[1..8] of byte;
 begin
-  if (PDataView(YP(YP(Arg5)^)^)^.Temp<>0) then
-  begin
-    DigiNum3Index := 2926;
-    SetApXmodem2(Arg5);
-    ApXmodemSetStatus2 := true;
-  end
-  else
-    ApXmodemSetStatus2 := false;
+  if (PFieldAt121(PLongAt0(PLongAt0(longint(Arg))^)^)^.v)<>0 then begin
+    SetPortStatus(2926);
+    ApXmodemSetStatus9(Arg);
+    ApXmodemSetStatus2 := 1;
+  end else begin
+    ApXmodemSetStatus2 := 0;
+  end;
 end;
-{ Return the Xmodem block. }
-function GetApXmodem(Arg5: pointer): boolean;
-var Val9: byte;
+{ Check the result of the port operation. }
+function ApXmodemSetStatus10(Arg: pointer): byte;
+var
+  Val52: byte;
+  Val53: byte absolute Val52;
 begin
-  with PVariant38(Arg5)^ do
-  begin
-    with PVariant39(ItemPtr26)^ do
-    begin
-      RegFLongView(ItemCount25, Val9);
-      if (DigiNum3Index<>0) then
-      begin
-        inc(ItemIndex50);
-        inc(ItemIndex51);
-      end
-      else
-      begin
-        case Val9 of
-          24:
-            DigiLong3View(ItemCount25, 9901);
-          21:
-            ItemValue76 := 1;
-          67:
-          begin
-            ItemValue76 := 3;
-            if (ItemValue75=0) then
-              ItemValue75 := 1;
+  with PFields8(Arg)^ do begin
+    with PFields9(Addr)^ do begin
+      InfoAddrView(Total9, @Val53);
+      if PortStatus<>0 then begin
+        inc(Num12);
+        inc(Num13);
+      end else begin
+        case Val53 of
+          24: begin
+            FaxCAddr3View(Total9, 9901);
           end;
-          71:
-          begin
-            ItemValue74 := 1;
-            ItemValue76 := 3;
+          21: begin
+            Val7 := 1;
           end;
-        else
-          inc(ItemIndex50);
-          inc(ItemIndex51);
-          DigiNum3Index := 9914;
+          67: begin
+            Val7 := 3;
+            if Val8=0 then begin
+              Val8 := 1;
+            end;
+          end;
+          71: begin
+            Val5 := 1;
+            Val7 := 3;
+          end;
+          else begin
+            inc(Num12);
+            inc(Num13);
+            SetPortStatus(9914);
+          end;
         end;
       end;
     end;
   end;
-  GetApXmodem := (DigiNum3Index=0);
+  ApXmodemSetStatus10 := byte(PortStatus=0);
 end;
-{ Ap xmodem set status. }
-function ApXmodemSetStatus3(Arg5: pointer): boolean;
-var Val9: byte;
+{ Check the result of the port operation. }
+function ApXmodemSetStatus3(Arg: pointer): byte;
+var
+  Val52: byte;
+  Val53: byte absolute Val52;
 begin
-  with PVariant2(Arg5)^ do
-  begin
-    with PVariant3(ItemPtr2)^ do
-    begin
-      if (ItemValue6<>0) then
-      begin
-        DigiNum3Index := 0;
-        inc(ItemCount3, ItemWord);
-        dec(ItemCount2, ItemWord);
-        if (ItemCount2<0) then
-          ItemCount2 := 0;
-        ItemCount4 := ElapsedTime(ItemField);
-        inc(ItemIndex5);
-        inc(ItemCount5, ItemWord);
-        if (UILong2View(ItemCount)<>0) then
-        begin
-          RegFLongView(ItemCount, Val9);
-          if (Val9=24) then
-            DigiLong3View(ItemCount, 9902);
+  with PFields10(Arg)^ do begin
+    with PFields11(Addr)^ do begin
+      if Val5<>0 then begin
+        SetPortStatus(0);
+        inc(Total10, Num9);
+        dec(Total11, Num9);
+        if Total11<0 then begin
+          Total11 := 0;
         end;
-        ApXmodemSetStatus3 := (DigiNum3Index=0);
-        exit;
-      end;
-      RegFLongView(ItemCount, Val9);
-      if (Val9<>24) then
-        ItemValue7 := 0;
-      if (DigiNum3Index=0) then
-      begin
-        case Val9 of
-          6:
-          begin
-            dec(ItemIndex2, ItemIndex4);
-            inc(ItemIndex3, ItemIndex4);
-            inc(ItemCount3, ItemWord);
-            dec(ItemCount2, ItemWord);
-            if (ItemCount2<0) then
-              ItemCount2 := 0;
-            ItemCount4 := ElapsedTime(ItemField);
-            inc(ItemIndex5);
-            inc(ItemCount5, ItemWord);
+        Total12 := ElapsedTime(Temp);
+        inc(Num16);
+        inc(Total13, Num9);
+        if UIAddr3View(Total9)<>0 then begin
+          InfoAddrView(Total9, @Val53);
+          if Val53=24 then begin
+            FaxCAddr3View(Total9, 9902);
           end;
-          24:
-          begin
-            inc(ItemValue7);
-            if (ItemValue7>=2) then
-              DigiLong3View(ItemCount, 9902);
-          end;
-        else
-          inc(ItemIndex6);
-          inc(ItemIndex7);
-          DigiLong3View(ItemCount, 19914);
         end;
-      end
-      else
-      begin
-        inc(ItemIndex6);
-        inc(ItemIndex7);
+        ApXmodemSetStatus3 := byte(PortStatus=0);
+      end else begin
+        InfoAddrView(Total9, @Val53);
+        if Val53<>24 then begin
+          Val10 := 0;
+        end;
+        if PortStatus=0 then begin
+          case Val53 of
+            6: begin
+              dec(Num14, Num9);
+              inc(Num15, Num9);
+              inc(Total10, Num9);
+              dec(Total11, Num9);
+              if Total11<0 then begin
+                Total11 := 0;
+              end;
+              Total12 := ElapsedTime(Temp);
+              inc(Num16);
+              inc(Total13, Num9);
+            end;
+            24: begin
+              inc(Val10);
+              if Val10>=2 then begin
+                FaxCAddr3View(Total9, 9902);
+              end;
+            end;
+            else begin
+              inc(Num12);
+              inc(Num13);
+              FaxCAddr3View(Total9, 19914);
+            end;
+          end;
+        end else begin
+          inc(Num12);
+          inc(Num13);
+        end;
+        ApXmodemSetStatus3 := byte(PortStatus=0);
       end;
     end;
   end;
-  ApXmodemSetStatus3 := (DigiNum3Index=0);
 end;
 { Process the Xmodem block. }
-procedure ProcessApXmodem(Arg: pointer; var Arg3; Arg4: integer; Arg5: byte);
-var Idx3: integer;
-  Val10: byte;
-  Buf3: array[1..2] of byte;
-  Val11: byte absolute Buf3;
+procedure ProcessApXmodem(Arg: pointer; var Arg2; Arg3: word; Arg4: byte);
+var
+  Val52: array[1..2] of byte;
+  Idx2: integer absolute Val52;
+  Val54: byte;
+  Val55: byte absolute Val54;
+  Val50: byte;
+  Val56: byte;
+  Val57: byte absolute Val56;
 begin
-  with PVariant4(Arg)^ do
-  begin
-    with PVariant5(ItemPtr3)^ do
-    begin
-      if (ItemValue10<ItemWord3) then
-      begin
-        if ((ItemValue9<>0) and (ItemIndex10=1024)) then
-        begin
-          ItemIndex10 := 128;
-          ItemValue8 := 1;
-          ItemIndex11 := 0;
-        end
-        else
-        begin
+  with PFields12(Arg)^ do begin
+    with PFields13(Addr)^ do begin
+      if Val3<Num12 then begin
+        if (Val<>0) and (Num9=1024) then begin
+          Num9 := 128;
+          Val9 := 1;
+          Num12 := 0;
+        end else begin
           ApXmodemSetStatus(Arg);
-          DigiLong3View(ItemCount6, 9920);
+          FaxCAddr3View(Total9, 9920);
           exit;
         end;
       end;
-      UILongView(ItemCount6, ItemValue8);
-      Val10 := ItemValue14;
-      UILongView(ItemCount6, Val10);
-      UILongView(ItemCount6, (not Val10));
-      ItemCount7 := 0;
-      ApComCopyData(ItemPtr4, TDataView(Arg3).Buf2[ItemIndex8], ItemIndex10, Val11);
-      if (ItemValue13=3) then
-      begin
-        for Idx3 := 1 to ItemIndex10 do
-          ItemCount7 := word(UpdateCrc(TDataView(Arg3).Buf2[word((longint(ItemWord2) + (Idx3 - 1)))], ItemIndex9));
-      end
-      else
-      begin
-        for Idx3 := 1 to ItemIndex10 do
-          ItemCount7 := word(UpdateChecksum(TDataView(Arg3).Buf2[word((longint(ItemWord2) + (Idx3 - 1)))], ItemIndex9));
+      UIAddr2View(Total9, Val9);
+      Val55 := Val11;
+      UIAddr2View(Total9, Val55);
+      UIAddr2View(Total9, not Val55);
+      Total14 := 0;
+      ApComCopyData(Addr2, TByteArray2Form2(Arg2)[Num15], Num9, Val57);
+      if Val7=3 then begin
+        for Idx2 := 1 to Idx do begin
+          Total14 := UpdateCrc(TByteArray2Form2(Arg2)[word(Num15 + (Idx2 - 1))], Num17);
+        end;
+      end else begin
+        for Idx2 := 1 to Idx do begin
+          Total14 := UpdateChecksum(TByteArray2Form2(Arg2)[word(Num15 + (Idx2 - 1))], Num17);
+        end;
       end;
-      if (ItemValue13=3) then
-      begin
-        ItemCount7 := word(UpdateCrc(0, ItemIndex9));
-        ItemCount7 := word(UpdateCrc(0, ItemIndex9));
-        UILongView(ItemCount6, ItemValue12);
-        UILongView(ItemCount6, ItemValue11);
-      end
-      else
-        UILongView(ItemCount6, ItemValue11);
+      if Val7=3 then begin
+        Total14 := UpdateCrc(0, Num17);
+        Total14 := UpdateCrc(0, Num17);
+        UIAddr2View(Total9, Val12);
+        UIAddr2View(Total9, Val13);
+      end else begin
+        UIAddr2View(Total9, Val13);
+      end;
     end;
   end;
 end;
-{ Set the Xmodem block. }
-procedure SetApXmodem3(Arg4: pointer; Arg5: byte);
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus11(Arg: pointer; Arg2: byte);
 begin
-  DigiNum3Index := 0;
-  with PVariant6(Arg4)^ do
-  begin
-    with PVariant7(ItemPtr5)^ do
-    begin
-      if (Arg5<>0) then
-      begin
-        ItemIndex13 := 0;
-        ItemValue15 := 0;
-        dec(ItemIndex12);
+  SetPortStatus(0);
+  with PFields14(Arg)^ do begin
+    with PFields15(Addr)^ do begin
+      if Arg2<>0 then begin
+        Num12 := 0;
+        Val14 := 0;
+        dec(Num16);
       end;
-      UILongView(ItemCount8, 4);
+      UIAddr2View(Total9, 4);
     end;
   end;
 end;
-{ Return the Xmodem block. }
-function GetApXmodem2(Arg5: pointer): boolean;
-var Val9: byte;
+{ Check the result of the port operation. }
+function ApXmodemSetStatus12(Arg: pointer): byte;
+var
+  Val52: byte;
+  Val53: byte absolute Val52;
 begin
-  with PVariant8(Arg5)^ do
-  begin
-    with PVariant9(ItemPtr6)^ do
-    begin
-      RegFLongView(ItemCount9, Val9);
-      if (DigiNum3Index=0) then
-      begin
-        case Val9 of
-          6:
-          begin
-            GetApXmodem2 := true;
-            DigiNum3Index := 9908;
+  with PFields16(Arg)^ do begin
+    with PFields17(Addr)^ do begin
+      InfoAddrView(Total9, @Val53);
+      if PortStatus=0 then begin
+        case Val53 of
+          6: begin
+            ApXmodemSetStatus12 := 1;
+            SetPortStatus(9908);
           end;
-          24:
-          begin
-            GetApXmodem2 := true;
-            DigiNum3Index := 9902;
+          24: begin
+            ApXmodemSetStatus12 := 1;
+            SetPortStatus(9902);
           end;
-          21:
-          begin
-            GetApXmodem2 := false;
-            inc(ItemValue16);
-            if (ItemValue16>=3) then
-            begin
-              inc(ItemIndex14);
-              inc(ItemIndex15);
+          21: begin
+            ApXmodemSetStatus12 := 0;
+            inc(Val14);
+            if Val14>=3 then begin
+              inc(Num12);
+              inc(Num13);
             end;
           end;
-        else
-          GetApXmodem2 := false;
-          inc(ItemIndex14);
-          inc(ItemIndex15);
+          else begin
+            ApXmodemSetStatus12 := 0;
+            inc(Num12);
+            inc(Num13);
+          end;
         end;
-      end
-      else
-      begin
-        GetApXmodem2 := false;
-        inc(ItemIndex14);
-        inc(ItemIndex15);
+      end else begin
+        ApXmodemSetStatus12 := 0;
+        inc(Num12);
+        inc(Num13);
       end;
     end;
   end;
 end;
 { Send handshake char. }
-procedure SendHandshakeChar(Arg4: pointer; Arg5: byte);
+procedure SendHandshakeChar(Arg: pointer; Arg2: byte);
 begin
-  with PVariant10(Arg4)^ do
-  begin
-    with PVariant11(ItemPtr7)^ do
-    begin
-      if ((ItemValue17=0) or (Arg5<>6)) then
-        UILongView(ItemCount10, Arg5);
+  with PFields18(Arg)^ do begin
+    with PFields19(Addr)^ do begin
+      if (Val5=0) or (Arg2<>6) then begin
+        UIAddr2View(Total9, Arg2);
+      end;
     end;
   end;
 end;
-{ Return the Xmodem block. }
-function GetApXmodem3(Arg3: pointer; var Arg5): boolean;
+{ Check the result of the port operation. }
+function ApXmodemSetStatus13(Arg: pointer; var Arg2): byte;
 begin
-  DigiNum3Index := 0;
-  GetApXmodem3 := false;
-  with PVariant13(Arg3)^ do
-  begin
-    with PVariant14(ItemPtr8)^ do
-    begin
-      ItemIndex18 := 0;
-      while (UILong2View(ItemCount11)<>0) do
-      begin
-        RegFLongView(ItemCount11, Arg5);
-        if (DigiNum3Index=0) then
-        begin
-          case byte(Arg5) of
-            1, 2, 4, 24:
-            begin
-              GetApXmodem3 := true;
+  SetPortStatus(0);
+  ApXmodemSetStatus13 := 0;
+  with PFields20(Arg)^ do begin
+    with PFields21(Addr)^ do begin
+      Num12 := 0;
+      while UIAddr3View(Total9)<>0 do begin
+        InfoAddrView(Total9, @Arg2);
+        if PortStatus=0 then begin
+          case byte(Arg2) of
+            1, 2, 4, 24: begin
+              ApXmodemSetStatus13 := 1;
               exit;
             end;
-          else
-            DigiLong3View(ItemCount11, 19914);
-            ItemValue21 := 0;
-            ItemValue22 := 0;
+            else begin
+              FaxCAddr3View(Total9, 19914);
+              Val15 := 0;
+              Val10 := 0;
+            end;
           end;
         end;
       end;
     end;
   end;
 end;
-{ Copy the data to the destination. }
-procedure ApXmodemSetStatus4(Arg6: pointer; var Arg; var Arg3; var Arg5);
-var Val6: byte;
-  Val9: byte;
-  Buf4: array[1..4] of byte;
-  Num9: word absolute Buf4;
-  Idx4: integer absolute Buf4;
-  Val12: byte;
-  Val7: byte;
-  padL: array[1..4] of byte;
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus4(Arg: pointer; var Arg2; var Arg3; var Arg4);
+var
+  Val44: byte;
+  Val45: byte absolute Val44;
+  Val52: byte;
+  Val53: byte absolute Val52;
+  Buf266: array[1..4] of byte;
+  Num38: word absolute Buf266;
+  Val58: byte;
+  Val59: byte absolute Val58;
+  Val46: byte;
+  Val47: byte absolute Val46;
 begin
-  DigiNum3Index := 0;
-  with PVariant15(YP(Arg6)^)^ do
-  begin
-    byte(Arg5) := 21;
-    Val6 := byte(Arg);
-    Val9 := TDataView(Arg).Val;
-    if ((not Val6)<>Val9) then
-    begin
-      inc(ItemIndex24);
-      inc(ItemIndex25);
-      FlushInBuffer(ItemIndex20, ItemIndex19);
-      ApXmodemSetStatus(Arg6);
-      DigiLong3View(ItemCount12, 9904);
-    end
-    else
-    begin
-      ItemCount13 := 0;
-      for Num9 := 3 to (ItemWord4 + 2) do
-      begin
-        if (ItemValue25=3) then
-          ItemCount13 := word(UpdateCrc(TDataView(Arg).Buf2[Idx4], ItemIndex21))
-        else
-          ItemCount13 := word(UpdateChecksum(TDataView(Arg).Buf2[Idx4], ItemIndex21));
-      end;
-      if (ItemValue25=3) then
-      begin
-        ItemCount13 := word(UpdateCrc(0, ItemIndex21));
-        ItemCount13 := word(UpdateCrc(0, ItemIndex21));
-        Val12 := TDataView(Arg).Buf2[(ItemIndex22 + 3)];
-        Val7 := TDataView(Arg).Buf2[(ItemIndex22 + 4)];
-      end
-      else
-        Val7 := TDataView(Arg).Buf2[(ItemIndex22 + 3)];
-      if (ItemValue25=3) then
-      begin
-        if ((Val12<>ItemValue24) or (Val7<>ItemValue23)) then
-        begin
-          inc(ItemIndex24);
-          inc(ItemIndex25);
-          FlushInBuffer(ItemIndex20, ItemIndex19);
-          DigiLong3View(ItemCount12, 19915);
-          exit;
+  SetPortStatus(0);
+  with PFields22(Arg)^ do begin
+    with PFields23(Addr)^ do begin
+      byte(Arg4) := 21;
+      Val45 := byte(Arg2);
+      Val53 := TOctetAt1(Arg2).v;
+      if (not Val45)<>Val53 then begin
+        inc(Num12);
+        inc(Num13);
+        FlushInBuffer(Total9);
+        ApXmodemSetStatus(Arg);
+        FaxCAddr3View(Total9, 9904);
+      end else begin
+        Total14 := 0;
+        for Num38 := 3 to Num9 + 2 do begin
+          if Val7=3 then begin
+            Total14 := UpdateCrc(TByteArray2Form2(Arg2)[Num38], Num17);
+          end else begin
+            Total14 := UpdateChecksum(TByteArray2Form2(Arg2)[Num38], Num17);
+          end;
         end;
-      end
-      else
-      begin
-        if (Val7<>ItemValue23) then
-        begin
-          inc(ItemIndex24);
-          inc(ItemIndex25);
-          FlushInBuffer(ItemIndex20, ItemIndex19);
-          DigiLong3View(ItemCount12, 19915);
-          exit;
+        if Val7=3 then begin
+          Total14 := UpdateCrc(0, Num17);
+          Total14 := UpdateCrc(0, Num17);
+          Val59 := TByteArray2Form2(Arg2)[Num9 + 3];
+          Val47 := TByteArray2Form2(Arg2)[Num9 + 4];
+        end else begin
+          Val47 := TByteArray2Form2(Arg2)[Num9 + 3];
         end;
-      end;
-      if (byte((ItemIndex23 - 1))=Val6) then
-      begin
-        byte(Arg5) := 6;
-        ItemIndex24 := 0;
-        DigiLong3View(ItemCount12, 19903);
-      end
-      else
-      begin
-        if (Val6<>ItemValue26) then
-        begin
-          ApXmodemSetStatus(Arg6);
-          DigiLong3View(ItemCount12, 9904);
-        end
-        else
-        begin
-          byte(Arg5) := 6;
-          DigiNum3Index := 0;
-          move(TDataView(Arg).Val2, Arg, ItemIndex22);
-          inc(ItemIndex23);
-          inc(ItemCount15, ItemWord4);
-          dec(ItemCount14, ItemWord4);
-          if (ItemCount14<0) then
-            ItemCount14 := 0;
-          ItemCount16 := ElapsedTime(ItemField2);
-          ItemIndex24 := 0;
-          integer(Arg3) := ItemIndex22;
+        if Val7=3 then begin
+          if (Val59<>Val12) or (Val47<>Val13) then begin
+            inc(Num12);
+            inc(Num13);
+            FlushInBuffer(Total9);
+            FaxCAddr3View(Total9, 19915);
+            exit;
+          end;
+        end else begin
+          if Val47<>Val13 then begin
+            inc(Num12);
+            inc(Num13);
+            FlushInBuffer(Total9);
+            FaxCAddr3View(Total9, 19915);
+            exit;
+          end;
+        end;
+        if byte(Num16 - 1)=Val45 then begin
+          byte(Arg4) := 6;
+          Num12 := 0;
+          FaxCAddr3View(Total9, 19903);
+        end else begin
+          if Val45<>Val11 then begin
+            ApXmodemSetStatus(Arg);
+            FaxCAddr3View(Total9, 9904);
+          end else begin
+            byte(Arg4) := 6;
+            SetPortStatus(0);
+            move(TOctetAt2(Arg2).v, Arg2, Num9);
+            inc(Num16);
+            inc(Total10, Num9);
+            dec(Total11, Num9);
+            if Total11<0 then begin
+              Total11 := 0;
+            end;
+            Total12 := ElapsedTime(Temp);
+            Num12 := 0;
+            word(Arg3) := Num9;
+          end;
         end;
       end;
     end;
   end;
 end;
 { Start the timeout. }
-function ApXmodemStartTimer(Arg5: pointer): boolean;
+function ApXmodemStartTimer(Arg: pointer): byte;
 begin
-  with PVariant16(Arg5)^ do
-  begin
-    with PVariant17(ItemPtr9)^ do
-    begin
-      NewTimer(ItemValue27, ItemWord5);
-      inc(ItemIndex26);
-      if (ItemWord7>ItemWord6) then
-      begin
-        ApXmodemStartTimer := false;
-        DigiLong3View(ItemCount17, 2923);
-        exit;
+  with PFields24(Arg)^ do begin
+    with PFields25(Addr)^ do begin
+      NewTimer(Val16, Num18);
+      inc(Num19);
+      if Num19>Num20 then begin
+        ApXmodemStartTimer := 0;
+        FaxCAddr3View(Total9, 2923);
+      end else begin
+        ApXmodemStartTimer := 1;
       end;
     end;
   end;
-  ApXmodemStartTimer := true;
 end;
-{ Ap xmodem set status. }
-procedure ApXmodemSetStatus5(Arg5: pointer);
-var Total3: longint absolute Arg5;
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus5(Arg: pointer);
 begin
-  with PVariant18(Arg5)^ do
-  begin
-    with PVariant19(ItemPtr10)^ do
-    begin
-      ItemValue31 := 1;
-      ItemIndex27 := 0;
-      PDataView(ItemPtr11)^.Val4 := 1;
-      ResetStatus(Arg5);
-      ItemValue29 := 1;
-      ShowFirstStatus(Arg5);
-      if (ItemField3(Total3, ItemValue30)=0) then
-      begin
-        ShowLastStatus(Arg5);
-        PDataView(ItemPtr11)^.Val4 := 0;
-        exit;
+  with PFields26(Arg)^ do begin
+    with PFields27(Addr)^ do begin
+      Val18 := 1;
+      Num21 := 0;
+      POctetAt107(Total9)^.v := 1;
+      ResetStatus(Arg);
+      Val7 := 1;
+      ShowFirstStatus(Arg);
+      if (Temp2(longint(Arg), @Val19))=0 then begin
+        ShowLastStatus(Arg);
+        POctetAt107(Total9)^.v := 0;
+      end else begin
+        Val20 := 1;
+        Val17 := 0;
+        SetPortStatus(0);
       end;
-      ItemValue32 := 1;
     end;
-    ItemValue28 := 0;
-    ItemCount18 := 0;
   end;
-  DigiNum3Index := 0;
 end;
 { Check for timeout. }
-function ApXmodemSetStatus6(Arg5: pointer): byte;
-label Branch;
-var Total3: longint absolute Arg5;
-  padL: array[1..1] of byte;
+function ApXmodemSetStatus6(Arg: pointer): byte;
+var
+  Val60: byte; label Branch;
 begin
-  with PVariant20(Arg5)^ do
-  begin
-    with PVariant21(ItemPtr12)^ do
-    begin
-      if ApXmodemSetStatus2(Arg5) then
-      begin
-        ItemValue42 := 11;
-        ItemValue45 := 0;
+  with PFields28(Arg)^ do begin
+    with PFields29(Addr)^ do begin
+      if ApXmodemSetStatus2(Arg)<>0 then begin
+        Val17 := 11;
+      end else begin
+        if (TimerExpired(Temp4)<>0) or (Val20<>0) then begin
+          Val20 := 0;
+          NewTimer(Val23, Num23);
+          ApAbsPclSetStatus5(Arg, 0, 0);
+        end;
       end;
-      if (TimerExpired(ItemField7) or (ItemValue45<>0)) then
-      begin
-        ItemValue45 := 0;
-        NewTimer(ItemValue44, ItemWord14);
-        SetApAbsPcl4(Arg5, 0, 0);
-      end;
-      case ItemValue42 of
-        0:
-        begin
-          ResetStatus(Arg5);
-          ItemValue39 := 0;
-          if (not TryGetMem(ItemValue40, 1029)) then
-          begin
-            DigiLong3View(ItemCount19, 8);
-            ShowLastStatus(Arg5);
-            ApXmodemSetStatus6 := 2;
-            PDataView(ItemPtr14)^.Val4 := 0;
-            exit;
-          end;
-          ItemField5 := UpperText(ItemText);
-          ItemField6(Total3, 4);
-          ItemField8(Total3);
-          if (DigiNum3Index<>0) then
-          begin
-            ItemValue42 := 11;
+      case Val17 of
+        0: begin
+          ResetStatus(Arg);
+          Val21 := 0;
+          Temp5 := UpperText(Temp6);
+          Temp7(longint(Arg), 4);
+          Temp8(longint(Arg));
+          if PortStatus<>0 then begin
+            Val17 := 11;
             goto Branch;
           end;
-          ItemIndex35 := ItemValue35;
-          if (InBuffUsed(ItemIndex32, ItemIndex31)>1) then
-            FlushInBuffer(ItemIndex32, ItemIndex31);
-          ItemValue42 := 1;
-          ItemIndex33 := 0;
-          if (not ApXmodemStartTimer(Arg5)) then
-            ItemValue42 := 11;
+          Num16 := Val4;
+          if InBuffUsed(Total9)>1 then begin
+            FlushInBuffer(Total9);
+          end;
+          Val17 := 1;
+          Num19 := 0;
+          if ApXmodemStartTimer(Arg)=0 then begin
+            Val17 := 11;
+          end;
         end;
-        1:
-        begin
-          if (UILong2View(ItemCount19)<>0) then
-          begin
-            if GetApXmodem(Arg5) then
-            begin
-              NewTimer(ItemValue43, 1);                                 { Start the timeout. }
-              NewTimer(ItemValue38, ItemWord11);
-              ItemValue42 := 2;
-              ItemCount20 := 0;
-              if (ItemValue36<>0) then
-                ItemValue34 := 0;
-            end
-            else
-            begin
-              if (DigiNum3Index=9901) then
-                ItemValue42 := 11
-              else
-              begin
-                if (not ApXmodemStartTimer(Arg5)) then
-                  ItemValue42 := 11;
+        1: begin
+          if UIAddr3View(Total9)<>0 then begin
+            if ApXmodemSetStatus10(Arg)<>0 then begin
+              NewTimer(Val24, 1);                                       { Start the timeout. }
+              NewTimer(Val16, Num24);
+              Val17 := 2;
+              Total13 := 0;
+              if Val5<>0 then begin
+                Val3 := 0;
               end;
-            end;
-          end
-          else
-          begin
-            if (TimerExpired(ItemField4) and (not ApXmodemStartTimer(Arg5))) then
-              ItemValue42 := 11;
-          end;
-        end;
-        2:
-        begin
-          ItemIndex30 := ItemIndex34;
-          ItemIndex28 := ItemIndex34;
-          ItemIndex29 := 1;
-          ItemIndex36 := 0;
-          ItemValue39 := ItemField9(Total3, POctet(ItemPtr13)^, ItemValue41);
-          ItemValue42 := 3;
-          NewTimer(ItemValue38, ItemWord11);                            { Start the timeout. }
-        end;
-        3:
-        begin
-          if ((ItemWord10 + 5)<OutBuffFree(ItemIndex32, ItemIndex31)) then
-            ItemValue42 := 4
-          else
-          begin
-            if TimerExpired(ItemField4) then
-            begin
-              DigiLong3View(ItemCount19, 2921);
-              ItemValue42 := 11;
-            end;
-          end;
-        end;
-        4:
-        begin
-          if (ItemWord9<=0) then
-            ItemValue42 := 8
-          else
-          begin
-            if (DigiNum3Index=0) then
-            begin
-              ProcessApXmodem(Arg5, POctet(ItemPtr13)^, ItemIndex34, 32);
-              if (DigiNum3Index<>0) then
-              begin
-                FlushOutBuffer(ItemIndex32, ItemIndex31);
-                ItemValue42 := 11;
-              end;
-              if (ItemValue36<>0) then
-                ItemValue42 := 6
-              else
-              begin
-                ItemValue42 := 5;
-                NewTimer(ItemValue38, 1092);                            { Start the timeout. }
-              end;
-              ItemValue45 := 1;
-            end;
-          end;
-        end;
-        5:
-        begin
-          if ((OutBuffUsed(ItemCount19)<=1) or TimerExpired(ItemField4)) then
-          begin
-            NewTimer(ItemValue38, ItemValue33);
-            ItemValue42 := 6;
-          end;
-        end;
-        6:
-        begin
-          if ((UILong2View(ItemCount19)<>0) or (ItemValue36<>0)) then
-          begin
-            if ApXmodemSetStatus3(Arg5) then
-            begin
-              if (ItemValue39<>0) then
-              begin
-                ItemValue42 := 7;
-                NewTimer(ItemValue38, (Secs2Tics((PDataView(ItemPtr14)^.Num7 div ItemWord13)) * 2));
-              end
-              else
-                ItemValue42 := 2;
-            end
-            else
-            begin
-              if (DigiNum3Index=9902) then
-              begin
-                FlushOutBuffer(ItemIndex32, ItemIndex31);
-                ItemValue42 := 11;
-              end
-              else
-              begin
-                if (ItemValue37>0) then
-                  ItemValue42 := 6
-                else
-                begin
-                  ItemValue42 := 3;
-                  DigiNum3Index := 0;
+            end else begin
+              if PortStatus=9901 then begin
+                Val17 := 11;
+              end else begin
+                if ApXmodemStartTimer(Arg)=0 then begin
+                  Val17 := 11;
                 end;
               end;
             end;
-          end
-          else
-          begin
-            if TimerExpired(ItemField4) then
-            begin
-              ItemValue42 := 4;
-              inc(ItemIndex36);
-              inc(ItemIndex37);
+          end else begin
+            if (TimerExpired(Temp3)<>0) and (ApXmodemStartTimer(Arg)=0) then begin
+              Val17 := 11;
             end;
           end;
         end;
-        7:
-        begin
-          if ((OutBuffUsed(ItemCount19)<=1) or TimerExpired(ItemField4)) then
-            ItemValue42 := 8;
-        end;
-        8:
-        begin
-          SetApXmodem3(Arg5, 1);
-          if (ItemValue36<>0) then
-            NewTimer(ItemValue38, (ItemValue33 + ItemWord8))            { Start the timeout. }
-          else
-            NewTimer(ItemValue38, ItemValue33);
-          ItemValue42 := 10;
-        end;
-        9:
-        begin
-          SetApXmodem3(Arg5, 0);
-          NewTimer(ItemValue38, ItemValue33);
-          if (ItemValue34>=ItemWord12) then
-            ItemValue42 := 10
-          else
-          begin
-            ItemValue42 := 11;
-            DigiLong3View(ItemCount19, 9920);
+        2: begin
+          Num22 := Num9;
+          Num14 := Num9;
+          Num15 := 1;
+          Num12 := 0;
+          Val21 := Temp9(longint(Arg), @Addr3^, @Val22);
+          if PortStatus=0 then begin
+            Val17 := 3;
+            NewTimer(Val16, Num24);                                     { Start the timeout. }
+          end else begin
+            Val17 := 11;
           end;
         end;
-        10:
-        begin
-          if (UILong2View(ItemCount19)<>0) then
-          begin
-            if GetApXmodem2(Arg5) then
-              ItemValue42 := 11
-            else
-              ItemValue42 := 9;
-          end
-          else
-          begin
-            if TimerExpired(ItemField4) then
-              ItemValue42 := 9;
+        3: begin
+          if (Num9 + 5)<OutBuffFree(Total9) then begin
+            Val17 := 4;
+          end else begin
+            if TimerExpired(Temp3)<>0 then begin
+              FaxCAddr3View(Total9, 2921);
+              Val17 := 11;
+            end;
           end;
         end;
-        11:
-        begin
-          if (DigiNum3Index=9902) then
-            FlushInBuffer(ItemIndex32, ItemIndex31);
-          ItemField10(Total3);
-          if (DigiNum3Index=9908) then
-          begin
-            DigiNum3Index := 0;
-            ItemField6(Total3, 5);
-          end
-          else
-            ItemField6(Total3, 6);
-          ShowLastStatus(Arg5);
-          ReleaseMem(ItemValue40, 1029);
-          ItemValue42 := 12;
-          PDataView(ItemPtr14)^.Val4 := 0;
+        4: begin
+          if Num22<=0 then begin
+            Val17 := 8;
+          end else begin
+            if PortStatus=0 then begin
+              ProcessApXmodem(Arg, Addr3^, Num9, 32);
+              if PortStatus<>0 then begin
+                FlushOutBuffer(Total9);
+                Val17 := 11;
+              end;
+              if Val5<>0 then begin
+                Val17 := 6;
+              end else begin
+                Val17 := 5;
+                NewTimer(Val16, 1092);                                  { Start the timeout. }
+              end;
+              Val20 := 1;
+            end;
+          end;
+        end;
+        5: begin
+          if (OutBuffUsed(Total9)<=1) or (TimerExpired(Temp3)<>0) then begin
+            NewTimer(Val16, Val2);
+            Val17 := 6;
+          end;
+        end;
+        6: begin
+          if (UIAddr3View(Total9)<>0) or (Val5<>0) then begin
+            if ApXmodemSetStatus3(Arg)<>0 then begin
+              if Val21<>0 then begin
+                Val17 := 7;
+                if Num25=0 then begin
+                  Num25 := 1;
+                end;
+                NewTimer(Val16, (Secs2Tics((PWordAt8(Total9)^.v) div Num25)) * 2);
+              end else begin
+                Val17 := 2;
+              end;
+            end else begin
+              if PortStatus=9902 then begin
+                FlushOutBuffer(Total9);
+                Val17 := 11;
+              end else begin
+                if Val10>0 then begin
+                  Val17 := 6;
+                end else begin
+                  Val17 := 3;
+                  SetPortStatus(0);
+                end;
+              end;
+            end;
+          end else begin
+            if TimerExpired(Temp3)<>0 then begin
+              Val17 := 4;
+              inc(Num12);
+              inc(Num13);
+            end;
+          end;
+        end;
+        7: begin
+          if (OutBuffUsed(Total9)<=1) or (TimerExpired(Temp3)<>0) then begin
+            Val17 := 8;
+          end;
+        end;
+        8: begin
+          ApXmodemSetStatus11(Arg, 1);
+          if Val5<>0 then begin
+            NewTimer(Val16, Val2 + Num6);                               { Start the timeout. }
+          end else begin
+            NewTimer(Val16, Val2);
+          end;
+          Val17 := 10;
+        end;
+        9: begin
+          ApXmodemSetStatus11(Arg, 0);
+          NewTimer(Val16, Val2);
+          if Val3>=Num12 then begin
+            Val17 := 10;
+          end else begin
+            Val17 := 11;
+            FaxCAddr3View(Total9, 9920);
+          end;
+        end;
+        10: begin
+          if UIAddr3View(Total9)<>0 then begin
+            if ApXmodemSetStatus12(Arg)<>0 then begin
+              Val17 := 11;
+            end else begin
+              Val17 := 9;
+            end;
+          end else begin
+            if TimerExpired(Temp3)<>0 then begin
+              Val17 := 9;
+            end;
+          end;
+        end;
+        11: begin
+          if PortStatus=9902 then begin
+            FlushInBuffer(Total9);
+          end;
+          Temp10(longint(Arg));
+          if PortStatus=9908 then begin
+            SetPortStatus(0);
+            Temp7(longint(Arg), 5);
+          end else begin
+            Temp7(longint(Arg), 6);
+          end;
+          ShowLastStatus(Arg);
+          Val17 := 12;
+          POctetAt107(Total9)^.v := 0;
         end;
       end;
     end;
-Branch:
-    case ItemValue42 of
-      0, 2, 4, 8, 9, 11:
+    Branch: ;
+    case Val17 of
+      0, 2, 4, 8, 9, 11: begin
         ApXmodemSetStatus6 := 0;
-      7, 1, 3, 5, 6, 10:
+      end;
+      7, 1, 3, 5, 6, 10: begin
         ApXmodemSetStatus6 := 1;
-      12:
+      end;
+      12: begin
         ApXmodemSetStatus6 := 2;
+      end;
     end;
   end;
 end;
-{ Ap xmodem check status. }
-procedure ApXmodemCheckStatus(Arg5: pointer);
-var Val6: byte;
-  Total3: longint absolute Arg5;
+{ Check the result of the port operation. }
+procedure ApXmodemCheckStatus(Arg: pointer);
+var
+  Val44: byte;
+  Val45: byte absolute Val44;
 begin
-  with PVariant22(Arg5)^ do
-  begin
-    with PVariant24(ItemPtr15)^ do
-    begin
-      ApXmodemSetStatus5(Arg5);
-      if (DigiNum3Index<>0) then exit;
-      ItemValue46 := 0;
+  with PFields30(Arg)^ do begin
+    with PFields31(Addr)^ do begin
+      ApXmodemSetStatus5(Arg);
+      if PortStatus<>0 then begin
+        exit;
+      end;
+      Val17 := 0;
       repeat
-        Val6 := ApXmodemSetStatus6(Arg5);
-        if (Val6=1) then
-          ItemField11(Total3);
-      until (Val6=2);
+        Val45 := ApXmodemSetStatus6(Arg);
+        if Val45=1 then begin
+          Temp11(longint(Arg));
+        end;
+      until Val45=2;
     end;
   end;
 end;
-{ Set the Xmodem block. }
-procedure SetApXmodem4(Arg5: pointer);
+{ Check the result of the port operation. }
+procedure ApXmodemSetStatus14(Arg: pointer);
 begin
-  with PVariant25(Arg5)^ do
-  begin
-    with PVariant26(ItemPtr17)^ do
-    begin
-      PDataView(ItemPtr18)^.Val4 := 1;
-      ItemValue51 := 0;
-      ItemValue50 := 13;
-      ItemValue52 := 1;
+  with PFields32(Arg)^ do begin
+    with PFields33(Addr)^ do begin
+      POctetAt107(Total9)^.v := 1;
+      Val25 := 0;
+      Val17 := 13;
+      Val20 := 1;
     end;
-    ItemCount21 := 0;
   end;
-  DigiNum3Index := 0;
-  ResetStatus(Arg5);
+  SetPortStatus(0);
+  ResetStatus(Arg);
 end;
 { Call the Xmodem block. }
-function RunApXmodem2(Arg5: pointer): byte;
-label Branch2;
-var Val9: byte;
-  Idx5: integer;
-  Val5: byte absolute Idx5;
-  Num10: word absolute Idx5;
-  Val11: byte;
-  Idx6: integer;
-  Idx7: integer;
-  Num11: word absolute Idx7;
-  Total3: longint absolute Arg5;
-  { Free ap xmodem. }
-  procedure FreeApXmodem2(Val13: byte);
+function RunApXmodem2(Arg: pointer): byte;
+var
+  Val52: byte;
+  Val53: byte absolute Val52;
+  Buf264: array[1..2] of byte;
+  Val43: byte absolute Buf264;
+  Num39: word absolute Buf264;
+  Val56: byte;
+  Val57: byte absolute Val56;
+  Val50: byte;
+  Val58: byte;
+  Num40: word absolute Val58;
+  Val61: byte;
+  Val62: byte;
+  Num41: word absolute Val62; label Branch2;
+  { Set the Xmodem block. }
+  procedure SetApXmodem6(Val63: byte);
   begin
-    with PVariant27(Arg5)^ do
-    begin
-      with PVariant28(ItemPtr19)^ do
-      begin
-        if (Val13<>0) then
-          ReleaseMem(ItemValue53, 1029);
-        ShowLastStatus(Arg5);
-        ItemValue54 := 20;
-        PDataView(ItemPtr20)^.Val4 := 0;
+    with PFields34(Arg)^ do begin
+      with PFields35(Addr)^ do begin
+        ShowLastStatus(Arg);
+        Val17 := 20;
+        POctetAt107(Total9)^.v := 0;
       end;
     end;
   end;
   { Start the timeout. }
-  function ApXmodemSetStatus7: boolean;
+  function ApXmodemSetStatus7: byte;
   begin
-    with PVariant29(Arg5)^ do
-    begin
-      with PVariant30(ItemPtr21)^ do
-      begin
-        inc(ItemIndex38);
-        inc(ItemIndex39);
-        if (ItemValue55<ItemWord15) then
-        begin
-          ApXmodemSetStatus7 := true;
-          DigiLong3View(YL(YP(Arg5)^)^, 2923);
-          exit;
+    with PFields36(Arg)^ do begin
+      with PFields37(Addr4)^ do begin
+        inc(Num26);
+        inc(Num27);
+        if Val26<Num26 then begin
+          ApXmodemSetStatus7 := 1;
+          FaxCAddr3View(PLongAt0(PLongAt0(longint(Arg))^)^, 2923);
+        end else begin
+          ApXmodemSetStatus7 := 0;
         end;
       end;
     end;
-    ApXmodemSetStatus7 := false;
   end;
 begin
-  with PVariant31(Arg5)^ do
-  begin
-    with PVariant32(ItemPtr22)^ do
-    begin
-      if ApXmodemSetStatus2(Arg5) then
-        ItemValue64 := 19;
-      case ItemValue64 of
-        13:
-        begin
-          DigiNum3Index := 9909;
-          ShowFirstStatus(Arg5);
-          if (not TryGetMem(ItemValue63, 1029)) then
-          begin
-            DigiLong3View(ItemCount22, 8);
-            FreeApXmodem2(0);
+  with PFields38(Arg)^ do begin
+    with PFields39(Addr5)^ do begin
+      if ApXmodemSetStatus2(Arg)<>0 then begin
+        Val27 := 19;
+      end;
+      case Val27 of
+        13: begin
+          SetPortStatus(9909);
+          ShowFirstStatus(Arg);
+          if Val36=0 then begin
+            FaxCAddr3View(Total16, 9917);
+            SetApXmodem6(1);
+            goto Branch2;
+          end else begin
+            if (StrCaseCopyText5(Temp13)='') and (Val37<>0) then begin
+              Temp14 := GetStrCase(Temp15)+Temp13;
+            end;
+            Temp14 := UpperText(Temp13);
+          end;
+          Temp16(longint(Arg), 0);
+          if (Temp17(longint(Arg)))=0 then begin
+            ApXmodemSetStatus(Arg);
+            FaxCAddr3View(Total16, 19919);
+            Val27 := 18;
             goto Branch2;
           end;
-          if (ItemValue66=0) then
-          begin
-            DigiLong3View(ItemCount22, 9917);
-            FreeApXmodem2(1);
-            goto Branch2;
-          end
-          else
-            ItemField13 := UpperText(ItemText2);
-          ItemField14(Total3, 0);
-          if (ItemField15(Total3)=0) then
-          begin
-            ApXmodemSetStatus(Arg5);
-            DigiLong3View(ItemCount22, 19919);
-            ItemValue64 := 18;
+          Temp18(longint(Arg));
+          if PortStatus<>0 then begin
+            ApXmodemSetStatus(Arg);
+            Val27 := 19;
             goto Branch2;
           end;
-          ItemField17(Total3);
-          if (DigiNum3Index<>0) then
-          begin
-            ApXmodemSetStatus(Arg5);
-            ItemValue64 := 19;
-            goto Branch2;
+          Val28 := GetHandshakeChar(Arg);
+          Total17 := 0;
+          Val27 := 14;
+          SendHandshakeChar(Arg, Val28);
+          Num30 := 1;
+          Val29 := 0;
+          Val30 := 0;
+          NewTimer(Val31, Num31);                                       { Start the timeout. }
+          Val32 := 1;
+          if Val38=3 then begin
+            Num28 := 4;
+          end else begin
+            Num28 := 3;
           end;
-          XmodNum5Value := GetHandshakeChar(Arg5);
-          ItemCount23 := 0;
-          ItemValue64 := 14;
-          SendHandshakeChar(Arg5, XmodNum5Value);
-          ItemIndex45 := 1;
-          ItemValue60 := 0;
-          ItemValue61 := 0;
-          NewTimer(ItemValue62, ItemWord18);                            { Start the timeout. }
-          ItemValue59 := 1;
-          if (ItemValue65=3) then
-            ItemIndex41 := 4
-          else
-            ItemIndex41 := 3;
         end;
-        14:
-        begin
-          if (UILong2View(ItemCount22)<>0) then
-            ItemValue64 := 15
-          else
-          begin
-            if TimerExpired(ItemField12) then
-            begin
-              if ApXmodemSetStatus7 then
-                ItemValue64 := 19
-              else
-              begin
-                if ((XmodNum5Value=67) and (ItemWord20>3)) then
-                begin
-                  XmodNum5Value := 21;
-                  ItemIndex46 := 0;
-                  dec(ItemIndex41);
-                  ItemValue65 := 1;
+        14: begin
+          if UIAddr3View(Total16)<>0 then begin
+            Val27 := 15;
+          end else begin
+            if TimerExpired(Temp12)<>0 then begin
+              if ApXmodemSetStatus7<>0 then begin
+                Val27 := 19;
+              end else begin
+                if (Val28=67) and (Num32>3) then begin
+                  Val28 := 21;
+                  Num32 := 0;
+                  dec(Num28);
+                  Val38 := 1;
                 end;
-                UILongView(ItemCount22, XmodNum5Value);
-                NewTimer(ItemValue62, ItemWord18);                      { Start the timeout. }
+                UIAddr2View(Total16, Val28);
+                NewTimer(Val31, Num31);
               end;
             end;
           end;
         end;
-        15:
-        begin
-          if (UILong2View(ItemCount22)<>0) then
-          begin
-            if (ItemValue59<>0) then
-            begin
-              NewTimer(ItemValue67, 0);
-              ItemValue59 := 0;
-              if (ItemValue58<>0) then
-                ItemValue57 := 0;
+        15: begin
+          if UIAddr3View(Total16)<>0 then begin
+            if Val32<>0 then begin
+              NewTimer(Val39, 0);                                       { Start the timeout. }
+              Val32 := 0;
+              if Val33<>0 then begin
+                Val34 := 0;
+              end;
             end;
-            if GetApXmodem3(Arg5, Val9) then
-            begin
-              case Val9 of
-                1, 2:
-                begin
-                  if (Val9=1) then
-                    ItemIndex44 := 128
-                  else
-                    ItemIndex44 := 1024;
-                  ItemValue64 := 16;
-                  NewTimer(ItemValue62, ItemValue56);                   { Start the timeout. }
-                  ItemIndex40 := 0;
+            if ApXmodemSetStatus13(Arg, Val53)<>0 then begin
+              case Val53 of
+                1, 2: begin
+                  if Val53=1 then begin
+                    Num33 := 128;
+                  end else begin
+                    Num33 := 1024;
+                  end;
+                  Val27 := 16;
+                  NewTimer(Val31, Val35);
+                  Num29 := 0;
                 end;
-                24:
-                begin
-                  ItemValue60 := 0;
-                  inc(ItemValue61);
-                  if (ItemValue61>2) then
-                  begin
-                    ApXmodemSetStatus(Arg5);
-                    ItemValue64 := 19;
+                24: begin
+                  Val29 := 0;
+                  inc(Val30);
+                  if Val30>2 then begin
+                    ApXmodemSetStatus(Arg);
+                    Val27 := 19;
                   end;
                 end;
-                4:
-                begin
-                  ItemValue61 := 0;
-                  inc(ItemValue60);
-                  if (ItemValue60>ItemValue68) then
-                  begin
-                    UILongView(ItemCount22, 6);
-                    ItemValue64 := 19;
-                    DigiNum3Index := 9908;
-                  end
-                  else
-                  begin
-                    UILongView(ItemCount22, 21);
-                    ItemValue64 := 15;
-                    NewTimer(ItemValue62, ItemValue56);                 { Start the timeout. }
+                4: begin
+                  Val30 := 0;
+                  inc(Val29);
+                  if Val29>Val40 then begin
+                    UIAddr2View(Total16, 6);
+                    Val27 := 19;
+                    SetPortStatus(9908);
+                  end else begin
+                    UIAddr2View(Total16, 21);
+                    Val27 := 15;
+                    NewTimer(Val31, Val35);                             { Start the timeout. }
                   end;
                 end;
               end;
-            end
-            else
-            begin
-              FlushInBuffer(ItemIndex43, ItemIndex42);
-              UILongView(ItemCount22, 21);
+            end else begin
+              FlushInBuffer(Total16);
+              UIAddr2View(Total16, 21);
             end;
-          end
-          else
-          begin
-            if TimerExpired(ItemField12) then
-            begin
-              if (ItemValue60<>0) then
-              begin
-                UILongView(ItemCount22, 6);
-                ItemValue64 := 19;
-                DigiNum3Index := 9908;
-              end
-              else
-              begin
-                if (ApXmodemSetStatus7 or (ItemValue61<>0)) then
-                  ItemValue64 := 19
-                else
-                begin
-                  ItemValue64 := 14;
-                  SendHandshakeChar(Arg5, XmodNum5Value);
-                  NewTimer(ItemValue62, ItemValue56);                   { Start the timeout. }
+          end else begin
+            if TimerExpired(Temp12)<>0 then begin
+              if Val29<>0 then begin
+                UIAddr2View(Total16, 6);
+                Val27 := 19;
+                SetPortStatus(9908);
+              end else begin
+                if (ApXmodemSetStatus7<>0) or (Val30<>0) then begin
+                  Val27 := 19;
+                end else begin
+                  Val27 := 14;
+                  SendHandshakeChar(Arg, Val28);
+                  NewTimer(Val31, Val35);
                 end;
               end;
             end;
           end;
         end;
-        16:
-        begin
-          Idx7 := 1;
-          while ((UILong2View(ItemCount22)<>0) and ((Num11<10) and ((ItemWord19 + ItemWord17)>ItemWord16))) do
-          begin
-            RegFLongView(ItemCount22, Val9);
-            inc(ItemIndex40);
-            inc(Idx7);
-            PDataView(ItemPtr23)^.Buf2[ItemIndex40] := Val9;
+        16: begin
+          Num41 := 1;
+          while (UIAddr3View(Total16)<>0) and (Num41<10) and ((Num33 + Num28)>Num29) do begin
+            InfoAddrView(Total16, @Val53);
+            inc(Num29);
+            inc(Num41);
+            POctetAt0(Total15)^[Num29] := Val53;
           end;
-          if ((ItemWord19 + ItemWord17)<=ItemWord16) then
-            ItemValue64 := 17
-          else
-          begin
-            if TimerExpired(ItemField12) then
-            begin
-              DigiLong3View(ItemCount22, 12923);
-              UILongView(ItemCount22, 21);
-              ItemValue64 := 15;
-              NewTimer(ItemValue62, ItemValue56);
+          if (Num33 + Num28)<=Num29 then begin
+            Val27 := 17;
+          end else begin
+            if TimerExpired(Temp12)<>0 then begin
+              FaxCAddr3View(Total16, 12923);
+              UIAddr2View(Total16, 21);
+              Val27 := 15;
+              NewTimer(Val31, Val35);                                   { Start the timeout. }
             end;
           end;
         end;
-        17:
-        begin
-          ApXmodemSetStatus4(Arg5, POctet(ItemPtr23)^, Val5, XmodNum5Value);
-          Idx6 := DigiNum3Index;
-          SendHandshakeChar(Arg5, XmodNum5Value);
-          if (Idx6=0) then
-          begin
-            Val11 := ItemField18(Total3, POctet(ItemPtr23)^, Idx5);
-            if (DigiNum3Index=0) then
-              inc(ItemCount23, Num10)
-            else
-            begin
-              ApXmodemSetStatus(Arg5);
-              ItemValue64 := 19;
+        17: begin
+          ApXmodemSetStatus4(Arg, Addr6^, Val43, Val28);
+          Num40 := PortStatus;
+          SendHandshakeChar(Arg, Val28);
+          if Num40=0 then begin
+            Val57 := Temp19(longint(Arg), @Addr6^, Num39);
+            if PortStatus=0 then begin
+              inc(Total17, Num39);
+            end else begin
+              ApXmodemSetStatus(Arg);
+              Val27 := 19;
               goto Branch2;
             end;
-            ItemValue64 := 15;
-            NewTimer(ItemValue62, ItemValue56);                         { Start the timeout. }
-            ItemValue70 := 1;
-          end
-          else
-          begin
-            DigiNum3Index := Idx6;
-            if ((DigiNum3Index=9904) or (ItemValue58<>0)) then
-            begin
-              if (ItemValue58<>0) then
-                ApXmodemSetStatus(Arg5);
-              FlushOutBuffer(ItemIndex43, ItemIndex42);
-              ItemValue64 := 19;
+            Val27 := 15;
+            NewTimer(Val31, Val35);
+            Val41 := 1;
+          end else begin
+            SetPortStatus(Num40);
+            if (PortStatus=9904) or (Val33<>0) then begin
+              if Val33<>0 then begin
+                ApXmodemSetStatus(Arg);
+              end;
+              FlushOutBuffer(Total16);
+              Val27 := 19;
               goto Branch2;
-            end
-            else
-            begin
-              ItemValue64 := 14;
-              ItemValue70 := 1;
-              NewTimer(ItemValue62, ItemWord18);
+            end else begin
+              Val27 := 14;
+              Val41 := 1;
+              NewTimer(Val31, Num31);                                   { Start the timeout. }
               goto Branch2;
             end;
           end;
         end;
-        18:
-        begin
-          ItemField19(Total3);
-          ItemField14(Total3, 3);
-          FreeApXmodem2(1);
+        18: begin
+          Temp20(longint(Arg));
+          Temp16(longint(Arg), 3);
+          SetApXmodem6(1);
           goto Branch2;
         end;
-        19:
-        begin
-          ItemField19(Total3);
-          if (DigiNum3Index=9908) then
-          begin
-            DigiNum3Index := 0;
-            ItemField14(Total3, 1);
-          end
-          else
-            ItemField14(Total3, 2);
-          FreeApXmodem2(1);
+        19: begin
+          Temp20(longint(Arg));
+          if PortStatus=9908 then begin
+            SetPortStatus(0);
+            Temp16(longint(Arg), 1);
+          end else begin
+            Temp16(longint(Arg), 2);
+          end;
+          SetApXmodem6(1);
           goto Branch2;
         end;
       end;
-      if (TimerExpired(ItemField16) or (ItemValue70<>0)) then
-      begin
-        ItemValue70 := 0;
-        NewTimer(ItemValue69, ItemWord21);                              { Start the timeout. }
-        SetApAbsPcl4(Arg5, 0, 0);
+      if (TimerExpired(Temp21)<>0) or (Val41<>0) then begin
+        Val41 := 0;
+        NewTimer(Val42, Num34);
+        ApAbsPclSetStatus5(Arg, 0, 0);
       end;
     end;
-Branch2:
-    case ItemValue64 of
-      13, 18, 17, 19:
+    Branch2: ;
+    case Val27 of
+      13, 18, 17, 19: begin
         RunApXmodem2 := 0;
-      14, 15, 16:
+      end;
+      14, 15, 16: begin
         RunApXmodem2 := 1;
-      20:
+      end;
+      20: begin
         RunApXmodem2 := 2;
+      end;
     end;
   end;
 end;
-{ Ap xmodem check status. }
-procedure ApXmodemCheckStatus2(Arg5: pointer);
-var Val6: byte;
-  Total3: longint absolute Arg5;
-  padL: array[1..4] of byte;
+{ Check the result of the port operation. }
+procedure ApXmodemCheckStatus2(Arg: pointer);
+var
+  Val44: byte;
+  Val45: byte absolute Val44;
 begin
-  with PVariant33(YP(Arg5)^)^ do
-  begin
-    SetApXmodem4(Arg5);
-    if (DigiNum3Index<>0) then exit;
-    repeat
-      Val6 := RunApXmodem2(Arg5);
-      if (Val6=1) then
-        ItemField20(Total3);
-    until (Val6=2);
+  with PFields40(Arg)^ do begin
+    with PFields41(Addr)^ do begin
+      ApXmodemSetStatus14(Arg);
+      if PortStatus<>0 then begin
+        exit;
+      end;
+      repeat
+        Val45 := RunApXmodem2(Arg);
+        if Val45=1 then begin
+          Temp11(longint(Arg));
+        end;
+      until Val45=2;
+    end;
   end;
 end;
 end.

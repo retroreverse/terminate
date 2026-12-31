@@ -455,3 +455,61 @@ def format_pascal(text):
         lambda m: "uses " + re.sub(r"\s+", " ", m[1]) + ";",
         formatted,
     )
+
+
+def inline_labels(text):
+    """Name the local targets of BASM jumps before ordinary identifier handling."""
+
+    def block(m):
+        labels = {}
+        for label, opcode in re.findall(
+            r"(?im)^[ \t]*(@[0-9][A-F0-9]{3}):[ \t]*(\w*)", m[0]
+        ):
+            action = {
+                "shr": "ShiftRight",
+                "shl": "ShiftLeft",
+                "inc": "Advance",
+                "dec": "CountDown",
+                "lodsb": "NextChar",
+                "in": "ReadPort",
+                "cmp": "Compare",
+                "pop": "Restore",
+                "push": "Save",
+                "call": "Invoke",
+                "or": "TestBits",
+                "xor": "ClearReg",
+                "jmp": "Continue",
+                "": "Done",
+            }.get(opcode.lower(), "Step")
+            labels[label] = f"@{action}{chr(65 + len(labels))}"
+        return re.sub(r"@[0-9][a-fA-F0-9]{3}\b", lambda x: labels.get(x[0], x[0]), m[0])
+
+    return re.sub(r"(?ims)^[ \t]*asm\s*\n.*?^[ \t]*end;", block, text)
+
+
+def declarations(text):
+    """Keep each local and its absolute view on separate lines."""
+
+    def variables(m):
+        indent = m[1]
+        body = re.sub(r"\s+", " ", m[2].strip())
+        items = (
+            re.split(r"; (?=[A-Za-z]\w*: )", body) if "record" not in body else [body]
+        )
+        return (
+            indent
+            + "var\n"
+            + (";\n".join(indent + "  " + item for item in items))
+            + "\n"
+        )
+
+    text = re.sub(
+        r"(?ms)^([ \t]*)var[ \t]+(\w+: (?:(?!^\s*(?:begin|procedure|function|asm|end|var|type)\b).)*?;)[ \t]*\r?\n(?=^[ \t]*(?:begin|procedure|function|asm|\{)\b)",
+        variables,
+        text,
+    )
+    return re.sub(
+        r"(?m)^([a-zA-Z]\w*)(?=: array|=(?:\^|record|array|function|procedure|string|set|file)\b|: [\w]+(?:\[.*?\])?(?: absolute \w+)?;)",
+        r"  \1",
+        text,
+    )

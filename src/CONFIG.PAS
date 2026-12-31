@@ -1,237 +1,142 @@
 { Main configuration menu, upload/batch menus. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit Config;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure RunConfig(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; var Arg4);
-procedure RunConfig2(var Arg4);
-procedure DispatchConfig(Arg3: byte; var Arg4);
-procedure ShowConfigDevice(Arg3: integer; var Arg4);
-procedure ShowConfig(Arg3: integer; var Arg4);
-procedure ShowConfigBaud(Arg5: byte; var Arg6; Arg4: byte);
-procedure ShowConfig2(Arg3: byte; var Arg4);
-procedure ShowConfig3(Arg3: byte; var Arg4);
-procedure ShowConfig4(Arg5: byte; var Arg6; Arg4: byte);
+uses TTypes;
+procedure RunConfig3(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; var Arg4);
+procedure RunConfig2(var Arg);
+procedure DispatchConfig(Arg: byte; var Arg2);
+procedure ShowConfigDevice(Arg: word; var Arg2);
+procedure ShowConfig(Arg: word; var Arg2);
+procedure ShowConfigBaud(Arg: byte; var Arg2; Arg3: byte);
+procedure ShowConfig2(Arg: word; var Arg2);
+procedure ShowConfig3(Arg: word; var Arg2);
+procedure ShowConfig4(Arg: word; var Arg2; Arg3: byte);
 procedure ShowConfigDevice2;
-procedure ShowConfigTerminal(var Arg3; Arg6: byte; Arg4: byte);
-procedure ShowConfig5(var Arg4);
-procedure ShowConfigDial(var Arg4);
-procedure ShowConfigDial2(var Arg4);
-function ShowConfigProtocol(var Arg3; Arg4: TStr40): integer;
+procedure ShowConfigTerminal(var Arg; Arg2: byte; Arg3: byte);
+procedure ShowConfig5(var Arg);
+procedure ShowConfigDial(var Arg);
+procedure ShowConfigDial2(var Arg);
+function RunConfig5(var Arg; Arg2: TStr40; Arg3: byte): word;
 procedure ConfigAllocBufferMemory;
-procedure ShowConfigUser(var Arg4);
-procedure ShowConfigDownload(var Arg4);
-function ShowConfigSend(var Arg6; Arg4: byte): integer;
+procedure ShowConfigUser(var Arg);
+function GetConfig(Arg: byte): string;
+procedure ShowConfigDownload(var Arg);
+function ShowConfigSend(var Arg; Arg2: byte): word;
+function RunConfig4: word;
 implementation
-uses TermHelp, Dialogs, TermUI, TermUtil, WinPick, KeyInput, Windows, StrUtil, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermHelp, Dialogs, TermUI, TermUtil, TermEng, FileMgr, FileUtil, ApAbsPcl, WinPick,
+  KeyInput, TaskEnv, Windows, MouseDrv, MenuFmt, StrUtil, OpCrt;
 type
-  TBlock13=record case byte of 0: (f: byte); 1: (x: array[1..13] of byte) end;
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock1902=record case byte of 0: (f: TByteArray8); 1: (x: array[1..190] of byte) end;
-  TBlock263=record case byte of 0: (f: byte); 1: (x: array[1..263] of byte) end;
-  TBlock2632=record case byte of 0: (f: char); 1: (x: array[1..263] of byte) end;
-  TBlock2633=record case byte of 0: (f: string); 1: (x: array[1..263] of byte) end;
-  TBlock26=record case byte of 0: (f: byte); 1: (x: array[1..26] of byte) end;
-  TBlock29=record case byte of 0: (f: byte); 1: (x: array[1..29] of byte) end;
-  TBlock2=record case byte of 0: (f: byte); 1: (x: array[1..2] of byte) end;
-  TBlock22=record case byte of 0: (f: char); 1: (x: array[1..2] of byte) end;
-  TBlock31=record case byte of 0: (f: byte); 1: (x: array[1..31] of byte) end;
-  TBlock47=record case byte of 0: (f: byte); 1: (x: array[1..47] of byte) end;
-  TBlock51=record case byte of 0: (f: byte); 1: (x: array[1..51] of byte) end;
-  TBlock56=record case byte of 0: (f: byte); 1: (x: array[1..56] of byte) end;
-  TBlock562=record case byte of 0: (f: longint); 1: (x: array[1..56] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Buf2: array[0..64999] of byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+  TBlock0=array[1..2] of record v: byte; f: array[1..70] of byte end; PField=^TBlock0;
+  TBlock02=array[1..2] of TByteArray71; PField2=^TBlock02;
+TBlock03=TStr12; PField3=^TBlock03;
+  TBlock1=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of record v: byte; f: array[1..70] of byte end)
+end; PField4=^TBlock1;
+  TBlock12=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of record v: TStr65; f: array[1..5] of byte end)
+end; PField5=^TBlock12;
+  TBlock13=record case byte of 0: (p: array[0..0] of byte; v: array[1..2] of TStr70) end; PField6=^TBlock13;
+  TBlock2=record case byte of 0: (p: array[0..1] of byte; v: array[1..2] of record v: byte; f: array[1..70] of byte end)
+end; PField7=^TBlock2;
+  TBlock43=record case byte of 0: (p: array[0..66] of byte; v: array[1..2] of record v: longint; f: array[1..67] of byte
+end) end; PField8=^TBlock43;
+  TBlock545=record case byte of 0: (p: array[0..1348] of byte; v: byte) end; PField9=^TBlock545;
 var
-  UserBuf24Buffer: array[0..343] of TBlock190 absolute UserBuf24;
-  ImpoNumBuffer: array[0..343] of TBlock1902 absolute ImpoNum;
-  ConfFlag8Buffer: array[0..65519] of byte absolute ConfFlag8;
-  ConfFlag19Buffer: array[0..65519] of byte absolute ConfFlag19;
-  ProtFlag6Buffer: array[0..248] of TBlock263 absolute ProtFlag6;
-  ConfFlag42Buffer: array[0..248] of TBlock263 absolute ConfFlag42;
-  ConfFlag42Buffer2: array[0..248] of TBlock2632 absolute ConfFlag42;
-  ProtBuf2Buffer: array[0..248] of TBlock2633 absolute ProtBuf2;
-  ProtBuf3Buffer: array[0..248] of TBlock2633 absolute ProtBuf3;
-  ConfBuf7Buffer: array[0..2519] of TBlock26 absolute ConfBuf7;
-  ConfBuf7Buffer2: array[0..2519] of TStr25 absolute ConfBuf7;
-  ConfFlag44Buffer: array[0..2258] of TBlock29 absolute ConfFlag44;
-  ConfBuf9Buffer: array[0..2258] of TBlock29 absolute ConfBuf9;
-  ConfFlag45Buffer: array[0..2258] of TBlock29 absolute ConfFlag45;
-  ProtFlag20Buffer: array[0..32759] of TBlock2 absolute ProtFlag20;
-  ProtFlag21Buffer: array[0..32759] of TBlock2 absolute ProtFlag21;
-  ProtFlag21Buffer2: array[0..32759] of TBlock22 absolute ProtFlag21;
-  ConfNumBuffer: array[0..32759] of integer absolute ConfNum;
-  ModeBuf15Buffer: array[0..2112] of TBlock31 absolute ModeBuf15;
-  ModeBuf15Buffer2: array[0..2112] of TStr30 absolute ModeBuf15;
-  ConfBuf8Buffer: array[0..1393] of TBlock47 absolute ConfBuf8;
-  ConfBuf8Buffer2: array[0..1393] of TStr46 absolute ConfBuf8;
-  BaudRatesBuffer: array[0..16379] of longint absolute BaudRates;
-  ConfNum6Buffer: array[0..1283] of TBlock51 absolute ConfNum6;
-  ConfNum6Buffer2: array[0..1283] of TStr50 absolute ConfNum6;
-  ConfFlag32Buffer: array[0..1169] of TBlock56 absolute ConfFlag32;
-  StarFlag15Buffer: array[0..1169] of TBlock56 absolute StarFlag15;
-  ConfFlag40Buffer: array[0..1169] of TBlock56 absolute ConfFlag40;
-  ConfFlag41Buffer: array[0..1169] of TBlock56 absolute ConfFlag41;
-  ConfNum4Buffer: array[0..1169] of TBlock56 absolute ConfNum4;
-  InfoBuf13Buffer: array[0..1169] of TBlock562 absolute InfoBuf13;
-  ConfFlagValue: byte absolute ConfFlag;
-  ConfFlag2Value: byte absolute ConfFlag2;
-  ConfFlag3Value: byte absolute ConfFlag3;
-  ConfFlag4Value: byte absolute ConfFlag4;
-  ConfFlag9Value: byte absolute ConfFlag9;
-  ConfFlag10Value: byte absolute ConfFlag10;
-  ConfFlag11Value: byte absolute ConfFlag11;
-  ConfFlag12Value: byte absolute ConfFlag12;
-  ConfFlag13Value: byte absolute ConfFlag13;
-  ConfFlag14Value: byte absolute ConfFlag14;
-  ConfFlag15Value: byte absolute ConfFlag15;
-  ConfFlag16Value: byte absolute ConfFlag16;
-  ConfFlag17Value: byte absolute ConfFlag17;
-  ConfFlag18Value: byte absolute ConfFlag18;
-  ConfFlag20Value: byte absolute ConfFlag20;
-  ConfFlag21Value: byte absolute ConfFlag21;
-  ConfFlag22Value: byte absolute ConfFlag22;
-  ConfFlag23Value: byte absolute ConfFlag23;
-  ConfFlag24Value: byte absolute ConfFlag24;
-  ConfFlag25Value: byte absolute ConfFlag25;
-  ConfFlag26Value: byte absolute ConfFlag26;
-  ConfFlag27Value: byte absolute ConfFlag27;
-  ConfFlag28Value: byte absolute ConfFlag28;
-  ConfFlag29Value: byte absolute ConfFlag29;
-  ConfFlag30Value: byte absolute ConfFlag30;
-  ConfFlag31Value: byte absolute ConfFlag31;
-  ConfBuf6Value: byte absolute ConfBuf6;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  MainFlag8Value: byte absolute MainFlag8;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  ConfFlag38Value: byte absolute ConfFlag38;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  InfoBuf13Value: byte absolute InfoBuf13;
-  ConfFlag43Value: byte absolute ConfFlag43;
-  ConfFlag46Value: byte absolute ConfFlag46;
-  ConfFlag47Value: byte absolute ConfFlag47;
-  ConfNum7Value: byte absolute ConfNum7;
-  ConfNum8Value: byte absolute ConfNum8;
-  UILong4Value: byte absolute UILong4;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  ConfFlag49Value: byte absolute ConfFlag49;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  ConfFlag50Value: byte absolute ConfFlag50;
-  KeysFlag20Value: byte absolute KeysFlag20;
-  ConfFlag51Value: byte absolute ConfFlag51;
-  ConfFlag52Value: byte absolute ConfFlag52;
-  MainFlag16Value: byte absolute MainFlag16;
-  ConfFlag53Value: byte absolute ConfFlag53;
-  ConfFlag54Value: byte absolute ConfFlag54;
-  ConfLong2Value: byte absolute ConfLong2;
-  ConfFlag55Value: byte absolute ConfFlag55;
-  ConfFlag56Value: byte absolute ConfFlag56;
-  ConfFlag57Value: byte absolute ConfFlag57;
-  MainFlag18Value: byte absolute MainFlag18;
-  ConfFlag3Ch: char absolute ConfFlag3;
-  ConfFlag4Ch: char absolute ConfFlag4;
-  ConfFlag5Ch: char absolute ConfFlag5;
-  ConfFlag6Ch: char absolute ConfFlag6;
-  SetuFlag17Ch: char absolute SetuFlag17;
-  ConfFlag57Ch: char absolute ConfFlag57;
-  ConfigCharsView: TSB absolute ConfigChars;
-  AllCharsView: TSB absolute AllChars;
-  ModemCharsView: TSB absolute ModemChars;
-  ConfBuf10View: file absolute ConfBuf10;
-  LastKeyIndex: integer absolute LastKey;
-  ConnectRatesIndex: integer absolute ConnectRates;
-  UINum9Index: integer absolute UINum9;
-  ConfNum2Index: integer absolute ConfNum2;
-  ConfNum3Index: integer absolute ConfNum3;
-  ConfNum5Index: integer absolute ConfNum5;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  HighSpeedCount: longint absolute HighSpeed;
-  ConfLong2Count: longint absolute ConfLong2;
-  ConfLong3Count: longint absolute ConfLong3;
-  ShellEntryPtr: pointer absolute ShellEntry;
-  ShellExitPtr: pointer absolute ShellExit;
-  HelpBuf4Ptr: pointer absolute HelpBuf4;
-  InfoBuf64Text: string absolute InfoBuf64;
-  FidoFlag14Text: string absolute FidoFlag14;
-  LastKeyWord: word absolute LastKey;
-  ConfFlag7Word: word absolute ConfFlag7;
-  ConfNum5Word: word absolute ConfNum5;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
+  ConfFlagPtr: pointer absolute ConfFlag;
+  ConfigCharsView: ZSet absolute ConfigChars;
+  AllCharsView: ZSet absolute AllChars;
+  ModemCharsView: ZSet absolute ModemChars;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  BaudRatesBuffer: array[0..1] of longint absolute BaudRates;
+  HelpBufPtr: pointer absolute HelpBuf;
+  ConfFlag4Buffer: array[0..1] of byte absolute ConfFlag4;
+  ConfFlag14Buffer: array[0..1] of byte absolute ConfFlag14;
+  ConfBuf5Buffer: array[0..1] of word absolute ConfBuf5;
+  ConfNumCount: longint absolute ConfNum;
+  UITotalPtr: pointer absolute UITotal;
+  DialAddrCount: longint absolute DialAddr;
+  Slot7: array[0..1] of record v: byte; f: array[1..55] of byte end absolute SetuFlag28;
+  Slot8: array[0..1] of record v: byte; f: array[1..55] of byte end absolute SetuFlag29;
+  SetuFlag29Buffer: array[0..1] of TStr55 absolute SetuFlag29;
+  Slot9: array[0..1] of record v: longint; f: array[1..52] of byte end absolute ImpoFlag;
+  Slot10: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag29;
+  Slot11: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfFlag30;
+  Slot12: array[0..1] of record v: byte; f: array[1..55] of byte end absolute ConfBuf6;
+  MainFlag7Word: word absolute MainFlag7;
+  DialFlag12Buffer: array[0..1] of TStr50 absolute DialFlag12;
+  Slot13: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf5;
+  Slot14: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf6;
+  Slot15: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ConfFlag31;
+  Slot16: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag10;
+  DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
+  ConfBuf7Buffer: array[0..1] of TStr25 absolute ConfBuf7;
+  ExtPBufBuffer: array[0..1] of TStr46 absolute ExtPBuf;
+  UtilFlag6View: TStr46 absolute UtilFlag6;
+  Slot17: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag30;
+  Slot18: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag31;
+  Slot19: array[0..1] of record v: byte; f: array[1..28] of byte end absolute ConfFlag32;
+  ConfBuf8Buffer: array[0..1] of TStr28 absolute ConfBuf8;
+  Slot20: array[0..1] of record v: byte; f: array[1..28] of byte end absolute ProtFlag33;
+  UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
+  Slot21: array[0..1] of record v: TByteArray8; f: array[1..182] of byte end absolute ImpoBuf;
+  FileNum19Value: byte absolute FileNum19;
+  SetuNum5Value: byte absolute SetuNum5;
+  PhonNum3Value: byte absolute PhonNum3;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  FidoFlag27Text: string absolute FidoFlag27;
+  ConfTotal5Value: byte absolute ConfTotal5;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Run config. }
-procedure RunConfig(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; var Arg4);
-var Buf3: array[1..650] of byte;
-  Temp: TStr12 absolute Buf3;
-  Val: byte absolute Buf3;
-  Temp2: string absolute Buf3;
-  Temp3: TStr8;
-  Temp4: string absolute Temp3;
-  Val2: byte;
-  Val3: byte;
-  Idx: integer;
-  Idx2: integer;
-  Val4: byte absolute Idx2;
-  Buf4: array[1..2519] of TBlock13 absolute Buf3;
-  Buf5: array[1..2519] of TStr12 absolute Buf3;
+procedure RunConfig3(Arg: TStr12; Arg2: TStr128; Arg3: TStr8; var Arg4);
+var
+  Buf190: array[1..836] of byte; Val: byte; Buf191: array[1..2] of record v: longint; f: array[1..13] of byte end
+  absolute Val; Buf192: array[1..13] of byte; Buf193: array[1..2] of record v: TStr12; f: array[1..4] of byte end
+  absolute Buf192; Buf194: array[1..2] of TStr16 absolute Buf192; Buf195: array[1..2] of TByteArray17 absolute Buf192;
+  Val2: byte absolute Buf192; Temp: TStr12 absolute Buf192; Buf196: array[1..18] of byte; Temp2: TByteArray17 absolute
+  Buf196; Buf197: array[1..10] of byte; Temp3: TStr8 absolute Buf197; Val3: byte; Val4: byte absolute Val3; Val5: byte;
+  Val6: byte absolute Val5; Buf198: array[1..2] of byte; Idx: integer absolute Buf198; Buf199: array[1..2] of byte; Val7:
+  byte absolute Buf199; Idx2: integer absolute Buf199; Total8: longint absolute Buf199; Val8: byte; Val9: byte absolute
+  Val8; Buf200: array[1..3] of byte; Idx3: integer absolute Buf200; Buf201: array[1..2] of byte; Idx4: integer absolute
+  Buf201;
   { Paint config. }
   procedure PaintConfig;
   begin
-    ColourRect(1, Val4, 14, Val4, ConfFlag39Value);
+    ColourRect(1, Val7, 14, Val7, SetuFlag36);
   end;
   { Write the text in the active window. }
   procedure DrawConfig;
   begin
-    if (Val3<=Val2) then
-    begin
-      for ConfNum7Word := 1 to Val3 do
-        WriteAt(1, ConfNum7Value, ' '+PadRight(PString(@Buf4[ConfNum7Index].f)^, 13));
-    end
-    else
-    begin
-      for ConfNum7Word := 1 to Val2 do
-      begin
-        if (Val3>=(longint((Idx - Idx2)) + ConfNum7Word)) then
-          WriteAt(1, ConfNum7Value, ' '+PadRight(PString(@Buf4[word((longint((Idx - Idx2)) + ConfNum7Word))].f)^, 13))
-        else
-          ProcessWindows2(1, ConfNum7Value, 14, ConfNum7Value, ConfFlag36Value, 32);
+    if Val6<=Val4 then begin
+      for FileNum19 := 1 to Val6 do begin
+        WriteAt(1, FileNum19Value, ' '+PadRight(Buf194[FileNum19], 13));
+      end;
+    end else begin
+      for FileNum19 := 1 to Val4 do begin
+        if Val6>=((Idx - Idx2) + FileNum19) then begin
+          WriteAt(1, FileNum19Value, ' '+PadRight(Buf194[word((Idx - Idx2) + FileNum19)], 13));
+        end else begin
+          ProcessWindows2(1, FileNum19Value, 14, FileNum19Value, SetuFlag34, 32);
+        end;
       end;
     end;
   end;
   { Allow for the current screen height. }
   procedure DrawConfig2;
   begin
-    if (Idx2>1) then
-    begin
+    if Idx2>1 then begin
       dec(Idx2);
       dec(Idx);
       PaintConfig;
-    end
-    else
-    begin
-      if (Idx>1) then
-      begin
-        DispatchWindows(2, 1, 1, 14, (ScreenRowsValue - 5), 1, ConfFlag35Value);
+    end else begin
+      if Idx>1 then begin
+        DispatchWindows(2, 1, 1, 14, ScreenRows - 5, 1, SetuFlag33);
         dec(Idx);
-        WriteAt(1, Val4, ' '+PadRight(PString(@Buf4[Idx].f)^, 13));
+        WriteAt(1, Val7, ' '+PadRight(Buf194[Idx], 13));
         PaintConfig;
-      end
-      else
-      begin
-        Idx2 := Val2;
-        Idx := Val3;
+      end else begin
+        Idx2 := Val4;
+        Idx := Val6;
         DrawConfig;
       end;
     end;
@@ -239,476 +144,551 @@ var Buf3: array[1..650] of byte;
   { Confirm Delete. }
   procedure ConfigFindFileName;
   begin
-    if (Val3>Idx) then
-    begin
-      if (Val2>Idx2) then
-      begin
+    if Val6>Idx then begin
+      if Val4>Idx2 then begin
         inc(Idx2);
         inc(Idx);
         PaintConfig;
-      end
-      else
-      begin
-        DispatchWindows(1, 1, 1, 14, (ScreenRowsValue - 5), 1, ConfFlag35Value);
+      end else begin
+        DispatchWindows(1, 1, 1, 14, ScreenRows - 5, 1, SetuFlag33);
         inc(Idx);
-        WriteAt(1, Val4, ' '+PadRight(PString(@Buf4[Idx].f)^, 13));
+        WriteAt(1, Val7, ' '+PadRight(Buf194[Idx], 13));
         PaintConfig;
       end;
-    end
-    else
-    begin
-      Idx2 := 1;
-      Idx := 1;
+    end else begin
+      Total8 := 65537;
       DrawConfig;
     end;
   end;
 begin
   Temp3 := string(Arg4);
+  fillchar(Temp, 850, 0);
   Temp := '<-New-name->';
-  Val3 := 1;
-  findfirst(ExpandEnv(Arg2)+'*.'+Arg3, 32, SearchRec(ConfBuf11View));   { Start the directory search. }
-  while ((DosStatus=0) and (Val3<50)) do
-  begin
-    inc(Val3);
-    Buf5[Val3] := FidoFlag14Text;
-    findnext(SearchRec(ConfBuf11View));
+  Val6 := 1;
+  findfirst(ExpandEnv(Arg2)+'*.'+Arg3, 32, SearchRec(ConfBuf9View));
+  while (DosStatus=0) and (Val6<50) do begin
+    inc(Val6);
+    Buf193[Val6].v := FidoFlag27Text;
+    Buf191[Val6].v := DialTotal4;
+    findnext(SearchRec(ConfBuf9View));
   end;
-  Val2 := (ScreenRowsValue - 5);
-  if (Val3<Val2) then
-    Val2 := Val3;
-  if (Arg3='KDB') then
-    ConfNum7Index := 2
-  else
-    ConfNum7Index := 1;
-  OpenWindow((ScreenColsValue - 17), 2, (ScreenColsValue - 2), (Val2 + 3), ConfFlag33Value, ConfFlag35Value, 1,
-  ConfNum7Value, ConfFlag34Value, ' '+Arg+' ');
+  if SetuFlag91<>0 then begin
+    for Idx3 := 3 to Val6 do begin
+      for Idx4 := Val6 downto Idx3 do begin
+        if Buf194[Idx4 - 1]>Buf194[Idx4] then begin
+          Temp2 := Buf195[Idx4];
+          Buf195[Idx4] := Buf195[Idx4 - 1];
+          Buf195[Idx4 - 1] := Temp2;
+        end;
+      end;
+    end;
+  end else begin
+    for Idx3 := 3 to Val6 do begin
+      for Idx4 := Val6 downto Idx3 do begin
+        if (Buf191[Idx4 - 1].v)<Buf191[Idx4].v then begin
+          Temp2 := Buf195[Idx4];
+          Buf195[Idx4] := Buf195[Idx4 - 1];
+          Buf195[Idx4 - 1] := Temp2;
+        end;
+      end;
+    end;
+  end;
+  Val4 := ScreenRows - 5;
+  if Val6<Val4 then begin
+    Val4 := Val6;
+  end;
+  if Arg3='KDB' then begin
+    FileNum19 := 2;
+  end else begin
+    FileNum19 := 1;
+  end;
+  if XferFlag8<>0 then begin
+    Val9 := 2;
+  end else begin
+    Val9 := ScreenCols - 17;
+  end;
+  ShowTermUtil4;
+  OpenWindow(Val9, 2, Val9 + 15, Val4 + 3, SetuFlag31, SetuFlag33, 1, FileNum19Value, SetuFlag32, ' '+Arg+' ');
   RunWindows4;
-  WriteColourAt(10, (Val2 + 1), ConfFlag33Value, '´DELÃ');
-  ColourRect(11, (Val2 + 1), 13, (Val2 + 1), ConfFlag34Value);
-  MainFlag18Value := ConfFlag35Value;
-  if (Val3>1) then
-    Idx := 2
-  else
+  WriteColourAt(10, Val4 + 1, SetuFlag31, '´DELÃ');
+  ColourRect(11, Val4 + 1, 13, Val4 + 1, SetuFlag32);
+  UserFlag51 := SetuFlag33;
+  if Val6>1 then begin
+    Idx := 2;
+  end else begin
     Idx := 1;
+  end;
   Idx2 := Idx;
   DrawConfig;
   repeat
     PaintConfig;
-    MoveCursor(2, Val4);
-    LastKeyIndex := ReadKeyCode;
-    WriteAt(1, Val4, ' '+PadRight(PString(@Buf4[Idx].f)^, 13));
-    if (LastKeyIndex<>27) then
-    begin
-      case LastKeyIndex of
-        328:
+    MoveCursor(2, Val7);
+    if WinPFlag6<>0 then begin
+      RunMouseDrv15;
+    end;
+    while GetMouseDrv3=0 do begin
+      if (EngNum5>0) and (EngNum5<ElapsedSecs(6)) then begin
+        RunTermUI7(1);
+      end;
+      RunTaskEnv2;
+    end;
+    if KeyReady<>0 then begin
+      LastKey := ReadKeyCode;
+    end else begin
+      LastKey := GetMouseDrv2;
+    end;
+    if LastKey=60928 then begin
+      LastKey := 27;
+    end;
+    RunMouseDrv16;
+    WriteAt(1, Val7, ' '+PadRight(Buf194[Idx], 13));
+    if LastKey<>27 then begin
+      case LastKey of
+        61184: begin
+          FileNum19 := PhonFlag16 - 2;
+          if Val6>=FileNum19 then begin
+            LastKey := 13;
+            Idx := FileNum19;
+          end;
+        end;
+        328: begin
           DrawConfig2;
-        336:
+        end;
+        336: begin
           ConfigFindFileName;
-        329:
-        begin
-          if (Idx>1) then
-          begin
-            dec(Idx, Val2);
-            if (Idx<1) then
+        end;
+        329: begin
+          if Idx>1 then begin
+            dec(Idx, Val4);
+            if Idx<1 then begin
               Idx := 1;
+            end;
             Idx2 := 1;
             DrawConfig;
           end;
         end;
-        337:
-        begin
-          if (Val3>Idx) then
-          begin
-            inc(Idx, Val2);
-            if (Val3<Idx) then
-              Idx := Val3;
-            if (Val2<Val3) then
-              Idx2 := Val2
-            else
-              Idx2 := Val3;
+        337: begin
+          if Val6>Idx then begin
+            inc(Idx, Val4);
+            if Val6<Idx then begin
+              Idx := Val6;
+            end;
+            if Val4<Val6 then begin
+              Idx2 := Val4;
+            end else begin
+              Idx2 := Val6;
+            end;
             DrawConfig;
           end;
         end;
-        327:
-        begin
-          if (Idx>1) then
-          begin
+        327: begin
+          if Idx>1 then begin
             Idx := 1;
             Idx2 := 1;
             DrawConfig;
           end;
         end;
-        335:
-        begin
-          if (Val3>Idx) then
-          begin
-            if (Val2<Val3) then
-              Idx2 := Val2
-            else
-              Idx2 := Val3;
-            Idx := Val3;
+        335: begin
+          if Val6>Idx then begin
+            if Val4<Val6 then begin
+              Idx2 := Val4;
+            end else begin
+              Idx2 := Val6;
+            end;
+            Idx := Val6;
             DrawConfig;
           end;
         end;
-        339:
-        begin
-          if ((Val3>1) and ((Idx>1) and (pos('-deleted', PString(@Buf4[Idx].f)^)=0))) then
-          begin
-            if (ConfirmChoice('Delete '+ExpandEnv(Arg2)+PString(@Buf4[Idx].f)^, 0, 0)<>0) then
-            begin
-              assign(ConfBuf10View, ExpandEnv(Arg2)+PString(@Buf4[Idx].f)^);
-              erase(ConfBuf10View);
-              if (ioresult=0) then
-                Buf5[Idx] := '-deleted-'
-              else
+        339: begin
+          if (Val6>1) and (Idx>1) and (pos('-deleted', Buf194[Idx])=0) then begin
+            if (ConfirmChoice('Delete '+ExpandEnv(Arg2)+Buf194[Idx], 0, 0))<>0 then begin
+              assign(ImpoArea5, ExpandEnv(Arg2)+Buf194[Idx]);
+              erase(ImpoArea5);
+              if ioresult=0 then begin
+                Buf193[Idx].v := '-deleted-';
+              end else begin
                 ShowErrorMessage('Could not delete file', 1);
+              end;
             end;
             DrawConfig;
           end;
         end;
       end;
     end;
-  until ((LastKeyIndex=27) or (LastKeyIndex=13));
-  if ((LastKeyIndex<>27) and (PString(@Buf4[Idx].f)^<>'-deleted-')) then
-  begin
-    TStr12(Arg4) := copy(PString(@Buf4[Idx].f)^, 1, 8);
-    if (Idx=1) then
-    begin
-      Val := 0;
-      if ShowTermUtil3(Val, 'Filename', 2) then
-        TStr12(Arg4) := Temp2
-      else
-        TStr12(Arg4) := Temp4;
-      if (string(Arg4)='.'+Arg3) then
-        TStr12(Arg4) := Temp4;
+  until (LastKey=27) or (LastKey=13);
+  if (LastKey<>27) and (Buf194[Idx]<>'-deleted-') then begin
+    TStr12(Arg4) := copy(Buf194[Idx], 1, 8);
+    if Idx=1 then begin
+      Val2 := 0;
+      if ShowTermUtil3(Temp, 'Filename', 2)<>0 then begin
+        TStr12(Arg4) := Temp;
+      end else begin
+        TStr12(Arg4) := Temp3;
+      end;
+      if string(Arg4)='.'+Arg3 then begin
+        TStr12(Arg4) := Temp3;
+      end;
     end;
-    ConfNum7Index := pos('.', string(Arg4));
-    if (ConfNum7Index<>0) then
-      delete(string(Arg4), ConfNum7Index, 255);
+    FileNum19 := pos('.', string(Arg4));
+    if FileNum19<>0 then begin
+      delete(string(Arg4), FileNum19, 255);
+    end;
   end;
   CloseWindow;
-  LastKeyIndex := 0;
+  CloseTermUtil;
+  LastKey := 0;
 end;
 { Run config. }
-procedure RunConfig2(var Arg4);
+procedure RunConfig2(var Arg);
 begin
-  RunConfig('Phonebooks', InfoBuf64Text, 'FON', Arg4);
+  RunConfig3('Phonebooks', PhonArea2, 'FON', Arg);
 end;
 { Dispatch config. }
-procedure DispatchConfig(Arg3: byte; var Arg4);
-var Val5: byte;
-  Val6: byte;
+procedure DispatchConfig(Arg: byte; var Arg2);
+var
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
 begin
-  Val6 := 0;
-  for Val5 := 1 to 17 do
-  begin
-    if (BaudRatesBuffer[Val5]=longint(Arg4)) then
-      Val6 := 1;
+  Val13 := 0;
+  for Val11 := 1 to 18 do begin
+    if BaudRatesBuffer[Val11]=longint(Arg2) then begin
+      Val13 := 1;
+    end;
   end;
-  if ((Val6=0) and (Arg3<>1)) then
-    longint(Arg4) := 2400
-  else
-  begin
-    case Arg3 of
-      1:
-      begin
-        if (longint(Arg4)<1) then
-          longint(Arg4) := 1
-        else
-        begin
-          if (longint(Arg4)>115200) then
-            longint(Arg4) := 115200;
+  if (Val13=0) and (Arg<>1) then begin
+    longint(Arg2) := 2400;
+  end else begin
+    case Arg of
+      1: begin
+        if longint(Arg2)<1 then begin
+          longint(Arg2) := 1;
+        end else begin
+          if longint(Arg2)>115200 then begin
+            longint(Arg2) := 115200;
+          end;
         end;
       end;
-      2:
-      begin
-        if (longint(Arg4)<110) then
-          longint(Arg4) := 110
-        else
-        begin
-          if (longint(Arg4)>9600) then
-            longint(Arg4) := 9600;
+      2: begin
+        if longint(Arg2)<110 then begin
+          longint(Arg2) := 110;
+        end else begin
+          if longint(Arg2)>9600 then begin
+            longint(Arg2) := 9600;
+          end;
         end;
       end;
-      3:
-      begin
-        if ((longint(Arg4)<>300) and ((longint(Arg4)<>1200) and ((longint(Arg4)<>2400) and ((longint(Arg4)<>4800) and ((
+      3: begin
+        if (longint(Arg2)<>300) and (longint(Arg2)<>1200) and (longint(Arg2)<>2400) and (longint(Arg2)<>4800) and (
   longint(
-  Arg4)<>9600) and ((longint(Arg4)<>19200) and ((longint(Arg4)<>38400) and ((longint(Arg4)<>64000) and (longint(
-  Arg4)<>128000))))))))) then
-          longint(Arg4) := 2400;
+Arg2)<>9600) and (longint(Arg2)<>19200) and (longint(Arg2)<>38400) and (longint(Arg2)<>64000) and (longint(Arg2)<>128000)
+  then
+begin
+          longint(Arg2) := 2400;
+        end;
       end;
-      4:
-      begin
-        if (longint(Arg4)<300) then
-          longint(Arg4) := 300;
+      4: begin
+        if longint(Arg2)<300 then begin
+          longint(Arg2) := 300;
+        end;
       end;
     end;
   end;
 end;
 { Device setup settings and help. }
-procedure ShowConfigDevice(Arg3: integer; var Arg4);
-var Val5: byte;
-  Val6: byte;
-  ParamView: byte absolute Arg3;
+procedure ShowConfigDevice(Arg: word; var Arg2);
+var
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
 begin
-  ConfFlagValue := 0;
-  for Val5 := 1 to 10 do
-  begin
-    if (StarFlag15Buffer[Val5].f=0) then
-      ConfFlag8Buffer[Val5] := 0;
+  ConfFlag2 := 0;
+  for Val11 := 1 to 10 do begin
+    if Slot8[Val11].v=0 then begin
+      ConfFlag4Buffer[Val11] := 0;
+    end;
   end;
-  Val5 := 10;
-  while (StarFlag15Buffer[Val5].f=0) do
-    dec(Val5);
-  if (Val5=0) then
-    Val5 := 1;
-  OpenWindow(ParamView, 7, (ParamView + 23), (Val5 + 8), ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value,
+  Val11 := 10;
+  while Slot8[Val11].v=0 do begin
+    dec(Val11);
+  end;
+  if Val11=0 then begin
+    Val11 := 1;
+  end;
+  ShowTermUtil4;
+  OpenWindow(TFieldRec(Arg).v, 7, (TFieldRec(Arg).v) + 23, Val11 + 8, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
   ' Device ');
-  MainFlag18Value := ConfFlag35Value;
-  for ParamView := 1 to 10 do
-    WriteAt(2, ParamView, PString(@StarFlag15Buffer[ParamView].f)^);
-  Val6 := byte(Arg4);
-  SetHelpTopic('COMMUNIC.HLP', '^hDevice setup^n');
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, Val5, Val6, ConfFlag39Value, 1, 0, 0)=13) then
-    byte(Arg4) := Val6
-  else
-    LastKeyWord := 65535;
+  UserFlag51 := SetuFlag33;
+  for TFieldRec(Arg).v := 1 to 10 do begin
+    WriteAt(2, TFieldRec(Arg).v, SetuFlag29Buffer[TFieldRec(Arg).v]);
+  end;
+  Val13 := byte(Arg2);
+  SetHelpTopic('COMMUNIC.HLP', '^hDevice setup^n');                     { Select help for this screen. }
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, Val11, Val13, SetuFlag36, 1, 0, 0)=13 then begin
+    byte(Arg2) := Val13;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Window for COMport. }
-procedure ShowConfig(Arg3: integer; var Arg4);
-var ParamView: byte absolute Arg3;
+procedure ShowConfig(Arg: word; var Arg2);
 begin
-  OpenWindow(ParamView, 8, (ParamView + 12), 17, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' COMport ');
-  MainFlag18Value := ConfFlag35Value;
-  for ParamView := 1 to 8 do
-    WriteAt(4, ParamView, 'COM '+LongStr(ParamView));
-  ColourRect(8, 1, 8, 8, ConfFlag37Value);
-  ConfFlag48Value := byte(Arg4);
-  for ParamView := 1 to 8 do
-    ConfFlag19Buffer[ParamView] := (ParamView + 48);
+  ShowTermUtil4;
+  OpenWindow(TFieldRec(Arg).v, 8, (TFieldRec(Arg).v) + 12, 17, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' COMport ');
+  UserFlag51 := SetuFlag33;
+  for TFieldRec(Arg).v := 1 to 8 do begin
+    WriteAt(4, TFieldRec(Arg).v, 'COM '+LongStr(TFieldRec(Arg).v));
+  end;
+  ColourRect(8, 1, 8, 8, FileFlag16);
+  PhonFlag40 := byte(Arg2);
+  for TFieldRec(Arg).v := 1 to 8 do begin
+    ConfFlag14Buffer[TFieldRec(Arg).v] := (TFieldRec(Arg).v) + 48;
+  end;
   SetHelpTopic('COMMUNIC.HLP', '');
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, 8, ConfFlag48Value, ConfFlag39Value, 1, 0, 0)=13) then
-    byte(Arg4) := ConfFlag48Value
-  else
-    LastKeyWord := 65535;
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, 8, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
+    byte(Arg2) := PhonFlag40;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Baudrate settings and help. }
-procedure ShowConfigBaud(Arg5: byte; var Arg6; Arg4: byte);
-var Val5: byte;
-  Temp5: TStr10;
-  Val7: byte absolute Temp5;
-  Temp6: string absolute Temp5;
+procedure ShowConfigBaud(Arg: byte; var Arg2; Arg3: byte);
+var
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Buf202: array[1..11] of byte;
+  Temp4: TStr10 absolute Buf202;
 begin
-  OpenWindow(Arg5, 2, (Arg5 + 13), 20, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' BaudRate ');
-  MainFlag18Value := ConfFlag35Value;
+  ShowTermUtil4;
+  OpenWindow(Arg, 2, Arg + 13, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' BaudRate ');
+  UserFlag51 := SetuFlag33;
   WriteAt(4, 1, 'Define');
-  if (Arg4=3) then
-  begin
-    HighSpeedCount := 64000;
-    ConfFlag7Word := 62464;
-    ConnectRatesIndex := 1;
-  end
-  else
-  begin
-    HighSpeedCount := 57600;
-    ConfFlag7Word := 49664;
-    ConnectRatesIndex := 1;
+  if Arg3=3 then begin
+    ConfTotal := 64000;
+    ConfTotal2 := 128000;
+  end else begin
+    ConfTotal := 57600;
+    ConfTotal2 := 115200;
   end;
-  for Arg5 := 2 to 17 do
-    WriteAt(4, Arg5, NumberField(BaudRatesBuffer[Arg5], 6));
-  DispatchConfig(Arg4, Arg6);
-  Val5 := 1;
-  for Arg5 := 1 to 17 do
-  begin
-    if (BaudRatesBuffer[Arg5]=longint(Arg6)) then
-      Val5 := Arg5;
+  for Arg := 2 to 18 do begin
+    WriteAt(4, Arg, NumberField(BaudRatesBuffer[Arg], 6));
   end;
-  ConfFlagValue := 0;
-  if (Arg4<>1) then
-  begin
-    ConfFlag9Value := 0;
-    ConfFlag10Value := 0;
-    ConfFlag14Value := 0;
-    ConfFlag15Value := 0;
-    ConfFlag16Value := 0;
-    ConfFlag18Value := 0;
-  end;
-  case Arg4 of
-    2:
-    begin
-      for Arg5 := 14 to 17 do
-        ConfFlag8Buffer[Arg5] := 0;
-    end;
-    3:
-    begin
-      ConfFlag9Value := 0;
-      ConfFlag11Value := 0;
-    end;
-    4:
-    begin
-      ConfFlag9Value := 0;
-      ConfFlag11Value := 0;
+  DispatchConfig(Arg3, Arg2);
+  Val11 := 1;
+  for Arg := 1 to 18 do begin
+    if BaudRatesBuffer[Arg]=longint(Arg2) then begin
+      Val11 := Arg;
     end;
   end;
-  ConfFlag20Value := 68;
-  ConfFlag23Value := 51;
-  ConfFlag25Value := 50;
-  ConfFlag27Value := 52;
-  ConfFlag28Value := 54;
-  ConfFlag29Value := 57;
-  ConfFlag30Value := 56;
-  ConfFlag31Value := 55;
-  ConfBuf6Value := 53;
-  PutCellAttr(4, 1, ConfFlag37Value);
-  PutCellAttr(7, 4, ConfFlag37Value);
-  PutCellAttr(7, 6, ConfFlag37Value);
-  PutCellAttr(7, 9, ConfFlag37Value);
-  PutCellAttr(7, 13, ConfFlag37Value);
-  PutCellAttr(6, 14, ConfFlag37Value);
-  PutCellAttr(6, 15, ConfFlag37Value);
-  PutCellAttr(6, 16, ConfFlag37Value);
-  PutCellAttr(6, 17, ConfFlag37Value);
-  SetHelpTopic('COMMUNIC.HLP', '^hBaudrate^n');                         { Select help for this screen. }
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, 17, Val5, ConfFlag39Value, 1, 0, 0)=13) then
-  begin
-    if (Val5<>1) then
-      longint(Arg6) := BaudRatesBuffer[Val5]
-    else
-    begin
-      Temp5 := LongStr(longint(Arg6));
-      LastKeyIndex := ShowTermUtil2(Val7, 'New Baud', 10, ConfigCharsView);
-      if (word(LastKeyIndex)<>65535) then
-      begin
-        longint(Arg6) := StrUtilParseNumber(Temp6);
-        DispatchConfig(Arg4, Arg6);
+  ConfFlag2 := 0;
+  if Arg3<>1 then begin
+    ConfFlag5 := 0;
+    ConfFlag6 := 0;
+    ConfFlag9 := 0;
+    SetuFlag6 := 0;
+    ConfFlag10 := 0;
+    ConfFlag12 := 0;
+    ConfFlag13 := 0;
+  end;
+  case Arg3 of
+    2: begin
+      for Arg := 14 to 18 do begin
+        ConfFlag4Buffer[Arg] := 0;
       end;
     end;
-  end
-  else
-    LastKeyWord := 65535;
+    3: begin
+      ConfFlag5 := 0;
+      ConfFlag7 := 0;
+    end;
+    4: begin
+      ConfFlag5 := 0;
+      ConfFlag7 := 0;
+    end;
+  end;
+  ConfFlag15 := 68;
+  ConfFlag18 := 51;
+  ConfFlag20 := 50;
+  ConfFlag22 := 52;
+  ConfFlag23 := 54;
+  ConfFlag24 := 57;
+  ConfFlag25 := 56;
+  ConfFlag26 := 48;
+  ConfFlag27 := 55;
+  ConfFlag28 := 53;
+  PutCellAttr(4, 1, FileFlag16);
+  PutCellAttr(7, 4, FileFlag16);
+  PutCellAttr(7, 6, FileFlag16);
+  PutCellAttr(7, 9, FileFlag16);
+  PutCellAttr(7, 13, FileFlag16);
+  PutCellAttr(6, 14, FileFlag16);
+  PutCellAttr(6, 15, FileFlag16);
+  PutCellAttr(6, 16, FileFlag16);
+  PutCellAttr(6, 17, FileFlag16);
+  PutCellAttr(6, 18, FileFlag16);
+  SetHelpTopic('COMMUNIC.HLP', '^hBaudrate^n');                         { Select help for this screen. }
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, 18, Val11, SetuFlag36, 1, 0, 0)=13 then begin
+    if Val11<>1 then begin
+      longint(Arg2) := BaudRatesBuffer[Val11];
+    end else begin
+      Temp4 := LongStr(longint(Arg2));
+      LastKey := ShowTermUtil2(Temp4, 'New Baud', 10, ConfigCharsView);
+      if LastKey<>65535 then begin
+        longint(Arg2) := LeadingNumber(Temp4);
+        DispatchConfig(Arg3, Arg2);
+      end;
+    end;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Databits settings and help. }
-procedure ShowConfig2(Arg3: byte; var Arg4);
+procedure ShowConfig2(Arg: word; var Arg2);
 begin
-  OpenWindow(Arg3, 5, (Arg3 + 13), 10, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' DataBits ');
-  MainFlag18Value := ConfFlag35Value;
-  for Arg3 := 1 to 4 do
-    WriteAt(7, Arg3, LongStr((Arg3 + 4)));
-  ConfFlag48Value := (byte(Arg4) - 4);
-  for Arg3 := 1 to 4 do
-    PutCellAttr(7, Arg3, ConfFlag37Value);
-  ConfFlag20Value := 53;
-  ConfFlag21Value := 54;
-  ConfFlag22Value := 55;
-  ConfFlag23Value := 56;
+  ShowTermUtil4;
+  OpenWindow(TFieldRec(Arg).v, 5, (TFieldRec(Arg).v) + 13, 10, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' DataBits ');
+  UserFlag51 := SetuFlag33;
+  for TFieldRec(Arg).v := 1 to 4 do begin
+    WriteAt(7, TFieldRec(Arg).v, LongStr((TFieldRec(Arg).v) + 4));
+  end;
+  PhonFlag40 := byte(Arg2) - 4;
+  for TFieldRec(Arg).v := 1 to 4 do begin
+    PutCellAttr(7, TFieldRec(Arg).v, FileFlag16);
+  end;
+  ConfFlag15 := 53;
+  ConfFlag16 := 54;
+  ConfFlag17 := 55;
+  ConfFlag18 := 56;
   SetHelpTopic('COMMUNIC.HLP', '^hDatabits^n');
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, 4, ConfFlag48Value, ConfFlag39Value, 1, 0, 0)=13) then
-    byte(Arg4) := (ConfFlag48Value + 4)
-  else
-    LastKeyWord := 65535;
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, 4, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
+    byte(Arg2) := PhonFlag40 + 4;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Stopbits settings and help. }
-procedure ShowConfig3(Arg3: byte; var Arg4);
+procedure ShowConfig3(Arg: word; var Arg2);
 begin
-  OpenWindow(Arg3, 7, (Arg3 + 13), 10, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' StopBits ');
-  MainFlag18Value := ConfFlag35Value;
-  for Arg3 := 1 to 2 do
-    WriteAt(7, Arg3, LongStr(Arg3));
-  for Arg3 := 1 to 2 do
-    PutCellAttr(7, Arg3, ConfFlag37Value);
-  ConfFlag48Value := byte(Arg4);
-  ConfFlag20Value := 49;
-  ConfFlag21Value := 50;
+  ShowTermUtil4;
+  OpenWindow(TFieldRec(Arg).v, 7, (TFieldRec(Arg).v) + 13, 10, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' StopBits ');
+  UserFlag51 := SetuFlag33;
+  for TFieldRec(Arg).v := 1 to 2 do begin
+    WriteAt(7, TFieldRec(Arg).v, LongStr(TFieldRec(Arg).v));
+  end;
+  for TFieldRec(Arg).v := 1 to 2 do begin
+    PutCellAttr(7, TFieldRec(Arg).v, FileFlag16);
+  end;
+  PhonFlag40 := byte(Arg2);
+  ConfFlag15 := 49;
+  ConfFlag16 := 50;
   SetHelpTopic('COMMUNIC.HLP', '^hStopbits^n');
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, 2, ConfFlag48Value, ConfFlag39Value, 1, 0, 0)=13) then
-    byte(Arg4) := ConfFlag48Value
-  else
-    LastKeyWord := 65535;
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, 2, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
+    byte(Arg2) := PhonFlag40;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Parity settings and help. }
-procedure ShowConfig4(Arg5: byte; var Arg6; Arg4: byte);
+procedure ShowConfig4(Arg: word; var Arg2; Arg3: byte);
 begin
-  case byte(Arg6) of
-    78:
-      ConfFlag48Value := 1;
-    69:
-      ConfFlag48Value := 2;
-    79:
-      ConfFlag48Value := 3;
-    77:
-      ConfFlag48Value := 4;
-    83:
-      ConfFlag48Value := 5;
+  case byte(Arg2) of
+    78: begin
+      PhonFlag40 := 1;
+    end;
+    69: begin
+      PhonFlag40 := 2;
+    end;
+    79: begin
+      PhonFlag40 := 3;
+    end;
+    77: begin
+      PhonFlag40 := 4;
+    end;
+    83: begin
+      PhonFlag40 := 5;
+    end;
   end;
-  OpenWindow(Arg5, 6, (Arg5 + 11), 12, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' Parity ');
-  MainFlag18Value := ConfFlag35Value;
+  ShowTermUtil4;
+  OpenWindow(TFieldRec(Arg).v, 6, (TFieldRec(Arg).v) + 11, 12, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Parity ');
+  UserFlag51 := SetuFlag33;
   WriteAt(4, 1, 'None');
   WriteAt(4, 2, 'Even');
   WriteAt(4, 3, 'Odd');
   WriteAt(4, 4, 'Mark');
   WriteAt(4, 5, 'Space');
-  ColourRect(4, 1, 4, 5, ConfFlag37Value);
-  if (Arg4<>1) then
-  begin
-    if (ConfFlag48Value>3) then
-    begin
-      ConfFlag48Value := 1;
-      byte(Arg6) := 78;
+  ColourRect(4, 1, 4, 5, FileFlag16);
+  if Arg3<>1 then begin
+    if PhonFlag40>3 then begin
+      PhonFlag40 := 1;
+      byte(Arg2) := 78;
     end;
-    ConfFlagValue := 0;
-    ConfFlag12Value := 0;
-    ConfFlag13Value := 0;
+    ConfFlag2 := 0;
+    ConfFlag8 := 0;
+    SetuFlag5 := 0;
   end;
-  ConfFlag20Value := 78;
-  ConfFlag21Value := 69;
-  ConfFlag22Value := 79;
-  ConfFlag23Value := 77;
-  ConfFlag24Value := 83;
+  ConfFlag15 := 78;
+  ConfFlag16 := 69;
+  ConfFlag17 := 79;
+  ConfFlag18 := 77;
+  ConfFlag19 := 83;
   SetHelpTopic('COMMUNIC.HLP', '^hParity^n');                           { Select help for this screen. }
-  HelpBuf4Ptr := @ShowContextHelp;
-  if (PickItem(1, 5, ConfFlag48Value, ConfFlag39Value, 1, 0, 0)=13) then
-  begin
-    case ConfFlag48Value of
-      1:
-        byte(Arg6) := 78;
-      2:
-        byte(Arg6) := 69;
-      3:
-        byte(Arg6) := 79;
-      4:
-        byte(Arg6) := 77;
-      5:
-        byte(Arg6) := 83;
+  HelpBufPtr := @ShowContextHelp;
+  if PickItem(1, 5, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
+    case PhonFlag40 of
+      1: begin
+        byte(Arg2) := 78;
+      end;
+      2: begin
+        byte(Arg2) := 69;
+      end;
+      3: begin
+        byte(Arg2) := 79;
+      end;
+      4: begin
+        byte(Arg2) := 77;
+      end;
+      5: begin
+        byte(Arg2) := 83;
+      end;
     end;
-  end
-  else
-    LastKeyWord := 65535;
+  end else begin
+    LastKey := 65535;
+  end;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Window for Communication. }
 procedure ShowConfigDevice2;
-var Val5: byte;
-  Val6: byte;
+var
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
 begin
-  OpenWindow((ScreenColsValue - 35), 2, (ScreenColsValue - 2), 22, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Communication ');
+  ShowTermUtil4;
+  OpenWindow(ScreenCols - 35, 2, ScreenCols - 2, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Communication ');
   RunWindows4;
-  WriteColourAt(0, 3, ConfFlag33Value, 'Ã'+RepeatChar(196, 32)+'´');
+  WriteColourAt(0, 3, SetuFlag31, 'Ã'+RepeatChar(196, 32)+'´');
   ProcessWindows(10, 1, 10, 2, 179);
-  WriteAt(10, 0, ConfFlag3Ch);
+  WriteAt(10, 0, chr(UserFlag3));
   WriteAt(10, 3, 'Á');
-  MainFlag18Value := ConfFlag35Value;
+  UserFlag51 := SetuFlag33;
   WriteAt(2, 1, 'Current');
   WriteAt(2, 2, 'Device');
   WriteAt(2, 4, 'Device');
@@ -726,499 +706,799 @@ begin
   WriteAt(2, 17, 'COM6             L   1200,7E1');
   WriteAt(2, 18, 'COM7');
   WriteAt(2, 19, 'COM8');
-  ColourRect(5, 12, 5, 19, ConfFlag37Value);
-  ColourRect(19, 5, 19, 10, ConfFlag37Value);
-  ColourRect(19, 12, 19, 17, ConfFlag37Value);
-  PutCellAttr(4, 10, ConfFlag37Value);
-  WriteColourAt(16, 3, ConfFlag33Value, 'Â');
+  ColourRect(5, 12, 5, 19, FileFlag16);
+  ColourRect(19, 5, 19, 10, FileFlag16);
+  ColourRect(19, 12, 19, 17, FileFlag16);
+  PutCellAttr(4, 10, FileFlag16);
+  WriteColourAt(16, 3, SetuFlag31, 'Â');
   ProcessWindows(16, 4, 16, 19, 179);
-  WriteAt(16, 20, ConfFlag4Ch);
+  WriteAt(16, 20, chr(UserFlag4));
   WriteAt(0, 11, 'Ã'+RepeatChar(196, 15)+'´');
-  Val6 := ConfFlag54Value;
-  ConfFlag52Value := 3;
+  Val13 := ConfFlag33;
+  ProtFlag40 := 3;
   repeat
-    WriteColourAt(12, 1, ConfFlag36Value, 'COM'+LongStr(ConfFlag54Value)+','+NumberField(ConfLong2Count, 6)+','+LongStr(
-  ConfFlag55Value)+ConfFlag57Ch+LongStr(
-  ConfFlag56Value));
-    WriteAt(12, 2, PadRight(PString(@StarFlag15Buffer[MainFlag16Value].f)^, 20));
+    WriteColourAt(12, 1, SetuFlag34, 'COM'+LongStr(ConfFlag33)+','+NumberField(ConfTotal5, 6)+','+LongStr(ConfFlag34)+chr(
+  ConfFlag36)+
+LongStr(ConfFlag35));
+    WriteAt(12, 2, PadRight(SetuFlag29Buffer[XferFlag22], 20));
     MoveCursor(12, 1);
-    ConfFlag2Value := 1;
-    for ConfNum7Index := 1 to 8 do
-      ConfNumBuffer[ConfNum7Index] := (ConfNum7Index + 48);
-    for ConfNum7Index := 9 to 20 do
-      ConfNumBuffer[ConfNum7Index] := ((ConfNum7Index + 65) - 9);
-    ConfFlag26Value := 86;
+    ConfFlag3 := 1;
+    for FileNum19 := 1 to 8 do begin
+      ConfBuf5Buffer[FileNum19] := FileNum19 + 48;
+    end;
+    for FileNum19 := 9 to 20 do begin
+      ConfBuf5Buffer[FileNum19] := (FileNum19 + 65) - 9;
+    end;
+    ConfFlag21 := 86;
     SetHelpTopic('COMMUNIC.HLP', '');                                   { Select help for this screen. }
-    HelpBuf4Ptr := @ShowContextHelp;
-    LastKeyIndex := PickItem(4, 7, ConfFlag52Value, ConfFlag39Value, 1, 15, 0);
-    if (LastKeyIndex<>27) then
-    begin
-      if (LastKeyIndex=13) then
-      begin
-        case ConfFlag52Value of
-          1:
-          begin
-            Val5 := MainFlag16Value;
-            ShowConfigDevice((ScreenColsValue - 31), MainFlag16Value);
-            if ((word(LastKeyIndex)<>65535) and (Val5<>MainFlag16Value)) then
-            begin
-              RunTermUtil6;
-              SetTermUtil9(MainFlag16Value);
+    HelpBufPtr := @ShowContextHelp;
+    LastKey := PickItem(4, 7, ProtFlag40, SetuFlag36, 1, 15, 0);
+    if LastKey<>27 then begin
+      if LastKey=13 then begin
+        case ProtFlag40 of
+          1: begin
+            Val11 := XferFlag22;
+            ShowConfigDevice(ScreenCols - 31, XferFlag22);
+            if (LastKey<>65535) and (Val11<>XferFlag22) then begin
+              RunTermEng7;
+              SetTermEng9(XferFlag22);
             end;
-            ConfLong3Count := ConfLong2Count;
+            DialTotal5 := ConfTotal5;
           end;
-          2:
-            ShowConfig((ScreenColsValue - 20), ConfFlag54Value);
-          3:
-          begin
-            ShowConfigBaud((ScreenColsValue - 20), ConfLong2Value, ConfFlag53Value);
-            ConfLong3Count := ConfLong2Count;
+          2: begin
+            ShowConfig(ScreenCols - 20, ConfFlag33);
           end;
-          4:
-            ShowConfig2((ScreenColsValue - 20), ConfFlag55Value);
-          5:
-            ShowConfig4((ScreenColsValue - 20), ConfFlag57Value, ConfFlag53Value);
-          6:
-            ShowConfig3((ScreenColsValue - 20), ConfFlag56Value);
-          7:
-          begin
-            InfoBuf13Value := MainFlag16Value;
-            ConfFlag32Buffer[InfoBuf13Value].f := ConfFlag54Value;
-            InfoBuf13Buffer[InfoBuf13Value].f := ConfLong2Count;
-            ConfFlag40Buffer[InfoBuf13Value].f := ConfFlag55Value;
-            ConfFlag41Buffer[InfoBuf13Value].f := ConfFlag57Value;
-            ConfNum4Buffer[InfoBuf13Value].f := ConfFlag56Value;
+          3: begin
+            ShowConfigBaud(ScreenCols - 20, ConfTotal5Value, EngFlag40);
+            DialTotal5 := ConfTotal5;
+          end;
+          4: begin
+            ShowConfig2(ScreenCols - 20, ConfFlag34);
+          end;
+          5: begin
+            ShowConfig4(ScreenCols - 20, ConfFlag36, EngFlag40);
+          end;
+          6: begin
+            ShowConfig3(ScreenCols - 20, ConfFlag35);
+          end;
+          7: begin
+            ImpoFlag := XferFlag22;
+            Slot7[ImpoFlag].v := ConfFlag33;
+            Slot9[ImpoFlag].v := ConfTotal5;
+            Slot10[ImpoFlag].v := ConfFlag34;
+            Slot11[ImpoFlag].v := ConfFlag36;
+            Slot12[ImpoFlag].v := ConfFlag35;
             TermUtilAssignFile3(0);
             ShowErrorMessage('Parameters saved in startup configuration', 1);
           end;
         end;
-      end
-      else
-      begin
-        case LastKeyWord of
-          49..57:
-            ConfFlag54Value := (LastKeyIndex - 48);
-          65..76:
-          begin
-            if (LastKeyWord<71) then
-            begin
-              ConfFlag55Value := 8;
-              ConfFlag56Value := 1;
-              ConfFlag57Value := 78;
-            end
-            else
-            begin
-              ConfFlag55Value := 7;
-              ConfFlag56Value := 1;
-              ConfFlag57Value := 69;
-              dec(LastKeyIndex, 6);
+      end else begin
+        case LastKey of
+          49..57: begin
+            ConfFlag33 := LastKey - 48;
+          end;
+          65..76: begin
+            if LastKey<71 then begin
+              ConfFlag34 := 8;
+              ConfFlag35 := 1;
+              ConfFlag36 := 78;
+            end else begin
+              ConfFlag34 := 7;
+              ConfFlag35 := 1;
+              ConfFlag36 := 69;
+              dec(LastKey, 6);
             end;
-            case LastKeyIndex of
-              65:
-                ConfLong2Count := 57600;
-              66:
-                ConfLong2Count := 38400;
-              67:
-                ConfLong2Count := 19200;
-              68:
-                ConfLong2Count := 9600;
-              69:
-                ConfLong2Count := 2400;
-              70:
-                ConfLong2Count := 1200;
+            case LastKey of
+              65: begin
+                ConfTotal5 := 57600;
+              end;
+              66: begin
+                ConfTotal5 := 38400;
+              end;
+              67: begin
+                ConfTotal5 := 19200;
+              end;
+              68: begin
+                ConfTotal5 := 9600;
+              end;
+              69: begin
+                ConfTotal5 := 2400;
+              end;
+              70: begin
+                ConfTotal5 := 1200;
+              end;
             end;
-            DispatchConfig(ConfFlag53Value, ConfLong2Value);
-            ConfLong3Count := ConfLong2Count;
+            DispatchConfig(EngFlag40, ConfTotal5Value);
+            DialTotal5 := ConfTotal5;
           end;
         end;
       end;
     end;
-  until (LastKeyIndex=27);
+  until LastKey=27;
   CloseWindow;
-  if (Val6<>ConfFlag54Value) then
-    RunTermUtil6;
-  ReportTermUtilAddress;
-  LastKeyIndex := 0;
+  CloseTermUtil;
+  if Val13<>ConfFlag33 then begin
+    RunTermEng7;
+  end;
+  ReportTermEngAddress(1);
+  LastKey := 0;
 end;
 { Default terminal settings and help. }
-procedure ShowConfigTerminal(var Arg3; Arg6: byte; Arg4: byte);
+procedure ShowConfigTerminal(var Arg; Arg2: byte; Arg3: byte);
 begin
-  OpenWindow((ScreenColsValue - 66), 2, (ScreenColsValue - 2), 19, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Change Terminal ');
-  MainFlag18Value := ConfFlag35Value;
-  for ConfNum7Index := 1 to 16 do
-    WriteAt(2, ConfNum7Value, PadRight(GetDialogsTerminal(ConfFlag44Buffer[ConfNum7Index].f), 51)+PString(
-  @ConfBuf9Buffer[ConfNum7Index].f)^);
-  MainFlag18Value := ConfFlag33Value;
-  WriteAt(14, 0, ConfFlag3Ch);
-  WriteAt(14, 17, ConfFlag4Ch);
-  ColourRect(14, 1, 14, 16, ConfFlag33Value);
-  if (Arg4=0) then
-    WriteColourAt(1, byte(Arg3), ConfFlag37Value, SetuFlag17Ch);
-  ConfFlag48Value := byte(Arg3);
+  ShowTermUtil4;
+  OpenWindow(ScreenCols - 66, 2, ScreenCols - 2, 19, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Change Terminal ');
+  UserFlag51 := SetuFlag33;
+  for FileNum19 := 1 to 16 do begin
+    WriteAt(2, FileNum19Value, PadRight(GetDialogsTerminal(Slot19[FileNum19].v), 51)+ConfBuf8Buffer[FileNum19]);
+  end;
+  UserFlag51 := SetuFlag31;
+  WriteAt(14, 0, chr(UserFlag3));
+  WriteAt(14, 17, chr(UserFlag4));
+  ColourRect(14, 1, 14, 16, SetuFlag31);
+  if Arg3=0 then begin
+    WriteColourAt(1, byte(Arg), FileFlag16, chr(FileFlag17));
+  end;
+  PhonFlag40 := byte(Arg);
   SetHelpTopic('EMULATIO.HLP', '^hDefault terminal^n');
-  HelpBuf4Ptr := @ShowContextHelp;
-  ConfFlag2Value := 1;
-  ConfNum2Index := 32;
-  LastKeyIndex := PickItem(1, 16, ConfFlag48Value, ConfFlag39Value, 1, 13, 0);
+  HelpBufPtr := @ShowContextHelp;
+  ConfFlag3 := 1;
+  ConfNum := 32;
+  LastKey := PickItem(1, 16, PhonFlag40, SetuFlag36, 1, 13, 0);
   CloseWindow;
-  if (LastKeyIndex<>27) then
-  begin
-    byte(Arg3) := ConfFlag48Value;
-    if (Arg4=0) then
-    begin
-      ReportTermUtil(byte(Arg3));
-      if (Arg6<>0) then
+  CloseTermUtil;
+  if LastKey<>27 then begin
+    byte(Arg) := PhonFlag40;
+    if Arg3=0 then begin
+      ReportTermUtil(byte(Arg));
+      if Arg2<>0 then begin
         PositionTermUtil5;
-      KeysFlag20Value := ConfFlag45Buffer[byte(Arg3)].f;
-      ConfFlag50Value := 1;
+      end;
+      KeysFlag25 := Slot20[byte(Arg)].v;
+      SetuFlag110 := 1;
     end;
-  end
-  else
-    LastKeyWord := 65535;
+  end else begin
+    LastKey := 65535;
+  end;
 end;
 { Window for Change Emulation. }
-procedure ShowConfig5(var Arg4);
+procedure ShowConfig5(var Arg);
 begin
-  OpenWindow((ScreenColsValue - 66), 2, (ScreenColsValue - 2), 15, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Change Emulation ');
-  MainFlag18Value := ConfFlag35Value;
-  for ConfNum7Index := 1 to 12 do
-    WriteAt(2, ConfNum7Value, GetDialogsTerminal(ConfNum7Value));
-  MainFlag18Value := ConfFlag33Value;
-  WriteAt(14, 0, ConfFlag3Ch);
-  WriteAt(14, 13, ConfFlag4Ch);
-  ColourRect(14, 1, 14, 12, ConfFlag33Value);
-  ConfFlag48Value := byte(Arg4);
-  ConfFlagValue := 0;
-  ConfFlag17Value := 0;
+  ShowTermUtil4;
+  OpenWindow(ScreenCols - 66, 2, ScreenCols - 2, 15, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Change Emulation ');
+  UserFlag51 := SetuFlag33;
+  for FileNum19 := 1 to 12 do begin
+    WriteAt(2, FileNum19Value, GetDialogsTerminal(FileNum19Value));
+  end;
+  UserFlag51 := SetuFlag31;
+  WriteAt(14, 0, chr(UserFlag3));
+  WriteAt(14, 13, chr(UserFlag4));
+  ColourRect(14, 1, 14, 12, SetuFlag31);
+  PhonFlag40 := byte(Arg);
+  ConfFlag2 := 0;
+  ConfFlag11 := 0;
   SetHelpTopic('EMULATIO.HLP', '');
-  HelpBuf4Ptr := @ShowContextHelp;
-  LastKeyIndex := PickItem(1, 12, ConfFlag48Value, ConfFlag39Value, 1, 13, 0);
+  HelpBufPtr := @ShowContextHelp;
+  LastKey := PickItem(1, 12, PhonFlag40, SetuFlag36, 1, 13, 0);
   CloseWindow;
-  if (LastKeyIndex=13) then
-    byte(Arg4) := ConfFlag48Value;
+  CloseTermUtil;
+  if LastKey=13 then begin
+    byte(Arg) := PhonFlag40;
+  end;
 end;
 { Dial prefix/suffix settings and help. }
-procedure ShowConfigDial(var Arg4);
-var Val5: byte;
+procedure ShowConfigDial(var Arg);
+var
+  Val10: byte;
+  Val11: byte absolute Val10;
 begin
-  Val5 := byte(Arg4);
-  OpenWindow(24, 10, 61, 17, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' Dial prefix ');
-  MainFlag18Value := ConfFlag36Value;
-  for ConfNum7Index := 1 to 6 do
-    WriteAt(2, ConfNum7Value, LongStr(ConfNum7Word)+' ³ '+PString(@ModeBuf15Buffer[ConfNum7Index].f)^);
-  WriteAt(4, 0, ConfFlag3Ch);
-  WriteAt(4, 7, ConfFlag4Ch);
-  ColourRect(4, 0, 4, 7, ConfFlag33Value);
-  ColourRect(2, 1, 2, 6, ConfFlag37Value);
-  WriteColourAt(28, 7, ConfFlag34Value, ' E Edit ');
+  Val11 := byte(Arg);
+  ShowTermUtil4;
+  OpenWindow(24, 10, 61, 17, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Dial prefix ');
+  UserFlag51 := SetuFlag34;
+  for FileNum19 := 1 to 6 do begin
+    WriteAt(2, FileNum19Value, LongStr(FileNum19)+' ³ '+DialArea29Buffer[FileNum19]);
+  end;
+  WriteAt(4, 0, chr(UserFlag3));
+  WriteAt(4, 7, chr(UserFlag4));
+  ColourRect(4, 0, 4, 7, SetuFlag31);
+  ColourRect(2, 1, 2, 6, FileFlag16);
+  WriteColourAt(28, 7, SetuFlag32, ' E Edit ');
   repeat
-    for ConfNum7Index := 1 to 6 do
-      ConfFlag19Buffer[ConfNum7Index] := (ConfNum7Index + 48);
-    SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    ConfFlag2Value := 1;
-    ConfNum2Index := 69;
-    ConfNum3Index := 32;
-    LastKeyIndex := PickItem(1, 6, Val5, ConfFlag39Value, 1, 3, 0);
-    if (LastKeyIndex=27) then
-      LastKeyWord := 65535
-    else
-    begin
-      if ((LastKeyIndex=69) or (LastKeyIndex=32)) then
-      begin
-        GetTermUtil(6, Val5, 30, ModeBuf15Buffer2[Val5]);
-        LastKeyIndex := 0;
-      end
-      else
-        byte(Arg4) := Val5;
+    for FileNum19 := 1 to 6 do begin
+      ConfFlag14Buffer[FileNum19] := FileNum19 + 48;
     end;
-  until ((LastKeyIndex=13) or (word(LastKeyIndex)=65535));
+    SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');
+    HelpBufPtr := @ShowContextHelp;
+    ConfFlag3 := 1;
+    ConfNumCount := 2097221;
+    LastKey := PickItem(1, 6, Val11, SetuFlag36, 1, 3, 0);
+    if LastKey=27 then begin
+      LastKey := 65535;
+    end else begin
+      if (LastKey=69) or (LastKey=32) then begin
+        GetTermEng3(6, Val11, 30, DialArea29Buffer[Val11]);
+        DialArea29Buffer[Val11] := TrimRight(DialArea29Buffer[Val11]);
+        LastKey := 0;
+      end else begin
+        byte(Arg) := Val11;
+      end;
+    end;
+  until (LastKey=13) or (LastKey=65535);
   CloseWindow;
+  CloseTermUtil;
 end;
 { Dial prefix/suffix settings and help. }
-procedure ShowConfigDial2(var Arg4);
+procedure ShowConfigDial2(var Arg);
 begin
-  ConfFlag49Value := byte(Arg4);
-  OpenWindow(24, 11, 56, 15, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' Dial suffix ');
-  MainFlag18Value := ConfFlag36Value;
-  for ConfNum7Index := 1 to 3 do
-    WriteAt(2, ConfNum7Value, LongStr(ConfNum7Word)+' ³ '+PString(@ConfBuf7Buffer[ConfNum7Index].f)^);
-  WriteAt(4, 0, ConfFlag3Ch);
-  WriteAt(4, 4, ConfFlag4Ch);
-  ColourRect(4, 0, 4, 4, ConfFlag33Value);
-  ColourRect(2, 1, 2, 3, ConfFlag37Value);
-  WriteColourAt(23, 4, ConfFlag34Value, ' E Edit ');
+  KeysFlag20 := byte(Arg);
+  ShowTermUtil4;
+  OpenWindow(24, 11, 56, 15, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Dial suffix ');
+  UserFlag51 := SetuFlag34;
+  for FileNum19 := 1 to 3 do begin
+    WriteAt(2, FileNum19Value, LongStr(FileNum19)+' ³ '+ConfBuf7Buffer[FileNum19]);
+  end;
+  WriteAt(4, 0, chr(UserFlag3));
+  WriteAt(4, 4, chr(UserFlag4));
+  ColourRect(4, 0, 4, 4, SetuFlag31);
+  ColourRect(2, 1, 2, 3, FileFlag16);
+  WriteColourAt(23, 4, SetuFlag32, ' E Edit ');
   repeat
-    for ConfNum7Index := 1 to 3 do
-      ConfFlag19Buffer[ConfNum7Index] := (ConfNum7Index + 48);
+    for FileNum19 := 1 to 3 do begin
+      ConfFlag14Buffer[FileNum19] := FileNum19 + 48;
+    end;
     SetHelpTopic('MODEMDIA.HLP', '^hDial prefix/suffix^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    ConfFlag2Value := 1;
-    ConfNum2Index := 69;
-    ConfNum3Index := 32;
-    LastKeyIndex := PickItem(1, 3, ConfFlag49Value, ConfFlag39Value, 1, 3, 0);
-    if (LastKeyIndex=27) then
-      LastKeyWord := 65535
-    else
-    begin
-      if ((LastKeyIndex=69) or (LastKeyIndex=32)) then
-      begin
-        GetTermUtil(6, ConfFlag49Value, 25, ConfBuf7Buffer2[ConfFlag49Value]);
-        LastKeyIndex := 0;
-      end
-      else
-        byte(Arg4) := ConfFlag49Value;
+    HelpBufPtr := @ShowContextHelp;
+    ConfFlag3 := 1;
+    ConfNumCount := 2097221;
+    LastKey := PickItem(1, 3, KeysFlag20, SetuFlag36, 1, 3, 0);
+    if LastKey=27 then begin
+      LastKey := 65535;
+    end else begin
+      if (LastKey=69) or (LastKey=32) then begin
+        GetTermEng3(6, KeysFlag20, 25, ConfBuf7Buffer[KeysFlag20]);
+        LastKey := 0;
+      end else begin
+        byte(Arg) := KeysFlag20;
+      end;
     end;
-  until ((LastKeyIndex=13) or (word(LastKeyIndex)=65535));
+  until (LastKey=13) or (LastKey=65535);
   CloseWindow;
+  CloseTermUtil;
 end;
-{ Save the screen for the dialogue. }
-function ShowConfigProtocol(var Arg3; Arg4: TStr40): integer;
+{ Run config. }
+function RunConfig4: word;
+var
+  Val14: byte;
+  Val15: byte absolute Val14;
+  Buf203: array[1..5] of byte;
+  Total9: longint absolute Buf203;
+  Addr: pointer absolute Buf203;
+  Val16: byte;
+  Val17: byte absolute Val16;
+  { Display the text with its screen attribute. }
+  procedure DrawConfig3(Val18: byte);
+  var
+    Buf204: array[1..14] of byte;
+    Temp5: TStr12 absolute Buf204;
+  begin
+    if (PField4(Total9)^.v[Val18].v)=0 then begin
+      Temp5 := '           ';
+    end else begin
+      Temp5 := StrUtilCopyText3(PField8(Total9)^.v[Val18].v, 11);
+    end;
+    if (PField(Total9)^[Val18].v)<>0 then begin
+      Val17 := FileFlag17;
+    end else begin
+      Val17 := 32;
+    end;
+    WriteColourAt(1, Val18, SetuFlag33, chr(Val17)+PadRight(PField6(Total9)^.v[Val18], 65)+Temp5+' ');
+  end;
+  { Display the text with its screen attribute. }
+  procedure DrawConfig4;
+  var
+    Buf205: array[1..4] of byte;
+    Total10: longint absolute Buf205;
+  begin
+    Total10 := 0;
+    for FileNum19 := 1 to 20 do begin
+      inc(Total10, PField8(Total9)^.v[FileNum19].v);
+    end;
+    WriteColourAt(65, 22, FileFlag16, StrUtilCopyText3(Total10, 13));
+    Total10 := 0;
+    for FileNum19 := 1 to 20 do begin
+      if (PField(Total9)^[FileNum19].v)<>0 then begin
+        inc(Total10, PField8(Total9)^.v[FileNum19].v);
+      end;
+    end;
+    WriteColourAt(65, 23, FileFlag16, StrUtilCopyText3(Total10, 13));
+  end;
+  { Batch upload settings and help. }
+  procedure ConfigAllocBufferUpload;
+  begin
+    for FileNum19 := 1 to 20 do begin
+      PField5(Total9)^.v[FileNum19].v := copy(PField6(Total9)^.v[FileNum19], 1, 65);
+      DrawConfig3(FileNum19Value);
+    end;
+    DrawConfig4;
+  end;
 begin
-  if (ConfFlag51Value<>0) then
-    byte(Arg3) := 2;
-  ConfNum8Index := 0;
-  for ConfNum7Index := 1 to 9 do
-  begin
-    if (ProtFlag20Buffer[ConfNum7Index].f<>0) then
-      inc(ConfNum8Index);
-  end;
-  for ConfNum7Index := 10 to 21 do
-  begin
-    if (ProtFlag6Buffer[ConfNum7Index].f<>0) then
-      inc(ConfNum8Index);
-  end;
-  if (ConfNum8Index=0) then
-  begin
-    ShowErrorMessage('You must enable at least one protocol', 1);
-    ShowConfigProtocol := 27;
-  end
-  else
-  begin
-    OpenWindow((ScreenColsValue - 65), 1, (ScreenColsValue - 1), (ConfNum8Index + 2), ConfFlag33Value, ConfFlag35Value, 3,
-  1, ConfFlag34Value, Arg4);
-    UILong4Index := 0;
-    for ConfNum7Index := 1 to 9 do
-    begin
-      if (ProtFlag20Buffer[ConfNum7Index].f<>0) then
-      begin
-        inc(UILong4Index);
-        WriteColourAt(2, UILong4Value, ConfFlag36Value, ProtFlag21Buffer2[ConfNum7Index].f);
-        WriteColourAt(4, UILong4Value, ConfFlag35Value, GetDialogsProtocol(ConfNum7Value));
-        ConfFlag19Buffer[UILong4Index] := ProtFlag21Buffer[ConfNum7Index].f;
+  RunConfig4 := 27;
+  if maxavail<8192 then begin
+    ShowErrorMessage('Not enough memory', 1);
+  end else begin
+    FileNum2 := 1600;
+    getmem(Addr, 1420);
+    fillchar(Addr^, 1420, 0);
+    if TermUtilAssignFile('UPLOAD.TXT')<>0 then begin
+      FileNum19 := 0;
+      {$I+}while ((byte(eof(FidoStream)))=0) and (FileNum19<20) do begin{$I-}
+        {$I+}inc(FileNum19); {$I-}
+        {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+        PField5(Total9)^.v[FileNum19].v := TrimLeft(copy(ImpoFlag7Text, 1, 65));
+        if ((PField4(Total9)^.v[FileNum19].v)<>0) and ((PField7(Total9)^.v[FileNum19].v)=35) then begin
+          delete(PField6(Total9)^.v[FileNum19], 1, 1);
+          PField(Total9)^[FileNum19].v := 1;
+        end;
+        PField8(Total9)^.v[FileNum19].v := FileLength(PField6(Total9)^.v[FileNum19]);
+        if (PField8(Total9)^.v[FileNum19].v)<0 then begin
+          PField8(Total9)^.v[FileNum19].v := 0;
+        end;
       end;
+      {$I+}close(FidoStream); {$I-}
     end;
-    for ConfNum7Index := 10 to 21 do
-    begin
-      if (ProtFlag6Buffer[ConfNum7Index].f<>0) then
-      begin
-        inc(UILong4Index);
-        WriteColourAt(2, UILong4Value, ConfFlag36Value, ConfFlag42Buffer2[ConfNum7Index].f);
-        WriteColourAt(4, UILong4Value, ConfFlag35Value, ProtBuf2Buffer[ConfNum7Index].f);
-        WriteAt(25, UILong4Value, ProtBuf3Buffer[ConfNum7Index].f);
-        ConfFlag19Buffer[UILong4Index] := ConfFlag42Buffer[ConfNum7Index].f;
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Batch upload ');
+    WriteColourAt(0, 21, SetuFlag31, 'Ã'+RepeatChar(196, 78)+'´');
+    WriteAt(57, 21, 'Â');
+    WriteAt(57, 24, chr(UserFlag4));
+    WriteColourAt(2, 22, SetuFlag33, 'Space=Tag/untag      E=Edit  Del/Ins   F=Filemanager   ³ Total');
+    WriteAt(2, 23, 'Return=Upload file   U=Upload tagged   A=Upload all    ³ Tagged');
+    ColourRect(2, 22, 6, 22, SetuFlag34);
+    PutCellAttr(23, 22, SetuFlag34);
+    ColourRect(31, 22, 33, 22, SetuFlag34);
+    ColourRect(35, 22, 37, 22, SetuFlag34);
+    ColourRect(41, 22, 41, 23, SetuFlag34);
+    ColourRect(57, 22, 57, 23, SetuFlag31);
+    ColourRect(2, 23, 7, 23, SetuFlag34);
+    PutCellAttr(23, 23, SetuFlag34);
+    ConfigAllocBufferUpload;
+    Val15 := 1;
+    repeat
+      SetHelpTopic('PROTOCOL.HLP', '^hBatch upload^n');                 { Select help for this screen. }
+      HelpBufPtr := @ShowContextHelp;
+      ConfFlag3 := 1;
+      ConfNumCount := 22216774;
+      SetuTotal := 2097490;
+      ConfTotal3 := 5570629;
+      ConfTotal4 := 2752577;
+      PhonTotal := 2949163;
+      LastKey := PickItem(1, 20, Val15, SetuFlag36, 1, 0, 0);
+      if LastKey=13 then begin
+        if (PField4(Total9)^.v[Val15].v)<>0 then begin
+          ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
+          ApAbsPclSetStatus3(XferAddr, ConfFlagPtr, PField6(Total9)^.v[Val15]);
+          LastKey := 13;
+        end else begin
+          LastKey := 0;
+        end;
+      end else begin
+        if LastKey=42 then begin
+          for FileNum19 := 1 to 20 do begin
+            if (PField(Total9)^[FileNum19].v)<>0 then begin
+              PField(Total9)^[FileNum19].v := 0;
+            end else begin
+              if (PField4(Total9)^.v[FileNum19].v)<>0 then begin
+                PField(Total9)^[FileNum19].v := 1;
+              end;
+            end;
+          end;
+          ConfigAllocBufferUpload;
+        end else begin
+          if LastKey=43 then begin
+            for FileNum19 := 1 to 20 do begin
+              if (PField4(Total9)^.v[FileNum19].v)<>0 then begin
+                PField(Total9)^[FileNum19].v := 1;
+              end;
+            end;
+            ConfigAllocBufferUpload;
+          end else begin
+            if LastKey=45 then begin
+              for FileNum19 := 1 to 20 do begin
+                PField(Total9)^[FileNum19].v := 0;
+              end;
+              ConfigAllocBufferUpload;
+            end else begin
+              if LastKey=85 then begin
+                FidoFlag23 := 0;
+                for FileNum19 := 1 to 20 do begin
+                  if ((PField(Total9)^[FileNum19].v)<>0) and ((PField4(Total9)^.v[FileNum19].v)<>0) then begin
+                    if FidoFlag23=0 then begin
+                      ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
+                      FidoFlag23 := 1;
+                    end;
+                    ApAbsPclSetStatus3(XferAddr, ConfFlagPtr, PField6(Total9)^.v[FileNum19]);
+                  end;
+                end;
+                if FidoFlag23=0 then begin
+                  ShowErrorMessage('No tagged files', 1);
+                end else begin
+                  LastKey := 13;
+                end;
+              end else begin
+                if LastKey=65 then begin
+                  FidoFlag23 := 0;
+                  for FileNum19 := 1 to 20 do begin
+                    if (PField4(Total9)^.v[FileNum19].v)<>0 then begin
+                      if FidoFlag23=0 then begin
+                        ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
+                        FidoFlag23 := 1;
+                      end;
+                      ApAbsPclSetStatus3(XferAddr, ConfFlagPtr, PField6(Total9)^.v[FileNum19]);
+                    end;
+                  end;
+                  if FidoFlag23=0 then begin
+                    ShowErrorMessage('No files', 1);
+                  end else begin
+                    LastKey := 13;
+                  end;
+                end else begin
+                  if LastKey=69 then begin
+                    UserFlag := 1;
+                    RunWinPick4(2, Val15, SetuFlag34, SetuFlag35, 65, PField5(Total9)^.v[Val15].v,
+  AllCharsView-ModemCharsView);
+                    UserFlag := 0;
+                    PField8(Total9)^.v[Val15].v := FileLength(PField6(Total9)^.v[Val15]);
+                    if (PField8(Total9)^.v[Val15].v)<0 then begin
+                      PField8(Total9)^.v[Val15].v := 0;
+                    end;
+                    DrawConfig3(Val15);
+                    DrawConfig4;
+                    LastKey := 0;
+                  end else begin
+                    if LastKey=70 then begin
+                      FileMgrClearBuffer(2);
+                      if ImpoFlag7<>0 then begin
+                        PField5(Total9)^.v[Val15].v := copy(ImpoFlag7Text, 1, 65);
+                        PField8(Total9)^.v[Val15].v := FileLength(PField6(Total9)^.v[Val15]);
+                        if (PField8(Total9)^.v[Val15].v)<0 then begin
+                          PField8(Total9)^.v[Val15].v := 0;
+                        end;
+                        DrawConfig3(Val15);
+                        DrawConfig4;
+                      end;
+                      LastKey := 0;
+                      if Val15<20 then begin
+                        inc(Val15);
+                      end;
+                    end else begin
+                      if LastKey=339 then begin
+                        for FileNum19 := Val15 to 19 do begin
+                          PField2(Total9)^[FileNum19] := PField2(Total9)^[FileNum19 + 1];
+                        end;
+                        fillchar(PField9(Total9)^.v, 71, 0);
+                        ConfigAllocBufferUpload;
+                      end else begin
+                        if LastKey=338 then begin
+                          for FileNum19 := 20 downto word(Val15) + 1 do begin
+                            PField2(Total9)^[FileNum19] := PField2(Total9)^[FileNum19 - 1];
+                          end;
+                          fillchar(PField2(Total9)^[Val15], 71, 0);
+                          ConfigAllocBufferUpload;
+                        end else begin
+                          if LastKey=32 then begin
+                            if (PField4(Total9)^.v[Val15].v)<>0 then begin
+                              PField(Total9)^[Val15].v := byte((PField(Total9)^[Val15].v)=0);
+                              DrawConfig3(Val15);
+                              DrawConfig4;
+                            end;
+                            if FileFlag18<>0 then begin
+                              inc(Val15);
+                            end;
+                            if Val15>20 then begin
+                              Val15 := 1;
+                            end;
+                          end;
+                        end;
+                      end;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+          end;
+        end;
       end;
-    end;
-    MainFlag18Value := ConfFlag33Value;
-    ProcessWindows(23, 1, 23, ConfNum8Value, 179);
-    PutCellChar(23, 0, ConfFlag3Value);
-    PutCellChar(23, (ConfNum8Index + 1), ConfFlag4Value);
-    UILong4Index := 0;
-    ConfFlag49Value := byte(Arg3);
-    for ConfNum7Index := 1 to 21 do
-    begin
-      dec(ConfFlag49Value);
-      if (ConfNum7Word<=9) then
-        InfoFlag169Value := ProtFlag20Buffer[ConfNum7Index].f
-      else
-        InfoFlag169Value := ProtFlag6Buffer[ConfNum7Index].f;
-      if (InfoFlag169Value<>0) then
-        inc(UILong4Index);
-      if (ConfFlag49Value=0) then
-        ConfNum7Index := 21;
-    end;
-    ConfFlag49Value := UILong4Value;
-    if (ConfFlag49Value>ConfNum8Word) then
-      ConfFlag49Value := ConfNum8Value;
-    SetHelpTopic('PROTOCOL.HLP', '');                                   { Select help for this screen. }
-    HelpBuf4Ptr := @ShowContextHelp;
-    ConfNum8Index := PickItem(1, ConfNum8Value, ConfFlag49Value, ConfFlag39Value, 1, 22, 0);
-    UILong4Index := 0;
-    for ConfNum7Index := 1 to 21 do
-    begin
-      inc(UILong4Index);
-      if (ConfNum7Word<=9) then
-        InfoFlag169Value := ProtFlag20Buffer[ConfNum7Index].f
-      else
-        InfoFlag169Value := ProtFlag6Buffer[ConfNum7Index].f;
-      if (InfoFlag169Value<>0) then
-      begin
-        dec(ConfFlag49Value);
-        if (ConfFlag49Value=0) then
-          ConfNum7Index := 21;
+    until (LastKey=27) or (LastKey=13);
+    RunConfig4 := LastKey;
+    assign(FidoStream, UtilFlag6View+'UPLOAD.TXT');
+    rewrite(FidoStream);
+    if ioresult=0 then begin
+      for FileNum19 := 1 to 20 do begin
+        if (PField4(Total9)^.v[FileNum19].v)<>0 then begin
+          if (PField(Total9)^[FileNum19].v)<>0 then begin
+            ImpoFlag7Text := '#';
+          end else begin
+            ImpoFlag7 := 0;
+          end;
+          {$I+}writeln(FidoStream, ImpoFlag7Text+PField6(Total9)^.v[FileNum19]); {$I-}
+        end;
       end;
+      {$I+}close(FidoStream); {$I-}
     end;
-    if (ConfNum8Index<>27) then
-      byte(Arg3) := UILong4Value;
-    ShowConfigProtocol := ConfNum8Index;
+    freemem(Addr, 1420);                                                { Return the work area to the heap. }
     CloseWindow;
+  end;
+end;
+{ Run config. }
+function RunConfig5(var Arg; Arg2: TStr40; Arg3: byte): word;
+var
+  Val19: byte;
+  Val20: byte absolute Val19;
+  Val21: byte;
+  Val22: byte absolute Val21;
+  { Save the screen for the dialogue. }
+  procedure ShowConfigProtocol2;
+  begin
+    PhonNum3 := 0;
+    for FileNum19 := 1 to 22 do begin
+      inc(PhonNum3);
+      if FileNum19<=10 then begin
+        FidoFlag23 := Slot17[FileNum19].v;
+      end else begin
+        FidoFlag23 := Slot15[FileNum19].v;
+      end;
+      if FidoFlag23<>0 then begin
+        dec(Val22);
+        if Val22=0 then begin
+          FileNum19 := 22;
+        end;
+      end;
+    end;
+  end;
+begin
+  if KeysFlag27<>0 then begin
+    byte(Arg) := 2;
+  end;
+  SetuNum5 := 0;
+  for FileNum19 := 1 to 10 do begin
+    if Slot17[FileNum19].v<>0 then begin
+      inc(SetuNum5);
+    end;
+  end;
+  for FileNum19 := 11 to 22 do begin
+    if Slot15[FileNum19].v<>0 then begin
+      inc(SetuNum5);
+    end;
+  end;
+  if SetuNum5=0 then begin
+    ShowErrorMessage('You must enable at least one protocol', 1);
+    RunConfig5 := 27;
+  end else begin
+    ShowTermUtil4;
+    OpenWindow(ScreenCols - 65, 1, ScreenCols - 1, SetuNum5 + 2, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, Arg2);
+    if Arg3<>0 then begin
+      WriteColourAt(1, 0, SetuFlag31, chr(HelpFlag3)+' Alt-B Batch upload '+chr(HelpFlag2));
+      ColourRect(2, 0, 21, 0, SetuFlag32);
+    end;
+    PhonNum3 := 0;
+    for FileNum19 := 1 to 10 do begin
+      if Slot17[FileNum19].v<>0 then begin
+        inc(PhonNum3);
+        WriteColourAt(2, PhonNum3Value, SetuFlag34, chr(Slot18[FileNum19].v));
+        WriteColourAt(4, PhonNum3Value, SetuFlag33, GetDialogsProtocol(FileNum19Value));
+        ConfFlag14Buffer[PhonNum3] := Slot18[FileNum19].v;
+      end;
+    end;
+    for FileNum19 := 11 to 22 do begin
+      if Slot15[FileNum19].v<>0 then begin
+        inc(PhonNum3);
+        WriteColourAt(2, PhonNum3Value, SetuFlag34, chr(Slot16[FileNum19].v));
+        WriteColourAt(4, PhonNum3Value, SetuFlag33, Slot13[FileNum19].v);
+        WriteAt(25, PhonNum3Value, Slot14[FileNum19].v);
+        ConfFlag14Buffer[PhonNum3] := Slot16[FileNum19].v;
+      end;
+    end;
+    UserFlag51 := SetuFlag31;
+    ProcessWindows(23, 1, 23, SetuNum5Value, 179);
+    PutCellChar(23, 0, UserFlag3);
+    PutCellChar(23, SetuNum5 + 1, UserFlag4);
+    PhonNum3 := 0;
+    Val22 := byte(Arg);
+    for FileNum19 := 1 to 22 do begin
+      dec(Val22);
+      if FileNum19<=10 then begin
+        FidoFlag23 := Slot17[FileNum19].v;
+      end else begin
+        FidoFlag23 := Slot15[FileNum19].v;
+      end;
+      if FidoFlag23<>0 then begin
+        inc(PhonNum3);
+      end;
+      if Val22=0 then begin
+        FileNum19 := 22;
+      end;
+    end;
+    Val22 := PhonNum3Value;
+    if Val22>SetuNum5 then begin
+      Val22 := SetuNum5Value;
+    end;
+    repeat
+      SetHelpTopic('PROTOCOL.HLP', '');                                 { Select help for this screen. }
+      HelpBufPtr := @ShowContextHelp;
+      ConfFlag3 := 1;
+      ConfNum := 304;
+      SetuNum5 := PickItem(1, SetuNum5Value, Val22, SetuFlag36, 1, 22, 0);
+      if SetuNum5=304 then begin
+        Val20 := Val22;
+        ShowConfigProtocol2;
+        Val22 := Val20;
+        if GetDialogs2(PhonNum3Value)<>0 then begin
+          SetuNum5 := RunConfig4;
+        end else begin
+          ShowErrorMessage('Not a batch protocol', 1);
+        end;
+      end;
+    until (SetuNum5=27) or (SetuNum5=13);
+    ShowConfigProtocol2;
+    if SetuNum5<>27 then begin
+      byte(Arg) := PhonNum3Value;
+    end;
+    RunConfig5 := SetuNum5;
+    CloseWindow;
+    CloseTermUtil;
   end;
 end;
 { Allocate the work area. }
 procedure ConfigAllocBufferMemory;
 begin
-  if (maxavail<24000) then
+  if maxavail<24000 then begin
     TermUIWriteLine('Not enough memory for scrollback buffer', 1);
-  if (maxavail<((longint(ConfNum5Word) * 2) + 50000)) then
-    ConfNum5Index := 10000;
-  getmem(ShellEntryPtr, ConfNum5Index);
-  getmem(ShellExitPtr, ConfNum5Index);
-  UINum9Index := 0;
-  for ConfNum8Word := 0 to (ConfNum5Word - 1) do
-  begin
-    PDataView(ShellEntryPtr)^.Buf2[ConfNum8Index] := 32;
-    PDataView(ShellExitPtr)^.Buf2[ConfNum8Index] := MainFlag8Value;
+  end;
+  if maxavail<((longint(MainFlag7Word) * 2) + 50000) then begin
+    MainFlag7Word := 10000;
+  end;
+  getmem(UITotalPtr, MainFlag7Word);
+  getmem(DialAddr, MainFlag7Word);
+  EngNum4 := 0;
+  for SetuNum5 := 0 to MainFlag7Word - 1 do begin
+    POctetAt02(UITotal)^[SetuNum5] := 32;
+    POctetAt02(DialAddrCount)^[SetuNum5] := SetuFlag30;
   end;
 end;
 { Main address settings and help. }
-procedure ShowConfigUser(var Arg4);
+procedure ShowConfigUser(var Arg);
 begin
-  OpenWindow((CentreColValue - 32), 3, (CentreColValue + 33), 14, ConfFlag33Value, ConfFlag35Value, 1, 2, ConfFlag34Value,
-  ' Select user profile ');
-  MainFlag18Value := ConfFlag33Value;
+  ShowTermUtil4;
+  OpenWindow(2, 3, 73, 14, SetuFlag31, SetuFlag33, 1, 2, SetuFlag32, ' Select user profile ');
+  UserFlag51 := SetuFlag31;
   WriteAt(10, 0, 'Â');
   WriteAt(10, 11, 'Á');
   ProcessWindows(10, 1, 10, 10, 179);
-  ConfNum8Index := 0;
-  for ConfNum7Index := 1 to 10 do
-  begin
-    WriteColourAt(2, ConfNum7Value, ConfFlag35Value, 'User '+NumberField(ConfNum7Word, 2));
-    WriteColourAt(13, ConfNum7Value, ConfFlag36Value, PadRight(FormatTermUtil3(ImpoNumBuffer[ConfNum7Index].f), 21)+
-  PString(@UserBuf24Buffer[ConfNum7Index].f)^);
-    if GetTermUtil6(ImpoNumBuffer[ConfNum7Index].f) then
-    begin
-      ConfFlagValue := 0;
-      ConfFlag8Buffer[ConfNum7Index] := 0;
-      inc(ConfNum8Index);
+  SetuNum5 := 0;
+  for FileNum19 := 1 to 10 do begin
+    WriteColourAt(2, FileNum19Value, SetuFlag33, 'User '+NumberField(FileNum19, 2));
+    WriteColourAt(13, FileNum19Value, SetuFlag34, PadRight(FormatTermUtil3(Slot21[FileNum19].v), 21)+
+  UserBuf5Buffer[FileNum19]);
+    if GetTermUtil6(Slot21[FileNum19].v)<>0 then begin
+      ConfFlag2 := 0;
+      ConfFlag4Buffer[FileNum19] := 0;
+      inc(SetuNum5);
     end;
   end;
-  if (ConfNum8Word>9) then
-    LastKeyIndex := ReadKeyCode
-  else
-  begin
+  if SetuNum5>9 then begin
+    LastKey := ReadKeyCode;
+  end else begin
     SetHelpTopic('POINTSYS.HLP', '^hMain address^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    LastKeyIndex := PickItem(1, 10, Arg4, ConfFlag39Value, 1, 9, 0);
+    HelpBufPtr := @ShowContextHelp;
+    LastKey := PickItem(1, 10, Arg, SetuFlag36, 1, 9, 0);
   end;
-  ConfFlag47Value := ConfFlag46Value;
-  ConfFlagValue := 1;
+  UserFlag46 := FidoFlag13;
+  ConfFlag2 := 1;
   CloseWindow;
-  LastKeyIndex := 0;
+  CloseTermUtil;
+  LastKey := 0;
+end;
+{ Get config. }
+function GetConfig(Arg: byte): string;
+begin
+  if Arg=0 then begin
+    GetConfig := 'Use wildcards';
+  end else begin
+    GetConfig := ExtPBufBuffer[Arg];
+  end;
 end;
 { Download manager settings and help. }
-procedure ShowConfigDownload(var Arg4);
+procedure ShowConfigDownload(var Arg);
 begin
-  OpenWindow((ScreenColsValue - 58), 8, (ScreenColsValue - 2), 13, ConfFlag33Value, ConfFlag35Value, 3, 1,
-  ConfFlag34Value, ' Download path ');
-  MainFlag18Value := ConfFlag33Value;
-  WriteAt(4, 0, ConfFlag3Ch);
-  WriteAt(4, 5, ConfFlag4Ch);
+  ShowTermUtil4;
+  OpenWindow(ScreenCols - 58, 8, ScreenCols - 2, 13, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Download path ');
+  UserFlag51 := SetuFlag31;
+  WriteAt(4, 0, chr(UserFlag3));
+  WriteAt(4, 5, chr(UserFlag4));
   ProcessWindows(4, 1, 4, 4, 179);
-  WriteColourAt(47, 5, ConfFlag34Value, ' E Edit ');
-  MainFlag18Value := ConfFlag35Value;
-  for ConfNum7Index := 1 to 3 do
-  begin
-    WriteColourAt(2, ConfNum7Value, ConfFlag37Value, LongStr(ConfNum7Word));
-    WriteColourAt(6, ConfNum7Value, ConfFlag36Value, PString(@ConfBuf8Buffer[ConfNum7Index].f)^);
+  WriteColourAt(47, 5, SetuFlag32, ' E Edit ');
+  UserFlag51 := SetuFlag33;
+  WriteColourAt(2, 1, FileFlag16, 'W');
+  WriteColourAt(6, 1, SetuFlag34, 'Use wildcards');
+  for FileNum19 := 1 to 3 do begin
+    WriteColourAt(2, FileNum19 + 1, FileFlag16, LongStr(FileNum19));
+    WriteColourAt(6, FileNum19 + 1, SetuFlag34, ExtPBufBuffer[FileNum19]);
   end;
-  WriteColourAt(2, 4, ConfFlag37Value, '4');
-  WriteColourAt(6, 4, ConfFlag35Value, 'Use wildcards');
-  WriteColourAt(22, 4, ConfFlag36Value, YesNo(ConfFlag43Value));
-  ConfFlag48Value := byte(Arg4);
+  PhonFlag40 := byte(Arg) + 1;
   repeat
-    for ConfNum7Index := 1 to 4 do
-      ConfFlag19Buffer[ConfNum7Index] := (ConfNum7Index + 48);
+    ConfFlag15 := 87;
+    for FileNum19 := 1 to 3 do begin
+      ConfFlag14Buffer[FileNum19 + 1] := FileNum19 + 48;
+    end;
     SetHelpTopic('FILEPATH.HLP', '^hDownload manager^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    ConfFlag2Value := 1;
-    ConfNum2Index := 69;
-    LastKeyIndex := PickItem(1, 4, ConfFlag48Value, ConfFlag39Value, 1, 3, 0);
-    if (LastKeyIndex<>27) then
-    begin
-      if (LastKeyIndex=69) then
-      begin
-        if (ConfFlag48Value<4) then
-        begin
+    HelpBufPtr := @ShowContextHelp;
+    ConfFlag3 := 1;
+    ConfNum := 69;
+    LastKey := PickItem(1, 4, PhonFlag40, SetuFlag36, 1, 3, 0);
+    if LastKey<>27 then begin
+      if LastKey=69 then begin
+        if PhonFlag40>1 then begin
           repeat
-            ConfNum8Index := RunWinPick4(6, ConfFlag48Value, ConfFlag36Value, ConfFlag38Value, 45,
-  ConfBuf8Buffer2[ConfFlag48Value], (AllCharsView-ModemCharsView));
-            ConfBuf8Buffer2[ConfFlag48Value] := AddBackslash(TrimChars(PString(@ConfBuf8Buffer[ConfFlag48Value].f)^,
-  [32]));
-          until TermUIFindFileDirectory(PString(@ConfBuf8Buffer[ConfFlag48Value].f)^);
+            UserFlag := 1;
+            SetuNum5 := RunWinPick4(6, PhonFlag40, SetuFlag34, SetuFlag35, 45, ExtPBufBuffer[PhonFlag40 - 1],
+  AllCharsView-ModemCharsView);
+            UserFlag := 0;
+            ExtPBufBuffer[PhonFlag40 - 1] := AddBackslash(TrimChars(ExtPBufBuffer[PhonFlag40 - 1], [32]));
+          until TermUIFindFileDirectory(ExtPBufBuffer[PhonFlag40 - 1])<>0;
         end;
-        LastKeyIndex := 0;
-      end
-      else
-      begin
-        if (ConfFlag48Value=4) then
-        begin
-          ToggleYesNo(22, 4, ConfFlag43Value);
-          LastKeyIndex := 0;
-        end
-        else
-        begin
-          if (LastKeyIndex=13) then
-            byte(Arg4) := ConfFlag48Value;
+        LastKey := 0;
+      end else begin
+        if LastKey=13 then begin
+          byte(Arg) := PhonFlag40 - 1;
         end;
       end;
     end;
-  until ((LastKeyIndex=13) or (LastKeyIndex=27));
-  LastKeyIndex := 0;
+  until (LastKey=13) or (LastKey=27);
+  LastKey := 0;
   CloseWindow;
+  CloseTermUtil;
 end;
 { Init strings settings and help. }
-function ShowConfigSend(var Arg6; Arg4: byte): integer;
-var Val8: byte;
+function ShowConfigSend(var Arg; Arg2: byte): word;
+var
+  Val14: byte;
+  Val15: byte absolute Val14;
 begin
-  OpenWindow((CentreColValue - 27), 3, (CentreColValue + 27), 9, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value,
-  ' Select init string ');
-  if (Arg4<>0) then
-  begin
-    WriteColourAt(6, 6, ConfFlag33Value, ConfFlag6Ch+' S Send all strings   Press Space to edit '+ConfFlag5Ch);
-    ColourRect(7, 6, 48, 6, ConfFlag34Value);
-  end
-  else
-  begin
-    WriteColourAt(16, 6, ConfFlag33Value, ConfFlag6Ch+' Press Space to edit '+ConfFlag5Ch);
-    ColourRect(17, 6, 37, 6, ConfFlag34Value);
+  ShowTermUtil4;
+  OpenWindow(2, 3, 56, 14, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Select init string ');
+  if Arg2<>0 then begin
+    WriteColourAt(6, 11, SetuFlag31, chr(HelpFlag3)+' S Send all strings   Press Space to edit '+chr(HelpFlag2));
+    ColourRect(7, 11, 48, 11, SetuFlag32);
+  end else begin
+    WriteColourAt(16, 11, SetuFlag31, chr(HelpFlag3)+' Press Space to edit '+chr(HelpFlag2));
+    ColourRect(17, 11, 37, 11, SetuFlag32);
   end;
-  MainFlag18Value := ConfFlag36Value;
-  for ConfNum7Index := 1 to 5 do
-    WriteAt(2, ConfNum7Value, PString(@ConfNum6Buffer[ConfNum7Index].f)^);
-  Val8 := byte(Arg6);
+  UserFlag51 := SetuFlag34;
+  for FileNum19 := 1 to 10 do begin
+    WriteAt(2, FileNum19Value, DialFlag12Buffer[FileNum19]);
+  end;
+  Val15 := byte(Arg);
   repeat
-    ConfFlag2Value := 1;
-    ConfNum2Index := 32;
-    if (Arg4<>0) then
-      ConfNum3Index := 83;
-    SetHelpTopic('MODEMDIA.HLP', '^hInit strings^n');
-    HelpBuf4Ptr := @ShowContextHelp;
-    LastKeyIndex := PickItem(1, 5, Val8, ConfFlag39Value, 1, 53, 0);
-    if (LastKeyIndex=13) then
-      byte(Arg6) := Val8
-    else
-    begin
-      if (LastKeyIndex=32) then
-      begin
-        LastKeyIndex := RunWinPick4(2, Val8, ConfFlag36Value, ConfFlag38Value, 50, ConfNum6Buffer2[Val8], AllCharsView);
-        LastKeyIndex := 0;
+    ConfFlag3 := 1;
+    ConfNum := 32;
+    if Arg2<>0 then begin
+      ConfNum2 := 83;
+    end;
+    SetHelpTopic('MODEMDIA.HLP', '^hInit strings^n');                   { Select help for this screen. }
+    HelpBufPtr := @ShowContextHelp;
+    LastKey := PickItem(1, 10, Val15, SetuFlag36, 1, 53, 0);
+    if LastKey=13 then begin
+      byte(Arg) := Val15;
+    end else begin
+      if LastKey=32 then begin
+        LastKey := RunWinPick4(2, Val15, SetuFlag34, SetuFlag35, 50, DialFlag12Buffer[Val15], AllCharsView);
+        LastKey := 0;
       end;
     end;
-  until ((LastKeyIndex=27) or ((LastKeyIndex=13) or (GetWinPick10(LastKeyIndex)=83)));
+  until (LastKey=27) or (LastKey=13) or (GetWinPick10(LastKey)=83);
   CloseWindow;
-  ShowConfigSend := LastKeyIndex;
-  LastKeyIndex := 0;
+  CloseTermUtil;
+  ShowConfigSend := LastKey;
+  LastKey := 0;
 end;
 end.

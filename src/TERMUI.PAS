@@ -1,931 +1,765 @@
 { Terminal helpers, keyboard translation, status line. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit TermUI;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure TermUIWriteLine(Arg: string; Arg2: byte);
-procedure TermUIWriteBlock(var Arg2);
+procedure TermUIWriteBlock(var Arg);
 procedure RunTermUI;
 procedure RunTermUI2;
 procedure RunTermUI3(Arg: byte; Arg2: byte);
 procedure TermUIAssignFileSend;
 procedure RunTermUI4;
 procedure RunTermUI6;
-function TermUIFindFileDirectory(Arg2: TStr128): boolean;
-function RunTermUI5(var Arg3; Arg4: byte; Arg: byte; Arg2: byte): boolean;
+function TermUIFindFileDirectory(Arg: TStr128): byte;
+function RunTermUI5(var Arg; Arg2: byte; Arg3: byte; Arg4: byte): byte;
 procedure TermUIAssignFileSend2;
-procedure ShowTermUIScreen(Arg2: byte);
-procedure RunTermUI7;
+procedure ShowTermUIScreen(Arg: byte);
+procedure RunTermUI7(Arg: byte);
 procedure ShowTermUI;
 procedure SetTermUI;
+procedure ShowTermUIKeyboard2;
 implementation
-uses InfoText, Config, TermHelp, Dialogs, Startup, TermLogo, FileTags, HostMode, EmsProbe, FaxRecv, TermUtil, ExtProto,
-  FileMgr, LoginMac, ApCom, FileUtil, TermEmul, SoundQ, CpuProbe, StrCase, WinPick, KeyInput, TaskEnv, Windows, MouseDrv,
-  MenuFmt, StrUtil, HexTools, XmsDrv, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, Config, TermHelp, Dialogs, Zones, InfoText, EmsProbe, Startup, TermUtil, FileTags,
+  HostMode, AnsiAttr, FaxRecv, TermEng, TermEmul, SoundQ, CpuProbe, ExtProto, FileMgr, FileUtil, ApCom, WinPick, KeyInput,
+  TaskEnv, Windows, MouseDrv, MenuFmt, StrUtil, HexTools, StrCase, XmsDrv, OpCrt;
 type
-  NlB=function(Arg5: longint): byte;
-  TWriteProc=procedure(Arg5: longint; Arg6: byte);
-  TBlock11=record case byte of 0: (f: byte); 1: (x: array[1..11] of byte) end;
-  TBlock129=record case byte of 0: (f: byte); 1: (x: array[1..129] of byte) end;
-  TBlock133=record case byte of 0: (f: byte); 1: (x: array[1..133] of byte) end;
-  TBlock6=record case byte of 0: (f: byte); 1: (x: array[1..6] of byte) end;
-  TBlock180=record case byte of 0: (f: array[0..29] of TBlock6); 1: (x: array[1..180] of byte) end;
-  TBlock62=record case byte of 0: (f: shortint); 1: (x: array[1..6] of byte) end;
-  TBlock1802=record case byte of 0: (f: array[0..29] of TBlock62); 1: (x: array[1..180] of byte) end;
-  TBlock63=record case byte of 0: (f: integer); 1: (x: array[1..6] of byte) end;
-  TBlock1803=record case byte of 0: (f: array[0..29] of TBlock63); 1: (x: array[1..180] of byte) end;
-  TBlock1804=record case byte of 0: (f: array[0..29] of TByteArray6); 1: (x: array[1..180] of byte) end;
-  TBlock1805=record case byte of 0: (f: byte); 1: (x: array[1..180] of byte) end;
-  TBlock1806=record case byte of 0: (f: integer); 1: (x: array[1..180] of byte) end;
-  TBlock190=record case byte of 0: (f: byte); 1: (x: array[1..190] of byte) end;
-  TBlock21=record case byte of 0: (f: byte); 1: (x: array[1..21] of byte) end;
-  TBlock3=record case byte of 0: (f: byte); 1: (x: array[1..3] of byte) end;
-  TBlock51=record case byte of 0: (f: byte); 1: (x: array[1..51] of byte) end;
-  TDataFile=file of byte;
-  Temp=array[1..4] of char;
-  TDataView=record case word of 0: (Buf2: array[0..64999] of byte);
-    1: (Buf3: array[0..64999] of char);
-    2: (Val: byte);
-    3: (Buf4: array[1..503] of TStr128);
-    4: (Buf5: array[1..503] of TBlock129);
-    5: (Buf6: array[1..361] of TBlock1806);
-    6: (Filler: array[1..1] of byte; Val2: byte);
-    7: (Filler2: array[1..2] of byte; Val3: byte);
-    8: (Filler3: array[1..2] of byte; Buf7: array[1..361] of TBlock1806);
-    9: (Filler4: array[1..4] of byte; Buf8: array[1..361] of TBlock1805);
-    10: (Filler5: array[1..5] of byte; Buf9: array[1..361] of TBlock1805);
-    11: (Filler6: array[1..174] of byte; Buf10: array[2..361] of TBlock180);
-    12: (Filler7: array[1..174] of byte; Buf11: array[2..361] of TBlock1803);
-    13: (Filler8: array[1..174] of byte; Buf12: array[2..361] of TBlock1804);
-    14: (Filler9: array[1..176] of byte; Buf13: array[2..361] of TBlock180);
-    15: (Filler10: array[1..176] of byte; Buf14: array[2..361] of TBlock1803);
-    16: (Filler11: array[1..178] of byte; Buf15: array[2..361] of TBlock1802);
-    17: (Filler12: array[1..179] of byte; Buf16: array[2..361] of TBlock1802);
-    18: (Filler13: array[1..8999] of byte; Buf17: array[0..56000] of byte);
-    19: (Filler14: array[1..8999] of byte; Buf18: array[0..56000] of shortint);
-    20: (Filler15: array[1..9049] of byte; Buf19: array[0..55950] of byte) end;
-  TVariantFieldRec=record case word of 0: (Val4: byte);
-    1: (Buf20: array[1..252] of byte);
-    2: (Filler16: array[1..1] of byte; Val5: byte) end;
-  TVariantFieldRec2=record case word of 0: (Temp2: TStr128);
-    1: (Temp3: TStr128);
-    2: (Val6: byte);
-    3: (Buf21: array[1..129] of byte);
-    4: (Buf22: array[0..128] of byte);
-    5: (Filler17: array[1..1] of byte; Val7: byte);
-    6: (Filler18: array[1..2] of byte; Val8: byte) end;
-  TVariantFieldRec3=record case word of 0: (Temp4: TByteArray43);
-    1: (Buf23: array[1..44] of byte);
-    2: (Filler19: array[1..21] of byte; Val9: byte);
-    3: (Filler20: array[1..30] of byte; Temp5: TStr13) end;
-  POctet=^byte;
-  PString=^string;
-  PDataView=^TDataView;
+  TBlock0=array[1..2] of TStr128; PField=^TBlock0;
+  TBlock02=array[1..2] of array[1..30] of record v: byte; f: array[1..5] of byte end; PField2=^TBlock02;
+  TBlock03=array[1..2] of array[1..30] of record v: integer; f: array[1..4] of byte end;
+  PField3=^TBlock03;
+  TBlock04=array[1..2] of array[1..30] of TByteArray6; PField4=^TBlock04;
+  TBlock05=array[1..2] of record v: integer; f: array[1..178] of byte end; PField5=^TBlock05;
+  TBlock06=array[1..2] of record v: word; f: array[1..178] of byte end; PField6=^TBlock06;
+  TBlock07=array[0..1] of TByteArray1; PField7=^TBlock07;
+TBlock08=TStr128; PField8=^TBlock08;
+  TBlock2327=record case byte of 0: (p: array[0..8998] of byte; v: array[0..1] of byte) end; PField9=^TBlock2327;
+  TBlock23272=record case byte of 0: (p: array[0..8998] of byte; v: array[0..1] of shortint) end; PField10=^TBlock23272;
+  TBlock2359=record case byte of 0: (p: array[0..9048] of byte; v: array[0..1] of byte) end; PField11=^TBlock2359;
+  TBlock2=record case byte of 0: (p: array[0..1] of byte; v: array[1..2] of array[1..30] of record v: byte;
+  f: array[1..5] of byte end) end; PField12=^TBlock2;
+  TBlock22=record case byte of 0: (p: array[0..1] of byte; v: array[1..2] of array[1..30] of record v: integer;
+  f: array[1..4] of byte end) end; PField13=^TBlock22;
+  TBlock23=record case byte of 0: (p: array[0..1] of byte; v: array[1..2] of record v: integer; f: array[1..178] of byte
+end) end; PField14=^TBlock23;
+  TBlock24=record case byte of 0: (p: array[0..1] of byte; v: array[1..2] of record v: word; f: array[1..178] of byte end)
+end; PField15=^TBlock24;
+  TBlock4=record case byte of 0: (p: array[0..3] of byte; v: array[1..2] of array[1..30] of record v: shortint;
+  f: array[1..5] of byte end) end; PField16=^TBlock4;
+  TBlock42=record case byte of 0: (p: array[0..3] of byte; v: array[1..2] of record v: byte; f: array[1..179] of byte end)
+end; PField17=^TBlock42;
+  TBlock5=record case byte of 0: (p: array[0..4] of byte; v: array[1..2] of array[1..30] of record v: shortint;
+  f: array[1..5] of byte end) end; PField18=^TBlock5;
+  TBlock52=record case byte of 0: (p: array[0..4] of byte; v: array[1..2] of record v: byte; f: array[1..179] of byte end)
+end; PField19=^TBlock52;
+  TFields=record case byte of 0: (Val: byte); 99: (Buf190: array[1..1] of byte) end;
+  TFields2=record case byte of 0: (Val2: byte); 99: (Buf191: array[1..1] of byte) end;
+  TFields3=record case byte of 0: (Val3: byte); 99: (Buf192: array[1..1] of byte) end;
+  TDataFields=record case byte of 0: (z: array[1..129] of byte); 1: (v: byte) end;
+  TDataFields2=record case byte of 0: (z: array[1..129] of byte); 1: (p: array[1..1] of byte; v: byte) end;
+  TDataFields3=record case byte of 0: (z: array[1..129] of byte); 1: (p: array[1..2] of byte; v: byte) end;
 var
-  UILong2View: NlB absolute UILong2;
-  UILongView: TWriteProc absolute UILong;
-  CpuNamesBuffer: array[0..5955] of TBlock11 absolute CpuNames;
-  DialBuf3Buffer: array[0..491] of TBlock133 absolute DialBuf3;
-  DialBuf3Buffer2: array[0..491] of TStr132 absolute DialBuf3;
-  UIFlag35Buffer: array[0..343] of TBlock190 absolute UIFlag35;
-  UIBuf5Buffer: array[0..65519] of byte absolute UIBuf5;
-  UIBuf6Buffer: array[0..65519] of byte absolute UIBuf6;
-  UIFlag40Buffer: array[0..65519] of byte absolute UIFlag40;
-  FileFlag15Buffer: array[0..65519] of byte absolute FileFlag15;
-  UIBuf5Buffer2: array[0..65519] of char absolute UIBuf5;
-  UIBuf6Buffer2: array[0..65519] of char absolute UIBuf6;
-  SetuFlag15Buffer: array[0..3119] of TBlock21 absolute SetuFlag15;
-  DialFlag16Buffer: array[0..32759] of integer absolute DialFlag16;
-  ScreenShadesBuffer: array[0..21839] of TBlock3 absolute ScreenShades;
-  ConfNum6Buffer: array[0..1283] of TBlock51 absolute ConfNum6;
-  UINumValue: byte absolute UINum;
-  UIFlagValue: byte absolute UIFlag;
-  UIFlag2Value: byte absolute UIFlag2;
-  KeysFlag2Value: byte absolute KeysFlag2;
-  UIFlag3Value: byte absolute UIFlag3;
-  UIFlag4Value: byte absolute UIFlag4;
-  UINum3Value: byte absolute UINum3;
-  UIFlag5Value: byte absolute UIFlag5;
-  UIFlag6Value: byte absolute UIFlag6;
-  UINum4Value: byte absolute UINum4;
-  UIFlag7Value: byte absolute UIFlag7;
-  UIFlag8Value: byte absolute UIFlag8;
-  UINum5Value: byte absolute UINum5;
-  UIFlag9Value: byte absolute UIFlag9;
-  DialFlag6Value: byte absolute DialFlag6;
-  ConfFlagValue: byte absolute ConfFlag;
-  ConfFlag2Value: byte absolute ConfFlag2;
-  Val10: byte absolute FileMode;
-  UIBuf3Value: byte absolute UIBuf3;
-  UIFlag12Value: byte absolute UIFlag12;
-  UIFlag13Value: byte absolute UIFlag13;
-  UIBuf4Value: byte absolute UIBuf4;
-  UIBuf5Value: byte absolute UIBuf5;
-  UIBuf6Value: byte absolute UIBuf6;
-  UtilBuf6Value: byte absolute UtilBuf6;
-  UIFlag14Value: byte absolute UIFlag14;
-  UIFlag15Value: byte absolute UIFlag15;
-  UIFlag16Value: byte absolute UIFlag16;
-  UIFlag17Value: byte absolute UIFlag17;
-  UIBuf7Value: byte absolute UIBuf7;
-  UIFlag18Value: byte absolute UIFlag18;
-  SounFlag2Value: byte absolute SounFlag2;
-  CpuPNum2Value: byte absolute CpuPNum2;
-  UIFlag19Value: byte absolute UIFlag19;
-  UIFlag20Value: byte absolute UIFlag20;
-  ConfFlag11Value: byte absolute ConfFlag11;
-  UIFlag21Value: byte absolute UIFlag21;
-  ConfFlag20Value: byte absolute ConfFlag20;
-  ConfFlag21Value: byte absolute ConfFlag21;
-  ConfFlag23Value: byte absolute ConfFlag23;
-  ConfFlag24Value: byte absolute ConfFlag24;
-  ConfFlag25Value: byte absolute ConfFlag25;
-  ConfFlag26Value: byte absolute ConfFlag26;
-  UIFlag22Value: byte absolute UIFlag22;
-  UIFlag23Value: byte absolute UIFlag23;
-  UIFlag24Value: byte absolute UIFlag24;
-  UIFlag25Value: byte absolute UIFlag25;
-  ConfFlag28Value: byte absolute ConfFlag28;
-  ConfFlag29Value: byte absolute ConfFlag29;
-  ConfFlag30Value: byte absolute ConfFlag30;
-  UINum14Value: byte absolute UINum14;
-  UIFlag26Value: byte absolute UIFlag26;
-  UIFlag27Value: byte absolute UIFlag27;
-  DialFlag12Value: byte absolute DialFlag12;
-  DialFlag14Value: byte absolute DialFlag14;
-  UINum16Value: byte absolute UINum16;
-  ScreenColsValue: byte absolute ScreenCols;
-  CentreColValue: byte absolute CentreCol;
-  ScreenRowsValue: byte absolute ScreenRows;
-  UIFlag28Value: byte absolute UIFlag28;
-  MainFlag7Value: byte absolute MainFlag7;
-  UIFlag29Value: byte absolute UIFlag29;
-  HelpFlag2Value: byte absolute HelpFlag2;
-  HelpFlag3Value: byte absolute HelpFlag3;
-  MainFlag8Value: byte absolute MainFlag8;
-  MainFlag9Value: byte absolute MainFlag9;
-  ConfFlag33Value: byte absolute ConfFlag33;
-  ConfFlag34Value: byte absolute ConfFlag34;
-  ConfFlag35Value: byte absolute ConfFlag35;
-  ConfFlag36Value: byte absolute ConfFlag36;
-  ConfFlag37Value: byte absolute ConfFlag37;
-  ConfFlag39Value: byte absolute ConfFlag39;
-  DialFlag19Value: byte absolute DialFlag19;
-  InfoFlag14Value: byte absolute InfoFlag14;
-  UIFlag30Value: byte absolute UIFlag30;
-  InfoFlag15Value: byte absolute InfoFlag15;
-  SetuFlag23Value: byte absolute SetuFlag23;
-  KeysFlag9Value: byte absolute KeysFlag9;
-  UIFlag32Value: byte absolute UIFlag32;
-  UIFlag33Value: byte absolute UIFlag33;
-  UIFlag34Value: byte absolute UIFlag34;
-  UIFlag36Value: byte absolute UIFlag36;
-  KeysFlag12Value: byte absolute KeysFlag12;
-  UIBuf9Value: byte absolute UIBuf9;
-  UIFlag37Value: byte absolute UIFlag37;
-  UIFlag38Value: byte absolute UIFlag38;
-  UIFlag39Value: byte absolute UIFlag39;
-  HelpBuf8Value: byte absolute HelpBuf8;
-  UIBuf10Value: byte absolute UIBuf10;
-  DialFlag33Value: byte absolute DialFlag33;
-  MainNum2Value: byte absolute MainNum2;
-  ConfNum7Value: byte absolute ConfNum7;
-  ConfNum8Value: byte absolute ConfNum8;
-  UILong4Value: byte absolute UILong4;
-  UINum17Value: byte absolute UINum17;
-  UIBuf12Value: byte absolute UIBuf12;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  UIFlag41Value: byte absolute UIFlag41;
-  UIFlag42Value: byte absolute UIFlag42;
-  DialFlag34Value: byte absolute DialFlag34;
-  RegFFlag2Value: byte absolute RegFFlag2;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  FileFlag15Value: byte absolute FileFlag15;
-  UIFlag43Value: byte absolute UIFlag43;
-  UIFlag44Value: byte absolute UIFlag44;
-  FileFlag16Value: byte absolute FileFlag16;
-  UIFlag45Value: byte absolute UIFlag45;
-  UIBuf13Value: byte absolute UIBuf13;
-  KeysFlag18Value: byte absolute KeysFlag18;
-  KeysFlag19Value: byte absolute KeysFlag19;
-  KeysFlag20Value: byte absolute KeysFlag20;
-  KeysFlag21Value: byte absolute KeysFlag21;
-  KeysFlag22Value: byte absolute KeysFlag22;
-  StarFlag22Value: byte absolute StarFlag22;
-  MainFlag18Value: byte absolute MainFlag18;
-  ConfFlag3Ch: char absolute ConfFlag3;
-  ConfFlag4Ch: char absolute ConfFlag4;
-  UIFlag10Ch: char absolute UIFlag10;
-  UIFlag11Ch: char absolute UIFlag11;
-  DialFlag34Ch: char absolute DialFlag34;
-  ConfBuf10View: file absolute ConfBuf10;
-  UIBuf11View: file absolute UIBuf11;
-  UINum14View: shortint absolute UINum14;
-  UIFlagIndex: integer absolute UIFlag;
-  UINum2Index: integer absolute UINum2;
-  UIFlag5Index: integer absolute UIFlag5;
-  UIFlag7Index: integer absolute UIFlag7;
-  LastKeyIndex: integer absolute LastKey;
-  UINum7Index: integer absolute UINum7;
-  UINum8Index: integer absolute UINum8;
-  UINum9Index: integer absolute UINum9;
-  CpuPNumIndex: integer absolute CpuPNum;
-  UIFlag19Index: integer absolute UIFlag19;
-  ConfNum2Index: integer absolute ConfNum2;
-  ConfNum3Index: integer absolute ConfNum3;
-  UINum10Index: integer absolute UINum10;
-  UINum11Index: integer absolute UINum11;
-  UINum12Index: integer absolute UINum12;
-  UINum13Index: integer absolute UINum13;
-  UIFlag26Index: integer absolute UIFlag26;
-  UINum15Index: integer absolute UINum15;
-  VideoSegIndex: integer absolute VideoSeg;
-  ConfNum5Index: integer absolute ConfNum5;
-  ConfNum7Index: integer absolute ConfNum7;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  UINum17Index: integer absolute UINum17;
-  UIFlag41Index: integer absolute UIFlag41;
-  DialNum13Index: integer absolute DialNum13;
-  DialNum14Index: integer absolute DialNum14;
-  DialBuf40Index: integer absolute DialBuf40;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  SwapBytesCount: longint absolute SwapBytes;
-  UILong3Count: longint absolute UILong3;
-  HostNum2Count: longint absolute HostNum2;
-  PhonLong17Count: longint absolute PhonLong17;
-  UIFlag12Flag: boolean absolute UIFlag12;
-  UIFlag13Flag: boolean absolute UIFlag13;
-  UIFlag45Flag: boolean absolute UIFlag45;
-  SwapBytesPtr: pointer absolute SwapBytes;
-  ShellEntryPtr: pointer absolute ShellEntry;
-  ShellExitPtr: pointer absolute ShellExit;
-  HelpBuf4Ptr: pointer absolute HelpBuf4;
-  WinPLong2Ptr: pointer absolute WinPLong2;
-  BlankFieldText: string absolute BlankField;
-  UIBuf3Text: string absolute UIBuf3;
-  StarFlag6Text: string absolute StarFlag6;
-  UIBuf4Text: string absolute UIBuf4;
-  CpuPBufText: string absolute CpuPBuf;
-  UIBuf4View: TStr54 absolute UIBuf4;
-  UIBuf9View: TStr60 absolute UIBuf9;
-  UIFlag31Text: string absolute UIFlag31;
-  ModeBuf26Text: string absolute ModeBuf26;
-  UIBuf8Text: string absolute UIBuf8;
-  InfoBuf64Text: string absolute InfoBuf64;
-  SetuBuf19Text: string absolute SetuBuf19;
-  HelpFlag4Text: string absolute HelpFlag4;
-  UIBuf12View: TStr8 absolute UIBuf12;
-  UIBuf9Text: string absolute UIBuf9;
-  UIBuf12Text: string absolute UIBuf12;
-  ProgBufText: string absolute ProgBuf;
-  FileFlag15Text: string absolute FileFlag15;
-  FileFlag16Text: string absolute FileFlag16;
-  UtilBuf18Text: string absolute UtilBuf18;
-  UIBuf13Text: string absolute UIBuf13;
-  FidoFlag14Text: string absolute FidoFlag14;
-  DialBuf39File: text absolute DialBuf39;
-  MainBuf2File: text absolute MainBuf2;
-  UINum6Word: word absolute UINum6;
-  UINum9Word: word absolute UINum9;
-  ConfNum5Word: word absolute ConfNum5;
-  SetuNum7Word: word absolute SetuNum7;
-  ConfNum7Word: word absolute ConfNum7;
-  ConfNum8Word: word absolute ConfNum8;
-  UILong4Word: word absolute UILong4;
-  UILong5Word: word absolute UILong5;
-  UILong6Word: word absolute UILong6;
-  UIFlag41View: TByteArray20 absolute UIFlag41;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
-procedure ShowTermUIKeyboard; forward;
+  UIFlagBuffer: array[0..1] of TStr2 absolute UIFlag;
+  UIFlag5Word: word absolute UIFlag5;
+  UIFlag7Word: word absolute UIFlag7;
+  UIFlag10Word: word absolute UIFlag10;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  Slot27: byte absolute FileMode;
+  UIFlag14Text: string absolute UIFlag14;
+  UIFlag17Word: word absolute UIFlag17;
+  HelpBufPtr: pointer absolute HelpBuf;
+  Slot22: array[0..1] of record v: byte; f: array[1..132] of byte end absolute DialBuf2;
+  DialBuf2Buffer: array[0..1] of TStr132 absolute DialBuf2;
+  ConfNumCount: longint absolute ConfNum;
+  PhonTotalWord: word absolute PhonTotal;
+  TaskFlagView: shortint absolute TaskFlag;
+  UIFlag27Word: word absolute UIFlag27;
+  EngTotalPtr: pointer absolute EngTotal;
+  DialAddrCount: longint absolute DialAddr;
+  KeysFlag11Text: string absolute KeysFlag11;
+  UIFlag30Buffer: array[0..1] of byte absolute UIFlag30;
+  UIFlag31Buffer: array[0..1] of byte absolute UIFlag31;
+  SetuFlag26Buffer: array[0..1] of word absolute SetuFlag26;
+  UIFlag32Buffer: array[0..1] of TStr20 absolute UIFlag32;
+  MainFlag7Word: word absolute MainFlag7;
+  UIFlag34View: TStr1 absolute UIFlag34;
+  DialFlag12Buffer: array[0..1] of TStr50 absolute DialFlag12;
+  DialBuf3View: TStr20 absolute DialBuf3;
+  HelpFlag4View: TStr46 absolute HelpFlag4;
+  Slot28: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserFlag23;
+  DialBuf4View: TStr60 absolute DialBuf4;
+  UIFlag39Buffer: array[0..1] of byte absolute UIFlag39;
+  FileNum19Value: byte absolute FileNum19;
+  SetuNum5Value: byte absolute SetuNum5;
+  PhonNum3Value: byte absolute PhonNum3;
+  FidoNum3Value: byte absolute FidoNum3;
+  UIFlag42View: TStr8 absolute UIFlag42;
+  UIFlag43Word: word absolute UIFlag43;
+  UIFlag43View: TByteArray20 absolute UIFlag43;
+  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
+  ImpoFlag7Text: string absolute ImpoFlag7;
+  UIFlag45Text: string absolute UIFlag45;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  FidoFlag27Text: string absolute FidoFlag27;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Write a line of text. }
 procedure TermUIWriteLine(Arg: string; Arg2: byte);
 begin
-  MainFlag18Value := UIFlag28Value;
+  UserFlag51 := StarFlag13;
   PositionWindows2;
-  if (Arg2<>0) then
-  begin
-    MainFlag18Value := 140;
-    writeln('Fatal: '+Arg+#10#10);
-  end
-  else
-    writeln(Arg+#10#10);
+  if Arg2<>0 then begin
+    UserFlag51 := 140;
+    writeln(output, 'Fatal: '+Arg+#10#10);
+  end else begin
+    writeln(output, Arg+#10#10);
+  end;
   RunWindows3;
-  halt(0);
+  halt(255);
 end;
 { Write the buffered data. }
-procedure TermUIWriteBlock(var Arg2);
+procedure TermUIWriteBlock(var Arg);
 begin
-  RunConfig('Translate', InfoBuf64Text, 'XLT', Arg2);
-  if ((not FileExists(InfoBuf64Text+string(Arg2)+'.XLT')) and (byte(Arg2)<>0)) then
-  begin
-    assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+string(Arg2))+'.XLT');
-    rewrite(ConfBuf10View, 1);
-    if (ioresult=0) then
-    begin
-      {$I+}blockwrite(ConfBuf10View, UIBuf4Value, 55); {$I-}
-      for ConfNum7Index := 1 to 2 do
-      begin
-        for ConfNum8Index := 0 to 255 do
-        begin
-          {$I+}blockwrite(ConfBuf10View, ConfNum8Value, 1, UILong4Word); {$I-}
+  RunConfig3('Translate', PhonArea2, 'XLT', Arg);
+  if ((FileExists(PhonArea2+string(Arg)+'.XLT'))=0) and (byte(Arg)<>0) then begin
+    assign(ImpoArea5, ExpandEnv(PhonArea2+string(Arg))+'.XLT');
+    rewrite(ImpoArea5, 1);
+    if ioresult=0 then begin
+      {$I+}blockwrite(ImpoArea5, UIArea, 55); {$I-}
+      for FileNum19 := 1 to 2 do begin
+        for SetuNum5 := 0 to 255 do begin
+          {$I+}blockwrite(ImpoArea5, SetuNum5Value, 1, PhonNum3); {$I-}
         end;
       end;
-      FileFlag15Text := PadRight('', 33);
-      {$I+}blockwrite(ConfBuf10View, FileFlag15Value, 33); {$I-}
-      close(ConfBuf10View);
-      UINum17Index := ioresult;
-    end
-    else
+      ImpoFlag7Text := PadRight('', 33);
+      {$I+}blockwrite(ImpoArea5, ImpoFlag7Text, 33); {$I-}
+      close(ImpoArea5);
+      FidoNum3 := ioresult;
+    end else begin
       ShowErrorMessage('Could not create default tables', 1);
+    end;
   end;
 end;
 { Call the screen settings. }
 procedure RunTermUI;
-var Temp6: TStr79;
-  Temp7: string absolute Temp6;
-  Val11: byte absolute Temp6;
-  Temp8: TStr79;
-  Temp9: string absolute Temp8;
-  Val12: byte absolute Temp8;
+var
+  Buf193: array[1..80] of byte;
+  Temp: TStr79 absolute Buf193;
+  Buf194: array[1..80] of byte;
+  Temp2: TStr79 absolute Buf194;
   { Write the text in the active window. }
   procedure DrawTermUI;
   begin
-    if (UIFlag13Value<>0) then
-    begin
-      if (((ConfNum8Index * 16) + ConfNum7Index)=UIBuf5Buffer[((ConfNum8Index * 16) + ConfNum7Index)]) then
-        MainFlag18Value := ConfFlag36Value
-      else
-        MainFlag18Value := ConfFlag35Value;
-      if (UIFlag12Value<>0) then
-        WriteAt(((ConfNum7Index*4) + 2), (ConfNum8Index + 4), ' '+UIBuf5Buffer2[((ConfNum8Index * 16) + ConfNum7Index)]+
-  ' ')
-      else
-        WriteAt(((ConfNum7Index*4) + 2), (ConfNum8Index + 4), NumberField(UIBuf5Buffer[((ConfNum8Index * 16) +
-  ConfNum7Index)], 3)+' ');
-    end
-    else
-    begin
-      if (((ConfNum8Index * 16) + ConfNum7Index)=UIBuf6Buffer[((ConfNum8Index * 16) + ConfNum7Index)]) then
-        MainFlag18Value := ConfFlag36Value
-      else
-        MainFlag18Value := ConfFlag35Value;
-      if (UIFlag12Value<>0) then
-        WriteAt(((ConfNum7Index*4) + 2), (ConfNum8Index + 4), ' '+UIBuf6Buffer2[((ConfNum8Index * 16) + ConfNum7Index)]+
-  ' ')
-      else
-        WriteAt(((ConfNum7Index*4) + 2), (ConfNum8Index + 4), NumberField(UIBuf6Buffer[((ConfNum8Index * 16) +
-  ConfNum7Index)], 3)+' ');
+    if UIFlag16<>0 then begin
+      if ((SetuNum5 * 16) + FileNum19)=(UIFlag30Buffer[(SetuNum5 * 16) + FileNum19]) then begin
+        UserFlag51 := SetuFlag34;
+      end else begin
+        UserFlag51 := SetuFlag33;
+      end;
+      if UIFlag15<>0 then begin
+        WriteAt((FileNum19 * 4) + 2, SetuNum5 + 4, ' '+chr(UIFlag30Buffer[(SetuNum5 * 16) + FileNum19])+' ');
+      end else begin
+        WriteAt((FileNum19 * 4) + 2, SetuNum5 + 4, NumberField(UIFlag30Buffer[(SetuNum5 * 16) + FileNum19], 3)+' ');
+      end;
+    end else begin
+      if ((SetuNum5 * 16) + FileNum19)=(UIFlag31Buffer[(SetuNum5 * 16) + FileNum19]) then begin
+        UserFlag51 := SetuFlag34;
+      end else begin
+        UserFlag51 := SetuFlag33;
+      end;
+      if UIFlag15<>0 then begin
+        WriteAt((FileNum19 * 4) + 2, SetuNum5 + 4, ' '+chr(UIFlag31Buffer[(SetuNum5 * 16) + FileNum19])+' ');
+      end else begin
+        WriteAt((FileNum19 * 4) + 2, SetuNum5 + 4, NumberField(UIFlag31Buffer[(SetuNum5 * 16) + FileNum19], 3)+' ');
+      end;
     end;
   end;
   { Write the text in the active window. }
   procedure DrawTermUI2;
   begin
-    MainFlag18Value := ConfFlag36Value;
-    WriteAt(13, 1, PadRight(UIBuf13Text, 8));
-    MainFlag18Value := ConfFlag36Value;
-    WriteAt(13, 1, PadRight(UIBuf13Text, 8));
-    WriteAt(13, 2, PadRight(UIBuf4Text, 53));
-    MainFlag18Value := ConfFlag37Value;
-    if (UIFlag13Value<>0) then
-      WriteAt(47, 3, '( Incoming table )')
-    else
+    UserFlag51 := SetuFlag34;
+    WriteAt(13, 1, PadRight(UIArea3, 8));
+    UserFlag51 := SetuFlag34;
+    WriteAt(13, 1, PadRight(UIArea3, 8));
+    WriteAt(13, 2, PadRight(UIArea, 53));
+    UserFlag51 := FileFlag16;
+    if UIFlag16<>0 then begin
+      WriteAt(47, 3, '( Incoming table )');
+    end else begin
       WriteAt(47, 3, '( Outgoing table )');
-    for ConfNum8Index := 0 to 15 do
-    begin
-      for ConfNum7Index := 0 to 15 do
+    end;
+    for SetuNum5 := 0 to 15 do begin
+      for FileNum19 := 0 to 15 do begin
         DrawTermUI;
+      end;
     end;
   end;
-  { Window for Translation editor. }
+  { Alt-W settings and help. }
   procedure TermUIReadBlockFile;
-  var Num7: word;
-    Idx: integer absolute Num7;
-    Num8: word;
-    Idx2: integer absolute Num8;
+  var
+    Buf195: array[1..2] of byte;
+    Num6: word absolute Buf195;
+    Buf196: array[1..2] of byte;
+    Num7: word absolute Buf196;
   begin
-    if (ShowTermUtil3(Val11, ' File to convert ', 0) and (RunTermUI5(Val11, 46, 1, 1) and ShowTermUtil3(Val12,
-  ' Output to which file ', 0))) then
-    begin
-      assign(ConfBuf10View, Temp7);
-      reset(ConfBuf10View, 1);
-      if (ioresult=0) then
-      begin
-        assign(UIBuf11View, Temp9);
-        rewrite(UIBuf11View, 1);
-        if (ioresult=0) then
-        begin
+    if (ShowTermUtil3(Temp, ' File to convert ', 0)<>0) and (RunTermUI5(Temp, 46, 1, 1)<>0) and (ShowTermUtil3(Temp2,
+' Output to which file ', 0)<>0) then begin
+      assign(ImpoArea5, Temp);
+      reset(ImpoArea5, 1);
+      if ioresult=0 then begin
+        assign(FileArea7, Temp2);
+        rewrite(FileArea7, 1);
+        if ioresult=0 then begin
           repeat
-            blockread(ConfBuf10View, HelpBuf8Value, 4096, Num7);
-            if (UIFlag13Value<>0) then
-            begin
-              for ConfNum7Word := 1 to Num7 do
-                UIFlag40Buffer[ConfNum7Index] := UIBuf5Buffer[UIFlag40Buffer[ConfNum7Index]];
-            end
-            else
-            begin
-              for ConfNum7Word := 1 to Num7 do
-                UIFlag40Buffer[ConfNum7Index] := UIBuf6Buffer[UIFlag40Buffer[ConfNum7Index]];
+            blockread(ImpoArea5, UIFlag40, 4096, Num6);
+            if UIFlag16<>0 then begin
+              for FileNum19 := 1 to Num6 do begin
+                UIFlag39Buffer[FileNum19] := UIFlag30Buffer[UIFlag39Buffer[FileNum19]];
+              end;
+            end else begin
+              for FileNum19 := 1 to Num6 do begin
+                UIFlag39Buffer[FileNum19] := UIFlag31Buffer[UIFlag39Buffer[FileNum19]];
+              end;
             end;
-            blockwrite(UIBuf11View, HelpBuf8Value, Idx, Num8);          { Write the buffered data. }
-          until ((Idx=0) or (Idx2<>Idx));
-          close(UIBuf11View);
+            blockwrite(FileArea7, UIFlag40, Num6, Num7);                { Write the buffered data. }
+          until (Num6=0) or (Num7<>Num6);
+          close(FileArea7);
           ShowErrorMessage('Done', 1);
-        end
-        else
+        end else begin
           ShowErrorMessage('Could not write to file', 1);
-        close(ConfBuf10View);
-      end
-      else
+        end;
+        close(ImpoArea5);
+      end else begin
         ShowErrorMessage('Could not open file', 1);
+      end;
     end;
   end;
 begin
-  Temp6 := UIBuf8Text;
-  Temp8 := 'XLATE.TXT';
-  OpenWindow((CentreColValue - 33), 1, (CentreColValue + 33), 24, ConfFlag33Value, ConfFlag35Value, 3, 0, ConfFlag34Value,
-  ' Translation editor ');
+  Temp := ModeArea13;
+  Temp2 := 'XLATE.TXT';
+  OpenWindow(CentreCol - 33, 1, CentreCol + 33, 24, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ' Translation editor ');
   RunWindows4;
   DrawTermUI2;
-  MainFlag18Value := ConfFlag35Value;
+  UserFlag51 := SetuFlag33;
   WriteAt(2, 1, 'Filename :');
   WriteAt(2, 2, 'Comment  :');
   WriteAt(21, 1, '.XLT');
-  PutCellAttr(2, 2, ConfFlag37Value);
-  WriteAt(4, 21, 'R Reset  L Load  S Save  T Incoming/outgoing  U Ascii/Value');
-  PutCellAttr(4, 21, ConfFlag37Value);
-  PutCellAttr(13, 21, ConfFlag37Value);
-  PutCellAttr(21, 21, ConfFlag37Value);
-  PutCellAttr(29, 21, ConfFlag37Value);
-  PutCellAttr(50, 21, ConfFlag37Value);
+  PutCellAttr(2, 2, FileFlag16);
+  WriteAt(4, 21, 'R Reset  L Load  S Save  T Incoming/outgoing  U ASCII/Value');
+  PutCellAttr(4, 21, FileFlag16);
+  PutCellAttr(13, 21, FileFlag16);
+  PutCellAttr(21, 21, FileFlag16);
+  PutCellAttr(29, 21, FileFlag16);
+  PutCellAttr(50, 21, FileFlag16);
   WriteAt(17, 22, 'X Translate a file using this table');
-  PutCellAttr(17, 22, ConfFlag37Value);
-  SetHelpTopic('TERMINAT.HLP', '^bAlt-W^n');                            { Select help for this screen. }
+  PutCellAttr(17, 22, FileFlag16);
+  SetHelpTopic('TERMINAT.HLP', '^hAlt-W^n');                            { Select help for this screen. }
   repeat
-    MainFlag18Value := ConfFlag37Value;
-    if (UIFlag12Value<>0) then
-      WriteAt(2, 3, '('+NumberField(((UINum8Index * 16) + UINum7Index), 3)+')')
-    else
-      WriteAt(2, 3, '( '+chr(((UINum8Index * 16) + UINum7Index))+' )');
-    for UILong4Index := 0 to 2 do
-      PutCellAttr((longint(((UINum7Index*4) + 2)) + UILong4Word), (UINum8Index + 4), ConfFlag39Value);
-    MoveCursor(((UINum7Index*4) + 2), (UINum8Index + 4));
-    LastKeyIndex := ReadKeyCode;
-    if (LastKeyIndex<>27) then
-    begin
-      ConfNum7Index := UINum7Index;
-      ConfNum8Index := UINum8Index;
+    UserFlag51 := FileFlag16;
+    if UIFlag15<>0 then begin
+      WriteAt(2, 3, '('+NumberField((UIPosn2 * 16) + UIPosn, 3)+')');
+    end else begin
+      WriteAt(2, 3, '( '+chr((UIPosn2 * 16) + UIPosn)+' )');
+    end;
+    for PhonNum3 := 0 to 2 do begin
+      PutCellAttr(word(((UIPosn * 4) + 2) + PhonNum3), UIPosn2 + 4, SetuFlag36);
+    end;
+    MoveCursor((UIPosn * 4) + 2, UIPosn2 + 4);
+    LastKey := ReadKeyCode;
+    if LastKey<>27 then begin
+      FileNum19 := UIPosn;
+      SetuNum5 := UIPosn2;
       DrawTermUI;
-      case LastKeyIndex of
-        315:
+      case LastKey of
+        315: begin
           ShowContextHelp;
-        13, 32:
-        begin
-          if (UINum7Index>=8) then
-            UILong4Index := 2
-          else
-            UILong4Index := 40;
-          if (UIFlag13Value<>0) then
-            ConfNum8Index := ShowWindows(UILong4Value, 2, ConfFlag39Value, ConfFlag33Value, ConfFlag36Value,
-  ConfFlag34Value, UIBuf5Buffer[((UINum8Index * 16) + UINum7Index)], 0)
-          else
-            ConfNum8Index := ShowWindows(UILong4Value, 2, ConfFlag39Value, ConfFlag33Value, ConfFlag35Value,
-  ConfFlag34Value, UIBuf6Buffer[((UINum8Index * 16) + UINum7Index)], 0);
-          ConfNum7Index := UINum7Index;
-          ConfNum8Index := UINum8Index;
+        end;
+        13, 32: begin
+          if UIPosn>=8 then begin
+            PhonNum3 := 2;
+          end else begin
+            PhonNum3 := 40;
+          end;
+          if UIFlag16<>0 then begin
+            SetuNum5 := ShowWindows(PhonNum3Value, 2, SetuFlag36, SetuFlag31, SetuFlag34, SetuFlag32, UIFlag30Buffer[(
+  UIPosn2 * 16) + UIPosn], 0);
+          end else begin
+            SetuNum5 := ShowWindows(PhonNum3Value, 2, SetuFlag36, SetuFlag31, SetuFlag33, SetuFlag32, UIFlag31Buffer[(
+  UIPosn2 * 16) + UIPosn], 0);
+          end;
+          FileNum19 := UIPosn;
+          SetuNum5 := UIPosn2;
           DrawTermUI;
         end;
-        67, 99:
-          ConfNum8Index := GetTermUtil(13, 2, 53, UIBuf4View);
-        76, 108:
-        begin
-          TermUIWriteBlock(UIBuf13Value);
-          TermUtilReadBlock;
+        67, 99: begin
+          SetuNum5 := GetTermEng3(13, 2, 53, UIArea);
+        end;
+        76, 108: begin
+          TermUIWriteBlock(UIArea3);
+          TermEngReadBlock3;
           DrawTermUI2;
         end;
-        82, 114:
-        begin
-          if (UIFlag13Value<>0) then
-          begin
-            for ConfNum7Index := 0 to 255 do
-              UIBuf5Buffer[ConfNum7Index] := ConfNum7Value;
-          end
-          else
-          begin
-            for ConfNum7Index := 0 to 255 do
-              UIBuf6Buffer[ConfNum7Index] := ConfNum7Value;
+        82, 114: begin
+          if UIFlag16<>0 then begin
+            for FileNum19 := 0 to 255 do begin
+              UIFlag30Buffer[FileNum19] := FileNum19Value;
+            end;
+          end else begin
+            for FileNum19 := 0 to 255 do begin
+              UIFlag31Buffer[FileNum19] := FileNum19Value;
+            end;
           end;
           DrawTermUI2;
         end;
-        83, 115:
-        begin
-          if ShowTermUtil3(UIBuf13Value, 'Filename', 2) then
-          begin
-            MainFlag18Value := ConfFlag36Value;
-            WriteAt(13, 1, PadRight(UIBuf13Text, 8));
-            assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+UIBuf13Text)+'.XLT');
-            rewrite(ConfBuf10View, 1);
-            if (ioresult=0) then
-            begin
-              {$I+}blockwrite(ConfBuf10View, UIBuf4Value, 55); {$I-}
-              {$I+}blockwrite(ConfBuf10View, UIBuf5Value, 256); {$I-}
-              {$I+}blockwrite(ConfBuf10View, UIBuf6Value, 256); {$I-}
-              FileFlag15Text := PadRight('', 33);
-              {$I+}blockwrite(ConfBuf10View, FileFlag15Value, 33); {$I-}
-              close(ConfBuf10View);
-              UINum17Index := ioresult;
+        83, 115: begin
+          if ShowTermUtil3(UIArea3, 'Filename', 2)<>0 then begin
+            UserFlag51 := SetuFlag34;
+            WriteAt(13, 1, PadRight(UIArea3, 8));
+            assign(ImpoArea5, ExpandEnv(PhonArea2+UIArea3)+'.XLT');
+            rewrite(ImpoArea5, 1);
+            if ioresult=0 then begin
+              {$I+}blockwrite(ImpoArea5, UIArea, 55); {$I-}
+              {$I+}blockwrite(ImpoArea5, UIFlag30, 256); {$I-}
+              {$I+}blockwrite(ImpoArea5, UIFlag31, 256); {$I-}
+              ImpoFlag7Text := PadRight('', 33);
+              {$I+}blockwrite(ImpoArea5, ImpoFlag7Text, 33); {$I-}
+              close(ImpoArea5);
+              FidoNum3 := ioresult;
               ShowErrorMessage('Tables has been saved', 1);
-            end
-            else
+            end else begin
               ShowErrorMessage('Could not create default tables', 1);
+            end;
           end;
         end;
-        84, 116:
-        begin
-          UIFlag13Flag := (UIFlag13Value=0);
+        84, 116: begin
+          UIFlag16 := byte(UIFlag16=0);
           DrawTermUI2;
         end;
-        85, 117:
-        begin
-          UIFlag12Flag := (UIFlag12Value=0);
+        85, 117: begin
+          UIFlag15 := byte(UIFlag15=0);
           DrawTermUI2;
         end;
-        88, 120:
+        88, 120: begin
           TermUIReadBlockFile;
-        328:
-        begin
-          if (UINum8Index=0) then
-            UINum8Index := 15
-          else
-            dec(UINum8Index);
         end;
-        336:
-        begin
-          if (UINum8Index=15) then
-            UINum8Index := 0
-          else
-            inc(UINum8Index);
+        328: begin
+          if UIPosn2=0 then begin
+            UIPosn2 := 15;
+          end else begin
+            dec(UIPosn2);
+          end;
         end;
-        327:
-        begin
-          if (UINum8Index=0) then
-            UINum7Index := 0
-          else
-            UINum8Index := 0;
+        336: begin
+          if UIPosn2=15 then begin
+            UIPosn2 := 0;
+          end else begin
+            inc(UIPosn2);
+          end;
         end;
-        335:
-        begin
-          if (UINum8Index=15) then
-            UINum7Index := 15
-          else
-            UINum8Index := 15;
+        327: begin
+          if UIPosn2=0 then begin
+            UIPosn := 0;
+          end else begin
+            UIPosn2 := 0;
+          end;
         end;
-        329:
-        begin
-          dec(UINum8Index, 4);
-          if (UINum8Index<0) then
-            UINum8Index := 0;
+        335: begin
+          if UIPosn2=15 then begin
+            UIPosn := 15;
+          end else begin
+            UIPosn2 := 15;
+          end;
         end;
-        337:
-        begin
-          inc(UINum8Index, 4);
-          if (UINum8Index>15) then
-            UINum8Index := 15;
+        329: begin
+          dec(UIPosn2, 4);
+          if UIPosn2<0 then begin
+            UIPosn2 := 0;
+          end;
         end;
-        271:
-        begin
-          dec(UINum7Index, 4);
-          if (UINum7Index<0) then
-            UINum7Index := 0;
+        337: begin
+          inc(UIPosn2, 4);
+          if UIPosn2>15 then begin
+            UIPosn2 := 15;
+          end;
         end;
-        9:
-        begin
-          inc(UINum7Index, 4);
-          if (UINum7Index>15) then
-            UINum7Index := 15;
+        271: begin
+          dec(UIPosn, 4);
+          if UIPosn<0 then begin
+            UIPosn := 0;
+          end;
         end;
-        331:
-        begin
-          dec(UINum7Index);
-          if (UINum7Index<0) then
-            UINum7Index := 15;
+        9: begin
+          inc(UIPosn, 4);
+          if UIPosn>15 then begin
+            UIPosn := 15;
+          end;
         end;
-        333:
-        begin
-          inc(UINum7Index);
-          if (UINum7Index>15) then
-            UINum7Index := 0;
+        331: begin
+          dec(UIPosn);
+          if UIPosn<0 then begin
+            UIPosn := 15;
+          end;
+        end;
+        333: begin
+          inc(UIPosn);
+          if UIPosn>15 then begin
+            UIPosn := 0;
+          end;
         end;
       end;
-      LastKeyIndex := 0;
+      LastKey := 0;
     end;
-  until (LastKeyIndex=27);
+  until LastKey=27;
   CloseWindow;
 end;
 { Call the screen settings. }
 procedure RunTermUI2;
-var Total: longint;
-  Idx3: integer absolute Total;
-  Num9: word;
-  Idx4: integer absolute Num9;
+var
+  Buf197: array[1..4] of byte;
+  Total8: longint absolute Buf197;
+  Num8: word absolute Buf197;
+  Val4: array[1..2] of byte;
+  Num9: word absolute Val4;
   { Allow for the width of the current screen. }
   procedure DrawTermUIText;
   begin
-    MainFlag18Value := MainFlag9Value;
-    WriteAt(1, ScreenRowsValue, PadRight(' K-Kill  I-Image  D-Buffer to disk  F-Find text  T-Tag files  G-Grab', (
-  ScreenColsValue - 11))+
-  '≥          ');
+    UserFlag51 := InfoFlag16;
+    WriteAt(1, ScreenRows, PadRight(' K-Kill  I-Image  D-Buffer to disk  F-Find text  T-Tag files  G-Grab', ScreenCols -
+11)+'≥          ');
   end;
-  { Save the screen for the dialogue. }
+  { Alt-B settings and help. }
   procedure ShowTermUIFile;
-  var Idx: integer;
+  var
+    Buf195: array[1..2] of byte;
+    Num6: word absolute Buf195;
   begin
-    MainFlag18Value := MainFlag9Value;
-    WriteAt((ScreenColsValue - 7), ScreenRowsValue, NumberField((Total div ScreenColsValue), 3)+'/'+NumberField((Num9 div
-  ScreenColsValue), 3));
-    if ((Num9 - word((ScreenRowsValue * ScreenColsValue)))>Total) then
-    begin
-      UILong4Index := Idx3;
-      for ConfNum8Word := 1 to (ScreenRowsValue - 1) do
-      begin
-        Idx := ((ScreenColsValue*2) * (ConfNum8Index - 1));
-        for ConfNum7Word := 0 to (ScreenColsValue - 1) do
-          memw[VideoSegIndex: ((ConfNum7Index*2) + Idx)] := (PDataView(ShellEntryPtr)^.Buf2[(UILong4Index +
-  ConfNum7Index)] + swap(PDataView(ShellExitPtr)^.Buf2[(UILong4Index + ConfNum7Index)]));
-        inc(UILong4Index, ScreenColsValue);
+    UserFlag51 := InfoFlag16;
+    WriteAt(ScreenCols - 7, ScreenRows, NumberField(Total8 div ScreenCols, 3)+'/'+NumberField(Num9 div ScreenCols, 3));
+    if (Num9 - (word(ScreenRows) * ScreenCols))>Total8 then begin
+      PhonNum3 := Num8;
+      for SetuNum5 := 1 to word(ScreenRows) - 1 do begin
+        Num6 := word(ScreenCols shl 1) * (SetuNum5 - 1);
+        for FileNum19 := 0 to word(ScreenCols) - 1 do begin
+          with TFields(PField7(DialAddrCount)^[PhonNum3 + FileNum19]) do begin
+            memw[VideoSeg: (FileNum19 shl 1) + Num6] := (POctetAt02(UITotal)^[PhonNum3 + FileNum19]) + swap(Val);
+          end;
+        end;
+        inc(PhonNum3, ScreenCols);
       end;
-    end
-    else
-    begin
-      UILong4Index := Idx3;
-      for ConfNum8Word := 1 to word((((Num9 - Total) div ScreenColsValue) - 1)) do
-      begin
-        Idx := ((ScreenColsValue*2) * (ConfNum8Index - 1));
-        for ConfNum7Word := 0 to (ScreenColsValue - 1) do
-          memw[VideoSegIndex: ((ConfNum7Index*2) + Idx)] := (PDataView(ShellEntryPtr)^.Buf2[(UILong4Index +
-  ConfNum7Index)] + swap(PDataView(ShellExitPtr)^.Buf2[(UILong4Index + ConfNum7Index)]));
-        inc(UILong4Index, ScreenColsValue);
+    end else begin
+      PhonNum3 := Num8;
+      for SetuNum5 := 1 to word(((Num9 - Total8) div ScreenCols) - 1) do begin
+        Num6 := word(ScreenCols shl 1) * (SetuNum5 - 1);
+        for FileNum19 := 0 to word(ScreenCols) - 1 do begin
+          with TFields2(PField7(DialAddrCount)^[PhonNum3 + FileNum19]) do begin
+            memw[VideoSeg: (FileNum19 shl 1) + Num6] := (POctetAt02(UITotal)^[PhonNum3 + FileNum19]) + swap(Val2);
+          end;
+        end;
+        inc(PhonNum3, ScreenCols);
       end;
-      UILong4Index := 0;
-      for ConfNum8Word := ((Num9 - Total) div ScreenColsValue) to (ScreenRowsValue - 1) do
-      begin
-        Idx := ((ScreenColsValue*2) * (ConfNum8Index - 1));
-        for ConfNum7Word := 0 to (ScreenColsValue - 1) do
-          memw[VideoSegIndex: ((ConfNum7Index*2) + Idx)] := (PDataView(ShellEntryPtr)^.Buf2[(UILong4Index +
-  ConfNum7Index)] + swap(PDataView(ShellExitPtr)^.Buf2[(UILong4Index + ConfNum7Index)]));
-        inc(UILong4Index, ScreenColsValue);
+      PhonNum3 := 0;
+      for SetuNum5 := word((Num9 - Total8) div ScreenCols) to word(ScreenRows) - 1 do begin
+        Num6 := word(ScreenCols shl 1) * (SetuNum5 - 1);
+        for FileNum19 := 0 to word(ScreenCols) - 1 do begin
+          with TFields3(PField7(DialAddrCount)^[PhonNum3 + FileNum19]) do begin
+            memw[VideoSeg: (FileNum19 shl 1) + Num6] := (POctetAt02(UITotal)^[PhonNum3 + FileNum19]) + swap(Val3);
+          end;
+        end;
+        inc(PhonNum3, ScreenCols);
       end;
     end;
   end;
 begin
-  OpenWindow(1, 1, ScreenColsValue, ScreenRowsValue, ConfFlag33Value, ConfFlag35Value, 0, 0, ConfFlag34Value, '');
+  OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
   RunWindows4;
   DrawTermUIText;
-  if ((ConfNum5Word mod ScreenColsValue)=0) then
-    Idx4 := ConfNum5Index
-  else
-    Num9 := ((ConfNum5Word div ScreenColsValue) * ScreenColsValue);
-  Total := UINum9Word;
-  dec(Total, ((ScreenRowsValue - 1) * ScreenColsValue));
-  if (Total<0) then
-    Total := (Num9 + Total);
+  if (MainFlag7Word mod ScreenCols)=0 then begin
+    Num9 := MainFlag7Word;
+  end else begin
+    Num9 := (MainFlag7Word div ScreenCols) * ScreenCols;
+  end;
+  Total8 := EngNum4;
+  dec(Total8, (ScreenRows - 1) * ScreenCols);
+  if Total8<0 then begin
+    Total8 := Num9 + Total8;
+  end;
   ShowTermUIFile;
-  LastKeyIndex := 0;
+  LastKey := 0;
   repeat
-    SetHelpTopic('TERMINAT.HLP', '^bAlt-B^n');                          { Select help for this screen. }
-    LastKeyIndex := ReadKeyCode;
-    if (LastKeyIndex<>27) then
-    begin
-      case LastKeyIndex of
-        315:
+    SetHelpTopic('TERMINAT.HLP', '^hAlt-B^n');                          { Select help for this screen. }
+    LastKey := ReadKeyCode;
+    StartClock(6);
+    if LastKey<>27 then begin
+      case LastKey of
+        315: begin
           ShowContextHelp;
-        328:
-        begin
-          dec(Total, ScreenColsValue);
-          if (Total<0) then
-            Total := (((Num9 div ScreenColsValue) * ScreenColsValue) - ScreenColsValue);
-          ShowTermUIFile;
         end;
-        336:
-        begin
-          inc(Total, ScreenColsValue);
-          if ((((Num9 div ScreenColsValue) * ScreenColsValue) - ScreenColsValue)<Total) then
-            Total := 0;
-          ShowTermUIFile;
-        end;
-        329:
-        begin
-          dec(Total, (longint(ScreenColsValue) * (ScreenRowsValue - 1)));
-          if (Total<0) then
-            Total := (Num9 + Total);
-          ShowTermUIFile;
-        end;
-        337:
-        begin
-          inc(Total, (longint(ScreenColsValue) * (ScreenRowsValue - 1)));
-          if ((Num9 - ScreenColsValue)<Total) then
-            Total := (Total - Num9);
-          ShowTermUIFile;
-        end;
-        327:
-        begin
-          Total := (word((ScreenColsValue*2)) + UINum9Word);
-          ShowTermUIFile;
-        end;
-        335:
-        begin
-          Total := UINum9Word;
-          dec(Total, ((ScreenRowsValue - 2) * ScreenColsValue));
-          if (Total<0) then
-            Total := (Num9 + Total);
-          ShowTermUIFile;
-        end;
-        75, 107:
-        begin
-          UINum9Index := 0;
-          Total := 0;
-          for ConfNum8Word := 0 to (Num9 - 1) do
-          begin
-            PDataView(ShellEntryPtr)^.Buf2[ConfNum8Index] := 32;
-            PDataView(ShellExitPtr)^.Buf2[ConfNum8Index] := MainFlag8Value;
+        328: begin
+          dec(Total8, ScreenCols);
+          if Total8<0 then begin
+            Total8 := ((Num9 div ScreenCols) * ScreenCols) - ScreenCols;
           end;
           ShowTermUIFile;
         end;
-        73, 105:
-          RunTermUI3((ScreenRowsValue - 1), ScreenColsValue);
-        68, 100:
-        begin
-          FileFlag15Text := UtilBuf18Text;
-          if ShowTermUtil3(FileFlag15Value, 'Save buffer in which file ?', 0) then
-          begin
-            if TermUtilAssignFile2(FileFlag15Text, 1) then
-            begin
-              MainFlag18Value := MainFlag9Value;
-              {$I+}writeln(DialBuf39File, #13#10+RepeatChar(236, 79)); {$I-}
-              {$I+}writeln(DialBuf39File, CentreText('Terminate scrollback buffer saved '+MenuFmtReadDate+' '+
-  MenuFmtReadTime2, 40)); {$I-}
-              {$I+}writeln(DialBuf39File, RepeatChar(236, 79)+#13#10); {$I-}
-              ConfNum8Index := 0;
-              while (ConfNum8Word<Num9) do
-              begin
-                if ((ConfNum8Word mod 800)=0) then
-                  WriteAt((ScreenColsValue - 7), ScreenRowsValue, NumberField((ConfNum8Word div ScreenColsValue), 3));
-                FileFlag15Value := 0;
-                for ConfNum7Word := 0 to (ScreenColsValue - 1) do
-                  FileFlag15Text := FileFlag15Text+PDataView(ShellEntryPtr)^.Buf3[(ConfNum7Index + ConfNum8Index)];
-                {$I+}writeln(DialBuf39File, TrimRight(FileFlag15Text)); {$I-}
-                inc(ConfNum8Index, ScreenColsValue);
-              end;
-              close(DialBuf39File);
-              UINum17Index := ioresult;
-              WriteAt((ScreenColsValue - 7), ScreenRowsValue, NumberField((Total div 80), 3));
-            end
-            else
-              ShowErrorMessage('Unable to write to file', 1);
+        336: begin
+          inc(Total8, ScreenCols);
+          if (((Num9 div ScreenCols) * ScreenCols) - ScreenCols)<Total8 then begin
+            Total8 := 0;
           end;
+          ShowTermUIFile;
         end;
-        70, 102:
-        begin
-          if ShowTermUtil3(UIBuf3Value, 'Keyword', 1) then
-          begin
-            MainFlag18Value := MainFlag9Value;
-            ConfNum8Index := 0;
-            while ((ConfNum8Word<Num9) and (LastKeyIndex<>27)) do
-            begin
-              if (((ConfNum8Word mod ScreenColsValue) * 10)=0) then
-              begin
-                WriteAt((ScreenColsValue - 7), ScreenRowsValue, NumberField((ConfNum8Word div ScreenColsValue), 3));
-                if (KeyReady<>0) then
-                  LastKeyIndex := ReadKeyCode;
-              end;
-              FileFlag15Value := ScreenColsValue;
-              move(PDataView(ShellEntryPtr)^.Buf2[ConfNum8Index], mem[dseg: ofs(UIFlag43Value)], ScreenColsValue);
-              FileFlag15Text := UpperText(FileFlag15Text);
-              repeat
-                UILong4Index := pos(UIBuf3Text, FileFlag15Text);
-                if (UILong4Index<>0) then
-                begin
-                  for ConfNum7Word := 0 to (UIBuf3Value - 1) do
-                    PDataView(ShellExitPtr)^.Buf2[(((ConfNum8Index + ConfNum7Index) + UILong4Index) - 1)] := (PDataView(
-  ShellExitPtr)^.Buf2[(((ConfNum8Index + ConfNum7Index) + UILong4Index) -
-  1)] or 128);
-                  for ConfNum7Word := 1 to UILong4Word do
-                    FileFlag15Buffer[ConfNum7Index] := 255;
-                end;
-              until (UILong4Index=0);
-              inc(ConfNum8Index, ScreenColsValue);
+        329: begin
+          dec(Total8, longint(ScreenCols) * (ScreenRows - 1));
+          if Total8<0 then begin
+            Total8 := Num9 + Total8;
+          end;
+          ShowTermUIFile;
+        end;
+        337: begin
+          inc(Total8, longint(ScreenCols) * (ScreenRows - 1));
+          if (Num9 - ScreenCols)<Total8 then begin
+            Total8 := Total8 - Num9;
+          end;
+          ShowTermUIFile;
+        end;
+        327: begin
+          Total8 := word(ScreenCols shl 1) + EngNum4;
+          ShowTermUIFile;
+        end;
+        335: begin
+          Total8 := EngNum4;
+          dec(Total8, (ScreenRows - 2) * ScreenCols);
+          if Total8<0 then begin
+            Total8 := Num9 + Total8;
+          end;
+          ShowTermUIFile;
+        end;
+        75, 107: begin
+          if ConfirmChoice('Delete buffer', 0, 1)<>0 then begin
+            EngNum4 := 0;
+            Total8 := 0;
+            for SetuNum5 := 0 to Num9 - 1 do begin
+              POctetAt02(UITotal)^[SetuNum5] := 32;
+              POctetAt02(DialAddrCount)^[SetuNum5] := SetuFlag30;
             end;
             ShowTermUIFile;
           end;
         end;
-        84, 116, 364:
-        begin
+        73, 105: begin
+          RunTermUI3(ScreenRows - 1, ScreenCols);
+        end;
+        68, 100: begin
+          ImpoFlag7Text := UIArea2;
+          if ShowTermUtil3(ImpoFlag7Text, 'Save buffer in which file ?', 0)<>0 then begin
+            if TermUtilAssignFile2(ImpoFlag7Text, 1)<>0 then begin
+              UserFlag51 := InfoFlag16;
+              {$I+}writeln(FidoStream, #13#10+RepeatChar(236, 79)); {$I-}
+              {$I+}writeln(FidoStream, CentreText('Terminate scrollback buffer saved '+MenuFmtReadDate+' '+
+  MenuFmtReadTime2, 40));
+{$I-}
+              {$I+}writeln(FidoStream, RepeatChar(236, 79)+#13#10); {$I-}
+              SetuNum5 := 0;
+              while SetuNum5<Num9 do begin
+                if (SetuNum5 mod 800)=0 then begin
+                  WriteAt(ScreenCols - 7, ScreenRows, NumberField(SetuNum5 div ScreenCols, 3));
+                end;
+                ImpoFlag7 := 0;
+                for FileNum19 := 0 to word(ScreenCols) - 1 do begin
+                  ImpoFlag7Text := ImpoFlag7Text+chr(POctetAt02(UITotal)^[FileNum19 + SetuNum5]);
+                end;
+                {$I+}writeln(FidoStream, TrimRight(ImpoFlag7Text)); {$I-}
+                inc(SetuNum5, ScreenCols);
+              end;
+              close(FidoStream);
+              FidoNum3 := ioresult;
+              WriteAt(ScreenCols - 7, ScreenRows, NumberField(Total8 div 80, 3));
+            end else begin
+              ShowErrorMessage('Unable to write to file', 1);
+            end;
+          end;
+        end;
+        70, 102: begin
+          if ShowTermUtil3(UIFlag14, 'Keyword', 1)<>0 then begin
+            UserFlag51 := InfoFlag16;
+            SetuNum5 := 0;
+            while (SetuNum5<Num9) and (LastKey<>27) do begin
+              if ((SetuNum5 mod ScreenCols) * 10)=0 then begin
+                WriteAt(ScreenCols - 7, ScreenRows, NumberField(SetuNum5 div ScreenCols, 3));
+                if KeyReady<>0 then begin
+                  LastKey := ReadKeyCode;
+                end;
+              end;
+              ImpoFlag7 := ScreenCols;
+              move(POctetAt02(UITotal)^[SetuNum5], mem[dseg: ofs(FidoFlag24)], ScreenCols);
+              ImpoFlag7Text := UpperText(ImpoFlag7Text);
+              repeat
+                PhonNum3 := pos(UIFlag14Text, ImpoFlag7Text);
+                if PhonNum3<>0 then begin
+                  for FileNum19 := 0 to word(UIFlag14) - 1 do begin
+                    POctetAt02(DialAddrCount)^[((SetuNum5 + FileNum19) + PhonNum3) - 1] := (POctetAt02(DialAddrCount)^[((
+  SetuNum5 + FileNum19) +
+PhonNum3) - 1]) or 128;
+                  end;
+                  for FileNum19 := 1 to PhonNum3 do begin
+                    ImpoFlag7Buffer[FileNum19] := 255;
+                  end;
+                end;
+              until PhonNum3=0;
+              inc(SetuNum5, ScreenCols);
+            end;
+            ShowTermUIFile;
+          end;
+        end;
+        84, 116, 364: begin
           ShowFileTagsScreen;
           ShowTermUIFile;
           DrawTermUIText;
         end;
-        71, 103, 293:
+        71, 103, 293: begin
           RunWinPick3;
+        end;
       end;
-      LastKeyIndex := 0;
+      LastKey := 0;
     end;
-  until (LastKeyIndex=27);
-  LastKeyIndex := 0;
+  until LastKey=27;
+  LastKey := 0;
   CloseWindow;
   RunWindows3;
 end;
-{ Access the text display directly. }
+{ Call the screen settings. }
 procedure RunTermUI3(Arg: byte; Arg2: byte);
-begin
-  if (MainNum2Value=0) then
+var
+  Val5: byte;
+  Val6: byte absolute Val5;
+  { Alt-I settings and help. }
+  procedure TermUIAssignFileCapture(Temp3: byte; Val7: byte; Val8: byte; Val9: byte);
+  var
+    Val10: byte;
+    Val11: byte absolute Val10;
+    Buf195: byte;
+    Val12: byte absolute Buf195;
+    Val13: byte;
+    Val14: byte absolute Val13;
+    Buf196: byte;
+    Val15: byte absolute Buf196;
+    Buf198: array[1..2] of byte;
+    Num10: word absolute Buf198;
   begin
-    assign(MainBuf2File, ExpandEnv(SetuBuf19Text+UtilBuf18Text)+'.CAP');
-    {$I+}settextbuf(MainBuf2File, UIBuf10Value, 2048); {$I-}
-    append(MainBuf2File);
-    if (ioresult<>0) then
-    begin
-      rewrite(MainBuf2File);
-      if (ioresult<>0) then
-      begin
+    Num10 := 65535;
+    for Val12 := Val7 to Val9 do begin
+      for Val11 := Temp3 to Val8 do begin
+        Val15 := ReadCellChar(Val11, Val12);
+        Val14 := ReadCellAttr(Val11, Val12);
+        if (Val11=ScreenCols) and (Val15=32) then begin
+          {$I+}write(UIStream, RunAnsiAttr(Val14)); {$I-}
+        end else begin
+          if Val14<>Num10 then begin
+            {$I+}write(UIStream, RunAnsiAttr(Val14)); {$I-}
+          end;
+          Num10 := Val14;
+          {$I+}write(UIStream, chr(Val15)); {$I-}
+        end;
+      end;
+      {$I+}writeln(UIStream); {$I-}
+    end;
+  end;
+begin
+  SetHelpTopic('TERMINAT.HLP', '^hAlt-I^n');                            { Select help for this screen. }
+  HelpBufPtr := @ShowContextHelp;
+  Val6 := ShowDialogs2('Save picture to '+UIArea2+'.CAP', 'Translate into ANSI', 'Save in ASCII', 'Skip', 0, UIFlag38);
+  if Val6 in [0, 3] then begin
+    exit;
+  end else begin
+    UIFlag38 := Val6;
+  end;
+  if EngFlag24=0 then begin
+    assign(UIStream, ExpandEnv(SetuArea2+UIArea2)+'.CAP');
+    {$I+}settextbuf(UIStream, UIFlag41, 2048); {$I-}
+    append(UIStream);
+    if ioresult<>0 then begin
+      rewrite(UIStream);
+      if ioresult<>0 then begin
         ShowErrorMessage('Unable to open capture file', 1);
         exit;
       end;
     end;
   end;
-  {$I+}writeln(MainBuf2File, #13#10+RepeatChar(SetuFlag23Value, 79)); {$I-}
-  {$I+}writeln(MainBuf2File, CentreText('Terminate image saved '+MenuFmtReadDate+' '+MenuFmtReadTime2, 40)); {$I-}
-  {$I+}writeln(MainBuf2File, RepeatChar(236, 79)+#13#10); {$I-}
-  for ConfNum8Word := 0 to (Arg - 1) do
-  begin
-    FileFlag15Value := 0;
-    for ConfNum7Word := 0 to (Arg2 - 1) do
-      FileFlag15Text := FileFlag15Text+char(mem[VideoSegIndex: ((ConfNum8Index * 160) + (ConfNum7Index*2))]);
-    {$I+}writeln(MainBuf2File, TrimRight(FileFlag15Text)); {$I-}
+  {$I+}writeln(UIStream, #13#10+RepeatChar(CallFlag2, 79)); {$I-}
+  {$I+}writeln(UIStream, CentreText('Terminate image saved '+MenuFmtReadDate+' '+MenuFmtReadTime2, 40)); {$I-}
+  {$I+}writeln(UIStream, RepeatChar(236, 79)+#13#10); {$I-}
+  if UIFlag38=1 then begin
+    TermUIAssignFileCapture(1, 1, Arg2, Arg);
+  end else begin
+    for SetuNum5 := 0 to word(Arg) - 1 do begin
+      ImpoFlag7 := 0;
+      for FileNum19 := 0 to word(Arg2) - 1 do begin
+        ImpoFlag7Text := ImpoFlag7Text+chr(mem[VideoSeg: (160 * SetuNum5) + (FileNum19 shl 1)]);
+      end;
+      {$I+}writeln(UIStream, TrimRight(ImpoFlag7Text)); {$I-}
+    end;
   end;
-  if (MainNum2Value=0) then
-  begin
-    close(MainBuf2File);
-    UINum17Index := ioresult;
+  if EngFlag24=0 then begin
+    close(UIStream);
+    FidoNum3 := ioresult;
   end;
   ShowErrorMessage('Image saved', 1);
 end;
 { Save the screen for the dialogue. }
 procedure TermUIAssignFileSend;
-var Buf24: array[1..4096] of byte;
-  Val13: byte absolute Buf24;
-  Temp10: text;
-  Temp11: TStr100;
-  Temp12: string absolute Temp11;
-  Val14: byte;
-  Val15: byte;
-  Val16: byte;
+var
+  Buf199: array[1..4096] of byte;
+  Val16: byte absolute Buf199;
+  Buf200: array[1..256] of byte;
+  Temp4: text absolute Buf200;
+  Buf201: array[1..102] of byte;
+  Temp5: TStr100 absolute Buf201;
   Val17: byte;
+  Val18: byte absolute Val17;
+  Val19: byte;
+  Val20: byte absolute Val19;
+  Val21: byte;
+  Val22: byte absolute Val21;
+  Val23: byte;
+  Val24: byte absolute Val23;
 begin
-  ConfFlag48Value := InfoFlag14Value;
-  assign(Temp10, HelpFlag4Text+'ALT-Z.HLP');
-  {$I+}settextbuf(Temp10, Val13, 4096); {$I-}
-  reset(Temp10);
-  if (ioresult=0) then
-  begin
-    Val15 := 1;
-    Val16 := 0;
-    Val17 := 4;
-    OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 25, InfoFlag14Value, DialFlag19Value, 0, 0, 0, '');
+  PhonFlag40 := UIFlag33;
+  assign(Temp4, HelpFlag4View+'ALT-Z.HLP');
+  {$I+}settextbuf(Temp4, Val16, 4096); {$I-}
+  reset(Temp4);
+  if ioresult=0 then begin
+    Val20 := 1;
+    Val22 := 0;
+    Val24 := 4;
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, UIFlag33, InfoFlag22, 0, 0, 0, '');
     RunWindows4;
-    while (not eof(Temp10)) do
-    begin
-      readln(Temp10, Temp11);
-      if (UpperText(WordAt(Temp12, 1))='HELPSTART') then
-      begin
-        Val14 := 0;
-        while ((not eof(Temp10)) and ((Val14<25) and (UpperText(WordAt(Temp12, 1))<>'HELPEND'))) do
-        begin
-          inc(Val14);
-          readln(Temp10, Temp11);
-          if (UpperText(WordAt(Temp12, 1))<>'HELPEND') then
-            WriteAt(1, Val14, copy(Temp12, 1, 80));
+    while (byte(eof(Temp4)))=0 do begin
+      readln(Temp4, Temp5);
+      if UpperText(WordAt(Temp5, 1))='HELPSTART' then begin
+        Val18 := 0;
+        while ((byte(eof(Temp4)))=0) and (Val18<25) and (UpperText(WordAt(Temp5, 1))<>'HELPEND') do begin
+          inc(Val18);
+          readln(Temp4, Temp5);
+          if UpperText(WordAt(Temp5, 1))<>'HELPEND' then begin
+            WriteAt(1, Val18, copy(Temp5, 1, 80));
+          end;
         end;
-      end
-      else
-      begin
-        if (UpperText(WordAt(Temp12, 1))='HIGHLIGHT') then
-          ColourRect(StrUtilParseNumber(WordAt(Temp12, 2)), StrUtilParseNumber(WordAt(Temp12, 3)), StrUtilParseNumber(
-  WordAt(Temp12, 4)),
-  StrUtilParseNumber(WordAt(Temp12, 5)), InfoFlag14Value);
+      end else begin
+        if UpperText(WordAt(Temp5, 1))='HIGHLIGHT' then begin
+          ColourRect(word(LeadingNumber(WordAt(Temp5, 2))), word(LeadingNumber(WordAt(Temp5, 3))), word(
+LeadingNumber(WordAt(Temp5, 4))), word(LeadingNumber(WordAt(Temp5, 5))), UIFlag33);
+        end;
       end;
     end;
-    close(Temp10);
-  end
-  else
-  begin
-    Val15 := 0;
-    Val16 := 1;
-    Val17 := 3;
-    OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 25, InfoFlag14Value, DialFlag19Value, 3, 0, 0, '');
+    close(Temp4);
+  end else begin
+    Val20 := 0;
+    Val22 := 1;
+    Val24 := 3;
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, UIFlag33, InfoFlag22, 3, 0, 0, '');
     RunWindows4;
-    MainFlag18Value := DialFlag19Value;
-    WriteAt(1, 1, 'Alt-A Run editor          Alt-=  Load keymap       Alt-1  Sound        on/off');
+    UserFlag51 := InfoFlag22;
+    WriteAt(1, 1, 'Alt-A SmartPad            Alt-=  Load keymap       Alt-1  Sound        on/off');
     WriteAt(1, 2, 'Alt-B Scrollback buffer   Ct-End Send BREAK        Alt-2  ANSI music   on/off');
     WriteAt(1, 3, 'Alt-C Clear screen        ScrLck Doorway mode      Alt-3  Statusline   on/off');
     WriteAt(1, 4, 'Alt-D Dialing directory   Pg-Dn  Download          Alt-4  Usage log    on/off');
@@ -945,103 +779,195 @@ begin
     WriteAt(1, 18, 'Alt-T Terminal emulation   Press F1 in any menu    Alt-F7 Point system');
     WriteAt(1, 19, 'Alt-U System information    to get online help     Alt-F8 System searcher');
     WriteAt(1, 20, 'Alt-V VISIBLE FAST (tm)                            Alt-F9 History strings');
-    WriteAt(1, 21, 'Alt-W Translate editor                             Alt-F0 CD audio player');
-    WriteAt(1, 22, 'Alt-Y Chat Mode');
-    WriteAt(1, 23, 'Alt-Z Help menu           Sh-Esc Runtime info');
-    MainFlag18Value := InfoFlag14Value;
-    WriteAt(25, 0, ConfFlag3Ch);
-    WriteAt(25, 24, ConfFlag4Ch);
-    WriteAt(50, 0, ConfFlag3Ch);
-    WriteAt(50, 24, ConfFlag4Ch);
-    for Val14 := 1 to 23 do
-    begin
-      WriteAt(25, Val14, '≥');
-      WriteAt(50, Val14, '≥');
+    WriteAt(1, 21, 'Alt-W Translate editor                             AltF10 CD audio player');
+    WriteAt(1, 22, 'Alt-Y Chat Mode                                    AltF11 Run editor');
+    WriteAt(1, 23, 'Alt-Z Help menu           Sh-Esc Runtime info      AltF12 Fax manager');
+    UserFlag51 := UIFlag33;
+    WriteAt(25, 0, chr(UserFlag3));
+    WriteAt(25, 24, chr(UserFlag4));
+    WriteAt(50, 0, chr(UserFlag3));
+    WriteAt(50, 24, chr(UserFlag4));
+    for Val18 := 1 to 23 do begin
+      WriteAt(25, Val18, '≥');
+      WriteAt(50, Val18, '≥');
     end;
-    ColourRect(1, 1, 5, 23, ConfFlag48Value);
-    ColourRect(27, 1, 32, 10, ConfFlag48Value);
-    ColourRect(52, 1, 57, 23, ConfFlag48Value);
-    ColourRect(27, 23, 32, 23, ConfFlag48Value);
-    ColourRect(34, 18, 35, 18, ConfFlag48Value);
-    ColourRect(31, 14, 43, 14, ConfFlag48Value);
-    DrawWindows(29, 13, 45, 16, DialFlag19Value, 1, 0);
+    ColourRect(1, 1, 5, 23, PhonFlag40);
+    ColourRect(27, 1, 32, 10, PhonFlag40);
+    ColourRect(52, 1, 57, 23, PhonFlag40);
+    ColourRect(27, 23, 32, 23, PhonFlag40);
+    ColourRect(34, 18, 35, 18, PhonFlag40);
+    ColourRect(31, 14, 43, 14, PhonFlag40);
+    DrawWindows(29, 13, 45, 16, InfoFlag22, 1, 0);
   end;
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag9Value=0)) * Val17)), (Val15 + 1), ((Val15 + 73) + (ord((
-  KeysFlag9Value=0))*4)), (
-  Val15 + 1), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag2Value=0)) * Val17)), (Val15 + 2), ((Val15 + 73) + (ord((
-  KeysFlag2Value=0))*4)), (
-  Val15 + 2), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag20Value=0)) * Val17)), (Val15 + 3), ((Val15 + 73) + (ord((
-  KeysFlag20Value=0))*4)), (
-  Val15 + 3), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag19Value=0)) * Val17)), (Val15 + 4), ((Val15 + 73) + (ord((
-  KeysFlag19Value=0))*4)), (
-  Val15 + 4), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag22Value=0)) * Val17)), (Val15 + 5), ((Val15 + 73) + (ord((
-  KeysFlag22Value=0))*4)), (
-  Val15 + 5), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag12Value=0)) * Val17)), (Val15 + 6), ((Val15 + 73) + (ord((
-  KeysFlag12Value=0))*4)), (
-  Val15 + 6), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((UIFlag32Value=0)) * Val17)), (Val15 + 7), ((Val15 + 73) + (ord((
-  UIFlag32Value=0))*4)), (
-  Val15 + 7), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((UIFlag33Value=0)) * Val17)), (Val15 + 8), ((Val15 + 73) + (ord((
-  UIFlag33Value=0))*4)), (
-  Val15 + 8), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((UIFlag34Value=0)) * Val17)), (Val15 + 9), ((Val15 + 73) + (ord((
-  UIFlag34Value=0))*4)), (
-  Val15 + 9), ConfFlag48Value);
-  ColourRect((((Val15 + 71) + Val16) + (ord((KeysFlag18Value=0)) * Val17)), (Val15 + 10), ((Val15 + 73) + (ord((
-  KeysFlag18Value=0))*4)), (
-  Val15 + 10), ConfFlag48Value);
-  while (KeyReady=0) do
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(EngFlag23=0))) * Val24), Val20 + 1, (Val20 + 73) + ((
+shortint(byte(EngFlag23=0))) * 4), Val20 + 1, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(KeysFlag2=0))) * Val24), Val20 + 2, (Val20 + 73) + ((
+shortint(byte(KeysFlag2=0))) * 4), Val20 + 2, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(KeysFlag25=0))) * Val24), Val20 + 3, (Val20 + 73) + ((
+shortint(byte(KeysFlag25=0))) * 4), Val20 + 3, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(EngFlag33=0))) * Val24), Val20 + 4, (Val20 + 73) + ((
+shortint(byte(EngFlag33=0))) * 4), Val20 + 4, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(KeysFlag26=0))) * Val24), Val20 + 5, (Val20 + 73) + ((
+shortint(byte(KeysFlag26=0))) * 4), Val20 + 5, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(KeysFlag18=0))) * Val24), Val20 + 6, (Val20 + 73) + ((
+shortint(byte(KeysFlag18=0))) * 4), Val20 + 6, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(SetuFlag71=0))) * Val24), Val20 + 7, (Val20 + 73) + ((
+shortint(byte(SetuFlag71=0))) * 4), Val20 + 7, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(SetuFlag72=0))) * Val24), Val20 + 8, (Val20 + 73) + ((
+shortint(byte(SetuFlag72=0))) * 4), Val20 + 8, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(SetuFlag73=0))) * Val24), Val20 + 9, (Val20 + 73) + ((
+shortint(byte(SetuFlag73=0))) * 4), Val20 + 9, PhonFlag40);
+  ColourRect(((Val20 + 71) + Val22) + ((shortint(byte(KeysFlag23=0))) * Val24), Val20 + 10, (Val20 + 73) + ((
+shortint(byte(KeysFlag23=0))) * 4), Val20 + 10, PhonFlag40);
+  while KeyReady=0 do begin
     RunTaskEnv2;
+  end;
+  KeysNum := ReadKeyCode;
+  if KeysNum<256 then begin
+    KeysNum := 0;
+  end;
+  LastKey := 0;
   CloseWindow;
 end;
 { Call the screen settings. }
 procedure RunTermUI4;
-var Total: longint;
-  Total2: longint;
-  Val18: byte absolute Total2;
-  Total3: longint;
-  Val19: byte absolute Total3;
-  Total4: longint;
-  Val20: byte absolute Total4;
-  Total5: longint;
-  Val21: byte absolute Total5;
-  { Window for System information. }
-  procedure ShowTermUISound;
-  var Temp13: TVariantFieldRec;
-    Temp14: Temp;
-    Val22: byte absolute Temp14;
+var
+  Buf197: array[1..4] of byte;
+  Total8: longint absolute Buf197;
+  Buf202: array[1..4] of byte;
+  Val25: byte absolute Buf202;
+  Total9: longint absolute Buf202;
+  Buf203: array[1..4] of byte;
+  Val26: byte absolute Buf203;
+  Total10: longint absolute Buf203;
+  Buf204: array[1..4] of byte;
+  Val27: byte absolute Buf204;
+  Total11: longint absolute Buf204;
+  Buf205: array[1..4] of byte;
+  Val28: byte absolute Buf205;
+  Total12: longint absolute Buf205;
+  Buf206: array[1..2] of byte;
+  Val29: byte absolute Buf206;
+  Num11: word absolute Buf206;
+  Buf207: array[1..2] of byte;
+  Val30: byte absolute Buf207;
+  Num12: word absolute Buf207;
+  { Write the text in the active window. }
+  procedure TermUICallDos;
+  var
+    Buf208: array[1..250] of byte;
+    Val31: byte;
+    Val32: byte absolute Val31;
+    Val33: byte;
+    Val34: byte absolute Val33;
+    Buf209: array[1..4] of byte;
+    Val35: byte absolute Buf209;
+    Temp6: TCharArray4 absolute Buf209;
   begin
-    UIFlag41Index := 20224;
-    UILong6Word := sseg;
-    UILong5Word := ofs(Val22);
-    intr(16, Registers(UIFlag41View));
-    if ((UIFlag41Value=79) and ((UIFlag42Value=0) and (Temp14='VESA'))) then
-    begin
-      WriteAt(11, 9, LongStr(Temp13.Val5)+'.'+LongStr(Temp13.Val4));
-      ColourRect(2, 9, 15, 9, InfoFlag14Value);
+    UIFlag43Word := 20224;
+    UINum5 := sseg;
+    UINum4 := ofs(Val35);
+    intr(16, Registers(UIFlag43View));
+    if (UIFlag43=79) and (UIFlag44=0) and (Temp6='VESA') then begin
+      WriteAt(11, 9, LongStr(Val32)+'.'+LongStr(Val34));
+      ColourRect(2, 9, 15, 9, UIFlag33);
     end;
   end;
+  { Save the screen for the dialogue. }
+  function ShowTermUI2: longint;
+  var
+    Buf210: array[1..16] of byte;
+    Val36: byte absolute Buf210;
+    Temp7: TStr15 absolute Buf210;
+    Buf211: array[1..2] of byte;
+    Val37: byte absolute Buf211;
+    Val38: byte;
+    Val39: byte absolute Val38;
+    Buf212: array[1..5] of byte;
+    Total13: longint absolute Buf212;
+  begin
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, 7, 7, 0, 0, 0, '');
+    RunWindows4;
+    Total13 := 0;
+    Val37 := 0;
+    StartClock(6);
+    repeat
+      Temp7 := ' ±±±±±±±±≤≤€€€€';
+      inc(Val37);
+      for Val39 := 1 to 25 do begin
+        if Val37<16 then begin
+          WriteAt(1, Val39, copy(Temp7, 16 - Val37, 15));
+          inc(Total13, 1);
+        end else begin
+          if Val37>81 then begin
+            Temp7 := copy(Temp7, 1, 95 - Val37);
+            if Val36=0 then begin
+              Temp7 := ' ';
+            end;
+            WriteAt(Val37 - 15, Val39, Temp7);
+            inc(Total13, Val36);
+            if (Val39=25) and (Val37>=95) then begin
+              Val37 := 1;
+            end;
+          end else begin
+            WriteAt(Val37 - 15, Val39, Temp7);
+            inc(Total13, 1);
+          end;
+        end;
+      end;
+    until ElapsedSecs(6)>4;
+    CloseWindow;
+    ShowTermUI2 := Total13 div 5;
+  end;
+  { Window for Sound test. }
+  procedure ShowTermUISound;
+  var
+    Buf195: array[1..2] of byte;
+    Idx: integer absolute Buf195;
+  begin
+    OpenWindow(CentreCol - 19, 3, CentreCol + 20, 10, InfoFlag14, InfoFlag14, 3, 1, InfoFlag14, ' Sound test ');
+    WriteAt(2, 2, 'Frequency');
+    WriteAt(2, 4, 'Cursor up/down to change');
+    WriteAt(2, 5, '440 = The concert pitch');
+    Idx := 440;
+    repeat
+      WriteColourAt(14, 2, InfoFlag15, NumberField(Idx, 5));
+      RunSoundQ3(Idx);
+      LastKey := ReadKeyCode;
+      if LastKey=328 then begin
+        inc(Idx);
+      end else begin
+        if LastKey=336 then begin
+          dec(Idx);
+        end;
+      end;
+      if Idx<0 then begin
+        Idx := 6243;
+      end else begin
+        if Idx>6243 then begin
+          Idx := 0;
+        end;
+      end;
+    until LastKey=27;
+    RunSoundQ6;
+    CloseWindow;
+  end;
 begin
-  OpenWindow((CentreColValue - 39), 1, (CentreColValue + 40), 25, InfoFlag14Value, DialFlag19Value, 3, 0, DialFlag19Value,
-  ' System information ');
+  OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, UIFlag33, InfoFlag22, 3, 0, InfoFlag22, ' System information ');
   RunWindows4;
-  MainFlag18Value := InfoFlag14Value;
-  WriteAt(48, 0, ConfFlag3Ch);
-  WriteAt(48, 24, ConfFlag4Ch);
+  UserFlag51 := UIFlag33;
+  WriteAt(48, 0, chr(UserFlag3));
+  WriteAt(48, 24, chr(UserFlag4));
   ProcessWindows(48, 1, 48, 23, 179);
-  WriteAt(36, 0, ConfFlag3Ch);
-  WriteAt(36, 24, ConfFlag4Ch);
+  WriteAt(36, 0, chr(UserFlag3));
+  WriteAt(36, 24, chr(UserFlag4));
   ProcessWindows(36, 1, 36, 23, 179);
-  WriteAt(21, 0, ConfFlag3Ch);
-  WriteAt(21, 24, ConfFlag4Ch);
+  WriteAt(21, 0, chr(UserFlag3));
+  WriteAt(21, 24, chr(UserFlag4));
   ProcessWindows(21, 1, 21, 23, 179);
-  MainFlag18Value := DialFlag19Value;
+  WriteAt(1, 0, chr(HelpFlag3)+' TERMINATE '+chr(HelpFlag2));
+  UserFlag51 := InfoFlag22;
+  ColourRect(2, 0, 12, 0, InfoFlag22);
   WriteAt(2, 2, 'Video adapter');
   WriteAt(2, 4, 'Hercules (720x348)');
   WriteAt(2, 5, 'CGA      (640x200)');
@@ -1049,957 +975,1185 @@ begin
   WriteAt(2, 7, 'MCGA     (640x480)');
   WriteAt(2, 8, 'VGA      (640x480)');
   WriteAt(2, 9, 'VESA');
-  ColourRect(1, (DialFlag12Value + 4), 20, (DialFlag12Value + 4), InfoFlag14Value);
-  ShowTermUISound;
+  ColourRect(1, WindFlag13 + 4, 20, WindFlag13 + 4, UIFlag33);
+  TermUICallDos;
   WriteAt(23, 2, 'Multitasker');
-  for ConfNum7Index := 1 to 7 do
-    WriteAt(23, (ConfNum7Index + 3), GetTaskEnv(ConfNum7Index));
-  if (UINum14View>0) then
-    ColourRect(22, (UINum14View + 3), 35, (UINum14View + 3), InfoFlag14Value);
-  if ((UINum14Value in [2..3, 5]) and (UIFlag26Index<>0)) then
-  begin
-    WriteAt(32, (UINum14View + 3), LongStr(UIFlag27Value)+UIFlag31Text+ZeroPad(UIFlag26Value, 2));
-    ColourRect(32, (UINum14View + 3), 35, (UINum14View + 3), InfoFlag14Value);
+  for FileNum19 := 1 to 7 do begin
+    WriteAt(23, FileNum19 + 3, GetTaskEnv(FileNum19));
   end;
+  if TaskFlagView>0 then begin
+    ColourRect(22, TaskFlagView + 3, 35, TaskFlagView + 3, UIFlag33);
+  end;
+  if (TaskFlag in [2..3, 5]) and (UIFlag27Word<>0) then begin
+    WriteAt(32, TaskFlagView + 3, LongStr(UIFlag28)+UIFlag34View+ZeroPad(UIFlag27, 2));
+    ColourRect(32, TaskFlagView + 3, 35, TaskFlagView + 3, UIFlag33);
+  end;
+  WriteAt(24, 20, 'Screen CPS');
+  PutCellAttr(24, 20, UIFlag33);
   WriteAt(38, 2, 'Processor');
-  for ConfNum7Index := 0 to 10 do
-    WriteAt(38, (ConfNum7Index + 4), PString(@CpuNamesBuffer[ConfNum7Index].f)^);
-  if (word(CpuPNumIndex)<>65535) then
-    ColourRect(37, (CpuPNumIndex + 4), 47, (CpuPNumIndex + 4), InfoFlag14Value);
+  for FileNum19 := 0 to 10 do begin
+    WriteAt(38, FileNum19 + 4, GetCpuProbe(FileNum19Value));
+  end;
+  if CpuPPosn<>(-1) then begin
+    ColourRect(37, CpuPPosn + 4, 47, CpuPPosn + 4, UIFlag33);
+  end;
   WriteAt(38, 15, 'Cache');
-  PutCellAttr(38, 15, InfoFlag14Value);
-  WriteAt(50, 2, 'Terminate        '+BlankFieldText);
-  WriteAt(50, 3, 'Online time');
-  WriteAt(50, 4, 'Date');
-  WriteAt(50, 5, 'Time');
-  WriteAt(50, 6, 'Operating system');
-  if (lo(dosversion)>=20) then
-    WriteAt(67, 6, 'OS/2 '+LongStr((lo(dosversion) div 10))+UIFlag31Text+ZeroPad(hi(dosversion), 2))
-  else
-    WriteAt(67, 6, 'DOS  '+LongStr(lo(dosversion))+UIFlag31Text+ZeroPad(hi(dosversion), 2));
-  WriteAt(50, 7, 'FILES=           '+LongStr(word(RunCpuProbe4)));
-  WriteAt(50, 8, 'Speed index     ');
-  WriteAt(50, 9, 'MSCDEX (CD-ROM) ');
-  if (UINumValue<>0) then
-  begin
-    if (UIFlagIndex=0) then
-      WriteAt(67, 9, '<2.00')
-    else
-      WriteAt(67, 9, LongStr(UIFlag2Value)+UIFlag31Text+ZeroPad(UIFlagValue, 2));
-  end
-  else
+  PutCellAttr(38, 15, UIFlag33);
+  WriteAt(50, 1, 'Terminate        '+UtilArea);
+  WriteAt(50, 2, 'Online time');
+  WriteAt(50, 3, 'Date');
+  WriteAt(50, 4, 'Time');
+  WriteAt(50, 5, 'Operating system');
+  if byte(dosversion)>=20 then begin
+    WriteAt(67, 5, 'OS/2 '+LongStr(lo(dosversion) div 10)+UIFlag34View+ZeroPad(word(hi(dosversion)), 2));
+  end else begin
+    WriteAt(67, 5, 'DOS  '+LongStr(word(lo(dosversion)))+UIFlag34View+ZeroPad(word(hi(dosversion)), 2));
+  end;
+  WriteAt(50, 6, 'FILES=           '+LongStr(RunCpuProbe4));
+  WriteAt(50, 7, 'CPU speed ');
+  if (CpuPPosn<>(-1)) and (CpuPPosn<>1) then begin
+    RunCpuProbe7(Val29, Val30);
+    WriteAt(67, 7, LongStr(Num11)+UIFlag34View+LongStr(Num12)+' MHz');
+  end;
+  WriteAt(50, 8, 'Speed index');
+  WriteAt(50, 9, 'MSCDEX (CD-ROM)');
+  if CdPlFlag<>0 then begin
+    if UIFlag10Word=0 then begin
+      WriteAt(67, 9, '<2.00');
+    end else begin
+      WriteAt(67, 9, LongStr(UIFlag11)+UIFlag34View+ZeroPad(UIFlag10, 2));
+    end;
+  end else begin
     WriteAt(67, 9, 'No');
+  end;
   WriteAt(50, 10, 'Mouse');
-  if (MainFlag7Value<>0) then
-    WriteAt(67, 10, 'Installed')
-  else
+  if MousFlag4<>0 then begin
+    WriteAt(67, 10, 'Installed');
+  end else begin
     WriteAt(67, 10, 'None');
-  WriteAt(50, 11, 'Biosdate         '+CpuPBufText);
-  WriteAt(50, 12, 'IBM PS/2         '+YesNo(StarFlag22Value));
-  WriteAt(50, 13, 'SHARE.EXE        '+YesNo(UIFlag3Value));
-  WriteAt(50, 14, 'SuperStor        '+YesNo(UIFlag4Value));
+  end;
+  WriteAt(50, 11, 'Biosdate         '+CpuPArea);
+  WriteAt(50, 12, 'IBM PS/2         '+YesNo(StarFlag24));
+  WriteAt(50, 13, 'SHARE.EXE        '+YesNo(UIFlag2));
+  WriteAt(50, 14, 'SuperStor        '+YesNo(UIFlag3));
   WriteAt(50, 15, 'Stacker          No');
-  if (UIFlag19Index<>0) then
-    WriteAt(67, 15, LongStr(UIFlag20Value)+UIFlag31Text+ZeroPad(UIFlag19Value, 2));
-  WriteAt(50, 16, 'DoubleSpace      '+YesNo(UINum3Value));
-  WriteAt(50, 17, 'Co-processor     '+YesNo(CpuPNum2Value));
-  WriteAt(50, 18, 'Code page        '+LongStr(UINum6Word));
-  WriteAt(50, 19, 'IPX              '+YesNo(UINum5Value));
-  WriteAt(50, 20, 'Screen segment   $'+HexWord(VideoSegIndex));
+  if UIFlag17Word<>0 then begin
+    WriteAt(67, 15, LongStr(UIFlag18)+UIFlag34View+ZeroPad(UIFlag17, 2));
+  end;
+  WriteAt(50, 16, 'DoubleSpace      '+YesNo(UIFlag4));
+  WriteAt(50, 17, 'Co-processor     '+YesNo(CpuPFlag8));
+  WriteAt(50, 18, 'Code page        '+LongStr(InfoNum3));
+  WriteAt(50, 19, 'IPX              '+YesNo(UIFlag9));
+  WriteAt(50, 20, 'Screen segment   $'+HexWord(VideoSeg));
   WriteAt(50, 21, '4DOS             No');
-  if (UIFlag7Index<>0) then
-    WriteAt(67, 21, LongStr(UIFlag7Value)+UIFlag31Text+ZeroPad(UIFlag8Value, 2));
+  if UIFlag7Word<>0 then begin
+    WriteAt(67, 21, LongStr(UIFlag7)+UIFlag34View+ZeroPad(UIFlag8, 2));
+  end;
   WriteAt(50, 22, 'XMS Free         0kb');
   WriteAt(50, 23, 'EMS Free         0kb');
-  if (GetXmsDrv and (GetXmsDrv2(ConfNum7Value, ConfNum8Value)=0)) then
-    WriteAt(67, 22, LongStr(ConfNum7Word)+'kb');
-  if DetectEms then
-    WriteAt(67, 23, LongStr(word((FreeEmsPagesCount * 16)))+'kb');
-  ColourRect(67, 2, 78, 23, InfoFlag14Value);
-  WriteAt(2, 11, 'Sound adapter');
+  if (GetXmsDrv<>0) and (GetXmsDrv2(FileNum19Value, SetuNum5Value)=0) then begin
+    WriteAt(67, 22, LongStr(FileNum19)+'kb');
+  end;
+  if DetectEms<>0 then begin
+    WriteAt(67, 23, LongStr(FreeEmsPagesCount * 16)+'kb');
+  end;
+  ColourRect(67, 1, 78, 23, UIFlag33);
+  WriteAt(2, 11, 'Sound (Test)');
+  PutCellAttr(9, 11, UIFlag33);
   WriteAt(2, 13, 'Adlib');
   WriteAt(2, 14, 'Soundblaster');
-  if ((SounFlag2Value<>0) and (UINum2Index=0)) then
-    ColourRect(2, 13, 6, 13, InfoFlag14Value);
-  if (UINum2Index<>0) then
-  begin
-    WriteAt(15, 14, '$'+copy(HexWord(UINum2Index), 2, 3));
-    ColourRect(2, 14, 18, 14, InfoFlag14Value);
+  if (SounFlag6<>0) and (UINum=0) then begin
+    ColourRect(2, 13, 6, 13, UIFlag33);
   end;
-  if (UINum4Value<>0) then
-  begin
+  if UINum<>0 then begin
+    WriteAt(15, 14, '$'+copy(HexWord(UINum), 2, 3));
+    ColourRect(2, 14, 18, 14, UIFlag33);
+  end;
+  if CpuPFlag<>0 then begin
     WriteAt(2, 17, 'HyperDisk');
-    ColourRect(2, 17, 10, 17, InfoFlag14Value);
-  end
-  else
-  begin
+    ColourRect(2, 17, 10, 17, UIFlag33);
+  end else begin
     WriteAt(2, 17, 'DiskCache');
-    if (UIFlag5Index<>0) then
-    begin
-      ColourRect(2, 17, 10, 17, InfoFlag14Value);
-      WriteAt(16, 17, LongStr(UIFlag6Value)+UIFlag31Text+ZeroPad(UIFlag5Value, 2));
-      CpuProbeCallDos(Val18, Val19, Val20, Val21);
-      MainFlag18Value := DialFlag19Value;
-      if ((Total2<>1) or (Total3<>1)) then
-      begin
-        WriteAt(2, 18, 'Hits   '+NumberField(Total2, 11));
-        WriteAt(2, 19, 'Misses '+NumberField(Total3, 11));
-        if ((Total2 + Total3)<>0) then
-          WriteAt(2, 20, '% Hits '+NumberField(((Total2 * 100) div (Total2 + Total3)), 11));
+    if UIFlag5Word<>0 then begin
+      ColourRect(2, 17, 10, 17, UIFlag33);
+      WriteAt(16, 17, LongStr(UIFlag6)+UIFlag34View+ZeroPad(UIFlag5, 2));
+      CpuProbeCallDos(Val25, Val26, Val27, Val28);
+      UserFlag51 := InfoFlag22;
+      if (Total9<>1) or (Total10<>1) then begin
+        WriteAt(2, 18, 'Hits   '+NumberField(Total9, 11));
+        WriteAt(2, 19, 'Misses '+NumberField(Total10, 11));
+        if (Total9 + Total10)<>0 then begin
+          WriteAt(2, 20, '% Hits '+NumberField((Total9 * 100) div (Total9 + Total10), 11));
+        end;
       end;
-      WriteAt(2, 21, 'Size   '+NumberField(Total4, 11));
-      WriteAt(2, 22, 'Windows'+NumberField(Total5, 11));
+      WriteAt(2, 21, 'Size   '+NumberField(Total11, 11));
+      WriteAt(2, 22, 'Windows'+NumberField(Total12, 11));
     end;
   end;
-  MainFlag18Value := InfoFlag14Value;
-  UIBuf12Value := 0;
-  if (DialFlag33Value=0) then
-    WriteAt(67, 3, 'Offline');
+  UserFlag51 := UIFlag33;
+  UIFlag42 := 0;
+  if KeysFlag19=0 then begin
+    WriteAt(67, 2, 'Offline');
+  end;
   StartClock(8);                                                        { Mark the start of the interval. }
-  LastKeyIndex := 0;
+  LastKey := 0;
   repeat
-    if (KeyReady<>0) then
-    begin
-      LastKeyIndex := ReadKeyCode;
-      if (GetWinPick10(LastKeyIndex)=67) then
-      begin
-        if (CpuPNumIndex>=8) then
-        begin
-          ConfNum7Index := ShowDialogs2('Change internal 486 8kb cache', 'On', 'Off', 'Exit', 3, 3);
-          if (ConfNum7Index=1) then
-            RunCpuProbe
-          else
-          begin
-            if (ConfNum7Index=2) then
-              RunCpuProbe2;
+    if KeyReady<>0 then begin
+      LastKey := ReadKeyCode;
+      if GetWinPick10(LastKey)=83 then begin
+        WriteAt(22, 21, StrUtilCopyText3(ShowTermUI2, 12));
+        LastKey := 0;
+      end else begin
+        if GetWinPick10(LastKey)=84 then begin
+          ShowTermUISound;
+          LastKey := 0;
+        end else begin
+          if GetWinPick10(LastKey)=67 then begin
+            if CpuPPosn>=8 then begin
+              if TaskFlag<>0 then begin
+                ShowErrorMessage('Does not work under a multitasker', 1);
+              end else begin
+                FileNum19 := ShowDialogs2('Change internal 486 8kb cache', 'On', 'Off', 'Exit', 3, 3);
+                if FileNum19=1 then begin
+                  RunCpuProbe;
+                end else begin
+                  if FileNum19=2 then begin
+                    RunCpuProbe2;
+                  end;
+                end;
+              end;
+            end else begin
+              ShowErrorMessage('There is no internal cache on this CPU', 1);
+            end;
+            LastKey := 0;
           end;
-        end
-        else
-          ShowErrorMessage('There is no internal cache on this CPU', 1);
-        LastKeyIndex := 0;
-      end;
-    end;
-    if (UIBuf12Text<>MenuFmtReadTime3) then
-    begin
-      WriteAt(67, 4, TrimChars(MenuFmtReadDate, [32])+' ');
-      if (DialFlag33Value<>0) then
-        WriteAt(67, 3, GetMenuFmt(1));
-      WriteAt(67, 5, MenuFmtReadTime3);
-      UIBuf12View := MenuFmtReadTime3;
-    end;
-    Total := TimeTermUtil2;
-    WriteAt(67, 8, LongStr((Total div 10))+UIFlag31Text+LongStr((Total mod 10))+'  ');
-    if ((CpuPNumIndex=9) and (Total>1800)) then
-    begin
-      ColourRect(37, (CpuPNumIndex + 4), 47, (CpuPNumIndex + 4), DialFlag19Value);
-      CpuPNumIndex := 10;
-      ColourRect(37, (CpuPNumIndex + 4), 47, (CpuPNumIndex + 4), (InfoFlag14Value or 128));
-    end;
-    RunTaskEnv2;
-  until (LastKeyIndex<>0);
-  ScanWinPick;
-  CloseWindow;
-end;
-{ Start the directory search. }
-function TermUIFindFileDirectory(Arg2: TStr128): boolean;
-var Temp15: TDataView absolute Arg2;
-begin
-  TermUIFindFileDirectory := false;
-  if (Temp15.Val<>0) then
-  begin
-    if ((Temp15.Val>1) and ((Temp15.Val3=58) and ((Temp15.Val2 in [65..90]) and (disksize((Temp15.Val2 - 64))=(-1)))))
-  then
-      ShowErrorMessage('Drive not found', 1)
-    else
-    begin
-      findfirst(ExpandEnv(Arg2)+'*.*', 63, SearchRec(ConfBuf11View));
-      if ((DosStatus=0) or (DosStatus=18)) then
-        TermUIFindFileDirectory := true
-      else
-      begin
-        if (ConfirmChoice('Directory not found, try to create ?', 0, 1)<>0) then
-        begin
-          if MakeDirectories(Arg2) then
-            TermUIFindFileDirectory := true
-          else
-            ShowErrorMessage('Could not create directory', 1);
         end;
       end;
     end;
-  end
-  else
-    TermUIFindFileDirectory := true;
+    if UIFlag42View<>MenuFmtReadTime3 then begin
+      if KeysFlag19<>0 then begin
+        WriteAt(67, 2, GetMenuFmt(1));
+      end;
+      WriteAt(67, 3, TrimChars(MenuFmtReadDate, [32])+' ');
+      WriteAt(67, 4, MenuFmtReadTime3);
+      UIFlag42View := MenuFmtReadTime3;
+    end;
+    if KeyReady=0 then begin
+      Total8 := TimeTermUtil2;
+      if KeyReady=0 then begin
+        WriteAt(67, 8, LongStr(Total8 div 10)+UIFlag34View+LongStr(Total8 mod 10)+'  ');
+      end;
+    end;
+    RunTaskEnv2;
+  until LastKey=27;
+  ScanWinPick2;
+  CloseWindow;
+end;
+{ Start the directory search. }
+function TermUIFindFileDirectory(Arg: TStr128): byte;
+begin
+  TermUIFindFileDirectory := 0;
+  if (TDataFields(Arg).v)<>0 then begin
+    if ((TDataFields(Arg).v)>1) and ((TDataFields3(Arg).v)=58) and ((TDataFields2(Arg).v) in [65..90]) and ((disksize((
+  TDataFields2(
+Arg).v) - 64))=(-1)) then begin
+      ShowErrorMessage('Drive not found', 1);
+    end else begin
+      findfirst(ExpandEnv(Arg)+'*.*', 63, SearchRec(ConfBuf9View));
+      if (DosStatus=0) or (DosStatus=18) then begin
+        TermUIFindFileDirectory := 1;
+      end else begin
+        if ConfirmChoice('Directory not found, try to create ?', 0, 1)<>0 then begin
+          if MakeDirectories(Arg)<>0 then begin
+            TermUIFindFileDirectory := 1;
+          end else begin
+            ShowErrorMessage('Could not create directory', 1);
+          end;
+        end;
+      end;
+    end;
+  end else begin
+    TermUIFindFileDirectory := 1;
+  end;
 end;
 { Call the screen settings. }
-function RunTermUI5(var Arg3; Arg4: byte; Arg: byte; Arg2: byte): boolean;
-var Temp16: TVariantFieldRec2;
-  Addr: pointer;
-  Temp17: TStr12;
-  Temp18: string absolute Temp17;
-  Val23: byte;
+function RunTermUI5(var Arg; Arg2: byte; Arg3: byte; Arg4: byte): byte;
+var
+  Buf213: array[1..127] of byte;
+  Val40: byte absolute Buf213;
+  Val41: byte;
+  Val42: byte absolute Val41;
+  Val43: byte;
+  Buf214: array[0..1] of byte absolute Val43;
+  Val44: byte absolute Val43;
+  Temp8: TStr128 absolute Val43;
+  Buf215: array[1..4] of byte;
+  Total14: longint absolute Buf215;
+  Addr: pointer absolute Buf215;
+  Buf216: array[1..14] of byte;
+  Temp9: TStr12 absolute Buf216;
+  Val45: byte;
+  Val46: byte absolute Val45;
   { Start the directory search. }
-  procedure TermUIAllocBufferFile(Temp19: TStr128);
-  var Temp20: TVariantFieldRec3;
+  procedure TermUIAllocBufferFile(Temp3: TStr128);
+  var
+    Buf217: array[1..14] of byte;
+    Temp10: string absolute Buf217;
+    Buf208: array[1..8] of byte;
+    Val47: byte;
+    Val48: byte absolute Val47;
+    Buf218: array[1..21] of byte;
+    Temp11: TByteArray43 absolute Buf218;
   begin
-    WriteColourAt(2, 2, ConfFlag37Value, PadRight(copy(Temp19, 1, 70), 70));
-    findfirst(Temp19+'\'+Temp18, 39, SearchRec(ConfBuf11View));
-    while (DosStatus=0) do
-    begin
-      if (Val23<20) then
-      begin
-        inc(Val23);
-        PDataView(Addr)^.Buf4[Val23] := Temp19+'\'+FidoFlag14Text;
-        WriteColourAt(2, (Val23 + 3), ConfFlag36Value, PString(@PDataView(Addr)^.Buf5[Val23].f)^);
-      end
-      else
-      begin
-        for ConfNum7Index := 1 to 19 do
-          PDataView(Addr)^.Buf4[ConfNum7Index] := PString(@PDataView(Addr)^.Buf5[(ConfNum7Index + 1)].f)^;
-        PDataView(Addr)^.Buf4[Val23] := Temp19+'\'+FidoFlag14Text;
-        DispatchWindows(1, 2, 4, 70, 23, 1, ConfFlag35Value);
-        WriteColourAt(2, (Val23 + 3), ConfFlag36Value, PString(@PDataView(Addr)^.Buf5[Val23].f)^);
+    WriteColourAt(2, 2, FileFlag16, PadRight(copy(Temp3, 1, 70), 70));
+    findfirst(Temp3+'\'+Temp9, 39, SearchRec(ConfBuf9View));
+    while DosStatus=0 do begin
+      if Val46<20 then begin
+        inc(Val46);
+        PField(Total14)^[Val46] := Temp3+'\'+FidoFlag27Text;
+        WriteColourAt(2, Val46 + 3, SetuFlag34, PField(Total14)^[Val46]);
+      end else begin
+        for FileNum19 := 1 to 19 do begin
+          PField(Total14)^[FileNum19] := PField(Total14)^[FileNum19 + 1];
+        end;
+        PField(Total14)^[Val46] := Temp3+'\'+FidoFlag27Text;
+        DispatchWindows(1, 2, 4, 70, 23, 1, SetuFlag33);
+        WriteColourAt(2, Val46 + 3, SetuFlag34, PField(Total14)^[Val46]);
       end;
-      findnext(SearchRec(ConfBuf11View));
+      findnext(SearchRec(ConfBuf9View));
     end;
-    findfirst(Temp19+'\*.*', 63, SearchRec(Temp20.Temp4));
-    while ((DosStatus=0) and (KeyReady=0)) do
-    begin
-      if (length(Temp19+'\'+Temp20.Temp5)>129) then exit;
-      if ((Temp20.Temp5<>'.') and ((Temp20.Temp5<>'..') and ((Temp20.Val9 and 16)=16))) then
-        TermUIAllocBufferFile(Temp19+'\'+Temp20.Temp5);
-      findnext(SearchRec(Temp20.Temp4));
+    findfirst(Temp3+'\*.*', 63, SearchRec(Temp11));                     { Start the directory search. }
+    while (DosStatus=0) and (KeyReady=0) do begin
+      if length(Temp3+'\'+Temp10)>129 then begin
+        exit;
+      end;
+      if (Temp10<>'.') and (Temp10<>'..') and ((Val48 and 16)=16) then begin
+        TermUIAllocBufferFile(Temp3+'\'+Temp10);
+      end;
+      findnext(SearchRec(Temp11));
     end;
   end;
 begin
-  Temp16.Temp2 := string(Arg3);
-  getmem(Addr, 2580);                                                   { Allocate the work area. }
-  RunTermUI5 := true;
-  if (Temp16.Val6<>0) then
-  begin
-    if ((Temp16.Val6>1) and ((Temp16.Val8=58) and ((Temp16.Val7 in [65..90]) and (disksize((Temp16.Val7 - 64))=(-1)))))
-  then
-    begin
+  Temp8 := string(Arg);
+  getmem(Addr, 2580);
+  RunTermUI5 := 1;
+  if Val44<>0 then begin
+    if (Val44>1) and (Val40=58) and (Val42 in [65..90]) and (disksize(Val42 - 64)=(-1)) then begin
       ShowErrorMessage('Drive not found', 1);
-      RunTermUI5 := false;
-    end
-    else
-    begin
-      assign(ConfBuf10View, Temp16.Temp3);
-      ConfFlag48Value := Val10;
-      Val10 := 192;
-      reset(ConfBuf10View, 128);
-      Val10 := ConfFlag48Value;
-      UINum17Index := ioresult;
-      if (UINum17Index=0) then
-      begin
-        close(ConfBuf10View);
-        UINum17Index := ioresult;
+      RunTermUI5 := 0;
+    end else begin
+      assign(ImpoArea5, Temp8);
+      PhonFlag40 := Slot27;
+      Slot27 := 192;
+      reset(ImpoArea5, 128);
+      Slot27 := PhonFlag40;
+      FidoNum3 := ioresult;
+      if FidoNum3=0 then begin
+        close(ImpoArea5);
+        FidoNum3 := ioresult;
       end;
-      if ((UINum17Value in [2..3]) and (Arg2=0)) then
-        ShowErrorMessage(FormatDialogsError(UINum17Index), 1)
-      else
-      begin
-        if ((UINum17Value in [2..3, 18]) and (Arg2<>0)) then
-        begin
-          ConfNum7Index := Temp16.Val6;
-          while ((ConfNum7Word>1) and (not (Temp16.Buf22[(ConfNum7Index - 1)] in [58, 92]))) do
-            dec(ConfNum7Index);
-          Temp17 := copy(Temp16.Temp3, ConfNum7Index, 255);
-          FileFlag15Text := copy(Temp16.Temp3, 1, (ConfNum7Index - 1));
-          Val23 := 0;
-          findfirst(Temp16.Temp3, 32, SearchRec(ConfBuf11View));        { Start the directory search. }
-          while ((DosStatus=0) and (Val23<20)) do
-          begin
-            inc(Val23);
-            PDataView(Addr)^.Buf4[Val23] := FileFlag15Text+FidoFlag14Text;
-            findnext(SearchRec(ConfBuf11View));
+      if (FidoNum3Value in [2..3]) and (Arg4=0) then begin
+        ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
+      end else begin
+        if (FidoNum3Value in [2..3, 18]) and (Arg4<>0) then begin
+          FileNum19 := Val44;
+          while (FileNum19>1) and (not ((Buf214[FileNum19 - 1]) in [58, 92])) do begin
+            dec(FileNum19);
           end;
-          InfoFlag169Value := 1;
-          if ((Arg<>0) and (Val23=0)) then
-            InfoFlag169Value := ConfirmChoice('File not found. Scan drives for matches', 0, 1);
-          if (InfoFlag169Value<>0) then
-          begin
-            if (Val23=1) then
-            begin
-              Temp16.Temp2 := PString(Addr)^;
-              ScanWinPick;
-            end
-            else
-            begin
-              OpenWindow(1, 1, ScreenColsValue, 25, ConfFlag33Value, ConfFlag35Value, 3, 0, ConfFlag34Value,
-  ' File finder: Space=Next drive, Return=Select, ESC=Abort ');
+          Temp9 := copy(Temp8, FileNum19, 255);
+          ImpoFlag7Text := copy(Temp8, 1, FileNum19 - 1);
+          Val46 := 0;
+          findfirst(Temp8, 32, SearchRec(ConfBuf9View));                { Start the directory search. }
+          while (DosStatus=0) and (Val46<20) do begin
+            inc(Val46);
+            PField(Total14)^[Val46] := ImpoFlag7Text+FidoFlag27Text;
+            findnext(SearchRec(ConfBuf9View));
+          end;
+          FidoFlag23 := 1;
+          if (Arg3<>0) and (Val46=0) then begin
+            FidoFlag23 := ConfirmChoice('File not found. Scan drives for matches', 0, 1);
+          end;
+          if FidoFlag23<>0 then begin
+            if Val46=1 then begin
+              Temp8 := PText255At0(Total14)^;
+              ScanWinPick2;
+            end else begin
+              OpenWindow(1, 1, ScreenCols, 25, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
+' File finder: Space=Next drive, Return=Select, ESC=Abort ');
               RunWindows4;
               WriteAt(2, 1, 'Searching for: ');
-              WriteColourAt(17, 1, ConfFlag36Value, Temp18);
-              if (Val23=0) then
-              begin
-                if ((FileFlag15Value=0) or (UIFlag44Value<>58)) then
-                  FileFlag15Text := ProgBufText;
-                RegFFlag2Value := UIFlag43Value;
-                TermUIAllocBufferFile(copy(FileFlag15Text, 1, 2));
-                if (KeyReady<>0) then
-                  LastKeyIndex := ReadKeyCode;
-                DialFlag34Value := 66;
-                while ((DialFlag34Value<90) and ((LastKeyIndex<>13) and (LastKeyIndex<>27))) do
-                begin
-                  if (KeyReady<>0) then
-                    LastKeyIndex := ReadKeyCode;
-                  DialFlag34Value := (DialFlag34Value + 1);
-                  HostNum2Count := (DialFlag34Value - 64);
-                  PhonLong17Count := (longint(1) shl HostNum2Count);
-                  if ((RegFFlag2Value<>DialFlag34Value) and (((UILong3Count and PhonLong17Count)<>0) and (disksize((
-  DialFlag34Value - 64))<>(-1)))) then
-                    TermUIAllocBufferFile(DialFlag34Ch+':');
+              WriteColourAt(17, 1, SetuFlag34, Temp9);
+              if Val46=0 then begin
+                if (ImpoFlag7=0) or (ImpoFlag8<>58) then begin
+                  ImpoFlag7Text := UtilArea11;
                 end;
-              end
-              else
-              begin
-                if (Val23>1) then
-                begin
-                  for ConfNum7Word := 1 to Val23 do
-                    WriteAt(2, (ConfNum7Index + 3), PString(@PDataView(Addr)^.Buf5[ConfNum7Index].f)^);
+                HostFlag6 := FidoFlag24;
+                TermUIAllocBufferFile(copy(ImpoFlag7Text, 1, 2));
+                if KeyReady<>0 then begin
+                  LastKey := ReadKeyCode;
+                end;
+                ImpoFlag6 := 66;
+                while (ImpoFlag6<90) and (LastKey<>13) and (LastKey<>27) do begin
+                  if KeyReady<>0 then begin
+                    LastKey := ReadKeyCode;
+                  end;
+                  ImpoFlag6 := ImpoFlag6 + 1;
+                  CallTotal3 := ImpoFlag6 - 64;
+                  CallTotal4 := longint(1) shl CallTotal3;
+                  if (HostFlag6<>ImpoFlag6) and ((UITotal2 and CallTotal4)<>0) and (disksize(ImpoFlag6 - 64)<>(-1)) then
+  begin
+                    TermUIAllocBufferFile(chr(ImpoFlag6)+':');
+                  end;
+                end;
+              end else begin
+                if Val46>1 then begin
+                  for FileNum19 := 1 to Val46 do begin
+                    WriteAt(2, FileNum19 + 3, PField(Total14)^[FileNum19]);
+                  end;
                 end;
               end;
-              if (Val23=0) then
-              begin
-                if (LastKeyIndex<>27) then
+              if Val46=0 then begin
+                if LastKey<>27 then begin
                   ShowErrorMessage('Could not find file', 1);
-                RunTermUI5 := false;
-              end
-              else
-              begin
-                if (Val23=1) then
-                begin
-                  Temp16.Temp2 := PString(Addr)^;
-                  ScanWinPick;
-                end
-                else
-                begin
-                  ScanWinPick;
-                  ConfFlag48Value := 1;
-                  LastKeyIndex := PickItem(4, Val23, ConfFlag48Value, ConfFlag39Value, 2, (ScreenColsValue - 3), 0);
-                  if (LastKeyIndex<>27) then
-                    Temp16.Temp2 := PString(@PDataView(Addr)^.Buf5[ConfFlag48Value].f)^
-                  else
-                    RunTermUI5 := false;
+                end;
+                RunTermUI5 := 0;
+              end else begin
+                if Val46=1 then begin
+                  Temp8 := PText255At0(Total14)^;
+                  ScanWinPick2;
+                end else begin
+                  ScanWinPick2;
+                  PhonFlag40 := 1;
+                  LastKey := PickItem(4, Val46, PhonFlag40, SetuFlag36, 2, ScreenCols - 3, 0);
+                  if LastKey<>27 then begin
+                    Temp8 := PField(Total14)^[PhonFlag40];
+                  end else begin
+                    RunTermUI5 := 0;
+                  end;
                 end;
               end;
               CloseWindow;
             end;
-          end
-          else
-            RunTermUI5 := false;
-        end
-        else
-        begin
-          if (UINum17Index<>0) then
-          begin
-            ShowErrorMessage(FormatDialogsError(UINum17Index), 1);
-            RunTermUI5 := false;
+          end else begin
+            RunTermUI5 := 0;
+          end;
+        end else begin
+          if FidoNum3<>0 then begin
+            ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
+            RunTermUI5 := 0;
           end;
         end;
       end;
     end;
   end;
-  TStr128(Arg3) := copy(Temp16.Temp3, 1, Arg4);
+  TStr128(Arg) := copy(Temp8, 1, Arg2);
   freemem(Addr, 2580);                                                  { Return the work area to the heap. }
 end;
 { Save the screen for the dialogue. }
-procedure ShowTermUIKeyboard;
+procedure ShowTermUIKeyboard2;
 begin
-  FileFlag15Text := ShowDialogsPassword('Lock keyboard');
-  if ((LastKeyIndex=13) and (FileFlag15Value<>0)) then
-  begin
-    OpenWindow((CentreColValue - 9), 7, (CentreColValue + 9), 11, 112, 112, 3, 2, 112, '');
+  ImpoFlag7Text := ShowDialogsPassword('Lock keyboard');
+  if (LastKey=13) and (ImpoFlag7<>0) then begin
+    OpenWindow(CentreCol - 9, 7, CentreCol + 9, 11, 112, 112, 3, 2, 112, '');
     RunWindows4;
     WriteAt(2, 2, 'Keyboard locked');
     StartClock(6);
     repeat
       ReadKeyCode;
-      FileFlag16Text := ShowDialogsPassword('Unlock keyboard');
-      if ((LastKeyIndex=13) and ((FileFlag16Value<>0) and (FileFlag15Text<>FileFlag16Text))) then
-      begin
-        for ConfNum8Index := 1 to 3 do
-        begin
-          for ConfNum7Index := 1200 downto 800 do
-          begin
-            RunSoundQ3(ConfNum7Index);
+      UIFlag45Text := ShowDialogsPassword('Unlock keyboard');
+      if (LastKey=13) and (UIFlag45<>0) and (ImpoFlag7Text<>UIFlag45Text) then begin
+        for SetuNum5 := 1 to 3 do begin
+          for FileNum19 := 1200 downto 800 do begin
+            RunSoundQ3(FileNum19);
             WaitMillis(2);
-            RunSoundQ3((1300 - ConfNum7Index));
+            RunSoundQ3(1300 - FileNum19);
             WaitMillis(2);
           end;
         end;
-        RunSoundQ4;
+        RunSoundQ6;
       end;
-      ScanWinPick;
-    until (FileFlag15Text=FileFlag16Text);
+      ScanWinPick2;
+    until ImpoFlag7Text=UIFlag45Text;
     CloseWindow;
   end;
 end;
-{ Window for Miscellaneous functions. }
+{ Call the screen settings. }
 procedure RunTermUI6;
-begin
-  if (ScreenColsValue=80) then
-    OpenWindow(26, 5, 54, 21, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' Miscellaneous functions ')
-  else
-    OpenWindow(2, 2, 30, 18, ConfFlag33Value, ConfFlag35Value, 3, 1, ConfFlag34Value, ' Miscellaneous functions ');
-  WriteColourAt(0, 3, ConfFlag33Value, '√'+RepeatChar(196, 27)+'¥');
-  WriteColourAt(0, 9, ConfFlag33Value, '√'+RepeatChar(196, 27)+'¥');
-  MainFlag18Value := ConfFlag35Value;
-  WriteAt(2, 1, 'Reset device/Init modem');
-  WriteAt(2, 2, 'Send auto-answer string');
-  WriteAt(2, 4, '25 lines');
-  WriteAt(2, 5, '43/50 lines');
-  for ConfNum7Index := 1 to 3 do
-    WriteAt(4, (ConfNum7Index + 5), PString(@SetuFlag15Buffer[ConfNum7Index].f)^);
-  WriteAt(2, 10, 'Hostmode');
-  WriteAt(2, 11, 'Choose char to send');
-  WriteAt(2, 12, 'Run Download Manager');
-  WriteAt(2, 13, 'Lock keyboard');
-  WriteAt(2, 14, 'Fax manager');
-  WriteAt(2, 15, 'Screen blanker');
-  PutCellAttr(20, 1, ConfFlag37Value);
-  PutCellAttr(7, 2, ConfFlag37Value);
-  PutCellAttr(9, 15, ConfFlag37Value);
-  ColourRect(2, 4, 2, 5, ConfFlag37Value);
-  MainFlag18Value := ConfFlag37Value;
-  WriteAt(2, 6, 'S');
-  WriteAt(2, 7, 'O');
-  WriteAt(2, 8, 'E');
-  ColourRect(2, 10, 2, 14, ConfFlag37Value);
-  ConfFlagValue := 0;
-  ConfFlag11Value := 0;
-  UIFlag21Value := 0;
-  ConfFlag20Value := 77;
-  ConfFlag21Value := 65;
-  ConfFlag23Value := 50;
-  ConfFlag24Value := 52;
-  ConfFlag25Value := 83;
-  ConfFlag26Value := 79;
-  UIFlag22Value := 69;
-  UIFlag23Value := 72;
-  UIFlag24Value := 67;
-  UIFlag25Value := 82;
-  ConfFlag28Value := 76;
-  ConfFlag29Value := 70;
-  ConfFlag30Value := 66;
-  SetHelpTopic('TERMINAT.HLP', '^bAlt-M^n');                            { Select help for this screen. }
-  HelpBuf4Ptr := @ShowContextHelp;
-  LastKeyIndex := PickItem(1, 15, UIFlag37Value, ConfFlag39Value, 1, 0, 0);
-  CloseWindow;
-  if (LastKeyIndex=13) then
+  { Read the next block. }
+  procedure TermUIReadBlock;
+  var
+    Buf195: array[1..2] of byte;
+    Num6: word absolute Buf195;
+    Buf196: array[1..2] of byte;
+    Num7: word absolute Buf196;
+    Buf219: array[1..130] of byte;
+    Temp12: file absolute Buf219;
+    Buf220: array[1..256] of byte;
+    Buf221: array[1..2] of byte absolute Buf220;
+    Val49: byte absolute Buf220;
   begin
-    case UIFlag37Value of
-      1:
-      begin
-        RunTermUtil6;
-        ReportTermUtilAddress;
-        LastKeyIndex := ShowConfigSend(UIFlag39Value, 1);
-        UIFlag18Value := 1;
-        if (LastKeyIndex=13) then
-          UpperTermUtilDial(PString(@ConfNum6Buffer[UIFlag39Value].f)^, 0)
-        else
-        begin
-          if (LastKeyIndex=83) then
-            ReportDialogsCarrier3(1, 1);
-        end;
-        UIFlag18Value := 0;
+    FileMgrClearBuffer(2);
+    if ImpoFlag7<>0 then begin
+      assign(Temp12, ImpoFlag7Text);
+      reset(Temp12, 1);
+      if ioresult=0 then begin
+        LastKey := 0;
+        repeat
+          blockread(Temp12, Val49, 256, Num6);
+          for Num7 := 1 to Num6 do begin
+            PositionTermEng4(Buf221[Num7]);
+          end;
+        until (LastKey<>0) or (Num6=0) or (Num6<>256);
+        close(Temp12);
+        FidoNum3 := ioresult;
       end;
-      2:
-        UpperTermUtilDial(ModeBuf26Text, 0);
-      4..8:
-      begin
-        if (UIFlag45Value<>0) then
-          CloseWindow;
-        case UIFlag37Value of
-          4:
-            RunWindows;
-          5:
-            RunWindows2;
-          6..8:
-          begin
-            ConfNum8Index := ((UIFlag37Value - 6)*4);
-            InfoFlag169Value := 0;
-            for ConfNum7Index := 1 to 4 do
-            begin
-              if (DialFlag16Buffer[(ConfNum7Index + ConfNum8Index)]<>0) then
-                InfoFlag169Value := 1;
-            end;
-            if (InfoFlag169Value<>0) then
-            begin
-              UIFlag41Index := DialFlag16Buffer[(ConfNum8Index + 1)];
-              DialNum13Index := DialFlag16Buffer[(ConfNum8Index + 2)];
-              DialNum14Index := DialFlag16Buffer[(ConfNum8Index + 3)];
-              DialBuf40Index := DialFlag16Buffer[(ConfNum8Index + 4)];
-              intr(16, Registers(UIFlag41View));
+    end;
+  end;
+  { Call the screen settings. }
+  procedure RunTermUI8;
+  var
+    Buf195: array[1..2] of byte;
+    Val12: byte absolute Buf195;
+    Num6: word absolute Buf195;
+    Buf222: array[1..14] of byte;
+    Buf223: array[0..1] of byte absolute Buf222;
+    { Alt-M settings and help. }
+    function TermUICallDosCarrier(TCharArray1: byte; var Temp13): byte;
+    begin
+      TermUICallDosCarrier := 0;
+      UpperTermEngDial('ATS'+LongStr(TCharArray1)+'?'+#13, 0);
+      WaitTicks(10);
+      StartClock(6);
+      ImpoFlag7 := 0;
+      UIFlag45 := 0;
+      FidoFlag23 := 0;
+      FileFlag33 := 0;
+      repeat
+        if TermEngCopyData(ImpoFlag6)<>0 then begin
+          if ImpoFlag6 in [48..57] then begin
+            ImpoFlag7Text := ImpoFlag7Text+chr(ImpoFlag6);
+            FidoFlag23 := 1;
+          end else begin
+            if (FidoFlag23<>0) and (not (ImpoFlag6 in [48..57])) then begin
+              FileFlag33 := 1;
             end;
           end;
         end;
-        ConfNum7Index := ScreenColsValue;
+      until (FileFlag33<>0) or (ElapsedSecs(6)>3) or (KeyReady<>0);
+      if KeyReady<>0 then begin
+        SetuNum5 := ReadKeyCode;
+      end;
+      if FileFlag33<>0 then begin
+        TermUICallDosCarrier := 1;
+        word(Temp13) := LeadingNumber(ImpoFlag7Text);
+      end;
+    end;
+  begin
+    ShowTermUtil4;
+    OpenWindow(CentreCol - 27, 1, CentreCol + 27, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' S-registers ');
+    RunWindows4;
+    WriteAt(2, 1, 'Reg Default Current Command');
+    WriteAt(2, 3, 'S0        0         Rings to answer');
+    WriteAt(2, 4, 'S1        0         Ring counter');
+    WriteAt(2, 5, 'S2       43         Escape code (ASCII 0-127)');
+    WriteAt(2, 6, 'S3       13         Carriage return (ASCII 0-127)');
+    WriteAt(2, 7, 'S4       10         Line feed (ASCII 0-127)');
+    WriteAt(2, 8, 'S5        8         Backspace (ASCII 0-33)');
+    WriteAt(2, 9, 'S6        2         Wait period for dialtone');
+    WriteAt(2, 10, 'S7       30         Wait for ring-back/carrier');
+    WriteAt(2, 11, 'S8        2         Comma pause time');
+    WriteAt(2, 12, 'S9        6         Carrier recognize wait');
+    WriteAt(2, 13, 'S10       7         Carrier loss wait');
+    WriteAt(2, 14, 'S11      70         Reserved (Dial speed)');
+    WriteAt(2, 15, 'S12      50         Escape code guard time');
+    WriteAt(2, 17, 'S?');
+    WriteAt(2, 19, 'Save in modem');
+    UserFlag51 := SetuFlag34;
+    UpperTermEngDial('ATE0'#13, 0);
+    WaitTicks(50);
+    FlushInBuffer(EngTotal);
+    for Num6 := 0 to 12 do begin
+      if KeyReady<>0 then begin
+        LastKey := ReadKeyCode;
+      end;
+      if LastKey=27 then begin
+        Num6 := 12;
+      end else begin
+        if TermUICallDosCarrier(Val12, PhonNum3Value)<>0 then begin
+          Buf223[Num6] := PhonNum3Value;
+          WriteAt(18, Num6 + 3, NumberField(Buf223[Num6], 3));
+        end;
+        FlushInBuffer(EngTotal);
+        WaitTicks(20);
+        while TermEngCopyData(HostFlag6)<>0 do begin
+        end;
+      end;
+    end;
+    FlushInBuffer(EngTotal);
+    UIFlag45 := 0;
+    PhonFlag40 := 1;
+    repeat
+      UIFlag19 := 0;
+      UIFlag20 := 0;
+      SetHelpTopic('TERMINAT.HLP', '^hAlt-M^n');                        { Select help for this screen. }
+      HelpBufPtr := @ShowContextHelp;
+      LastKey := PickItem(3, 17, PhonFlag40, SetuFlag36, 2, 5, 0);
+      if LastKey=13 then begin
+        if PhonFlag40=15 then begin
+          PhonNum3 := 0;
+          if DrawWinPick4(18, 17, SetuFlag34, SetuFlag35, 3, 999, PhonNum3Value)=13 then begin
+            if TermUICallDosCarrier(PhonNum3Value, PhonNum3Value)<>0 then begin
+              WriteAt(22, 17, '= '+NumberField(PhonNum3, 3));
+            end else begin
+              WriteAt(18, 17, '            ');
+            end;
+          end;
+        end else begin
+          if PhonFlag40=17 then begin
+            UIFlag45Text := 'AT&W'#13;
+            SetuNum5 := GetTermEng3(18, 19, 30, UIFlag45Text);
+          end else begin
+            PhonNum3 := Buf223[PhonFlag40 - 1];
+            SetuNum5 := DrawWinPick4(18, PhonFlag40 + 2, SetuFlag34, SetuFlag35, 3, 999, PhonNum3Value);
+            UpperTermEngDial('ATS'+LongStr(PhonFlag40 - 1)+'='+LongStr(PhonNum3)+#13, 0);
+            WaitTicks(50);
+            FlushInBuffer(EngTotal);
+            if TermUICallDosCarrier(PhonFlag40 - 1, PhonNum3Value)<>0 then begin
+              Buf223[PhonFlag40 - 1] := PhonNum3Value;
+            end;
+            WriteAt(18, PhonFlag40 + 2, NumberField(Buf223[PhonFlag40 - 1], 3));
+          end;
+        end;
+      end;
+    until LastKey=27;
+    CloseWindow;
+    CloseTermUtil;
+    UpperTermEngDial('ATE1'#13, 0);
+    WaitTicks(25);
+    if UIFlag45<>0 then begin
+      UpperTermEngDial(UIFlag45Text, 0);
+      WaitTicks(25);
+    end;
+    FlushInBuffer(EngTotal);
+  end;
+begin
+  if ScreenCols=80 then begin
+    OpenWindow(26, 2, 54, 23, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Miscellaneous functions ');
+  end else begin
+    OpenWindow(2, 2, 30, 23, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Miscellaneous functions ');
+  end;
+  WriteColourAt(0, 3, SetuFlag31, '√'+RepeatChar(196, 27)+'¥');
+  WriteColourAt(0, 10, SetuFlag31, '√'+RepeatChar(196, 27)+'¥');
+  UserFlag51 := SetuFlag33;
+  WriteAt(2, 1, 'Modem reset/Init device');
+  WriteAt(2, 2, 'Answer call at once');
+  WriteAt(2, 4, '25 lines');
+  WriteAt(2, 5, '30 lines');
+  WriteAt(2, 6, '43/50 lines');
+  for FileNum19 := 1 to 3 do begin
+    WriteAt(4, FileNum19 + 6, UIFlag32Buffer[FileNum19]);
+  end;
+  WriteAt(2, 11, 'Hostmode');
+  WriteAt(2, 12, 'Fax Manager (Alt-F12)');
+  WriteAt(2, 13, 'Run Download Manager...');
+  WriteAt(2, 14, 'Keyboard lock');
+  WriteAt(2, 15, 'Blanker (screen)');
+  WriteAt(2, 16, 'Choose char to send');
+  WriteAt(2, 17, 'S-registers (read/write)');
+  WriteAt(2, 18, 'Terminal mode simulation');
+  WriteAt(2, 19, 'List of countries');
+  WriteAt(2, 20, 'GMT & time zones');
+  PutCellAttr(2, 1, FileFlag16);
+  PutCellAttr(2, 2, FileFlag16);
+  ColourRect(2, 4, 2, 6, FileFlag16);
+  UserFlag51 := FileFlag16;
+  WriteAt(2, 7, 'V');
+  WriteAt(2, 8, 'O');
+  WriteAt(2, 9, 'E');
+  ColourRect(2, 11, 2, 20, FileFlag16);
+  ConfFlag2 := 0;
+  ConfFlag7 := 0;
+  ConfFlag10 := 0;
+  ConfFlag15 := 77;
+  ConfFlag16 := 65;
+  ConfFlag18 := 50;
+  ConfFlag19 := 51;
+  ConfFlag20 := 52;
+  ConfFlag21 := 86;
+  UIFlag21 := 79;
+  ConfFlag22 := 69;
+  UIFlag22 := 72;
+  UIFlag23 := 70;
+  ConfFlag23 := 82;
+  ConfFlag24 := 75;
+  ConfFlag25 := 66;
+  ConfFlag26 := 67;
+  ConfFlag27 := 83;
+  ConfFlag28 := 84;
+  UIFlag24 := 76;
+  UIFlag25 := 71;
+  SetHelpTopic('TERMINAT.HLP', '^hAlt-M^n');                            { Select help for this screen. }
+  HelpBufPtr := @ShowContextHelp;
+  LastKey := PickItem(1, 20, UIFlag35, SetuFlag36, 1, 0, 0);
+  CloseWindow;
+  if LastKey=13 then begin
+    case UIFlag35 of
+      1: begin
+        RunTermEng7;
+        ReportTermEngAddress(1);
+        LastKey := ShowConfigSend(UIFlag37, 1);
+        KeysFlag14 := 1;
+        if LastKey=13 then begin
+          UpperTermEngDial(DialFlag12Buffer[UIFlag37], 0);
+        end else begin
+          if LastKey=83 then begin
+            ReportDialogsCarrier3(1, 1);
+          end;
+        end;
+        KeysFlag14 := 0;
+      end;
+      2: begin
+        UpperTermEngDial(DialBuf3View, 0);
+      end;
+      4..9: begin
+        if KeysFlag22<>0 then begin
+          CloseWindow;
+        end;
+        case UIFlag35 of
+          4: begin
+            RunWindows8;
+          end;
+          5: begin
+            ProcessWindows4;
+          end;
+          6: begin
+            RunWindows9;
+          end;
+          7..9: begin
+            SetuNum5 := (UIFlag35 - 7) * 4;
+            FidoFlag23 := 0;
+            for FileNum19 := 1 to 4 do begin
+              if (SetuFlag26Buffer[FileNum19 + SetuNum5])<>0 then begin
+                FidoFlag23 := 1;
+              end;
+            end;
+            if FidoFlag23<>0 then begin
+              UIFlag43Word := SetuFlag26Buffer[SetuNum5 + 1];
+              DialNum12 := SetuFlag26Buffer[SetuNum5 + 2];
+              DialNum13 := SetuFlag26Buffer[SetuNum5 + 3];
+              DialNum14 := SetuFlag26Buffer[SetuNum5 + 4];
+              intr(16, Registers(UIFlag43View));
+            end;
+            if SetuFlag29<>0 then begin
+              WindowsCallDos6(1);
+            end;
+          end;
+        end;
+        FileNum19 := ScreenCols;
         WindowsCallDos;
-        if (ScreenColsValue<>ConfNum7Index) then
-        begin
-          UINum9Index := 0;
-          for ConfNum8Word := 0 to (ConfNum5Word - 1) do
-          begin
-            PDataView(ShellEntryPtr)^.Buf2[ConfNum8Index] := 32;
-            PDataView(ShellExitPtr)^.Buf2[ConfNum8Index] := MainFlag8Value;
+        if ScreenCols<>FileNum19 then begin
+          EngNum4 := 0;
+          for SetuNum5 := 0 to MainFlag7Word - 1 do begin
+            POctetAt02(UITotal)^[SetuNum5] := 32;
+            POctetAt02(DialAddrCount)^[SetuNum5] := SetuFlag30;
           end;
         end;
         SetDialogs2;
-        UtilBuf6Value := 0;
-        SetDialogs3;
-        UINum15Index := ((((ScreenRowsValue - 1) * 256) + ScreenColsValue) - 1);
+        EngFlag11 := 0;
+        SetDialogs4;
+        UINum2 := (((ScreenRows - 1) * 256) + ScreenCols) - 1;
         PositionTermUtil5;
-        if (UIFlag45Value<>0) then
-        begin
-          UIFlag45Value := 0;
+        if KeysFlag22<>0 then begin
+          KeysFlag22 := 0;
           ShowTermUIScreen(0);
         end;
-        if (MainFlag7Value<>0) then
-        begin
-          RunMouseDrv2;
+        if MousFlag4<>0 then begin
+          RunMouseDrv16;
           SetMouseDrv2;
           SetMouseDrv;
-          SetMouseWindow(1, 1, ScreenColsValue, ScreenRowsValue);
+          SetMouseWindow(1, 1, ScreenCols, ScreenRows);
         end;
         RunWindows3;
         RunTermEmul11(0, 0);
       end;
-      10:
+      11: begin
         RunHostMode;
-      11:
-      begin
-        RegFFlag2Value := 0;
-        ConfNum8Index := ShowWindows(40, 2, ConfFlag39Value, ConfFlag33Value, ConfFlag36Value, ConfFlag34Value,
-  RegFFlag2Value, 0);
-        if (ConfNum8Index<>27) then
-          UILongView(SwapBytesCount, RegFFlag2Value);
       end;
-      12:
-      begin
-        if (ConfirmChoice('Powerful function! Read Online Help first! Continue ?', 0, 1)<>0) then
+      12: begin
+        FaxRecvAllocBufferFile;
+      end;
+      13: begin
+        if ConfirmChoice('Powerful function! Read Online Help first! Continue ?', 0, 1)<>0 then begin
           ExtProtoFindFileDownload(1);
+        end;
       end;
-      13:
-        ShowTermUIKeyboard;
-      14:
-        ReportFaxRecv;
-      15:
-        RunTermUI7;
+      14: begin
+        ShowTermUIKeyboard2;
+      end;
+      15: begin
+        RunTermUI7(1);
+      end;
+      16: begin
+        HostFlag6 := 0;
+        SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag34, SetuFlag32, HostFlag6, 0);
+        if SetuNum5<>27 then begin
+          UIAddr2View(EngTotal, HostFlag6);
+        end;
+      end;
+      17: begin
+        RunTermUI8;
+      end;
+      18: begin
+        TermUIReadBlock;
+      end;
+      19: begin
+        RunDialogs2;
+      end;
+      20: begin
+        ShowZonesTime;
+      end;
     end;
   end;
-  if (word(LastKeyIndex)<>65535) then
-    LastKeyIndex := 0;
+  if LastKey<>65535 then begin
+    LastKey := 0;
+  end;
 end;
-{ Window for History. }
+{ Alt-F9 settings and help. }
 procedure TermUIAssignFileSend2;
-var Val24: byte;
+var
+  Val5: byte;
+  Val6: byte absolute Val5;
+  Buf224: array[1..81] of byte;
+  Temp14: TStr79 absolute Buf224;
 begin
-  OpenWindow(1, 1, ScreenColsValue, 21, ConfFlag33Value, ConfFlag35Value, 6, 0, ConfFlag34Value, ' History ');
-  WriteColourAt(1, 17, ConfFlag33Value, '⁄'+RepeatChar(196, (ScreenColsValue - 2))+'ø');
+  OpenWindow(1, 1, ScreenCols, 21, SetuFlag31, SetuFlag33, 6, 0, SetuFlag32, ' History ');
+  WriteColourAt(1, 17, SetuFlag31, '⁄'+RepeatChar(196, ScreenCols - 2)+'ø');
   WriteAt(1, 18, '≥');
-  WriteAt(ScreenColsValue, 18, '≥');
+  WriteAt(ScreenCols, 18, '≥');
   WriteAt(1, 19, '≥');
-  WriteAt(ScreenColsValue, 19, '≥');
+  WriteAt(ScreenCols, 19, '≥');
   WriteAt(1, 20, '¿');
-  WriteAt(ScreenColsValue, 20, 'Ÿ');
-  WriteColourAt((CentreColValue - 37), 18, ConfFlag35Value,
+  WriteAt(ScreenCols, 20, 'Ÿ');
+  WriteColourAt(CentreCol - 37, 18, SetuFlag33,
   'Return edit  Space send  L Load  S Save  I Import desc.  C Clear    Esc Exit');
-  WriteAt((CentreColValue - 37), 19, 'R Remove first word');
-  PutCellAttr((CentreColValue - 37), 19, ConfFlag37Value);
-  ColourRect((CentreColValue - 37), 18, (CentreColValue - 32), 18, ConfFlag37Value);
-  ColourRect((CentreColValue - 24), 18, (CentreColValue - 20), 18, ConfFlag37Value);
-  PutCellAttr((CentreColValue - 12), 18, ConfFlag37Value);
-  PutCellAttr((CentreColValue - 4), 18, ConfFlag37Value);
-  PutCellAttr((CentreColValue + 4), 18, ConfFlag37Value);
-  PutCellAttr((CentreColValue + 20), 18, ConfFlag37Value);
-  ColourRect((CentreColValue + 31), 18, (CentreColValue + 33), 18, ConfFlag37Value);
-  MainFlag18Value := ConfFlag36Value;
-  for ConfNum7Index := 1 to 16 do
-    WriteAt(1, ConfNum7Value, PString(@DialBuf3Buffer[ConfNum7Index].f)^);
+  WriteAt(CentreCol - 37, 19, 'R Remove first word  Ins/Del  Alt-A SmartPad (Cursor-UP will recall strings)');
+  PutCellAttr(CentreCol - 37, 19, FileFlag16);
+  ColourRect(CentreCol - 16, 19, CentreCol - 10, 19, FileFlag16);
+  ColourRect(CentreCol - 7, 19, CentreCol - 3, 19, FileFlag16);
+  ColourRect(CentreCol - 37, 18, CentreCol - 32, 18, FileFlag16);
+  ColourRect(CentreCol - 24, 18, CentreCol - 20, 18, FileFlag16);
+  PutCellAttr(CentreCol - 12, 18, FileFlag16);
+  PutCellAttr(CentreCol - 4, 18, FileFlag16);
+  PutCellAttr(CentreCol + 4, 18, FileFlag16);
+  PutCellAttr(CentreCol + 20, 18, FileFlag16);
+  ColourRect(CentreCol + 31, 18, CentreCol + 33, 18, FileFlag16);
+  UserFlag51 := SetuFlag34;
+  for FileNum19 := 1 to 16 do begin
+    WriteAt(1, FileNum19Value, DialBuf2Buffer[FileNum19]);
+  end;
   repeat
-    ConfFlag2Value := 1;
-    ConfNum2Index := 32;
-    ConfNum3Index := 76;
-    UINum10Index := 83;
-    UINum11Index := 73;
-    UINum12Index := 67;
-    UINum13Index := 82;
-    SetHelpTopic('TERMINAT.HLP', '^bAlt-F9^n');                         { Select help for this screen. }
-    HelpBuf4Ptr := @ShowContextHelp;
-    LastKeyIndex := PickItem(1, 16, UIFlag38Value, ConfFlag39Value, 1, ScreenColsValue, 0);
-    if (LastKeyIndex=13) then
-    begin
-      DialFlag6Value := 0;
-      LastKeyIndex := GetTermUtil(1, UIFlag38Value, (ScreenColsValue - 1), DialBuf3Buffer2[UIFlag38Value]);
-      DialFlag6Value := 1;
-      LastKeyIndex := 0;
-    end
-    else
-    begin
-      if (GetWinPick10(LastKeyIndex)=76) then
-      begin
-        DialFlag6Value := 0;
-        FileFlag16Text := UIBuf9Text;
-        if (ShowTermUtil3(UIBuf9Value, ' Load file into history ', 0) and DialogsAssignFile2(1)) then
-        begin
-          MainFlag18Value := ConfFlag36Value;
-          for ConfNum7Index := 1 to 16 do
-            WriteAt(1, ConfNum7Value, PadRight(PString(@DialBuf3Buffer[ConfNum7Index].f)^, ScreenColsValue));
-          if ((FileFlag16Text<>UIBuf9Text) and (ConfirmChoice('Use this as history file', 0, 0)=0)) then
-            UIBuf9View := FileFlag16Text;
-        end;
-        DialFlag6Value := 1;
-        LastKeyIndex := 0;
-      end
-      else
-      begin
-        if (GetWinPick10(LastKeyIndex)=83) then
-        begin
-          DialFlag6Value := 0;
-          FileFlag16Text := UIBuf9Text;
-          if ShowTermUtil3(UIBuf9Value, ' Save history in file ', 0) then
-          begin
-            DialogsAssignFile3;
-            if ((FileFlag16Text<>UIBuf9Text) and (ConfirmChoice('Use this as history file', 0, 0)=0)) then
-              UIBuf9View := FileFlag16Text;
+    ConfFlag3 := 1;
+    ConfNumCount := 4980768;
+    SetuTotal := 4784211;
+    ConfTotal3 := 5374019;
+    ConfTotal4 := 22217042;
+    PhonTotalWord := 286;
+    SetHelpTopic('TERMINAT.HLP', '^hAlt-F9^n');                         { Select help for this screen. }
+    HelpBufPtr := @ShowContextHelp;
+    LastKey := PickItem(1, 16, UIFlag36, SetuFlag36, 1, ScreenCols, 0);
+    if LastKey=286 then begin
+      LastKey := 27;
+      if SmarFlag=0 then begin
+        KeysNum := 286;
+      end;
+    end else begin
+      if LastKey=13 then begin
+        UserFlag2 := 0;
+        LastKey := GetTermEng3(1, UIFlag36, ScreenCols - 1, DialBuf2Buffer[UIFlag36]);
+        UserFlag2 := 1;
+        LastKey := 0;
+      end else begin
+        if LastKey=338 then begin
+          for FileNum19 := 16 downto UIFlag36 do begin
+            DialBuf2Buffer[FileNum19] := DialBuf2Buffer[FileNum19 - 1];
           end;
-          DialFlag6Value := 1;
-          LastKeyIndex := 0;
-        end
-        else
-        begin
-          if (GetWinPick10(LastKeyIndex)=82) then
-          begin
-            DialBuf3Buffer2[UIFlag38Value] := TrimLeft(SkipWord(PString(@DialBuf3Buffer[UIFlag38Value].f)^, 1));
-            WriteAt(1, UIFlag38Value, PadRight(PString(@DialBuf3Buffer[UIFlag38Value].f)^, ScreenColsValue));
-          end
-          else
-          begin
-            if (GetWinPick10(LastKeyIndex)=67) then
-            begin
-              for ConfNum7Index := 1 to 16 do
-              begin
-                DialBuf3Buffer[ConfNum7Index].f := 0;
-                WriteAt(1, ConfNum7Value, PadRight(PString(@DialBuf3Buffer[ConfNum7Index].f)^, ScreenColsValue));
-              end;
-            end
-            else
-            begin
-              if (GetWinPick10(LastKeyIndex)=73) then
-              begin
-                FileMgrShowHelp(0);
-                FileFlag16Text := FileFlag15Text;
-                if ShowTermUtil3(FileFlag16Value, ' Enter complete filename to search for ', 0) then
-                begin
-                  Val24 := 0;
-                  assign(DialBuf39File, GetStrCase(StrCaseCopyText5(FileFlag16Text))+'FILES.BBS');
-                  {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-                  reset(DialBuf39File);
-                  UINum17Index := ioresult;
-                  if (UINum17Index<>0) then
-                  begin
-                    assign(DialBuf39File, GetStrCase(StrCaseCopyText5(FileFlag16Text))+'DESCRIPT.ION');
-                    {$I+}settextbuf(DialBuf39File, HelpBuf8Value, 4096); {$I-}
-                    reset(DialBuf39File);
-                    UINum17Index := ioresult;
-                    Val24 := 1;
+          Slot22[UIFlag36].v := 0;
+          for FileNum19 := 1 to 16 do begin
+            WriteAt(1, FileNum19Value, PadRight(DialBuf2Buffer[FileNum19], ScreenCols));
+          end;
+        end else begin
+          if LastKey=339 then begin
+            for FileNum19 := UIFlag36 to 15 do begin
+              DialBuf2Buffer[FileNum19] := DialBuf2Buffer[FileNum19 + 1];
+            end;
+            UIFlag26 := 0;
+            for FileNum19 := 1 to 16 do begin
+              WriteAt(1, FileNum19Value, PadRight(DialBuf2Buffer[FileNum19], ScreenCols));
+            end;
+          end else begin
+            if GetWinPick10(LastKey)=76 then begin
+              UserFlag2 := 0;
+              Temp14 := DialBuf4View;
+              FileMgrClearBuffer(2);
+              if (ImpoFlag7<>0) and ((ConfirmChoice('Load '+StrCaseCopyText3(ImpoFlag7Text)+' into history', 0, 1))<>0)
+  then begin
+                DialBuf4View := ImpoFlag7Text;
+                if DialogsAssignFile2(1)<>0 then begin
+                  UserFlag51 := SetuFlag34;
+                  for FileNum19 := 1 to 16 do begin
+                    WriteAt(1, FileNum19Value, PadRight(DialBuf2Buffer[FileNum19], ScreenCols));
                   end;
-                  if (UINum17Index=0) then
-                  begin
-                    FileFlag16Text := StrCaseCopyText3(FileFlag16Text);
-                    InfoFlag169Value := 0;
-                    FileFlag15Value := 0;
-{$I+}                    while ((not eof(DialBuf39File)) and (pos(FileFlag16Text, UpperText(FileFlag15Text))=0)) do{$I-}
-                    begin
-                      {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-                    end;
-                    if (pos(FileFlag16Text, UpperText(FileFlag15Text))=1) then
-                    begin
-                      if (Val24=1) then
-                        WinPickCopyText(FileFlag15Text)
-                      else
-                      begin
-                        for ConfNum7Index := 1 to 16 do
-                          DialBuf3Buffer[ConfNum7Index].f := 0;
-                        MainFlag18Value := ConfFlag36Value;
-                        ConfNum7Index := 0;
-{$I+}                        while ((not eof(DialBuf39File)) and (ConfNum7Word<16)) do{$I-}
-                        begin
-                          if (FileFlag15Value<>0) then
-                          begin
-                            inc(ConfNum7Index);
-                            DialBuf3Buffer2[ConfNum7Index] := copy(FileFlag15Text, 1, ScreenColsValue);
-                          end;
-                          {$I+}readln(DialBuf39File, FileFlag15Text); {$I-}
-                        end;
-                        for ConfNum7Index := 1 to 16 do
-                          WriteAt(1, ConfNum7Value, PadRight(PString(@DialBuf3Buffer[ConfNum7Index].f)^,
-  ScreenColsValue));
-                      end;
-                    end;
-                    close(DialBuf39File);
-                    UINum17Index := ioresult;
+                  if (Temp14<>DialBuf4View) and (ConfirmChoice('Use this as history file', 0, 0)=0) then begin
+                    DialBuf4View := Temp14;
                   end;
                 end;
-                LastKeyIndex := 0;
+              end;
+              UserFlag2 := 1;
+              LastKey := 0;
+            end else begin
+              if GetWinPick10(LastKey)=83 then begin
+                UserFlag2 := 0;
+                UIFlag45Text := DialBuf4View;
+                if ShowTermUtil3(DialBuf4View, ' Save history in file ', 0)<>0 then begin
+                  DialogsAssignFile4;
+                  if (UIFlag45Text<>DialBuf4View) and (ConfirmChoice('Use this as history file', 0, 0)=0) then begin
+                    DialBuf4View := UIFlag45Text;
+                  end;
+                end;
+                UserFlag2 := 1;
+                LastKey := 0;
+              end else begin
+                if GetWinPick10(LastKey)=82 then begin
+                  DialBuf2Buffer[UIFlag36] := TrimLeft(SkipWord(DialBuf2Buffer[UIFlag36], 1));
+                  WriteAt(1, UIFlag36, PadRight(DialBuf2Buffer[UIFlag36], ScreenCols));
+                end else begin
+                  if GetWinPick10(LastKey)=67 then begin
+                    for FileNum19 := 1 to 16 do begin
+                      Slot22[FileNum19].v := 0;
+                      WriteAt(1, FileNum19Value, PadRight(DialBuf2Buffer[FileNum19], ScreenCols));
+                    end;
+                  end else begin
+                    if GetWinPick10(LastKey)=73 then begin
+                      FileMgrClearBuffer(2);
+                      if ImpoFlag7<>0 then begin
+                        UIFlag45Text := ImpoFlag7Text;
+                        Val6 := 0;
+                        assign(FidoStream, GetStrCase(StrCaseCopyText5(UIFlag45Text))+'FILES.BBS');
+                        {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+                        reset(FidoStream);
+                        FidoNum3 := ioresult;
+                        if FidoNum3<>0 then begin
+                          assign(FidoStream, GetStrCase(StrCaseCopyText5(UIFlag45Text))+'DESCRIPT.ION');
+                          {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
+                          reset(FidoStream);
+                          FidoNum3 := ioresult;
+                          Val6 := 1;
+                        end;
+                        if FidoNum3=0 then begin
+                          UIFlag45Text := StrCaseCopyText3(UIFlag45Text);
+                          FidoFlag23 := 0;
+                          ImpoFlag7 := 0;
+                          {$I+}while ((byte(eof(FidoStream)))=0) and ((pos(UIFlag45Text, UpperText(ImpoFlag7Text)))=0) do
+begin{$I-}
+                            {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+                          end;
+                          if (pos(UIFlag45Text, UpperText(ImpoFlag7Text)))=1 then begin
+                            if Val6=1 then begin
+                              WinPickCopyText(ImpoFlag7Text);
+                            end else begin
+                              for FileNum19 := 1 to 16 do begin
+                                Slot22[FileNum19].v := 0;
+                              end;
+                              UserFlag51 := SetuFlag34;
+                              FileNum19 := 0;
+                              {$I+}while ((byte(eof(FidoStream)))=0) and (FileNum19<16) do begin{$I-}
+                                {$I+}if ImpoFlag7<>0 then begin{$I-}
+                                  inc(FileNum19);
+                                  DialBuf2Buffer[FileNum19] := copy(ImpoFlag7Text, 1, ScreenCols);
+                                end;
+                                {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
+                              end;
+                              for FileNum19 := 1 to 16 do begin
+                                WriteAt(1, FileNum19Value, PadRight(DialBuf2Buffer[FileNum19], ScreenCols));
+                              end;
+                            end;
+                          end;
+                          close(FidoStream);
+                          FidoNum3 := ioresult;
+                        end;
+                      end;
+                      LastKey := 0;
+                    end;
+                  end;
+                end;
               end;
             end;
           end;
         end;
       end;
     end;
-  until ((LastKeyIndex=27) or (LastKeyIndex=32));
-  if (LastKeyIndex=32) then
-    PutString(SwapBytesPtr, PString(@DialBuf3Buffer[UIFlag38Value].f)^);
+  until (LastKey=27) or (LastKey=32);
+  if LastKey=32 then begin
+    PutString(EngTotalPtr, DialBuf2Buffer[UIFlag36]);
+  end;
   CloseWindow;
+  LastKey := 0;
 end;
 { Save the screen for the dialogue. }
-procedure ShowTermUIScreen(Arg2: byte);
+procedure ShowTermUIScreen(Arg: byte);
 begin
-  TermUtilClearBuffer;
-  UIFlag45Flag := (UIFlag45Value=0);
-  if (UIFlag45Value<>0) then
-  begin
-    OpenWindow(1, 1, ScreenColsValue, (ScreenRowsValue - 4), ConfFlag33Value, ConfFlag35Value, 0, 0, 0, '');
-    ColourRect(1, 2, ScreenColsValue, (word((ScreenRowsValue - 4)) div 2), UIFlag30Value);
-    ColourRect(1, ((word((ScreenRowsValue - 5)) div 2) + 2), ScreenColsValue, (ScreenRowsValue - 5), InfoFlag15Value);
-    MainFlag18Value := HelpFlag2Value;
-    ProcessWindows3(1, 1, 205, ScreenColsValue);
-    ProcessWindows3(1, ((word((ScreenRowsValue - 5)) div 2) + 1), 205, ScreenColsValue);
-    ProcessWindows3(1, (ScreenRowsValue - 4), 205, ScreenColsValue);
-    WriteAt((CentreColValue - 10), (ScreenRowsValue - 4), ' Alt-Y to abort chat ');
-    WriteAt((CentreColValue - 27), ((word((ScreenRowsValue - 5)) div 2) + 1), UIFlag11Ch+' '#25' Local '#25' '+UIFlag10Ch+
-  'ÕÕÕÕÕ'+UIFlag11Ch+
-  ' Split screen chat '+UIFlag10Ch+'ÕÕÕÕÕ'+UIFlag11Ch+' '#24' Remote '#24' '+UIFlag10Ch);
-    ColourRect((CentreColValue - 26), ((word((ScreenRowsValue - 5)) div 2) + 1), (CentreColValue - 16), ((word((
-  ScreenRowsValue - 5)) div 2) + 1), HelpFlag3Value);
-    ColourRect((CentreColValue + 18), ((word((ScreenRowsValue - 5)) div 2) + 1), (CentreColValue + 29), ((word((
-  ScreenRowsValue - 5)) div 2) + 1), HelpFlag3Value);
-    UIBuf7Value := KeysFlag21Value;
-    KeysFlag21Value := 0;
-    UIFlag14Value := 1;
-    UIFlag15Value := 1;
-    UIFlag16Value := 1;
-    UIFlag17Value := 1;
+  TermEngClearBuffer;
+  KeysFlag22 := byte(KeysFlag22=0);
+  if KeysFlag22<>0 then begin
+    OpenWindow(1, 1, ScreenCols, ScreenRows - 4, SetuFlag31, SetuFlag33, 0, 0, 0, '');
+    ColourRect(1, 2, ScreenCols, (ScreenRows - 4) shr 1, InfoFlag23);
+    ColourRect(1, ((ScreenRows - 5) shr 1) + 2, ScreenCols, ScreenRows - 5, InfoFlag24);
+    UserFlag51 := InfoFlag14;
+    ProcessWindows3(1, 1, 205, ScreenCols);
+    ProcessWindows3(1, ((ScreenRows - 5) shr 1) + 1, 205, ScreenCols);
+    ProcessWindows3(1, ScreenRows - 4, 205, ScreenCols);
+    WriteAt(CentreCol - 10, ScreenRows - 4, ' Alt-Y to abort chat ');
+    WriteAt(CentreCol - 27, ((ScreenRows - 5) shr 1) + 1, chr(UIFlag13)+' '#25' Local '#25' '+chr(UIFlag12)+'ÕÕÕÕÕ'+chr(
+UIFlag13)+' Split screen chat '+chr(UIFlag12)+'ÕÕÕÕÕ'+chr(UIFlag13)+' '#24' Remote '#24' '+chr(UIFlag12));
+    ColourRect(CentreCol - 26, ((ScreenRows - 5) shr 1) + 1, CentreCol - 16, ((ScreenRows - 5) shr 1) + 1, InfoFlag15);
+    ColourRect(CentreCol + 18, ((ScreenRows - 5) shr 1) + 1, CentreCol + 29, ((ScreenRows - 5) shr 1) + 1, InfoFlag15);
+    UIFlag29 := EngFlag34;
+    EngFlag34 := 0;
+    EngFlag12 := 1;
+    EngFlag13 := 1;
+    EngFlag14 := 1;
+    EngFlag15 := 1;
     MoveCursor(1, 2);
-    UINum16Value := 0;
-    if ((Arg2<>0) and (UIFlag35Buffer[UIFlag36Value].f<>0)) then
-    begin
-      UpperTermUtilDial('**EMSI_CHTF5D4'#13, 0);
+    WindFlag24 := 0;
+    if (Arg<>0) and (Slot28[KeysFlag17].v<>0) then begin
+      UpperTermEngDial('**EMSI_CHTF5D4'#13, 0);
       StartClock(6);                                                    { Mark the start of the interval. }
-      InfoFlag169Value := 0;
-      while ((ElapsedSecs(6)<2) and (InfoFlag169Value=0)) do
-      begin
-        while (TermUtilCopyData(RegFFlag2Value) and (ElapsedSecs(6)<3)) do
+      FidoFlag23 := 0;
+      while (ElapsedSecs(6)<2) and (FidoFlag23=0) do begin
+        while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(6)<3) do begin
           RunTaskEnv2;
-        if (pos('**EMSI_ACKA490'#13, UpperText(StarFlag6Text))<>0) then
-        begin
-          InfoFlag169Value := 1;
+        end;
+        if (pos('**EMSI_ACKA490'#13, UpperText(KeysFlag11Text)))<>0 then begin
+          FidoFlag23 := 1;
           ShowErrorMessage('IEMSI chatter started in other end', 0);
         end;
       end;
-      if (InfoFlag169Value=0) then
-      begin
-        PutString(SwapBytesPtr, 'Terminate full duplex chatter, please start your chatter'#13#10);
+      if FidoFlag23=0 then begin
+        PutString(EngTotalPtr, 'Terminate full duplex chatter, please start your chatter'#13#10);
         ShowErrorMessage('No auto-chatter in other end', 0);
       end;
     end;
-  end
-  else
-  begin
+  end else begin
     CloseWindow;
-    KeysFlag21Value := UIBuf7Value;
+    EngFlag34 := UIFlag29;
   end;
 end;
-{ Allocate the work area. }
-procedure RunTermUI7;
-var Addr2: pointer;
-  Val25: byte;
-  Val26: byte;
-  Val27: byte;
-  Idx5: integer;
+{ Call the screen settings. }
+procedure RunTermUI7(Arg: byte);
+var
+  Buf197: array[1..4] of byte;
+  Total8: longint absolute Buf197;
+  Addr2: pointer absolute Buf197;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Val4: byte;
+  Val52: byte absolute Val4;
+  Val53: byte;
+  Val54: byte absolute Val53;
+  Buf225: array[1..3] of byte;
+  Idx2: integer absolute Buf225;
+  Val55: byte;
+  Val56: byte absolute Val55;
+  { Mark the start of the interval. }
+  procedure TermUIAllocBuffer;
+  begin
+    if ElapsedSecs(7)>5 then begin
+      if TermEngFindFile<>0 then begin
+        HostFlag := 249;
+      end;
+      StartClock(7);
+    end;
+    if (Arg<>0) and (UINum3>0) and (UINum3<ElapsedSecs(6)) then begin
+      HostFlag := 250;
+    end;
+    if HostFlag<>0 then begin
+      Val56 := 1;
+    end;
+    if (KeyReady<>0) or (GetMouseDrv<>0) or (GetWinPick4<>0) or (GetWinPick3<>0) or (GetWinPick2<>0) or (UIAddr3View(
+EngTotal)<>0) then begin
+      Val56 := 1;
+    end;
+  end;
 begin
-  WinPLong2Ptr := @RunWinPick2;
+  UIAddr := @RunWinPick6;
+  Val56 := 0;
   randomize;
-  if (CpuPNumIndex<6) then
-    Val27 := 5
-  else
-  begin
-    if (CpuPNumIndex<7) then
-      Val27 := (RunStrUtil(3) + 10)
-    else
-      Val27 := (ScreenRowsValue - RunStrUtil(10));
-  end;
-  if (Val27>50) then
-    Val27 := 50;
-  getmem(Addr2, 9100);
-  fillchar(POctet(Addr2)^, 9000, 0);
-  InfoFlag169Value := DialFlag14Value;
-  DialFlag14Value := 1;
-  Idx5 := RunStrUtil(4);
-  case Idx5 of
-    0:
-    begin
-      for Idx5 := 1 to 50 do
-        PDataView(Addr2)^.Buf19[Idx5] := (RunStrUtil(15) + 1);
-    end;
-    1:
-    begin
-      for Idx5 := 1 to 50 do
-        PDataView(Addr2)^.Buf19[Idx5] := 4;
-      Val27 := 1;
-    end;
-    2:
-    begin
-      for Idx5 := 1 to 50 do
-        PDataView(Addr2)^.Buf19[Idx5] := 6;
-    end;
-    3:
-    begin
-      for Idx5 := 1 to 50 do
-        PDataView(Addr2)^.Buf19[Idx5] := 7;
+  if CpuPPosn<6 then begin
+    Val54 := 5;
+  end else begin
+    if CpuPPosn<7 then begin
+      Val54 := RunStrUtil(3) + 10;
+    end else begin
+      Val54 := ScreenRows - RunStrUtil(10);
     end;
   end;
-  OpenWindow(1, 1, ScreenColsValue, ScreenRowsValue, 7, 7, 0, 0, 0, '');
+  if Val54>50 then begin
+    Val54 := 50;
+  end;
+  getmem(Addr2, 9100);                                                  { Allocate the work area. }
+  fillchar(Addr2^, 9000, 0);
+  FidoFlag23 := DialFlag5;
+  DialFlag5 := 1;
+  Idx2 := RunStrUtil(4);
+  case Idx2 of
+    0: begin
+      for Idx2 := 1 to 50 do begin
+        PField11(Total8)^.v[Idx2] := RunStrUtil(15) + 1;
+      end;
+    end;
+    1: begin
+      for Idx2 := 1 to 50 do begin
+        PField11(Total8)^.v[Idx2] := 4;
+      end;
+      Val54 := 1;
+    end;
+    2: begin
+      for Idx2 := 1 to 50 do begin
+        PField11(Total8)^.v[Idx2] := 6;
+      end;
+    end;
+    3: begin
+      for Idx2 := 1 to 50 do begin
+        PField11(Total8)^.v[Idx2] := 7;
+      end;
+    end;
+  end;
+  OpenWindow(1, 1, ScreenCols, ScreenRows, 7, 7, 0, 0, 0, '');          { Save the screen for the dialogue. }
   RunWindows4;
-  Val26 := 100;
-  for Idx5 := 1 to 50 do
-    PDataView(Addr2)^.Buf17[Idx5] := 6;
-  if (UIFlag9Value<>0) then
-  begin
-    TermLogoCopyData2;
-    WriteAt(1, 1, 'I hope that Terminate will be your eyes to the world, read next lines');
-    WriteAt(1, 2, 'This is normally used as screen blanker, but you should turn it off by');
-    WriteAt(1, 3, 'entering a 0 in Screen and Colors. If there is extra things you need,');
-    WriteAt(1, 4, 'just send a letter the me. Press any key to continue.');
-    MoveCursor(1, 1);
-    LastKeyIndex := ReadKeyCode;
-    ScanWinPick;
-  end
-  else
-  begin
-    if (UIFlag29Value<>0) then
-    begin
-      repeat
-        for Val25 := 1 to Val27 do
-        begin
-          for Idx5 := (PDataView(Addr2)^.Buf18[Val25] + 1) downto PDataView(Addr2)^.Buf18[Val25] do
-          begin
-            if ((PDataView(Addr2)^.Buf11[Val25].f[Idx5].f>0) and ((PDataView(Addr2)^.Buf14[Val25].f[Idx5].f>0) and ((
-  PDataView(
-  Addr2)^.Buf11[Val25].f[Idx5].f<ScreenColsValue) and (PDataView(Addr2)^.Buf14[Val25].f[Idx5].f<ScreenRowsValue)))) then
-              WriteAt(PDataView(Addr2)^.Buf10[Val25].f[Idx5].f, PDataView(Addr2)^.Buf13[Val25].f[Idx5].f, '  ');
+  Val52 := 100;
+  for Idx2 := 1 to 50 do begin
+    PField9(Total8)^.v[Idx2] := 6;
+  end;
+  if SetuFlag24<>0 then begin
+    StartClock(7);
+    repeat
+      for Val51 := 1 to Val54 do begin
+        for Idx2 := (PField10(Total8)^.v[Val51]) + 1 downto PField10(Total8)^.v[Val51] do begin
+          if ((PField3(Total8)^[Val51][Idx2].v)>0) and ((PField13(Total8)^.v[Val51][Idx2].v)>0) and (
+(PField3(Total8)^[Val51][Idx2].v)<ScreenCols) and ((PField13(Total8)^.v[Val51][Idx2].v)<ScreenRows) then
+begin
+            WriteAt(PField2(Total8)^[Val51][Idx2].v, PField12(Total8)^.v[Val51][Idx2].v, '  ');
           end;
-          if (PDataView(Addr2)^.Buf6[Val25].f>=(ScreenColsValue - 4)) then
-            PDataView(Addr2)^.Buf9[Val25].f := 255;
-          if (PDataView(Addr2)^.Buf6[Val25].f<=4) then
-            PDataView(Addr2)^.Buf9[Val25].f := 1;
-          if (PDataView(Addr2)^.Buf7[Val25].f>=(ScreenRowsValue - 2)) then
-            PDataView(Addr2)^.Buf8[Val25].f := 255;
-          if (PDataView(Addr2)^.Buf7[Val25].f<=3) then
-            PDataView(Addr2)^.Buf8[Val25].f := 1;
-          for Idx5 := 30 downto 2 do
-            PDataView(Addr2)^.Buf12[Val25].f[Idx5] := PDataView(Addr2)^.Buf12[Val25].f[(Idx5 - 1)];
-          if (random(10)=1) then
-          begin
-            PDataView(Addr2)^.Buf8[Val25].f := (RunStrUtil(3) - 1);
-            PDataView(Addr2)^.Buf9[Val25].f := (RunStrUtil(3) - 1);
-            Val26 := (RunStrUtil(100) + 50);
-            ConfNum8Index := RunStrUtil(2);
-            if (PDataView(Addr2)^.Buf18[Val25]<=3) then
-              inc(PDataView(Addr2)^.Buf17[Val25])
-            else
-            begin
-              if (PDataView(Addr2)^.Buf18[Val25]>=29) then
-                dec(PDataView(Addr2)^.Buf17[Val25])
-              else
-              begin
-                if (ConfNum8Index=0) then
-                  inc(PDataView(Addr2)^.Buf17[Val25])
-                else
-                  dec(PDataView(Addr2)^.Buf17[Val25]);
+        end;
+        if (PField5(Total8)^[Val51].v)>=(ScreenCols - 4) then begin
+          PField19(Total8)^.v[Val51].v := 255;
+        end;
+        if (PField5(Total8)^[Val51].v)<=4 then begin
+          PField19(Total8)^.v[Val51].v := 1;
+        end;
+        if (PField14(Total8)^.v[Val51].v)>=(ScreenRows - 2) then begin
+          PField17(Total8)^.v[Val51].v := 255;
+        end;
+        if (PField14(Total8)^.v[Val51].v)<=3 then begin
+          PField17(Total8)^.v[Val51].v := 1;
+        end;
+        for Idx2 := 30 downto 2 do begin
+          PField4(Total8)^[Val51][Idx2] := PField4(Total8)^[Val51][Idx2 - 1];
+        end;
+        if random(10)=1 then begin
+          PField17(Total8)^.v[Val51].v := RunStrUtil(3) - 1;
+          PField19(Total8)^.v[Val51].v := RunStrUtil(3) - 1;
+          Val52 := RunStrUtil(100) + 50;
+          SetuNum5 := RunStrUtil(2);
+          if PField10(Total8)^.v[Val51]<=3 then begin
+            inc(PField9(Total8)^.v[Val51]);
+          end else begin
+            if PField10(Total8)^.v[Val51]>=29 then begin
+              dec(PField9(Total8)^.v[Val51]);
+            end else begin
+              if SetuNum5=0 then begin
+                inc(PField9(Total8)^.v[Val51]);
+              end else begin
+                dec(PField9(Total8)^.v[Val51]);
               end;
             end;
           end;
-          PDataView(Addr2)^.Buf6[Val25].f := (PDataView(Addr2)^.Buf6[Val25].f + PDataView(Addr2)^.Buf16[Val25].f[Idx5].f);
-          PDataView(Addr2)^.Buf7[Val25].f := (PDataView(Addr2)^.Buf7[Val25].f + PDataView(Addr2)^.Buf15[Val25].f[Idx5].f);
-          for Idx5 := PDataView(Addr2)^.Buf18[Val25] downto 1 do
-          begin
-            MainFlag18Value := PDataView(Addr2)^.Buf19[Val25];
-            if (Idx5<5) then
-              WriteAt(PDataView(Addr2)^.Buf10[Val25].f[Idx5].f, PDataView(Addr2)^.Buf13[Val25].f[Idx5].f, PString(
-  @ScreenShadesBuffer[Idx5].f)^)
-            else
-              WriteAt(PDataView(Addr2)^.Buf10[Val25].f[Idx5].f, PDataView(Addr2)^.Buf13[Val25].f[Idx5].f, '∞∞');
+        end;
+        PField6(Total8)^[Val51].v := (PField6(Total8)^[Val51].v) + (word(PField18(
+Total8)^.v[Val51][Idx2].v));
+        PField15(Total8)^.v[Val51].v := (PField15(Total8)^.v[Val51].v) + (word(PField16(
+Total8)^.v[Val51][Idx2].v));
+        for Idx2 := PField10(Total8)^.v[Val51] downto 1 do begin
+          UserFlag51 := PField11(Total8)^.v[Val51];
+          if Idx2<5 then begin
+            WriteAt(PField2(Total8)^[Val51][Idx2].v, PField12(Total8)^.v[Val51][Idx2].v,
+UIFlagBuffer[Idx2]);
+          end else begin
+            WriteAt(PField2(Total8)^[Val51][Idx2].v, PField12(Total8)^.v[Val51][Idx2].v, '∞∞');
           end;
         end;
-        if (UINum14View<=0) then
-          WaitMillis(Val26)
-        else
-          RunTaskEnv2;
-      until ((KeyReady<>0) or (GetMouseDrv or (GetWinPick4 or (GetWinPick3 or (GetWinPick2 or ((SetuNum7Word>0) and (
-  SetuNum7Word<ElapsedSecs(6))))))));
-    end
-    else
-    begin
-      repeat
-        for Idx5 := 1 to 50 do
-          RunTaskEnv2;
-      until ((KeyReady<>0) or ((UILong2View(SwapBytesCount)<>0) or (GetMouseDrv or (GetWinPick4 or (GetWinPick3 or (
-  GetWinPick2 or ((
-  SetuNum7Word>0) and (SetuNum7Word<ElapsedSecs(6)))))))));
-    end;
+      end;
+      if TaskFlagView<=0 then begin
+        WaitMillis(Val52);
+      end else begin
+        RunTaskEnv2;
+      end;
+      TermUIAllocBuffer;
+    until Val56<>0;
+  end else begin
+    repeat
+      for Idx2 := 1 to 50 do begin
+        RunTaskEnv2;
+      end;
+      TermUIAllocBuffer;
+    until Val56<>0;
   end;
   ScanInfoText;
   CloseWindow;
-  DialFlag14Value := InfoFlag169Value;
+  DialFlag5 := FidoFlag23;
   freemem(Addr2, 9100);                                                 { Return the work area to the heap. }
-  if (KeyReady<>0) then
-    LastKeyIndex := ReadKeyCode;
-  if ((SetuNum7Word>0) and (SetuNum7Word<ElapsedSecs(6))) then
-  begin
+  if KeyReady<>0 then begin
+    LastKey := ReadKeyCode;
+  end;
+  if HostFlag<>0 then begin
     RunStartup3;
-    halt(0);
-  end
-  else
-  begin
-    while (not ReportLoginMacPassword(5)) do
-    begin
+    halt(HostFlag);
+  end else begin
+    while ReportTermUtilPassword(5)=0 do begin
     end;
   end;
   StartClock(6);
-  WinPLong2Ptr := @RunTermUtil7;
+  UIAddr := @RunTermEng8;
 end;
 { Save the screen for the dialogue. }
 procedure ShowTermUI;
 begin
-  OpenWindow(2, 7, 79, 15, ConfFlag33Value, ConfFlag35Value, 3, 0, ConfFlag34Value, '');
+  OpenWindow(2, 7, 79, 15, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, '');
   RunWindows4;
   WriteAt(2, 2, GetStrUtil13(']l"=◊@'#255'≠hùÔÙ:ëë'#21'CÑ‚’ÈQ˙ê'#27'òÆı÷·‘&¸', 2334));
   WriteAt(2, 3, GetStrUtil13('á≈◊„ _‚Îx˘#Mj“U[◊WÄ÷Í)NHÛà'#18'ΩEùì—I™‚mﬁ'#2'é1à™ôôÏ˙…H'#11'amx7‹'#1'&KßŸaCÅò«'#25'∞',
-  23453425));
-  WriteAt(2, 4, GetStrUtil13('≈Á'#30'óZ⁄'#5'ÅqÁº'#18'Ωú#,∆'#21#3'O`5Ÿ'#0'´˛˙€◊'#5'Éâ∆ØÛ85*Íƒ'#13'ñwÒ%êöÃ'#18#16#28'?–¶'+
-  '’ì≠'#8'ê'#31, 999));
-  WriteAt(2, 6, GetStrUtil13('Á'#11'Z¥}'#19'uóí7(M'#21'à'#255'∂H}M‹'#16'∫†Ú'#23'2n·MÆ'#29'*\'#21'>ZG˘œûÆ∆–º'#4'l®K7„'+
-  #20'±ê≤áSÈ∑d''¡ê|>¬', 34522345));
-  WriteAt(27, 8, GetStrUtil14('qm†^'#14'Üßd‰'#6'Bæõ'#27'ñ', 31665, (-1161951896)));
+23453425));
+  WriteAt(2, 4, GetStrUtil13(
+'≈Á'#30'óZ⁄'#5'ÅqÁº'#18'Ωú#,∆'#21#3'O`5Ÿ'#0'´˛˙€◊'#5'Éâ∆ØÛ85*Íƒ'#13'ñwÒ%êöÃ'#18#16#28'?–¶’ì≠'#8'ê'#31, 999));
+  WriteAt(2, 6, GetStrUtil14(
+'w€Òï*3hÚ™§úƒZ‰xï'#19'w7í'#255#24'âSG`ìÆÎéÛ¡’="Ñ{p$ËÈ(í'#8#1'm'#255'tÙfQb'#7#21'õ°¶ŸÂrìﬂãdZx', 23194, -1161895610));
+  WriteAt(29, 8, GetStrUtil14('qm†^'#14'Üßd‰'#6'Bæõ'#27'ñ', 31665, -1161951896));
   ReadKeyCode;
   CloseWindow;
 end;
 { Set the screen settings. }
 procedure SetTermUI;
 begin
-  FileFlag15Value := 0;
-  RunConfig('Keyboards', InfoBuf64Text, 'KBD', FileFlag15Value);
-  if (FileFlag15Value<>0) then
-    TermUtilAssignFile4(FileFlag15Text);
+  ImpoFlag7 := 0;
+  RunConfig3('Keyboards', PhonArea2, 'KBD', ImpoFlag7Text);
+  if ImpoFlag7<>0 then begin
+    TermUtilAssignFile4(ImpoFlag7Text);
+  end;
 end;
 begin
-  UINum7Index := 0;
-  UINum8Index := 0;
-  UIFlag13Value := 1;
-  UIFlag12Value := 1;
-  UIBuf3Value := 0;
+  UIPosn := 0;
+  UIPosn2 := 0;
+  UIFlag16 := 1;
+  UIFlag15 := 1;
+  UIFlag14 := 0;
 end.

@@ -1,135 +1,151 @@
 { XMS driver interface. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit XmsDrv;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function GetXmsDrv: boolean;
+uses TTypes;
+function GetXmsDrv: byte;
 function GetXmsDrv2(var Arg; var Arg2): byte;
-function GetXmsDrv3(Arg: integer; var Arg2): byte;
-function GetXmsDrv4(Arg2: integer): byte;
-function SetXmsDrv(Arg3: longint; Arg4: integer; Arg5: longint; Arg: integer; Arg2: longint): byte;
+function GetXmsDrv3(Arg: word; var Arg2): byte;
+function GetXmsDrv4(Arg: word): byte;
+function SetXmsDrv(Arg: longint; Arg2: word; Arg3: longint; Arg4: word; Arg5: longint): byte;
 implementation
-uses OpCrt;
-type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars;
 var
-  XmsDNumValue: byte absolute XmsDNum;
-  XmsDNum2Value: byte absolute XmsDNum2;
   XmsDNumCount: longint absolute XmsDNum;
-{$F+}
 { Get xms drv. }
-function GetXmsDrv: boolean;
+function GetXmsDrv: byte;
 begin
-  GetXmsDrv := (XmsDNumCount<>0);
+  GetXmsDrv := byte(XmsDNumCount<>0);
 end;
 { Get xms drv. }
 function GetXmsDrv2(var Arg; var Arg2): byte;
-var Val: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
 begin
-  inline($B4/$08/
-    $FF/$1E/>XmsDNumCount/
+  inline(
+    $B4/$08/
+    $FF/$1E/XmsDNumCount/
     $09/$C0/
     $74/$10/
     $30/$DB/
-    $C4/$BE/>Arg/
+    $C4/$BE/Arg/
     $26/$89/$15/
-    $C4/$BE/>Arg2/
+    $C4/$BE/Arg2/
     $26/$89/$05/
-    $88/$5E/<Val);
-  GetXmsDrv2 := Val;
+    $88/$5E/<Val2)  ;
+  GetXmsDrv2 := Val2;
 end;
 { Get xms drv. }
-function GetXmsDrv3(Arg: integer; var Arg2): byte;
-var Val: byte;
+function GetXmsDrv3(Arg: word; var Arg2): byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
 begin
-  inline($B4/$09/
-    $8B/$96/>Arg/
-    $FF/$1E/>XmsDNumCount/
+  inline(
+    $B4/$09/
+    $8B/$96/Arg/
+    $FF/$1E/XmsDNumCount/
     $A9/$01/$00/
     $74/$09/
     $30/$DB/
-    $C4/$BE/>Arg2/
+    $C4/$BE/Arg2/
     $26/$89/$15/
-    $88/$5E/<Val);
-  GetXmsDrv3 := Val;
+    $88/$5E/<Val2)  ;
+  GetXmsDrv3 := Val2;
 end;
 { Get xms drv. }
-function GetXmsDrv4(Arg2: integer): byte;
-var Val: byte;
+function GetXmsDrv4(Arg: word): byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
 begin
-  inline($B4/$0A/
-    $8B/$96/>Arg2/
-    $FF/$1E/>XmsDNumCount/
+  inline(
+    $B4/$0A/
+    $8B/$96/Arg/
+    $FF/$1E/XmsDNumCount/
     $A9/$01/$00/
     $74/$02/
     $30/$DB/
-    $88/$5E/<Val);
-  GetXmsDrv4 := Val;
+    $88/$5E/<Val2)  ;
+  GetXmsDrv4 := Val2;
 end;
-{ Move block. }
-function MoveBlock(var R): byte;
-  inline($8C/$D8/
-    $8E/$C0/
-    $5E/
-    $1F/
-    $50/
-    $B4/$0B/
-    $26/$FF/$1E/>XmsDNumCount/
-    $1F/
-    $A9/$01/$00/
-    $75/$04/
-    $88/$D8/
-    $EB/$02/
-    $30/$C0);
 { Set xms drv. }
-function SetXmsDrv(Arg3: longint; Arg4: integer; Arg5: longint; Arg: integer; Arg2: longint): byte;
-var R: record
-    Len: longint; SrcH: integer; SrcO: longint; DstH: integer; DstO: longint;
-  end;
+function SetXmsDrv(Arg: longint; Arg2: word; Arg3: longint; Arg4: word; Arg5: longint): byte;
+var
+  Val3: byte;
+  Buf190: array[1..2] of byte;
+  Val4: byte;
+  Total8: longint absolute Val4;
+  Val5: byte;
+  Val6: byte;
+  Num6: word absolute Val6;
+  Val7: byte;
+  Buf191: array[1..2] of byte;
+  Val8: byte;
+  Total9: longint absolute Val8;
+  Val9: byte;
+  Val10: byte;
+  Num7: word absolute Val10;
+  Val11: byte;
+  Buf192: array[1..2] of byte;
+  Val12: byte;
+  Total10: longint absolute Val12;
 begin
-  R.Len := Arg3;
-  R.SrcH := Arg4;
-  R.SrcO := Arg5;
-  R.DstH := Arg;
-  R.DstO := Arg2;
-  SetXmsDrv := MoveBlock(R);
+  Total10 := Arg;
+  Num7 := Arg2;
+  Total9 := Arg3;
+  Num6 := Arg4;
+  Total8 := Arg5;
+  asm
+    lea di,Total10
+    push ss
+    push di
+    mov ax,ds
+    mov es,ax
+    pop si
+    pop ds
+    push ax
+    mov ah,$B
+    call dword ptr es:[$BE6A]
+    pop ds
+    test ax,1
+    jne @ClearRegA
+    mov al,bl
+    jmp @StepB
+  @ClearRegA: xor al,al
+  @StepB: mov @Result,al
+  end;
 end;
 begin
   asm
-    mov ah,48
-    int 33
+    mov ah,$30
+    int $21
     cmp al,3
-    jb @142
-    mov ax,17152
-    int 47
-    cmp al,128
-    jne @120
+    jb @ClearRegE
+    mov ax,$4300
+    int $2F
+    cmp al,$80
+    jne @ClearRegA
     mov al,1
-    jmp @122
-@120:
-    xor al,al
-@122:
-    or al,al
-    je @138
-    mov ax,17168
-    int 47
+    jmp @TestBitsB
+  @ClearRegA: xor al,al
+  @TestBitsB: or al,al
+    je @ClearRegC
+    mov ax,$4310
+    int $2F
     mov ax,bx
     mov dx,es
-    mov word ptr XmsDNumValue,ax
-    mov word ptr XmsDNum2Value,dx
-    jmp @140
-@138:
-    xor ax,ax
-    mov word ptr XmsDNumValue,ax
-    mov word ptr XmsDNum2Value,ax
-@140:
-    jmp @14A
-@142:
-    xor ax,ax
-    mov word ptr XmsDNumValue,ax
-    mov word ptr XmsDNum2Value,ax
-@14A:
-end;
+    mov XmsDNum,ax
+    mov XmsDNum2,dx
+    jmp @ContinueD
+  @ClearRegC: xor ax,ax
+    mov XmsDNum,ax
+    mov XmsDNum2,ax
+  @ContinueD: jmp @DoneF
+  @ClearRegE: xor ax,ax
+    mov XmsDNum,ax
+    mov XmsDNum2,ax
+  @DoneF:
+  end;
 end.

@@ -1,565 +1,444 @@
 { Phonebook file. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit PhoneIO;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure PhoneIOReadDate;
 procedure PhoneIOReadBlockPhonebook;
-function PhoneIOWriteBlockPhonebook(Arg: byte): boolean;
+function PhoneIOWriteBlockPhonebook(Arg: byte): byte;
+procedure ProcessPhoneIO;
+procedure PhoneIOReadBlock(Arg: longint);
 implementation
-uses PhoneImp, Dialogs, TermUI, TermUtil, CpuProbe, WinPick, KeyInput, Windows, MenuFmt, StrUtil, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, Dialogs, TermUI, PhoneImp, TermUtil, CpuProbe, WinPick, KeyInput, Windows, MenuFmt,
+  StrUtil, OpCrt;
 type
-  TDataFile=file of byte;
-  TVariantFieldRec=record case word of 0: (ItemText: string);
-    1: (ItemValue: byte);
-    2: (ItemField: TStr30);
-    3: (Filler: array[1..31] of byte; ItemText2: string);
-    4: (Filler2: array[1..31] of byte; ItemValue2: byte);
-    5: (Filler3: array[1..31] of byte; ItemField2: TStr24);
-    6: (Filler4: array[1..64] of byte; ItemText3: string);
-    7: (Filler5: array[1..64] of byte; ItemValue3: byte);
-    8: (Filler6: array[1..64] of byte; ItemField3: TStr8);
-    9: (Filler7: array[1..76] of byte; ItemText4: string);
-    10: (Filler8: array[1..76] of byte; ItemValue4: byte);
-    11: (Filler9: array[1..76] of byte; ItemField4: TStr24);
-    12: (Filler10: array[1..106] of byte; ItemText5: string);
-    13: (Filler11: array[1..106] of byte; ItemValue5: byte);
-    14: (Filler12: array[1..106] of byte; ItemField5: TStr40);
-    15: (Filler13: array[1..147] of byte; ItemText6: string);
-    16: (Filler14: array[1..147] of byte; ItemValue6: byte);
-    17: (Filler15: array[1..147] of byte; ItemField6: TStr40);
-    18: (Filler16: array[1..190] of byte; ItemText7: string);
-    19: (Filler17: array[1..190] of byte; ItemValue7: byte);
-    20: (Filler18: array[1..190] of byte; ItemField7: TStr8);
-    21: (Filler19: array[1..199] of byte; ItemText8: string);
-    22: (Filler20: array[1..199] of byte; ItemValue8: byte);
-    23: (Filler21: array[1..199] of byte; ItemField8: TStr8);
-    24: (Filler22: array[1..208] of byte; ItemText9: string);
-    25: (Filler23: array[1..208] of byte; ItemValue9: byte);
-    26: (Filler24: array[1..208] of byte; ItemField9: TStr8) end;
-  TDataView=record case word of 0: (Filler25: array[1..2] of byte; Val: byte);
-    1: (Filler26: array[1..2] of byte; Temp: TStr30);
-    2: (Filler27: array[1..2] of byte; ItemField10: TVariantFieldRec);
-    3: (Filler28: array[1..33] of byte; Temp2: string);
-    4: (Filler29: array[1..33] of byte; Val2: byte);
-    5: (Filler30: array[1..33] of byte; Temp3: TStr24);
-    6: (Filler31: array[1..58] of byte; Val3: byte);
-    7: (Filler32: array[1..59] of byte; Total: longint);
-    8: (Filler33: array[1..75] of byte; Val4: byte);
-    9: (Filler34: array[1..76] of byte; Val5: byte);
-    10: (Filler35: array[1..77] of byte; Val6: byte);
-    11: (Filler36: array[1..108] of byte; Temp4: TStr40);
-    12: (Filler37: array[1..149] of byte; Temp5: TStr40);
-    13: (Filler38: array[1..245] of byte; Total2: longint) end;
-  PInteger=^integer;
-  PDataView=^TDataView;
+  TFields=record case byte of 0: (Temp: string); 1: (Val: byte); 2: (Temp2: TStr30); 3: (Buf190: array[0..30] of byte;
+Temp3: string); 4: (Buf191: array[0..30] of byte; Val2: byte); 5: (Buf192: array[0..30] of byte; Temp4: TStr24); 6: (
+  Buf193: array[0..63] of byte; Temp5: string); 7: (Buf194: array[0..63] of byte; Val3: byte); 8: (Buf195: array[0..63] of
+byte; Temp6: TStr8); 9: (Buf196: array[0..75] of byte; Temp7: string); 10: (Buf197: array[0..75] of byte; Val4: byte);
+  11: (
+  Buf198: array[0..75] of byte; Temp8: TStr24); 12: (Buf199: array[0..105] of byte; Temp9: string); 13: (
+  Buf200: array[0..105] of byte; Val5: byte); 14: (Buf201: array[0..105] of byte; Temp10: TStr40); 15: (Buf202:
+  array[0..146] of
+byte; Temp11: string); 16: (Buf203: array[0..146] of byte; Val6: byte); 17: (Buf204: array[0..146] of byte;
+Temp12: TStr40); 18: (Buf205: array[0..189] of byte; Temp13: string); 19: (Buf206: array[0..189] of byte; Val7: byte);
+  20: (
+  Buf207: array[0..189] of byte; Temp14: TStr8); 21: (Buf208: array[0..198] of byte; Temp15: string); 22: (Buf209:
+  array[0..198]
+of byte; Val8: byte); 23: (Buf210: array[0..198] of byte; Temp16: TStr8); 24: (Buf211: array[0..207] of byte;
+Temp17: string); 25: (Buf212: array[0..207] of byte; Val9: byte); 26: (Buf213: array[0..207] of byte; Temp18: TStr8) end;
+  PFields=^TFields;
 var
-  CallFlagBuffer2: array[0..16379] of longint absolute CallFlag;
-  PhonBuf9Buffer: array[0..16379] of pointer absolute PhonBuf9;
-  PhonFlag12Value: byte absolute PhonFlag12;
-  PhonBuf7Value: byte absolute PhonBuf7;
-  PhonFlag13Value: byte absolute PhonFlag13;
-  PhonFlag14Value: byte absolute PhonFlag14;
-  PhonBuf9Value: byte absolute PhonBuf9;
-  DialFlag15Value: byte absolute DialFlag15;
-  InfoFlag43Value: byte absolute InfoFlag43;
-  InfoFlag46Value: byte absolute InfoFlag46;
-  MainFlag13Value: byte absolute MainFlag13;
-  InfoFlag53Value: byte absolute InfoFlag53;
-  InfoFlag103Value: byte absolute InfoFlag103;
-  InfoBuf210Value: byte absolute InfoBuf210;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  StarFlag21Value: byte absolute StarFlag21;
-  PhonNum9Value: byte absolute PhonNum9;
-  ConfBuf10View: file absolute ConfBuf10;
-  PhonBuf14View: file absolute PhonBuf14;
-  LastKeyIndex: integer absolute LastKey;
-  PhonNum6Index: integer absolute PhonNum6;
-  PhonNum7Index: integer absolute PhonNum7;
-  PhonNum8Index: integer absolute PhonNum8;
-  PhonBuf8Index: integer absolute PhonBuf8;
-  SetuNum10Index: integer absolute SetuNum10;
-  ConfNum8Index: integer absolute ConfNum8;
-  UILong4Index: integer absolute UILong4;
-  UINum17Index: integer absolute UINum17;
-  HostNum2Index: integer absolute HostNum2;
-  PhonNum9Index: integer absolute PhonNum9;
-  DosStatus: integer absolute DosError;                           { DOS result code }
-  Branch: longint absolute RandSeed;
-  PhonLongCount: longint absolute PhonLong;
-  CallLongCount: longint absolute CallLong;
-  CallLong2Count: longint absolute CallLong2;
-  HostNum2Count: longint absolute HostNum2;
-  PhonLong17Count: longint absolute PhonLong17;
-  DialLongCount: longint absolute DialLong;
-  PhonBuf9Ptr: pointer absolute PhonBuf9;
-  PhonLong2Ptr: pointer absolute PhonLong2;
-  PhonLong3Ptr: pointer absolute PhonLong3;
-  PhonLong4Ptr: pointer absolute PhonLong4;
-  PhonLong5Ptr: pointer absolute PhonLong5;
-  PhonLong6Ptr: pointer absolute PhonLong6;
-  PhonLong7Ptr: pointer absolute PhonLong7;
-  PhonLong8Ptr: pointer absolute PhonLong8;
-  PhonLong9Ptr: pointer absolute PhonLong9;
-  PhonLong10Ptr: pointer absolute PhonLong10;
-  PhonLong11Ptr: pointer absolute PhonLong11;
-  PhonLong12Ptr: pointer absolute PhonLong12;
-  PhonLong13Ptr: pointer absolute PhonLong13;
-  PhonLong14Ptr: pointer absolute PhonLong14;
-  PhonLong15Ptr: pointer absolute PhonLong15;
-  PhonLong16Ptr: pointer absolute PhonLong16;
-  PhonBuf10Ptr: pointer absolute PhonBuf10;
-  BlankFieldText: string absolute BlankField;
-  PhonBuf6View: TStr30 absolute PhonBuf6;
-  PhonBuf5View: TStr5 absolute PhonBuf5;
-  PhonBuf5Text: string absolute PhonBuf5;
-  InfoBuf64Text: string absolute InfoBuf64;
-  PhonBuf15Text: string absolute PhonBuf15;
-  PhonNum6Word: word absolute PhonNum6;
-  ConfNum8Word: word absolute ConfNum8;
-  InfoNum24Word: word absolute InfoNum24;
-  InfoNum25Word: word absolute InfoNum25;
-  PhonNum9Word: word absolute PhonNum9;
-  InfoNum26Word: word absolute InfoNum26;
-  ConfBuf11View: TByteArray43 absolute ConfBuf11;
-{$F+}
-procedure ProcessPhoneIO; forward;
-procedure PhoneIOReadBlock(Arg: longint); forward;
+  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  Slot29: longint absolute RandSeed;
+  PhonFlag18View: TStr30 absolute PhonFlag18;
+  CallFlagBuffer: array[0..1] of longint absolute CallFlag;
+  PhonPosn3Count: longint absolute PhonPosn3;
+  DialTotalBuffer: array[0..1] of longint absolute DialTotal;
+  DialTotalBuffer2: array[0..1] of pointer absolute DialTotal;
+  DialTotalValue: byte absolute DialTotal;
+  DialTotalPtr: pointer absolute DialTotal;
+  CallTotal3Word: word absolute CallTotal3;
+  ConfBuf9View: TByteArray43 absolute ConfBuf9;
+  CallNum2Value: byte absolute CallNum2;
+  DosStatus: word absolute DosError;                              { DOS result code }
 { Read the system date. }
 procedure PhoneIOReadDate;
 begin
-  fillchar(PhonFlag12Value, 101, 0);
-  fillchar(PhonBuf9Value, 2004, 0);
-  PhonFlag14Value := 1;
-  PhonFlag13Value := 1;
-  PhonNum7Index := 1;
-  PhonNum8Index := 1;
-  PhonBuf8Index := 1;
-  getdate(InfoNum24Word, PhonNum9Word, InfoNum25Word, InfoNum26Word);
-  PhonBuf7Value := PhonNum9Value;
+  fillchar(PhonFlag17, 101, 0);
+  fillchar(DialTotalValue, 2004, 0);
+  PhonFlag21 := 1;
+  PhonFlag20 := 1;
+  PhonPosn2 := 1;
+  PhonPosn3Count := 65537;
+  getdate(CallNum, CallNum2, StarNum2, PhonNum4);
+  PhonFlag19 := CallNum2Value;
 end;
 { Process phone i o. }
 procedure ProcessPhoneIO;
-var Num7: word;
-  Idx: integer absolute Num7;
-  Idx2: integer;
+var
+  Buf214: array[1..2] of byte;
+  Num6: word absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Num7: word absolute Buf215;
 begin
-  Branch := (PhonLongCount + 3456);
-  for Num7 := 1 to PhonNum6Word do
-  begin
-    for Idx2 := 0 to 246 do
-      mem[seg(PhonBuf9Buffer[Idx]^): (ofs(PDataView(PhonBuf9Buffer[Idx])^.Val) + word(Idx2))] := (mem[seg(
-  PhonBuf9Buffer[Idx]^): (ofs(PDataView(
-  PhonBuf9Buffer[Idx])^.Val) + word(Idx2))] xor RunStrUtil(256));
+  Slot29 := PhonTotal2 + 3456;
+  for Num6 := 1 to PhonPosn do begin
+    for Num7 := 0 to 246 do begin
+      mem[seg(DialTotalBuffer2[Num6]^): (ofs(POctetAt2(DialTotalBuffer[Num6])^.v)) + Num7] := (mem[seg(
+  DialTotalBuffer2[Num6]^): (ofs(
+POctetAt2(DialTotalBuffer[Num6])^.v)) + Num7]) xor RunStrUtil(256);
+    end;
   end;
 end;
 { Read the next block. }
 procedure PhoneIOReadBlock(Arg: longint);
-var Temp6: file;
-  Temp7: TByteArray247;
-  Val7: byte absolute Temp7;
-  Buf2: array[1..4] of byte;
-  Num8: word absolute Buf2;
-  Idx3: integer absolute Buf2;
-  padL: array[1..2] of byte;
+var
+  Buf216: array[1..128] of byte;
+  Temp19: file absolute Buf216;
+  Buf217: array[1..248] of byte;
+  Val10: byte absolute Buf217;
+  Buf218: array[1..4] of byte;
+  Num8: word absolute Buf218;
+  Arg2: array[1..2] of byte;
 begin
-  assign(Temp6, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.BAD');
-  erase(Temp6);
-  UINum17Index := ioresult;
-  assign(Temp6, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.REC');
-  rewrite(Temp6, 1);
-  UINum17Index := ioresult;
-  blockread(PhonBuf14View, PhonFlag12Value, 101);
-  UINum17Index := ioresult;
-  PhonFlag14Value := 1;
-  PhonFlag13Value := 1;
-  PhonNum7Index := 1;
-  PhonNum8Index := 1;
-  PhonBuf8Index := 1;
-  getdate(InfoNum24Word, PhonNum9Word, InfoNum25Word, InfoNum26Word);
-  PhonBuf7Value := PhonNum9Value;
-  HostNum2Count := Arg;
-  PhonLong17Count := 101;
-  HostNum2Count := (HostNum2Count - PhonLong17Count);
-  DialLongCount := 247;
-  HostNum2Count := (HostNum2Count div DialLongCount);
-  PhonNum6Index := HostNum2Index;
-  blockwrite(Temp6, PhonFlag12Value, 101);                              { Write the buffered data. }
-  UINum17Index := ioresult;
+  assign(Temp19, ExpandEnv(PhonArea2+PhonArea4)+'.BAD');
+  erase(Temp19);
+  FidoNum3 := ioresult;
+  assign(Temp19, ExpandEnv(PhonArea2+PhonArea4)+'.REC');
+  rewrite(Temp19, 1);
+  FidoNum3 := ioresult;
+  blockread(PhonArea3, PhonFlag17, 101);
+  FidoNum3 := ioresult;
+  PhonFlag21 := 1;
+  PhonFlag20 := 1;
+  PhonPosn2 := 1;
+  PhonPosn3Count := 65537;
+  getdate(CallNum, CallNum2, StarNum2, PhonNum4);
+  PhonFlag19 := CallNum2Value;
+  CallTotal3 := Arg;
+  CallTotal4 := 101;
+  CallTotal3 := CallTotal3 - CallTotal4;
+  CallTotal5 := 247;
+  CallTotal3 := CallTotal3 div CallTotal5;
+  PhonPosn := CallTotal3Word;
+  blockwrite(Temp19, PhonFlag17, 101);                                  { Write the buffered data. }
+  FidoNum3 := ioresult;
   repeat
-    PhoneImpClearBuffer(Val7);
-    blockread(PhonBuf14View, Temp7, 247, Num8);
-    UINum17Index := ioresult;
-    blockwrite(Temp6, Temp7, 247);
-    UINum17Index := ioresult;
-  until ((Idx3=0) or (Idx3<>247));
-  close(Temp6);
-  UINum17Index := ioresult;
-  close(PhonBuf14View);
-  UINum17Index := ioresult;
-  rename(PhonBuf14View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.BAD');
-  UINum17Index := ioresult;
-  rename(Temp6, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.FON');
-  UINum17Index := ioresult;
-  assign(PhonBuf14View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.FON');
-  reset(PhonBuf14View, 1);
-  UINum17Index := ioresult;
+    PhoneImpClearBuffer(Val10);
+    blockread(PhonArea3, Val10, 247, Num8);
+    FidoNum3 := ioresult;
+    blockwrite(Temp19, Val10, 247);
+    FidoNum3 := ioresult;
+  until (Num8=0) or (Num8<>247);
+  close(Temp19);
+  FidoNum3 := ioresult;
+  close(PhonArea3);
+  FidoNum3 := ioresult;
+  rename(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.BAD');
+  FidoNum3 := ioresult;
+  rename(Temp19, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
+  FidoNum3 := ioresult;
+  assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
+  reset(PhonArea3, 1);
+  FidoNum3 := ioresult;
 end;
 { Confirm Insert DAN BBS in top. }
 procedure PhoneIOReadBlockPhonebook;
-var Total3: longint;
-  Idx4: integer;
-  Num9: word absolute Idx4;
-  Val8: byte;
+var
+  Buf215: array[1..4] of byte;
+  Total8: longint absolute Buf215;
+  Buf219: array[1..2] of byte;
+  Num9: word absolute Buf219;
+  Val11: byte;
+  Val12: byte absolute Val11;
 begin
-  if (StarFlag21Value<>0) then
+  if FidoFlag26<>0 then begin
     PhoneIOWriteBlockPhonebook(0);
-  StarFlag21Value := 0;
-  fillchar(PhonFlag12Value, 101, 0);
-  assign(PhonBuf14View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.FON');
-  reset(PhonBuf14View, 1);
-  UINum17Index := ioresult;
-  if (UINum17Index<>0) then
-  begin
-    findfirst(ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.PBK', 32, SearchRec(ConfBuf11View));
-    if ((DosStatus=0) and (ConfirmChoice('Phonebook not found, but backup was found, load instead ?', 0, 1)<>0)) then
-    begin
-      assign(PhonBuf14View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.PBK');
-      reset(PhonBuf14View, 1);
-      UINum17Index := ioresult;
+  end;
+  FidoFlag26 := 0;
+  fillchar(PhonFlag17, 101, 0);
+  assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
+  reset(PhonArea3, 1);
+  FidoNum3 := ioresult;
+  if FidoNum3<>0 then begin
+    findfirst(ExpandEnv(PhonArea2+PhonArea4)+'.PBK', 32, SearchRec(ConfBuf9View));
+    if (DosStatus=0) and (ConfirmChoice('Phonebook not found, but backup was found, load instead ?', 0, 1)<>0) then begin
+      assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.PBK');
+      reset(PhonArea3, 1);
+      FidoNum3 := ioresult;
     end;
   end;
-  if (UINum17Index=0) then
-  begin
-    Total3 := filesize(PhonBuf14View);
-    if (Total3<101) then
-    begin
-      if (ConfirmChoice('Bad phonebook (Size: '+LongStr(Total3)+'), Delete ?', 0, 1)<>0) then
-      begin
-        {$I+}erase(PhonBuf14View); {$I-}
-        UINum17Index := 2;
-      end
-      else
-      begin
+  if FidoNum3=0 then begin
+    Total8 := filesize(PhonArea3);
+    if Total8<101 then begin
+      if (ConfirmChoice('Bad phonebook (Size: '+LongStr(Total8)+'), Delete ?', 0, 1))<>0 then begin
+        {$I+}erase(PhonArea3); {$I-}
+        FidoNum3 := 2;
+      end else begin
         ShowErrorMessage('You cannot use the phonebook with this header', 1);
         exit;
       end;
-    end
-    else
-    begin
-      if (((Total3 - 101) mod 247)<>0) then
-      begin
-        Idx4 := ShowDialogs2('Phonebook has an incorrect size ?', 'Recover as much as possible', 'Delete and create new',
-  'Exit and fix yourself', 3, 1);
-        case Idx4 of
-          1:
-            PhoneIOReadBlock(Total3);
-          2:
-          begin
-            {$I+}erase(PhonBuf14View); {$I-}
-            UINum17Index := 1;
+    end else begin
+      if ((Total8 - 101) mod 247)<>0 then begin
+        Num9 := ShowDialogs2('Phonebook has an incorrect size ?', 'Recover as much as possible', 'Delete and create new',
+'Exit and fix yourself', 3, 1);
+        case Num9 of
+          1: begin
+            PhoneIOReadBlock(Total8);
           end;
-          3:
+          2: begin
+            {$I+}erase(PhonArea3); {$I-}
+            FidoNum3 := 1;
+          end;
+          3: begin
             exit;
+          end;
         end;
       end;
     end;
   end;
-  if (UINum17Index=0) then
-  begin
-    blockread(PhonBuf14View, PhonFlag12Value, 101);                     { Read the next block. }
-    if (((PhonNum6Index * 247) + 8192)>maxavail) then
-    begin
+  if FidoNum3=0 then begin
+    blockread(PhonArea3, PhonFlag17, 101);                              { Read the next block. }
+    if ((247 * PhonPosn) + 8192)>maxavail then begin
       ShowErrorMessage('Not enough memory to load phonebook', 1);
       PhoneIOReadDate;
       exit;
     end;
-    if ((InfoFlag43Value<>0) and (PhonNum6Index<>0)) then
-    begin
-      PhonFlag13Value := 1;
-      PhonNum7Index := 1;
+    if (SetuFlag60<>0) and (PhonPosn<>0) then begin
+      PhonFlag20 := 1;
+      PhonPosn2 := 1;
     end;
-    if (PhonNum6Index>500) then
-      PhonNum6Index := 500;
-    Val8 := 0;
-    for ConfNum8Word := 0 to PhonNum6Word do
-    begin
-      getmem(PhonBuf9Buffer[ConfNum8Index], 249);
-      PInteger(PhonBuf9Buffer[ConfNum8Index])^ := 0;
-      PhoneImpClearBuffer(PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val);
-      blockread(PhonBuf14View, PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val, 247);
-      if (ioresult<>0) then
-      begin
-        if (Val8=0) then
+    if PhonPosn>500 then begin
+      PhonPosn := 500;
+    end;
+    Val12 := 0;
+    for SetuNum5 := 0 to PhonPosn do begin
+      getmem(DialTotalBuffer2[SetuNum5], 249);
+      PWordAt02(DialTotalBuffer[SetuNum5])^ := 0;
+      PhoneImpClearBuffer(POctetAt2(DialTotalBuffer[SetuNum5])^.v);
+      blockread(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum5])^.v, 247);
+      if ioresult<>0 then begin
+        if Val12=0 then begin
           ShowErrorMessage('Error in phonebook adjusting size', 1);
-        Val8 := 1;
-        freemem(PhonBuf9Buffer[ConfNum8Index], 249);                    { Return the work area to the heap. }
-        dec(PhonNum6Index);
+        end;
+        Val12 := 1;
+        freemem(DialTotalBuffer2[SetuNum5], 249);
+        dec(PhonPosn);
       end;
     end;
-    close(PhonBuf14View);
-    UINum17Index := ioresult;
-    assign(PhonBuf14View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.FON');
-    StarFlag21Value := 1;
-    if (PhonFlag12Value<>0) then
-    begin
+    close(PhonArea3);
+    FidoNum3 := ioresult;
+    assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
+    FidoFlag26 := 1;
+    if PhonFlag17<>0 then begin
       ShowTermUtil('Decrypting phone directory');
       ProcessPhoneIO;
       CloseWindow;
     end;
-    if ((pos('.9', PhonBuf5Text)=0) and (pos('1.', PhonBuf5Text)=0)) then
-    begin
-      for ConfNum8Word := 1 to PhonNum6Word do
-      begin
-        if ((PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val2=25) or ((PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val3>12)
-  and (PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val3<255))) then
-        begin
-          delete(PDataView(PhonBuf9Buffer[ConfNum8Index])^.Temp2, 1, 1);
-          PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val3 := 0;
+    if (PLongAt229(DialTotal)^.v)>864000 then begin
+      PLongAt229(DialTotal)^.v := 0;
+    end;
+    if (pos('.9', PhonArea)=0) and (pos('1.', PhonArea)=0) then begin
+      for SetuNum5 := 1 to PhonPosn do begin
+        if ((POctetAt33(DialTotalBuffer[SetuNum5])^.v)=25) or (((POctetAt58(DialTotalBuffer[SetuNum5])^.v)>12) and ((
+  POctetAt58(
+DialTotalBuffer[SetuNum5])^.v)<255)) then begin
+          delete(PText255At33(DialTotalBuffer[SetuNum5])^.v, 1, 1);
+          POctetAt58(DialTotalBuffer[SetuNum5])^.v := 0;
         end;
-        if ((PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val5<1) or (PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val5>3)) then
-          PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val5 := 1;
-        inc(PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val4);
+        if ((POctetAt76(DialTotalBuffer[SetuNum5])^.v)<1) or ((POctetAt76(DialTotalBuffer[SetuNum5])^.v)>3) then begin
+          POctetAt76(DialTotalBuffer[SetuNum5])^.v := 1;
+        end;
+        inc(POctetAt75(DialTotalBuffer[SetuNum5])^.v);
       end;
     end;
-    if (pos('1.00', PhonBuf5Text)=1) then
-    begin
-      for ConfNum8Word := 1 to PhonNum6Word do
-      begin
-        if (PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val5=4) then
-          PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val5 := 6;
+    if pos('1.00', PhonArea)=1 then begin
+      for SetuNum5 := 1 to PhonPosn do begin
+        if (POctetAt76(DialTotalBuffer[SetuNum5])^.v)=4 then begin
+          POctetAt76(DialTotalBuffer[SetuNum5])^.v := 6;
+        end;
       end;
     end;
-    getdate(InfoNum24Word, PhonNum9Word, InfoNum25Word, InfoNum26Word); { Read the system date. }
-    if ((InfoFlag103Value<>0) and (PhonBuf7Value<>PhonNum9Index)) then
-    begin
-      LastKeyIndex := 89;
+    getdate(CallNum, CallNum2, StarNum2, PhonNum4);                     { Read the system date. }
+    if (InfoFlag83<>0) and (PhonFlag19<>CallNum2) then begin
+      LastKey := 89;
       ShowTermUtil('Update monthly costs ?  Y/n    ');
       StartClock(8);
-      while ((KeyReady=0) and (ElapsedSecs(8)<30)) do
-        WriteAt(33, 2, NumberField((30 - ElapsedSecs(8)), 2));
-      CloseWindow;
-      if (KeyReady<>0) then
-        LastKeyIndex := ReadKeyCode;
-      if ((GetWinPick10(LastKeyIndex)=89) or (LastKeyIndex=13)) then
-      begin
-        if (PhonBuf7Value>PhonNum9Word) then
-          Idx4 := ((PhonNum9Index + 12) - PhonBuf7Value)
-        else
-          Idx4 := (PhonNum9Index - PhonBuf7Value);
-        for ConfNum8Word := 1 to Num9 do
-        begin
-          for UILong4Index := 2 to 12 do
-            CallFlagBuffer2[(UILong4Index - 1)] := CallFlagBuffer2[UILong4Index];
-        end;
-        HostNum2Count := 0;
-        for Num9 := 0 to PhonNum6Word do
-        begin
-          inc(HostNum2Count, PDataView(PhonBuf9Buffer[Idx4])^.Total2);
-          PDataView(PhonBuf9Buffer[Idx4])^.Total2 := 0;
-        end;
-        inc(CallLongCount, HostNum2Count);
-        CallLong2Count := 0;
-        PhonBuf7Value := PhonNum9Value;
+      while (KeyReady=0) and (ElapsedSecs(8)<30) do begin
+        WriteAt(33, 2, NumberField(30 - ElapsedSecs(8), 2));
       end;
-      ScanWinPick;
+      CloseWindow;
+      if KeyReady<>0 then begin
+        LastKey := ReadKeyCode;
+      end;
+      if (GetWinPick10(LastKey)=89) or (LastKey=13) then begin
+        if PhonFlag19>CallNum2 then begin
+          Num9 := (CallNum2 + 12) - PhonFlag19;
+        end else begin
+          Num9 := CallNum2 - PhonFlag19;
+        end;
+        for SetuNum5 := 1 to Num9 do begin
+          for PhonNum3 := 2 to 12 do begin
+            CallFlagBuffer[PhonNum3 - 1] := CallFlagBuffer[PhonNum3];
+          end;
+        end;
+        CallTotal3 := 0;
+        for Num9 := 0 to PhonPosn do begin
+          inc(CallTotal3, PLongAt245(DialTotalBuffer[Num9])^.v);
+          PLongAt245(DialTotalBuffer[Num9])^.v := 0;
+        end;
+        inc(CallTotal, CallTotal3);
+        CallTotal2 := 0;
+        PhonFlag19 := CallNum2Value;
+      end;
+      ScanWinPick2;
     end;
-  end
-  else
-  begin
+  end else begin
     ShowErrorMessage('No phone directory found, creating new', 1);
     PhoneIOReadDate;
-    PhonBuf6View := 'Private phonebook';
-    getmem(PhonBuf9Ptr, 249);                                           { Allocate the work area. }
-    PhoneImpClearBuffer(PDataView(PhonBuf9Ptr)^.Val);
-    PInteger(PhonBuf9Ptr)^ := 0;
-    PDataView(PhonBuf9Ptr)^.Temp4 := 'Manual dial';
-    InfoFlag169Value := 1;
-    if (DialFlag15Value<>3) then
-      InfoFlag169Value := ConfirmChoice('Insert DAN BBS in top', 0, 0);
-    if (InfoFlag169Value<>0) then
-    begin
-      for ConfNum8Index := 1 to 20 do
-      begin
-        inc(PhonNum6Index);
-        getmem(PhonBuf9Buffer[PhonNum6Index], 249);
-        PInteger(PhonBuf9Buffer[PhonNum6Index])^ := 0;
-        PhoneImpClearBuffer(PDataView(PhonBuf9Buffer[PhonNum6Index])^.Val);
+    PhonFlag18View := 'Private phonebook';
+    getmem(DialTotalPtr, 249);                                          { Allocate the work area. }
+    PhoneImpClearBuffer(POctetAt2(DialTotal)^.v);
+    PWordAt02(DialTotal)^ := 0;
+    PText40At108(DialTotal)^.v := 'Manual dial';
+    FidoFlag23 := 1;
+    if StarFlag16<>3 then begin
+      FidoFlag23 := ConfirmChoice('Insert DAN BBS in top', 0, 0);
+    end;
+    if FidoFlag23<>0 then begin
+      for SetuNum5 := 1 to 14 do begin
+        inc(PhonPosn);
+        getmem(DialTotalBuffer2[PhonPosn], 249);
+        PWordAt02(DialTotalBuffer[PhonPosn])^ := 0;
+        PhoneImpClearBuffer(POctetAt2(DialTotalBuffer[PhonPosn])^.v);
       end;
-      PhonBuf8Index := PhonNum6Index;
-      PDataView(PhonLong2Ptr)^.Temp := 'ÄGet newest Terminate hereÄ';
-      PDataView(PhonLong2Ptr)^.Temp3 := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
-      PDataView(PhonLong3Ptr)^.Temp := ' ÚÄÄÄÄÄÄÄÄ¿';
-      PDataView(PhonLong4Ptr)^.Temp := ' ³        À¿ Line  1';
-      PDataView(PhonLong5Ptr)^.Temp := ' ³  ÚÄÄ¿   ³ Line  2';
-      PDataView(PhonLong6Ptr)^.Temp := ' ³  ³  À¿  ³ Line  3';
-      PDataView(PhonLong7Ptr)^.Temp := ' ³  ³   ³  ³ Line  4';
-      PDataView(PhonLong8Ptr)^.Temp := ' ³  ³   ³  ³ Line  5';
-      PDataView(PhonLong9Ptr)^.Temp := ' ³  ³   ³  ³ Line  6';
-      PDataView(PhonLong10Ptr)^.Temp := ' ³  ³   ³  ³ Line  7';
-      PDataView(PhonLong11Ptr)^.Temp := ' ³  ³   ³  ³ Line  8';
-      PDataView(PhonLong12Ptr)^.Temp := ' ³  ³  ÚÙ  ³ Line  9';
-      PDataView(PhonLong13Ptr)^.Temp := ' ³  ÀÄÄÙ   ³ Line 10';
-      PDataView(PhonLong14Ptr)^.Temp := ' ³ AN BBS ÚÙ ISDN  1';
-      PDataView(PhonLong15Ptr)^.Temp := ' ÀÄÄÄÄÄÄÄÄÙ';
-      PDataView(PhonLong4Ptr)^.Temp3 := '42643827';
-      PDataView(PhonLong5Ptr)^.Temp3 := '43628230';
-      PDataView(PhonLong6Ptr)^.Temp3 := '43627750';
-      PDataView(PhonLong7Ptr)^.Temp3 := '43625880';
-      PDataView(PhonLong8Ptr)^.Temp3 := '43625230';
-      PDataView(PhonLong9Ptr)^.Temp3 := '43624939';
-      PDataView(PhonLong10Ptr)^.Temp3 := '43625572';
-      PDataView(PhonLong11Ptr)^.Temp3 := '43625905';
-      PDataView(PhonLong12Ptr)^.Temp3 := '43626602';
-      PDataView(PhonLong13Ptr)^.Temp3 := '43623990';
-      PDataView(PhonLong14Ptr)^.Temp3 := '43661070';
-      PDataView(PhonLong4Ptr)^.Total := 19200;
-      for Idx4 := 5 to 13 do
-        PDataView(PhonBuf9Buffer[Idx4])^.Total := 14400;
-      PDataView(PhonLong14Ptr)^.Total := 64000;
-      for Idx4 := 4 to 14 do
-      begin
-        if (SetuNum10Index<>45) then
-          PDataView(PhonBuf9Buffer[Idx4])^.Val6 := 6;
+      PhonPosn4 := PhonPosn;
+      PText30At2(PhonTotal3)^.v := 'ÄGet newest Terminate hereÄ';
+      PText24At33(PhonTotal3)^.v := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
+      PText30At2(PhonTotal4)^.v := ' ÚÄÄÄÄÄÄÄÄ¿';
+      PText30At2(PhonTotal5)^.v := ' ³        À¿    (ZyXEL)';
+      PText30At2(PhonTotal6)^.v := ' ³  ÚÄÄ¿   ³    (Hst/v32bis)';
+      PText30At2(PhonTotal7)^.v := ' ³  ÀÄÄÙ   ³    (ISDN)';
+      PText30At2(PhonTotal8)^.v := ' ³ AN BBS ÚÙ';
+      PText30At2(PhonTotal9)^.v := ' ÀÄÄÄÄÄÄÄÄÙ';
+      PText30At2(PhonTotal11)^.v := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
+      PText24At33(PhonTotal11)^.v := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
+      PText24At33(PhonTotal5)^.v := '43623990';
+      PText24At33(PhonTotal6)^.v := '42643827';
+      PText24At33(PhonTotal7)^.v := '43661070';
+      PLongAt59(PhonTotal5)^.v := 19200;
+      PLongAt59(PhonTotal6)^.v := 14400;
+      PLongAt59(PhonTotal7)^.v := 64000;
+      if InfoNum7<>45 then begin
+        for Num9 := 4 to 6 do begin
+          PText24At33(DialTotalBuffer[Num9])^.v := '45 '+PText255At33(DialTotalBuffer[Num9])^.v;
+          POctetAt77(DialTotalBuffer[Num9])^.v := 6;
+        end;
       end;
-      PDataView(PhonLong4Ptr)^.Temp4 := 'ZyXEL 19200, v32bis, v32 (2200 CPS)';
-      PDataView(PhonLong5Ptr)^.Temp4 := 'Hst, v32bis, v32, 2400, Sub-number 8<ÄÄ¿';
-      PDataView(PhonLong6Ptr)^.Temp4 := 'ÚÄ>Sub-number 7>ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ';
-      PDataView(PhonLong7Ptr)^.Temp4 := 'ÀÄ<Sub-number 6<Ä¿ ³ Sub-number 1-7:';
-      PDataView(PhonLong8Ptr)^.Temp4 := 'ÚÄ>Sub-number 5>ÄÙ ³ v32bis, v32, 2400';
-      PDataView(PhonLong9Ptr)^.Temp4 := 'ÀÄ<Sub-number 4<Ä¿ ³ (1600-1700 CPS)';
-      PDataView(PhonLong10Ptr)^.Temp4 := 'ÚÄ>Sub-number 3>ÄÙ ³';
-      PDataView(PhonLong11Ptr)^.Temp4 := 'ÀÄ<Sub-number 2<Ä¿ ³';
-      PDataView(PhonLong12Ptr)^.Temp4 := 'ÚÄ>Sub-number 1>ÄÙ ³';
-      PDataView(PhonLong13Ptr)^.Temp4 := 'ÀÄ<Star number for registered users';
-      if (SetuNum10Index<>45) then
-      begin
-        PDataView(PhonLong5Ptr)^.Temp5 := 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿';
-        PDataView(PhonLong6Ptr)^.Temp5 := '³ This is how a ring-down number works ³';
-        PDataView(PhonLong7Ptr)^.Temp5 := 'ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´';
-        PDataView(PhonLong8Ptr)^.Temp5 := '³ If star number is busy, it will      ³';
-        PDataView(PhonLong9Ptr)^.Temp5 := '³ connect you to another free line.    ³';
-        PDataView(PhonLong10Ptr)^.Temp5 := '³ It''s handled automatically by the    ³';
-        PDataView(PhonLong11Ptr)^.Temp5 := '³ phonecompany, to insure you to always³';
-        PDataView(PhonLong12Ptr)^.Temp5 := '³ get through if not all lines are busy³';
-        PDataView(PhonLong13Ptr)^.Temp5 := 'ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ';
-      end
-      else
-      begin
-        PDataView(PhonLong5Ptr)^.Temp5 := 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿';
-        PDataView(PhonLong6Ptr)^.Temp5 := '³    S†dan virker et stjerne nummer    ³';
-        PDataView(PhonLong7Ptr)^.Temp5 := 'ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´';
-        PDataView(PhonLong8Ptr)^.Temp5 := '³ Hvis hovednummeret er optaget vil du ³';
-        PDataView(PhonLong9Ptr)^.Temp5 := '³  automatisk blive omstillet til den  ³';
-        PDataView(PhonLong10Ptr)^.Temp5 := '³ f›rste frie linie hos DAN BBS, s† du ³';
-        PDataView(PhonLong11Ptr)^.Temp5 := '³ altid kan v‘re sikker p† at komme ind³';
-        PDataView(PhonLong12Ptr)^.Temp5 := '³   hvis ikke alle linier er optaget   ³';
-        PDataView(PhonLong13Ptr)^.Temp5 := 'ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ';
+      PText40At108(PhonTotal5)^.v := '19 ZyXEL 19200 lines ring-down';
+      PText40At108(PhonTotal6)^.v := 'Hst, v32bis, v32';
+      PText40At108(PhonTotal7)^.v := 'ISDN data lines = 15000 CPS,1mb/min';
+      if InfoNum7<>45 then begin
+        PText40At149(PhonTotal3)^.v := 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿';
+        PText40At149(PhonTotal4)^.v := '³ This is how a ring-down number works ³';
+        PText40At149(PhonTotal5)^.v := 'ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´';
+        PText40At149(PhonTotal6)^.v := '³ If star number is busy, it will      ³';
+        PText40At149(PhonTotal7)^.v := '³ connect you to another free line.    ³';
+        PText40At149(PhonTotal8)^.v := '³ It''s handled automatically by the    ³';
+        PText40At149(PhonTotal9)^.v := '³ phonecompany, to insure you to always³';
+        PText40At149(PhonTotal10)^.v := '³ get through if not all lines are busy³';
+        PText40At149(PhonTotal11)^.v := 'ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ';
+      end else begin
+        PText40At149(PhonTotal3)^.v := 'ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿';
+        PText40At149(PhonTotal4)^.v := '³    S†dan virker et stjerne nummer    ³';
+        PText40At149(PhonTotal5)^.v := 'ÃÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´';
+        PText40At149(PhonTotal6)^.v := '³ Hvis hovednummeret er optaget vil du ³';
+        PText40At149(PhonTotal7)^.v := '³  automatisk blive omstillet til den  ³';
+        PText40At149(PhonTotal8)^.v := '³ f›rste frie linie hos DAN BBS, s† du ³';
+        PText40At149(PhonTotal9)^.v := '³ altid kan v‘re sikker p† at komme ind³';
+        PText40At149(PhonTotal10)^.v := '³   hvis ikke alle linier er optaget   ³';
+        PText40At149(PhonTotal11)^.v := 'ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ';
       end;
-      PDataView(PhonLong14Ptr)^.Temp4 := 'ISDN data/voice lines = 7500 CPS,500kb/min';
-      PDataView(PhonLong16Ptr)^.Temp := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
-      PDataView(PhonLong16Ptr)^.Temp3 := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
-      PDataView(PhonBuf10Ptr)^.Temp := 'Press P for reg./support-sites';
+      PText30At2(PhonTotal12)^.v := 'Press P for reg./support-sites';
     end;
     PhoneIOWriteBlockPhonebook(1);
-    StarFlag21Value := 1;
+    FidoFlag26 := 1;
   end;
 end;
 { Write the buffered data. }
-function PhoneIOWriteBlockPhonebook(Arg: byte): boolean;
-var Temp8: TStr100;
-  Temp9: string absolute Temp8;
+function PhoneIOWriteBlockPhonebook(Arg: byte): byte;
+var
+  Buf220: array[1..101] of byte;
+  Temp20: TStr100 absolute Buf220;
 begin
-  PhoneIOWriteBlockPhonebook := false;
-  if (InfoFlag53Value<>0) then
-  begin
-    if (InfoBuf210Value<>0) then
-    begin
-      assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.2BK');
-      erase(ConfBuf10View);
-      UINum17Index := ioresult;
-      assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.PBK');
-      rename(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.2BK');
+  PhoneIOWriteBlockPhonebook := 0;
+  if SetuFlag70<>0 then begin
+    if SetuFlag89<>0 then begin
+      assign(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.2BK');
+      erase(ImpoArea5);
+      FidoNum3 := ioresult;
+      assign(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.PBK');
+      rename(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.2BK');
     end;
-    assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.PBK');
-    erase(ConfBuf10View);
-    UINum17Index := ioresult;
-    assign(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.FON');
-    rename(ConfBuf10View, ExpandEnv(InfoBuf64Text+PhonBuf15Text)+'.PBK');
-    UINum17Index := ioresult;
+    assign(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.PBK');
+    erase(ImpoArea5);
+    FidoNum3 := ioresult;
+    assign(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
+    rename(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.PBK');
+    FidoNum3 := ioresult;
   end;
-  rewrite(PhonBuf14View, 1);
-  if (ioresult=0) then
-  begin
-    PhonFlag12Value := 0;
-    PhonBuf5View := BlankFieldText;
-    for ConfNum8Word := 0 to PhonNum6Word do
-    begin
-      with PDataView(PhonBuf9Buffer[ConfNum8Index])^.ItemField10 do
-      begin
-        Temp8 := ItemText;
-        fillchar(ItemValue, 31, 0);
-        ItemField := Temp9;
-        Temp8 := ItemText2;
-        fillchar(ItemValue2, 25, 0);
-        ItemField2 := Temp9;
-        Temp8 := ItemText3;
-        fillchar(ItemValue3, 9, 0);
-        ItemField3 := Temp9;
-        Temp8 := ItemText4;
-        fillchar(ItemValue4, 25, 0);
-        ItemField4 := Temp9;
-        Temp8 := ItemText5;
-        fillchar(ItemValue5, 41, 0);
-        ItemField5 := Temp9;
-        Temp8 := ItemText6;
-        fillchar(ItemValue6, 41, 0);
-        ItemField6 := Temp9;
-        Temp8 := ItemText7;
-        fillchar(ItemValue7, 9, 0);
-        ItemField7 := Temp9;
-        Temp8 := ItemText8;
-        fillchar(ItemValue8, 9, 0);
-        ItemField8 := Temp9;
-        Temp8 := ItemText9;
-        fillchar(ItemValue9, 9, 0);
-        ItemField9 := Temp9;
+  rewrite(PhonArea3, 1);
+  if ioresult=0 then begin
+    PhonFlag17 := 0;
+    PhonArea := UtilArea;
+    for SetuNum5 := 0 to PhonPosn do begin
+      with PFields(@POctetAt2(DialTotalBuffer[SetuNum5])^.v)^ do begin
+        Temp20 := Temp;
+        fillchar(Val, 31, 0);
+        Temp2 := Temp20;
+        Temp20 := Temp3;
+        fillchar(Val2, 25, 0);
+        Temp4 := Temp20;
+        Temp20 := Temp5;
+        fillchar(Val3, 9, 0);
+        Temp6 := Temp20;
+        Temp20 := Temp7;
+        fillchar(Val4, 25, 0);
+        Temp8 := Temp20;
+        Temp20 := Temp9;
+        fillchar(Val5, 41, 0);
+        Temp10 := Temp20;
+        Temp20 := Temp11;
+        fillchar(Val6, 41, 0);
+        Temp12 := Temp20;
+        Temp20 := Temp13;
+        fillchar(Val7, 9, 0);
+        Temp14 := Temp20;
+        Temp20 := Temp15;
+        fillchar(Val8, 9, 0);
+        Temp16 := Temp20;
+        Temp20 := Temp17;
+        fillchar(Val9, 9, 0);
+        Temp18 := Temp20;
       end;
     end;
-    if (InfoFlag46Value<>0) then
-    begin
-      PhonFlag12Value := 1;
+    if SetuFlag63<>0 then begin
+      PhonFlag17 := 1;
       randomize;
-      PhonLongCount := word(RunStrUtil((-25536)));
+      PhonTotal2 := RunStrUtil(40000);
       ProcessPhoneIO;
     end;
-    blockwrite(PhonBuf14View, PhonFlag12Value, 101);                    { Write the buffered data. }
-    if (ioresult<>0) then
+    blockwrite(PhonArea3, PhonFlag17, 101);                             { Write the buffered data. }
+    if ioresult<>0 then begin
       TermUIWriteLine('Error saving phonebook', 1);
-    for ConfNum8Word := 0 to PhonNum6Word do
-    begin
-      blockwrite(PhonBuf14View, PDataView(PhonBuf9Buffer[ConfNum8Index])^.Val, 247);
-      if (ioresult<>0) then
+    end;
+    for SetuNum5 := 0 to PhonPosn do begin
+      blockwrite(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum5])^.v, 247);
+      if ioresult<>0 then begin
         TermUIWriteLine('Error saving phonebook', 1);
-      if (Arg=0) then
-        freemem(PhonBuf9Buffer[ConfNum8Index], 249);
+      end;
+      if Arg=0 then begin
+        freemem(DialTotalBuffer2[SetuNum5], 249);
+      end;
     end;
-    if (InfoFlag46Value<>0) then
+    if SetuFlag63<>0 then begin
       ProcessPhoneIO;
-    if (Arg=0) then
-    begin
-      StarFlag21Value := 0;
-      PhonNum6Index := 0;
     end;
-    close(PhonBuf14View);
-    UINum17Index := ioresult;
-    if (MainFlag13Value<>0) then
+    if Arg=0 then begin
+      FidoFlag26 := 0;
+      PhonPosn := 0;
+    end;
+    close(PhonArea3);
+    FidoNum3 := ioresult;
+    if SetuFlag66<>0 then begin
       CpuProbeCallDos2;
-    PhoneIOWriteBlockPhonebook := true;
-  end
-  else
+    end;
+    PhoneIOWriteBlockPhonebook := 1;
+  end else begin
     ShowErrorMessage('Could not save phonebook', 1);
+  end;
 end;
 begin
-  StarFlag21Value := 0;
+  FidoFlag26 := 0;
 end.

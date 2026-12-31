@@ -1,1643 +1,1534 @@
 { Interrupt-driven serial communications. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit ApUart;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure AllocateApUart(var Arg; Arg2: byte; Arg3: integer; Arg4: integer);
-procedure uInitPort(var Arg5; Arg6: byte; Arg7: integer; Arg8: integer; Arg9: byte; Arg10: byte; Arg: byte; Arg2: integer;
-  Arg3: integer;
-  Arg4: integer);
-procedure ApUartSetVector(var Arg4);
-procedure SetApUart(Arg: byte; Arg2: integer; Arg3: byte; Arg4: byte);
-procedure uSetLine(Arg9: pointer; Arg: longint; Arg2: byte; Arg3: byte; Arg4: byte);
-procedure uGetLine(Arg5: pointer; var Arg7; var Arg9; var Arg; var Arg3; Arg4: byte);
-procedure uSetModem(Arg2: pointer; Arg3: byte; Arg4: byte);
-procedure uGetModem(Arg10: pointer; var Arg2; var Arg4);
-procedure SetApUart2(Arg2: pointer; var Arg4);
-procedure uPeekChar(Arg: pointer; var Arg3; Arg4: integer);
-procedure uPutChar(Arg3: pointer; Arg4: byte);
-procedure uStartTransmitter(Arg4: pointer);
-function uCharReady(var Arg4): boolean;
-function uTransReady(var Arg4): boolean;
-procedure uSendBreak(var Arg4);
-procedure uActivatePort(Arg3: pointer; Arg4: byte);
-procedure ApUartSetVector2(Arg3: pointer; Arg4: byte);
-procedure uSavePort(var Arg2; var Arg4);
-procedure uRestorePort(var Arg2; var Arg4);
-procedure SetApUart3(Arg3: pointer; Arg4: integer);
-function uUpdateLineStatus(var Arg4): byte;
-function uUpdateModemStatus(var Arg4): byte;
-procedure SetApUart4(Arg10: pointer; Arg: byte; Arg2: integer; Arg3: integer; Arg4: integer);
-function uHWFlowGet(var Arg4): byte;
-procedure uSWFlowSet(Arg10: pointer; Arg: byte; Arg2: integer; Arg3: integer; Arg4: integer);
-function uSWFlowGet(var Arg4): byte;
+uses TTypes;
+procedure AllocateApUart(var Arg; Arg2: byte; Arg3: longint);
+procedure uInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
+procedure ApUartSetVector(var Arg);
+procedure SetApUart6(Arg: byte; Arg2: word; Arg3: byte; Arg4: byte);
+procedure uSetLine(Arg: longint; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+procedure uGetLine(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
+procedure uSetModem(Arg: pointer; Arg2: byte; Arg3: byte);
+procedure uGetModem(Arg: pointer; var Arg2; var Arg3);
+procedure SetApUart2(Arg: pointer; var Arg2);
+procedure uPeekChar(Arg: pointer; var Arg2; Arg3: word);
+procedure uPutChar(Arg: pointer; Arg2: byte);
+procedure uStartTransmitter(Arg: pointer);
+function uCharReady(var Arg): byte;
+function uTransReady(var Arg): byte;
+procedure uSendBreak(var Arg);
+procedure uActivatePort(Arg: longint; Arg2: byte);
+procedure ApUartSetVector2(Arg: longint; Arg2: byte);
+procedure uSavePort(var Arg; var Arg2);
+procedure uRestorePort(var Arg; var Arg2);
+procedure SetApUart3(Arg: pointer; Arg2: word);
+function uUpdateLineStatus(var Arg): byte;
+function uUpdateModemStatus(var Arg): byte;
+procedure SetApUart4(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function uHWFlowGet(var Arg): byte;
+procedure uSWFlowSet(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function uSWFlowGet(var Arg): byte;
 procedure uSWFlowCtl(Arg: pointer; Arg2: byte; Arg3: byte; Arg4: byte);
-procedure uBufferStatus(var Arg6; var Arg8; var Arg10; var Arg2; var Arg4);
-procedure uBufferFlush(Arg2: pointer; Arg3: byte; Arg4: byte);
-function UartTest1(Arg4: integer): boolean;
-function UartTest2(Arg4: integer): boolean;
-function ClassifyUart(Arg3: integer; Arg4: byte): byte;
-procedure SetFifoBuffering(Arg2: integer; Arg3: byte; Arg4: byte);
-function FifoStatus(Arg4: integer): boolean;
-procedure SaveUartState(Arg2: integer; var Arg4);
-procedure RestoreUartState(Arg2: integer; Arg4: TByteArray12);
-procedure SetApUart5;
+procedure uBufferStatus(var Arg; var Arg2; var Arg3; var Arg4; var Arg5);
+procedure uBufferFlush(Arg: longint; Arg2: byte; Arg3: byte);
+function UartTest1(Arg: word): byte;
+function UartTest2(Arg: word): byte;
+function ClassifyUart(Arg: word; Arg2: byte): byte;
+procedure SetFifoBuffering(Arg: word; Arg2: byte; Arg3: byte);
+function FifoStatus(Arg: word): byte;
+procedure SaveUartState(Arg: word; var Arg2);
+procedure RestoreUartState(Arg: word; Arg2: TByteArray12);
+procedure SetApUart7;
 procedure ActivateApUart;
+procedure UartIntOne;
+procedure UartIntTwo;
+procedure UartIntThree;
+procedure UartIntFour;
 implementation
-uses ApAscii, ApPort, ApMisc, HeapUtil;
+uses Dos, Overlay, TermCnst, TermVars, ApPort, ApMisc, HeapUtil;
 type
-  TReadProc=procedure(Arg11: longint; var Arg12);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Filler: array[1..1] of byte; Val: byte);
-    2: (Filler2: array[1..2] of byte; Val2: byte);
-    3: (Filler3: array[1..3] of byte; Val3: byte);
-    4: (Filler4: array[1..4] of byte; Val4: byte);
-    5: (Filler5: array[1..5] of byte; Val5: byte);
-    6: (Filler6: array[1..6] of byte; Num7: word);
-    7: (Filler7: array[1..6] of byte; Val6: byte);
-    8: (Filler8: array[1..8] of byte; Addr: pointer);
-    9: (Filler9: array[1..78] of byte; Val7: byte);
-    10: (Filler10: array[1..80] of byte; Val8: byte);
-    11: (Filler11: array[1..82] of byte; Val9: byte);
-    12: (Filler12: array[1..90] of byte; Val10: byte) end;
-  TVariantFieldRec=record case word of 0: (ItemIndex: integer);
-    1: (Filler13: array[1..2] of byte; ItemIndex2: integer);
-    2: (Filler14: array[1..4] of byte; ItemIndex3: integer);
-    3: (Filler15: array[1..6] of byte; ItemIndex4: integer);
-    4: (Filler16: array[1..8] of byte; ItemIndex5: integer);
-    5: (Filler17: array[1..10] of byte; ItemIndex6: integer);
-    6: (Filler18: array[1..12] of byte; ItemIndex7: integer);
-    7: (Filler19: array[1..22] of byte; ItemValue: byte);
-    8: (Filler20: array[1..26] of byte; ItemCount: longint);
-    9: (Filler21: array[1..26] of byte; ItemValue2: byte);
-    10: (Filler22: array[1..30] of byte; ItemCount2: longint);
-    11: (Filler23: array[1..34] of byte; ItemCount3: longint);
-    12: (Filler24: array[1..38] of byte; ItemCount4: longint);
-    13: (Filler25: array[1..38] of byte; ItemIndex8: integer);
-    14: (Filler26: array[1..42] of byte; ItemCount5: longint);
-    15: (Filler27: array[1..42] of byte; ItemValue3: byte);
-    16: (Filler28: array[1..46] of byte; ItemCount6: longint);
-    17: (Filler29: array[1..50] of byte; ItemCount7: longint);
-    18: (Filler30: array[1..54] of byte; ItemCount8: longint);
-    19: (Filler31: array[1..54] of byte; ItemIndex9: integer);
-    20: (Filler32: array[1..58] of byte; ItemCount9: longint);
-    21: (Filler33: array[1..62] of byte; ItemCount10: longint);
-    22: (Filler34: array[1..66] of byte; ItemCount11: longint);
-    23: (Filler35: array[1..74] of byte; ItemValue4: byte);
-    24: (Filler36: array[1..74] of byte; ItemField: shortint);
-    25: (Filler37: array[1..75] of byte; ItemValue5: byte);
-    26: (Filler38: array[1..76] of byte; ItemValue6: byte);
-    27: (Filler39: array[1..78] of byte; ItemValue7: byte);
-    28: (Filler40: array[1..79] of byte; ItemValue8: byte);
-    29: (Filler41: array[1..83] of byte; ItemValue9: byte);
-    30: (Filler42: array[1..84] of byte; ItemValue10: byte);
-    31: (Filler43: array[1..85] of byte; ItemValue11: byte);
-    32: (Filler44: array[1..86] of byte; ItemValue12: byte);
-    33: (Filler45: array[1..87] of byte; ItemValue13: byte);
-    34: (Filler46: array[1..88] of byte; ItemValue14: byte);
-    35: (Filler47: array[1..89] of byte; ItemValue15: byte);
-    36: (Filler48: array[1..90] of byte; ItemValue16: byte);
-    37: (Filler49: array[1..91] of byte; ItemValue17: byte);
-    38: (Filler50: array[1..92] of byte; ItemValue18: byte);
-    39: (Filler51: array[1..93] of byte; ItemValue19: byte);
-    40: (Filler52: array[1..94] of byte; ItemValue20: byte);
-    41: (Filler53: array[1..95] of byte; ItemValue21: byte);
-    42: (Filler54: array[1..96] of byte; ItemValue22: byte);
-    43: (Filler55: array[1..97] of byte; ItemValue23: byte);
-    44: (Filler56: array[1..98] of byte; ItemValue24: byte);
-    45: (Filler57: array[1..100] of byte; ItemValue25: byte);
-    46: (Filler58: array[1..102] of byte; ItemValue26: byte);
-    47: (Filler59: array[1..104] of byte; ItemValue27: byte);
-    48: (Filler60: array[1..105] of byte; ItemValue28: byte);
-    49: (Filler61: array[1..106] of byte; ItemValue29: byte);
-    50: (Filler62: array[1..107] of byte; ItemValue30: byte);
-    51: (Filler63: array[1..108] of byte; ItemPtr: pointer);
-    52: (Filler64: array[1..112] of byte; ItemPtr2: pointer);
-    53: (Filler65: array[1..116] of byte; ItemCount12: longint);
-    54: (Filler66: array[1..120] of byte; ItemPtr3: pointer);
-    55: (Filler67: array[1..124] of byte; ItemValue31: byte) end;
-  TVariantFieldRec2=record case word of 0: (ItemIndex10: integer);
-    1: (Filler68: array[1..8] of byte; ItemWord: word);
-    2: (Filler69: array[1..10] of byte; ItemIndex11: integer);
-    3: (Filler70: array[1..10] of byte; ItemWord2: word);
-    4: (Filler71: array[1..42] of byte; ItemCount13: longint);
-    5: (Filler72: array[1..46] of byte; ItemPtr4: pointer);
-    6: (Filler73: array[1..46] of byte; ItemIndex12: integer);
-    7: (Filler74: array[1..46] of byte; ItemCount14: longint);
-    8: (Filler75: array[1..54] of byte; ItemCount15: longint);
-    9: (Filler76: array[1..91] of byte; ItemValue32: byte) end;
-  TVariantFieldRec3=record case word of 0: (ItemIndex13: integer);
-    1: (Filler77: array[1..8] of byte; ItemWord3: word);
-    2: (Filler78: array[1..10] of byte; ItemWord4: word);
-    3: (Filler79: array[1..91] of byte; ItemValue33: byte) end;
-  TVariantFieldRec4=record case word of 0: (ItemIndex14: integer) end;
-  TVariantFieldRec5=record case word of 0: (ItemIndex15: integer);
-    1: (Filler80: array[1..2] of byte; ItemIndex16: integer);
-    2: (Filler81: array[1..2] of byte; ItemWord5: word);
-    3: (Filler82: array[1..74] of byte; ItemField2: shortint);
-    4: (Filler83: array[1..75] of byte; ItemValue34: byte);
-    5: (Filler84: array[1..76] of byte; ItemValue35: byte);
-    6: (Filler85: array[1..77] of byte; ItemValue36: byte);
-    7: (Filler86: array[1..79] of byte; ItemValue37: byte);
-    8: (Filler87: array[1..80] of byte; ItemValue38: byte);
-    9: (Filler88: array[1..81] of byte; ItemValue39: byte);
-    10: (Filler89: array[1..82] of byte; ItemValue40: byte);
-    11: (Filler90: array[1..90] of byte; ItemValue41: byte);
-    12: (Filler91: array[1..92] of byte; ItemValue42: byte) end;
-  TVariantFieldRec6=record case word of 0: (ItemIndex17: integer);
-    1: (Filler92: array[1..75] of byte; ItemValue43: byte);
-    2: (Filler93: array[1..76] of byte; ItemValue44: byte);
-    3: (Filler94: array[1..81] of byte; ItemValue45: byte);
-    4: (Filler95: array[1..132] of byte; ItemPtr5: pointer) end;
-  TVariantFieldRec7=record case word of 0: (ItemIndex18: integer);
-    1: (Filler96: array[1..80] of byte; ItemValue46: byte);
-    2: (Filler97: array[1..82] of byte; ItemValue47: byte) end;
-  TVariantFieldRec8=record case word of 0: (Filler98: array[1..107] of byte; ItemValue48: byte);
-    1: (Filler99: array[1..112] of byte; ItemField3: TReadProc);
-    2: (Filler100: array[1..112] of byte; ItemCount16: longint);
-    3: (Filler101: array[1..116] of byte; ItemCount17: longint) end;
-  TVariantFieldRec9=record case word of 0: (Filler102: array[1..4] of byte; ItemIndex19: integer);
-    1: (Filler103: array[1..18] of byte; ItemIndex20: integer);
-    2: (Filler104: array[1..20] of byte; ItemIndex21: integer);
-    3: (Filler105: array[1..101] of byte; ItemValue49: byte);
-    4: (Filler106: array[1..102] of byte; ItemValue50: byte);
-    5: (Filler107: array[1..103] of byte; ItemValue51: byte);
-    6: (Filler108: array[1..104] of byte; ItemValue52: byte) end;
-  TVariantFieldRec10=record case word of 0: (Filler109: array[1..100] of byte; ItemValue53: byte);
-    1: (Filler110: array[1..102] of byte; ItemValue54: byte);
-    2: (Filler111: array[1..104] of byte; ItemValue55: byte);
-    3: (Filler112: array[1..105] of byte; ItemValue56: byte) end;
-  TVariantFieldRec11=record case word of 0: (Filler113: array[1..4] of byte; ItemIndex22: integer);
-    1: (Filler114: array[1..14] of byte; ItemIndex23: integer);
-    2: (Filler115: array[1..16] of byte; ItemIndex24: integer);
-    3: (Filler116: array[1..84] of byte; ItemValue57: byte);
-    4: (Filler117: array[1..85] of byte; ItemValue58: byte);
-    5: (Filler118: array[1..86] of byte; ItemValue59: byte) end;
-  TVariantFieldRec12=record case word of 0: (Filler119: array[1..2] of byte; ItemIndex25: integer);
-    1: (Filler120: array[1..26] of byte; ItemValue60: byte);
-    2: (Filler121: array[1..42] of byte; ItemValue61: byte);
-    3: (Filler122: array[1..78] of byte; ItemValue62: byte);
-    4: (Filler123: array[1..79] of byte; ItemValue63: byte);
-    5: (Filler124: array[1..81] of byte; ItemValue64: byte) end;
-  TVariantFieldRec13=record case word of 0: (Filler125: array[1..84] of byte; ItemValue65: byte);
-    1: (Filler126: array[1..85] of byte; ItemValue66: byte);
-    2: (Filler127: array[1..86] of byte; ItemValue67: byte) end;
-  TVariantFieldRec14=record case word of 0: (Filler128: array[1..10] of byte; ItemWord6: word);
-    1: (Filler129: array[1..85] of byte; ItemValue68: byte);
-    2: (Filler130: array[1..87] of byte; ItemValue69: byte);
-    3: (Filler131: array[1..88] of byte; ItemValue70: byte) end;
-  TVariantFieldRec15=record case word of 0: (Filler132: array[1..4] of byte; ItemIndex26: integer);
-    1: (Filler133: array[1..6] of byte; ItemIndex27: integer);
-    2: (Filler134: array[1..8] of byte; ItemIndex28: integer);
-    3: (Filler135: array[1..10] of byte; ItemIndex29: integer) end;
-  TVariantFieldRec16=record case word of 0: (Filler136: array[1..6] of byte; ItemIndex30: integer);
-    1: (Filler137: array[1..10] of byte; ItemIndex31: integer);
-    2: (Filler138: array[1..30] of byte; ItemCount18: longint);
-    3: (Filler139: array[1..34] of byte; ItemCount19: longint);
-    4: (Filler140: array[1..46] of byte; ItemCount20: longint);
-    5: (Filler141: array[1..50] of byte; ItemCount21: longint);
-    6: (Filler142: array[1..81] of byte; ItemValue71: byte);
-    7: (Filler143: array[1..84] of byte; ItemValue72: byte);
-    8: (Filler144: array[1..86] of byte; ItemValue73: byte);
-    9: (Filler145: array[1..87] of byte; ItemValue74: byte);
-    10: (Filler146: array[1..103] of byte; ItemValue75: byte);
-    11: (Filler147: array[1..104] of byte; ItemValue76: byte);
-    12: (Filler148: array[1..105] of byte; ItemValue77: byte) end;
-  TVariantFieldRec17=record case word of 0: (Filler149: array[1..1] of byte; ItemValue78: byte);
-    1: (Filler150: array[1..2] of byte; ItemValue79: byte);
-    2: (Filler151: array[1..3] of byte; ItemValue80: byte);
-    3: (Filler152: array[1..4] of byte; ItemValue81: byte);
-    4: (Filler153: array[1..5] of byte; ItemValue82: byte);
-    5: (Filler154: array[1..6] of byte; ItemValue83: byte);
-    6: (Filler155: array[1..8] of byte; ItemPtr6: pointer) end;
-  TVariantFieldRec18=record case word of 0: (Idx: integer);
-    1: (Val11: byte);
-    2: (Buf2: array[1..2] of byte);
-    3: (Filler156: array[1..1] of byte; Val12: byte) end;
-  TVariantFieldRec19=record case word of 0: (ItemIndex32: integer);
-    1: (Filler157: array[1..2] of byte; ItemIndex33: integer);
-    2: (Filler158: array[1..4] of byte; ItemIndex34: integer);
-    3: (Filler159: array[1..8] of byte; ItemIndex35: integer);
-    4: (Filler160: array[1..26] of byte; ItemValue84: byte);
-    5: (Filler161: array[1..42] of byte; ItemValue85: byte);
-    6: (Filler162: array[1..58] of byte; ItemValue86: byte);
-    7: (Filler163: array[1..75] of byte; ItemValue87: byte);
-    8: (Filler164: array[1..79] of byte; ItemValue88: byte);
-    9: (Filler165: array[1..81] of byte; ItemValue89: byte);
-    10: (Filler166: array[1..94] of byte; ItemValue90: byte);
-    11: (Filler167: array[1..124] of byte; ItemField4: TByteArray12);
-    12: (Filler168: array[1..132] of byte; ItemPtr7: pointer) end;
-  TVariantFieldRec20=record case word of 0: (ItemIndex36: integer);
-    1: (Filler169: array[1..22] of byte; ItemCount22: longint);
-    2: (Filler170: array[1..80] of byte; ItemValue91: byte);
-    3: (Filler171: array[1..82] of byte; ItemValue92: byte);
-    4: (Filler172: array[1..83] of byte; ItemValue93: byte);
-    5: (Filler173: array[1..96] of byte; ItemValue94: byte);
-    6: (Filler174: array[1..97] of byte; ItemValue95: byte);
-    7: (Filler175: array[1..98] of byte; ItemValue96: byte) end;
-  TVariantFieldRec21=record case word of 0: (ItemIndex37: integer);
-    1: (Filler176: array[1..22] of byte; ItemCount23: longint);
-    2: (Filler177: array[1..96] of byte; ItemValue97: byte);
-    3: (Filler178: array[1..97] of byte; ItemValue98: byte);
-    4: (Filler179: array[1..98] of byte; ItemValue99: byte) end;
-  TVariantFieldRec22=record case word of 0: (ItemIndex38: integer);
-    1: (Filler180: array[1..81] of byte; ItemValue100: byte) end;
-  TVariantFieldRec23=record case word of 0: (ItemIndex39: integer);
-    1: (Filler181: array[1..81] of byte; ItemValue101: byte) end;
-  TVariantFieldRec24=record case word of 0: (ItemIndex40: integer);
-    1: (Filler182: array[1..6] of byte; ItemIndex41: integer);
-    2: (Filler183: array[1..6] of byte; ItemWord7: word);
-    3: (Filler184: array[1..12] of byte; ItemIndex42: integer);
-    4: (Filler185: array[1..12] of byte; ItemWord8: word);
-    5: (Filler186: array[1..16] of byte; ItemWord9: word);
-    6: (Filler187: array[1..20] of byte; ItemWord10: word);
-    7: (Filler188: array[1..26] of byte; ItemCount24: longint);
-    8: (Filler189: array[1..34] of byte; ItemPtr8: pointer);
-    9: (Filler190: array[1..34] of byte; ItemIndex43: integer);
-    10: (Filler191: array[1..34] of byte; ItemCount25: longint);
-    11: (Filler192: array[1..38] of byte; ItemCount26: longint);
-    12: (Filler193: array[1..81] of byte; ItemValue102: byte);
-    13: (Filler194: array[1..82] of byte; ItemValue103: byte);
-    14: (Filler195: array[1..84] of byte; ItemValue104: byte);
-    15: (Filler196: array[1..86] of byte; ItemValue105: byte);
-    16: (Filler197: array[1..87] of byte; ItemValue106: byte);
-    17: (Filler198: array[1..104] of byte; ItemValue107: byte);
-    18: (Filler199: array[1..105] of byte; ItemValue108: byte) end;
-  TVariantFieldRec25=record case word of 0: (Filler200: array[1..4] of byte; ItemWord11: word);
-    1: (Filler201: array[1..6] of byte; ItemWord12: word);
-    2: (Filler202: array[1..26] of byte; ItemWord13: word);
-    3: (Filler203: array[1..26] of byte; ItemCount27: longint);
-    4: (Filler204: array[1..34] of byte; ItemWord14: word);
-    5: (Filler205: array[1..34] of byte; ItemCount28: longint);
-    6: (Filler206: array[1..38] of byte; ItemWord15: word) end;
-  POctet=^byte;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec2;
-  PVariant3=^TVariantFieldRec5;
-  PVariant4=^TVariantFieldRec6;
-  PVariant5=^TVariantFieldRec8;
-  PVariant6=^TVariantFieldRec9;
-  PVariant7=^TVariantFieldRec11;
-  PVariant8=^TVariantFieldRec12;
-  PVariant9=^TVariantFieldRec14;
-  PVariant10=^TVariantFieldRec16;
-  PVariant11=^TVariantFieldRec19;
-  PVariant12=^TVariantFieldRec20;
-  PVariant13=^TVariantFieldRec21;
-  PVariant14=^TVariantFieldRec22;
-  PVariant15=^TVariantFieldRec23;
-  PVariant16=^TVariantFieldRec24;
-  PVariant17=^TVariantFieldRec25;
+TBlock0=TByteArray12; PField=^TBlock0;
+  TDataFields=record case byte of 0: (p: array[0..89] of byte; v: byte) end; PField2=^TDataFields;
+  TFields=record case byte of 0: (Buf190: array[0..41] of byte; Total8: longint); 1: (Buf191: array[0..25] of byte;
+Val: byte); 2: (Buf192: array[0..41] of byte; Val2: byte); 3: (Num6: word); 4: (Buf193: array[0..74] of byte; Val3: byte);
+5: (Buf194: array[0..73] of byte; Val4: byte); 6: (Buf195: array[0..124] of byte; Val5: byte); 7: (Buf196: array[0..78]
+  of byte;
+ Val6: byte); 8: (Buf197: array[0..77] of byte; Val7: byte); 9: (Buf198: array[0..83] of byte; Val8: byte); 10: (
+  Buf199: array[0..84] of byte; Val9: byte); 11: (Buf200: array[0..85] of byte; Val10: byte); 12: (Buf201: array[0..86] of
+byte; Val11: byte); 13: (Buf202: array[0..87] of byte; Val12: byte); 14: (Buf203: array[0..103] of byte; Val13: byte);
+  15: (
+  Buf204: array[0..101] of byte; Val14: byte); 16: (Buf205: array[0..104] of byte; Val15: byte); 17: (Buf206:
+  array[0..99] of
+byte; Val16: byte); 18: (Buf207: array[0..92] of byte; Val17: byte); 19: (Buf208: array[0..3] of byte; Num7: word); 20: (
+  Buf209: array[0..7] of byte; Num8: word); 21: (Buf210: array[0..5] of byte; Num9: word); 22: (Buf211: array[0..29] of
+  byte;
+Total9: longint); 23: (Buf212: array[0..25] of byte; Total10: longint); 24: (Buf213: array[0..33] of byte; Total11:
+  longint);
+25: (Buf214: array[0..37] of byte; Total12: longint); 26: (Buf215: array[0..37] of byte; Num10: word); 27: (Buf216:
+  array[0..9]
+of byte; Num11: word); 28: (Buf217: array[0..45] of byte; Total13: longint); 29: (Buf218: array[0..49] of byte;
+Total14: longint); 30: (Buf219: array[0..53] of byte; Total15: longint); 31: (Buf220: array[0..53] of byte; Num12: word);
+  32: (
+  Buf221: array[0..93] of byte; Val18: byte); 33: (Buf222: array[0..57] of byte; Total16: longint); 34: (Buf223:
+  array[0..61] of
+byte; Total17: longint); 35: (Buf224: array[0..65] of byte; Total18: longint); 36: (Buf225: array[0..1] of byte; Num13:
+  word);
+37: (Buf226: array[0..88] of byte; Val19: byte); 38: (Buf227: array[0..89] of byte; Val20: byte); 39: (Buf228:
+  array[0..90] of
+byte; Val21: byte); 40: (Buf229: array[0..91] of byte; Val22: byte); 41: (Buf230: array[0..11] of byte; Num14: word); 42:
+  (
+  Buf231: array[0..108] of byte; Addr: pointer); 43: (Buf232: array[0..112] of byte; Addr2: pointer); 44: (
+  Buf233: array[0..116] of byte; Total19: longint); 45: (Buf234: array[0..120] of byte; Addr3: pointer); 46: (
+  Buf235: array[0..106] of byte; Val23: byte); 47: (Buf236: array[0..107] of byte; Val24: byte); 48: (Buf237:
+  array[0..105] of
+byte; Val25: byte); 49: (Buf238: array[0..94] of byte; Val26: byte); 50: (Buf239: array[0..21] of byte; Val27: byte); 51:
+  (
+  Buf240: array[0..95] of byte; Val28: byte); 52: (Buf241: array[0..96] of byte; Val29: byte); 53: (Buf242: array[0..97]
+  of
+byte; Val30: byte); 54: (Buf243: array[0..82] of byte; Val31: byte); 55: (Buf244: array[0..75] of byte; Val32: byte); 56:
+  (
+  Buf245: array[0..73] of byte; Temp: shortint) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf190: array[0..77] of byte; Val7: byte); 1: (Buf191: array[0..78] of byte;
+Val6: byte); 2: (Buf192: array[0..25] of byte; Val: byte); 3: (Buf246: array[0..41] of byte; Val2: byte); 4: (
+  Buf193: array[0..1] of byte; Num13: word); 5: (Buf194: array[0..80] of byte; Val33: byte) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf190: array[0..1] of byte; Num13: word); 1: (Num6: word); 2: (Buf192: array[0..124]
+  of
+byte; Temp2: TByteArray12); 3: (Buf246: array[0..74] of byte; Val3: byte); 4: (Buf193: array[0..132] of byte; Addr4:
+  pointer); 5: (
+  Buf194: array[0..80] of byte; Val33: byte); 6: (Buf195: array[0..25] of byte; Val: byte); 7: (Buf196: array[0..3] of
+  byte;
+Num7: word); 8: (Buf197: array[0..41] of byte; Val2: byte); 9: (Buf198: array[0..7] of byte; Num8: word); 10: (
+  Buf199: array[0..93] of byte; Val18: byte); 11: (Buf200: array[0..57] of byte; Val34: byte); 12: (Buf201: array[0..78]
+  of
+byte; Val6: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Num6: word); 1: (Buf191: array[0..82] of byte; Val31: byte); 2: (Buf192: array[0..21]
+  of
+byte; Total20: longint); 3: (Buf246: array[0..95] of byte; Val28: byte); 4: (Buf193: array[0..96] of byte; Val29: byte);
+  5: (
+  Buf194: array[0..97] of byte; Val30: byte); 6: (Buf195: array[0..81] of byte; Val35: byte); 7: (Buf196: array[0..79] of
+  byte;
+Val36: byte) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Buf190: array[0..21] of byte; Total20: longint); 1: (Buf191: array[0..95] of byte;
+Val28: byte); 2: (Buf192: array[0..96] of byte; Val29: byte); 3: (Buf246: array[0..97] of byte; Val30: byte); 4: (Num6:
+  word)
+end; PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf190: array[0..80] of byte; Val33: byte); 1: (Num6: word) end;
+  PFields6=^TFields6;
+  TFields7=record case byte of 0: (Num6: word); 1: (Buf191: array[0..80] of byte; Val33: byte) end;
+  PFields7=^TFields7;
+  TFields8=record case byte of 0: (Buf190: array[0..5] of byte; Num9: word); 1: (Buf191: array[0..33] of byte;
+Total11: longint); 2: (Buf192: array[0..33] of byte; Num15: word); 3: (Buf246: array[0..37] of byte; Total12: longint);
+  4: (
+  Buf193: array[0..25] of byte; Total10: longint); 5: (Buf194: array[0..81] of byte; Val35: byte); 6: (Buf195:
+  array[0..11] of byte;
+Num14: word); 7: (Buf196: array[0..103] of byte; Val13: byte); 8: (Buf197: array[0..104] of byte; Val15: byte); 9: (
+  Buf198: array[0..19] of byte; Num16: word); 10: (Buf199: array[0..80] of byte; Val33: byte); 11: (Num6: word); 12: (
+  Buf201: array[0..83] of byte; Val8: byte); 13: (Buf202: array[0..85] of byte; Val10: byte); 14: (Buf203: array[0..15] of
+byte; Num17: word) end; PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf190: array[0..5] of byte; Num9: word); 1: (Buf191: array[0..3] of byte; Num7: word);
+2: (Buf192: array[0..33] of byte; Num15: word); 3: (Buf246: array[0..37] of byte; Num10: word); 4: (Buf193: array[0..33]
+  of byte;
+Total11: longint); 5: (Buf194: array[0..25] of byte; Num18: word); 6: (Buf195: array[0..25] of byte; Total10: longint)
+  end;
+  PFields9=^TFields9;
+  TFields10=record case byte of 0: (Buf190: array[0..90] of byte; Val21: byte); 1: (Buf191: array[0..9] of byte; Num11:
+  word);
+ 2: (Buf192: array[0..7] of byte; Num8: word); 3: (Buf246: array[0..45] of byte; Total13: longint); 4: (Buf193:
+  array[0..45] of
+byte; Num19: word); 5: (Buf194: array[0..53] of byte; Total15: longint); 6: (Buf195: array[0..41] of byte; Total8:
+  longint); 7: (
+Num6: word) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf190: array[0..90] of byte; Val21: byte); 1: (Buf191: array[0..7] of byte; Num8:
+  word);
+ 2: (Buf192: array[0..9] of byte; Num11: word); 3: (Num6: word) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Num6: word) end; PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf190: array[0..76] of byte; Val37: byte); 1: (Num6: word); 2: (Buf192: array[0..81]
+  of
+byte; Val35: byte); 3: (Buf246: array[0..79] of byte; Val36: byte); 4: (Buf193: array[0..75] of byte; Val32: byte); 5: (
+  Buf194: array[0..73] of byte; Temp: shortint); 6: (Buf195: array[0..1] of byte; Num13: word); 7: (Buf196: array[0..74]
+  of byte;
+Val3: byte); 8: (Buf197: array[0..78] of byte; Val6: byte); 9: (Buf198: array[0..80] of byte; Val33: byte); 10: (
+  Buf199: array[0..89] of byte; Val20: byte); 11: (Buf200: array[0..91] of byte; Val22: byte) end;
+  PFields13=^TFields13;
+  TFields14=record case byte of 0: (Buf190: array[0..80] of byte; Val33: byte); 1: (Num6: word); 2: (Buf192: array[0..75]
+  of
+byte; Val32: byte); 3: (Buf246: array[0..74] of byte; Val3: byte); 4: (Buf193: array[0..132] of byte; Addr4: pointer) end;
+  PFields14=^TFields14;
+  TFields15=record case byte of 0: (Num6: word); 1: (Buf191: array[0..81] of byte; Val35: byte); 2: (Buf192: array[0..79]
+  of
+byte; Val36: byte) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Buf190: array[0..112] of byte; Addr2: pointer); 1: (Buf191: array[0..112] of byte;
+Temp3: TCallBack); 2: (Buf192: array[0..116] of byte; Total19: longint); 3: (Buf246: array[0..106] of byte; Val23: byte)
+  end;
+  PFields16=^TFields16;
+  TFields17=record case byte of 0: (Buf190: array[0..3] of byte; Num7: word); 1: (Buf191: array[0..100] of byte;
+Val38: byte); 2: (Buf192: array[0..101] of byte; Val14: byte); 3: (Buf246: array[0..102] of byte; Val39: byte); 4: (
+  Buf193: array[0..103] of byte; Val13: byte); 5: (Buf194: array[0..17] of byte; Num20: word); 6: (Buf195: array[0..19]
+  of byte;
+Num16: word) end; PFields17=^TFields17;
+  TFields18=record case byte of 0: (Buf190: array[0..103] of byte; Val13: byte); 1: (Buf191: array[0..101] of byte;
+Val14: byte); 2: (Buf192: array[0..104] of byte; Val15: byte); 3: (Buf246: array[0..99] of byte; Val16: byte) end;
+  PFields18=^TFields18;
+  TFields19=record case byte of 0: (Buf190: array[0..3] of byte; Num7: word); 1: (Buf191: array[0..83] of byte; Val8:
+  byte);
+ 2: (Buf192: array[0..13] of byte; Num21: word); 3: (Buf246: array[0..15] of byte; Num17: word); 4: (Buf193: array[0..84]
+  of byte;
+Val9: byte); 5: (Buf194: array[0..85] of byte; Val10: byte) end; PFields19=^TFields19;
+  TFields20=record case byte of 0: (Buf190: array[0..83] of byte; Val8: byte); 1: (Buf191: array[0..85] of byte;
+Val10: byte); 2: (Buf192: array[0..84] of byte; Val9: byte) end; PFields20=^TFields20;
+  TFields21=record case byte of 0: (Buf190: array[0..84] of byte; Val9: byte); 1: (Buf191: array[0..9] of byte; Num11:
+  word);
+ 2: (Buf192: array[0..86] of byte; Val11: byte); 3: (Buf246: array[0..87] of byte; Val12: byte) end;
+  PFields21=^TFields21;
+  TFields22=record case byte of 0: (Buf190: array[0..3] of byte; Num7: word); 1: (Buf191: array[0..5] of byte; Num9:
+  word);
+2: (Buf192: array[0..7] of byte; Num8: word); 3: (Buf246: array[0..9] of byte; Num11: word) end; PFields22=^TFields22;
+  TFields23=record case byte of 0: (Buf190: array[0..33] of byte; Total11: longint); 1: (Buf191: array[0..29] of byte;
+Total9: longint); 2: (Buf192: array[0..5] of byte; Num9: word); 3: (Buf246: array[0..104] of byte; Val15: byte); 4: (
+  Buf193: array[0..103] of byte; Val13: byte); 5: (Buf194: array[0..102] of byte; Val39: byte); 6: (Buf195: array[0..80]
+  of byte;
+Val33: byte); 7: (Buf196: array[0..83] of byte; Val8: byte); 8: (Buf197: array[0..85] of byte; Val10: byte); 9: (
+  Buf198: array[0..86] of byte; Val11: byte); 10: (Buf199: array[0..49] of byte; Total14: longint); 11: (Buf200:
+  array[0..45] of
+byte; Total13: longint); 12: (Buf201: array[0..9] of byte; Num11: word) end; PFields23=^TFields23;
+  TFields24=record case byte of 0: (Buf190: array[0..0] of byte; Val40: byte); 1: (Buf191: array[0..1] of byte; Val41:
+  byte);
+2: (Buf192: array[0..2] of byte; Val42: byte); 3: (Buf246: array[0..3] of byte; Val43: byte); 4: (Buf193: array[0..4] of
+  byte;
+Val44: byte); 5: (Buf194: array[0..5] of byte; Val45: byte); 6: (Buf195: array[0..7] of byte; Addr5: pointer) end;
+  PFields24=^TFields24;
+  TDataFields2=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..1] of byte; v: byte) end;
+  TDataFields3=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..2] of byte; v: byte) end;
+  TDataFields4=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..3] of byte; v: byte) end;
+  TDataFields5=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..4] of byte; v: byte) end;
+  TDataFields6=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..5] of byte; v: byte) end;
+  TDataFields7=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..6] of byte; v: byte) end;
+  TDataFields8=record case byte of 0: (z: array[1..12] of byte); 1: (p: array[1..8] of byte; v: pointer) end;
 var
-  PortIrqsBuffer: array[0..65519] of byte absolute PortIrqs;
-  PortControlsBuffer: array[0..65519] of byte absolute PortControls;
-  InfoNum2Buffer: array[0..65519] of byte absolute InfoNum2;
-  UartNumBuffer: array[0..65519] of byte absolute UartNum;
-  UartNum2Buffer: array[0..65519] of byte absolute UartNum2;
-  PortVectorsBuffer: array[0..65519] of byte absolute PortVectors;
-  UartFlagBuffer: array[0..65519] of byte absolute UartFlag;
-  UartOffsetsBuffer: array[0..65519] of byte absolute UartOffsets;
-  UartCascadeBuffer: array[0..65519] of byte absolute UartCascade;
-  UartBuf4Buffer: array[0..65519] of byte absolute UartBuf4;
-  PortAddressesBuffer: array[0..32759] of integer absolute PortAddresses;
-  UartControlsBuffer: array[0..32759] of integer absolute UartControls;
-  UartNumBuffer2: array[0..32759] of integer absolute UartNum;
-  PortNumBuffer: array[0..16379] of longint absolute PortNum;
-  UartLong3Buffer: array[0..16379] of pointer absolute UartLong3;
-  UartFlag2Value: byte absolute UartFlag2;
-  UartFlag3Value: byte absolute UartFlag3;
-  UartNum3Value: byte absolute UartNum3;
-  UartNum4Value: byte absolute UartNum4;
-  ParityOptionsValue: byte absolute ParityOptions;
-  DigiFlagValue: byte absolute DigiFlag;
-  DigiFlag2Value: byte absolute DigiFlag2;
-  UartDefaultsValue: byte absolute UartDefaults;
-  UtilLongIndex: integer absolute UtilLong;
-  UartNum5Index: integer absolute UartNum5;
-  DigiNum3Index: integer absolute DigiNum3;
+  PortAddressesBuffer: array[0..1] of word absolute PortAddresses;
+  PortIrqsBuffer: array[0..1] of byte absolute PortIrqs;
+  PortControlsBuffer: array[0..1] of byte absolute PortControls;
+  UartControlsBuffer: array[0..1] of word absolute UartControls;
+  InfoNum2Buffer: array[0..1] of byte absolute InfoNum2;
+  UartFlagBuffer: array[0..1] of byte absolute UartFlag;
+  UartFlagBuffer2: array[0..1] of word absolute UartFlag;
+  UartBuf2Buffer: array[0..1] of byte absolute UartBuf2;
+  PortVectorsBuffer: array[0..1] of byte absolute PortVectors;
+  UartFlag2Buffer: array[0..1] of byte absolute UartFlag2;
+  UartOffsetsBuffer: array[0..1] of byte absolute UartOffsets;
+  UartCascadeBuffer: array[0..1] of byte absolute UartCascade;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  UartLong3Count: longint absolute UartLong3;
-  Addr2: pointer absolute ExitProc;
-  UartLong4Ptr: pointer absolute UartLong4;
-  UartLong5Ptr: pointer absolute UartLong5;
-  UartLong6Ptr: pointer absolute UartLong6;
-  UartBuf3Ptr: pointer absolute UartBuf3;
-  IrqPLongPtr: pointer absolute IrqPLong;
-  DigiNum2Ptr: pointer absolute DigiNum2;
-  IrqPLong2Ptr: pointer absolute IrqPLong2;
-  UtilLong10Ptr: pointer absolute UtilLong10;
-  DigiLongPtr: pointer absolute DigiLong;
-  UtilLong11Ptr: pointer absolute UtilLong11;
-  UtilLong12Ptr: pointer absolute UtilLong12;
-  RegFLongPtr: pointer absolute RegFLong;
-  UartLong7Ptr: pointer absolute UartLong7;
-  UILongPtr: pointer absolute UILong;
-  UartLong8Ptr: pointer absolute UartLong8;
-  UILong2Ptr: pointer absolute UILong2;
-  DigiLong2Ptr: pointer absolute DigiLong2;
-  KeysLong2Ptr: pointer absolute KeysLong2;
-  MainLongPtr: pointer absolute MainLong;
-  MainLong2Ptr: pointer absolute MainLong2;
-  MainLong3Ptr: pointer absolute MainLong3;
-  MainLong4Ptr: pointer absolute MainLong4;
-  DigiLong3Ptr: pointer absolute DigiLong3;
-  DigiLong4Ptr: pointer absolute DigiLong4;
-  DigiLong5Ptr: pointer absolute DigiLong5;
-  ComLong2Ptr: pointer absolute ComLong2;
-  DigiLong6Ptr: pointer absolute DigiLong6;
-  ComLong3Ptr: pointer absolute ComLong3;
-  DigiLong7Ptr: pointer absolute DigiLong7;
-  DigiLong8Ptr: pointer absolute DigiLong8;
-  DigiLong9Ptr: pointer absolute DigiLong9;
-  DigiLong10Ptr: pointer absolute DigiLong10;
-  DigiLong11Ptr: pointer absolute DigiLong11;
-  DigiLong12Ptr: pointer absolute DigiLong12;
-  DigiNum3Word: word absolute DigiNum3;
-{$F+}
-{$F-}procedure ProcessApUart(Arg4: longint; Arg13: byte); external; {$F+}
-{$F-}procedure RunApUart(Arg13: longint); external; {$F+}
-{$F-}procedure UartIntOne; external; {$F+}
-{$F-}procedure UartIntTwo; external; {$F+}
-{$F-}procedure UartIntThree; external; {$F+}
-{$F-}procedure UartIntFour; external; {$F+}
+  Slot5: pointer absolute ExitProc;
+  UartTotalBuffer: array[0..1] of pointer absolute UartTotal;
+  UartBuf6Ptr: pointer absolute UartBuf6;
+  UartBuf7Buffer: array[0..1] of byte absolute UartBuf7;
+  FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
+  DigiBufPtr: pointer absolute DigiBuf;
+{$L UARTISR}
 { Flag is set. }
-function FlagIsSet(a, b: word): boolean; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+{$F-}
+procedure RunApUart; forward;
+procedure ProcessApUart; forward;
+{$F+}
 { Install the service routine. }
-procedure AllocateApUart(var Arg; Arg2: byte; Arg3: integer; Arg4: integer);
-label Branch;
-var Val13: byte;
-  Val14: byte;
-  Val15: byte;
-  Val16: byte;
-  Val17: byte;
-  Val18: byte;
-  Temp: shortint absolute Arg2;
+procedure AllocateApUart(var Arg; Arg2: byte; Arg3: longint);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Val52: byte;
+  Val53: byte absolute Val52;
+  Val54: byte;
+  Val55: byte absolute Val54;
+  Buf247: byte;
+  Val56: byte absolute Buf247; label Branch;
 begin
-  DigiNum3Index := 0;
+  PortResult := 0;
   longint(Arg) := 0;
-  if ((not GetApMisc(Arg3, 10, (-15))) or (not GetApMisc(Arg4, 10, (-15)))) then
-    DigiNum3Index := 8901
-  else
-  begin
-    if (not TryGetMem(Arg, 136)) then
-      DigiNum3Index := 8
-    else
-    begin
-      with PVariant(pointer(Arg))^ do
-      begin
-        ItemCount5 := 0;
-        if ((not TryGetMem(ItemValue2, Arg3)) or (not TryGetMem(ItemValue3, Arg4))) then
-          DigiNum3Index := 8
-        else
-        begin
-          if ((Arg2=2) or (Arg2=3)) then
-          begin
-            if ((UartDefaultsValue=0) or ((UartDefaultsValue=2) and IsPS2)) then
-            begin
-              PortAddressesBuffer[Temp] := UartControlsBuffer[Temp];
-              PortIrqsBuffer[Temp] := InfoNum2Buffer[Temp];
-              PortControlsBuffer[Temp] := UartNumBuffer[Temp];
-            end
-            else
-            begin
-              if ((UartDefaultsValue=1) or ((UartDefaultsValue=2) and (not IsPS2))) then
-              begin
-                PortAddressesBuffer[Temp] := UartNumBuffer2[Temp];
-                PortIrqsBuffer[Temp] := UartNum2Buffer[Temp];
-                PortControlsBuffer[Temp] := PortVectorsBuffer[Temp];
+  if ((CheckRange(TWordView2(Arg3).v, 10, 65521))=0) or ((CheckRange(TWordView(Arg3).v, 10, 65521))=0) then begin
+    PortResult := 8901;
+  end else begin
+    if TryGetMem(Arg, 137)=0 then begin
+      PortResult := 8;
+    end else begin
+      with PFields(pointer(Arg))^ do begin
+        Total8 := 0;
+        if ((TryGetMem(Val, TWordView2(Arg3).v))=0) or ((TryGetMem(Val2, TWordView(Arg3).v))=0) then begin
+          PortResult := 8;
+        end else begin
+          if (Arg2=2) or (Arg2=3) then begin
+            if (UartFlag7=0) or ((UartFlag7=2) and (IsPS2<>0)) then begin
+              PortAddressesBuffer[shortint(Arg2)] := UartControlsBuffer[shortint(Arg2)];
+              PortIrqsBuffer[shortint(Arg2)] := InfoNum2Buffer[shortint(Arg2)];
+              PortControlsBuffer[shortint(Arg2)] := UartFlagBuffer[shortint(Arg2)];
+            end else begin
+              if (UartFlag7=1) or ((UartFlag7=2) and (IsPS2=0)) then begin
+                PortAddressesBuffer[shortint(Arg2)] := UartFlagBuffer2[shortint(Arg2)];
+                PortIrqsBuffer[shortint(Arg2)] := UartBuf2Buffer[shortint(Arg2)];
+                PortControlsBuffer[shortint(Arg2)] := PortVectorsBuffer[shortint(Arg2)];
               end;
             end;
           end;
-          ItemIndex := PortAddressesBuffer[Temp];
-          ItemValue5 := PortControlsBuffer[Temp];
-          ItemValue4 := Arg2;
-          if ((not UartTest1(ItemIndex)) or (not UartTest2(ItemIndex))) then
-            DigiNum3Index := 8906
-          else
-          begin
-            SaveUartState(ItemIndex, ItemValue31);
-            Val13 := 0;
-            Val15 := 1;
-            while ((Val13=0) and (Val15<=36)) do
-            begin
-              if (PortNumBuffer[Val15]=0) then
-              begin
-                Val14 := 0;
-                Val16 := 1;
-                while ((Val14=0) and (Val16<=4)) do
-                begin
-                  if (UartBuf4Buffer[Val16]=0) then
-                  begin
-                    Val14 := 1;
-                    UartBuf4Buffer[Val16] := 1;
-                    ItemValue8 := Val16;
-                  end
-                  else
-                    inc(Val16);
+          Num6 := PortAddressesBuffer[shortint(Arg2)];
+          Val3 := PortControlsBuffer[shortint(Arg2)];
+          Val4 := Arg2;
+          if (UartTest1(Num6)=0) or (UartTest2(Num6)=0) then begin
+            PortResult := 8906;
+          end else begin
+            SaveUartState(Num6, Val5);
+            Val47 := 0;
+            Val51 := 1;
+            while (Val47=0) and (Val51<=36) do begin
+              if FaxDFlag4Buffer[Val51]=0 then begin
+                Val49 := 0;
+                Val53 := 1;
+                while (Val49=0) and (Val53<=4) do begin
+                  if UartBuf7Buffer[Val53]=0 then begin
+                    Val49 := 1;
+                    UartBuf7Buffer[Val53] := 1;
+                    Val6 := Val53;
+                  end else begin
+                    inc(Val53);
+                  end;
                 end;
-                if (Val14=0) then
-                begin
-                  DigiNum3Index := 2900;
+                if Val49=0 then begin
+                  PortResult := 2900;
                   goto Branch;
                 end;
-                ItemValue7 := Val15;
-                PortNumBuffer[Val15] := longint(Arg);
-                Val13 := 1;
-              end
-              else
-                inc(Val15);
+                Val7 := Val51;
+                FaxDFlag4Buffer[Val51] := longint(Arg);
+                Val47 := 1;
+              end else begin
+                inc(Val51);
+              end;
             end;
-            if (Val13=0) then
-              DigiNum3Index := 2900
-            else
-            begin
-              ItemValue10 := 0;
-              ItemValue11 := 0;
-              ItemValue12 := 0;
-              ItemValue13 := DigiFlagValue;
-              ItemValue14 := DigiFlag2Value;
-              ItemValue27 := 0;
-              ItemValue26 := 0;
-              ItemValue28 := 0;
-              ItemValue25 := 0;
-              ItemValue19 := 1;
-              ItemIndex3 := Arg3;
-              ItemIndex5 := Arg4;
-              ItemIndex4 := 0;
-              ItemCount2 := ItemCount;
-              ItemCount3 := ItemCount;
-              ItemCount4 := ItemCount;
-              inc(ItemIndex8, ItemIndex3);
-              ItemIndex6 := 0;
-              ItemCount6 := ItemCount5;
-              ItemCount7 := ItemCount5;
-              ItemCount8 := ItemCount5;
-              inc(ItemIndex9, ItemIndex5);
-              ItemValue20 := 0;
-              ItemCount9 := 0;
-              ItemCount10 := 0;
-              ItemCount11 := 0;
-              ItemIndex2 := UtilLongIndex;
-              ItemValue15 := 0;
-              ItemValue16 := 1;
-              ItemValue17 := 1;
-              ItemValue18 := 0;
-              ItemIndex7 := 0;
-              ItemPtr := @ApUartSetVector;
-              ItemPtr2 := @RunApPort;
-              ItemCount12 := 0;
-              ItemPtr3 := @GetApPort7;
-              ItemValue30 := 0;
-              ItemValue29 := 0;
-              if (ClassifyUart(ItemIndex, 0)=1) then
-                ItemValue21 := 1
-              else
-                ItemValue21 := 0;
-              uGetLine(pointer(Arg), ItemValue, ItemValue22, ItemValue23, ItemValue24, 1);
-              ItemValue9 := 0;
-              uGetModem(pointer(Arg), Val17, Val18);
-              ItemValue6 := PortIrqsBuffer[ItemField];
-              ApUartSetVector2(pointer(Arg), 0);
-              uActivatePort(pointer(Arg), 1);
+            if Val47=0 then begin
+              PortResult := 2900;
+            end else begin
+              Val8 := 0;
+              Val9 := 0;
+              Val10 := 0;
+              Val11 := DigiFlag;
+              Val12 := DigiFlag2;
+              Val13 := 0;
+              Val14 := 0;
+              Val15 := 0;
+              Val16 := 0;
+              Val17 := 1;
+              Num7 := TWordView2(Arg3).v;
+              Num8 := TWordView(Arg3).v;
+              Num9 := 0;
+              Total9 := Total10;
+              Total11 := Total10;
+              Total12 := Total10;
+              inc(Num10, Num7);
+              Num11 := 0;
+              Total13 := Total8;
+              Total14 := Total8;
+              Total15 := Total8;
+              inc(Num12, Num8);
+              Val18 := 0;
+              Total16 := 0;
+              Total17 := 0;
+              Total18 := 0;
+              Num13 := EngNum3;
+              Val19 := 0;
+              Val20 := 1;
+              Val21 := 1;
+              Val22 := 0;
+              Num14 := 0;
+              Addr := @ApUartSetVector;
+              Addr2 := @RunApPort2;
+              Total19 := 0;
+              Addr3 := @NoAbortProc;
+              Val23 := 0;
+              Val24 := 0;
+              Val25 := 0;
+              if ClassifyUart(Num6, 0)=1 then begin
+                Val26 := 1;
+              end else begin
+                Val26 := 0;
+              end;
+              uGetLine(pointer(Arg), Val27, Val28, Val29, Val30, 1);
+              Val31 := 0;
+              uGetModem(pointer(Arg), Val55, Val56);
+              Val32 := PortIrqsBuffer[Temp];
+              ApUartSetVector2(longint(Arg), 0);
+              uActivatePort(longint(Arg), 1);
               exit;
             end;
           end;
         end;
-Branch:
-        ReleaseMem(ItemValue2, Arg3);
-        ReleaseMem(ItemValue3, Arg4);
+        Branch: ;
+        ReleaseMem(Val, TWordView2(Arg3).v);
+        ReleaseMem(Val2, TWordView(Arg3).v);
       end;
-      ReleaseMem(Arg, 136);
+      ReleaseMem(Arg, 137);
     end;
   end;
 end;
 { Init port. }
-procedure uInitPort(var Arg5; Arg6: byte; Arg7: integer; Arg8: integer; Arg9: byte; Arg10: byte; Arg: byte; Arg2: integer;
-  Arg3: integer;
-  Arg4: integer);
-var Temp2: boolean;
-  Val13: byte absolute Temp2;
-  Temp3: TDataView absolute Arg8;
+procedure uInitPort(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
 begin
-  AllocateApUart(Arg5, Arg6, Arg2, Arg3);
-  if (DigiNum3Index=0) then
-  begin
-    with PVariant8(pointer(Arg5))^ do
-    begin
-      uSetLine(pointer(Arg5), Temp3.Total, Arg9, Arg10, Arg);
-      if (DigiNum3Index<>0) then
-      begin
-        ApUartSetVector2(pointer(Arg5), 1);
-        PortNumBuffer[ItemValue62] := 0;
-        UartBuf4Buffer[ItemValue63] := 0;
-        ReleaseMem(Arg5, 136);
-        ReleaseMem(ItemValue60, Arg2);
-        ReleaseMem(ItemValue61, Arg3);
-        exit;
+  AllocateApUart(Arg, Arg2, Arg7);
+  if PortResult=0 then begin
+    with PFields2(pointer(Arg))^ do begin
+      uSetLine(longint(Arg), Arg3, Arg4, Arg5, Arg6);
+      if PortResult<>0 then begin
+        ApUartSetVector2(longint(Arg), 1);
+        FaxDFlag4Buffer[Val7] := 0;
+        UartBuf7Buffer[Val6] := 0;
+        ReleaseMem(Arg, 137);
+        ReleaseMem(Val, TWordView2(Arg7).v);
+        ReleaseMem(Val2, TWordView(Arg7).v);
+      end else begin
+        Val47 := FlagIsSet(Num13, 4096);
+        if Val47<>0 then begin
+          Num13 := Arg8 or 4096;
+        end else begin
+          Num13 := Arg8;
+        end;
+        Val47 := FlagIsSet(Num13, 64);
+        if Val47<>0 then begin
+          Val33 := Val33 or 3;
+        end;
+        uSetModem(pointer(Arg), Val47, Val47);
       end;
-      Temp2 := FlagIsSet(ItemIndex25, 4096);
-      if (Val13<>0) then
-        ItemIndex25 := (Arg4 or 4096)
-      else
-        ItemIndex25 := Arg4;
-      Temp2 := FlagIsSet(ItemIndex25, 64);
-      if (Val13<>0) then
-        ItemValue64 := (ItemValue64 or 3);
     end;
-    uSetModem(pointer(Arg5), Val13, Val13);
   end;
 end;
 { Ap uart set vector. }
-procedure ApUartSetVector(var Arg4);
-label Branch2, Branch3, Branch4, Branch5;
-var Val13: byte;
-  Idx2: integer;
+procedure ApUartSetVector(var Arg);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val52: array[1..3] of byte;
+  Num22: word absolute Val52; label Branch2, Branch3, Branch4, Branch5;
 begin
-  DigiNum3Index := 0;
-  if (longint(Arg4)=0) then exit;
-  Idx2 := PDataView(pointer(Arg4))^.Val7;
-  with PVariant11(pointer(Arg4))^ do
-  begin
-    ApUartSetVector2(pointer(Arg4), 0);
-    if FlagIsSet(ItemIndex33, 16) then
-      RestoreUartState(ItemIndex32, ItemField4)
-    else
-    begin
-      setintvec(ItemValue87, ItemPtr7);
-      ItemValue89 := (ItemValue89 and 247);
-      Port[(ItemIndex32 + 4)] := ItemValue89;
-    end;
-    if FlagIsSet(ItemIndex33, 32) then
-      Port[(ItemIndex32 + 4)] := 0;
-    goto Branch2;
-Branch2:
-    Val13 := Port[(ItemIndex32 + 5)];
-    goto Branch3;
-Branch3:
-    Val13 := Port[(ItemIndex32 + 6)];
-    goto Branch4;
-Branch4:
-    Val13 := Port[ItemIndex32];
-    goto Branch5;
-Branch5:
-    Val13 := Port[(ItemIndex32 + 2)];
-    ReleaseMem(ItemValue84, ItemIndex34);
-    ReleaseMem(ItemValue85, ItemIndex35);
-    if (ItemValue90<>0) then
-      ReleaseMem(ItemValue86, ItemIndex34);
-    UartBuf4Buffer[ItemValue88] := 0;
+  PortResult := 0;
+  if longint(Arg)=0 then begin
+    exit;
   end;
-  ReleaseMem(Arg4, 136);
-  longint(Arg4) := 0;
-  PortNumBuffer[Idx2] := 0;
+  Num22 := POctetAt78(longint(Arg))^.v;
+  with PFields3(pointer(Arg))^ do begin
+    ApUartSetVector2(longint(Arg), 0);
+    if FlagIsSet(Num13, 16)<>0 then begin
+      RestoreUartState(Num6, Temp2);
+    end else begin
+      setintvec(Val3, Addr4);
+      Val33 := Val33 and 247;
+      port[Num6 + 4] := Val33;
+    end;
+    if FlagIsSet(Num13, 32)<>0 then begin
+      port[Num6 + 4] := 0;
+    end;
+    goto Branch2;
+    Branch2: ;
+    Val47 := port[Num6 + 5];
+    goto Branch3;
+    Branch3: ;
+    Val47 := port[Num6 + 6];
+    goto Branch4;
+    Branch4: ;
+    Val47 := port[Num6];
+    goto Branch5;
+    Branch5: ;
+    Val47 := port[Num6 + 2];
+    ReleaseMem(Val, Num7);
+    ReleaseMem(Val2, Num8);
+    if Val18<>0 then begin
+      ReleaseMem(Val34, Num7);
+    end;
+    UartBuf7Buffer[Val6] := 0;
+  end;
+  ReleaseMem(Arg, 137);
+  longint(Arg) := 0;
+  FaxDFlag4Buffer[Num22] := 0;
 end;
 { Set the UART registers. }
-procedure SetApUart(Arg: byte; Arg2: integer; Arg3: byte; Arg4: byte);
-var Temp4: shortint absolute Arg;
+procedure SetApUart6(Arg: byte; Arg2: word; Arg3: byte; Arg4: byte);
 begin
-  DigiNum3Index := 0;
-  if (Arg2<>0) then
-    PortAddressesBuffer[Temp4] := Arg2;
-  if (Arg3<>0) then
-    PortIrqsBuffer[Temp4] := Arg3;
-  if (Arg4<>0) then
-    PortControlsBuffer[Temp4] := Arg4;
+  PortResult := 0;
+  if Arg2<>0 then begin
+    PortAddressesBuffer[shortint(Arg)] := Arg2;
+  end;
+  if Arg3<>0 then begin
+    PortIrqsBuffer[shortint(Arg)] := Arg3;
+    if Arg4=0 then begin
+      if Arg3<8 then begin
+        PortControlsBuffer[shortint(Arg)] := Arg3 + 8;
+      end else begin
+        PortControlsBuffer[shortint(Arg)] := Arg3 + 104;
+      end;
+    end;
+  end;
+  if Arg4<>0 then begin
+    PortControlsBuffer[shortint(Arg)] := Arg4;
+    if Arg3=0 then begin
+      if Arg4<=15 then begin
+        PortIrqsBuffer[shortint(Arg)] := Arg4 - 8;
+      end else begin
+        PortIrqsBuffer[shortint(Arg)] := Arg4 - 104;
+      end;
+    end;
+  end;
+  if (Arg=2) or (Arg=3) then begin
+    UartFlag7 := 3;
+  end;
 end;
 { Set line. }
-procedure uSetLine(Arg9: pointer; Arg: longint; Arg2: byte; Arg3: byte; Arg4: byte);
-label Branch6, Branch7, Branch8, Branch9, Branch10, Branch11;
-var Temp5: TVariantFieldRec18;
-  Val15: byte;
-  Temp: shortint absolute Arg2;
-  Temp6: shortint absolute Arg3;
-  Temp7: shortint absolute Arg4;
+procedure uSetLine(Arg: longint; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Num23: word absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50; label Branch6, Branch7, Branch8, Branch9, Branch10, Branch11;
 begin
-  DigiNum3Index := 0;
-  with PVariant12(Arg9)^ do
-  begin
-    if (Arg<>0) then
-    begin
-      if ((Arg<1) or (Arg>115200)) then
-      begin
-        SetApUart3(Arg9, 18903);
+  PortResult := 0;
+  with PFields4(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if (Arg2<110) or (Arg2>115200) then begin
+        SetApUart3(pointer(Arg), 18903);
         exit;
       end;
-      Temp5.Idx := (115200 div Arg);
+      Num23 := 115200 div Arg2;
       asm
-    pushf
-    cli
-end;
-      Port[(ItemIndex36 + 3)] := 128;
+        pushf
+        cli
+      end;
+      port[Num6 + 3] := 128;
       goto Branch6;
-Branch6:
-      Port[(ItemIndex36 + 0)] := Temp5.Val11;
+      Branch6: ;
+      port[Num6 + 0] := Val49;
       goto Branch7;
-Branch7:
-      Port[(ItemIndex36 + 1)] := Temp5.Val12;
+      Branch7: ;
+      port[Num6 + 1] := Val47;
       goto Branch8;
-Branch8:
-      Port[(ItemIndex36 + 3)] := ItemValue93;
+      Branch8: ;
+      port[Num6 + 3] := Val31;
       asm
-    popf
-end;
-      ItemCount22 := Arg;
+        popf
+      end;
+      Total20 := Arg2;
     end;
-    ItemValue93 := 0;
-    ItemValue93 := ((UartFlagBuffer[Temp] or UartOffsetsBuffer[Temp6]) or UartCascadeBuffer[Temp7]);
-    Port[(ItemIndex36 + 3)] := ItemValue93;
-    ItemValue94 := Arg2;
-    ItemValue95 := Arg3;
-    ItemValue96 := Arg4;
-    if (Arg<>0) then
-    begin
-      ItemValue92 := Port[(ItemIndex36 + 5)];
+    Val31 := 0;
+    Val31 := ((UartFlag2Buffer[shortint(Arg3)]) or (UartOffsetsBuffer[shortint(Arg4)])) or
+      (UartCascadeBuffer[shortint(Arg5)]);
+    port[Num6 + 3] := Val31;
+    Val28 := Arg3;
+    Val29 := Arg4;
+    Val30 := Arg5;
+    if Arg2<>0 then begin
+      Val35 := port[Num6 + 5];
       goto Branch9;
-Branch9:
-      ItemValue91 := Port[(ItemIndex36 + 6)];
+      Branch9: ;
+      Val36 := port[Num6 + 6];
       goto Branch10;
-Branch10:
-      Val15 := Port[ItemIndex36];
+      Branch10: ;
+      Val51 := port[Num6];
       goto Branch11;
-Branch11:
-      Val15 := Port[(ItemIndex36 + 2)];
+      Branch11: ;
+      Val51 := port[Num6 + 2];
     end;
   end;
 end;
 { Get line. }
-procedure uGetLine(Arg5: pointer; var Arg7; var Arg9; var Arg; var Arg3; Arg4: byte);
-label Branch12, Branch13, Branch14;
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Val15: byte;
-  Val16: byte;
-  Val17: byte;
-  Temp8: boolean;
-  Val18: byte absolute Temp8;
-  Idx4: integer;
-  Idx5: integer;
-  Idx6: integer;
-  Num9: word absolute Idx6;
+procedure uGetLine(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
+var
+  Val48: array[1..2] of byte;
+  Num23: word absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Val52: byte;
+  Val53: byte absolute Val52;
+  Val54: byte;
+  Val55: byte absolute Val54;
+  Buf247: byte;
+  Val56: byte absolute Buf247;
+  Buf248: array[1..2] of byte;
+  Num24: word absolute Buf248;
+  Buf249: array[1..2] of byte;
+  Num25: word absolute Buf249;
+  Buf250: array[1..2] of byte;
+  Num26: word absolute Buf250; label Branch12, Branch13, Branch14;
 begin
-  DigiNum3Index := 0;
-  with PVariant13(Arg5)^ do
-  begin
-    if (Arg4=0) then
-    begin
-      longint(Arg7) := ItemCount23;
-      byte(Arg9) := ItemValue97;
-      byte(Arg) := ItemValue98;
-      byte(Arg3) := ItemValue99;
-    end
-    else
-    begin
+  PortResult := 0;
+  with PFields5(Arg)^ do begin
+    if Arg6=0 then begin
+      longint(Arg2) := Total20;
+      byte(Arg3) := Val28;
+      byte(Arg4) := Val29;
+      byte(Arg5) := Val30;
+    end else begin
       asm
-    pushf
-    cli
-end;
-      Idx6 := 1;
-      repeat
-        Val17 := Port[(ItemIndex37 + 5)];
-        Temp8 := ((Val17 and 64)=64);
-        if (Val18=0) then
-        begin
-          Idx6 := (Idx6 + 2);
-          Idx6 := (Idx6 - 1);
-          Temp8 := (Num9>30000);
-        end;
-      until (Val18<>0);
-      Val15 := Port[(ItemIndex37 + 3)];
-      goto Branch12;
-Branch12:
-      Port[(ItemIndex37 + 3)] := 128;
-      Idx4 := Port[(ItemIndex37 + 0)];
-      goto Branch13;
-Branch13:
-      Idx5 := Port[(ItemIndex37 + 1)];
-      goto Branch14;
-Branch14:
-      Port[(ItemIndex37 + 3)] := Val15;
-      asm
-    popf
-end;
-      Idx3 := ((Idx5 shl 8) + Idx4);
-      if (Idx3<>0) then
-        longint(Arg7) := (115200 div longint(Num8))
-      else
-        longint(Arg7) := 115200;
-      byte(Arg) := ((Val15 and 3) + 5);
-      if ((Val15 and 4)=4) then
-        byte(Arg3) := 2
-      else
-        byte(Arg3) := 1;
-      Val16 := ((Val15 shr 3) and 7);
-      case Val16 of
-        0, 2, 4, 6:
-          byte(Arg9) := 0;
-        1:
-          byte(Arg9) := 1;
-        3:
-          byte(Arg9) := 2;
-        5:
-          byte(Arg9) := 3;
-        7:
-          byte(Arg9) := 4;
+        pushf
+        cli
       end;
-      ItemCount23 := longint(Arg7);
-      ItemValue97 := byte(Arg9);
-      ItemValue98 := byte(Arg);
-      ItemValue99 := byte(Arg3);
+      Num26 := 1;
+      repeat
+        Val55 := port[Num6 + 5];
+        Val56 := byte((Val55 and 64)=64);
+        if Val56=0 then begin
+          Num26 := Num26 + 2;
+          Num26 := Num26 - 1;
+          Val56 := byte(Num26>30000);
+        end;
+      until Val56<>0;
+      Val51 := port[Num6 + 3];
+      goto Branch12;
+      Branch12: ;
+      port[Num6 + 3] := 128;
+      Num24 := port[Num6 + 0];
+      goto Branch13;
+      Branch13: ;
+      Num25 := port[Num6 + 1];
+      goto Branch14;
+      Branch14: ;
+      port[Num6 + 3] := Val51;
+      asm
+        popf
+      end;
+      Num23 := (Num25 shl 8) + Num24;
+      if Num23<>0 then begin
+        longint(Arg2) := 115200 div longint(Num23);
+      end else begin
+        longint(Arg2) := 115200;
+      end;
+      byte(Arg4) := (Val51 and 3) + 5;
+      if (Val51 and 4)=4 then begin
+        byte(Arg5) := 2;
+      end else begin
+        byte(Arg5) := 1;
+      end;
+      Val53 := (Val51 shr 3) and 7;
+      case Val53 of
+        0, 2, 4, 6: begin
+          byte(Arg3) := 0;
+        end;
+        1: begin
+          byte(Arg3) := 1;
+        end;
+        3: begin
+          byte(Arg3) := 2;
+        end;
+        5: begin
+          byte(Arg3) := 3;
+        end;
+        7: begin
+          byte(Arg3) := 4;
+        end;
+      end;
+      Total20 := longint(Arg2);
+      Val28 := byte(Arg3);
+      Val29 := byte(Arg4);
+      Val30 := byte(Arg5);
     end;
   end;
 end;
 { Set modem. }
-procedure uSetModem(Arg2: pointer; Arg3: byte; Arg4: byte);
+procedure uSetModem(Arg: pointer; Arg2: byte; Arg3: byte);
 begin
-  DigiNum3Index := 0;
-  with PVariant14(Arg2)^ do
-  begin
-    ItemValue100 := 8;
-    if (Arg3<>0) then
-      ItemValue100 := (ItemValue100 or 1);
-    if (Arg4<>0) then
-      ItemValue100 := (ItemValue100 or 2);
-    Port[(ItemIndex38 + 4)] := ItemValue100;
+  PortResult := 0;
+  with PFields6(Arg)^ do begin
+    Val33 := 8;
+    if Arg2<>0 then begin
+      Val33 := Val33 or 1;
+    end;
+    if Arg3<>0 then begin
+      Val33 := Val33 or 2;
+    end;
+    port[Num6 + 4] := Val33;
   end;
 end;
 { Get modem. }
-procedure uGetModem(Arg10: pointer; var Arg2; var Arg4);
-var Val13: byte;
+procedure uGetModem(Arg: pointer; var Arg2; var Arg3);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
 begin
-  DigiNum3Index := 0;
-  with PVariant15(Arg10)^ do
-  begin
-    Val13 := Port[(ItemIndex39 + 4)];
-    if ((Val13 and 1)=1) then
-      byte(Arg2) := 1
-    else
+  PortResult := 0;
+  with PFields7(Arg)^ do begin
+    Val47 := port[Num6 + 4];
+    if (Val47 and 1)=1 then begin
+      byte(Arg2) := 1;
+    end else begin
       byte(Arg2) := 0;
-    if ((Val13 and 2)=2) then
-      byte(Arg4) := 1
-    else
-      byte(Arg4) := 0;
-    ItemValue101 := Val13;
+    end;
+    if (Val47 and 2)=2 then begin
+      byte(Arg3) := 1;
+    end else begin
+      byte(Arg3) := 0;
+    end;
+    Val33 := Val47;
   end;
 end;
 { Set the UART registers. }
-procedure SetApUart2(Arg2: pointer; var Arg4);
-var Val13: byte;
-  ParamView: longint absolute Arg2;
+procedure SetApUart2(Arg: pointer; var Arg2);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
 begin
-  DigiNum3Index := 0;
-  with PVariant16(Arg2)^ do
-  begin
-    if (ItemWord7<=0) then
-    begin
-      byte(Arg4) := 255;
-      SetApUart3(Arg2, 12922);
-      DigiNum3Index := 2922;
-    end
-    else
-    begin
-      byte(Arg4) := POctet(ItemPtr8)^;
-      inc(ItemIndex43);
-      if (ItemCount25=ItemCount26) then
-        ItemCount25 := ItemCount24;
-      dec(ItemIndex41);
-      Val13 := ItemValue103;
-      if ((Val13 and 2)=2) then
-        DigiNum3Index := 2901
-      else
-      begin
-        if ((Val13 and 4)=4) then
-          DigiNum3Index := 2902
-        else
-        begin
-          if ((Val13 and 8)=8) then
-            DigiNum3Index := 2903
-          else
-            DigiNum3Index := 0;
+  PortResult := 0;
+  Val47 := 0;
+  with PFields8(Arg)^ do begin
+    if Num9<=0 then begin
+      byte(Arg2) := 255;
+      SetApUart3(Arg, 12922);
+      PortResult := 2922;
+    end else begin
+      byte(Arg2) := POctetAt03(Total11)^;
+      inc(Num15);
+      if Total11=Total12 then begin
+        Total11 := Total10;
+      end;
+      dec(Num9);
+      Val47 := Val35;
+      if (Val47 and 2)=2 then begin
+        PortResult := 2901;
+      end else begin
+        if (Val47 and 4)=4 then begin
+          PortResult := 2902;
+        end else begin
+          if (Val47 and 8)=8 then begin
+            PortResult := 2903;
+          end else begin
+            PortResult := 0;
+          end;
         end;
       end;
-      if (DigiNum3Index<>0) then
-        ItemValue103 := (ItemValue103 and 241);
-      if ((DigiNum3Index=0) and (ItemWord8>0)) then
-      begin
-        DigiNum3Index := 2921;
-        ItemIndex42 := 0;
+      if PortResult<>0 then begin
+        Val35 := Val35 and 241;
       end;
-      if (DigiNum3Index<>0) then
-        SetApUart3(Arg2, (DigiNum3Index + 10000));
-      if ((ItemValue107<>0) and ((ItemValue108<>0) and (ItemWord7<ItemWord10))) then
-      begin
-        ItemValue102 := (ItemValue102 xor ItemValue107);
-        Port[(ItemIndex40 + 4)] := ItemValue102;
-        ItemValue108 := 0;
+      if (PortResult=0) and (Num14>0) then begin
+        PortResult := 2921;
+        Num14 := 0;
       end;
-      if ((ItemValue104<>0) and ((ItemValue105<>0) and (ItemWord7<ItemWord9))) then
-      begin
-        ItemValue105 := 0;
-        ProcessApUart(ParamView, ItemValue106);
+      if PortResult<>0 then begin
+        SetApUart3(Arg, PortResult + 10000);
+      end;
+      if (Val13<>0) and (Val15<>0) and (Num9<Num16) then begin
+        Val33 := Val33 xor Val13;
+        port[Num6 + 4] := Val33;
+        Val15 := 0;
+      end;
+      if (Val8<>0) and (Val10<>0) and (Num9<Num17) then begin
+        Val10 := 0;
+        asm
+          push word ptr Arg+2
+          push word ptr Arg
+          mov al,byte ptr es:[di+$57]
+          push ax
+          call ProcessApUart
+        end;
       end;
     end;
   end;
 end;
 { Peek char. }
-procedure uPeekChar(Arg: pointer; var Arg3; Arg4: integer);
-var Total2: longint;
-  Idx2: integer absolute Total2;
-  Addr3: pointer absolute Total2;
-  Total3: longint;
-  Idx4: integer absolute Total3;
-  Num10: word absolute Arg4;
+procedure uPeekChar(Arg: pointer; var Arg2; Arg3: word);
+var
+  Val52: array[1..4] of byte;
+  Total21: longint absolute Val52;
+  Num22: word absolute Val52;
+  Buf248: array[1..4] of byte;
+  Total22: longint absolute Buf248;
+  Num24: word absolute Buf248;
 begin
-  DigiNum3Index := 0;
-  with PVariant17(Arg)^ do
-  begin
-    if (ItemWord12<Num10) then
-    begin
-      byte(Arg3) := 255;
+  PortResult := 0;
+  with PFields9(Arg)^ do begin
+    if Num9<Arg3 then begin
+      byte(Arg2) := 255;
       SetApUart3(Arg, 12922);
-      DigiNum3Index := 2922;
-      exit;
-    end;
-    if (Num10>ItemWord11) then
-    begin
-      SetApUart3(Arg, 18904);
-      exit;
-      exit;
-    end;
-    dec(Arg4);
-    Total3 := ItemWord14;
-    inc(Total3, Num10);
-    if ((Total3<65521) and (ItemWord15>Total3)) then
-    begin
-      Total3 := Num10;
-      Total2 := ItemCount28;
-    end
-    else
-    begin
-      dec(Total3, (ItemWord11 + ItemWord13));
-      Total2 := ItemCount27;
+      PortResult := 2922;
+    end else begin
+      if Arg3>Num7 then begin
+        SetApUart3(Arg, 18904);
+        exit;
+      end else begin
+        dec(Arg3);
+        Total22 := Num15;
+        inc(Total22, Arg3);
+        if (Total22<65521) and (Num10>Total22) then begin
+          Total22 := Arg3;
+          Total21 := Total11;
+        end else begin
+          dec(Total22, Num7 + Num18);
+          Total21 := Total10;
+        end;
+        inc(Num22, Num24);
+        byte(Arg2) := POctetAt03(Total21)^;
+      end;
     end;
   end;
-  inc(Idx2, Idx4);
-  byte(Arg3) := POctet(Addr3)^;
 end;
 { Put char. }
-procedure uPutChar(Arg3: pointer; Arg4: byte);
+procedure uPutChar(Arg: pointer; Arg2: byte);
 begin
-  DigiNum3Index := 0;
-  with PVariant2(Arg3)^ do
-  begin
-    if (ItemValue32<>0) then
-    begin
-      if (ItemWord2<ItemWord) then
-      begin
+  PortResult := 0;
+  with PFields10(Arg)^ do begin
+    if Val21<>0 then begin
+      if Num11<Num8 then begin
         asm
-    pushf
-    cli
-end;
-        POctet(ItemPtr4)^ := Arg4;
-        inc(ItemIndex11);
-        inc(ItemIndex12);
-        if (ItemCount14=ItemCount15) then
-          ItemCount14 := ItemCount13;
-        uStartTransmitter(Arg3);
+          pushf
+          cli
+        end;
+        POctetAt03(Total13)^ := Arg2;
+        inc(Num11);
+        inc(Num19);
+        if Total13=Total15 then begin
+          Total13 := Total8;
+        end;
+        uStartTransmitter(Arg);
         asm
-    popf
-end;
-      end
-      else
-      begin
-        SetApUart3(Arg3, 12921);
+          popf
+        end;
+      end else begin
+        SetApUart3(Arg, 12921);
         exit;
       end;
-      exit;
-    end;
-    if ((Port[(ItemIndex10 + 5)] and 32)=32) then
-    begin
-      Port[ItemIndex10] := Arg4;
-      exit;
+    end else begin
+      if ((port[Num6 + 5]) and 32)=32 then begin
+        port[Num6] := Arg2;
+      end else begin
+        SetApUart3(Arg, 12921);
+        exit;
+      end;
     end;
   end;
-  SetApUart3(Arg3, 12921);
-  exit;
 end;
 { Start transmitter. }
-procedure uStartTransmitter(Arg4: pointer);
-var Total4: longint absolute Arg4;
-  padL: array[1..4] of byte;
+procedure uStartTransmitter(Arg: pointer);
+var
+  Arg9: array[1..4] of byte;
 begin
-  if (PDataView(Arg4)^.Val10<>0) then
-    RunApUart(Total4);
+  if (PField2(longint(Arg))^.v)<>0 then begin
+    asm
+      push word ptr Arg+2
+      push word ptr Arg
+      call RunApUart
+    end;
+  end;
 end;
 { Char ready. }
-function uCharReady(var Arg4): boolean;
-var padL: array[1..4] of byte;
+function uCharReady(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  uCharReady := (TDataView(Arg4).Num7>0);
+  uCharReady := byte((TWordAt62(Arg).v)>0);
 end;
 { Trans ready. }
-function uTransReady(var Arg4): boolean;
+function uTransReady(var Arg): byte;
 begin
-  with TVariantFieldRec3(Arg4) do
-  begin
-    if (ItemValue33<>0) then
-      uTransReady := (ItemWord3>ItemWord4)
-    else
-      uTransReady := ((Port[(ItemIndex13 + 5)] and 32)=32);
+  with TFields11(Arg) do begin
+    if Val21<>0 then begin
+      uTransReady := byte(Num8>Num11);
+    end else begin
+      uTransReady := byte(((port[Num6 + 5]) and 32)=32);
+    end;
   end;
 end;
 { Send break. }
-procedure uSendBreak(var Arg4);
-label Branch15;
-var Val13: byte;
-  Val14: byte;
+procedure uSendBreak(var Arg);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val48: byte;
+  Val49: byte absolute Val48;
 begin
-  with TVariantFieldRec4(Arg4) do
-  begin
-    DigiNum3Index := 0;
-    Val13 := Port[(ItemIndex14 + 3)];
+  with TFields12(Arg) do begin
+    PortResult := 0;
+    Val47 := port[Num6 + 3];
     asm
-    pushf
-    cli
-end;
+      pushf
+      cli
+    end;
     repeat
-      Val14 := Port[(ItemIndex14 + 5)];
-    until ((Val14 and 32)=32);
-    Port[ItemIndex14] := 0;
+      Val49 := port[Num6 + 5];
+    until (Val49 and 32)=32;
+    port[Num6] := 0;
     repeat
-      Val14 := Port[(ItemIndex14 + 5)];
-    until ((Val14 and 32)=32);
-    Port[(ItemIndex14 + 3)] := (Val13 or 64);
-    goto Branch15;
-Branch15:
+      Val49 := port[Num6 + 5];
+    until (Val49 and 32)=32;
+    port[Num6 + 3] := Val47 or 64;
+    inline($EB/$00);
     repeat
-      Val14 := Port[(ItemIndex14 + 5)];
-    until ((Val14 and 64)=64);
-    Port[(ItemIndex14 + 3)] := Val13;
+      Val49 := port[Num6 + 5];
+    until (Val49 and 64)=64;
+    port[Num6 + 3] := Val47;
   end;
   asm
     popf
-end;
+  end;
 end;
 { Activate port. }
-procedure uActivatePort(Arg3: pointer; Arg4: byte);
-label Branch16, Branch17, Branch18, Branch19, Branch20;
-var Val13: byte;
-  Val14: byte;
-  Val15: byte;
-  Idx7: integer;
-  Idx4: integer;
+procedure uActivatePort(Arg: longint; Arg2: byte);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Buf247: array[1..3] of byte;
+  Num27: word absolute Buf247;
+  Buf248: array[1..2] of byte;
+  Num24: word absolute Buf248; label Branch15, Branch16, Branch17, Branch18, Branch19;
 begin
-  with PVariant3(Arg3)^ do
-  begin
+  with PFields13(pointer(Arg))^ do begin
     asm
-    pushf
-    cli
-end;
-    ItemValue36 := 13;
-    Port[(ItemIndex15 + 1)] := 0;
+      pushf
+      cli
+    end;
+    Val37 := 13;
+    port[Num6 + 1] := 0;
+    goto Branch15;
+    Branch15: ;
+    port[Num6 + 1] := Val37;
+    Val35 := port[Num6 + 5];
     goto Branch16;
-Branch16:
-    Port[(ItemIndex15 + 1)] := ItemValue36;
-    ItemValue40 := Port[(ItemIndex15 + 5)];
+    Branch16: ;
+    Val36 := port[Num6 + 6];
     goto Branch17;
-Branch17:
-    ItemValue38 := Port[(ItemIndex15 + 6)];
+    Branch17: ;
+    Num24 := port[Num6];
     goto Branch18;
-Branch18:
-    Idx4 := Port[ItemIndex15];
-    goto Branch19;
-Branch19:
-    Idx4 := Port[(ItemIndex15 + 2)];
-    ItemValue35 := PortIrqsBuffer[ItemField2];
-    case ItemValue35 of
-      0..7:
-      begin
-        Val15 := (1 shl ItemValue35);
-        Idx7 := 33;
-        ItemWord5 := (word(ItemIndex16) and 61439);
+    Branch18: ;
+    Num24 := port[Num6 + 2];
+    Val32 := PortIrqsBuffer[Temp];
+    case Val32 of
+      0..7: begin
+        Val51 := 1 shl Val32;
+        Num27 := 33;
+        Num13 := Num13 and 61439;
       end;
-      8..15:
-      begin
-        Val15 := (1 shl (ItemValue35 - 8));
-        Idx7 := 161;
-        ItemIndex16 := (ItemIndex16 or 4096);
+      8..15: begin
+        Val51 := 1 shl (Val32 - 8);
+        Num27 := 161;
+        Num13 := Num13 or 4096;
       end;
     end;
-    if (Arg4<>0) then
-      setintvec(ItemValue34, UartLong3Buffer[ItemValue37]);
-    Val13 := Port[Idx7];
-    Val14 := (not Val15);
-    Port[Idx7] := (Val13 and Val14);
-    if (ItemValue35>7) then
-    begin
-      Val14 := Port[33];
-      goto Branch20;
-Branch20:
-      Port[33] := (Val14 and 251);
+    if Arg2<>0 then begin
+      setintvec(Val3, UartTotalBuffer[Val6]);
     end;
-    ItemValue39 := Port[(ItemIndex15 + 4)];
-    ItemValue39 := (ItemValue39 or 8);
-    Port[(ItemIndex15 + 4)] := ItemValue39;
-    ItemValue41 := 1;
-    ItemValue42 := 0;
+    Val47 := port[Num27];
+    Val49 := not Val51;
+    port[Num27] := Val47 and Val49;
+    if Val32>7 then begin
+      Val49 := port[33];
+      goto Branch19;
+      Branch19: ;
+      port[33] := Val49 and 251;
+    end;
+    Val33 := port[Num6 + 4];
+    Val33 := Val33 or 8;
+    port[Num6 + 4] := Val33;
+    Val20 := 1;
+    Val22 := 0;
   end;
   asm
     popf
-end;
+  end;
 end;
 { Ap uart set vector. }
-procedure ApUartSetVector2(Arg3: pointer; Arg4: byte);
-label Branch21, Branch22, Branch23, Branch24, Branch25, Branch26;
-var Val13: byte;
-  Val14: byte;
-  Idx2: integer;
-  Val17: byte;
+procedure ApUartSetVector2(Arg: longint; Arg2: byte);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val52: array[1..2] of byte;
+  Num22: word absolute Val52;
+  Val54: byte;
+  Val55: byte absolute Val54; label Branch20, Branch21, Branch22, Branch23, Branch24, Branch25;
 begin
-  with PVariant4(Arg3)^ do
-  begin
+  with PFields14(pointer(Arg))^ do begin
     asm
-    pushf
-    cli
-end;
-    ItemValue45 := (ItemValue45 and 247);
-    Port[(ItemIndex17 + 4)] := ItemValue45;
+      pushf
+      cli
+    end;
+    Val33 := Val33 and 247;
+    port[Num6 + 4] := Val33;
+    goto Branch20;
+    Branch20: ;
+    port[Num6 + 1] := 0;
     goto Branch21;
-Branch21:
-    Port[(ItemIndex17 + 1)] := 0;
+    Branch21: ;
+    Val55 := port[Num6 + 5];
     goto Branch22;
-Branch22:
-    Val17 := Port[(ItemIndex17 + 5)];
+    Branch22: ;
+    Val55 := port[Num6 + 6];
     goto Branch23;
-Branch23:
-    Val17 := Port[(ItemIndex17 + 6)];
+    Branch23: ;
+    Val55 := port[Num6];
     goto Branch24;
-Branch24:
-    Val17 := Port[ItemIndex17];
-    goto Branch25;
-Branch25:
-    Val17 := Port[(ItemIndex17 + 2)];
-    case ItemValue44 of
-      0..7:
-      begin
-        Val13 := (1 shl ItemValue44);
-        Idx2 := 33;
+    Branch24: ;
+    Val55 := port[Num6 + 2];
+    case Val32 of
+      0..7: begin
+        Val47 := 1 shl Val32;
+        Num22 := 33;
       end;
-      8..15:
-      begin
-        Val13 := (1 shl (ItemValue44 - 8));
-        Idx2 := 161;
+      8..15: begin
+        Val47 := 1 shl (Val32 - 8);
+        Num22 := 161;
       end;
     end;
-    Val14 := Port[Idx2];
-    goto Branch26;
-Branch26:
-    Port[Idx2] := (Val14 or Val13);
-    if (Arg4<>0) then
-      setintvec(ItemValue43, ItemPtr5);
+    Val49 := port[Num22];
+    goto Branch25;
+    Branch25: ;
+    port[Num22] := Val49 or Val47;
+    if Arg2<>0 then begin
+      setintvec(Val3, Addr4);
+    end;
   end;
   asm
     popf
-end;
+  end;
 end;
 { Save port. }
-procedure uSavePort(var Arg2; var Arg4);
+procedure uSavePort(var Arg; var Arg2);
 begin
-  SaveUartState(integer(Arg2), Arg4);
+  SaveUartState(word(Arg), Arg2);
 end;
 { Restore port. }
-procedure uRestorePort(var Arg2; var Arg4);
-label Branch27, Branch28;
-var Val13: byte;
+procedure uRestorePort(var Arg; var Arg2);
+var
+  Val46: byte;
+  Val47: byte absolute Val46; label Branch26, Branch27;
 begin
-  with TVariantFieldRec7(Arg2) do
-  begin
-    RestoreUartState(ItemIndex18, TByteArray12(Arg4));
-    ItemValue47 := Port[(ItemIndex18 + 5)];
+  with TFields15(Arg) do begin
+    RestoreUartState(Num6, TByteArray12(Arg2));
+    Val35 := port[Num6 + 5];
+    goto Branch26;
+    Branch26: ;
+    Val36 := port[Num6 + 6];
+    Val47 := port[Num6];
     goto Branch27;
-Branch27:
-    ItemValue46 := Port[(ItemIndex18 + 6)];
-    Val13 := Port[ItemIndex18];
-    goto Branch28;
-Branch28:
-    Val13 := Port[(ItemIndex18 + 2)];
+    Branch27: ;
+    Val47 := port[Num6 + 2];
   end;
 end;
 { Set the UART registers. }
-procedure SetApUart3(Arg3: pointer; Arg4: integer);
-var Val19: byte absolute Arg4;
+procedure SetApUart3(Arg: pointer; Arg2: word);
 begin
-  DigiNum3Index := Arg4;
-  with PVariant5(Arg3)^ do
-  begin
-    if (longint(@RunApPort)<>ItemCount16) then
-      ItemField3(ItemCount17, Val19);
-    if (ItemValue48<>0) then
-      DigiNum3Word := (DigiNum3Word mod 10000);
+  PortResult := Arg2;
+  with PFields16(Arg)^ do begin
+    if @RunApPort2<>Addr2 then begin
+      Temp3(Total19, @Arg2);
+    end;
+    if Val23<>0 then begin
+      PortResult := PortResult mod 10000;
+    end;
   end;
 end;
 { Update line status. }
-function uUpdateLineStatus(var Arg4): byte;
-var padL: array[1..4] of byte;
+function uUpdateLineStatus(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  TDataView(Arg4).Val9 := Port[(integer(Arg4) + 5)];
-  uUpdateLineStatus := TDataView(Arg4).Val9;
+  TOctetAt82(Arg).v := port[word(Arg) + 5];
+  uUpdateLineStatus := TOctetAt82(Arg).v;
 end;
 { Update modem status. }
-function uUpdateModemStatus(var Arg4): byte;
+function uUpdateModemStatus(var Arg): byte;
 begin
-  uUpdateModemStatus := TDataView(Arg4).Val8;
+  uUpdateModemStatus := TOctetAt80(Arg).v;
 end;
 { Set the UART registers. }
-procedure SetApUart4(Arg10: pointer; Arg: byte; Arg2: integer; Arg3: integer; Arg4: integer);
+procedure SetApUart4(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 0;
-  with PVariant6(Arg10)^ do
-  begin
-    if (Arg<>0) then
-    begin
-      if (Arg4=0) then
-      begin
-        SetApUart3(Arg10, 18904);
+  PortResult := 0;
+  with PFields17(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if Arg5=0 then begin
+        SetApUart3(pointer(Arg), 18904);
         exit;
       end;
-      if ((not GetApMisc(Arg2, 10, ItemIndex19)) or (not GetApMisc(Arg3, 10, Arg2))) then
-      begin
-        SetApUart3(Arg10, 18901);
+      if ((Arg5 and 3)<>0) and ((CheckRange(Arg3, 10, Num7)=0) or (CheckRange(Arg4, 10, Arg3)=0)) then begin
+        SetApUart3(pointer(Arg), 18901);
         exit;
       end;
-      ItemValue49 := 0;
-      ItemValue50 := 0;
-      if FlagIsSet(Arg4, 4) then
-      begin
-        ItemValue50 := 32;
-        ItemValue49 := (ItemValue49 or 32);
-        if FlagIsSet(Arg4, 64) then
-          ItemValue49 := (ItemValue49 and 223);
+      Val38 := 0;
+      Val14 := 0;
+      if FlagIsSet(Arg5, 4)<>0 then begin
+        Val14 := 32;
+        Val38 := Val38 or 32;
+        if FlagIsSet(Arg5, 64)<>0 then begin
+          Val38 := Val38 and 223;
+        end;
       end;
-      if FlagIsSet(Arg4, 8) then
-      begin
-        ItemValue50 := (ItemValue50 or 16);
-        ItemValue49 := (ItemValue49 or 16);
-        if FlagIsSet(Arg4, 128) then
-          ItemValue49 := (ItemValue49 and 239);
+      if FlagIsSet(Arg5, 8)<>0 then begin
+        Val14 := Val14 or 16;
+        Val38 := Val38 or 16;
+        if FlagIsSet(Arg5, 128)<>0 then begin
+          Val38 := Val38 and 239;
+        end;
       end;
-      ItemValue51 := 0;
-      ItemValue52 := 0;
-      if FlagIsSet(Arg4, 1) then
-      begin
-        ItemValue52 := 1;
-        ItemValue51 := 1;
-        if FlagIsSet(Arg4, 16) then
-          ItemValue51 := (ItemValue51 and 254);
+      Val39 := 0;
+      Val13 := 0;
+      if FlagIsSet(Arg5, 1)<>0 then begin
+        Val13 := 1;
+        Val39 := 1;
+        if FlagIsSet(Arg5, 16)<>0 then begin
+          Val39 := Val39 and 254;
+        end;
       end;
-      if FlagIsSet(Arg4, 2) then
-      begin
-        ItemValue52 := (ItemValue52 or 2);
-        ItemValue51 := (ItemValue51 or 2);
-        if FlagIsSet(Arg4, 32) then
-          ItemValue51 := (ItemValue51 and 253);
+      if FlagIsSet(Arg5, 2)<>0 then begin
+        Val13 := Val13 or 2;
+        Val39 := Val39 or 2;
+        if FlagIsSet(Arg5, 32)<>0 then begin
+          Val39 := Val39 and 253;
+        end;
       end;
-      ItemIndex20 := Arg2;
-      ItemIndex21 := Arg3;
-    end
-    else
-    begin
-      ItemValue52 := 0;
-      ItemValue50 := 0;
+      Num20 := Arg3;
+      Num16 := Arg4;
+    end else begin
+      Val13 := 0;
+      Val14 := 0;
     end;
   end;
 end;
 { H w flow get. }
-function uHWFlowGet(var Arg4): byte;
-var Val14: byte;
+function uHWFlowGet(var Arg): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48;
 begin
-  with TVariantFieldRec10(Arg4) do
-  begin
-    if ((ItemValue55=0) and (ItemValue54=0)) then
-      Val14 := 0
-    else
-    begin
-      if ((ItemValue56<>0) and (ItemValue53=1)) then
-        Val14 := 4
-      else
-      begin
-        if (ItemValue53=1) then
-          Val14 := 2
-        else
-        begin
-          if (ItemValue56<>0) then
-            Val14 := 3
-          else
-            Val14 := 1;
+  with TFields18(Arg) do begin
+    if (Val13=0) and (Val14=0) then begin
+      Val49 := 0;
+    end else begin
+      if (Val15<>0) and (Val16=1) then begin
+        Val49 := 4;
+      end else begin
+        if Val16=1 then begin
+          Val49 := 2;
+        end else begin
+          if Val15<>0 then begin
+            Val49 := 3;
+          end else begin
+            Val49 := 1;
+          end;
         end;
       end;
     end;
   end;
-  uHWFlowGet := Val14;
+  uHWFlowGet := Val49;
 end;
 { S w flow set. }
-procedure uSWFlowSet(Arg10: pointer; Arg: byte; Arg2: integer; Arg3: integer; Arg4: integer);
-var Val19: byte absolute Arg4;
+procedure uSWFlowSet(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 0;
-  with PVariant7(Arg10)^ do
-  begin
-    if (Arg<>0) then
-    begin
-      if (FlagIsSet(Arg4, 1) and ((not GetApMisc(Arg2, 10, ItemIndex22)) or (not GetApMisc(Arg3, 10, Arg2)))) then
-      begin
-        SetApUart3(Arg10, 18901);
+  PortResult := 0;
+  with PFields19(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if (FlagIsSet(Arg5, 1)<>0) and ((CheckRange(Arg3, 10, Num7)=0) or (CheckRange(Arg4, 10, Arg3)=0)) then begin
+        SetApUart3(pointer(Arg), 18901);
         exit;
       end;
-      ItemValue57 := Val19;
-      ItemIndex23 := Arg2;
-      ItemIndex24 := Arg3;
-      ItemValue58 := 0;
-      ItemValue59 := 0;
-    end
-    else
-      ItemValue57 := 0;
+      Val8 := TFieldRec(Arg5).v;
+      Num21 := Arg3;
+      Num17 := Arg4;
+      Val9 := 0;
+      Val10 := 0;
+    end else begin
+      Val8 := 0;
+    end;
   end;
 end;
 { S w flow get. }
-function uSWFlowGet(var Arg4): byte;
-var Val14: byte;
+function uSWFlowGet(var Arg): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48;
 begin
-  with TVariantFieldRec13(Arg4) do
-  begin
-    if (ItemValue65=0) then
-      Val14 := 0
-    else
-    begin
-      if ((ItemValue67<>0) and (ItemValue66<>0)) then
-        Val14 := 4
-      else
-      begin
-        if (ItemValue67<>0) then
-          Val14 := 3
-        else
-        begin
-          if (ItemValue66<>0) then
-            Val14 := 2
-          else
-            Val14 := 1;
+  with TFields20(Arg) do begin
+    if Val8=0 then begin
+      Val49 := 0;
+    end else begin
+      if (Val10<>0) and (Val9<>0) then begin
+        Val49 := 4;
+      end else begin
+        if Val10<>0 then begin
+          Val49 := 3;
+        end else begin
+          if Val9<>0 then begin
+            Val49 := 2;
+          end else begin
+            Val49 := 1;
+          end;
         end;
       end;
     end;
   end;
-  uSWFlowGet := Val14;
+  uSWFlowGet := Val49;
 end;
 { S w flow ctl. }
 procedure uSWFlowCtl(Arg: pointer; Arg2: byte; Arg3: byte; Arg4: byte);
 begin
-  with PVariant9(Arg)^ do
-  begin
-    if ((Arg4<>0) and (ItemValue68<>0)) then
-    begin
-      ItemValue68 := 0;
-      if (ItemWord6>0) then
+  with PFields21(Arg)^ do begin
+    if (Arg4<>0) and (Val9<>0) then begin
+      Val9 := 0;
+      if Num11>0 then begin
         uStartTransmitter(Arg);
+      end;
     end;
-    if (Arg2<>Arg3) then
-    begin
-      ItemValue69 := Arg2;
-      ItemValue70 := Arg3;
+    if Arg2<>Arg3 then begin
+      Val11 := Arg2;
+      Val12 := Arg3;
     end;
   end;
 end;
 { Buffer status. }
-procedure uBufferStatus(var Arg6; var Arg8; var Arg10; var Arg2; var Arg4);
+procedure uBufferStatus(var Arg; var Arg2; var Arg3; var Arg4; var Arg5);
 begin
-  with TVariantFieldRec15(Arg6) do
-  begin
-    integer(Arg8) := (ItemIndex26 - ItemIndex27);
-    integer(Arg10) := (ItemIndex28 - ItemIndex29);
-    integer(Arg2) := ItemIndex27;
-    integer(Arg4) := ItemIndex29;
+  with TFields22(Arg) do begin
+    word(Arg2) := Num7 - Num9;
+    word(Arg3) := Num8 - Num11;
+    word(Arg4) := Num9;
+    word(Arg5) := Num11;
   end;
 end;
 { Buffer flush. }
-procedure uBufferFlush(Arg2: pointer; Arg3: byte; Arg4: byte);
+procedure uBufferFlush(Arg: longint; Arg2: byte; Arg3: byte);
 begin
-  with PVariant10(Arg2)^ do
-  begin
-    if (Arg3<>0) then
-    begin
+  with PFields23(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
       asm
-    pushf
-    cli
-end;
-      ItemCount19 := ItemCount18;
-      ItemIndex30 := 0;
-      asm
-    popf
-end;
-      if (ItemValue77<>0) then
-      begin
-        ItemValue77 := 0;
-        if FlagIsSet(ItemValue76, 1) then
-          uSetModem(Arg2, byte(FlagIsSet(ItemValue75, 1)), byte(((ItemValue71 and 2)=2)));
-        if FlagIsSet(ItemValue76, 2) then
-          uSetModem(Arg2, byte(((ItemValue71 and 1)=1)), byte(FlagIsSet(ItemValue75, 2)));
+        pushf
+        cli
       end;
-      if ((ItemValue72<>0) and (ItemValue73<>0)) then
-      begin
-        ItemValue73 := 0;
-        uPutChar(Arg2, ItemValue74);
+      Total11 := Total9;
+      Num9 := 0;
+      asm
+        popf
+      end;
+      if Val15<>0 then begin
+        Val15 := 0;
+        if FlagIsSet(Val13, 1)<>0 then begin
+          uSetModem(pointer(Arg), FlagIsSet(Val39, 1), byte((Val33 and 2)=2));
+        end;
+        if FlagIsSet(Val13, 2)<>0 then begin
+          uSetModem(pointer(Arg), byte((Val33 and 1)=1), FlagIsSet(Val39, 2));
+        end;
+      end;
+      if (Val8<>0) and (Val10<>0) then begin
+        Val10 := 0;
+        uPutChar(pointer(Arg), Val11);
       end;
     end;
-    if (Arg4<>0) then
-    begin
+    if Arg3<>0 then begin
       asm
-    pushf
-    cli
-end;
-      ItemCount21 := ItemCount20;
-      ItemIndex31 := 0;
+        pushf
+        cli
+      end;
+      Total14 := Total13;
+      Num11 := 0;
       asm
-    popf
-end;
+        popf
+      end;
     end;
   end;
 end;
 { Uart test. }
-function UartTest1(Arg4: integer): boolean;
-label Branch29, Branch30;
-var Val14: byte;
-  Val15: byte;
-  Val16: byte;
+function UartTest1(Arg: word): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Val52: byte;
+  Val53: byte absolute Val52; label Branch28, Branch29;
 begin
-  Val14 := (Port[(Arg4 + 1)] and 240);
+  Val49 := (port[Arg + 1]) and 240;
+  goto Branch28;
+  Branch28: ;
+  Val51 := (port[Arg + 2]) and 48;
   goto Branch29;
-Branch29:
-  Val15 := (Port[(Arg4 + 2)] and 48);
-  goto Branch30;
-Branch30:
-  Val16 := (Port[(Arg4 + 4)] and 224);
-  if ((Val14=0) and ((Val15=0) and (Val16=0))) then
-    UartTest1 := true
-  else
-    UartTest1 := false;
+  Branch29: ;
+  Val53 := (port[Arg + 4]) and 224;
+  if (Val49=0) and (Val51=0) and (Val53=0) then begin
+    UartTest1 := 1;
+  end else begin
+    UartTest1 := 0;
+  end;
 end;
 { Uart test. }
-function UartTest2(Arg4: integer): boolean;
-label Branch31, Branch32;
-var Val14: byte;
+function UartTest2(Arg: word): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48; label Branch30, Branch31;
 begin
-  Val14 := Port[(Arg4 + 1)];
+  Val49 := port[Arg + 1];
+  goto Branch30;
+  Branch30: ;
+  port[Arg + 1] := 0;
   goto Branch31;
-Branch31:
-  Port[(Arg4 + 1)] := 0;
-  goto Branch32;
-Branch32:
-  if (Port[(Arg4 + 1)]=0) then
-    UartTest2 := true
-  else
-    UartTest2 := false;
-  Port[(Arg4 + 1)] := Val14;
+  Branch31: ;
+  if (port[Arg + 1])=0 then begin
+    UartTest2 := 1;
+  end else begin
+    UartTest2 := 0;
+  end;
+  port[Arg + 1] := Val49;
 end;
 { Classify uart. }
-function ClassifyUart(Arg3: integer; Arg4: byte): byte;
-label Branch33, Branch34, Branch35, Branch36, Branch37;
-var Val14: byte;
-  Val15: byte;
-  Val16: byte;
-  Val17: byte;
+function ClassifyUart(Arg: word; Arg2: byte): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48;
+  Val50: byte;
+  Val51: byte absolute Val50;
+  Val52: byte;
+  Val53: byte absolute Val52;
+  Val54: byte;
+  Val55: byte absolute Val54; label Branch32, Branch33, Branch34, Branch35, Branch36;
 begin
-  if ((Arg4<>0) and ((not UartTest1(Arg3)) or (not UartTest2(Arg3)))) then
-    ClassifyUart := 0
-  else
-  begin
-    Val17 := Port[(Arg3 + 7)];
+  if (Arg2<>0) and ((UartTest1(Arg)=0) or (UartTest2(Arg)=0)) then begin
+    ClassifyUart := 0;
+  end else begin
+    Val55 := port[Arg + 7];
+    goto Branch32;
+    Branch32: ;
+    port[Arg + 7] := UartFlag6;
     goto Branch33;
-Branch33:
-    Port[(Arg3 + 7)] := UartNum4Value;
-    goto Branch34;
-Branch34:
-    Val15 := Port[(Arg3 + 7)];
-    if (Val15<>UartNum4Value) then
-    begin
+    Branch33: ;
+    Val51 := port[Arg + 7];
+    if Val51<>UartFlag6 then begin
       ClassifyUart := 1;
       exit;
-    end
-    else
-    begin
-      Port[(Arg3 + 7)] := Val17;
-      goto Branch35;
+    end else begin
+      port[Arg + 7] := Val55;
+      goto Branch34;
     end;
-Branch35:
-    Val16 := Port[(Arg3 + 2)];
-    Port[(Arg3 + 2)] := UartFlag3Value;
-    goto Branch36;
-Branch36:
-    Val14 := Port[(Arg3 + 2)];
-    if ((Val16 and 192)<>192) then
-    begin
-      Port[(Arg3 + 2)] := UartFlag2Value;
-      goto Branch37;
-Branch37:
-      Port[(Arg3 + 2)] := UartNum3Value;
+    Branch34: ;
+    Val53 := port[Arg + 2];
+    port[Arg + 2] := UartFlag4;
+    goto Branch35;
+    Branch35: ;
+    Val49 := port[Arg + 2];
+    if (Val53 and 192)<>192 then begin
+      port[Arg + 2] := UartFlag3;
+      goto Branch36;
+      Branch36: ;
+      port[Arg + 2] := UartFlag5;
     end;
-    Val14 := (Val14 shr 6);
-    case Val14 of
-      0:
+    Val49 := Val49 shr 6;
+    case Val49 of
+      0: begin
         ClassifyUart := 2;
-      2:
+      end;
+      2: begin
         ClassifyUart := 3;
-      3:
+      end;
+      3: begin
         ClassifyUart := 4;
+      end;
     end;
   end;
 end;
 { Set fifo buffering. }
-procedure SetFifoBuffering(Arg2: integer; Arg3: byte; Arg4: byte);
-label Branch38, Branch39;
-var Val13: byte;
+procedure SetFifoBuffering(Arg: word; Arg2: byte; Arg3: byte);
+var
+  Val46: byte;
+  Val47: byte absolute Val46; label Branch37, Branch38;
 begin
-  if (Arg3<>0) then
-  begin
-    if (Arg4<4) then
-      Val13 := 1
-    else
-    begin
-      if (Arg4<8) then
-        Val13 := 65
-      else
-      begin
-        if (Arg4<14) then
-          Val13 := 129
-        else
-          Val13 := 193;
+  if Arg2<>0 then begin
+    if Arg3<4 then begin
+      Val47 := 1;
+    end else begin
+      if Arg3<8 then begin
+        Val47 := 65;
+      end else begin
+        if Arg3<14 then begin
+          Val47 := 129;
+        end else begin
+          Val47 := 193;
+        end;
       end;
     end;
-    Port[(Arg2 + 2)] := UartFlag2Value;
+    port[Arg + 2] := UartFlag3;
+    goto Branch37;
+    Branch37: ;
+    port[Arg + 2] := Val47;
+  end else begin
+    port[Arg + 2] := UartFlag3;
     goto Branch38;
-Branch38:
-    Port[(Arg2 + 2)] := Val13;
-  end
-  else
-  begin
-    Port[(Arg2 + 2)] := UartFlag2Value;
-    goto Branch39;
-Branch39:
-    Port[(Arg2 + 2)] := UartNum3Value;
+    Branch38: ;
+    port[Arg + 2] := UartFlag5;
   end;
 end;
 { Fifo status. }
-function FifoStatus(Arg4: integer): boolean;
-var Val14: byte;
+function FifoStatus(Arg: word): byte;
+var
+  Val48: byte;
+  Val49: byte absolute Val48;
 begin
-  Val14 := Port[(Arg4 + 2)];
-  if ((Val14 and 192)=192) then
-    FifoStatus := true
-  else
-    FifoStatus := false;
+  Val49 := port[Arg + 2];
+  if (Val49 and 192)=192 then begin
+    FifoStatus := 1;
+  end else begin
+    FifoStatus := 0;
+  end;
 end;
 { Save the interrupt vector. }
-procedure SaveUartState(Arg2: integer; var Arg4);
-label Branch40, Branch41, Branch42, Branch43, Branch44, Branch45;
-var Val13: byte;
-  Temp9: shortint absolute Val13;
+procedure SaveUartState(Arg: word; var Arg2);
+var
+  Val46: byte;
+  Val47: byte absolute Val46;
+  Temp4: shortint absolute Val46; label Branch39, Branch40, Branch41, Branch42, Branch43, Branch44;
 begin
-  with TVariantFieldRec17(Arg4) do
-  begin
-    ItemValue78 := Port[(Arg2 + 1)];
+  with TFields24(Arg2) do begin
+    Val40 := port[Arg + 1];
+    goto Branch39;
+    Branch39: ;
+    Val41 := port[Arg + 4];
     goto Branch40;
-Branch40:
-    ItemValue79 := Port[(Arg2 + 4)];
+    Branch40: ;
+    Val42 := port[Arg + 3];
     goto Branch41;
-Branch41:
-    ItemValue80 := Port[(Arg2 + 3)];
+    Branch41: ;
+    asm
+      pushf
+      cli
+    end;
+    port[Arg + 3] := Val42 or 128;
     goto Branch42;
-Branch42:
-    asm
-    pushf
-    cli
-end;
-    Port[(Arg2 + 3)] := (ItemValue80 or 128);
+    Branch42: ;
+    Val43 := port[Arg + 0];
     goto Branch43;
-Branch43:
-    ItemValue81 := Port[(Arg2 + 0)];
+    Branch43: ;
+    Val44 := port[Arg + 1];
     goto Branch44;
-Branch44:
-    ItemValue82 := Port[(Arg2 + 1)];
-    goto Branch45;
-Branch45:
-    Port[(Arg2 + 3)] := ItemValue80;
+    Branch44: ;
+    port[Arg + 3] := Val42;
     asm
-    popf
-end;
-    if (ClassifyUart(Arg2, 0)=4) then
-      ItemValue83 := Port[(Arg2 + 2)];
-    for Val13 := 0 to 7 do
-    begin
-      if (PortAddressesBuffer[Temp9]=Arg2) then
-      begin
-        getintvec(PortControlsBuffer[Temp9], ItemPtr6);                    { Save the interrupt vector. }
+      popf
+    end;
+    if ClassifyUart(Arg, 0)=4 then begin
+      Val45 := port[Arg + 2];
+    end;
+    for Val47 := 0 to 7 do begin
+      if PortAddressesBuffer[Temp4]=Arg then begin
+        getintvec(PortControlsBuffer[Temp4], Addr5);                        { Save the interrupt vector. }
         exit;
       end;
     end;
   end;
 end;
 { Restore uart state. }
-procedure RestoreUartState(Arg2: integer; Arg4: TByteArray12);
-label Branch46, Branch47, Branch48, Branch49, Branch50, Branch51;
-var Val20: byte;
-  Temp10: shortint absolute Val20;
-  Temp11: TDataView absolute Arg4;
+procedure RestoreUartState(Arg: word; Arg2: TByteArray12);
+var
+  Val57: byte;
+  Val58: byte absolute Val57;
+  Temp5: shortint absolute Val57; label Branch45, Branch46, Branch47, Branch48, Branch49, Branch50;
 begin
-  Port[(Arg2 + 1)] := Temp11.Val;
+  port[Arg + 1] := TDataFields2(Arg2).v;
+  goto Branch45;
+  Branch45: ;
+  port[Arg + 4] := TDataFields3(Arg2).v;
   goto Branch46;
-Branch46:
-  Port[(Arg2 + 4)] := Temp11.Val2;
-  goto Branch47;
-Branch47:
+  Branch46: ;
   asm
     pushf
     cli
-end;
-  Port[(Arg2 + 3)] := (Temp11.Val3 or 128);
+  end;
+  port[Arg + 3] := (TDataFields4(Arg2).v) or 128;
+  goto Branch47;
+  Branch47: ;
+  port[Arg + 0] := TDataFields5(Arg2).v;
   goto Branch48;
-Branch48:
-  Port[(Arg2 + 0)] := Temp11.Val4;
+  Branch48: ;
+  port[Arg + 1] := TDataFields6(Arg2).v;
   goto Branch49;
-Branch49:
-  Port[(Arg2 + 1)] := Temp11.Val5;
+  Branch49: ;
+  port[Arg + 3] := TDataFields4(Arg2).v;
   goto Branch50;
-Branch50:
-  Port[(Arg2 + 3)] := Temp11.Val3;
-  goto Branch51;
-Branch51:
+  Branch50: ;
   asm
     popf
-end;
-  if (ClassifyUart(Arg2, 0)=4) then
-  begin
-    if ((Temp11.Val6 and 192)<>192) then
-      SetFifoBuffering(Arg2, 0, 0)
-    else
-      SetFifoBuffering(Arg2, 1, 8);
   end;
-  for Val20 := 0 to 7 do
-  begin
-    if (PortAddressesBuffer[Temp10]=Arg2) then
-      setintvec(PortControlsBuffer[Temp10], Temp11.Addr);
+  if ClassifyUart(Arg, 0)=4 then begin
+    if ((TDataFields7(Arg2).v) and 192)<>192 then begin
+      SetFifoBuffering(Arg, 0, 0);
+    end else begin
+      SetFifoBuffering(Arg, 1, 8);
+    end;
+  end;
+  for Val58 := 0 to 7 do begin
+    if PortAddressesBuffer[Temp5]=Arg then begin
+      setintvec(PortControlsBuffer[Temp5], TDataFields8(Arg2).v);
+    end;
   end;
 end;
 { Set the UART registers. }
-procedure SetApUart5;
+procedure SetApUart7;
 begin
-  ExitAddress := UartLong3Count;
+  ExitAddress := UartTotal;
 end;
 { Install the service routine. }
 procedure ActivateApUart;
 begin
-  IrqPLongPtr := @uInitPort;
-  DigiNum2Ptr := @AllocateApUart;
-  IrqPLong2Ptr := @ApUartSetVector;
-  UtilLong10Ptr := @uSetLine;
-  DigiLongPtr := @uGetLine;
-  UtilLong11Ptr := @uSetModem;
-  UtilLong12Ptr := @uGetModem;
-  RegFLongPtr := @SetApUart2;
-  UartLong7Ptr := @uPeekChar;
-  UILongPtr := @uPutChar;
-  UartLong8Ptr := @uStartTransmitter;
-  UILong2Ptr := @uCharReady;
-  DigiLong2Ptr := @uTransReady;
-  KeysLong2Ptr := @uSendBreak;
-  MainLongPtr := @uActivatePort;
-  MainLong2Ptr := @ApUartSetVector2;
-  MainLong3Ptr := @uSavePort;
-  MainLong4Ptr := @uRestorePort;
-  DigiLong3Ptr := @SetApUart3;
-  ParityOptionsValue := 1;
-  DigiLong4Ptr := @uUpdateLineStatus;
-  DigiLong5Ptr := @uUpdateModemStatus;
-  ComLong2Ptr := @SetApUart4;
-  DigiLong6Ptr := @uHWFlowGet;
-  ComLong3Ptr := @uSWFlowSet;
-  DigiLong7Ptr := @uSWFlowGet;
-  DigiLong8Ptr := @uSWFlowCtl;
-  DigiLong9Ptr := @uBufferStatus;
-  DigiLong10Ptr := @uBufferFlush;
-  DigiLong11Ptr := @SetApUart;
+  IrqPAddr := @uInitPort;
+  DigiBufPtr := @AllocateApUart;
+  IrqPAddr2 := @ApUartSetVector;
+  EngAddr10 := @uSetLine;
+  FaxCAddr := @uGetLine;
+  FaxCAddr2 := @uSetModem;
+  EngAddr11 := @uGetModem;
+  InfoAddr := @SetApUart2;
+  UartAddr4 := @uPeekChar;
+  UIAddr2 := @uPutChar;
+  UartAddr5 := @uStartTransmitter;
+  UIAddr3 := @uCharReady;
+  DigiAddr := @uTransReady;
+  KeysAddr := @uSendBreak;
+  MainAddr := @uActivatePort;
+  MainAddr2 := @ApUartSetVector2;
+  MainAddr3 := @uSavePort;
+  MainAddr4 := @uRestorePort;
+  FaxCAddr3 := @SetApUart3;
+  DigiAddr2 := @uUpdateLineStatus;
+  DigiAddr3 := @uUpdateModemStatus;
+  DigiAddr4 := @SetApUart4;
+  DigiAddr5 := @uHWFlowGet;
+  DigiAddr6 := @uSWFlowSet;
+  DigiAddr7 := @uSWFlowGet;
+  DigiAddr8 := @uSWFlowCtl;
+  DigiAddr9 := @uBufferStatus;
+  DigiAddr10 := @uBufferFlush;
+  UartAddr6 := @SetApUart6;
 end;
-{$L UartIsr.OBJ}
+procedure UartIntOne; external;
+procedure UartIntTwo; external;
+procedure UartIntThree; external;
+procedure UartIntFour; external;
+{$F-}
+procedure RunApUart; external;
+{$F+}
+{$F-}
+procedure ProcessApUart; external;
+{$F+}
 begin
-  DigiLong11Ptr := @SetApUart;
-  UartLong3Count := ExitAddress;
-  Addr2 := @SetApUart5;
-  UartLong4Ptr := @UartIntOne;
-  UartLong5Ptr := @UartIntTwo;
-  UartLong6Ptr := @UartIntThree;
-  UartBuf3Ptr := @UartIntFour;
-  for UartNum5Index := 1 to 4 do
-    UartBuf4Buffer[UartNum5Index] := 0;
-  DigiLong12Ptr := @uPutChar;
+  UartAddr6 := @SetApUart6;
+  UartTotal := ExitAddress;
+  Slot5 := @SetApUart7;
+  UartAddr := @UartIntOne;
+  UartAddr2 := @UartIntTwo;
+  UartAddr3 := @UartIntThree;
+  UartBuf6Ptr := @UartIntFour;
+  for UartNum := 1 to 4 do begin
+    UartBuf7Buffer[UartNum] := 0;
+  end;
+  DigiAddr11 := @uPutChar;
 end.

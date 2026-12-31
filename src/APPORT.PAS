@@ -1,355 +1,351 @@
 { Communications driver dispatch. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApPort;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-function IsPS2: boolean;
+uses TTypes;
+function IsPS2: byte;
 function ComNameString(Arg: byte): string;
-function GetApPort7: boolean;
-procedure RunApPort(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+function ApPortUpperChar(var Arg; Arg2: byte; Arg3: string; Arg4: byte): byte;
+function NoAbortProc: byte;
+procedure RunApPort2(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 procedure SetApPort23;
-procedure SetApPort(Arg5: integer; Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11:
-  integer; Arg2: integer;
-  Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort2(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort3(Arg4: integer; Arg: integer);
-procedure SetApPort4(Arg9: integer; Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg:
-  integer);
-procedure SetApPort5(Arg5: integer; Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11:
-  integer; Arg2: integer;
-  Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort6(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort7(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort8(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort9(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort10(Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort11(Arg4: integer; Arg: integer);
-function GetApPort(Arg4: integer; Arg: integer): boolean;
-function GetApPort2(Arg4: integer; Arg: integer): boolean;
-procedure SetApPort12(Arg4: integer; Arg: integer);
-procedure SetApPort13(Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort14(Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort15(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort16(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-function GetApPort3(Arg4: integer; Arg: integer): boolean;
-function GetApPort4(Arg4: integer; Arg: integer): boolean;
-procedure SetApPort17(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-function GetApPort5(Arg4: integer; Arg: integer): boolean;
-procedure SetApPort18(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-function GetApPort6(Arg4: integer; Arg: integer): boolean;
-procedure SetApPort19(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort20(Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11: integer; Arg2:
-  integer; Arg3: integer;
-  Arg4: integer; Arg: integer);
-procedure SetApPort21(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
-procedure SetApPort22(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort24(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word; Arg11: word);
+procedure SetApPort25(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
+procedure SetApPort26(Arg: word; Arg2: word);
+procedure SetApPort27(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word);
+procedure SetApPort28(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word; Arg11: word);
+procedure SetApPort29(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApPort30(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
+procedure SetApPort31(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApPort32(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
+procedure SetApPort33(Arg: word; Arg2: word; Arg3: word);
+procedure SetApPort34(Arg: word; Arg2: word);
+function GetApPort(Arg: word; Arg2: word): byte;
+function GetApPort2(Arg: word; Arg2: word): byte;
+procedure SetApPort35(Arg: word; Arg2: word);
+procedure SetApPort36(Arg: word; Arg2: word; Arg3: word);
+procedure SetApPort37(Arg: word; Arg2: word; Arg3: word);
+procedure SetApPort38(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApPort39(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+function GetApPort3(Arg: word; Arg2: word): byte;
+function GetApPort4(Arg: word; Arg2: word): byte;
+procedure SetApPort40(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
+function GetApPort5(Arg: word; Arg2: word): byte;
+procedure SetApPort41(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
+function GetApPort6(Arg: word; Arg2: word): byte;
+procedure SetApPort42(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
+procedure SetApPort43(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word);
+procedure SetApPort44(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApPort45(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 procedure ProcessApPort;
 implementation
-uses ApMisc;
+uses Dos, Overlay, TermCnst, TermVars;
 type
-  NvQ=procedure(var Arg12);
-  TBlock4=record case byte of 0: (f: byte); 1: (x: array[1..4] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Filler: array[1..108] of byte; Temp: NvQ) end;
-  TVariantFieldRec=record case word of 0: (Filler2: array[1..2] of byte; ItemValue: byte);
-    1: (Filler3: array[1..3] of byte; ItemValue2: byte) end;
-  TVariantFieldRec2=record case word of 0: (Idx: integer);
-    1: (Addr: pointer);
-    2: (Buf2: array[1..4] of byte);
-    3: (Filler4: array[1..2] of byte; Idx2: integer) end;
-  TVariantFieldRec3=record case word of 0: (Num7: word);
-    1: (Temp2: TByteArray20);
-    2: (Buf3: array[1..20] of byte);
-    3: (Filler5: array[1..2] of byte; Idx3: integer);
-    4: (Filler6: array[1..16] of byte; Idx4: integer);
-    5: (Filler7: array[1..18] of byte; Val: byte) end;
-  POctet=^byte;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
+  TDataFields=record case byte of 0: (p: array[0..108] of byte; v: TCallBack5) end; PField=^TDataFields;
+  TFields=record case byte of 0: (Buf190: array[0..2] of byte; Val: byte); 1: (Buf191: array[0..1] of byte; Val2: byte)
+end; PFields=^TFields;
 var
-  PortNumBuffer2: array[0..16379] of TBlock4 absolute PortNum;
-  PortNumBuffer: array[0..16379] of longint absolute PortNum;
-  PortNumBuffer3: array[0..16379] of pointer absolute PortNum;
-  ParityOptionsValue: byte absolute ParityOptions;
-  VideoPageFlagsIndex: integer absolute VideoPageFlags;
-  PortNum2Index: integer absolute PortNum2;
-  DigiNum3Index: integer absolute DigiNum3;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
-  PortLongCount: longint absolute PortLong;
-  Addr2: pointer absolute ExitProc;
-  IrqPLongPtr: pointer absolute IrqPLong;
-  DigiNum2Ptr: pointer absolute DigiNum2;
-  IrqPLong2Ptr: pointer absolute IrqPLong2;
-  UtilLong10Ptr: pointer absolute UtilLong10;
-  DigiLongPtr: pointer absolute DigiLong;
-  UtilLong11Ptr: pointer absolute UtilLong11;
-  UtilLong12Ptr: pointer absolute UtilLong12;
-  RegFLongPtr: pointer absolute RegFLong;
-  UartLong7Ptr: pointer absolute UartLong7;
-  UILongPtr: pointer absolute UILong;
-  UartLong8Ptr: pointer absolute UartLong8;
-  UILong2Ptr: pointer absolute UILong2;
-  DigiLong2Ptr: pointer absolute DigiLong2;
-  KeysLong2Ptr: pointer absolute KeysLong2;
-  MainLongPtr: pointer absolute MainLong;
-  MainLong2Ptr: pointer absolute MainLong2;
-  MainLong3Ptr: pointer absolute MainLong3;
-  MainLong4Ptr: pointer absolute MainLong4;
-  DigiLong4Ptr: pointer absolute DigiLong4;
-  DigiLong5Ptr: pointer absolute DigiLong5;
-  ComLong2Ptr: pointer absolute ComLong2;
-  DigiLong6Ptr: pointer absolute DigiLong6;
-  ComLong3Ptr: pointer absolute ComLong3;
-  DigiLong7Ptr: pointer absolute DigiLong7;
-  DigiLong8Ptr: pointer absolute DigiLong8;
-  DigiLong9Ptr: pointer absolute DigiLong9;
-  DigiLong10Ptr: pointer absolute DigiLong10;
-  DigiLong11Ptr: pointer absolute DigiLong11;
-  DigiLong12Ptr: pointer absolute DigiLong12;
-{$F+}
+  Slot5: pointer absolute ExitProc;
+  FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
+  FaxDFlag4Buffer2: array[0..1] of TByteArray4 absolute FaxDFlag4;
+  DigiBufPtr: pointer absolute DigiBuf;
 { Is p s. }
-function IsPS2: boolean;
-var Temp3: TVariantFieldRec2;
-  Temp4: TVariantFieldRec3;
-  Addr3: pointer;
+function IsPS2: byte;
+var
+  Val3: byte;
+  Val4: byte;
+  Num6: word absolute Val4;
+  Val5: byte;
+  Val6: byte;
+  Addr: pointer absolute Val6;
+  Num7: word absolute Val6;
+  Val7: byte;
+  Val8: byte;
+  Val9: byte absolute Val8;
+  Val10: byte;
+  Val11: byte;
+  Num8: word absolute Val11;
+  Val12: byte;
+  Buf192: array[1..12] of byte;
+  Val13: byte;
+  Num9: word absolute Val13;
+  Val14: byte;
+  Val15: byte;
+  Num10: word absolute Val15;
+  Temp: TByteArray20 absolute Val15;
+  Val16: byte;
+  Buf193: array[1..2] of byte;
+  Val17: byte;
+  Total8: longint absolute Val17;
+  Addr2: pointer absolute Val17;
 begin
-  IsPS2 := false;
-  Addr3 := ptr(VideoPageFlagsIndex, 65534);
-  if (POctet(Addr3)^>252) then exit;
-  Temp4.Num7 := 49152;
-  Temp4.Idx4 := 0;
-  Temp4.Idx3 := 0;
-  intr(21, Registers(Temp4.Temp2));
-  if (((Temp4.Idx4=0) and (Temp4.Idx3=0)) or odd(Temp4.Val)) then exit;
-  Temp3.Idx2 := Temp4.Idx4;
-  Temp3.Idx := Temp4.Idx3;
-  with PVariant(Temp3.Addr)^ do
-  begin
-    if ((ItemValue2 and 128)=128) then exit;
-    if ((ItemValue<252) or ((ItemValue=252) and (ItemValue2>3))) then
-      IsPS2 := true;
+  IsPS2 := 0;
+  Addr2 := ptr(OpCrNum, 65534);
+  if (POctetAt03(Total8)^)>252 then begin
+    exit;
+  end;
+  Num10 := 49152;
+  Num8 := 0;
+  Num9 := 0;
+  intr(21, Registers(Temp));
+  if ((Num8=0) and (Num9=0)) or (odd(Val9)) then begin
+  end else begin
+    Num6 := Num8;
+    Num7 := Num9;
+    with PFields(Addr)^ do begin
+      if (Val and 128)=128 then begin
+        exit;
+      end;
+      if (Val2<252) or ((Val2=252) and (Val>3)) then begin
+        IsPS2 := 1;
+      end;
+    end;
   end;
 end;
 { Convert the number to text. }
 function ComNameString(Arg: byte): string;
-var Temp5: TStr3;
-  Temp6: string absolute Temp5;
-  Temp7: shortint absolute Arg;
+var
+  Buf194: array[1..4] of byte;
+  Temp2: TStr3 absolute Buf194;
 begin
-  str((Temp7 + 1), Temp5);
-  ComNameString := 'COM'+Temp6;
+  str(shortint(Arg) + 1, Temp2);
+  ComNameString := 'COM'+Temp2;
+end;
+{ Convert the character to upper case. }
+function ApPortUpperChar(var Arg; Arg2: byte; Arg3: string; Arg4: byte): byte;
+begin
+  ApPortUpperChar := 0;
+  inc(byte(Arg));
+  if Arg4<>0 then begin
+    Arg2 := byte(upcase(chr(Arg2)));
+    TOctetView4(Arg3).v[byte(Arg)] := byte(upcase(chr(TOctetView4(Arg3).v[byte(Arg)])));
+  end;
+  if (TOctetView4(Arg3).v[byte(Arg)])=Arg2 then begin
+    if byte(Arg)=(TOctetView5(Arg3).v) then begin
+      byte(Arg) := 0;
+      ApPortUpperChar := 1;
+    end;
+  end else begin
+    if (byte(upcase(chr(TOctetView6(Arg3).v))))=Arg2 then begin
+      byte(Arg) := 1;
+    end else begin
+      byte(Arg) := 0;
+    end;
+  end;
 end;
 { Call the communications driver. }
-procedure RunApPort(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure RunApPort2(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
 end;
 { Set the communications driver. }
-procedure SetApPort(Arg5: integer; Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11:
-  integer; Arg2: integer;
-  Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort24(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word; Arg11: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort2(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort25(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort3(Arg4: integer; Arg: integer);
+procedure SetApPort26(Arg: word; Arg2: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort4(Arg9: integer; Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg:
-  integer);
+procedure SetApPort27(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort5(Arg5: integer; Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11:
-  integer; Arg2: integer;
-  Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort28(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word; Arg11: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort6(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort29(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort7(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort30(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort8(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort31(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort9(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort32(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort10(Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort33(Arg: word; Arg2: word; Arg3: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort11(Arg4: integer; Arg: integer);
+procedure SetApPort34(Arg: word; Arg2: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Return the communications driver. }
-function GetApPort(Arg4: integer; Arg: integer): boolean;
+function GetApPort(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort := false;
+  PortResult := 8905;
+  GetApPort := 0;
 end;
 { Return the communications driver. }
-function GetApPort2(Arg4: integer; Arg: integer): boolean;
+function GetApPort2(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort2 := false;
+  PortResult := 8905;
+  GetApPort2 := 0;
 end;
 { Set the communications driver. }
-procedure SetApPort12(Arg4: integer; Arg: integer);
+procedure SetApPort35(Arg: word; Arg2: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort13(Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort36(Arg: word; Arg2: word; Arg3: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort14(Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort37(Arg: word; Arg2: word; Arg3: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort15(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort38(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort16(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort39(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Return the communications driver. }
-function GetApPort3(Arg4: integer; Arg: integer): boolean;
+function GetApPort3(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort3 := false;
+  PortResult := 8905;
+  GetApPort3 := 0;
 end;
 { Return the communications driver. }
-function GetApPort4(Arg4: integer; Arg: integer): boolean;
+function GetApPort4(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort4 := false;
+  PortResult := 8905;
+  GetApPort4 := 0;
 end;
 { Set the communications driver. }
-procedure SetApPort17(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort40(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Return the communications driver. }
-function GetApPort5(Arg4: integer; Arg: integer): boolean;
+function GetApPort5(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort5 := false;
+  PortResult := 8905;
+  GetApPort5 := 0;
 end;
 { Set the communications driver. }
-procedure SetApPort18(Arg10: integer; Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort41(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Return the communications driver. }
-function GetApPort6(Arg4: integer; Arg: integer): boolean;
+function GetApPort6(Arg: word; Arg2: word): byte;
 begin
-  DigiNum3Index := 8905;
-  GetApPort6 := false;
+  PortResult := 8905;
+  GetApPort6 := 0;
 end;
 { Set the communications driver. }
-procedure SetApPort19(Arg11: integer; Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort42(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort20(Arg6: integer; Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer; Arg11: integer; Arg2:
-  integer; Arg3: integer;
-  Arg4: integer; Arg: integer);
+procedure SetApPort43(Arg: word; Arg2: word; Arg3: word; Arg4: word; Arg5: word; Arg6: word; Arg7: word; Arg8: word;
+  Arg9: word; Arg10: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort21(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort44(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Set the communications driver. }
-procedure SetApPort22(Arg2: integer; Arg3: integer; Arg4: integer; Arg: integer);
+procedure SetApPort45(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
-  DigiNum3Index := 8905;
+  PortResult := 8905;
 end;
 { Install the service routine. }
 procedure SetApPort23;
 begin
-  IrqPLongPtr := @SetApPort;
-  DigiNum2Ptr := @SetApPort2;
-  IrqPLong2Ptr := @SetApPort3;
-  UtilLong10Ptr := @SetApPort4;
-  DigiLongPtr := @SetApPort5;
-  UtilLong11Ptr := @SetApPort6;
-  UtilLong12Ptr := @SetApPort7;
-  RegFLongPtr := @SetApPort8;
-  UartLong7Ptr := @SetApPort9;
-  UILongPtr := @SetApPort10;
-  UartLong8Ptr := @SetApPort11;
-  UILong2Ptr := @GetApPort;
-  DigiLong2Ptr := @GetApPort2;
-  KeysLong2Ptr := @SetApPort12;
-  MainLongPtr := @SetApPort13;
-  MainLong2Ptr := @SetApPort14;
-  MainLong3Ptr := @SetApPort15;
-  MainLong4Ptr := @SetApPort16;
-  ParityOptionsValue := 0;
-  DigiLong4Ptr := @GetApPort3;
-  DigiLong5Ptr := @GetApPort4;
-  ComLong2Ptr := @SetApPort17;
-  DigiLong6Ptr := @GetApPort5;
-  ComLong3Ptr := @SetApPort18;
-  DigiLong7Ptr := @GetApPort6;
-  DigiLong8Ptr := @SetApPort19;
-  DigiLong9Ptr := @SetApPort20;
-  DigiLong10Ptr := @SetApPort21;
-  DigiLong11Ptr := @SetApPort22;
+  IrqPAddr := @SetApPort24;
+  DigiBufPtr := @SetApPort25;
+  IrqPAddr2 := @SetApPort26;
+  EngAddr10 := @SetApPort27;
+  FaxCAddr := @SetApPort28;
+  FaxCAddr2 := @SetApPort29;
+  EngAddr11 := @SetApPort30;
+  InfoAddr := @SetApPort31;
+  UartAddr4 := @SetApPort32;
+  UIAddr2 := @SetApPort33;
+  UartAddr5 := @SetApPort34;
+  UIAddr3 := @GetApPort;
+  DigiAddr := @GetApPort2;
+  KeysAddr := @SetApPort35;
+  MainAddr := @SetApPort36;
+  MainAddr2 := @SetApPort37;
+  MainAddr3 := @SetApPort38;
+  MainAddr4 := @SetApPort39;
+  DigiAddr2 := @GetApPort3;
+  DigiAddr3 := @GetApPort4;
+  DigiAddr4 := @SetApPort40;
+  DigiAddr5 := @GetApPort5;
+  DigiAddr6 := @SetApPort41;
+  DigiAddr7 := @GetApPort6;
+  DigiAddr8 := @SetApPort42;
+  DigiAddr9 := @SetApPort43;
+  DigiAddr10 := @SetApPort44;
+  UartAddr6 := @SetApPort45;
 end;
-{ Return the communications driver. }
-function GetApPort7: boolean;
+{ No abort proc. }
+function NoAbortProc: byte;
 begin
-  GetApPort7 := false;
+  NoAbortProc := 0;
 end;
 { Install the service routine. }
 procedure ProcessApPort;
-var Val2: byte;
+var
+  Val18: byte;
+  Val19: byte absolute Val18;
 begin
-  ExitAddress := PortLongCount;
-  for Val2 := 1 to 36 do
-  begin
-    if (PortNumBuffer[Val2]<>0) then
-      PDataView(PortNumBuffer3[Val2])^.Temp(PortNumBuffer2[Val2].f);
+  ExitAddress := PortTotal;
+  for Val19 := 1 to 36 do begin
+    if FaxDFlag4Buffer[Val19]<>0 then begin
+      PField(FaxDFlag4Buffer[Val19])^.v(@FaxDFlag4Buffer2[Val19]);
+    end;
   end;
 end;
 begin
   SetApPort23;
-  for PortNum2Index := 1 to 36 do
-    PortNumBuffer[PortNum2Index] := 0;
-  PortLongCount := ExitAddress;
-  Addr2 := @ProcessApPort;
-  DigiLong12Ptr := @SetApPort10;
+  for PortNum := 1 to 36 do begin
+    FaxDFlag4Buffer[PortNum] := 0;
+  end;
+  PortTotal := ExitAddress;
+  Slot5 := @ProcessApPort;
+  DigiAddr11 := @SetApPort33;
 end.

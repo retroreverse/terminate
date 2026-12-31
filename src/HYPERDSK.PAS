@@ -1,98 +1,99 @@
 { HyperDisk cache control. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit HyperDsk;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 function RunHyperDsk2: byte;
-procedure RunHyperDsk6;
-procedure RunHyperDsk4;
-procedure RunHyperDsk5(Arg: integer);
+function RunHyperDsk10: byte;
+function RunHyperDsk8: byte;
+procedure RunHyperDsk9(Arg: word);
 implementation
-uses ApPort;
-type
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars;
 var
-  HypeNumValue: byte absolute HypeNum;
-{$F+}
-{$F-}procedure RunHyperDsk; forward; {$F+}
-{$F-}procedure RunHyperDsk3; forward; {$F+}
+  FileFlag5Value: byte absolute FileFlag5;
 {$F-}
+procedure RunHyperDsk; forward;
+procedure RunHyperDsk7; forward;
+{$F+}
+{$F-}
+
 { Run hyper dsk. }
-procedure RunHyperDsk;
-assembler;
+procedure RunHyperDsk; assembler;
 asm
-    mov HypeNumValue,ah
+    mov FileFlag5Value,ah
     xor al,al
-    mov bx,4448h
+    mov bx,$4448
     xor cx,cx
     xor dx,dx
-    int 2Fh
+    int $2F
     inc al
-    jne @1
-    cmp cx,5948h
-    je @2
-@1: stc
-@2:
+    jne @no
+    cmp cx,$5948
+    je @yes
+@no:
+    stc
+@yes:
 end;
 {$F+}
+
 { Run hyper dsk. }
-function RunHyperDsk2: byte;
-assembler;
+function RunHyperDsk2: byte; assembler;
 asm
-    mov ah,0DFh
+    mov ah,$DF
     call RunHyperDsk
-    jnc @2
-    mov ah,0C0h
-    mov cx,40h
-@1: push ax
+    jnc @found
+    mov ah,$C0
+    mov cx,$40
+@next:
+    push ax
     push cx
     call RunHyperDsk
     pop cx
     pop ax
-    jnc @2
-    loop @1
+    jnc @found
+    loop @next
     xor al,al
-    jmp @3
-@2: mov al,1
-@3:
+    jmp @done
+@found:
+    mov al,1
+@done:
 end;
 {$F-}
+
 { Run hyper dsk. }
-procedure RunHyperDsk3;
-assembler;
+procedure RunHyperDsk7; assembler;
 asm
-    mov ah,HypeNumValue
-    mov bx,4448h
-    int 2Fh
+    mov ah,FileFlag5Value
+    mov bx,$4448
+    int $2F
 end;
 {$F+}
+
 { Run hyper dsk. }
-procedure RunHyperDsk4;
-assembler;
+function RunHyperDsk8: byte; assembler;
 asm
     mov al,1
-    call RunHyperDsk3
+    call RunHyperDsk7
     mov al,dl
 end;
 { Run hyper dsk. }
-procedure RunHyperDsk5(Arg: integer);
-assembler;
-asm
+procedure RunHyperDsk9(Arg: word);
+begin
+  asm
     mov dl,byte ptr Arg
     mov al,2
-    call RunHyperDsk3
+    call RunHyperDsk7
+  end;
 end;
+
 { Run hyper dsk. }
-procedure RunHyperDsk6;
-assembler;
+function RunHyperDsk10: byte; assembler;
 asm
-    call RunHyperDsk4
+    call RunHyperDsk8
     push ax
     xor al,3
     push ax
-    call RunHyperDsk5
-    call RunHyperDsk5
+    call RunHyperDsk9
+    call RunHyperDsk9
 end;
 end.

@@ -1,193 +1,163 @@
 { Menus. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit MenuFmt;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
+uses TTypes;
 procedure StartClock(Clock: byte);
 function GetMenuFmt(Arg: byte): string;
 function ElapsedSecs(Clock: byte): longint;
 function ElapsedTicks(Clock: byte): longint;
 function MenuFmtReadTime2: string;
 function MenuFmtReadTime3: string;
-function GetMenuFmt2(Arg2: integer; Arg3: integer; Arg: integer): string;
+function GetMenuFmt2(Arg: word; Arg2: word; Arg3: word): string;
 function MenuFmtReadDate: string;
 function MenuFmtReadTime4: word;
 procedure WaitTicks(Ticks: longint);
 procedure ScanMenuFmt(Arg: longint);
 function MenuFmtReadDate2: byte;
-function TimeMenuFmt(Arg: longint): string;
+function TimeMenuFmt2(Arg: longint): string;
+procedure MenuFmtReadTime(Arg: byte);
 implementation
-uses StrUtil, TaskEnv, OpCrt;
-type
-  TBlock4=record case byte of 0: (f: byte); 1: (x: array[1..4] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  TVariantFieldRec=record case word of 0: (Temp: TStr10);
-    1: (Temp2: TStr11);
-    2: (Buf2: array[1..12] of byte);
-    3: (Filler: array[1..1] of byte; Val: byte);
-    4: (Filler2: array[1..2] of byte; Val2: byte) end;
-  TVariantFieldRec2=record case word of 0: (Temp: TStr10);
-    1: (Temp2: TStr11);
-    2: (Buf3: array[1..12] of byte);
-    3: (Filler3: array[1..1] of byte; Val: byte);
-    4: (Filler4: array[1..2] of byte; Val2: byte) end;
-  TVariantFieldRec3=record case word of 0: (Temp3: string);
-    1: (Buf4: array[1..256] of byte);
-    2: (Filler5: array[1..1] of byte; Val3: byte) end;
-  PString=^string;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, TaskEnv, StrUtil, OpCrt;
 var
-  MonthAbbrevBuffer: array[0..16379] of TBlock4 absolute MonthAbbrev;
-  MenuBufBuffer: array[0..16379] of longint absolute MenuBuf;
-  MenuBuf2Buffer: array[0..16379] of longint absolute MenuBuf2;
-  SetuNum4Value: byte absolute SetuNum4;
-  MenuNum10Value: byte absolute MenuNum10;
-  MenuNum11Value: byte absolute MenuNum11;
-  MenuNum4Index: integer absolute MenuNum4;
-  MenuNum5Index: integer absolute MenuNum5;
-  MenuNum8Index: integer absolute MenuNum8;
-  MenuNumView: TStr1 absolute MenuNum;
-  MenuNum2View: TStr1 absolute MenuNum2;
-  MenuNumText: string absolute MenuNum;
-  MenuNum2Text: string absolute MenuNum2;
-  MenuNum3Word: word absolute MenuNum3;
-  MenuNum4Word: word absolute MenuNum4;
-  MenuNum5Word: word absolute MenuNum5;
-  MenuNum6Word: word absolute MenuNum6;
-  MenuNum7Word: word absolute MenuNum7;
-  MenuNum8Word: word absolute MenuNum8;
-  MenuNum9Word: word absolute MenuNum9;
-  MenuNum10Word: word absolute MenuNum10;
-{$F+}
-procedure MenuFmtReadTime(Arg: byte); forward;
+  MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
+  MenuNum4Value: byte absolute MenuNum4;
+  StartTimes: array[0..1] of longint absolute MenuBuf;            { Clock start readings }
+  StopTimes: array[0..1] of longint absolute MenuBuf2;            { Clock end readings }
 { Read the system clock. }
 procedure MenuFmtReadTime(Arg: byte);
 begin
-  gettime(MenuNum3Word, MenuNum4Word, MenuNum5Word, MenuNum6Word);
-  MenuBuf2Buffer[Arg] := (MenuNum6Word + (((longint(MenuNum3Word) * 360000) + (longint(MenuNum4Word) * 6000)) + (longint(
-  MenuNum5Word) * 100)));
-  while (MenuBufBuffer[Arg]>MenuBuf2Buffer[Arg]) do
-    MenuBuf2Buffer[Arg] := (MenuBuf2Buffer[Arg] + 8640000);
+  gettime(ClockHour, ClockMinute, ClockSecond, ClockFrac);
+  StopTimes[Arg] := ClockFrac + (((longint(ClockHour) * 360000) + (longint(ClockMinute) * 6000)) + (longint(ClockSecond)
+  * 100));
+  while StartTimes[Arg]>StopTimes[Arg] do begin
+    StopTimes[Arg] := StopTimes[Arg] + 8640000;
+  end;
 end;
 { Record the start time in hundredths of a second. }
 procedure StartClock(Clock: byte);
 begin
-  gettime(MenuNum3Word, MenuNum4Word, MenuNum5Word, MenuNum6Word);
-  MenuBufBuffer[Clock] := (MenuNum6Word + (((longint(MenuNum3Word) * 360000) + (longint(MenuNum4Word) * 6000)) + (longint(
-  MenuNum5Word) * 100)));
+  gettime(ClockHour, ClockMinute, ClockSecond, ClockFrac);
+  StartTimes[Clock] := ClockFrac + (((longint(ClockHour) * 360000) + (longint(ClockMinute) * 6000)) + (longint(
+  ClockSecond) * 100));
 end;
 { Return the menu state. }
 function GetMenuFmt(Arg: byte): string;
-var Total: longint;
-  Num7: word absolute Total;
+var
+  Buf190: array[1..4] of byte;
+  Total8: longint absolute Buf190;
+  Num6: word absolute Buf190;
 begin
-  Total := ElapsedSecs(Arg);
-  MenuNum3Word := (Num7 div 3600);
-  MenuNum4Index := ((Total - (MenuNum3Word * 3600)) div 60);
-  MenuNum5Index := ((Total - (MenuNum3Word * 3600)) - (MenuNum4Word * 60));
-  GetMenuFmt := ZeroPad(MenuNum3Word, 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+MenuNum2Text+ZeroPad(MenuNum5Word, 2);
+  Total8 := ElapsedSecs(Arg);
+  ClockHour := Num6 div 3600;
+  ClockMinute := (Total8 - (3600 * ClockHour)) div 60;
+  ClockSecond := (Total8 - (3600 * ClockHour)) - (60 * ClockMinute);
+  GetMenuFmt := ZeroPad(ClockHour, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+MenuArea2+ZeroPad(ClockSecond, 2);
 end;
 { Return the number of whole seconds on this clock. }
 function ElapsedSecs(Clock: byte): longint;
 begin
   MenuFmtReadTime(Clock);
-  ElapsedSecs := ((MenuBuf2Buffer[Clock] - MenuBufBuffer[Clock]) div 100);
+  ElapsedSecs := (StopTimes[Clock] - StartTimes[Clock]) div 100;
 end;
 { Elapsed ticks. }
 function ElapsedTicks(Clock: byte): longint;
 begin
   MenuFmtReadTime(Clock);
-  ElapsedTicks := (MenuBuf2Buffer[Clock] - MenuBufBuffer[Clock]);
+  ElapsedTicks := StopTimes[Clock] - StartTimes[Clock];
 end;
 { Read the system clock. }
 function MenuFmtReadTime2: string;
-var Temp4: TVariantFieldRec;
+var
+  Buf191: array[1..10] of byte;
+  Val: byte absolute Buf191;
+  Val2: byte;
+  Val3: byte absolute Val2;
+  Val4: byte;
+  Temp: TStr10 absolute Val4;
 begin
-  gettime(MenuNum3Word, MenuNum4Word, MenuNum5Word, MenuNum6Word);
-  if (SetuNum4Value<>0) then
-    MenuFmtReadTime2 := ZeroPad(MenuNum3Word, 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+' '
-  else
-  begin
-    if (MenuNum3Word>=12) then
-      Temp4.Temp := ZeroPad((MenuNum3Word - 12), 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+'p'
-    else
-      Temp4.Temp := ZeroPad(MenuNum3Word, 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+'a';
-    if (copy(Temp4.Temp2, 1, 2)='00') then
-    begin
-      Temp4.Val := 49;
-      Temp4.Val2 := 50;
+  gettime(ClockHour, ClockMinute, ClockSecond, ClockFrac);
+  if (MenuFlag<>0) or (MenuFlag2<>0) then begin
+    MenuFmtReadTime2 := ZeroPad(ClockHour, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+' ';
+  end else begin
+    if ClockHour>=12 then begin
+      Temp := ZeroPad(ClockHour - 12, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+'p';
+    end else begin
+      Temp := ZeroPad(ClockHour, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+'a';
     end;
-    MenuFmtReadTime2 := Temp4.Temp2;
+    if copy(Temp, 1, 2)='00' then begin
+      Val3 := 49;
+      Val := 50;
+    end;
+    MenuFmtReadTime2 := Temp;
   end;
 end;
 { Read the system clock. }
 function MenuFmtReadTime3: string;
-var Temp4: TVariantFieldRec2;
+var
+  Buf191: array[1..10] of byte;
+  Val: byte absolute Buf191;
+  Val2: byte;
+  Val3: byte absolute Val2;
+  Val4: byte;
+  Temp: TStr10 absolute Val4;
 begin
-  gettime(MenuNum3Word, MenuNum4Word, MenuNum5Word, MenuNum6Word);
-  if (SetuNum4Value<>0) then
-    MenuFmtReadTime3 := ZeroPad(MenuNum3Word, 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+MenuNum2Text+ZeroPad(MenuNum5Word,
-  2)+' '
-  else
-  begin
-    if (MenuNum3Word>=12) then
-      Temp4.Temp := ZeroPad((MenuNum3Word - 12), 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+MenuNum2Text+ZeroPad(
-  MenuNum5Word, 2)+'p'
-    else
-      Temp4.Temp := ZeroPad(MenuNum3Word, 2)+MenuNum2Text+ZeroPad(MenuNum4Word, 2)+MenuNum2Text+ZeroPad(MenuNum5Word, 2)+
-  'a';
-    if (copy(Temp4.Temp2, 1, 2)='00') then
-    begin
-      Temp4.Val := 49;
-      Temp4.Val2 := 50;
+  gettime(ClockHour, ClockMinute, ClockSecond, ClockFrac);
+  if (MenuFlag<>0) or (MenuFlag2<>0) then begin
+    MenuFmtReadTime3 := ZeroPad(ClockHour, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+MenuArea2+ZeroPad(ClockSecond, 2)+' ';
+  end else begin
+    if ClockHour>=12 then begin
+      Temp := ZeroPad(ClockHour - 12, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+MenuArea2+ZeroPad(ClockSecond, 2)+'p';
+    end else begin
+      Temp := ZeroPad(ClockHour, 2)+MenuArea2+ZeroPad(ClockMinute, 2)+MenuArea2+ZeroPad(ClockSecond, 2)+'a';
     end;
-    MenuFmtReadTime3 := Temp4.Temp2;
+    if copy(Temp, 1, 2)='00' then begin
+      Val3 := 49;
+      Val := 50;
+    end;
+    MenuFmtReadTime3 := Temp;
   end;
 end;
 { Return the menu state. }
-function GetMenuFmt2(Arg2: integer; Arg3: integer; Arg: integer): string;
-var ParamView: word absolute Arg2;
-  Num8: word absolute Arg3;
-  Num9: word absolute Arg;
+function GetMenuFmt2(Arg: word; Arg2: word; Arg3: word): string;
 begin
-  if (SetuNum4Value<>0) then
-    GetMenuFmt2 := ZeroPad(ParamView, 2)+MenuNum2Text+ZeroPad(Num8, 2)+MenuNum2Text+ZeroPad(Num9, 2)+' '
-  else
-  begin
-    if (ParamView>=12) then
-      GetMenuFmt2 := ZeroPad((ParamView - 12), 2)+MenuNum2Text+ZeroPad(Num8, 2)+MenuNum2Text+ZeroPad(Num9, 2)+'p'
-    else
-      GetMenuFmt2 := ZeroPad(ParamView, 2)+MenuNum2Text+ZeroPad(Num8, 2)+MenuNum2Text+ZeroPad(Num9, 2)+'a';
+  if (MenuFlag<>0) or (MenuFlag2<>0) then begin
+    GetMenuFmt2 := ZeroPad(Arg, 2)+MenuArea2+ZeroPad(Arg2, 2)+MenuArea2+ZeroPad(Arg3, 2)+' ';
+  end else begin
+    if Arg>=12 then begin
+      GetMenuFmt2 := ZeroPad(Arg - 12, 2)+MenuArea2+ZeroPad(Arg2, 2)+MenuArea2+ZeroPad(Arg3, 2)+'p';
+    end else begin
+      GetMenuFmt2 := ZeroPad(Arg, 2)+MenuArea2+ZeroPad(Arg2, 2)+MenuArea2+ZeroPad(Arg3, 2)+'a';
+    end;
   end;
 end;
 { Read the system date. }
 function MenuFmtReadDate: string;
 begin
-  getdate(MenuNum7Word, MenuNum8Word, MenuNum9Word, MenuNum10Word);
-  MenuFmtReadDate := NumberField(MenuNum9Word, 2)+MenuNumText+PString(@MonthAbbrevBuffer[MenuNum8Index].f)^+MenuNumText+
-  LongStr(MenuNum7Word);
+  getdate(MenuNum, MenuNum2, MenuNum3, MenuNum4);
+  MenuFmtReadDate := NumberField(MenuNum3, 2)+MenuArea+MonthAbbrevBuffer[MenuNum2]+MenuArea+LongStr(MenuNum);
 end;
 { Read the system clock. }
 function MenuFmtReadTime4: word;
 begin
-  gettime(MenuNum3Word, MenuNum4Word, MenuNum5Word, MenuNum6Word);
-  MenuFmtReadTime4 := ((MenuNum3Word * 60) + MenuNum4Word);
+  gettime(ClockHour, ClockMinute, ClockSecond, ClockFrac);
+  MenuFmtReadTime4 := (60 * ClockHour) + ClockMinute;
 end;
 { Mark the start of the interval. }
 procedure WaitTicks(Ticks: longint);
-var padL: array[1..4] of byte;
+var
+  Arg4: array[1..4] of byte;
 begin
   StartClock(0);
-  while (ElapsedTicks(0)<Ticks) do
+  while ElapsedTicks(0)<Ticks do begin
     RunTaskEnv2;
+  end;
 end;
 { Scan the menu state. }
 procedure ScanMenuFmt(Arg: longint);
 begin
-  Arg := (Arg div 20);
-  while ((Arg>0) and (KeyReady=0)) do
-  begin
+  Arg := Arg div 20;
+  while (Arg>0) and (KeyReady=0) do begin
     WaitTicks(20);
     dec(Arg, 1);
   end;
@@ -195,26 +165,32 @@ end;
 { Read the system date. }
 function MenuFmtReadDate2: byte;
 begin
-  getdate(MenuNum7Word, MenuNum8Word, MenuNum9Word, MenuNum10Word);
-  MenuFmtReadDate2 := MenuNum10Value;
+  getdate(MenuNum, MenuNum2, MenuNum3, MenuNum4);
+  MenuFmtReadDate2 := MenuNum4Value;
 end;
 { Mark the start of the interval. }
-function TimeMenuFmt(Arg: longint): string;
-var Total: longint;
-  Temp5: longint;
-  Temp6: TVariantFieldRec3;
+function TimeMenuFmt2(Arg: longint): string;
+var
+  Buf190: array[1..4] of byte;
+  Total8: longint absolute Buf190;
+  Buf192: array[1..4] of byte;
+  Temp2: longint absolute Buf192;
+  Buf193: array[1..254] of byte;
+  Val5: byte;
+  Val6: byte absolute Val5;
+  Val7: byte;
+  Temp3: string absolute Val7;
 begin
-  Total := (Arg div 60);
-  Temp5 := (Arg mod 60);
-  str(Temp5: 2, Temp6.Temp3);
-  if (Temp6.Val3=32) then
-    Temp6.Val3 := 48;
-  TimeMenuFmt := NumberField(Total, 4)+MenuNum2Text+Temp6.Temp3;
+  Total8 := Arg div 60;
+  Temp2 := Arg mod 60;
+  str(Temp2: 2, Temp3);
+  if Val6=32 then begin
+    Val6 := 48;
+  end;
+  TimeMenuFmt2 := NumberField(Total8, 4)+MenuArea2+Temp3;
 end;
 begin
-  for MenuNum11Value := 0 to 8 do
-    StartClock(MenuNum11Value);
-  SetuNum4Value := 1;
-  MenuNum2View := ':';
-  MenuNumView := '-';
+  for MenuFlag3 := 0 to 8 do begin
+    StartClock(MenuFlag3);
+  end;
 end.

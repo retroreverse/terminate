@@ -1,235 +1,246 @@
 { Interrupt detection. }
-{$A+,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A+,D-,L-,N-,E-,P-,T-}
 unit IrqProbe;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure RunIrqProbe;
+uses TTypes;
+procedure RunIrqProbe(var Arg; Arg2: word);
 procedure DispatchIrqProbe; interrupt;
 implementation
-uses UserCfg, ApUart, ApCom, ApPort, HexTools;
-type
-  NvQ=procedure(var Arg);
-  NvblbbbiiiQ=procedure(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: integer; Arg8:
-  integer; Arg9: integer);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (ItemValue: byte) end;
-  TVariantFieldRec=record case word of 0: (Idx: integer);
-    1: (Val: byte);
-    2: (Buf2: array[1..2] of byte);
-    3: (Filler: array[1..1] of byte; Val2: byte) end;
-  PDataView=^TDataView;
+uses Dos, Overlay, TermCnst, TermVars, ApUart, ApCom, HexTools, ApPort;
 var
-  IrqPLong2View: NvQ absolute IrqPLong2;
-  IrqPLongView: NvblbbbiiiQ absolute IrqPLong;
-  PortAddressesBuffer: array[0..32759] of integer absolute PortAddresses;
-  IrqOffsetsValue: byte absolute IrqOffsets;
-  IrqPFlagValue: byte absolute IrqPFlag;
-  IrqCascadeValue: byte absolute IrqCascade;
-  ConfFlag48Value: byte absolute ConfFlag48;
-  InfoFlag169Value: byte absolute InfoFlag169;
-  IrqPFlag2Value: byte absolute IrqPFlag2;
-  DigiNum3Index: integer absolute DigiNum3;
-  UILong4Index: integer absolute UILong4;
-  IrqPFlag2Flag: boolean absolute IrqPFlag2;
-{$F+}
+  PortAddressesBuffer: array[0..1] of word absolute PortAddresses;
+  IrqPAddrView: TCallBack4 absolute IrqPAddr;
+  IrqPAddr2View: TCallBack5 absolute IrqPAddr2;
 { Dispatch irq probe. }
 procedure DispatchIrqProbe;
-var Val3: byte;
+var
+  Val: byte;
+  Val2: byte absolute Val;
 begin
-  Val3 := Port[UILong4Index+2];
-  while (Val3 and 1)=0 do
-  begin
-    case Val3 of
-      6: ConfFlag48Value := Port[UILong4Index+5];
-      4, 12: ConfFlag48Value := Port[UILong4Index];
+  Val2 := port[PhonNum3 + 2];
+  while (Val2 and 1)=0 do begin
+    case Val2 of
+      6: begin
+        PhonFlag40 := port[PhonNum3 + 5];
+      end;
+      4, 12: begin
+        PhonFlag40 := port[PhonNum3];
+      end;
       2: begin
-           InfoFlag169Value := 1;
-           Port[UILong4Index+1] := 0;
-         end;
-      0: ConfFlag48Value := Port[UILong4Index+6];
+        FidoFlag23 := 1;
+        port[PhonNum3 + 1] := 0;
+      end;
+      0: begin
+        PhonFlag40 := port[PhonNum3 + 6];
+      end;
     end;
-    Val3 := Port[UILong4Index+2];
+    Val2 := port[PhonNum3 + 2];
   end;
-  if IrqPFlag2Value<>0 then Port[$A0] := $20;
-  Port[$20] := $20;
+  if FileFlag33<>0 then begin
+    port[160] := 32;
+  end;
+  port[32] := 32;
 end;
 { Run irq probe. }
-procedure RunIrqProbe;
-var Val3: byte;
-  Temp: shortint absolute Val3;
-  Val4: byte;
-  Addr: pointer;
+procedure RunIrqProbe(var Arg; Arg2: word);
+var
+  Val: byte;
+  Val2: byte absolute Val;
+  Temp: shortint absolute Val;
+  Val3: byte;
+  Val4: byte absolute Val3;
+  Buf190: array[1..4] of byte;
+  Addr: pointer absolute Buf190;
   Val5: byte;
-  Val6: byte;
+  Val6: byte absolute Val5;
   Val7: byte;
-  Addr2: pointer;
-  Val8: byte absolute Addr2;
+  Val8: byte absolute Val7;
+  Val9: byte;
+  Val10: byte absolute Val9;
+  Buf191: array[1..5] of byte;
+  Val11: byte absolute Buf191;
+  Addr2: pointer absolute Buf191;
   { Set irq probe. }
   procedure SetIrqProbe;
   begin
-    Port[(UILong4Index + 3)] := 0;
-    Port[(UILong4Index + 4)] := 8;
-    Port[(UILong4Index + 1)] := 2;
+    port[PhonNum3 + 3] := 0;
+    port[PhonNum3 + 4] := 8;
+    port[PhonNum3 + 1] := 2;
   end;
   { Set irq probe. }
   procedure SetIrqProbe2;
   begin
-    Port[(UILong4Index + 1)] := 0;
-    Port[(UILong4Index + 4)] := 0;
-    Port[(UILong4Index + 3)] := 0;
+    port[PhonNum3 + 1] := 0;
+    port[PhonNum3 + 4] := 0;
+    port[PhonNum3 + 3] := 0;
   end;
   { Save the interrupt vector. }
-  procedure IrqProbeSetVector(Val9: byte);
+  procedure IrqProbeSetVector(Val12: byte);
   begin
-    if (Val9<=7) then
-    begin
-      getintvec((Val9 + 8), Addr);
-      setintvec((Val9 + 8), @DispatchIrqProbe);
-    end
-    else
-    begin
-      getintvec((Val9 + 104), Addr);
-      setintvec((Val9 + 104), @DispatchIrqProbe);
+    if Val12<=7 then begin
+      getintvec(Val12 + 8, Addr);
+      setintvec(Val12 + 8, @DispatchIrqProbe);
+    end else begin
+      getintvec(Val12 + 104, Addr);
+      setintvec(Val12 + 104, @DispatchIrqProbe);
     end;
   end;
   { Irq probe set vector. }
-  procedure IrqProbeSetVector2(Val9: byte);
+  procedure IrqProbeSetVector2(Val12: byte);
   begin
-    if (Val9<=7) then
-      setintvec((Val9 + 8), Addr)
-    else
-      setintvec((Val9 + 104), Addr);
+    if Val12<=7 then begin
+      setintvec(Val12 + 8, Addr);
+    end else begin
+      setintvec(Val12 + 104, Addr);
+    end;
   end;
   { Dispatch irq probe. }
-  procedure DispatchIrqProbe2(Val9: byte);
-  var Val10: byte;
-    Val11: byte;
-    Val12: byte;
-    Idx2: integer;
+  procedure DispatchIrqProbe2(Val12: byte);
+  var
+    Val13: byte;
+    Val14: byte absolute Val13;
+    Val15: byte;
+    Val16: byte absolute Val15;
+    Val17: byte;
+    Val18: byte absolute Val17;
+    Buf192: array[1..3] of byte;
+    Num6: word absolute Buf192;
   begin
-    Val5 := Port[33];
-    case Val9 of
-      0..7:
-      begin
-        Val12 := (1 shl Val9);
-        Idx2 := 33;
+    Val6 := port[33];
+    case Val12 of
+      0..7: begin
+        Val18 := 1 shl Val12;
+        Num6 := 33;
       end;
-      8..15:
-      begin
-        Val12 := (1 shl (Val9 - 8));
-        Idx2 := 161;
+      8..15: begin
+        Val18 := 1 shl (Val12 - 8);
+        Num6 := 161;
       end;
     end;
     asm
-    pushf
-    cli
-end;
-    Val10 := Port[Idx2];
-    Val11 := (not Val12);
-    Port[Idx2] := (Val10 and Val11);
-    if (Val9>7) then
-    begin
-      Val11 := Port[33];
-      Port[33] := (Val11 and 251);
+      pushf
+      cli
+    end;
+    Val14 := port[Num6];
+    Val16 := not Val18;
+    port[Num6] := Val14 and Val16;
+    if Val12>7 then begin
+      Val16 := port[33];
+      port[33] := Val16 and 251;
     end;
     asm
-    popf
-end;
-    IrqPFlag2Flag := (Val9>7);
+      popf
+    end;
+    FileFlag33 := byte(Val12>7);
   end;
   { Dispatch irq probe. }
-  procedure DispatchIrqProbe3(Val9: byte);
-  var Val10: byte;
-    Val11: byte;
-    Idx3: integer;
+  procedure DispatchIrqProbe3(Val12: byte);
+  var
+    Val13: byte;
+    Val14: byte absolute Val13;
+    Val15: byte;
+    Val16: byte absolute Val15;
+    Buf193: array[1..2] of byte;
+    Num7: word absolute Buf193;
   begin
-    case Val9 of
-      0..7:
-      begin
-        Val11 := (1 shl Val9);
-        Idx3 := 33;
+    case Val12 of
+      0..7: begin
+        Val16 := 1 shl Val12;
+        Num7 := 33;
       end;
-      8..15:
-      begin
-        Val11 := (1 shl (Val9 - 8));
-        Idx3 := 161;
+      8..15: begin
+        Val16 := 1 shl (Val12 - 8);
+        Num7 := 161;
       end;
     end;
     asm
-    pushf
-    cli
-end;
-    Val10 := Port[Idx3];
-    Port[Idx3] := (Val10 or Val11);
+      pushf
+      cli
+    end;
+    Val14 := port[Num7];
+    port[Num7] := Val14 or Val16;
     asm
-    popf
-end;
+      popf
+    end;
   end;
   { Write a line of text. }
   procedure IrqProbeWriteLine;
-  var Temp2: TVariantFieldRec;
-    Val12: byte;
+  var
+    Val13: byte;
+    Val14: byte absolute Val13;
+    Val15: byte;
+    Val16: byte absolute Val15;
+    Num8: word absolute Val15;
+    Val17: byte;
+    Val18: byte absolute Val17;
   begin
-    Temp2.Idx := 96;
+    Num8 := 96;
     asm
-    pushf
-    cli
-end;
-    Port[(UILong4Index + 3)] := 128;
-    Port[(UILong4Index + 0)] := Temp2.Val;
-    Port[(UILong4Index + 1)] := Temp2.Val2;
+      pushf
+      cli
+    end;
+    port[PhonNum3 + 3] := 128;
+    port[PhonNum3 + 0] := Val16;
+    port[PhonNum3 + 1] := Val14;
     asm
-    popf
-end;
-    Val12 := 0;
-    Val12 := ((IrqOffsetsValue or IrqPFlagValue) or IrqCascadeValue);
-    Port[(UILong4Index + 3)] := Val12;
+      popf
+    end;
+    Val18 := 0;
+    Val18 := (IrqPFlag or IrqPFlag2) or IrqPFlag3;
+    port[PhonNum3 + 3] := Val18;
   end;
 begin
-  Val7 := Port[33];
-  for Val3 := 0 to 7 do
-    UILong4Index := PortAddressesBuffer[Temp];
-  if (UartTest1(UILong4Index) and UartTest2(UILong4Index)) then
-  begin
+  Val10 := port[33];
+  for Val2 := 0 to 7 do begin
+    PhonNum3 := PortAddressesBuffer[Temp];
+  end;
+  if (UartTest1(PhonNum3)<>0) and (UartTest2(PhonNum3)<>0) then begin
     SetIrqProbe2;
     IrqProbeWriteLine;
   end;
-  for Val3 := 0 to 7 do
-  begin
-    IrqPLongView(Val8, Val3, 2400, 0, 8, 1, 1024, 1024, 0);
-    if (DigiNum3Index=0) then
-    begin
-      if (ClassifyUart(GetBaseAddr(Addr2), 0)=4) then
+  for Val2 := 0 to 7 do begin
+    IrqPAddrView(@Val11, Val2, 2400, 0, 8, 1, 1024, 1024, 0);
+    if PortResult=0 then begin
+      if (ClassifyUart(GetBaseAddr(Addr2), 0))=4 then begin
         SetFifoBuffering(GetBaseAddr(Addr2), 0, 0);
-      IrqPLong2View(Val8);
+      end;
+      IrqPAddr2View(@Val11);
     end;
-    UILong4Index := PortAddressesBuffer[Temp];
-    if (UartTest1(UILong4Index) and UartTest2(UILong4Index)) then
-    begin
-      write(' Found   ', ComNameString(Val3), ', $'+HexWord(UILong4Index)+', testing...');
+    PhonNum3 := PortAddressesBuffer[Temp];
+    if (UartTest1(PhonNum3)<>0) and (UartTest2(PhonNum3)<>0) then begin
+      if byte(Arg)=0 then begin
+        write(output, ' Found   ', ComNameString(Val2), ', $'+HexWord(PhonNum3)+', testing...');
+      end;
       Val4 := 0;
-      for Val6 := 2 to 7 do
-      begin
-        InfoFlag169Value := 0;
-        IrqProbeSetVector(Val6);
-        DispatchIrqProbe2(Val6);
+      for Val8 := 2 to 7 do begin
+        FidoFlag23 := 0;
+        IrqProbeSetVector(Val8);
+        DispatchIrqProbe2(Val8);
         SetIrqProbe;
-        if (InfoFlag169Value<>0) then
-        begin
-          writeln(' uses IRQ ', Val6);
+        if FidoFlag23<>0 then begin
+          if byte(Arg)=0 then begin
+            writeln(output, ' uses IRQ ', Val8);
+          end else begin
+            TOctetAt0(Arg)[Temp + 1] := Val8;
+          end;
           Val4 := 1;
         end;
-        DispatchIrqProbe3(Val6);
-        IrqProbeSetVector2(Val6);
+        DispatchIrqProbe3(Val8);
+        IrqProbeSetVector2(Val8);
         SetIrqProbe2;
       end;
-      if (Val4=0) then
-        writeln(' could not detect IRQ sorry');
-    end
-    else
-      writeln(' No chip ', ComNameString(Val3), ', $'+HexWord(UILong4Index));
+      if (Val4=0) and (byte(Arg)=0) then begin
+        writeln(output, ' could not detect IRQ sorry');
+      end;
+    end else begin
+      if byte(Arg)=0 then begin
+        writeln(output, ' No chip ', ComNameString(Val2), ', $'+HexWord(PhonNum3));
+      end;
+    end;
   end;
-  write(' (This function will not detect on all machines/IRQ''s)');
-  Port[33] := Val7;
+  if byte(Arg)=0 then begin
+    write(output, ' (This function will not detect on all machines/IRQ''s)');
+  end;
+  port[33] := Val10;
 end;
 end.

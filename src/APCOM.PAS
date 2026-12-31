@@ -1,616 +1,583 @@
 { Communications port services. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApCom;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure ChangeBufferSizes(Arg: pointer; Arg2: integer; Arg3: integer);
-procedure ApComStartTimer(Arg4: longint; var Arg2; Arg3: integer);
-procedure PutString(Arg: pointer; Arg3: string);
-procedure ApComCopyData(Arg5: pointer; var Arg4; Arg: integer; var Arg3);
-procedure FlushInBuffer(Arg2: integer; Arg3: integer);
-procedure FlushOutBuffer(Arg2: integer; Arg3: integer);
-function InBuffUsed(Arg2: integer; Arg3: integer): word;
-function OutBuffUsed(Arg3: longint): word;
-function OutBuffFree(Arg2: integer; Arg3: integer): word;
-procedure DrainOutBuffer(Arg2: pointer; Arg3: integer);
-procedure SWFlowEnable(Arg4: integer; Arg: integer; Arg2: integer; Arg3: integer);
-procedure RunApCom(Arg2: integer; Arg3: integer);
-function GetApCom(Arg3: longint): byte;
-procedure HWFlowEnable(Arg6: integer; Arg4: integer; Arg: integer; Arg2: integer; Arg3: integer);
-procedure RunApCom2(Arg2: integer; Arg3: integer);
-function GetApCom2(Arg3: longint): byte;
-procedure SetDTR(Arg2: pointer; Arg3: byte);
-procedure SetRTS(Arg2: pointer; Arg3: byte);
-function CheckCTS(Arg2: integer; Arg3: integer): boolean;
-function CheckDSR(Arg2: integer; Arg3: integer): boolean;
-function GetApCom3(Arg2: integer; Arg3: integer): boolean;
-function CheckDeltaRI(Arg2: integer; Arg3: integer): boolean;
-function GetBaseAddr(Arg3: pointer): integer;
-procedure SetApCom3(Arg: pointer; Arg3: pointer);
-procedure SetApCom4(Arg: pointer; Arg3: pointer);
-function ProtocolInProgress(Arg3: pointer): byte;
-function ApComCheckTimer(Arg: pointer; Arg3: TByteArray8): boolean;
-procedure SetApCom5(Arg: integer; Arg2: integer; Arg3: integer);
+uses TTypes;
+procedure ChangeBaud(Arg: pointer; Arg2: longint);
+procedure ChangeParity(Arg: pointer; Arg2: byte);
+procedure ChangeDataBits(Arg: pointer; Arg2: byte);
+procedure ChangeStopBits(Arg: pointer; Arg2: byte);
+procedure ChangeBufferSizes(Arg: pointer; Arg2: word; Arg3: word);
+procedure PutString(Arg: pointer; Arg2: string);
+procedure ApComCopyData(Arg: pointer; var Arg2; Arg3: word; var Arg4);
+procedure FlushInBuffer(Arg: longint);
+procedure FlushOutBuffer(Arg: longint);
+function InBuffUsed(Arg: longint): word;
+function OutBuffUsed(Arg: longint): word;
+function OutBuffFree(Arg: longint): word;
+procedure DrainOutBuffer(Arg: pointer; Arg2: word);
+procedure SWFlowEnable(Arg: longint; Arg2: word; Arg3: word);
+procedure SWFlowEnableOpt(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
+procedure RunApCom(Arg: longint);
+function GetApCom(Arg: longint): byte;
+procedure HWFlowEnable(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
+procedure RunApCom2(Arg: longint);
+function GetApCom2(Arg: longint): byte;
+procedure SetDTR(Arg: pointer; Arg2: byte);
+procedure SetRTS(Arg: pointer; Arg2: byte);
+function CheckCTS(Arg: longint): byte;
+function CheckDSR(Arg: longint): byte;
+function GetApCom3(Arg: longint): byte;
+function CheckDeltaRI(Arg: longint): byte;
+function GetBaseAddr(Arg: pointer): word;
+procedure SetApCom3(Arg: pointer; Arg2: pointer);
+procedure SetApCom6(Arg: pointer; Arg2: pointer);
+function ProtocolInProgress(Arg: pointer): byte;
+function ApComCheckTimer(Arg: pointer; Arg2: TByteArray8): byte;
+procedure SetApCom5(Arg: word; Arg2: word; Arg3: word);
+procedure PutBlock(Arg: pointer; var Arg2; Arg3: word; var Arg4);
+function GetModemStatusPrim(Arg: pointer; Arg2: byte): byte;
 implementation
-uses ApTimer, ApMisc, HeapUtil;
+uses Dos, Overlay, TermCnst, TermVars, ApTimer, ApMisc, HeapUtil;
 type
-  Temp=array[0..65519] of byte;
-  NB=function: byte;
-  NlB=function(Arg7: longint): byte;
-  NlQ=procedure(Arg7: longint);
-  TWriteProc=procedure(Arg7: longint; Arg8: byte);
-  NlbbQ=procedure(Arg7: longint; Arg8: byte; Arg9: byte);
-  NlbiiiQ=procedure(Arg7: longint; Arg8: byte; Arg9: integer; Arg10: integer; Arg11: integer);
-  NlbliQ=procedure(Arg7: longint; Arg8: byte; Arg9: longint; Arg10: integer);
-  NliQ=procedure(Arg7: longint; Arg8: integer);
-  TReadProc=procedure(Arg7: longint; var Arg8);
-  NlvvvvQ=procedure(Arg7: longint; var Arg8; var Arg9; var Arg10; var Arg11);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Val: byte);
-    1: (Buf2: array[0..254] of byte);
-    2: (Total: longint);
-    3: (Addr: pointer);
-    4: (Filler: array[1..2] of byte; Idx: integer);
-    5: (Filler2: array[1..10] of byte; Idx2: integer);
-    6: (Filler3: array[1..80] of byte; Val2: byte);
-    7: (Filler4: array[1..81] of byte; Val3: byte);
-    8: (Filler5: array[1..93] of byte; Val4: byte);
-    9: (Filler6: array[1..107] of byte; Val5: byte);
-    10: (Filler7: array[1..120] of byte; Temp2: NB);
-    11: (Filler8: array[1..120] of byte; Total2: longint) end;
-  TVariantFieldRec=record case word of 0: (Filler9: array[1..4] of byte; ItemIndex: integer);
-    1: (Filler10: array[1..6] of byte; ItemIndex2: integer);
-    2: (Filler11: array[1..26] of byte; ItemCount: longint);
-    3: (Filler12: array[1..30] of byte; ItemCount2: longint);
-    4: (Filler13: array[1..34] of byte; ItemCount3: longint);
-    5: (Filler14: array[1..38] of byte; ItemCount4: longint);
-    6: (Filler15: array[1..38] of byte; ItemIndex3: integer) end;
-  TVariantFieldRec2=record case word of 0: (Filler16: array[1..8] of byte; ItemIndex4: integer);
-    1: (Filler17: array[1..10] of byte; ItemIndex5: integer);
-    2: (Filler18: array[1..42] of byte; ItemCount5: longint);
-    3: (Filler19: array[1..46] of byte; ItemCount6: longint);
-    4: (Filler20: array[1..50] of byte; ItemCount7: longint);
-    5: (Filler21: array[1..54] of byte; ItemCount8: longint);
-    6: (Filler22: array[1..54] of byte; ItemIndex6: integer) end;
-  TVariantFieldRec3=record case word of 0: (Filler23: array[1..4] of byte; ItemIndex7: integer);
-    1: (Filler24: array[1..58] of byte; ItemCount9: longint);
-    2: (Filler25: array[1..62] of byte; ItemCount10: longint);
-    3: (Filler26: array[1..66] of byte; ItemCount11: longint);
-    4: (Filler27: array[1..70] of byte; ItemCount12: longint);
-    5: (Filler28: array[1..70] of byte; ItemIndex8: integer) end;
-  TVariantFieldRec4=record case word of 0: (Filler29: array[1..4] of byte; ItemIndex9: integer);
-    1: (Filler30: array[1..8] of byte; ItemIndex10: integer);
-    2: (Filler31: array[1..26] of byte; ItemValue: byte);
-    3: (Filler32: array[1..42] of byte; ItemValue2: byte);
-    4: (Filler33: array[1..58] of byte; ItemValue3: byte);
-    5: (Filler34: array[1..93] of byte; ItemValue4: byte);
-    6: (Filler35: array[1..94] of byte; ItemValue5: byte) end;
-  TVariantFieldRec5=record case word of 0: (Filler36: array[1..10] of byte; ItemIndex11: integer);
-    1: (Filler37: array[1..42] of byte; ItemPtr: pointer);
-    2: (Filler38: array[1..42] of byte; ItemCount13: longint);
-    3: (Filler39: array[1..46] of byte; ItemIndex12: integer);
-    4: (Filler40: array[1..46] of byte; ItemPtr2: pointer);
-    5: (Filler41: array[1..46] of byte; ItemCount14: longint);
-    6: (Filler42: array[1..46] of byte; ItemWord: word);
-    7: (Filler43: array[1..50] of byte; ItemWord2: word);
-    8: (Filler44: array[1..54] of byte; ItemIndex13: integer);
-    9: (Filler45: array[1..54] of byte; ItemCount15: longint) end;
-  TVariantFieldRec6=record case word of 0: (Filler46: array[1..80] of byte; ItemValue6: byte) end;
-  TVariantFieldRec7=record case word of 0: (Filler47: array[1..112] of byte; ItemCount16: longint);
-    1: (Filler48: array[1..116] of byte; ItemCount17: longint) end;
-  POctet=^byte;
-  PInteger=^integer;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec2;
-  PVariant3=^TVariantFieldRec3;
-  PVariant4=^TVariantFieldRec4;
-  PVariant5=^TVariantFieldRec5;
-  PVariant6=^TVariantFieldRec6;
-  PVariant7=^TVariantFieldRec7;
+  TBlock79=record case byte of 0: (p: array[0..120] of byte; v: longint) end; PField=^TBlock79;
+  THandler=procedure(Arg5: longint; Arg: pointer; Arg2: pointer; Arg3: pointer; Arg4: pointer);
+  THandler2=procedure(Arg5: longint; Arg: byte; Arg2: word; Arg3: word; Arg4: word);
+  TFields=record case byte of 0: (Buf190: array[0..95] of byte; Val: byte); 1: (Buf191: array[0..96] of byte;
+Val2: byte); 2: (Buf192: array[0..97] of byte; Val3: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf190: array[0..96] of byte; Val2: byte); 1: (Buf191: array[0..97] of byte;
+Val3: byte) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf190: array[0..95] of byte; Val: byte); 1: (Buf191: array[0..97] of byte;
+Val3: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf190: array[0..95] of byte; Val: byte); 1: (Buf191: array[0..96] of byte;
+Val2: byte) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Buf190: array[0..3] of byte; Num6: word); 1: (Buf191: array[0..5] of byte; Num7: word);
+2: (Buf192: array[0..29] of byte; Total8: longint); 3: (Buf193: array[0..25] of byte; Total9: longint); 4: (Buf194:
+  array[0..33] of
+byte; Total10: longint); 5: (Buf195: array[0..37] of byte; Total11: longint); 6: (Buf196: array[0..37] of byte; Num8:
+  word) end;
+  PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf197: array[0..7] of byte; Num9: word); 1: (Buf198: array[0..9] of byte; Num10:
+  word);
+2: (Buf199: array[0..45] of byte; Total12: longint); 3: (Buf200: array[0..41] of byte; Total13: longint); 4: (Buf201:
+  array[0..49] of
+byte; Total14: longint); 5: (Buf202: array[0..53] of byte; Total15: longint); 6: (Buf203: array[0..53] of byte; Num11:
+  word) end;
+  PFields6=^TFields6;
+  TFields7=record case byte of 0: (Buf204: array[0..61] of byte; Total16: longint); 1: (Buf205: array[0..57] of byte;
+Total17: longint); 2: (Buf206: array[0..65] of byte; Total18: longint); 3: (Buf207: array[0..69] of byte; Total19:
+  longint); 4: (
+  Buf208: array[0..69] of byte; Num12: word); 5: (Buf209: array[0..3] of byte; Num13: word) end; PFields7=^TFields7;
+  TFields8=record case byte of 0: (Buf210: array[0..92] of byte; Val4: byte); 1: (Buf211: array[0..3] of byte; Num14:
+  word);
+ 2: (Buf212: array[0..25] of byte; Val5: byte); 3: (Buf213: array[0..93] of byte; Val6: byte); 4: (Buf214: array[0..57]
+  of byte;
+ Val7: byte); 5: (Buf215: array[0..41] of byte; Val8: byte); 6: (Buf216: array[0..7] of byte; Num15: word) end;
+  PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf190: array[0..45] of byte; Num16: word); 1: (Buf191: array[0..49] of byte;
+Num17: word); 2: (Buf192: array[0..53] of byte; Num18: word); 3: (Buf193: array[0..45] of byte; Addr: pointer); 4: (
+  Buf194: array[0..41] of byte; Addr2: pointer); 5: (Buf195: array[0..45] of byte; Total20: longint); 6: (Buf196:
+  array[0..41] of
+byte; Total21: longint); 7: (Buf217: array[0..9] of byte; Num19: word); 8: (Buf218: array[0..53] of byte; Total22:
+  longint) end;
+  PFields9=^TFields9;
+  TFields10=record case byte of 0: (Buf190: array[0..80] of byte; Val9: byte) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf190: array[0..80] of byte; Val9: byte) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Buf190: array[0..79] of byte; Val10: byte) end; PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf190: array[0..112] of byte; Total23: longint); 1: (Buf191: array[0..116] of byte;
+Total24: longint) end; PFields13=^TFields13;
 var
-  UILong2View: NlB absolute UILong2;
-  DigiLong5View: NlB absolute DigiLong5;
-  DigiLong6View: NlB absolute DigiLong6;
-  DigiLong7View: NlB absolute DigiLong7;
-  UartLong8View: NlQ absolute UartLong8;
-  UILongView: TWriteProc absolute UILong;
-  MainLongView: TWriteProc absolute MainLong;
-  UtilLong11View: NlbbQ absolute UtilLong11;
-  DigiLong10View: NlbbQ absolute DigiLong10;
-  ComLong2View: NlbiiiQ absolute ComLong2;
-  ComLong3View: NlbiiiQ absolute ComLong3;
-  ComLong2View2: NlbliQ absolute ComLong2;
-  ComLong3View2: NlbliQ absolute ComLong3;
-  DigiLong3View: NliQ absolute DigiLong3;
-  RegFLongView: TReadProc absolute RegFLong;
-  DigiLong9View: NlvvvvQ absolute DigiLong9;
-  PortFlagValue: byte absolute PortFlag;
-  DigiNum3Index: integer absolute DigiNum3;
-  ComLongPtr: pointer absolute ComLong;
-  DigiNum3Word: word absolute DigiNum3;
-{$F+}
-procedure PutBlock(Arg5: pointer; var Arg4; Arg: integer; var Arg3); forward;
-function GetModemStatusPrim(Arg2: pointer; Arg3: byte): byte; forward;
+  EngAddr10View: TCallBack14 absolute EngAddr10;
+  FaxCAddr2View: TCallBack8 absolute FaxCAddr2;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  UartAddr5View: TCallBack6 absolute UartAddr5;
+  MainAddrView: TCallBack2 absolute MainAddr;
+  FaxCAddr3View: TCallBack9 absolute FaxCAddr3;
+  DigiAddr3View: TCallBack3 absolute DigiAddr3;
+  DigiAddr4View: THandler2 absolute DigiAddr4;
+  DigiAddr5View: TCallBack3 absolute DigiAddr5;
+  DigiAddr6View: THandler2 absolute DigiAddr6;
+  DigiAddr7View: TCallBack3 absolute DigiAddr7;
+  DigiAddr9View: THandler absolute DigiAddr9;
+  DigiAddr10View: TCallBack8 absolute DigiAddr10;
 { Flag is set. }
-function FlagIsSet(a, b: word): boolean; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
 { Check for timeout. }
-function ApComCheckTimer(Arg: pointer; Arg3: TByteArray8): boolean;
+function ApComCheckTimer(Arg: pointer; Arg2: TByteArray8): byte;
 begin
-  ApComCheckTimer := true;
-  if TimerExpired(Arg3) then
-    DigiNum3Index := 2923
-  else
-  begin
-    if (PDataView(Arg)^.Temp2<>0) then
-      DigiNum3Index := 2926
-    else
-      ApComCheckTimer := false;
+  ApComCheckTimer := 1;
+  if TimerExpired(Arg2)<>0 then begin
+    PortResult := 2923;
+  end else begin
+    if (PFieldAt121(longint(Arg))^.v)<>0 then begin
+      PortResult := 2926;
+    end else begin
+      ApComCheckTimer := 0;
+    end;
+  end;
+end;
+{ Change baud. }
+procedure ChangeBaud(Arg: pointer; Arg2: longint);
+begin
+  with PFields(Arg)^ do begin
+    EngAddr10View(longint(Arg), Arg2, Val, Val2, Val3);
+  end;
+end;
+{ Change parity. }
+procedure ChangeParity(Arg: pointer; Arg2: byte);
+begin
+  with PFields2(Arg)^ do begin
+    EngAddr10View(longint(Arg), 0, Arg2, Val2, Val3);
+  end;
+end;
+{ Change data bits. }
+procedure ChangeDataBits(Arg: pointer; Arg2: byte);
+begin
+  with PFields3(Arg)^ do begin
+    EngAddr10View(longint(Arg), 0, Val, Arg2, Val3);
+  end;
+end;
+{ Change stop bits. }
+procedure ChangeStopBits(Arg: pointer; Arg2: byte);
+begin
+  with PFields4(Arg)^ do begin
+    EngAddr10View(longint(Arg), 0, Val, Val2, Arg2);
   end;
 end;
 { Change buffer sizes. }
-procedure ChangeBufferSizes(Arg: pointer; Arg2: integer; Arg3: integer);
-label Branch, Branch2, Branch3;
-var Idx3: integer;
-  ParamView: longint absolute Arg;
+procedure ChangeBufferSizes(Arg: pointer; Arg2: word; Arg3: word);
+var
+  Buf219: array[1..2] of byte;
+  Num20: word absolute Buf219; label Branch, Branch2, Branch3;
   { Set the port status. }
-  procedure SetApCom(Idx4: integer);
+  procedure SetApCom(Num21: word);
   begin
-    with PVariant(Arg)^ do
-    begin
-      ItemIndex := Idx4;
-      ItemIndex2 := 0;
-      ItemCount2 := ItemCount;
-      ItemCount3 := ItemCount;
-      ItemCount4 := ItemCount;
-      inc(ItemIndex3, ItemIndex);
+    with PFields5(Arg)^ do begin
+      Num6 := Num21;
+      Num7 := 0;
+      Total8 := Total9;
+      Total10 := Total9;
+      Total11 := Total9;
+      inc(Num8, Num6);
     end;
   end;
   { Set the port status. }
-  procedure SetApCom2(Idx4: integer);
+  procedure SetApCom2(Num21: word);
   begin
-    with PVariant2(Arg)^ do
-    begin
-      ItemIndex4 := Idx4;
-      ItemIndex5 := 0;
-      ItemCount6 := ItemCount5;
-      ItemCount7 := ItemCount5;
-      ItemCount8 := ItemCount5;
-      inc(ItemIndex6, ItemIndex4);
+    with PFields6(Arg)^ do begin
+      Num9 := Num21;
+      Num10 := 0;
+      Total12 := Total13;
+      Total14 := Total13;
+      Total15 := Total13;
+      inc(Num11, Num9);
     end;
   end;
   { Allocate ap com. }
   procedure AllocateApCom;
   begin
-    with PVariant3(Arg)^ do
-    begin
-      ItemCount10 := ItemCount9;
-      ItemCount11 := ItemCount9;
-      ItemCount12 := ItemCount9;
-      inc(ItemIndex8, ItemIndex7);
+    with PFields7(Arg)^ do begin
+      Total16 := Total17;
+      Total18 := Total17;
+      Total19 := Total17;
+      inc(Num12, Num13);
     end;
   end;
 begin
-  DigiNum3Index := 0;
-  if ((Arg2<>0) or (Arg3<>0)) then
-  begin
-    if ((Arg2<>0) and (not GetApMisc(Arg2, 10, (-15)))) then
-      DigiLong3View(ParamView, 18904)
-    else
-    begin
-      if ((Arg3<>0) and (not GetApMisc(Arg3, 10, (-15)))) then
-        DigiLong3View(ParamView, 18904)
-      else
-      begin
-        with PVariant4(Arg)^ do
-        begin
-          if (ItemValue4=0) then
-          begin
-            DigiLong3View(ParamView, 18910);
-            exit;
-          end;
-          MainLongView(ParamView, 0);
-          Idx3 := ItemIndex9;
-          if (Arg2<>0) then
-          begin
-            ReleaseMem(ItemValue, ItemIndex9);
-            if (not TryGetMem(ItemValue, Arg2)) then
-            begin
-              if TryGetMem(ItemValue, ItemIndex9) then;
-              SetApCom(ItemIndex9);
-              goto Branch3;
-            end;
-            if (ItemValue5<>0) then
-            begin
-              ReleaseMem(ItemValue3, ItemIndex9);
-              if (not TryGetMem(ItemValue3, Arg2)) then
-              begin
-                if TryGetMem(ItemValue3, ItemIndex9) then;
-                ItemIndex9 := Idx3;
-                AllocateApCom;
-                goto Branch2;
+  PortResult := 0;
+  if (Arg2<>0) or (Arg3<>0) then begin
+    if (Arg2<>0) and (CheckRange(Arg2, 10, 65521)=0) then begin
+      FaxCAddr3View(longint(Arg), 18904);
+    end else begin
+      if (Arg3<>0) and (CheckRange(Arg3, 10, 65521)=0) then begin
+        FaxCAddr3View(longint(Arg), 18904);
+      end else begin
+        with PFields8(Arg)^ do begin
+          if Val4=0 then begin
+            FaxCAddr3View(longint(Arg), 18910);
+          end else begin
+            MainAddrView(longint(Arg), 0);
+            Num20 := Num14;
+            if Arg2<>0 then begin
+              ReleaseMem(Val5, Num14);
+              if TryGetMem(Val5, Arg2)=0 then begin
+                if TryGetMem(Val5, Num14)<>0 then begin
+                end;
+                SetApCom(Num14);
+                goto Branch3;
+              end;
+              if Val6<>0 then begin
+                ReleaseMem(Val7, Num14);
+                if TryGetMem(Val7, Arg2)=0 then begin
+                  if TryGetMem(Val7, Num14)<>0 then begin
+                  end;
+                  Num14 := Num20;
+                  AllocateApCom;
+                  goto Branch2;
+                end;
               end;
             end;
-          end;
-          if (Arg3<>0) then
-          begin
-            ReleaseMem(ItemValue2, ItemIndex10);
-            if (not TryGetMem(ItemValue2, Arg3)) then
-            begin
-              if TryGetMem(ItemValue2, ItemIndex10) then;
-              SetApCom2(ItemIndex10);
-              goto Branch;
+            if Arg3<>0 then begin
+              ReleaseMem(Val8, Num15);
+              if TryGetMem(Val8, Arg3)=0 then begin
+                if TryGetMem(Val8, Num15)<>0 then begin
+                end;
+                SetApCom2(Num15);
+                goto Branch;
+              end;
             end;
-          end;
-          if (Arg2<>0) then
-          begin
-            SetApCom(Arg2);
-            if (ItemValue5<>0) then
+            if Arg2<>0 then begin
+              SetApCom(Arg2);
+              if Val6<>0 then begin
+                AllocateApCom;
+              end;
+            end;
+            if Arg3<>0 then begin
+              SetApCom2(Arg3);
+            end;
+            MainAddrView(longint(Arg), 0);
+            exit;
+            Branch: ;
+            if (Arg2<>0) and (Val6<>0) then begin
+              ReleaseMem(Val7, Arg2);
+              if TryGetMem(Val7, Num14)<>0 then begin
+              end;
               AllocateApCom;
-          end;
-          if (Arg3<>0) then
-            SetApCom2(Arg3);
-          MainLongView(ParamView, 0);
-          exit;
-Branch:
-          if ((Arg2<>0) and (ItemValue5<>0)) then
-          begin
-            ReleaseMem(ItemValue3, Arg2);
-            if TryGetMem(ItemValue3, ItemIndex9) then;
-            AllocateApCom;
-          end;
-Branch2:
-          if (Arg2<>0) then
-          begin
-            ReleaseMem(ItemValue, Arg2);
-            if TryGetMem(ItemValue, ItemIndex9) then;
-            SetApCom(ItemIndex9);
+            end;
+            Branch2: ;
+            if Arg2<>0 then begin
+              ReleaseMem(Val5, Arg2);
+              if TryGetMem(Val5, Num14)<>0 then begin
+              end;
+              SetApCom(Num14);
+            end;
+            Branch3: ;
+            MainAddrView(longint(Arg), 0);
+            FaxCAddr3View(longint(Arg), 10008);
           end;
         end;
-Branch3:
-        MainLongView(ParamView, 0);
-        DigiLong3View(ParamView, 10008);
       end;
     end;
   end;
 end;
-{ Start the timeout. }
-procedure ApComStartTimer(Arg4: longint; var Arg2; Arg3: integer);
-var Temp3: TByteArray8;
-  Val6: byte absolute Temp3;
-  Num7: word absolute Arg3;
-  Addr2: pointer absolute Arg4;
-begin
-  DigiNum3Index := 0;
-  byte(Arg2) := 255;
-  if (UILong2View(Arg4)<>0) then
-    RegFLongView(Arg4, Arg2)
-  else
-  begin
-    NewTimer(Val6, Num7);
-    repeat
-    until ((UILong2View(Arg4)<>0) or ApComCheckTimer(Addr2, Temp3));
-    if ((DigiNum3Index=2923) or (DigiNum3Index=2926)) then
-      DigiLong3View(Arg4, (DigiNum3Index + 10000))
-    else
-      RegFLongView(Arg4, Arg2);
-  end;
-end;
 { Put string. }
-procedure PutString(Arg: pointer; Arg3: string);
-var Idx5: integer;
-  ParamView: longint absolute Arg;
-  ParamView2: integer absolute Arg;
-  Temp4: TDataView absolute Arg3;
-  ParamView3: TDataView absolute Arg;
+procedure PutString(Arg: pointer; Arg2: string);
+var
+  Buf220: array[1..2] of byte;
+  Idx: integer absolute Buf220;
 begin
-  DigiNum3Index := 0;
-  if ((not FlagIsSet(PDataView(Arg)^.Idx, 4)) and (Temp4.Val>OutBuffFree(ParamView3.Idx, ParamView2))) then
-    DigiLong3View(ParamView, 12921)
-  else
-  begin
-    for Idx5 := 1 to Temp4.Val do
-    begin
-      UILongView(ParamView, Temp4.Buf2[Idx5]);
-      if (DigiNum3Index<>0) then exit;
+  PortResult := 0;
+  if ((FlagIsSet(PWordAt22(longint(Arg))^.v, 4))=0) and ((TOctetView5(Arg2).v)>(OutBuffFree(longint(Arg)))) then begin
+    FaxCAddr3View(longint(Arg), 12921);
+  end else begin
+    for Idx := 1 to TOctetView5(Arg2).v do begin
+      UIAddr2View(longint(Arg), TOctetView4(Arg2).v[Idx]);
+      if PortResult<>0 then begin
+        exit;
+      end;
     end;
   end;
 end;
 { Put block. }
-procedure PutBlock(Arg5: pointer; var Arg4; Arg: integer; var Arg3);
-var Idx3: integer;
-  Total3: longint absolute Arg5;
-  Idx6: integer absolute Arg5;
-  ParamView4: word absolute Arg;
-  Temp5: TDataView absolute Arg5;
+procedure PutBlock(Arg: pointer; var Arg2; Arg3: word; var Arg4);
+var
+  Buf219: array[1..2] of byte;
+  Num20: word absolute Buf219;
 begin
-  DigiNum3Index := 0;
-  integer(Arg3) := 0;
-  if (Arg=0) then
-    DigiLong3View(Total3, 18904)
-  else
-  begin
-    if ((not FlagIsSet(PDataView(Arg5)^.Idx, 4)) and (OutBuffFree(Temp5.Idx, Idx6)<ParamView4)) then
-      DigiLong3View(Total3, 12921)
-    else
-    begin
-      Idx3 := 0;
+  PortResult := 0;
+  word(Arg4) := 0;
+  if Arg3=0 then begin
+    FaxCAddr3View(longint(Arg), 18904);
+  end else begin
+    if ((FlagIsSet(PWordAt22(longint(Arg))^.v, 4))=0) and ((OutBuffFree(longint(Arg)))<Arg3) then begin
+      FaxCAddr3View(longint(Arg), 12921);
+    end else begin
+      Num20 := 0;
       repeat
-        UILongView(Total3, Temp(Arg4)[Idx3]);
-        if (DigiNum3Index=0) then
-          inc(Idx3);
-      until ((DigiNum3Index<>0) or (Idx3=Arg));
-      integer(Arg3) := Idx3;
+        UIAddr2View(longint(Arg), TOctetAt0(Arg2)[Num20]);
+        if PortResult=0 then begin
+          inc(Num20);
+        end;
+      until (PortResult<>0) or (Num20=Arg3);
+      word(Arg4) := Num20;
     end;
   end;
 end;
 { Copy the data to the destination. }
-procedure ApComCopyData(Arg5: pointer; var Arg4; Arg: integer; var Arg3);
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Total3: longint absolute Arg5;
-  Idx6: integer absolute Arg5;
-  ParamView4: word absolute Arg;
-  Temp5: TDataView absolute Arg5;
-  padL: array[1..2] of byte;
+procedure ApComCopyData(Arg: pointer; var Arg2; Arg3: word; var Arg4);
+var
+  Buf219: array[1..2] of byte;
+  Num20: word absolute Buf219;
+  Buf221: array[1..2] of byte;
+  Num22: word absolute Buf221;
+  Buf222: array[1..2] of byte;
+  Num23: word absolute Buf222;
+  Buf223: array[1..2] of byte;
+  Num24: word absolute Buf223;
+  Buf224: array[1..2] of byte;
+  Num25: word absolute Buf224;
 begin
-  DigiNum3Index := 0;
-  integer(Arg3) := 0;
-  if (Arg=0) then
-    DigiLong3View(Total3, 18904)
-  else
-  begin
-    if (PDataView(Arg5)^.Val4=0) then
-      PutBlock(Arg5, Arg4, Arg, Arg3)
-    else
-    begin
-      if ((not FlagIsSet(PDataView(Arg5)^.Idx, 4)) and (OutBuffFree(Temp5.Idx, Idx6)<ParamView4)) then
-        DigiLong3View(Total3, 12921)
-      else
-      begin
-        if (OutBuffFree(Temp5.Idx, Idx6)<ParamView4) then
-          ParamView4 := OutBuffFree(Temp5.Idx, Idx6);
-        with PVariant5(Arg5)^ do
-        begin
-          asm
-    pushf
-    cli
-end;
-          if (ItemWord>=ItemWord2) then
-          begin
-            Idx3 := (ItemIndex13 - ItemIndex12);
-            if (Num8>=ParamView4) then
-            begin
-              move(Arg4, POctet(ItemPtr2)^, Arg);
-              inc(ItemIndex12, Arg);
-            end
-            else
-            begin
-              move(Arg4, POctet(ItemPtr2)^, Idx3);
-              move(Temp(Arg4)[Idx3], POctet(ItemPtr)^, (Arg - Idx3));
-              ItemCount14 := ItemCount13;
-              inc(ItemIndex12, (Arg - Idx3));
+  PortResult := 0;
+  word(Arg4) := 0;
+  if Arg3=0 then begin
+    FaxCAddr3View(longint(Arg), 18904);
+  end else begin
+    if (POctetAt93(longint(Arg))^.v)=0 then begin
+      PutBlock(Arg, Arg2, Arg3, Arg4);
+    end else begin
+      if ((FlagIsSet(PWordAt22(longint(Arg))^.v, 4))=0) and ((OutBuffFree(longint(Arg)))<Arg3) then begin
+        FaxCAddr3View(longint(Arg), 12921);
+      end else begin
+        if (FlagIsSet(PWordAt22(longint(Arg))^.v, 128))<>0 then begin
+          Num22 := 0;
+          Num24 := Arg3;
+          repeat
+            Num25 := PFieldAt74(longint(Arg))^.v;
+            asm
+              les di,Arg2
+              add di,Num22
+              mov ah,$19
+              mov cx,Num24
+              mov dx,Num25
+              int $14
+              mov Num23,ax
             end;
-          end
-          else
-          begin
-            move(Arg4, POctet(ItemPtr2)^, Arg);
-            inc(ItemIndex12, Arg);
+            word(Arg4) := Num23;
+            inc(Num22, Num23);
+            dec(Num24, Num23);
+          until Num22>=Arg3;
+          word(Arg4) := Arg3;
+        end else begin
+          if (OutBuffFree(longint(Arg)))<Arg3 then begin
+            Arg3 := OutBuffFree(longint(Arg));
           end;
-          inc(ItemIndex11, Arg);
-          if (ItemCount14=ItemCount15) then
-            ItemCount14 := ItemCount13;
+          with PFields9(Arg)^ do begin
+            asm
+              pushf
+              cli
+            end;
+            if Num16>=Num17 then begin
+              Num20 := Num18 - Num16;
+              if Num20>=Arg3 then begin
+                move(Arg2, Addr^, Arg3);
+                inc(Num16, Arg3);
+              end else begin
+                move(Arg2, Addr^, Num20);
+                move(TOctetAt0(Arg2)[Num20], Addr2^, Arg3 - Num20);
+                Total20 := Total21;
+                inc(Num16, Arg3 - Num20);
+              end;
+            end else begin
+              move(Arg2, Addr^, Arg3);
+              inc(Num16, Arg3);
+            end;
+            inc(Num19, Arg3);
+            if Total20=Total22 then begin
+              Total20 := Total21;
+            end;
+          end;
+          UartAddr5View(longint(Arg));
+          asm
+            popf
+          end;
+          word(Arg4) := Arg3;
         end;
-        UartLong8View(Total3);
-        asm
-    popf
-end;
-        integer(Arg3) := Arg;
       end;
     end;
   end;
 end;
 { Flush in buffer. }
-procedure FlushInBuffer(Arg2: integer; Arg3: integer);
-var Temp4: TDataView absolute Arg3;
+procedure FlushInBuffer(Arg: longint);
 begin
-  DigiLong10View(Temp4.Total, 1, 0);
+  DigiAddr10View(Arg, 1, 0);
 end;
 { Flush out buffer. }
-procedure FlushOutBuffer(Arg2: integer; Arg3: integer);
-var Temp4: TDataView absolute Arg3;
+procedure FlushOutBuffer(Arg: longint);
 begin
-  DigiLong10View(Temp4.Total, 0, 1);
+  DigiAddr10View(Arg, 0, 1);
 end;
 { In buff used. }
-function InBuffUsed(Arg2: integer; Arg3: integer): word;
-var Buf3: array[1..2] of byte;
-  Val7: byte absolute Buf3;
-  Buf4: array[1..2] of byte;
-  Val8: byte absolute Buf4;
-  Num9: word;
-  Val6: byte absolute Num9;
-  Buf5: array[1..2] of byte;
-  Val9: byte absolute Buf5;
-  Temp4: TDataView absolute Arg3;
+function InBuffUsed(Arg: longint): word;
+var
+  Buf221: array[1..2] of byte;
+  Val11: byte absolute Buf221;
+  Buf222: array[1..2] of byte;
+  Val12: byte absolute Buf222;
+  Buf223: array[1..2] of byte;
+  Val13: byte absolute Buf223;
+  Num24: word absolute Buf223;
+  Buf224: array[1..2] of byte;
+  Val14: byte absolute Buf224;
 begin
-  DigiLong9View(Temp4.Total, Val7, Val8, Val6, Val9);
-  InBuffUsed := Num9;
+  DigiAddr9View(Arg, @Val11, @Val12, @Val13, @Val14);
+  InBuffUsed := Num24;
 end;
 { Out buff used. }
-function OutBuffUsed(Arg3: longint): word;
-var Buf3: array[1..2] of byte;
-  Val7: byte absolute Buf3;
-  Buf4: array[1..2] of byte;
-  Val8: byte absolute Buf4;
-  Buf6: array[1..2] of byte;
-  Val6: byte absolute Buf6;
-  Num10: word;
-  Val9: byte absolute Num10;
+function OutBuffUsed(Arg: longint): word;
+var
+  Buf221: array[1..2] of byte;
+  Val11: byte absolute Buf221;
+  Buf222: array[1..2] of byte;
+  Val12: byte absolute Buf222;
+  Buf223: array[1..2] of byte;
+  Val13: byte absolute Buf223;
+  Buf224: array[1..2] of byte;
+  Val14: byte absolute Buf224;
+  Num25: word absolute Buf224;
 begin
-  DigiLong9View(Arg3, Val7, Val8, Val6, Val9);
-  OutBuffUsed := Num10;
+  DigiAddr9View(Arg, @Val11, @Val12, @Val13, @Val14);
+  OutBuffUsed := Num25;
 end;
 { Out buff free. }
-function OutBuffFree(Arg2: integer; Arg3: integer): word;
-var Buf3: array[1..2] of byte;
-  Val7: byte absolute Buf3;
-  Num11: word;
-  Val8: byte absolute Num11;
-  Buf6: array[1..2] of byte;
-  Val6: byte absolute Buf6;
-  Buf5: array[1..2] of byte;
-  Val9: byte absolute Buf5;
-  Temp4: TDataView absolute Arg3;
+function OutBuffFree(Arg: longint): word;
+var
+  Buf221: array[1..2] of byte;
+  Val11: byte absolute Buf221;
+  Buf222: array[1..2] of byte;
+  Val12: byte absolute Buf222;
+  Num23: word absolute Buf222;
+  Buf223: array[1..2] of byte;
+  Val13: byte absolute Buf223;
+  Buf224: array[1..2] of byte;
+  Val14: byte absolute Buf224;
 begin
-  DigiLong9View(Temp4.Total, Val7, Val8, Val6, Val9);
-  OutBuffFree := Num11;
+  DigiAddr9View(Arg, @Val11, @Val12, @Val13, @Val14);
+  OutBuffFree := Num23;
 end;
 { Start the timeout. }
-procedure DrainOutBuffer(Arg2: pointer; Arg3: integer);
-var Temp3: TByteArray8;
-  Val6: byte absolute Temp3;
-  Num7: word absolute Arg3;
-  Total4: longint absolute Arg2;
+procedure DrainOutBuffer(Arg: pointer; Arg2: word);
+var
+  Buf223: array[1..8] of byte;
+  Val13: byte absolute Buf223;
+  Temp: TByteArray8 absolute Buf223;
 begin
-  DigiNum3Index := 0;
-  NewTimer(Val6, Num7);
-  while ((DigiNum3Index=0) and ((PDataView(Arg2)^.Idx2<>0) and (not ApComCheckTimer(Arg2, Temp3)))) do
-  begin
+  PortResult := 0;
+  NewTimer(Val13, Arg2);
+  while (PortResult=0) and ((PWordAt10(longint(Arg))^.v)<>0) and (ApComCheckTimer(Arg, Temp)=0) do begin
   end;
-  if (((DigiNum3Word mod 10000)=2923) or ((DigiNum3Word mod 10000)=2926)) then
-    DigiLong3View(Total4, ((DigiNum3Word mod 10000) + 10000));
+  if ((PortResult mod 10000)=2923) or ((PortResult mod 10000)=2926) then begin
+    FaxCAddr3View(longint(Arg), (PortResult mod 10000) + 10000);
+  end;
 end;
 { S w flow enable. }
-procedure SWFlowEnable(Arg4: integer; Arg: integer; Arg2: integer; Arg3: integer);
-var Temp4: TDataView absolute Arg3;
-  ParamView3: TDataView absolute Arg;
+procedure SWFlowEnable(Arg: longint; Arg2: word; Arg3: word);
 begin
-  ComLong3View2(ParamView3.Total, 1, Temp4.Total, 3);
+  DigiAddr6View(Arg, 1, Arg2, Arg3, 3);
+end;
+{ S w flow enable opt. }
+procedure SWFlowEnableOpt(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
+begin
+  DigiAddr6View(Arg, 1, Arg2, Arg3, TFieldRec(Arg4).v);
 end;
 { Call the port status. }
-procedure RunApCom(Arg2: integer; Arg3: integer);
-var Temp4: TDataView absolute Arg3;
+procedure RunApCom(Arg: longint);
 begin
-  ComLong3View(Temp4.Total, 0, 0, 0, 0);
+  DigiAddr6View(Arg, 0, 0, 0, 0);
 end;
 { Return the port status. }
-function GetApCom(Arg3: longint): byte;
+function GetApCom(Arg: longint): byte;
 begin
-  GetApCom := DigiLong7View(Arg3);
+  GetApCom := DigiAddr7View(Arg);
 end;
 { H w flow enable. }
-procedure HWFlowEnable(Arg6: integer; Arg4: integer; Arg: integer; Arg2: integer; Arg3: integer);
-var ParamView5: TDataView absolute Arg4;
-  Temp6: TDataView absolute Arg2;
+procedure HWFlowEnable(Arg: longint; Arg2: word; Arg3: word; Arg4: word);
 begin
-  ComLong2View2(ParamView5.Total, 1, Temp6.Total, Arg3);
+  DigiAddr4View(Arg, 1, Arg2, Arg3, Arg4);
 end;
 { Call the port status. }
-procedure RunApCom2(Arg2: integer; Arg3: integer);
-var Temp4: TDataView absolute Arg3;
+procedure RunApCom2(Arg: longint);
 begin
-  ComLong2View(Temp4.Total, 0, 0, 0, 0);
+  DigiAddr4View(Arg, 0, 0, 0, 0);
 end;
 { Return the port status. }
-function GetApCom2(Arg3: longint): byte;
+function GetApCom2(Arg: longint): byte;
 begin
-  GetApCom2 := DigiLong6View(Arg3);
+  GetApCom2 := DigiAddr5View(Arg);
 end;
 { Set d t r. }
-procedure SetDTR(Arg2: pointer; Arg3: byte);
-var Total4: longint absolute Arg2;
+procedure SetDTR(Arg: pointer; Arg2: byte);
 begin
-  with PDataView(Arg2)^ do
-    UtilLong11View(Total4, Arg3, byte(((Val3 and 2)=2)));
+  with PFields10(Arg)^ do begin
+    FaxCAddr2View(longint(Arg), Arg2, byte((Val9 and 2)=2));
+  end;
 end;
 { Set r t s. }
-procedure SetRTS(Arg2: pointer; Arg3: byte);
-var Total4: longint absolute Arg2;
+procedure SetRTS(Arg: pointer; Arg2: byte);
 begin
-  with PDataView(Arg2)^ do
-    UtilLong11View(Total4, byte(((Val3 and 1)=1)), Arg3);
+  with PFields11(Arg)^ do begin
+    FaxCAddr2View(longint(Arg), byte((Val9 and 1)=1), Arg2);
+  end;
 end;
 { Get modem status prim. }
-function GetModemStatusPrim(Arg2: pointer; Arg3: byte): byte;
-var Total4: longint absolute Arg2;
+function GetModemStatusPrim(Arg: pointer; Arg2: byte): byte;
 begin
-  with PVariant6(Arg2)^ do
-  begin
+  with PFields12(Arg)^ do begin
     asm
-    pushf
-    cli
-end;
-    PDataView(Arg2)^.Val2 := DigiLong5View(Total4);
+      pushf
+      cli
+    end;
+    POctetAt80(longint(Arg))^.v := DigiAddr3View(longint(Arg));
     asm
-    popf
-end;
-    GetModemStatusPrim := ItemValue6;
+      popf
+    end;
+    GetModemStatusPrim := Val10;
     asm
-    pushf
-    cli
-end;
-    ItemValue6 := (ItemValue6 and Arg3);
+      pushf
+      cli
+    end;
+    Val10 := Val10 and Arg2;
   end;
   asm
     popf
-end;
+  end;
 end;
 { Check c t s. }
-function CheckCTS(Arg2: integer; Arg3: integer): boolean;
-var Temp4: TDataView absolute Arg3;
+function CheckCTS(Arg: longint): byte;
 begin
-  CheckCTS := ((GetModemStatusPrim(Temp4.Addr, 255) and 16)=16);
+  CheckCTS := byte(((GetModemStatusPrim(pointer(Arg), 255)) and 16)=16);
 end;
 { Check d s r. }
-function CheckDSR(Arg2: integer; Arg3: integer): boolean;
-var Temp4: TDataView absolute Arg3;
+function CheckDSR(Arg: longint): byte;
 begin
-  CheckDSR := ((GetModemStatusPrim(Temp4.Addr, 255) and 32)=32);
+  CheckDSR := byte(((GetModemStatusPrim(pointer(Arg), 255)) and 32)=32);
 end;
 { Return the port status. }
-function GetApCom3(Arg2: integer; Arg3: integer): boolean;
-var Temp4: TDataView absolute Arg3;
+function GetApCom3(Arg: longint): byte;
 begin
-  GetApCom3 := ((GetModemStatusPrim(Temp4.Addr, 255) and PortFlagValue)=PortFlagValue);
+  GetApCom3 := byte(((GetModemStatusPrim(pointer(Arg), 255)) and ComFlag)=ComFlag);
 end;
 { Check delta r i. }
-function CheckDeltaRI(Arg2: integer; Arg3: integer): boolean;
-var Temp4: TDataView absolute Arg3;
+function CheckDeltaRI(Arg: longint): byte;
 begin
-  CheckDeltaRI := ((GetModemStatusPrim(Temp4.Addr, 251) and 4)=4);
+  CheckDeltaRI := byte(((GetModemStatusPrim(pointer(Arg), 251)) and 4)=4);
 end;
 { Get base addr. }
-function GetBaseAddr(Arg3: pointer): integer;
+function GetBaseAddr(Arg: pointer): word;
 begin
-  GetBaseAddr := PInteger(Arg3)^;
+  GetBaseAddr := PWordAt02(longint(Arg))^;
 end;
 { Set the port status. }
-procedure SetApCom3(Arg: pointer; Arg3: pointer);
-var Total5: longint absolute Arg3;
-  ParamView: longint absolute Arg;
+procedure SetApCom3(Arg: pointer; Arg2: pointer);
 begin
-  with PVariant7(Arg)^ do
-  begin
-    ItemCount16 := Total5;
-    ItemCount17 := ParamView;
+  with PFields13(Arg)^ do begin
+    Total23 := longint(Arg2);
+    Total24 := longint(Arg);
   end;
 end;
 { Set the port status. }
-procedure SetApCom4(Arg: pointer; Arg3: pointer);
-var Total5: longint absolute Arg3;
+procedure SetApCom6(Arg: pointer; Arg2: pointer);
 begin
-  PDataView(Arg)^.Total2 := Total5;
+  PField(longint(Arg))^.v := longint(Arg2);
 end;
 { Protocol in progress. }
-function ProtocolInProgress(Arg3: pointer): byte;
+function ProtocolInProgress(Arg: pointer): byte;
 begin
-  ProtocolInProgress := PDataView(Arg3)^.Val5;
+  ProtocolInProgress := POctetAt107(longint(Arg))^.v;
 end;
 { Install the service routine. }
-procedure SetApCom5(Arg: integer; Arg2: integer; Arg3: integer);
+procedure SetApCom5(Arg: word; Arg2: word; Arg3: word);
 begin
 end;
 begin
-  ComLongPtr := @SetApCom5;
+  ComAddr := @SetApCom5;
 end.

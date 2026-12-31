@@ -1,948 +1,863 @@
 { Digi serial communications services. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApDigi14;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure FreeApDigi14(var Arg; Arg2: byte; Arg3: integer; Arg4: integer; Arg5: byte; Arg6: byte; Arg7: byte; Arg8:
-  integer; Arg9: integer;
-  Arg10: integer);
-procedure AllocateApDigi14(var Arg7; Arg8: byte; Arg10: longint);
-procedure dDonePort(var Arg10);
-procedure RunApDigi14(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure DispatchApDigi14(Arg5: pointer; Arg7: longint; Arg8: byte; Arg9: byte; Arg10: byte);
-procedure DispatchApDigi142(Arg: pointer; var Arg3; var Arg5; var Arg7; var Arg9; Arg10: byte);
-procedure ApDigi14CallDos2(var Arg8; Arg9: byte; Arg10: byte);
-procedure ApDigi14CallDos3(var Arg6; var Arg8; var Arg10);
-procedure SetApDigi14(Arg8: pointer; var Arg10);
-procedure SetApDigi142(Arg9: pointer; Arg10: byte);
-function ApDigi14CallDos4(var Arg10): boolean;
-function ApDigi14CallDos5(var Arg10): boolean;
-procedure ApDigi14CallDos6(var Arg10);
-procedure RunApDigi142(Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApDigi143(Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApDigi144(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure RunApDigi145(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
-procedure SetApDigi143(Arg9: pointer; Arg10: integer);
-function GetApDigi142(Arg10: pointer): byte;
-function GetApDigi143(Arg10: pointer): byte;
-procedure ApDigi14CallDos7(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-function GetApDigi144(var Arg10): boolean;
-procedure ApDigi14CallDos8(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-function GetApDigi145(var Arg10): boolean;
-procedure ApDigi14CallDos9(Arg7: pointer; Arg8: byte; Arg9: byte; Arg10: byte);
-procedure SetApDigi144(Arg2: pointer; var Arg4; var Arg6; var Arg8; var Arg10);
-procedure ApDigi14CallDos10(Arg8: pointer; Arg9: byte; Arg10: byte);
+uses TTypes;
+procedure FreeApDigi14(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
+procedure AllocateApDigi14(var Arg; Arg2: byte; Arg3: longint);
+procedure dDonePort(var Arg);
+procedure RunApDigi146(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure DispatchApDigi14(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
+procedure DispatchApDigi142(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
+procedure SetApDigi147(var Arg; Arg2: byte; Arg3: byte);
+procedure SetApDigi148(var Arg; var Arg2; var Arg3);
+procedure SetApDigi14(Arg: pointer; var Arg2);
+procedure SetApDigi142(Arg: pointer; Arg2: byte);
+function GetApDigi147(var Arg): byte;
+function GetApDigi148(var Arg): byte;
+procedure SetApDigi149(var Arg);
+procedure RunApDigi147(Arg: word; Arg2: word; Arg3: word);
+procedure RunApDigi148(Arg: word; Arg2: word; Arg3: word);
+procedure RunApDigi149(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure RunApDigi1410(Arg: word; Arg2: word; Arg3: word; Arg4: word);
+procedure SetApDigi143(Arg: pointer; Arg2: word);
+function GetApDigi142(Arg: pointer): byte;
+function GetApDigi143(Arg: pointer): byte;
+procedure SetApDigi1410(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function GetApDigi144(var Arg): byte;
+procedure SetApDigi1411(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+function GetApDigi145(var Arg): byte;
+procedure SetApDigi1412(Arg: pointer; Arg2: byte; Arg3: byte; Arg4: byte);
+procedure SetApDigi144(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5);
+procedure SetApDigi1413(Arg: pointer; Arg2: byte; Arg3: byte);
 procedure SetApDigi145;
+procedure ApDigi14CallDos11(var Arg);
+procedure SetApDigi146(Arg: pointer);
+function GetApDigi146(Arg: longint; var Arg2): byte;
 implementation
-uses ApFossil, ApPort, HeapUtil;
+uses Dos, Overlay, TermCnst, TermVars, ApPort, HeapUtil;
 type
-  TReadProc=procedure(Arg11: longint; var Arg12);
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Filler: array[1..4] of byte; Idx: integer);
-    2: (Filler2: array[1..22] of byte; Total2: longint);
-    3: (Filler3: array[1..74] of byte; Temp: shortint);
-    4: (Filler4: array[1..78] of byte; Val: byte);
-    5: (Filler5: array[1..80] of byte; Val2: byte);
-    6: (Filler6: array[1..82] of byte; Val3: byte);
-    7: (Filler7: array[1..84] of byte; Val4: byte);
-    8: (Filler8: array[1..104] of byte; Val5: byte) end;
-  TVariantFieldRec=record case word of 0: (Filler9: array[1..74] of byte; ItemField: shortint);
-    1: (Filler10: array[1..80] of byte; ItemValue: byte);
-    2: (Filler11: array[1..82] of byte; ItemValue2: byte) end;
-  TVariantFieldRec2=record case word of 0: (Filler12: array[1..74] of byte; ItemField2: shortint);
-    1: (Filler13: array[1..80] of byte; ItemValue3: byte);
-    2: (Filler14: array[1..82] of byte; ItemValue4: byte) end;
-  TVariantFieldRec3=record case word of 0: (Filler15: array[1..74] of byte; ItemField3: shortint);
-    1: (Filler16: array[1..80] of byte; ItemValue5: byte);
-    2: (Filler17: array[1..82] of byte; ItemValue6: byte) end;
-  TVariantFieldRec4=record case word of 0: (Filler18: array[1..107] of byte; ItemValue7: byte);
-    1: (Filler19: array[1..112] of byte; ItemField4: TReadProc);
-    2: (Filler20: array[1..112] of byte; ItemCount: longint);
-    3: (Filler21: array[1..116] of byte; ItemCount2: longint) end;
-  TVariantFieldRec5=record case word of 0: (Filler22: array[1..4] of byte; ItemWord: word);
-    1: (Filler23: array[1..8] of byte; ItemWord2: word);
-    2: (Filler24: array[1..74] of byte; ItemField5: shortint);
-    3: (Filler25: array[1..84] of byte; ItemValue8: byte);
-    4: (Filler26: array[1..104] of byte; ItemValue9: byte) end;
-  TVariantFieldRec6=record case word of 0: (Filler27: array[1..4] of byte; ItemWord3: word);
-    1: (Filler28: array[1..8] of byte; ItemWord4: word);
-    2: (Filler29: array[1..74] of byte; ItemField6: shortint);
-    3: (Filler30: array[1..84] of byte; ItemValue10: byte);
-    4: (Filler31: array[1..104] of byte; ItemValue11: byte) end;
-  TVariantFieldRec7=record case word of 0: (Filler32: array[1..74] of byte; ItemField7: shortint) end;
-  TVariantFieldRec8=record case word of 0: (Filler33: array[1..74] of byte; ItemField8: shortint) end;
-  TVariantFieldRec9=record case word of 0: (ItemValue12: byte) end;
-  TVariantFieldRec10=record case word of 0: (Filler34: array[1..2] of byte; ItemIndex: integer);
-    1: (Filler35: array[1..4] of byte; ItemWord5: word);
-    2: (Filler36: array[1..4] of byte; ItemIndex2: integer);
-    3: (Filler37: array[1..6] of byte; ItemIndex3: integer);
-    4: (Filler38: array[1..8] of byte; ItemWord6: word);
-    5: (Filler39: array[1..8] of byte; ItemIndex4: integer);
-    6: (Filler40: array[1..10] of byte; ItemIndex5: integer);
-    7: (Filler41: array[1..26] of byte; ItemCount3: longint);
-    8: (Filler42: array[1..30] of byte; ItemCount4: longint);
-    9: (Filler43: array[1..38] of byte; ItemCount5: longint);
-    10: (Filler44: array[1..42] of byte; ItemCount6: longint);
-    11: (Filler45: array[1..46] of byte; ItemCount7: longint);
-    12: (Filler46: array[1..54] of byte; ItemCount8: longint);
-    13: (Filler47: array[1..58] of byte; ItemCount9: longint);
-    14: (Filler48: array[1..62] of byte; ItemCount10: longint);
-    15: (Filler49: array[1..66] of byte; ItemCount11: longint);
-    16: (Filler50: array[1..74] of byte; ItemValue13: byte);
-    17: (Filler51: array[1..74] of byte; ItemField9: shortint);
-    18: (Filler52: array[1..78] of byte; ItemValue14: byte);
-    19: (Filler53: array[1..81] of byte; ItemValue15: byte);
-    20: (Filler54: array[1..82] of byte; ItemValue16: byte);
-    21: (Filler55: array[1..84] of byte; ItemValue17: byte);
-    22: (Filler56: array[1..85] of byte; ItemValue18: byte);
-    23: (Filler57: array[1..86] of byte; ItemValue19: byte);
-    24: (Filler58: array[1..87] of byte; ItemValue20: byte);
-    25: (Filler59: array[1..88] of byte; ItemValue21: byte);
-    26: (Filler60: array[1..89] of byte; ItemValue22: byte);
-    27: (Filler61: array[1..90] of byte; ItemValue23: byte);
-    28: (Filler62: array[1..91] of byte; ItemValue24: byte);
-    29: (Filler63: array[1..93] of byte; ItemValue25: byte);
-    30: (Filler64: array[1..94] of byte; ItemValue26: byte);
-    31: (Filler65: array[1..100] of byte; ItemValue27: byte);
-    32: (Filler66: array[1..102] of byte; ItemValue28: byte);
-    33: (Filler67: array[1..104] of byte; ItemValue29: byte);
-    34: (Filler68: array[1..105] of byte; ItemValue30: byte);
-    35: (Filler69: array[1..107] of byte; ItemValue31: byte);
-    36: (Filler70: array[1..108] of byte; ItemPtr: pointer);
-    37: (Filler71: array[1..112] of byte; ItemPtr2: pointer);
-    38: (Filler72: array[1..116] of byte; ItemCount12: longint);
-    39: (Filler73: array[1..120] of byte; ItemPtr3: pointer) end;
-  TVariantFieldRec11=record case word of 0: (Filler74: array[1..2] of byte; ItemIndex6: integer);
-    1: (Filler75: array[1..74] of byte; ItemField10: shortint);
-    2: (Filler76: array[1..78] of byte; ItemValue32: byte) end;
-  TVariantFieldRec12=record case word of 0: (Filler77: array[1..22] of byte; ItemCount13: longint);
-    1: (Filler78: array[1..80] of byte; ItemValue33: byte);
-    2: (Filler79: array[1..82] of byte; ItemValue34: byte);
-    3: (Filler80: array[1..96] of byte; ItemValue35: byte);
-    4: (Filler81: array[1..97] of byte; ItemValue36: byte);
-    5: (Filler82: array[1..98] of byte; ItemValue37: byte) end;
-  TVariantFieldRec13=record case word of 0: (Filler83: array[1..22] of byte; ItemCount14: longint);
-    1: (Filler84: array[1..74] of byte; ItemField11: shortint);
-    2: (Filler85: array[1..96] of byte; ItemValue38: byte);
-    3: (Filler86: array[1..97] of byte; ItemValue39: byte);
-    4: (Filler87: array[1..98] of byte; ItemValue40: byte) end;
-  TVariantFieldRec14=record case word of 0: (Filler88: array[1..74] of byte; ItemField12: shortint);
-    1: (Filler89: array[1..80] of byte; ItemValue41: byte);
-    2: (Filler90: array[1..81] of byte; ItemValue42: byte);
-    3: (Filler91: array[1..82] of byte; ItemValue43: byte) end;
-  TVariantFieldRec15=record case word of 0: (Filler92: array[1..74] of byte; ItemField13: shortint);
-    1: (Filler93: array[1..80] of byte; ItemValue44: byte);
-    2: (Filler94: array[1..82] of byte; ItemValue45: byte) end;
-  TVariantFieldRec16=record case word of 0: (Filler95: array[1..74] of byte; ItemField14: shortint);
-    1: (Filler96: array[1..82] of byte; ItemValue46: byte);
-    2: (Filler97: array[1..89] of byte; ItemValue47: byte) end;
-  TVariantFieldRec17=record case word of 0: (Filler98: array[1..74] of byte; ItemField15: shortint);
-    1: (Filler99: array[1..80] of byte; ItemValue48: byte);
-    2: (Filler100: array[1..82] of byte; ItemValue49: byte) end;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec4;
-  PVariant3=^TVariantFieldRec5;
-  PVariant4=^TVariantFieldRec6;
-  PVariant5=^TVariantFieldRec7;
-  PVariant6=^TVariantFieldRec8;
-  PVariant7=^TVariantFieldRec9;
-  PVariant8=^TVariantFieldRec10;
-  PVariant9=^TVariantFieldRec11;
-  PVariant10=^TVariantFieldRec12;
-  PVariant11=^TVariantFieldRec13;
-  PVariant12=^TVariantFieldRec16;
-  PVariant13=^TVariantFieldRec17;
+  TFields=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..73] of byte;
+Val4: byte); 2: (Buf192: array[0..80] of byte; Val5: byte); 3: (Buf193: array[0..83] of byte; Val6: byte); 4: (
+  Buf194: array[0..84] of byte; Val7: byte); 5: (Buf195: array[0..85] of byte; Val8: byte); 6: (Buf196: array[0..86] of
+  byte;
+Val9: byte); 7: (Buf197: array[0..87] of byte; Val10: byte); 8: (Buf198: array[0..101] of byte; Val11: byte); 9: (
+  Buf199: array[0..103] of byte; Val12: byte); 10: (Buf200: array[0..104] of byte; Val13: byte); 11: (Buf201:
+  array[0..99] of
+byte; Val14: byte); 12: (Buf202: array[0..1] of byte; Num6: word); 13: (Buf203: array[0..92] of byte; Val15: byte); 14: (
+  Buf204: array[0..88] of byte; Val16: byte); 15: (Buf205: array[0..89] of byte; Val17: byte); 16: (Buf206: array[0..90]
+  of
+byte; Val18: byte); 17: (Buf207: array[0..81] of byte; Val2: byte); 18: (Buf208: array[0..108] of byte; Addr: pointer);
+19: (Buf209: array[0..112] of byte; Addr2: pointer); 20: (Buf210: array[0..116] of byte; Total8: longint); 21: (
+  Buf211: array[0..120] of byte; Addr3: pointer); 22: (Buf212: array[0..106] of byte; Val19: byte); 23: (Buf213:
+  array[0..107]
+of byte; Val20: byte); 24: (Buf214: array[0..25] of byte; Total9: longint); 25: (Buf215: array[0..29] of byte;
+Total10: longint); 26: (Buf216: array[0..37] of byte; Total11: longint); 27: (Buf217: array[0..3] of byte; Num7: word);
+  28: (
+  Buf218: array[0..5] of byte; Num8: word); 29: (Buf219: array[0..41] of byte; Total12: longint); 30: (Buf220:
+  array[0..45] of
+byte; Total13: longint); 31: (Buf221: array[0..53] of byte; Total14: longint); 32: (Buf222: array[0..7] of byte; Num9:
+  word);
+33: (Buf223: array[0..9] of byte; Num10: word); 34: (Buf224: array[0..93] of byte; Val21: byte); 35: (Buf225:
+  array[0..57] of
+byte; Total15: longint); 36: (Buf226: array[0..61] of byte; Total16: longint); 37: (Buf227: array[0..65] of byte;
+Total17: longint); 38: (Buf228: array[0..73] of byte; Temp: shortint) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..1] of byte; Num6:
+  word);
+ 2: (Buf192: array[0..73] of byte; Temp: shortint) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf190: array[0..81] of byte; Val2: byte); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..21] of byte; Total18: longint); 3: (Buf193: array[0..95] of byte; Val22: byte); 4: (
+  Buf194: array[0..96] of byte; Val23: byte); 5: (Buf195: array[0..97] of byte; Val24: byte) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..95] of byte;
+Val22: byte); 2: (Buf192: array[0..97] of byte; Val24: byte); 3: (Buf193: array[0..96] of byte; Val23: byte); 4: (
+  Buf194: array[0..21] of byte; Total18: longint) end; PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..80] of byte;
+Val5: byte); 2: (Buf192: array[0..81] of byte; Val2: byte); 3: (Buf193: array[0..79] of byte; Val: byte) end;
+  PFields6=^TFields6;
+  TFields7=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
+Val2: byte); 2: (Buf192: array[0..79] of byte; Val: byte) end; PFields7=^TFields7;
+  TFields8=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
+Val2: byte); 2: (Buf192: array[0..88] of byte; Val16: byte) end; PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
+Val2: byte); 2: (Buf192: array[0..79] of byte; Val: byte) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
+Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint) end; PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf190: array[0..112] of byte; Addr2: pointer); 1: (Buf191: array[0..112] of byte;
+Temp2: TCallBack); 2: (Buf192: array[0..116] of byte; Total8: longint); 3: (Buf193: array[0..106] of byte; Val19: byte)
+  end;
+  PFields13=^TFields13;
+  TFields14=record case byte of 0: (Buf190: array[0..3] of byte; Num7: word); 1: (Buf191: array[0..73] of byte;
+Temp: shortint); 2: (Buf192: array[0..103] of byte; Val12: byte); 3: (Buf193: array[0..83] of byte; Val6: byte) end;
+  PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf190: array[0..3] of byte; Num7: word); 1: (Buf191: array[0..7] of byte; Num9:
+  word);
+2: (Buf192: array[0..73] of byte; Temp: shortint); 3: (Buf193: array[0..83] of byte; Val6: byte); 4: (Buf194:
+  array[0..103] of
+byte; Val12: byte) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint) end; PFields16=^TFields16;
+  TFields17=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint) end; PFields17=^TFields17;
+  TFields18=record case byte of 0: (Val25: byte) end; PFields18=^TFields18;
 var
-  PortNumBuffer: array[0..16379] of longint absolute PortNum;
-  ParityOptionsValue: byte absolute ParityOptions;
-  DigiFlagValue: byte absolute DigiFlag;
-  DigiFlag2Value: byte absolute DigiFlag2;
-  DigiFlag3Value: byte absolute DigiFlag3;
-  DigiFlag4Value: byte absolute DigiFlag4;
-  DigiFlag5Value: byte absolute DigiFlag5;
-  DigiFlag6Value: byte absolute DigiFlag6;
-  DigiFlag7Value: byte absolute DigiFlag7;
-  DigiFlag8Value: byte absolute DigiFlag8;
-  DigiBuf2Value: byte absolute DigiBuf2;
-  UtilNumIndex: integer absolute UtilNum;
-  UtilLongIndex: integer absolute UtilLong;
-  DigiFlag3Index: integer absolute DigiFlag3;
-  DigiFlag5Index: integer absolute DigiFlag5;
-  DigiFlag7Index: integer absolute DigiFlag7;
-  DigiFlag9Index: integer absolute DigiFlag9;
-  DigiNumIndex: integer absolute DigiNum;
-  DigiNum3Index: integer absolute DigiNum3;
-  IrqPLongPtr: pointer absolute IrqPLong;
-  DigiNum2Ptr: pointer absolute DigiNum2;
-  IrqPLong2Ptr: pointer absolute IrqPLong2;
-  UtilLong10Ptr: pointer absolute UtilLong10;
-  DigiLongPtr: pointer absolute DigiLong;
-  UtilLong11Ptr: pointer absolute UtilLong11;
-  UtilLong12Ptr: pointer absolute UtilLong12;
-  RegFLongPtr: pointer absolute RegFLong;
-  UILongPtr: pointer absolute UILong;
-  UILong2Ptr: pointer absolute UILong2;
-  DigiLong2Ptr: pointer absolute DigiLong2;
-  KeysLong2Ptr: pointer absolute KeysLong2;
-  MainLongPtr: pointer absolute MainLong;
-  MainLong2Ptr: pointer absolute MainLong2;
-  MainLong3Ptr: pointer absolute MainLong3;
-  MainLong4Ptr: pointer absolute MainLong4;
-  DigiLong3Ptr: pointer absolute DigiLong3;
-  DigiLong4Ptr: pointer absolute DigiLong4;
-  DigiLong5Ptr: pointer absolute DigiLong5;
-  ComLong2Ptr: pointer absolute ComLong2;
-  DigiLong6Ptr: pointer absolute DigiLong6;
-  ComLong3Ptr: pointer absolute ComLong3;
-  DigiLong7Ptr: pointer absolute DigiLong7;
-  DigiLong8Ptr: pointer absolute DigiLong8;
-  DigiLong9Ptr: pointer absolute DigiLong9;
-  DigiLong10Ptr: pointer absolute DigiLong10;
-  DigiLong11Ptr: pointer absolute DigiLong11;
-  DigiLong12Ptr: pointer absolute DigiLong12;
-  DigiNum3Word: word absolute DigiNum3;
-  DigiFlag3View: TByteArray20 absolute DigiFlag3;
-{$F+}
-procedure ApDigi14CallDos(Arg10: pointer); forward;
-function GetApDigi14(Arg8: longint; var Arg10): boolean; forward;
+  DigiFlag3Word: word absolute DigiFlag3;
+  DigiFlag5Word: word absolute DigiFlag5;
+  DigiFlag7Word: word absolute DigiFlag7;
+  DigiFlag9Word: word absolute DigiFlag9;
+  FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
+  DigiBufPtr: pointer absolute DigiBuf;
 { Flag is set. }
-function FlagIsSet(a, b: word): boolean; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
 { Call the Serial BIOS. }
-procedure ApDigi14CallDos(Arg10: pointer);
+procedure ApDigi14CallDos11(var Arg);
 begin
-  with PVariant(Arg10)^ do
-  begin
-    DigiFlag4Value := 3;
-    DigiFlag9Index := ItemField;
-    intr(20, Registers(DigiFlag3View));
-    ItemValue := DigiFlag3Value;
-    ItemValue2 := DigiFlag4Value;
+  intr(20, Registers(TByteArray20(Arg)));
+end;
+{ Set ap digi. }
+procedure SetApDigi146(Arg: pointer);
+begin
+  with PFields(Arg)^ do begin
+    DigiFlag4 := 3;
+    DigiFlag9Word := Temp;
+    ApDigi14CallDos11(DigiFlag3);
+    Val := DigiFlag3;
+    Val2 := DigiFlag4;
   end;
 end;
 { Install the service routine. }
-procedure AllocateApDigi14(var Arg7; Arg8: byte; Arg10: longint);
-var Val6: byte;
-  Val7: byte;
-  Temp2: shortint absolute Arg8;
-  padL: array[1..2] of byte;
+procedure AllocateApDigi14(var Arg; Arg2: byte; Arg3: longint);
+var
+  Val26: byte;
+  Val27: byte absolute Val26;
+  Buf229: byte;
+  Val28: byte absolute Buf229;
+  Arg9: array[1..2] of byte;
 begin
-  DigiNum3Index := 0;
-  DigiFlag4Value := 6;
-  DigiFlag3Value := 1;
-  DigiFlag9Index := Temp2;
-  DigiFlag7Index := 255;
-  intr(20, Registers(DigiFlag3View));
-  if (DigiFlag7Index=255) then
-    DigiNum3Index := 8900
-  else
-  begin
-    if (DigiFlag4Value=255) then
-      DigiNum3Index := 2960;
+  PortResult := 0;
+  DigiFlag4 := 6;
+  DigiFlag3 := 1;
+  DigiFlag9Word := shortint(Arg2);
+  DigiFlag7Word := 255;
+  ApDigi14CallDos11(DigiFlag3);
+  if DigiFlag7Word=255 then begin
+    PortResult := 8900;
+  end else begin
+    if DigiFlag4=255 then begin
+      PortResult := 2960;
+    end;
   end;
-  if (DigiNum3Index=0) then
-  begin
-    if (not TryGetMem(Arg7, 136)) then
-      DigiNum3Index := 8
-    else
-    begin
-      with PVariant8(pointer(Arg7))^ do
-      begin
-        Val6 := 0;
-        Val7 := 1;
-        while ((Val6=0) and (Val7<=36)) do
-        begin
-          if (PortNumBuffer[Val7]=0) then
-          begin
-            ItemValue14 := Val7;
-            PortNumBuffer[Val7] := longint(Arg7);
-            Val6 := 1;
-          end
-          else
-            inc(Val7);
+  if PortResult=0 then begin
+    if TryGetMem(Arg, 137)=0 then begin
+      PortResult := 8;
+    end else begin
+      with PFields2(pointer(Arg))^ do begin
+        Val27 := 0;
+        Val28 := 5;
+        while (Val27=0) and (Val28<=36) do begin
+          if FaxDFlag4Buffer[Val28]=0 then begin
+            Val3 := Val28;
+            FaxDFlag4Buffer[Val28] := longint(Arg);
+            Val27 := 1;
+          end else begin
+            inc(Val28);
+          end;
         end;
-        if (Val6=0) then
-        begin
-          ReleaseMem(Arg7, 136);
-          DigiNum3Index := 2900;
-          exit;
+        if Val27=0 then begin
+          ReleaseMem(Arg, 137);
+          PortResult := 2900;
+        end else begin
+          Val4 := Arg2;
+          Val5 := 0;
+          Val6 := 0;
+          Val7 := 0;
+          Val8 := 0;
+          Val9 := DigiFlag;
+          Val10 := DigiFlag2;
+          Val11 := 0;
+          Val12 := 0;
+          Val13 := 0;
+          Val14 := 0;
+          Num6 := EngNum3 or EngNum;
+          Val15 := 0;
+          Val16 := 0;
+          Val17 := 1;
+          Val18 := 0;
+          Val2 := 0;
+          Addr := @dDonePort;
+          Addr2 := @RunApPort2;
+          Total8 := 0;
+          Addr3 := @NoAbortProc;
+          Val19 := 0;
+          Val20 := 0;
+          Total9 := 0;
+          Total10 := 0;
+          Total11 := 0;
+          Num7 := 65535;
+          Num8 := 0;
+          Total12 := 0;
+          Total13 := 0;
+          Total14 := 0;
+          Num9 := 65535;
+          Num10 := 0;
+          Val21 := 0;
+          Total15 := 0;
+          Total16 := 0;
+          Total17 := 0;
+          DigiFlag4 := 27;
+          DigiFlag9Word := Temp;
+          DigiFlag3 := 0;
+          DigiFlag5Word := 0;
+          ApDigi14CallDos11(DigiFlag3);
+          if DigiFlag10<>255 then begin
+            Num9 := DigiFlag5Word;
+          end;
+          DigiFlag4 := 27;
+          DigiFlag9Word := Temp;
+          DigiFlag3 := 1;
+          ApDigi14CallDos11(DigiFlag3);
+          if DigiFlag10<>255 then begin
+            Num7 := DigiFlag5Word;
+          end;
+          DigiFlag4 := 32;
+          DigiFlag9Word := Temp;
+          if (DigiNum and 32768)=32768 then begin
+            DigiFlag3 := 1;
+          end else begin
+            DigiFlag3 := 0;
+          end;
+          ApDigi14CallDos11(DigiFlag3);
         end;
-        ItemValue13 := Arg8;
-        ItemValue15 := 0;
-        ItemValue17 := 0;
-        ItemValue18 := 0;
-        ItemValue19 := 0;
-        ItemValue20 := DigiFlagValue;
-        ItemValue21 := DigiFlag2Value;
-        ItemValue28 := 0;
-        ItemValue29 := 0;
-        ItemValue30 := 0;
-        ItemValue27 := 0;
-        ItemIndex := (UtilLongIndex or UtilNumIndex);
-        ItemValue25 := 0;
-        ItemValue22 := 0;
-        ItemValue23 := 1;
-        ItemValue24 := 0;
-        ItemValue16 := 0;
-        ItemPtr := @dDonePort;
-        ItemPtr2 := @RunApPort;
-        ItemCount12 := 0;
-        ItemPtr3 := @GetApPort7;
-        ItemValue31 := 0;
-        ItemCount3 := 0;
-        ItemCount4 := 0;
-        ItemCount5 := 0;
-        ItemWord5 := 65535;
-        ItemIndex3 := 0;
-        ItemCount6 := 0;
-        ItemCount7 := 0;
-        ItemCount8 := 0;
-        ItemWord6 := 65535;
-        ItemIndex5 := 0;
-        ItemValue26 := 0;
-        ItemCount9 := 0;
-        ItemCount10 := 0;
-        ItemCount11 := 0;
-        DigiFlag4Value := 27;
-        DigiFlag9Index := ItemField9;
-        DigiFlag3Value := 0;
-        DigiFlag5Index := 0;
-        intr(20, Registers(DigiFlag3View));
-        if (DigiBuf2Value<>255) then
-          ItemIndex4 := DigiFlag5Index;
-        DigiFlag4Value := 27;
-        DigiFlag9Index := ItemField9;
-        DigiFlag3Value := 1;
-        intr(20, Registers(DigiFlag3View));
-        if (DigiBuf2Value<>255) then
-          ItemIndex2 := DigiFlag5Index;
-        DigiFlag4Value := 32;
-        DigiFlag9Index := ItemField9;
       end;
-      if ((word(DigiNumIndex) and 32768)=32768) then
-        DigiFlag3Value := 1
-      else
-        DigiFlag3Value := 0;
-      intr(20, Registers(DigiFlag3View));
     end;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure FreeApDigi14(var Arg; Arg2: byte; Arg3: integer; Arg4: integer; Arg5: byte; Arg6: byte; Arg7: byte; Arg8:
-  integer; Arg9: integer;
-  Arg10: integer);
-var Temp3: TDataView absolute Arg9;
-  Temp4: TDataView absolute Arg4;
+{ Free ap digi. }
+procedure FreeApDigi14(var Arg; Arg2: byte; Arg3: longint; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: longint; Arg8: word);
 begin
-  DigiNum3Index := 0;
-  AllocateApDigi14(Arg, Arg2, Temp3.Total);
-  if (DigiNum3Index=0) then
-  begin
-    with PVariant9(pointer(Arg))^ do
-    begin
-      DispatchApDigi14(pointer(Arg), Temp4.Total, Arg5, Arg6, Arg7);
-      if (DigiNum3Index<>0) then
-      begin
-        ReleaseMem(Arg, 136);
-        PortNumBuffer[ItemValue32] := 0;
+  PortResult := 0;
+  AllocateApDigi14(Arg, Arg2, Arg7);
+  if PortResult=0 then begin
+    with PFields3(pointer(Arg))^ do begin
+      DispatchApDigi14(pointer(Arg), Arg3, Arg4, Arg5, Arg6);
+      if PortResult<>0 then begin
+        ReleaseMem(Arg, 137);
+        FaxDFlag4Buffer[Val3] := 0;
       end;
-      ItemIndex6 := Arg10;
-      if ((ItemIndex6 and 16384)=16384) then
-      begin
-        DigiFlag4Value := 30;
-        DigiFlag9Index := ItemField10;
-        DigiFlag5Index := 0;
-        intr(20, Registers(DigiFlag3View));
+      Num6 := Arg8;
+      if (Num6 and 16384)=16384 then begin
+        DigiFlag4 := 30;
+        DigiFlag9Word := Temp;
+        DigiFlag5Word := 0;
+        ApDigi14CallDos11(DigiFlag3);
       end;
     end;
   end;
 end;
 { Done port. }
-procedure dDonePort(var Arg10);
-var Idx2: integer;
+procedure dDonePort(var Arg);
+var
+  Buf229: array[1..2] of byte;
+  Num11: word absolute Buf229;
 begin
-  DigiNum3Index := 0;
-  Idx2 := PDataView(pointer(Arg10))^.Val;
-  ReleaseMem(Arg10, 136);
-  longint(Arg10) := 0;
-  PortNumBuffer[Idx2] := 0;
+  PortResult := 0;
+  Num11 := POctetAt78(longint(Arg))^.v;
+  ReleaseMem(Arg, 137);
+  longint(Arg) := 0;
+  FaxDFlag4Buffer[Num11] := 0;
 end;
 { Run ap digi. }
-procedure RunApDigi14(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApDigi146(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
 end;
 { Get ap digi. }
-function GetApDigi14(Arg8: longint; var Arg10): boolean;
+function GetApDigi146(Arg: longint; var Arg2): byte;
 begin
-  GetApDigi14 := true;
-  case word(Arg8 div 10) of
-    30: byte(Arg10) := 2;
-    60: byte(Arg10) := 3;
-    120: byte(Arg10) := 4;
-    240: byte(Arg10) := 5;
-    480: byte(Arg10) := 6;
-    960: byte(Arg10) := 7;
-    1920: byte(Arg10) := 8;
-    3840: byte(Arg10) := 9;
-    5760: byte(Arg10) := 10;
-    11520: byte(Arg10) := 12;
-  else
-    byte(Arg10) := 0;
-    GetApDigi14 := false;
+  GetApDigi146 := 1;
+  case word(Arg div 10) of
+    11: begin
+      byte(Arg2) := 0;
+    end;
+    15: begin
+      byte(Arg2) := 1;
+    end;
+    30: begin
+      byte(Arg2) := 2;
+    end;
+    60: begin
+      byte(Arg2) := 3;
+    end;
+    120: begin
+      byte(Arg2) := 4;
+    end;
+    240: begin
+      byte(Arg2) := 5;
+    end;
+    480: begin
+      byte(Arg2) := 6;
+    end;
+    960: begin
+      byte(Arg2) := 7;
+    end;
+    1920: begin
+      byte(Arg2) := 8;
+    end;
+    3840: begin
+      byte(Arg2) := 9;
+    end;
+    5760: begin
+      byte(Arg2) := 10;
+    end;
+    7680: begin
+      byte(Arg2) := 11;
+    end;
+    11520: begin
+      byte(Arg2) := 12;
+    end;
+    5: begin
+      byte(Arg2) := 13;
+    end;
+    7: begin
+      byte(Arg2) := 14;
+    end;
+    13: begin
+      byte(Arg2) := 15;
+    end;
+    20: begin
+      byte(Arg2) := 16;
+    end;
+    180: begin
+      byte(Arg2) := 17;
+    end;
+    else begin
+      byte(Arg2) := 0;
+      GetApDigi146 := 0;
+    end;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure DispatchApDigi14(Arg5: pointer; Arg7: longint; Arg8: byte; Arg9: byte; Arg10: byte);
-var Temp5: shortint absolute Arg10;
-  Temp6: shortint absolute Arg9;
+{ Dispatch ap digi. }
+procedure DispatchApDigi14(Arg: pointer; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: byte);
 begin
-  DigiNum3Index := 0;
-  DigiFlag4Value := 4;
-  DigiFlag9Index := PDataView(Arg5)^.Temp;
-  DigiFlag3Value := 0;
-  case Arg8 of
-    0:
-      DigiFlag6Value := 0;
-    1:
-      DigiFlag6Value := 1;
-    2:
-      DigiFlag6Value := 2;
-  else
-    SetApDigi143(Arg5, 8904);
-    exit;
-  end;
-  DigiFlag5Value := (Temp5 - 1);
-  DigiFlag8Value := (Temp6 - 5);
-  if (Arg7=0) then
-  begin
-    if GetApDigi14(PDataView(Arg5)^.Total2, DigiFlag7Value) then;
-  end
-  else
-  begin
-    if (not GetApDigi14(Arg7, DigiFlag7Value)) then
-    begin
-      SetApDigi143(Arg5, 8903);
+  PortResult := 0;
+  DigiFlag4 := 4;
+  DigiFlag9Word := PFieldAt74(longint(Arg))^.v;
+  DigiFlag3 := 0;
+  case Arg3 of
+    0: begin
+      DigiFlag6 := 0;
+    end;
+    1: begin
+      DigiFlag6 := 1;
+    end;
+    2: begin
+      DigiFlag6 := 2;
+    end;
+    else begin
+      SetApDigi143(Arg, 8904);
       exit;
     end;
   end;
-  intr(20, Registers(DigiFlag3View));
-  if (DigiFlag4Value=255) then
-    SetApDigi143(Arg5, 12960)
-  else
-  begin
-    with PVariant10(Arg5)^ do
-    begin
-      ItemValue34 := DigiFlag4Value;
-      ItemValue33 := DigiFlag3Value;
-      if (Arg7<>0) then
-        ItemCount13 := Arg7;
-      ItemValue35 := Arg8;
-      ItemValue36 := Arg9;
-      ItemValue37 := Arg10;
+  DigiFlag5 := shortint(Arg5) - 1;
+  DigiFlag8 := shortint(Arg4) - 5;
+  if Arg2=0 then begin
+    if (GetApDigi146(PLongAt22(longint(Arg))^.v, DigiFlag7))<>0 then begin
+    end;
+  end else begin
+    if GetApDigi146(Arg2, DigiFlag7)=0 then begin
+      SetApDigi143(Arg, 8903);
+      exit;
     end;
   end;
-end;
-{ Call the Serial BIOS. }
-procedure DispatchApDigi142(Arg: pointer; var Arg3; var Arg5; var Arg7; var Arg9; Arg10: byte);
-begin
-  with PVariant11(Arg)^ do
-  begin
-    if (Arg10<>0) then
-    begin
-      DigiFlag4Value := 12;
-      DigiFlag9Index := ItemField11;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-        SetApDigi143(Arg, 12960)
-      else
-      begin
-        case DigiFlag6Value of
-          0:
-            ItemValue38 := 0;
-          1:
-            ItemValue38 := 1;
-          2:
-            ItemValue38 := 2;
-        end;
-        ItemValue40 := (DigiFlag5Value + 1);
-        ItemValue39 := (DigiFlag8Value + 5);
-        case DigiFlag7Value of
-          2:
-            ItemCount14 := 300;
-          3:
-            ItemCount14 := 600;
-          4:
-            ItemCount14 := 1200;
-          5:
-            ItemCount14 := 2400;
-          6:
-            ItemCount14 := 4800;
-          7:
-            ItemCount14 := 9600;
-          8:
-            ItemCount14 := 19200;
-          9:
-            ItemCount14 := 38400;
-          10:
-            ItemCount14 := 57600;
-          12:
-            ItemCount14 := 115200;
-        end;
+  ApDigi14CallDos11(DigiFlag3);
+  if DigiFlag4=255 then begin
+    SetApDigi143(Arg, 12960);
+  end else begin
+    with PFields4(Arg)^ do begin
+      Val2 := DigiFlag4;
+      Val := DigiFlag3;
+      if Arg2<>0 then begin
+        Total18 := Arg2;
       end;
+      Val22 := Arg3;
+      Val23 := Arg4;
+      Val24 := Arg5;
     end;
-    longint(Arg3) := ItemCount14;
-    byte(Arg5) := ItemValue38;
-    byte(Arg7) := ItemValue39;
-    byte(Arg9) := ItemValue40;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos2(var Arg8; Arg9: byte; Arg10: byte);
+{ Dispatch ap digi. }
+procedure DispatchApDigi142(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
 begin
-  with TVariantFieldRec14(Arg8) do
-  begin
-    DigiFlag4Value := 5;
-    DigiFlag9Index := ItemField12;
-    DigiFlag3Value := 1;
-    DigiFlag5Value := 0;
-    ItemValue42 := 0;
-    if (Arg9<>0) then
-    begin
-      DigiFlag5Value := 1;
-      ItemValue42 := 1;
-    end;
-    if (Arg10<>0) then
-    begin
-      DigiFlag5Value := (DigiFlag5Value or 2);
-      ItemValue42 := (ItemValue42 or 2);
-    end;
-    intr(20, Registers(DigiFlag3View));
-    ItemValue43 := DigiFlag4Value;
-    ItemValue41 := DigiFlag3Value;
-  end;
-end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos3(var Arg6; var Arg8; var Arg10);
-begin
-  with TVariantFieldRec15(Arg6) do
-  begin
-    DigiFlag4Value := 5;
-    DigiFlag9Index := ItemField13;
-    DigiFlag3Value := 0;
-    intr(20, Registers(DigiFlag3View));
-    ItemValue45 := DigiFlag4Value;
-    ItemValue44 := DigiFlag3Value;
-  end;
-  boolean(Arg8) := ((DigiFlag5Value and 1)=1);
-  boolean(Arg10) := ((DigiFlag5Value and 2)=2);
-end;
-{ Call the Serial BIOS. }
-procedure SetApDigi14(Arg8: pointer; var Arg10);
-begin
-  DigiNum3Index := 0;
-  with PVariant12(Arg8)^ do
-  begin
-    DigiFlag4Value := 2;
-    DigiFlag9Index := ItemField14;
-    intr(20, Registers(DigiFlag3View));
-    if ((DigiFlag4Value and 128)=128) then
-    begin
-      byte(Arg10) := 255;
-      SetApDigi143(Arg8, 12922);
-    end
-    else
-    begin
-      byte(Arg10) := DigiFlag3Value;
-      ItemValue46 := DigiFlag4Value;
-      if ((ItemValue46 and 14)<>0) then
-      begin
-        if ((ItemValue46 and 2)=2) then
-          DigiNum3Index := 2901
-        else
-        begin
-          if ((ItemValue46 and 4)=4) then
-            DigiNum3Index := 2902
-          else
-          begin
-            if ((ItemValue46 and 8)=8) then
-              DigiNum3Index := 2903;
+  with PFields5(Arg)^ do begin
+    if Arg6<>0 then begin
+      DigiFlag4 := 12;
+      DigiFlag9Word := Temp;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(Arg, 12960);
+      end else begin
+        case DigiFlag6 of
+          0: begin
+            Val22 := 0;
+          end;
+          1: begin
+            Val22 := 1;
+          end;
+          2: begin
+            Val22 := 2;
           end;
         end;
-        SetApDigi143(Arg8, (DigiNum3Index + 10000));
+        Val24 := DigiFlag5 + 1;
+        Val23 := DigiFlag8 + 5;
+        case DigiFlag7 of
+          2: begin
+            Total18 := 300;
+          end;
+          3: begin
+            Total18 := 600;
+          end;
+          4: begin
+            Total18 := 1200;
+          end;
+          5: begin
+            Total18 := 2400;
+          end;
+          6: begin
+            Total18 := 4800;
+          end;
+          7: begin
+            Total18 := 9600;
+          end;
+          8: begin
+            Total18 := 19200;
+          end;
+          9: begin
+            Total18 := 38400;
+          end;
+          10: begin
+            Total18 := 57600;
+          end;
+          12: begin
+            Total18 := 115200;
+          end;
+        end;
       end;
-      if ((ItemValue46 and 16)=16) then
-        ItemValue47 := 1;
+    end;
+    longint(Arg2) := Total18;
+    byte(Arg3) := Val22;
+    byte(Arg4) := Val23;
+    byte(Arg5) := Val24;
+  end;
+end;
+{ Set ap digi. }
+procedure SetApDigi147(var Arg; Arg2: byte; Arg3: byte);
+begin
+  with TFields6(Arg) do begin
+    DigiFlag4 := 5;
+    DigiFlag9Word := Temp;
+    DigiFlag3 := 1;
+    DigiFlag5 := 0;
+    Val5 := 0;
+    if Arg2<>0 then begin
+      DigiFlag5 := 1;
+      Val5 := 1;
+    end;
+    if Arg3<>0 then begin
+      DigiFlag5 := DigiFlag5 or 2;
+      Val5 := Val5 or 2;
+    end;
+    ApDigi14CallDos11(DigiFlag3);
+    Val2 := DigiFlag4;
+    Val := DigiFlag3;
+  end;
+end;
+{ Set ap digi. }
+procedure SetApDigi148(var Arg; var Arg2; var Arg3);
+begin
+  with TFields7(Arg) do begin
+    DigiFlag4 := 5;
+    DigiFlag9Word := Temp;
+    DigiFlag3 := 0;
+    ApDigi14CallDos11(DigiFlag3);
+    Val2 := DigiFlag4;
+    Val := DigiFlag3;
+  end;
+  byte(Arg2) := byte((DigiFlag5 and 1)=1);
+  byte(Arg3) := byte((DigiFlag5 and 2)=2);
+end;
+{ Set ap digi. }
+procedure SetApDigi14(Arg: pointer; var Arg2);
+begin
+  PortResult := 0;
+  with PFields8(Arg)^ do begin
+    DigiFlag4 := 2;
+    DigiFlag9Word := Temp;
+    ApDigi14CallDos11(DigiFlag3);
+    if (DigiFlag4 and 128)=128 then begin
+      byte(Arg2) := 255;
+      SetApDigi143(Arg, 12922);
+    end else begin
+      byte(Arg2) := DigiFlag3;
+      Val2 := DigiFlag4;
+      if (Val2 and 14)<>0 then begin
+        if (Val2 and 2)=2 then begin
+          PortResult := 2901;
+        end else begin
+          if (Val2 and 4)=4 then begin
+            PortResult := 2902;
+          end else begin
+            if (Val2 and 8)=8 then begin
+              PortResult := 2903;
+            end;
+          end;
+        end;
+        SetApDigi143(Arg, PortResult + 10000);
+      end;
+      if (Val2 and 16)=16 then begin
+        Val16 := 1;
+      end;
     end;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure SetApDigi142(Arg9: pointer; Arg10: byte);
+{ Set ap digi. }
+procedure SetApDigi142(Arg: pointer; Arg2: byte);
 begin
-  DigiNum3Index := 0;
-  with PVariant13(Arg9)^ do
-  begin
-    DigiFlag4Value := 1;
-    DigiFlag9Index := ItemField15;
-    DigiFlag3Value := Arg10;
-    intr(20, Registers(DigiFlag3View));
-    if (DigiFlag4Value=255) then
-      SetApDigi143(Arg9, 12960)
-    else
-    begin
-      if ((DigiFlag4Value and 128)=128) then
-        SetApDigi143(Arg9, 12921)
-      else
-      begin
-        ItemValue49 := DigiFlag4Value;
-        ItemValue48 := DigiFlag3Value;
+  PortResult := 0;
+  with PFields9(Arg)^ do begin
+    DigiFlag4 := 1;
+    DigiFlag9Word := Temp;
+    DigiFlag3 := Arg2;
+    ApDigi14CallDos11(DigiFlag3);
+    if DigiFlag4=255 then begin
+      SetApDigi143(Arg, 12960);
+    end else begin
+      if (DigiFlag4 and 128)=128 then begin
+        SetApDigi143(Arg, 12921);
+      end else begin
+        Val2 := DigiFlag4;
+        Val := DigiFlag3;
       end;
     end;
   end;
 end;
-{ Call the Serial BIOS. }
-function ApDigi14CallDos4(var Arg10): boolean;
+{ Get ap digi. }
+function GetApDigi147(var Arg): byte;
 begin
-  with TVariantFieldRec2(Arg10) do
-  begin
-    DigiFlag4Value := 3;
-    DigiFlag9Index := ItemField2;
-    intr(20, Registers(DigiFlag3View));
-    ItemValue3 := DigiFlag3Value;
-    ItemValue4 := DigiFlag4Value;
+  with TFields10(Arg) do begin
+    DigiFlag4 := 3;
+    DigiFlag9Word := Temp;
+    ApDigi14CallDos11(DigiFlag3);
+    Val := DigiFlag3;
+    Val2 := DigiFlag4;
   end;
-  ApDigi14CallDos4 := odd(DigiFlag4Value);
+  GetApDigi147 := byte(odd(DigiFlag4));
 end;
-{ Call the Serial BIOS. }
-function ApDigi14CallDos5(var Arg10): boolean;
+{ Get ap digi. }
+function GetApDigi148(var Arg): byte;
 begin
-  with TVariantFieldRec3(Arg10) do
-  begin
-    DigiFlag4Value := 3;
-    DigiFlag9Index := ItemField3;
-    intr(20, Registers(DigiFlag3View));
-    ItemValue5 := DigiFlag3Value;
-    ItemValue6 := DigiFlag4Value;
+  with TFields11(Arg) do begin
+    DigiFlag4 := 3;
+    DigiFlag9Word := Temp;
+    ApDigi14CallDos11(DigiFlag3);
+    Val := DigiFlag3;
+    Val2 := DigiFlag4;
   end;
-  ApDigi14CallDos5 := ((DigiFlag4Value and 64)=64);
+  GetApDigi148 := byte((DigiFlag4 and 64)=64);
 end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos6(var Arg10);
+{ Set ap digi. }
+procedure SetApDigi149(var Arg);
 begin
-  with TDataView(Arg10) do
-  begin
-    DigiFlag4Value := 7;
-    DigiFlag9Index := Temp;
+  with TFields12(Arg) do begin
+    DigiFlag4 := 7;
+    DigiFlag9Word := Temp;
   end;
-  DigiFlag3Value := 0;
-  intr(20, Registers(DigiFlag3View));
+  DigiFlag3 := 0;
+  ApDigi14CallDos11(DigiFlag3);
 end;
 { Run ap digi. }
-procedure RunApDigi142(Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApDigi147(Arg: word; Arg2: word; Arg3: word);
 begin
 end;
 { Run ap digi. }
-procedure RunApDigi143(Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApDigi148(Arg: word; Arg2: word; Arg3: word);
 begin
 end;
 { Run ap digi. }
-procedure RunApDigi144(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApDigi149(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
 end;
 { Run ap digi. }
-procedure RunApDigi145(Arg7: integer; Arg8: integer; Arg9: integer; Arg10: integer);
+procedure RunApDigi1410(Arg: word; Arg2: word; Arg3: word; Arg4: word);
 begin
 end;
 { Set ap digi. }
-procedure SetApDigi143(Arg9: pointer; Arg10: integer);
-var Val8: byte absolute Arg10;
+procedure SetApDigi143(Arg: pointer; Arg2: word);
 begin
-  DigiNum3Index := Arg10;
-  with PVariant2(Arg9)^ do
-  begin
-    if (longint(@RunApPort)<>ItemCount) then
-    begin
-      ItemField4(ItemCount2, Val8);
-      if (ItemValue7<>0) then
-        DigiNum3Word := (DigiNum3Word mod 10000);
+  PortResult := Arg2;
+  with PFields13(Arg)^ do begin
+    if @RunApPort2<>Addr2 then begin
+      Temp2(Total8, @Arg2);
+      if Val19<>0 then begin
+        PortResult := PortResult mod 10000;
+      end;
     end;
   end;
 end;
 { Get ap digi. }
-function GetApDigi142(Arg10: pointer): byte;
+function GetApDigi142(Arg: pointer): byte;
 begin
-  ApDigi14CallDos(Arg10);
-  GetApDigi142 := PDataView(Arg10)^.Val3;
+  SetApDigi146(Arg);
+  GetApDigi142 := POctetAt82(longint(Arg))^.v;
 end;
 { Get ap digi. }
-function GetApDigi143(Arg10: pointer): byte;
+function GetApDigi143(Arg: pointer): byte;
 begin
-  ApDigi14CallDos(Arg10);
-  GetApDigi143 := PDataView(Arg10)^.Val2;
+  SetApDigi146(Arg);
+  GetApDigi143 := POctetAt80(longint(Arg))^.v;
 end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos7(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-var Val6: byte;
-  Num7: word absolute Arg9;
-  ParamView: word absolute Arg8;
+{ Set ap digi. }
+procedure SetApDigi1410(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
+var
+  Val26: byte;
+  Val27: byte absolute Val26;
 begin
-  DigiNum3Index := 0;
-  with PVariant3(Arg6)^ do
-  begin
-    if (Arg7<>0) then
-    begin
-      if ((Arg10 and 240)<>0) then
-      begin
-        SetApDigi143(Arg6, 18904);
+  PortResult := 0;
+  with PFields14(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if (Arg5 and 240)<>0 then begin
+        SetApDigi143(pointer(Arg), 18904);
         exit;
       end;
-      if ((Num7>=ParamView) or ((ParamView>=ItemWord) or (ParamView>=ItemWord2))) then
-      begin
-        SetApDigi143(Arg6, 18904);
+      if (Arg4>=Arg3) or (Arg3>=Num7) then begin
+        SetApDigi143(pointer(Arg), 18904);
         exit;
       end;
-      DigiFlag4Value := 28;
-      DigiFlag9Index := ItemField5;
-      DigiFlag3Value := 2;
-      DigiFlag5Index := Arg8;
-      intr(20, Registers(DigiFlag3View));
-      DigiFlag4Value := 28;
-      DigiFlag9Index := ItemField5;
-      DigiFlag3Value := 1;
-      DigiFlag5Index := Arg9;
-      intr(20, Registers(DigiFlag3View));
-      Val6 := 0;
-      if ((Arg10 and 1)=1) then
-        Val6 := (Val6 or 1);
-      if ((Arg10 and 2)=2) then
-        Val6 := (Val6 or 2);
-      if ((Arg10 and 4)=4) then
-        Val6 := (Val6 or 32);
-      if ((Arg10 and 8)=8) then
-        Val6 := (Val6 or 16);
-      DigiFlag4Value := 30;
-      DigiFlag9Index := ItemField5;
-      DigiFlag6Value := 0;
-      DigiFlag5Value := Val6;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-      begin
-        SetApDigi143(Arg6, 12960);
-        ItemValue9 := 0;
-      end
-      else
-      begin
-        ItemValue9 := 1;
-        ItemValue8 := 0;
+      DigiFlag4 := 28;
+      DigiFlag9Word := Temp;
+      DigiFlag3 := 2;
+      DigiFlag5Word := Arg3;
+      ApDigi14CallDos11(DigiFlag3);
+      DigiFlag4 := 28;
+      DigiFlag9Word := Temp;
+      DigiFlag3 := 1;
+      DigiFlag5Word := Arg4;
+      ApDigi14CallDos11(DigiFlag3);
+      Val27 := 0;
+      if (Arg5 and 1)=1 then begin
+        Val27 := Val27 or 1;
       end;
-    end
-    else
-    begin
-      DigiFlag4Value := 30;
-      DigiFlag9Index := ItemField5;
-      DigiFlag6Value := 0;
-      DigiFlag5Value := 0;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-        SetApDigi143(Arg6, 12960);
-      ItemValue9 := 0;
+      if (Arg5 and 2)=2 then begin
+        Val27 := Val27 or 2;
+      end;
+      if (Arg5 and 4)=4 then begin
+        Val27 := Val27 or 32;
+      end;
+      if (Arg5 and 8)=8 then begin
+        Val27 := Val27 or 16;
+      end;
+      DigiFlag4 := 30;
+      DigiFlag9Word := Temp;
+      DigiFlag6 := 0;
+      DigiFlag5 := Val27;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(pointer(Arg), 12960);
+        Val12 := 0;
+      end else begin
+        Val12 := 1;
+        Val6 := 0;
+      end;
+    end else begin
+      DigiFlag4 := 30;
+      DigiFlag9Word := Temp;
+      DigiFlag6 := 0;
+      DigiFlag5 := 0;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(pointer(Arg), 12960);
+      end;
+      Val12 := 0;
     end;
   end;
 end;
 { Get ap digi. }
-function GetApDigi144(var Arg10): boolean;
-var padL: array[1..4] of byte;
+function GetApDigi144(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  if (TDataView(Arg10).Val5=1) then
-    GetApDigi144 := true
-  else
-    GetApDigi144 := false;
+  if (TOctetAt104(Arg).v)=1 then begin
+    GetApDigi144 := 1;
+  end else begin
+    GetApDigi144 := 0;
+  end;
 end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos8(Arg6: pointer; Arg7: byte; Arg8: integer; Arg9: integer; Arg10: integer);
-var Num7: word absolute Arg9;
-  ParamView: word absolute Arg8;
-  Val8: byte absolute Arg10;
+{ Set ap digi. }
+procedure SetApDigi1411(Arg: longint; Arg2: byte; Arg3: word; Arg4: word; Arg5: word);
 begin
-  DigiNum3Index := 0;
-  with PVariant4(Arg6)^ do
-  begin
-    if (Arg7<>0) then
-    begin
-      if FlagIsSet(Arg10, 1) then
-      begin
-        if ((Num7>=ParamView) or ((ParamView>=ItemWord3) or (ParamView>=ItemWord4))) then
-        begin
-          SetApDigi143(Arg6, 18904);
+  PortResult := 0;
+  with PFields15(pointer(Arg))^ do begin
+    if Arg2<>0 then begin
+      if FlagIsSet(Arg5, 1)<>0 then begin
+        if (Arg4>=Arg3) or (Arg3>=Num7) or (Arg3>=Num9) then begin
+          SetApDigi143(pointer(Arg), 18904);
           exit;
         end;
-        DigiFlag4Value := 28;
-        DigiFlag9Index := ItemField6;
-        DigiFlag3Value := 2;
-        DigiFlag5Index := Arg8;
-        intr(20, Registers(DigiFlag3View));
-        DigiFlag4Value := 28;
-        DigiFlag9Index := ItemField6;
-        DigiFlag3Value := 1;
-        DigiFlag5Index := Arg9;
-        intr(20, Registers(DigiFlag3View));
+        DigiFlag4 := 28;
+        DigiFlag9Word := Temp;
+        DigiFlag3 := 2;
+        DigiFlag5Word := Arg3;
+        ApDigi14CallDos11(DigiFlag3);
+        DigiFlag4 := 28;
+        DigiFlag9Word := Temp;
+        DigiFlag3 := 1;
+        DigiFlag5Word := Arg4;
+        ApDigi14CallDos11(DigiFlag3);
       end;
-      if FlagIsSet(Arg10, 2) then
-        DigiFlag6Value := 1
-      else
-        DigiFlag6Value := 0;
-      if FlagIsSet(Arg10, 1) then
-        DigiFlag6Value := (DigiFlag6Value or 2);
-      DigiFlag4Value := 30;
-      DigiFlag9Index := ItemField6;
-      DigiFlag5Value := 0;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-      begin
-        SetApDigi143(Arg6, 12960);
-        ItemValue10 := 0;
-      end
-      else
-      begin
-        ItemValue10 := Val8;
-        ItemValue11 := 0;
+      if FlagIsSet(Arg5, 2)<>0 then begin
+        DigiFlag6 := 1;
+      end else begin
+        DigiFlag6 := 0;
       end;
-    end
-    else
-    begin
-      DigiFlag4Value := 30;
-      DigiFlag9Index := ItemField6;
-      DigiFlag5Index := 0;
-      intr(20, Registers(DigiFlag3View));
-      ItemValue10 := 0;
+      if FlagIsSet(Arg5, 1)<>0 then begin
+        DigiFlag6 := DigiFlag6 or 2;
+      end;
+      DigiFlag4 := 30;
+      DigiFlag9Word := Temp;
+      DigiFlag5 := 0;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(pointer(Arg), 12960);
+        Val6 := 0;
+      end else begin
+        Val6 := TFieldRec(Arg5).v;
+        Val12 := 0;
+      end;
+    end else begin
+      DigiFlag4 := 30;
+      DigiFlag9Word := Temp;
+      DigiFlag5Word := 0;
+      ApDigi14CallDos11(DigiFlag3);
+      Val6 := 0;
     end;
   end;
 end;
 { Get ap digi. }
-function GetApDigi145(var Arg10): boolean;
-var padL: array[1..4] of byte;
+function GetApDigi145(var Arg): byte;
+var
+  Arg9: array[1..4] of byte;
 begin
-  if (TDataView(Arg10).Val4<>0) then
-    GetApDigi145 := true
-  else
-    GetApDigi145 := false;
-end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos9(Arg7: pointer; Arg8: byte; Arg9: byte; Arg10: byte);
-begin
-  DigiNum3Index := 0;
-  with PVariant5(Arg7)^ do
-  begin
-    if (Arg10<>0) then
-    begin
-      DigiFlag4Value := 23;
-      DigiFlag9Index := ItemField7;
-      DigiFlag3Value := 1;
-      intr(20, Registers(DigiFlag3View));
-    end;
-    if (Arg8<>Arg9) then
-    begin
-      DigiFlag4Value := 30;
-      DigiFlag9Index := ItemField7;
-      DigiFlag6Value := 2;
-      DigiFlag7Value := Arg8;
-      DigiFlag8Value := Arg9;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-        SetApDigi143(Arg7, 12960);
-    end;
+  if (TOctetAt84(Arg).v)<>0 then begin
+    GetApDigi145 := 1;
+  end else begin
+    GetApDigi145 := 0;
   end;
 end;
-{ Call the Serial BIOS. }
-procedure SetApDigi144(Arg2: pointer; var Arg4; var Arg6; var Arg8; var Arg10);
+{ Set ap digi. }
+procedure SetApDigi1412(Arg: pointer; Arg2: byte; Arg3: byte; Arg4: byte);
 begin
-  with PVariant6(Arg2)^ do
-  begin
-    DigiFlag4Value := 10;
-    DigiFlag9Index := ItemField8;
-  end;
-  intr(20, Registers(DigiFlag3View));
-  if (DigiBuf2Value=255) then
-  begin
-    SetApDigi143(Arg2, 12960);
-    integer(Arg8) := 0;
-    integer(Arg4) := 0;
-  end
-  else
-  begin
-    integer(Arg8) := DigiFlag3Index;
-    integer(Arg4) := (PDataView(Arg2)^.Idx - integer(Arg8));
-  end;
-  DigiFlag4Value := 18;
-  DigiFlag9Index := PDataView(Arg2)^.Temp;
-  intr(20, Registers(DigiFlag3View));
-  if (DigiBuf2Value=255) then
-  begin
-    SetApDigi143(Arg2, 12960);
-    integer(Arg10) := 0;
-    integer(Arg6) := 0;
-  end
-  else
-  begin
-    integer(Arg6) := DigiFlag3Index;
-    integer(Arg10) := (PDataView(Arg2)^.Idx - integer(Arg6));
-  end;
-end;
-{ Call the Serial BIOS. }
-procedure ApDigi14CallDos10(Arg8: pointer; Arg9: byte; Arg10: byte);
-begin
-  with PVariant7(Arg8)^ do
-  begin
-    if (Arg9<>0) then
-    begin
-      DigiFlag4Value := 16;
-      DigiFlag9Index := PDataView(Arg8)^.Temp;
-      intr(20, Registers(DigiFlag3View));
-      if (DigiFlag4Value=255) then
-        SetApDigi143(Arg8, 12960);
+  PortResult := 0;
+  with PFields16(Arg)^ do begin
+    if Arg4<>0 then begin
+      DigiFlag4 := 23;
+      DigiFlag9Word := Temp;
+      DigiFlag3 := 1;
+      ApDigi14CallDos11(DigiFlag3);
+    end;
+    if Arg2<>Arg3 then begin
+      DigiFlag4 := 30;
+      DigiFlag9Word := Temp;
+      DigiFlag6 := 2;
+      DigiFlag7 := Arg2;
+      DigiFlag8 := Arg3;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(Arg, 12960);
+      end;
     end;
   end;
-  if (Arg10<>0) then
-  begin
-    DigiFlag4Value := 17;
-    DigiFlag9Index := PDataView(Arg8)^.Temp;
-    intr(20, Registers(DigiFlag3View));
-    if (DigiFlag4Value=255) then
-      SetApDigi143(Arg8, 12960);
+end;
+{ Set ap digi. }
+procedure SetApDigi144(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5);
+begin
+  with PFields17(Arg)^ do begin
+    DigiFlag4 := 10;
+    DigiFlag9Word := Temp;
+  end;
+  ApDigi14CallDos11(DigiFlag3);
+  if DigiFlag10=255 then begin
+    SetApDigi143(Arg, 12960);
+    word(Arg4) := 0;
+    word(Arg2) := 0;
+  end else begin
+    word(Arg4) := DigiFlag3Word;
+    word(Arg2) := (PWordAt42(longint(Arg))^.v) - word(Arg4);
+  end;
+  DigiFlag4 := 18;
+  DigiFlag9Word := PFieldAt74(longint(Arg))^.v;
+  ApDigi14CallDos11(DigiFlag3);
+  if DigiFlag10=255 then begin
+    SetApDigi143(Arg, 12960);
+    word(Arg5) := 0;
+    word(Arg3) := 0;
+  end else begin
+    word(Arg3) := DigiFlag3Word;
+    word(Arg5) := (PWordAt8(longint(Arg))^.v) - word(Arg3);
+  end;
+end;
+{ Set ap digi. }
+procedure SetApDigi1413(Arg: pointer; Arg2: byte; Arg3: byte);
+begin
+  with PFields18(Arg)^ do begin
+    if Arg2<>0 then begin
+      DigiFlag4 := 16;
+      DigiFlag9Word := PFieldAt74(longint(Arg))^.v;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(Arg, 12960);
+      end;
+    end;
+    if Arg3<>0 then begin
+      DigiFlag4 := 17;
+      DigiFlag9Word := PFieldAt74(longint(Arg))^.v;
+      ApDigi14CallDos11(DigiFlag3);
+      if DigiFlag4=255 then begin
+        SetApDigi143(Arg, 12960);
+      end;
+    end;
   end;
 end;
 { Install the service routine. }
 procedure SetApDigi145;
 begin
-  IrqPLongPtr := @FreeApDigi14;
-  DigiNum2Ptr := @AllocateApDigi14;
-  IrqPLong2Ptr := @dDonePort;
-  UtilLong10Ptr := @DispatchApDigi14;
-  DigiLongPtr := @DispatchApDigi142;
-  UtilLong11Ptr := @ApDigi14CallDos2;
-  UtilLong12Ptr := @ApDigi14CallDos3;
-  RegFLongPtr := @SetApDigi14;
-  UILongPtr := @SetApDigi142;
-  UILong2Ptr := @ApDigi14CallDos4;
-  DigiLong2Ptr := @ApDigi14CallDos5;
-  KeysLong2Ptr := @ApDigi14CallDos6;
-  MainLongPtr := @RunApDigi142;
-  MainLong2Ptr := @RunApDigi143;
-  MainLong3Ptr := @RunApDigi144;
-  MainLong4Ptr := @RunApDigi145;
-  DigiLong3Ptr := @SetApDigi143;
-  ParityOptionsValue := 4;
-  DigiLong4Ptr := @GetApDigi142;
-  DigiLong5Ptr := @GetApDigi143;
-  ComLong2Ptr := @ApDigi14CallDos7;
-  DigiLong6Ptr := @GetApDigi144;
-  ComLong3Ptr := @ApDigi14CallDos8;
-  DigiLong7Ptr := @GetApDigi145;
-  DigiLong8Ptr := @ApDigi14CallDos9;
-  DigiLong9Ptr := @SetApDigi144;
-  DigiLong10Ptr := @ApDigi14CallDos10;
-  DigiLong11Ptr := @RunApDigi14;
+  IrqPAddr := @FreeApDigi14;
+  DigiBufPtr := @AllocateApDigi14;
+  IrqPAddr2 := @dDonePort;
+  EngAddr10 := @DispatchApDigi14;
+  FaxCAddr := @DispatchApDigi142;
+  FaxCAddr2 := @SetApDigi147;
+  EngAddr11 := @SetApDigi148;
+  InfoAddr := @SetApDigi14;
+  UIAddr2 := @SetApDigi142;
+  UIAddr3 := @GetApDigi147;
+  DigiAddr := @GetApDigi148;
+  KeysAddr := @SetApDigi149;
+  MainAddr := @RunApDigi147;
+  MainAddr2 := @RunApDigi148;
+  MainAddr3 := @RunApDigi149;
+  MainAddr4 := @RunApDigi1410;
+  FaxCAddr3 := @SetApDigi143;
+  DigiAddr2 := @GetApDigi142;
+  DigiAddr3 := @GetApDigi143;
+  DigiAddr4 := @SetApDigi1410;
+  DigiAddr5 := @GetApDigi144;
+  DigiAddr6 := @SetApDigi1411;
+  DigiAddr7 := @GetApDigi145;
+  DigiAddr8 := @SetApDigi1412;
+  DigiAddr9 := @SetApDigi144;
+  DigiAddr10 := @SetApDigi1413;
+  UartAddr6 := @RunApDigi146;
 end;
 begin
-  DigiLong12Ptr := @SetApDigi142;
+  DigiAddr11 := @SetApDigi142;
 end.

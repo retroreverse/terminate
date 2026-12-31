@@ -1,3578 +1,2895 @@
 { Kermit packet handling and file transfers. }
-{$A-,B-,D-,E-,F+,G-,I-,L-,N-,O+,R-,S-,V-,X+}
+{$O+,F+,S-,R-,Q-,I-,V-,B-,X+,G-,A-,D-,L-,N-,E-,P-,T-}
 unit ApKermit;
 interface
-uses Overlay, Dos, TTypes, TermVars, TermCnst;
-procedure InitKermit(var Arg; Arg2: integer; Arg3: integer);
-procedure FreeApKermit(var Arg3);
-procedure SetApKermit(Arg2: pointer; Arg3: integer);
-procedure SetApKermit4(Arg3: pointer);
-procedure SetApKermit3(Arg3: pointer);
-procedure ApKermitRemoveFile(Arg3: pointer);
-function RunApKermit3(Arg4: pointer; var Arg2; Arg3: integer): byte;
+uses TTypes;
+procedure InitKermit(var Arg; Arg2: longint);
+procedure FreeApKermit3(var Arg);
+procedure SetApKermit17(Arg: pointer; Arg2: word);
+procedure ApKermitCheckStatus4(Arg: pointer);
+procedure ApKermitCheckStatus3(Arg: pointer);
+procedure ApKermitRemoveFile2(Arg: pointer);
+function AllocateApKermit2(Arg: pointer): byte;
+procedure FreeApKermit2(Arg: pointer);
+procedure SetApKermit16(Arg: pointer);
+procedure ApKermitSetStatus(var Arg; Arg2: longint; Arg3: TByteArray13; Arg4: word);
+procedure SetApKermit5(Arg: pointer; Arg2: byte);
+procedure DispatchApKermit2(Arg: pointer);
+procedure PutToChar(Arg: pointer; Arg2: byte);
+procedure SetApKermit9(Arg: pointer; Arg2: byte; Arg3: word);
+procedure ApKermitCheckStatus(Arg: pointer; var Arg2; Arg3: word; Arg4: byte);
+procedure RunApKermit(Arg: pointer);
+procedure ProcessApKermit(Arg: pointer; Arg2: byte);
+procedure ApKermitCopyData5(Arg: pointer; Arg2: string);
+procedure SetApKermit18(Arg: pointer);
+procedure RunApKermit8(Arg: pointer);
+function GetApKermit14(Arg: pointer): byte;
+procedure SetApKermit2(Arg: pointer);
+procedure PollApKermit2(Arg: longint; var Arg2; var Arg3; var Arg4);
+procedure ApKermitSetStatus2(Arg: pointer);
+function GetApKermit15(Arg: pointer; Arg2: integer): word;
+function GetApKermit16(Arg: pointer; Arg2: word): word;
+function GetApKermit17(Arg: pointer): byte;
+function GetApKermit18(Arg: pointer): byte;
+function GetApKermit19(Arg: pointer; Arg2: word): word;
+procedure SetApKermit19(Arg: longint; Arg2: word);
+procedure RunApKermit9(Arg: pointer; Arg2: byte);
+function GetApKermit20(Arg: longint; Arg2: byte; Arg3: byte): byte;
+function GetApKermit21(Arg: pointer): byte;
+function GetApKermit22(Arg: pointer): byte;
+function GetApKermit23(Arg: longint; Arg2: byte; Arg3: byte): byte;
+procedure ApKermitCopyData6(Arg: pointer; Arg2: byte);
+procedure RunApKermit5(Arg: longint);
+procedure SetApKermit20(Arg: pointer; Arg2: byte);
+function GetApKermit24(Arg: pointer; Arg2: byte): word;
+procedure ApKermitSetStatus3(Arg: pointer);
+function GetApKermit25(Arg: pointer; Arg2: byte; Arg3: byte): byte;
+procedure ApKermitSetStatus4(Arg: pointer);
+procedure ApKermitSetStatus5(Arg: pointer);
+procedure ApKermitCopyData(Arg: pointer);
+procedure SetApKermit14(Arg: pointer);
+procedure ApKermitWriteText(Arg: pointer);
+procedure ApKermitCopyData7(Arg: pointer; Arg2: word);
+procedure ApKermitCopyData2(Arg: pointer);
+procedure ApKermitSetStatus6(Arg: pointer);
+procedure ApKermitCopyData4(Arg: pointer);
+function ApKermitCheckStatus2(Arg: pointer): byte;
+procedure RunApKermit6(Arg: pointer);
+procedure ApKermitSetStatusFile(Arg: pointer);
+procedure ApKermitSetStatus8(Arg: pointer);
+function ApKermitSetStatusProtocol(Arg: pointer): byte;
+procedure ApKermitSetStatus9(Arg: pointer);
+function ApKermitSetStatus10(Arg: pointer): byte;
 implementation
-uses ApZmodem, ApAbsPcl, ApCom, ApTimer, ApMisc, HeapUtil, StrCase;
+uses Dos, Overlay, TermCnst, TermVars, ApAbsPcl, ApCom, ApTimer, ApMisc, HeapUtil, StrCase;
 type
-  NB=function: byte;
-  NlB=function(Arg5: longint): byte;
-  NlQ=procedure(Arg5: longint);
-  TWriteProc=procedure(Arg5: longint; Arg6: byte);
-  NlbbQ=procedure(Arg5: longint; Arg6: byte; Arg7: byte);
-  NliQ=procedure(Arg5: longint; Arg6: integer);
-  NlvB=function(Arg5: longint; var Arg6): byte;
-  TReadProc=procedure(Arg5: longint; var Arg6);
-  NlviB=function(Arg5: longint; var Arg6; Arg7: integer): byte;
-  TBlock106=record case byte of 0: (f: array[0..105] of byte); 1: (x: array[1..106] of byte) end;
-  TBlock1062=record case byte of 0: (f: byte); 1: (x: array[1..106] of byte) end;
-  TBlock1063=record case byte of 0: (f: integer); 1: (x: array[1..106] of byte) end;
-  TDataFile=file of byte;
-  TDataView=record case word of 0: (Total: longint);
-    1: (Val: byte);
-    2: (Buf2: array[1..65000] of byte);
-    3: (Addr: pointer);
-    4: (Buf3: array[1..65000] of char);
-    5: (Buf4: array[1..613] of TBlock1063);
-    6: (Filler: array[1..1] of byte; Val2: byte);
-    7: (Filler2: array[1..2] of byte; Buf5: array[1..613] of TBlock1063);
-    8: (Filler3: array[1..2] of byte; Buf6: array[1..613] of TBlock1062);
-    9: (Filler4: array[1..2] of byte; Idx: integer);
-    10: (Filler5: array[1..2] of byte; Val3: byte);
-    11: (Filler6: array[1..3] of byte; Val4: byte);
-    12: (Filler7: array[1..4] of byte; Buf7: array[1..613] of TBlock1062);
-    13: (Filler8: array[1..4] of byte; Val5: byte);
-    14: (Filler9: array[1..5] of byte; Val6: byte);
-    15: (Filler10: array[1..5] of byte; Buf8: array[1..613] of TBlock1062);
-    16: (Filler11: array[1..5] of byte; Buf9: array[1..613] of TBlock106);
-    17: (Filler12: array[1..6] of byte; Buf10: array[1..613] of TBlock1062);
-    18: (Filler13: array[1..6] of byte; Val7: byte);
-    19: (Filler14: array[1..7] of byte; Val8: byte);
-    20: (Filler15: array[1..8] of byte; Val9: byte);
-    21: (Filler16: array[1..9] of byte; Val10: byte);
-    22: (Filler17: array[1..10] of byte; Val11: byte);
-    23: (Filler18: array[1..11] of byte; Val12: byte);
-    24: (Filler19: array[1..12] of byte; Val13: byte);
-    25: (Filler20: array[1..22] of byte; Val14: byte);
-    26: (Filler21: array[1..28] of byte; Idx2: integer);
-    27: (Filler22: array[1..79] of byte; Val15: byte);
-    28: (Filler23: array[1..82] of byte; Val16: byte);
-    29: (Filler24: array[1..103] of byte; Val17: byte);
-    30: (Filler25: array[1..104] of byte; Val18: byte);
-    31: (Filler26: array[1..107] of byte; Val19: byte);
-    32: (Filler27: array[1..120] of byte; Temp: NB) end;
-  TVariantFieldRec=record case word of 0: (Filler28: array[1..28] of byte; ItemWord: word);
-    1: (Filler29: array[1..28] of byte; ItemIndex: integer) end;
-  TVariantFieldRec2=record case word of 0: (Filler30: array[1..5] of byte; ItemCount: longint);
-    1: (Filler31: array[1..31] of byte; ItemIndex2: integer);
-    2: (Filler32: array[1..338] of byte; ItemCount2: longint);
-    3: (Filler33: array[1..342] of byte; ItemCount3: longint);
-    4: (Filler34: array[1..346] of byte; ItemIndex3: integer);
-    5: (Filler35: array[1..348] of byte; ItemIndex4: integer);
-    6: (Filler36: array[1..358] of byte; ItemCount4: longint);
-    7: (Filler37: array[1..362] of byte; ItemValue: byte) end;
-  TVariantFieldRec3=record case word of 0: (ItemPtr: pointer);
-    1: (Filler38: array[1..67] of byte; ItemPtr2: pointer);
-    2: (Filler39: array[1..71] of byte; ItemWord2: word);
-    3: (Filler40: array[1..71] of byte; ItemIndex5: integer);
-    4: (Filler41: array[1..71] of byte; ItemValue2: byte);
-    5: (Filler42: array[1..75] of byte; ItemValue3: byte);
-    6: (Filler43: array[1..75] of byte; ItemFlag: boolean) end;
-  TVariantFieldRec4=record case word of 0: (Filler44: array[1..549] of byte; ItemCount5: longint) end;
-  TVariantFieldRec5=record case word of 0: (Filler45: array[1..5] of byte; ItemValue4: byte);
-    1: (Filler46: array[1..6] of byte; ItemValue5: byte);
-    2: (Filler47: array[1..8] of byte; ItemValue6: byte) end;
-  TVariantFieldRec6=record case word of 0: (ItemPtr3: pointer);
-    1: (Filler48: array[1..18] of byte; ItemField: TVariantFieldRec5);
-    2: (Filler49: array[1..18] of byte; ItemValue7: byte);
-    3: (Filler50: array[1..50] of byte; ItemValue8: byte);
-    4: (Filler51: array[1..51] of byte; ItemValue9: byte);
-    5: (Filler52: array[1..67] of byte; ItemPtr4: pointer);
-    6: (Filler53: array[1..71] of byte; ItemWord3: word);
-    7: (Filler54: array[1..73] of byte; ItemWord4: word);
-    8: (Filler55: array[1..73] of byte; ItemIndex6: integer);
-    9: (Filler56: array[1..75] of byte; ItemValue10: byte);
-    10: (Filler57: array[1..80] of byte; ItemIndex7: integer);
-    11: (Filler58: array[1..94] of byte; ItemPtr5: pointer) end;
-  TVariantFieldRec7=record case word of 0: (Filler59: array[1..31] of byte; ItemIndex8: integer);
-    1: (Filler60: array[1..31] of byte; ItemWord5: word);
-    2: (Filler61: array[1..338] of byte; ItemCount6: longint);
-    3: (Filler62: array[1..342] of byte; ItemCount7: longint);
-    4: (Filler63: array[1..350] of byte; ItemField2: TByteArray8);
-    5: (Filler64: array[1..358] of byte; ItemCount8: longint) end;
-  TVariantFieldRec8=record case word of 0: (ItemPtr6: pointer);
-    1: (Filler65: array[1..4] of byte; ItemValue11: byte);
-    2: (Filler66: array[1..5] of byte; ItemValue12: byte);
-    3: (Filler67: array[1..6] of byte; ItemPtr7: pointer);
-    4: (Filler68: array[1..10] of byte; ItemIndex9: integer);
-    5: (Filler69: array[1..12] of byte; ItemIndex10: integer);
-    6: (Filler70: array[1..12] of byte; ItemWord6: word);
-    7: (Filler71: array[1..14] of byte; ItemIndex11: integer);
-    8: (Filler72: array[1..16] of byte; ItemValue13: byte);
-    9: (Filler73: array[1..17] of byte; ItemValue14: byte);
-    10: (Filler74: array[1..19] of byte; ItemValue15: byte);
-    11: (Filler75: array[1..28] of byte; ItemWord7: word);
-    12: (Filler76: array[1..54] of byte; ItemValue16: byte);
-    13: (Filler77: array[1..54] of byte; ItemIndex12: integer);
-    14: (Filler78: array[1..54] of byte; ItemWord8: word);
-    15: (Filler79: array[1..56] of byte; ItemIndex13: integer);
-    16: (Filler80: array[1..60] of byte; ItemValue17: byte);
-    17: (Filler81: array[1..62] of byte; ItemIndex14: integer);
-    18: (Filler82: array[1..64] of byte; ItemIndex15: integer);
-    19: (Filler83: array[1..66] of byte; ItemValue18: byte);
-    20: (Filler84: array[1..67] of byte; ItemPtr8: pointer);
-    21: (Filler85: array[1..71] of byte; ItemIndex16: integer);
-    22: (Filler86: array[1..71] of byte; ItemValue19: byte);
-    23: (Filler87: array[1..71] of byte; ItemWord9: word);
-    24: (Filler88: array[1..73] of byte; ItemIndex17: integer);
-    25: (Filler89: array[1..75] of byte; ItemFlag2: boolean);
-    26: (Filler90: array[1..76] of byte; ItemValue20: byte);
-    27: (Filler91: array[1..77] of byte; ItemValue21: byte);
-    28: (Filler92: array[1..78] of byte; ItemValue22: byte);
-    29: (Filler93: array[1..79] of byte; ItemValue23: byte);
-    30: (Filler94: array[1..80] of byte; ItemIndex18: integer);
-    31: (Filler95: array[1..80] of byte; ItemCount9: longint);
-    32: (Filler96: array[1..80] of byte; ItemWord10: word);
-    33: (Filler97: array[1..82] of byte; ItemIndex19: integer);
-    34: (Filler98: array[1..84] of byte; ItemValue24: byte);
-    35: (Filler99: array[1..84] of byte; ItemField3: TByteArray8);
-    36: (Filler100: array[1..92] of byte; ItemValue25: byte);
-    37: (Filler101: array[1..94] of byte; ItemPtr9: pointer) end;
-  TVariantFieldRec9=record case word of 0: (ItemIndex20: integer);
-    1: (Filler102: array[1..2] of byte; ItemIndex21: integer);
-    2: (Filler103: array[1..13] of byte; ItemField4: NlbbQ);
-    3: (Filler104: array[1..23] of byte; ItemIndex22: integer);
-    4: (Filler105: array[1..25] of byte; ItemWord11: word);
-    5: (Filler106: array[1..31] of byte; ItemIndex23: integer);
-    6: (Filler107: array[1..31] of byte; ItemWord12: word);
-    7: (Filler108: array[1..31] of byte; ItemValue26: byte);
-    8: (Filler109: array[1..42] of byte; ItemField5: TStr79);
-    9: (Filler110: array[1..42] of byte; ItemText: string);
-    10: (Filler111: array[1..42] of byte; ItemValue27: byte);
-    11: (Filler112: array[1..122] of byte; ItemField6: NlvB);
-    12: (Filler113: array[1..326] of byte; ItemField7: TWriteProc);
-    13: (Filler114: array[1..330] of byte; ItemField8: NlB);
-    14: (Filler115: array[1..338] of byte; ItemCount10: longint);
-    15: (Filler116: array[1..342] of byte; ItemCount11: longint);
-    16: (Filler117: array[1..346] of byte; ItemIndex24: integer);
-    17: (Filler118: array[1..348] of byte; ItemIndex25: integer);
-    18: (Filler119: array[1..350] of byte; ItemValue28: byte);
-    19: (Filler120: array[1..350] of byte; ItemField9: TByteArray8);
-    20: (Filler121: array[1..358] of byte; ItemCount12: longint);
-    21: (Filler122: array[1..370] of byte; ItemValue29: byte);
-    22: (Filler123: array[1..370] of byte; ItemField10: TByteArray8);
-    23: (Filler124: array[1..378] of byte; ItemValue30: byte);
-    24: (Filler125: array[1..379] of byte; ItemWord13: word);
-    25: (Filler126: array[1..397] of byte; ItemField11: NlviB);
-    26: (Filler127: array[1..401] of byte; ItemField12: NlQ);
-    27: (Filler128: array[1..549] of byte; ItemCount13: longint) end;
-  TVariantFieldRec10=record case word of 0: (Filler129: array[1..9] of byte; ItemValue31: byte);
-    1: (Filler130: array[1..12] of byte; ItemIndex26: integer) end;
-  TVariantFieldRec11=record case word of 0: (ItemPtr10: pointer);
-    1: (Filler131: array[1..16] of byte; ItemValue32: byte);
-    2: (Filler132: array[1..60] of byte; ItemValue33: byte) end;
-  TVariantFieldRec12=record case word of 0: (Filler133: array[1..9] of byte; ItemValue34: byte);
-    1: (Filler134: array[1..10] of byte; ItemIndex27: integer) end;
-  TVariantFieldRec13=record case word of 0: (Temp2: TStr79);
-    1: (Val20: byte);
-    2: (Buf11: array[1..80] of byte);
-    3: (Filler135: array[1..1] of byte; Val21: byte) end;
-  TVariantFieldRec14=record case word of 0: (Filler136: array[1..9] of byte; ItemValue35: byte);
-    1: (Filler137: array[1..10] of byte; ItemIndex28: integer) end;
-  TVariantFieldRec15=record case word of 0: (Filler138: array[1..12] of byte; ItemIndex29: integer);
-    1: (Filler139: array[1..12] of byte; ItemWord14: word) end;
-  TVariantFieldRec16=record case word of 0: (ItemPtr11: pointer);
-    1: (Filler140: array[1..37] of byte; ItemValue36: byte) end;
-  TVariantFieldRec17=record case word of 0: (ItemPtr12: pointer);
-    1: (Filler141: array[1..16] of byte; ItemValue37: byte);
-    2: (Filler142: array[1..60] of byte; ItemValue38: byte) end;
-  TVariantFieldRec18=record case word of 0: (ItemPtr13: pointer);
-    1: (Filler143: array[1..249] of byte; ItemValue39: byte);
-    2: (Filler144: array[1..254] of byte; ItemIndex30: integer) end;
-  TVariantFieldRec19=record case word of 0: (ItemPtr14: pointer);
-    1: (Filler145: array[1..25] of byte; ItemValue40: byte);
-    2: (Filler146: array[1..58] of byte; ItemIndex31: integer);
-    3: (Filler147: array[1..60] of byte; ItemValue41: byte) end;
-  TVariantFieldRec20=record case word of 0: (Filler148: array[1..18] of byte; ItemCount14: longint);
-    1: (Filler149: array[1..18] of byte; ItemIndex32: integer) end;
-  TVariantFieldRec21=record case word of 0: (ItemPtr15: pointer);
-    1: (Filler150: array[1..25] of byte; ItemValue42: byte);
-    2: (Filler151: array[1..58] of byte; ItemIndex33: integer);
-    3: (Filler152: array[1..60] of byte; ItemValue43: byte) end;
-  TVariantFieldRec22=record case word of 0: (ItemCount15: longint);
-    1: (Filler153: array[1..18] of byte; ItemValue44: byte);
-    2: (Filler154: array[1..18] of byte; ItemIndex34: integer) end;
-  TVariantFieldRec23=record case word of 0: (ItemPtr16: pointer);
-    1: (Filler155: array[1..25] of byte; ItemValue45: byte);
-    2: (Filler156: array[1..58] of byte; ItemIndex35: integer);
-    3: (Filler157: array[1..60] of byte; ItemValue46: byte) end;
-  TVariantFieldRec24=record case word of 0: (ItemPtr17: pointer);
-    1: (Filler158: array[1..6] of byte; ItemValue47: byte);
-    2: (Filler159: array[1..17] of byte; ItemValue48: byte);
-    3: (Filler160: array[1..18] of byte; ItemField13: TByteArray16);
-    4: (Filler161: array[1..25] of byte; ItemValue49: byte);
-    5: (Filler162: array[1..50] of byte; ItemValue50: byte);
-    6: (Filler163: array[1..51] of byte; ItemValue51: byte);
-    7: (Filler164: array[1..52] of byte; ItemValue52: byte);
-    8: (Filler165: array[1..61] of byte; ItemValue53: byte);
-    9: (Filler166: array[1..62] of byte; ItemIndex36: integer);
-    10: (Filler167: array[1..67] of byte; ItemValue54: byte);
-    11: (Filler168: array[1..78] of byte; ItemValue55: byte);
-    12: (Filler169: array[1..80] of byte; ItemIndex37: integer);
-    13: (Filler170: array[1..82] of byte; ItemIndex38: integer);
-    14: (Filler171: array[1..92] of byte; ItemValue56: byte);
-    15: (Filler172: array[1..93] of byte; ItemValue57: byte);
-    16: (Filler173: array[1..94] of byte; ItemValue58: byte) end;
-  TVariantFieldRec25=record case word of 0: (Filler174: array[1..18] of byte; ItemValue59: byte);
-    1: (Filler175: array[1..18] of byte; ItemIndex39: integer) end;
-  TVariantFieldRec26=record case word of 0: (ItemPtr18: pointer);
-    1: (Filler176: array[1..6] of byte; ItemPtr19: pointer);
-    2: (Filler177: array[1..10] of byte; ItemIndex40: integer);
-    3: (Filler178: array[1..66] of byte; ItemValue60: byte);
-    4: (Filler179: array[1..93] of byte; ItemValue61: byte) end;
-  TVariantFieldRec27=record case word of 0: (ItemValue62: byte) end;
-  TVariantFieldRec28=record case word of 0: (ItemCount16: longint) end;
-  TVariantFieldRec29=record case word of 0: (ItemPtr20: pointer);
-    1: (Filler180: array[1..22] of byte; ItemValue63: byte) end;
-  TVariantFieldRec30=record case word of 0: (ItemCount17: longint) end;
-  TVariantFieldRec31=record case word of 0: (ItemPtr21: pointer);
-    1: (Filler181: array[1..62] of byte; ItemIndex41: integer) end;
-  TVariantFieldRec32=record case word of 0: (ItemCount18: longint) end;
-  TVariantFieldRec33=record case word of 0: (Filler182: array[1..5] of byte; ItemValue64: byte);
-    1: (Filler183: array[1..6] of byte; ItemValue65: byte);
-    2: (Filler184: array[1..8] of byte; ItemValue66: byte) end;
-  TVariantFieldRec34=record case word of 0: (ItemPtr22: pointer);
-    1: (Filler185: array[1..18] of byte; ItemField14: TVariantFieldRec33);
-    2: (Filler186: array[1..50] of byte; ItemValue67: byte);
-    3: (Filler187: array[1..51] of byte; ItemValue68: byte);
-    4: (Filler188: array[1..62] of byte; ItemIndex42: integer) end;
-  TVariantFieldRec35=record case word of 0: (ItemCount19: longint) end;
-  TVariantFieldRec36=record case word of 0: (Filler189: array[1..4] of byte; ItemValue69: byte);
-    1: (Filler190: array[1..17] of byte; ItemValue70: byte);
-    2: (Filler191: array[1..22] of byte; ItemValue71: byte);
-    3: (Filler192: array[1..29] of byte; ItemIndex43: integer);
-    4: (Filler193: array[1..366] of byte; ItemIndex44: integer);
-    5: (Filler194: array[1..368] of byte; ItemIndex45: integer);
-    6: (Filler195: array[1..397] of byte; ItemPtr23: pointer);
-    7: (Filler196: array[1..401] of byte; ItemPtr24: pointer);
-    8: (Filler197: array[1..549] of byte; ItemCount20: longint);
-    9: (Filler198: array[1..559] of byte; ItemValue72: byte) end;
-  TVariantFieldRec37=record case word of 0: (ItemPtr25: pointer);
-    1: (Filler199: array[1..56] of byte; ItemIndex46: integer);
-    2: (Filler200: array[1..58] of byte; ItemIndex47: integer) end;
-  TVariantFieldRec38=record case word of 0: (ItemCount21: longint);
-    1: (Filler201: array[1..18] of byte; ItemCount22: longint);
-    2: (Filler202: array[1..31] of byte; ItemValue73: byte);
-    3: (Filler203: array[1..31] of byte; ItemIndex48: integer) end;
-  TVariantFieldRec39=record case word of 0: (ItemPtr26: pointer);
-    1: (Filler204: array[1..58] of byte; ItemIndex49: integer) end;
-  TVariantFieldRec40=record case word of 0: (ItemCount23: longint);
-    1: (Filler205: array[1..18] of byte; ItemCount24: longint) end;
-  TVariantFieldRec41=record case word of 0: (ItemPtr27: pointer);
-    1: (Filler206: array[1..62] of byte; ItemIndex50: integer) end;
-  TVariantFieldRec42=record case word of 0: (ItemCount25: longint) end;
-  TVariantFieldRec43=record case word of 0: (Filler207: array[1..80] of byte; ItemIndex51: integer);
-    1: (Filler208: array[1..82] of byte; ItemIndex52: integer) end;
-  TVariantFieldRec44=record case word of 0: (ItemPtr28: pointer);
-    1: (Filler209: array[1..80] of byte; ItemIndex53: integer);
-    2: (Filler210: array[1..82] of byte; ItemIndex54: integer);
-    3: (Filler211: array[1..94] of byte; ItemPtr29: pointer) end;
-  TVariantFieldRec45=record case word of 0: (ItemValue74: byte) end;
-  TVariantFieldRec46=record case word of 0: (ItemPtr30: pointer);
-    1: (ItemValue75: byte);
-    2: (Filler212: array[1..6] of byte; ItemValue76: byte);
-    3: (Filler213: array[1..67] of byte; ItemValue77: byte);
-    4: (Filler214: array[1..94] of byte; ItemValue78: byte) end;
-  TVariantFieldRec47=record case word of 0: (Filler215: array[1..80] of byte; ItemIndex55: integer);
-    1: (Filler216: array[1..82] of byte; ItemIndex56: integer);
-    2: (Filler217: array[1..94] of byte; ItemPtr31: pointer) end;
-  TVariantFieldRec48=record case word of 0: (Filler218: array[1..82] of byte; ItemIndex57: integer);
-    1: (Filler219: array[1..82] of byte; ItemWord15: word);
-    2: (Filler220: array[1..94] of byte; ItemPtr32: pointer) end;
-  TVariantFieldRec49=record case word of 0: (Filler221: array[1..80] of byte; ItemIndex58: integer);
-    1: (Filler222: array[1..80] of byte; ItemWord16: word);
-    2: (Filler223: array[1..82] of byte; ItemIndex59: integer);
-    3: (Filler224: array[1..82] of byte; ItemWord17: word);
-    4: (Filler225: array[1..94] of byte; ItemPtr33: pointer) end;
-  TVariantFieldRec50=record case word of 0: (ItemPtr34: pointer);
-    1: (Filler226: array[1..12] of byte; ItemIndex60: integer);
-    2: (Filler227: array[1..17] of byte; ItemValue79: byte);
-    3: (Filler228: array[1..25] of byte; ItemValue80: byte);
-    4: (Filler229: array[1..53] of byte; ItemValue81: byte);
-    5: (Filler230: array[1..54] of byte; ItemIndex61: integer);
-    6: (Filler231: array[1..58] of byte; ItemIndex62: integer);
-    7: (Filler232: array[1..60] of byte; ItemValue82: byte);
-    8: (Filler233: array[1..62] of byte; ItemIndex63: integer) end;
-  TVariantFieldRec51=record case word of 0: (ItemCount26: longint);
-    1: (ItemPtr35: pointer);
-    2: (Filler234: array[1..18] of byte; ItemCount27: longint) end;
-  TVariantFieldRec52=record case word of 0: (ItemPtr36: pointer);
-    1: (ItemCount28: longint) end;
-  TVariantFieldRec53=record case word of 0: (ItemPtr37: pointer);
-    1: (Filler235: array[1..12] of byte; ItemIndex64: integer);
-    2: (Filler236: array[1..17] of byte; ItemValue83: byte);
-    3: (Filler237: array[1..25] of byte; ItemValue84: byte);
-    4: (Filler238: array[1..53] of byte; ItemValue85: byte);
-    5: (Filler239: array[1..54] of byte; ItemIndex65: integer);
-    6: (Filler240: array[1..58] of byte; ItemIndex66: integer);
-    7: (Filler241: array[1..60] of byte; ItemValue86: byte);
-    8: (Filler242: array[1..62] of byte; ItemIndex67: integer) end;
-  TVariantFieldRec54=record case word of 0: (ItemCount29: longint);
-    1: (ItemPtr38: pointer);
-    2: (Filler243: array[1..18] of byte; ItemCount30: longint) end;
-  TVariantFieldRec55=record case word of 0: (ItemPtr39: pointer);
-    1: (Filler244: array[1..6] of byte; ItemPtr40: pointer);
-    2: (Filler245: array[1..14] of byte; ItemWord18: word);
-    3: (Filler246: array[1..61] of byte; ItemValue87: byte) end;
-  TVariantFieldRec56=record case word of 0: (Filler247: array[1..5] of byte; ItemCount31: longint);
-    1: (Filler248: array[1..9] of byte; ItemCount32: longint);
-    2: (Filler249: array[1..405] of byte; ItemField15: file);
-    3: (Filler250: array[1..533] of byte; ItemValue88: byte);
-    4: (Filler251: array[1..559] of byte; ItemValue89: byte) end;
-  TVariantFieldRec57=record case word of 0: (ItemValue90: byte) end;
-  TVariantFieldRec58=record case word of 0: (ItemPtr41: pointer);
-    1: (Filler252: array[1..17] of byte; ItemValue91: byte);
-    2: (Filler253: array[1..53] of byte; ItemValue92: byte);
-    3: (Filler254: array[1..62] of byte; ItemIndex68: integer) end;
-  TVariantFieldRec59=record case word of 0: (ItemCount33: longint) end;
-  TVariantFieldRec60=record case word of 0: (ItemCount34: longint);
-    1: (Filler255: array[1..405] of byte; ItemField16: file) end;
-  TVariantFieldRec61=record case word of 0: (Filler256: array[1..5] of byte; ItemValue93: byte);
-    1: (Filler257: array[1..6] of byte; ItemValue94: byte);
-    2: (Filler258: array[1..8] of byte; ItemValue95: byte) end;
-  TVariantFieldRec62=record case word of 0: (ItemPtr42: pointer);
-    1: (Filler259: array[1..18] of byte; ItemField17: TVariantFieldRec61);
-    2: (Filler260: array[1..50] of byte; ItemValue96: byte);
-    3: (Filler261: array[1..51] of byte; ItemValue97: byte) end;
-  TVariantFieldRec63=record case word of 0: (ItemValue98: byte) end;
-  TVariantFieldRec64=record case word of 0: (ItemPtr43: pointer);
-    1: (Filler262: array[1..61] of byte; ItemValue99: byte);
-    2: (Filler263: array[1..64] of byte; ItemIndex69: integer);
-    3: (Filler264: array[1..64] of byte; ItemWord19: word);
-    4: (Filler265: array[1..67] of byte; ItemPtr44: pointer) end;
-  TVariantFieldRec65=record case word of 0: (ItemCount35: longint);
-    1: (ItemPtr45: pointer);
-    2: (Filler266: array[1..33] of byte; ItemIndex70: integer);
-    3: (Filler267: array[1..338] of byte; ItemCount36: longint);
-    4: (Filler268: array[1..342] of byte; ItemCount37: longint);
-    5: (Filler269: array[1..405] of byte; ItemField18: file);
-    6: (Filler270: array[1..549] of byte; ItemCount38: longint);
-    7: (Filler271: array[1..559] of byte; ItemValue100: byte) end;
-  TVariantFieldRec66=record case word of 0: (ItemPtr46: pointer);
-    1: (Filler272: array[1..6] of byte; ItemPtr47: pointer);
-    2: (Filler273: array[1..12] of byte; ItemIndex71: integer);
-    3: (Filler274: array[1..12] of byte; ItemWord20: word);
-    4: (Filler275: array[1..14] of byte; ItemIndex72: integer);
-    5: (Filler276: array[1..14] of byte; ItemValue101: byte);
-    6: (Filler277: array[1..17] of byte; ItemValue102: byte);
-    7: (Filler278: array[1..62] of byte; ItemIndex73: integer) end;
-  TVariantFieldRec67=record case word of 0: (ItemCount39: longint) end;
-  TVariantFieldRec68=record case word of 0: (ItemPtr48: pointer);
-    1: (Filler279: array[1..18] of byte; ItemField19: TVariantFieldRec10);
-    2: (Filler280: array[1..27] of byte; ItemValue103: byte);
-    3: (Filler281: array[1..30] of byte; ItemIndex74: integer) end;
-  TVariantFieldRec69=record case word of 0: (ItemPtr49: pointer);
-    1: (Filler282: array[1..6] of byte; ItemPtr50: pointer);
-    2: (Filler283: array[1..12] of byte; ItemIndex75: integer);
-    3: (Filler284: array[1..14] of byte; ItemIndex76: integer);
-    4: (Filler285: array[1..14] of byte; ItemValue104: byte);
-    5: (Filler286: array[1..17] of byte; ItemValue105: byte);
-    6: (Filler287: array[1..62] of byte; ItemIndex77: integer) end;
-  TVariantFieldRec70=record case word of 0: (ItemCount40: longint) end;
-  TVariantFieldRec71=record case word of 0: (ItemPtr51: pointer);
-    1: (Filler288: array[1..6] of byte; ItemPtr52: pointer);
-    2: (Filler289: array[1..14] of byte; ItemIndex78: integer);
-    3: (Filler290: array[1..14] of byte; ItemValue106: byte) end;
-  TVariantFieldRec72=record case word of 0: (Filler291: array[1..33] of byte; ItemIndex79: integer);
-    1: (Filler292: array[1..42] of byte; ItemValue107: byte);
-    2: (Filler293: array[1..42] of byte; ItemText2: string);
-    3: (Filler294: array[1..42] of byte; ItemField20: TStr79);
-    4: (Filler295: array[1..43] of byte; ItemValue108: byte);
-    5: (Filler296: array[1..258] of byte; ItemText3: string) end;
-  TVariantFieldRec73=record case word of 0: (ItemPtr53: pointer);
-    1: (ItemCount41: longint) end;
-  TVariantFieldRec74=record case word of 0: (ItemValue109: byte);
-    1: (Filler297: array[1..1] of byte; ItemValue110: byte);
-    2: (Filler298: array[1..2] of byte; ItemValue111: byte);
-    3: (Filler299: array[1..3] of byte; ItemValue112: byte);
-    4: (Filler300: array[1..4] of byte; ItemValue113: byte);
-    5: (Filler301: array[1..5] of byte; ItemValue114: byte);
-    6: (Filler302: array[1..6] of byte; ItemValue115: byte);
-    7: (Filler303: array[1..7] of byte; ItemValue116: byte);
-    8: (Filler304: array[1..8] of byte; ItemValue117: byte);
-    9: (Filler305: array[1..9] of byte; ItemValue118: byte);
-    10: (Filler306: array[1..10] of byte; ItemIndex80: integer);
-    11: (Filler307: array[1..10] of byte; ItemValue119: byte);
-    12: (Filler308: array[1..12] of byte; ItemWord21: word) end;
-  TVariantFieldRec75=record case word of 0: (ItemPtr54: pointer);
-    1: (Filler309: array[1..18] of byte; ItemField21: TVariantFieldRec74);
-    2: (Filler310: array[1..18] of byte; ItemField22: TVariantFieldRec12);
-    3: (Filler311: array[1..27] of byte; ItemValue120: byte);
-    4: (Filler312: array[1..28] of byte; ItemIndex81: integer) end;
-  TVariantFieldRec76=record case word of 0: (ItemCount42: longint);
-    1: (ItemIndex82: integer);
-    2: (Filler313: array[1..2] of byte; ItemIndex83: integer);
-    3: (Filler314: array[1..33] of byte; ItemWord22: word);
-    4: (Filler315: array[1..33] of byte; ItemIndex84: integer) end;
-  TVariantFieldRec77=record case word of 0: (Filler316: array[1..6] of byte; ItemPtr55: pointer);
-    1: (Filler317: array[1..14] of byte; ItemIndex85: integer) end;
-  TVariantFieldRec78=record case word of 0: (Filler318: array[1..2] of byte; ItemValue121: byte);
-    1: (Filler319: array[1..3] of byte; ItemValue122: byte) end;
-  TVariantFieldRec79=record case word of 0: (ItemPtr56: pointer);
-    1: (Filler320: array[1..6] of byte; ItemPtr57: pointer);
-    2: (Filler321: array[1..10] of byte; ItemIndex86: integer);
-    3: (Filler322: array[1..18] of byte; ItemField23: TVariantFieldRec78);
-    4: (Filler323: array[1..25] of byte; ItemValue123: byte) end;
-  TVariantFieldRec80=record case word of 0: (ItemCount43: longint);
-    1: (Filler324: array[1..33] of byte; ItemWord23: word) end;
-  TVariantFieldRec81=record case word of 0: (ItemCount44: longint);
-    1: (ItemPtr58: pointer) end;
-  TVariantFieldRec82=record case word of 0: (Filler325: array[1..2] of byte; ItemValue124: byte);
-    1: (Filler326: array[1..3] of byte; ItemValue125: byte) end;
-  TVariantFieldRec83=record case word of 0: (ItemPtr59: pointer);
-    1: (Filler327: array[1..18] of byte; ItemField24: TVariantFieldRec82);
-    2: (Filler328: array[1..25] of byte; ItemValue126: byte);
-    3: (Filler329: array[1..94] of byte; ItemPtr60: pointer) end;
-  TVariantFieldRec84=record case word of 0: (ItemCount45: longint);
-    1: (ItemIndex87: integer);
-    2: (Filler330: array[1..2] of byte; ItemIndex88: integer);
-    3: (Filler331: array[1..35] of byte; ItemIndex89: integer) end;
-  TVariantFieldRec85=record case word of 0: (ItemPtr61: pointer);
-    1: (Filler332: array[1..6] of byte; ItemPtr62: pointer);
-    2: (Filler333: array[1..10] of byte; ItemIndex90: integer) end;
-  TVariantFieldRec86=record case word of 0: (Filler334: array[1..33] of byte; ItemIndex91: integer);
-    1: (Filler335: array[1..42] of byte; ItemText4: string) end;
-  TVariantFieldRec87=record case word of 0: (ItemPtr63: pointer);
-    1: (Filler336: array[1..5] of byte; ItemValue127: byte);
-    2: (Filler337: array[1..6] of byte; ItemPtr64: pointer);
-    3: (Filler338: array[1..25] of byte; ItemValue128: byte);
-    4: (Filler339: array[1..66] of byte; ItemValue129: byte);
-    5: (Filler340: array[1..93] of byte; ItemValue130: byte) end;
-  TVariantFieldRec88=record case word of 0: (Filler341: array[1..31] of byte; ItemValue131: byte);
-    1: (Filler342: array[1..31] of byte; ItemIndex92: integer) end;
-  TVariantFieldRec89=record case word of 0: (ItemValue132: byte) end;
-  TVariantFieldRec90=record case word of 0: (Filler343: array[1..7] of byte; ItemValue133: byte) end;
-  TVariantFieldRec91=record case word of 0: (ItemPtr65: pointer);
-    1: (Filler344: array[1..18] of byte; ItemField25: TVariantFieldRec90) end;
-  TVariantFieldRec92=record case word of 0: (ItemValue134: byte);
-    1: (Filler345: array[1..1] of byte; ItemValue135: byte);
-    2: (Filler346: array[1..12] of byte; ItemIndex93: integer) end;
-  TVariantFieldRec93=record case word of 0: (ItemPtr66: pointer);
-    1: (Filler347: array[1..6] of byte; ItemPtr67: pointer);
-    2: (Filler348: array[1..12] of byte; ItemIndex94: integer);
-    3: (Filler349: array[1..16] of byte; ItemValue136: byte);
-    4: (Filler350: array[1..18] of byte; ItemValue137: byte);
-    5: (Filler351: array[1..18] of byte; ItemField26: TVariantFieldRec92);
-    6: (Filler352: array[1..24] of byte; ItemValue138: byte);
-    7: (Filler353: array[1..25] of byte; ItemValue139: byte);
-    8: (Filler354: array[1..26] of byte; ItemValue140: byte);
-    9: (Filler355: array[1..27] of byte; ItemValue141: byte);
-    10: (Filler356: array[1..28] of byte; ItemIndex95: integer);
-    11: (Filler357: array[1..28] of byte; ItemWord24: word);
-    12: (Filler358: array[1..30] of byte; ItemIndex96: integer);
-    13: (Filler359: array[1..34] of byte; ItemField27: TByteArray16);
-    14: (Filler360: array[1..34] of byte; ItemValue142: byte);
-    15: (Filler361: array[1..40] of byte; ItemValue143: byte);
-    16: (Filler362: array[1..41] of byte; ItemValue144: byte);
-    17: (Filler363: array[1..42] of byte; ItemValue145: byte);
-    18: (Filler364: array[1..43] of byte; ItemValue146: byte);
-    19: (Filler365: array[1..44] of byte; ItemIndex97: integer);
-    20: (Filler366: array[1..50] of byte; ItemValue147: byte);
-    21: (Filler367: array[1..51] of byte; ItemValue148: byte);
-    22: (Filler368: array[1..61] of byte; ItemValue149: byte);
-    23: (Filler369: array[1..62] of byte; ItemIndex98: integer);
-    24: (Filler370: array[1..78] of byte; ItemValue150: byte) end;
-  TVariantFieldRec94=record case word of 0: (Filler371: array[1..22] of byte; ItemValue151: byte);
-    1: (Filler372: array[1..29] of byte; ItemIndex99: integer);
-    2: (Filler373: array[1..33] of byte; ItemIndex100: integer);
-    3: (Filler374: array[1..368] of byte; ItemIndex101: integer) end;
-  TVariantFieldRec95=record case word of 0: (ItemPtr68: pointer);
-    1: (Filler375: array[1..6] of byte; ItemPtr69: pointer);
-    2: (Filler376: array[1..18] of byte; ItemValue152: byte);
-    3: (Filler377: array[1..18] of byte; ItemField28: TVariantFieldRec14);
-    4: (Filler378: array[1..27] of byte; ItemValue153: byte);
-    5: (Filler379: array[1..28] of byte; ItemIndex102: integer);
-    6: (Filler380: array[1..30] of byte; ItemWord25: word);
-    7: (Filler381: array[1..60] of byte; ItemValue154: byte) end;
-  TVariantFieldRec96=record case word of 0: (ItemCount46: longint);
-    1: (Filler382: array[1..33] of byte; ItemWord26: word);
-    2: (Filler383: array[1..33] of byte; ItemIndex103: integer) end;
-  TVariantFieldRec97=record case word of 0: (ItemPtr70: pointer);
-    1: (Filler384: array[1..6] of byte; ItemPtr71: pointer);
-    2: (Filler385: array[1..10] of byte; ItemIndex104: integer) end;
-  TVariantFieldRec98=record case word of 0: (Filler386: array[1..31] of byte; ItemWord27: word) end;
-  TVariantFieldRec99=record case word of 0: (ItemPtr72: pointer);
-    1: (Filler387: array[1..4] of byte; ItemValue155: byte);
-    2: (Filler388: array[1..18] of byte; ItemField29: TVariantFieldRec15);
-    3: (Filler389: array[1..30] of byte; ItemWord28: word);
-    4: (Filler390: array[1..30] of byte; ItemIndex105: integer);
-    5: (Filler391: array[1..61] of byte; ItemValue156: byte);
-    6: (Filler392: array[1..77] of byte; ItemValue157: byte) end;
-  TVariantFieldRec100=record case word of 0: (Filler393: array[1..25] of byte; ItemWord29: word);
-    1: (Filler394: array[1..29] of byte; ItemIndex106: integer);
-    2: (Filler395: array[1..346] of byte; ItemIndex107: integer);
-    3: (Filler396: array[1..348] of byte; ItemIndex108: integer) end;
-  TVariantFieldRec101=record case word of 0: (ItemPtr73: pointer);
-    1: (Filler397: array[1..94] of byte; ItemPtr74: pointer) end;
-  TVariantFieldRec102=record case word of 0: (Filler398: array[1..25] of byte; ItemWord30: word);
-    1: (Filler399: array[1..346] of byte; ItemIndex109: integer);
-    2: (Filler400: array[1..348] of byte; ItemIndex110: integer) end;
-  TVariantFieldRec103=record case word of 0: (ItemPtr75: pointer);
-    1: (Filler401: array[1..52] of byte; ItemValue158: byte);
-    2: (Filler402: array[1..67] of byte; ItemPtr76: pointer);
-    3: (Filler403: array[1..71] of byte; ItemWord31: word) end;
-  TVariantFieldRec104=record case word of 0: (ItemValue159: byte) end;
-  TVariantFieldRec105=record case word of 0: (ItemPtr77: pointer);
-    1: (Filler404: array[1..67] of byte; ItemPtr78: pointer);
-    2: (Filler405: array[1..71] of byte; ItemIndex111: integer);
-    3: (Filler406: array[1..71] of byte; ItemValue160: byte);
-    4: (Filler407: array[1..71] of byte; ItemWord32: word);
-    5: (Filler408: array[1..75] of byte; ItemFlag3: boolean);
-    6: (Filler409: array[1..75] of byte; ItemValue161: byte) end;
-  TVariantFieldRec106=record case word of 0: (Filler410: array[1..549] of byte; ItemCount47: longint) end;
-  TVariantFieldRec107=record case word of 0: (Filler411: array[1..5] of byte; ItemValue162: byte);
-    1: (Filler412: array[1..6] of byte; ItemValue163: byte);
-    2: (Filler413: array[1..8] of byte; ItemValue164: byte) end;
-  TVariantFieldRec108=record case word of 0: (ItemPtr79: pointer);
-    1: (Filler414: array[1..6] of byte; ItemPtr80: pointer);
-    2: (Filler415: array[1..10] of byte; ItemIndex112: integer);
-    3: (Filler416: array[1..18] of byte; ItemField30: TVariantFieldRec107);
-    4: (Filler417: array[1..18] of byte; ItemValue165: byte);
-    5: (Filler418: array[1..30] of byte; ItemIndex113: integer);
-    6: (Filler419: array[1..50] of byte; ItemValue166: byte);
-    7: (Filler420: array[1..51] of byte; ItemValue167: byte);
-    8: (Filler421: array[1..61] of byte; ItemValue168: byte);
-    9: (Filler422: array[1..67] of byte; ItemPtr81: pointer);
-    10: (Filler423: array[1..71] of byte; ItemWord33: word);
-    11: (Filler424: array[1..73] of byte; ItemWord34: word);
-    12: (Filler425: array[1..73] of byte; ItemIndex114: integer);
-    13: (Filler426: array[1..75] of byte; ItemValue169: byte) end;
-  TVariantFieldRec109=record case word of 0: (Filler427: array[1..338] of byte; ItemCount48: longint);
-    1: (Filler428: array[1..342] of byte; ItemCount49: longint);
-    2: (Filler429: array[1..350] of byte; ItemField31: TByteArray8);
-    3: (Filler430: array[1..358] of byte; ItemCount50: longint) end;
-  TVariantFieldRec110=record case word of 0: (ItemPtr82: pointer);
-    1: (Filler431: array[1..52] of byte; ItemValue170: byte);
-    2: (Filler432: array[1..67] of byte; ItemPtr83: pointer);
-    3: (Filler433: array[1..71] of byte; ItemWord35: word) end;
-  TVariantFieldRec111=record case word of 0: (ItemValue171: byte) end;
-  POctet=^byte;
-  YL=^longint;
-  YP=^pointer;
-  PDataView=^TDataView;
-  PVariant=^TVariantFieldRec;
-  PVariant2=^TVariantFieldRec2;
-  PVariant3=^TVariantFieldRec3;
-  PVariant4=^TVariantFieldRec4;
-  PVariant5=^TVariantFieldRec6;
-  PVariant6=^TVariantFieldRec7;
-  PVariant7=^TVariantFieldRec8;
-  PVariant8=^TVariantFieldRec9;
-  PVariant9=^TVariantFieldRec11;
-  PVariant10=^TVariantFieldRec16;
-  PVariant11=^TVariantFieldRec17;
-  PVariant12=^TVariantFieldRec18;
-  PVariant13=^TVariantFieldRec19;
-  PVariant14=^TVariantFieldRec20;
-  PVariant15=^TVariantFieldRec21;
-  PVariant16=^TVariantFieldRec22;
-  PVariant17=^TVariantFieldRec23;
-  PVariant18=^TVariantFieldRec24;
-  PVariant19=^TVariantFieldRec25;
-  PVariant20=^TVariantFieldRec26;
-  PVariant21=^TVariantFieldRec27;
-  PVariant22=^TVariantFieldRec28;
-  PVariant23=^TVariantFieldRec29;
-  PVariant24=^TVariantFieldRec30;
-  PVariant25=^TVariantFieldRec31;
-  PVariant26=^TVariantFieldRec32;
-  PVariant27=^TVariantFieldRec34;
-  PVariant28=^TVariantFieldRec35;
-  PVariant29=^TVariantFieldRec36;
-  PVariant30=^TVariantFieldRec37;
-  PVariant31=^TVariantFieldRec38;
-  PVariant32=^TVariantFieldRec39;
-  PVariant33=^TVariantFieldRec40;
-  PVariant34=^TVariantFieldRec41;
-  PVariant35=^TVariantFieldRec42;
-  PVariant36=^TVariantFieldRec43;
-  PVariant37=^TVariantFieldRec44;
-  PVariant38=^TVariantFieldRec45;
-  PVariant39=^TVariantFieldRec46;
-  PVariant40=^TVariantFieldRec47;
-  PVariant41=^TVariantFieldRec48;
-  PVariant42=^TVariantFieldRec49;
-  PVariant43=^TVariantFieldRec50;
-  PVariant44=^TVariantFieldRec51;
-  PVariant45=^TVariantFieldRec52;
-  PVariant46=^TVariantFieldRec53;
-  PVariant47=^TVariantFieldRec54;
-  PVariant48=^TVariantFieldRec55;
-  PVariant49=^TVariantFieldRec56;
-  PVariant50=^TVariantFieldRec57;
-  PVariant51=^TVariantFieldRec58;
-  PVariant52=^TVariantFieldRec59;
-  PVariant53=^TVariantFieldRec60;
-  PVariant54=^TVariantFieldRec62;
-  PVariant55=^TVariantFieldRec63;
-  PVariant56=^TVariantFieldRec64;
-  PVariant57=^TVariantFieldRec65;
-  PVariant58=^TVariantFieldRec66;
-  PVariant59=^TVariantFieldRec67;
-  PVariant60=^TVariantFieldRec68;
-  PVariant61=^TVariantFieldRec69;
-  PVariant62=^TVariantFieldRec70;
-  PVariant63=^TVariantFieldRec71;
-  PVariant64=^TVariantFieldRec72;
-  PVariant65=^TVariantFieldRec73;
-  PVariant66=^TVariantFieldRec75;
-  PVariant67=^TVariantFieldRec76;
-  PVariant68=^TVariantFieldRec77;
-  PVariant69=^TVariantFieldRec79;
-  PVariant70=^TVariantFieldRec80;
-  PVariant71=^TVariantFieldRec81;
-  PVariant72=^TVariantFieldRec83;
-  PVariant73=^TVariantFieldRec84;
-  PVariant74=^TVariantFieldRec85;
-  PVariant75=^TVariantFieldRec86;
-  PVariant76=^TVariantFieldRec87;
-  PVariant77=^TVariantFieldRec88;
-  PVariant78=^TVariantFieldRec89;
-  PVariant79=^TVariantFieldRec91;
-  PVariant80=^TVariantFieldRec93;
-  PVariant81=^TVariantFieldRec94;
-  PVariant82=^TVariantFieldRec95;
-  PVariant83=^TVariantFieldRec96;
-  PVariant84=^TVariantFieldRec97;
-  PVariant85=^TVariantFieldRec98;
-  PVariant86=^TVariantFieldRec99;
-  PVariant87=^TVariantFieldRec100;
-  PVariant88=^TVariantFieldRec101;
-  PVariant89=^TVariantFieldRec102;
-  PVariant90=^TVariantFieldRec103;
-  PVariant91=^TVariantFieldRec104;
-  PVariant92=^TVariantFieldRec105;
-  PVariant93=^TVariantFieldRec106;
-  PVariant94=^TVariantFieldRec108;
-  PVariant95=^TVariantFieldRec109;
-  PVariant96=^TVariantFieldRec110;
-  PVariant97=^TVariantFieldRec111;
-var
-  UILong2View: NlB absolute UILong2;
-  UILongView: TWriteProc absolute UILong;
-  DigiLong3View: NliQ absolute DigiLong3;
-  RegFLongView: TReadProc absolute RegFLong;
-  KermitStatesBuffer: array[0..65519] of byte absolute KermitStates;
-  KermFlag4Buffer: array[0..65519] of byte absolute KermFlag4;
-  KermFlag5Buffer: array[0..65519] of byte absolute KermFlag5;
-  KermitSendBuffer: array[0..65519] of byte absolute KermitSend;
-  KermitRecvBuffer: array[0..65519] of byte absolute KermitRecv;
-  KermitEndBuffer: array[0..65519] of byte absolute KermitEnd;
-  KermFlagValue: byte absolute KermFlag;
-  KermNumValue: byte absolute KermNum;
-  KermitLocalValue: byte absolute KermitLocal;
-  KermFlag3Value: byte absolute KermFlag3;
-  KermitWaitValue: byte absolute KermitWait;
-  KermitReplyValue: byte absolute KermitReply;
-  KermNum2Index: integer absolute KermNum2;
-  KermNum3Index: integer absolute KermNum3;
-  KermitRetriesIndex: integer absolute KermitRetries;
-  XferLong6Index: integer absolute XferLong6;
-  DigiNum3Index: integer absolute DigiNum3;
-  DigiNum3Word: word absolute DigiNum3;
-  KermFlag2View: TByteArray16 absolute KermFlag2;
-  KermitRemoteView: TByteArray16 absolute KermitRemote;
-{$F+}
-function GetApKermit(Arg2: pointer; Arg3: integer): word; forward;
-procedure AllocateApKermit(var Arg8; Arg9: integer; Arg4: integer; Arg2: TByteArray16; Arg3: integer); forward;
-procedure DispatchApKermit(Arg2: pointer; Arg3: byte); forward;
-procedure SetApKermit2(Arg3: pointer); forward;
-procedure SetApKermit5(Arg2: pointer; Arg3: byte); forward;
-procedure DispatchApKermit2(Arg3: pointer); forward;
-function GetApKermit2(Arg3: pointer): boolean; forward;
-procedure SetApKermit6(Arg3: pointer); forward;
-procedure SetApKermit7(Arg3: pointer); forward;
-procedure RunApKermit(Arg3: pointer); forward;
-procedure SetApKermit8(Arg: pointer; var Arg3); forward;
-procedure PutToChar(Arg2: pointer; Arg3: byte); forward;
-procedure PollApKermit(Arg10: pointer; var Arg9; var Arg; var Arg3); forward;
-procedure SetApKermit9(Arg: pointer; Arg2: byte; Arg3: integer); forward;
-procedure SetApKermit10(Arg4: pointer; Arg: byte; Arg2: byte; Arg3: integer); forward;
-procedure ScanApKermit(Arg3: pointer); forward;
-function GetApKermit3(Arg3: pointer): boolean; forward;
-function RunApKermit2(Arg3: pointer): boolean; forward;
-function GetApKermit5(Arg2: pointer; Arg3: integer): integer; forward;
-procedure SetApKermit11(Arg2: pointer; Arg3: integer); forward;
-procedure SetApKermit12(Arg2: pointer; Arg3: integer); forward;
-procedure SetApKermit13(Arg3: pointer); forward;
-procedure DispatchApKermit3(Arg3: pointer); forward;
-function GetApKermit6(Arg3: pointer): boolean; forward;
-procedure DispatchApKermit4(Arg3: pointer); forward;
-procedure ApKermitClearBuffer(Arg10: pointer; var Arg9; var Arg; var Arg3); forward;
-function ApKermitReadBlock(Arg9: pointer; var Arg; var Arg3): boolean; forward;
-procedure DispatchApKermit5(Arg3: pointer); forward;
-function GetApKermit7(Arg3: pointer): boolean; forward;
-procedure ApKermitCopyData(Arg3: pointer); forward;
-procedure ApKermitCheckStatus(Arg9: pointer; var Arg; Arg2: integer; Arg3: byte); forward;
-procedure RunApKermit4(Arg9: integer; Arg4: integer; var Arg2; Arg3: integer); forward;
-procedure SetApKermit14(Arg3: pointer); forward;
-procedure ApKermitWriteText(Arg3: pointer); forward;
-procedure ProcessApKermit(Arg2: pointer; Arg3: byte); forward;
-procedure ProcessApKermit2(Arg2: pointer; Arg3: integer); forward;
-procedure ApKermitCopyData2(Arg3: pointer); forward;
-procedure SetApKermit15(Arg2: pointer; Arg3: byte); forward;
-procedure RunApKermit5(Arg2: pointer; Arg3: byte); forward;
-procedure ApKermitCopyData3(Arg3: pointer); forward;
-procedure ApKermitCopyData4(Arg3: pointer); forward;
-procedure ApKermitCopyData5(Arg: pointer; Arg3: string); forward;
-function GetApKermit8(Arg3: pointer): boolean; forward;
-function GetApKermit9(Arg2: pointer; Arg3: integer): boolean; forward;
-procedure RunApKermit6(Arg3: pointer); forward;
-procedure RunApKermit7(Arg3: pointer); forward;
-procedure ApKermitStartTimerPacket(Arg3: pointer); forward;
-{ Flag is set. }
-function FlagIsSet(a, b: word): boolean; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
-{ Set flag. }
-procedure SetFlag(var f: word; m: word); inline($58/$5F/$07/$26/$09/$05);
-{ Ctl . }
-function Ctl(c: byte): byte; inline($58/$35/$40/$00);
-{ Hi bit. }
-function HiBit(c: byte): byte; inline($58/$0D/$80/$00);
-{ Inc . }
-function Inc64(w: word): word; inline($58/$40/$25/$3F/$00);
-{ Is ctl. }
-function IsCtl(c: byte): boolean; inline(
-  $58/$25/$7F/$00/$3D/$20/$00/$7D/$06/$B8/$01/$00/$E9/$0E/$00/$3D/$7F/$00/$75/$06/$B8/$01/$00/$E9/$03/$00/$B8/$00/$00);
-{ Is hi bit. }
-function IsHiBit(c: byte): boolean; inline($58/$3D/$80/$00/$7D/$06/$B8/$00/$00/$E9/$03/$00/$B8/$01/$00);
-{ To char. }
-function ToChar(c: byte): byte; inline($58/$05/$20/$00);
-{ Un char. }
-function UnChar(c: byte): byte; inline($58/$2D/$20/$00);
-{ Clear flag. }
-procedure ClearFlag(var f: word; m: word); inline($58/$5F/$07/$F7/$D0/$26/$21/$05);
-{ Return the Kermit packet. }
-function GetApKermit(Arg2: pointer; Arg3: integer): word;
-begin
-  with PVariant(Arg2)^ do
-  begin
-    if (ItemIndex=0) then
-      GetApKermit := 1
-    else
-    begin
-      if (longint(Arg3)=ItemWord) then
-        GetApKermit := 1
-      else
-        GetApKermit := (longint((Arg3 + 1)) mod (ItemWord + 1));
-    end;
+  TFields=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..263] of byte; Val: byte); 2: (
+  Buf191: array[0..73] of byte; Val2: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf192: array[0..28] of byte; Num6: word) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..263] of byte; Val: byte); 2: (
+  Buf191: array[0..73] of byte; Val2: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf192: array[0..28] of byte; Num6: word) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..51] of byte; Val3: byte); 2: (Buf191: array[0..52]
+of byte; Val4: byte); 3: (Buf193: array[0..25] of byte; Temp: TByteArray13); 4: (Buf194: array[0..24] of byte; Val5:
+  byte); 5: (
+  Buf195: array[0..53] of byte; Val6: byte); 6: (Buf196: array[0..61] of byte; Val7: byte) end; PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf192: array[0..3] of byte; Val8: byte); 1: (Buf197: array[0..548] of byte;
+Total8: longint); 2: (Buf198: array[0..28] of byte; Num6: word); 3: (Buf199: array[0..558] of byte; Val9: byte); 4: (
+  Buf200: array[0..16] of byte; Val10: byte); 5: (Buf201: array[0..365] of byte; Num7: word); 6: (Buf202: array[0..367]
+  of byte;
+Num8: word) end; PFields6=^TFields6;
+  TFields7=record case byte of 0: (Buf203: array[0..9] of byte; Total9: longint); 1: (Buf190: array[0..64] of byte;
+Total10: longint); 2: (Buf191: array[0..263] of byte; Total11: longint) end; PFields7=^TFields7;
+  TFields8=record case byte of 0: (Addr2: pointer); 1: (Buf197: array[0..25] of byte; Temp2: TByteArray13); 2: (Buf198:
+  array[0..73]
+of byte; Val11: byte); 3: (Buf199: array[0..9] of byte; Val12: byte); 4: (Buf200: array[0..64] of byte; Val13: byte) end;
+  PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf204: array[0..400] of byte; Addr3: pointer); 1: (Buf205: array[0..28] of byte;
+Num9: word); 2: (Buf206: array[0..21] of byte; Val14: byte) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Addr: pointer); 1: (Val15: byte); 2: (Buf191: array[0..9] of byte; Val16: byte); 3: (
+  Buf193: array[0..64] of byte; Val17: byte) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Val18: byte) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..25] of byte; Val19: byte) end;
+  PFields12=^TFields12;
+  TFields13=record case byte of 0: (Total12: longint); 1: (Buf197: array[0..32] of byte; Val20: byte); 2: (Buf198:
+  array[0..28]
+of byte; Num6: word) end; PFields13=^TFields13;
+  TFields14=record case byte of 0: (Buf204: array[0..8] of byte; Val21: byte); 1: (Buf205: array[0..10] of byte; Num10:
+  word)
+end; PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf207: array[0..8] of byte; Val22: byte) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..60] of byte; Val23: byte); 2: (Buf191:
+  array[0..32]
+of byte; Val24: byte); 3: (Buf193: array[0..58] of byte; Num11: word) end; PFields16=^TFields16;
+  TFields17=record case byte of 0: (Buf192: array[0..17] of byte; Total13: longint); 1: (Buf197: array[0..17] of byte;
+Num12: word) end; PFields17=^TFields17;
+  TFields18=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..60] of byte; Val23: byte); 2: (Buf191:
+  array[0..286]
+of byte; Val25: byte); 3: (Buf193: array[0..32] of byte; Val24: byte); 4: (Buf194: array[0..58] of byte; Num11: word) end;
+  PFields18=^TFields18;
+  TFields19=record case byte of 0: (Buf192: array[0..17] of byte; Val26: byte); 1: (Total12: longint); 2: (Buf198:
+  array[0..17]
+of byte; Num12: word) end; PFields19=^TFields19;
+  TFields20=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..58] of byte; Num11: word); 2: (Buf191:
+  array[0..56]
+of byte; Num13: word) end; PFields20=^TFields20;
+  TFields21=record case byte of 0: (Buf192: array[0..17] of byte; Total13: longint); 1: (Total12: longint); 2: (
+  Buf198: array[0..30] of byte; Val27: byte); 3: (Buf199: array[0..30] of byte; Num14: word) end; PFields21=^TFields21;
+  TFields22=record case byte of 0: (Addr: pointer) end; PFields22=^TFields22;
+  TFields23=record case byte of 0: (Addr2: pointer); 1: (Total12: longint) end; PFields23=^TFields23;
+  TFields24=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..29] of byte; Val28: byte) end;
+  PFields24=^TFields24;
+  TFields25=record case byte of 0: (Total12: longint) end; PFields25=^TFields25;
+  TFields26=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..25] of byte; Val19: byte); 2: (Buf191:
+  array[0..32]
+of byte; Val24: byte); 3: (Buf193: array[0..3] of byte; Num15: word); 4: (Buf194: array[0..9] of byte; Addr4: pointer)
   end;
-end;
-{ Init kermit. }
-procedure InitKermit(var Arg; Arg2: integer; Arg3: integer);
+  PFields26=^TFields26;
+  TFields27=record case byte of 0: (Total12: longint) end; PFields27=^TFields27;
+  TFields28=record case byte of 0: (Buf204: array[0..1] of byte; Val29: byte); 1: (Buf205: array[0..2] of byte; Val30:
+  byte)
+end; PFields28=^TFields28;
+  TFields29=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..3] of byte; Num15: word); 2: (Buf191:
+  array[0..9] of
+byte; Addr4: pointer) end; PFields29=^TFields29;
+  TFields30=record case byte of 0: (Buf192: array[0..30] of byte; Num14: word) end; PFields30=^TFields30;
+  TFields31=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..62] of byte; Val31: byte); 2: (Buf191:
+  array[0..32]
+of byte; Val24: byte); 3: (Buf193: array[0..9] of byte; Total9: longint); 4: (Buf194: array[0..9] of byte; Addr4:
+  pointer); 5: (
+  Buf195: array[0..3] of byte; Num15: word) end; PFields31=^TFields31;
+  TFields32=record case byte of 0: (Buf192: array[0..30] of byte; Num14: word) end; PFields32=^TFields32;
+  TFields33=record case byte of 0: (Addr: pointer) end; PFields33=^TFields33;
+  TFields34=record case byte of 0: (Total12: longint) end; PFields34=^TFields34;
+  TFields35=record case byte of 0: (Addr: pointer) end; PFields35=^TFields35;
+  TFields36=record case byte of 0: (Buf192: array[0..361] of byte; Val32: byte); 1: (Buf197: array[0..337] of byte;
+Total14: longint); 2: (Buf198: array[0..30] of byte; Num14: word); 3: (Buf199: array[0..4] of byte; Total15: longint); 4:
+  (
+  Buf200: array[0..341] of byte; Total16: longint); 5: (Buf201: array[0..357] of byte; Total17: longint); 6: (Buf202:
+  array[0..345]
+of byte; Num16: word); 7: (Buf208: array[0..347] of byte; Num17: word) end; PFields36=^TFields36;
+  TFields37=record case byte of 0: (Buf203: array[0..25] of byte; Val19: byte); 1: (Buf190: array[0..263] of byte;
+Total11: longint); 2: (Buf191: array[0..51] of byte; Val3: byte); 3: (Buf193: array[0..52] of byte; Val4: byte) end;
+  PFields37=^TFields37;
+  TFields38=record case byte of 0: (Buf192: array[0..5] of byte; Val33: byte); 1: (Buf197: array[0..4] of byte; Val34:
+  byte);
+2: (Buf198: array[0..7] of byte; Val35: byte) end; PFields38=^TFields38;
+  TFields39=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..14] of byte; Val36: byte); 2: (Buf191:
+  array[0..275]
+of byte; Total18: longint); 3: (Buf193: array[0..58] of byte; Num11: word); 4: (Buf194: array[0..279] of byte; Num18:
+  word);
+5: (Buf195: array[0..284] of byte; Num19: word); 6: (Buf196: array[0..283] of byte; Val37: byte); 7: (Buf209: array[0..5]
+  of
+byte; Num20: word); 8: (Buf210: array[0..54] of byte; Num21: word); 9: (Buf211: array[0..24] of byte; Val5: byte); 10: (
+  Buf212: array[0..284] of byte; Val38: byte); 11: (Buf213: array[0..60] of byte; Val23: byte); 12: (Buf214: array[0..32]
+  of
+byte; Val24: byte); 13: (Buf215: array[0..5] of byte; Idx: integer) end; PFields39=^TFields39;
+  TFields40=record case byte of 0: (Buf192: array[0..17] of byte; Total13: longint); 1: (Total12: longint) end;
+  PFields40=^TFields40;
+  TFields41=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte) end; PFields41=^TFields41;
+  TFields42=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte) end; PFields42=^TFields42;
+  TFields43=record case byte of 0: (Buf203: array[0..267] of byte; Val39: byte); 1: (Buf190: array[0..67] of byte;
+  Buf216: array[0..1] of record v: byte; f: array[1..6] of byte end) end; PFields43=^TFields43;
+  TFields44=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte); 1: (Buf190: array[0..67] of byte;
+  Buf216: array[0..1] of record v: byte; f: array[1..6] of byte end) end; PFields44=^TFields44;
+  TFields45=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte); 1: (Buf190: array[0..70] of byte;
+  Buf217: array[0..1] of record v: word; f: array[1..5] of byte end) end; PFields45=^TFields45;
+  TFields46=record case byte of 0: (Buf203: array[0..67] of byte; Buf216: array[0..1] of record v: byte; f: array[1..6]
+of byte end) end; PFields46=^TFields46;
+  TFields47=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..64] of byte; Addr5: pointer) end;
+  PFields47=^TFields47;
+  TFields48=record case byte of 0: (Buf192: array[0..396] of byte; Temp3: TCallBack17); 1: (Buf197: array[0..548] of byte;
+Total8: longint) end; PFields48=^TFields48;
+  TFields49=record case byte of 0: (Addr6: pointer); 1: (Buf205: array[0..68] of byte; Buf218: array[0..1] of record
+  v: integer; f: array[1..5] of byte end); 2: (Buf206: array[0..64] of byte; Total19: longint); 3: (Buf219: array[0..64]
+  of byte;
+Addr7: pointer) end; PFields49=^TFields49;
+  TFields50=record case byte of 0: (Buf207: array[0..28] of byte; Num22: word); 1: (Buf220: array[0..396] of byte;
+Temp4: TCallBack17); 2: (Buf221: array[0..548] of byte; Total20: longint) end; PFields50=^TFields50;
+  TFields51=record case byte of 0: (Val40: byte) end; PFields51=^TFields51;
+  TFields52=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte); 1: (Buf190: array[0..54] of byte;
+Val41: byte); 2: (Buf191: array[0..268] of byte; Val42: byte); 3: (Buf193: array[0..70] of byte; Buf222: array[0..1] of
+record v: byte; f: array[1..6] of byte end) end; PFields52=^TFields52;
+  TFields53=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..73] of byte; Val2: byte); 2: (Buf191:
+  array[0..54]
+of byte; Val41: byte); 3: (Buf193: array[0..267] of byte; Val39: byte); 4: (Buf194: array[0..67] of byte;
+  Buf223: array[0..1] of TByteArray7) end; PFields53=^TFields53;
+  TFields54=record case byte of 0: (Val18: byte) end; PFields54=^TFields54;
+  TFields55=record case byte of 0: (Buf204: array[0..4] of byte; Val43: byte); 1: (Val44: byte) end;
+  PFields55=^TFields55;
+  TFields56=record case byte of 0: (Val40: byte) end; PFields56=^TFields56;
+  TFields57=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..267] of byte; Val39: byte); 2: (
+  Buf191: array[0..70] of byte; Buf222: array[0..1] of record v: byte; f: array[1..6] of byte end); 3: (Buf193:
+  array[0..268]
+of byte; Val42: byte); 4: (Buf194: array[0..67] of byte; Buf216: array[0..1] of record v: byte; f: array[1..6] of byte
+end); 5: (Buf195: array[0..72] of byte; Buf224: array[0..1] of record v: byte; f: array[1..6] of byte end); 6: (
+  Buf196: array[0..70] of byte; Buf217: array[0..1] of record v: word; f: array[1..5] of byte end); 7: (Buf209:
+  array[0..68]
+of byte; Buf225: array[0..1] of record v: word; f: array[1..5] of byte end); 8: (Buf210: array[0..5] of byte; Num20:
+  word);
+ 9: (Buf211: array[0..9] of byte; Addr4: pointer); 10: (Buf212: array[0..263] of byte; Total11: longint) end;
+  PFields57=^TFields57;
+  TFields58=record case byte of 0: (Buf192: array[0..28] of byte; Num6: word) end; PFields58=^TFields58;
+  TFields59=record case byte of 0: (Val40: byte) end; PFields59=^TFields59;
+  TFields60=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..32] of byte; Val24: byte) end;
+  PFields60=^TFields60;
+  TFields61=record case byte of 0: (Buf192: array[0..30] of byte; Val27: byte); 1: (Buf197: array[0..30] of byte;
+Num14: word) end; PFields61=^TFields61;
+  TFields62=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..68] of byte; Buf226: array[0..1] of record
+  v: integer; f: array[1..5] of byte end) end; PFields62=^TFields62;
+  TFields63=record case byte of 0: (Buf192: array[0..28] of byte; Num6: word) end; PFields63=^TFields63;
+  TFields64=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..54] of byte; Val41: byte); 2: (Buf191:
+  array[0..54]
+of byte; Num21: word); 3: (Buf193: array[0..267] of byte; Val39: byte); 4: (Buf194: array[0..70] of byte;
+  Buf217: array[0..1] of record v: word; f: array[1..5] of byte end) end; PFields64=^TFields64;
+  TFields65=record case byte of 0: (Buf192: array[0..30] of byte; Val27: byte); 1: (Buf197: array[0..30] of byte;
+Num14: word); 2: (Buf198: array[0..341] of byte; Total16: longint); 3: (Buf199: array[0..337] of byte; Total14: longint);
+  4: (
+  Buf200: array[0..357] of byte; Total17: longint); 5: (Buf201: array[0..349] of byte; Temp5: TByteArray8) end;
+  PFields65=^TFields65;
+  TFields66=record case byte of 0: (Buf203: array[0..73] of byte; Val2: byte) end; PFields66=^TFields66;
+  TFields67=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..267] of byte; Val39: byte); 2: (
+  Buf191: array[0..67] of byte; Buf223: array[0..1] of TByteArray7) end; PFields67=^TFields67;
+  TFields68=record case byte of 0: (Total12: longint) end; PFields68=^TFields68;
+  TFields69=record case byte of 0: (Val44: byte); 1: (Buf205: array[0..4] of byte; Val43: byte) end;
+  PFields69=^TFields69;
+  TFields70=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..7] of byte; Num23: word); 2: (Buf191:
+  array[0..9] of
+byte; Total9: longint) end; PFields70=^TFields70;
+  TFields71=record case byte of 0: (Buf192: array[0..558] of byte; Val9: byte); 1: (Buf197: array[0..404] of byte;
+Temp6: file) end; PFields71=^TFields71;
+  TFields72=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..5] of byte; Num20: word); 2: (Buf191:
+  array[0..7] of
+byte; Num23: word); 3: (Buf193: array[0..271] of byte; Num24: word); 4: (Buf194: array[0..275] of byte; Total18: longint);
+  5: (
+  Buf195: array[0..58] of byte; Num11: word); 6: (Buf196: array[0..279] of byte; Num18: word); 7: (Buf209: array[0..60]
+  of byte;
+Val23: byte); 8: (Buf210: array[0..286] of byte; Val25: byte); 9: (Buf211: array[0..32] of byte; Val24: byte); 10: (
+  Buf212: array[0..15] of byte; Val45: byte); 11: (Buf213: array[0..9] of byte; Total9: longint); 12: (Buf214:
+  array[0..287] of
+byte; Val46: byte); 13: (Buf215: array[0..288] of byte; Val47: byte); 14: (Buf227: array[0..289] of byte; Val48: byte)
+end; PFields72=^TFields72;
+  TFields73=record case byte of 0: (Buf192: array[0..17] of byte; Total13: longint); 1: (Total12: longint); 2: (
+  Buf198: array[0..17] of byte; Val26: byte) end; PFields73=^TFields73;
+  TFields74=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..9] of byte; Addr4: pointer); 2: (Buf191:
+  array[0..7]
+of byte; Num23: word); 3: (Buf193: array[0..7] of byte; Val49: byte) end; PFields74=^TFields74;
+  TFields75=record case byte of 0: (Buf192: array[0..42] of byte; Val50: byte); 1: (Buf197: array[0..41] of byte;
+Val51: byte); 2: (Buf198: array[0..32] of byte; Num25: word); 3: (Buf199: array[0..41] of byte; Temp7: string); 4: (
+  Buf200: array[0..41] of byte; Temp8: TStr79); 5: (Buf201: array[0..257] of byte; Temp9: string) end;
+  PFields75=^TFields75;
+  TFields76=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..25] of byte; Val19: byte) end;
+  PFields76=^TFields76;
+  TFields77=record case byte of 0: (Total12: longint) end; PFields77=^TFields77;
+  TFields78=record case byte of 0: (Buf204: array[0..9] of byte; Val52: byte); 1: (Val44: byte); 2: (Buf206: array[0..0]
+  of
+byte; Val53: byte); 3: (Buf219: array[0..1] of byte; Val29: byte); 4: (Buf228: array[0..2] of byte; Val30: byte); 5: (
+  Buf229: array[0..3] of byte; Val54: byte); 6: (Buf230: array[0..4] of byte; Val43: byte); 7: (Buf231: array[0..5] of
+  byte;
+Val55: byte); 8: (Buf232: array[0..6] of byte; Val56: byte); 9: (Buf233: array[0..7] of byte; Val57: byte); 10: (
+  Buf234: array[0..8] of byte; Val21: byte); 11: (Buf235: array[0..10] of byte; Num10: word) end; PFields78=^TFields78;
+  TFields79=record case byte of 0: (Buf203: array[0..7] of byte; Idx2: integer); 1: (Buf190: array[0..9] of byte;
+Total9: longint) end; PFields79=^TFields79;
+  TFields80=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..3] of byte; Num15: word); 2: (Buf191:
+  array[0..68] of
+byte; Buf225: array[0..1] of record v: word; f: array[1..5] of byte end); 3: (Buf193: array[0..263] of byte;
+Total11: longint); 4: (Buf194: array[0..9] of byte; Addr4: pointer); 5: (Buf195: array[0..70] of byte; Buf217:
+  array[0..1] of
+record v: word; f: array[1..5] of byte end) end; PFields80=^TFields80;
+  TFields81=record case byte of 0: (Buf192: array[0..28] of byte; Num6: word); 1: (Buf197: array[0..30] of byte;
+Num14: word) end; PFields81=^TFields81;
+  TFields82=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..9] of byte; Addr4: pointer); 2: (Buf191:
+  array[0..3]
+of byte; Num15: word) end; PFields82=^TFields82;
+  TFields83=record case byte of 0: (Buf192: array[0..32] of byte; Num25: word); 1: (Buf197: array[0..41] of byte;
+Temp7: string) end; PFields83=^TFields83;
+  TFields84=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..52] of byte; Val4: byte); 2: (Buf191:
+  array[0..51]
+of byte; Val3: byte); 3: (Buf193: array[0..38] of byte; Temp10: TByteArray13); 4: (Buf194: array[0..9] of byte; Addr4:
+  pointer); 5: (
+  Buf195: array[0..38] of byte; Val58: byte); 6: (Buf196: array[0..5] of byte; Num20: word); 7: (Buf209: array[0..46] of
+  byte;
+Val59: byte); 8: (Buf210: array[0..33] of byte; Val60: byte); 9: (Buf211: array[0..44] of byte; Val61: byte); 10: (
+  Buf212: array[0..31] of byte; Val62: byte); 11: (Buf213: array[0..47] of byte; Val63: byte); 12: (Buf214: array[0..34]
+  of
+byte; Val64: byte); 13: (Buf215: array[0..9] of byte; Total9: longint); 14: (Buf227: array[0..36] of byte; Num26: word);
+  15: (
+  Buf236: array[0..25] of byte; Val19: byte); 16: (Buf237: array[0..61] of byte; Val7: byte); 17: (Buf238: array[0..73] of
+byte; Val2: byte); 18: (Buf239: array[0..48] of byte; Val65: byte); 19: (Buf240: array[0..35] of byte; Val66: byte); 20: (
+  Buf241: array[0..13] of byte; Val67: byte); 21: (Buf242: array[0..45] of byte; Val68: byte); 22: (Buf243: array[0..32]
+  of byte;
+ Val24: byte) end; PFields84=^TFields84;
+  TFields85=record case byte of 0: (Buf192: array[0..32] of byte; Num25: word); 1: (Buf197: array[0..21] of byte;
+Val69: byte); 2: (Buf198: array[0..28] of byte; Num6: word); 3: (Buf199: array[0..367] of byte; Num8: word); 4: (
+Total12: longint) end; PFields85=^TFields85;
+  TFields86=record case byte of 0: (Buf204: array[0..11] of byte; Val70: byte) end; PFields86=^TFields86;
+  TFields87=record case byte of 0: (Buf207: array[0..10] of byte; Num27: word); 1: (Val71: byte) end;
+  PFields87=^TFields87;
+  TFields88=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..25] of byte; Val19: byte); 2: (Buf191:
+  array[0..9]
+of byte; Addr4: pointer); 3: (Buf193: array[0..9] of byte; Total9: longint); 4: (Buf194: array[0..36] of byte; Num26:
+  word); 5: (
+  Buf195: array[0..60] of byte; Val23: byte) end; PFields88=^TFields88;
+  TFields89=record case byte of 0: (Total12: longint) end; PFields89=^TFields89;
+  TFields90=record case byte of 0: (Addr: pointer) end; PFields90=^TFields90;
+  TFields91=record case byte of 0: (Buf192: array[0..377] of byte; Val72: byte); 1: (Buf197: array[0..345] of byte;
+Num16: word); 2: (Buf198: array[0..347] of byte; Num17: word); 3: (Buf199: array[0..24] of byte; Num28: word) end;
+  PFields91=^TFields91;
+  TFields92=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..68] of byte; Num29: word); 2: (Buf191:
+  array[0..64]
+of byte; Total10: longint); 3: (Buf193: array[0..53] of byte; Val6: byte) end; PFields92=^TFields92;
+  TFields93=record case byte of 0: (Val18: byte) end; PFields93=^TFields93;
+  TFields94=record case byte of 0: (Addr6: pointer); 1: (Buf205: array[0..72] of byte; Val73: byte); 2: (Buf206:
+  array[0..68]
+of byte; Num30: word); 3: (Buf219: array[0..64] of byte; Addr7: pointer); 4: (Buf228: array[0..68] of byte; Val74: byte)
+  end;
+  PFields94=^TFields94;
+  TFields95=record case byte of 0: (Buf207: array[0..384] of byte; Temp11: TCallBack16); 1: (Buf220: array[0..548] of
+  byte;
+Total20: longint) end; PFields95=^TFields95;
+  TFields96=record case byte of 0: (Addr8: pointer); 1: (Buf244: array[0..72] of byte; Val75: byte); 2: (Buf245:
+  array[0..70]
+of byte; Num31: word); 3: (Buf246: array[0..68] of byte; Num32: word); 4: (Buf247: array[0..25] of byte; Val76: byte); 5:
+  (
+  Buf248: array[0..61] of byte; Val77: byte); 6: (Buf249: array[0..36] of byte; Num33: word); 7: (Buf250: array[0..64] of
+  byte;
+Total21: longint); 8: (Buf251: array[0..52] of byte; Val78: byte); 9: (Buf252: array[0..9] of byte; Total22: longint);
+  10: (
+  Buf253: array[0..51] of byte; Val79: byte); 11: (Buf254: array[0..3] of byte; Num34: word) end; PFields96=^TFields96;
+  TFields97=record case byte of 0: (Buf255: array[0..337] of byte; Total23: longint); 1: (Buf256: array[0..341] of byte;
+Total24: longint); 2: (Buf257: array[0..357] of byte; Total25: longint); 3: (Buf258: array[0..349] of byte; Temp12:
+  TByteArray8) end;
+  PFields97=^TFields97;
+  TFields98=record case byte of 0: (Buf259: array[0..7] of byte; Val80: byte); 1: (Buf260: array[0..5] of byte; Val81:
+  byte);
+2: (Buf261: array[0..4] of byte; Val82: byte) end; PFields98=^TFields98;
+  TFields99=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..13] of byte; Val67: byte); 2: (Buf191:
+  array[0..282]
+of byte; Val83: byte); 3: (Buf193: array[0..54] of byte; Num21: word); 4: (Buf194: array[0..281] of byte; Val84: byte);
+  5: (
+  Buf195: array[0..62] of byte; Val31: byte); 6: (Buf196: array[0..54] of byte; Val41: byte); 7: (Buf209: array[0..267]
+  of byte;
+Val39: byte); 8: (Buf210: array[0..268] of byte; Val42: byte); 9: (Buf211: array[0..74] of byte; Val85: byte); 10: (
+  Buf212: array[0..77] of byte; Num35: word); 11: (Buf213: array[0..16] of byte; Val86: byte); 12: (Buf214: array[0..273]
+  of
+byte; Num36: word) end; PFields99=^TFields99;
+  TFields100=record case byte of 0: (Buf192: array[0..325] of byte; Temp13: TCallBack2); 1: (Buf197: array[0..329] of
+  byte;
+Temp14: TCallBack3); 2: (Buf198: array[0..548] of byte; Total8: longint); 3: (Buf199: array[0..30] of byte; Num14: word);
+  4: (
+  Buf200: array[0..345] of byte; Num16: word); 5: (Buf201: array[0..349] of byte; Val87: byte); 6: (Buf202: array[0..337]
+  of
+byte; Total14: longint); 7: (Buf208: array[0..341] of byte; Total16: longint); 8: (Buf262: array[0..347] of byte; Num17:
+  word);
+ 9: (Buf263: array[0..4] of byte; Total15: longint); 10: (Buf264: array[0..392] of byte; Temp15: TCallBack6); 11: (
+  Buf265: array[0..22] of byte; Num37: word) end; PFields100=^TFields100;
+  TFields101=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..62] of byte; Val31: byte); 2: (Buf191:
+  array[0..63]
+of byte; Val88: byte); 3: (Buf193: array[0..13] of byte; Val67: byte); 4: (Buf194: array[0..14] of byte; Val36: byte); 5:
+  (
+  Buf195: array[0..273] of byte; Num36: word); 6: (Buf196: array[0..74] of byte; Val85: byte); 7: (Buf209: array[0..267]
+  of byte;
+Val39: byte); 8: (Buf210: array[0..268] of byte; Val42: byte); 9: (Buf211: array[0..281] of byte; Val84: byte); 10: (
+  Buf212: array[0..60] of byte; Val23: byte) end; PFields101=^TFields101;
+  TFields102=record case byte of 0: (Total12: longint); 1: (Buf197: array[0..36] of byte; Val89: byte); 2: (Buf198:
+  array[0..30]
+of byte; Num14: word); 3: (Buf199: array[0..337] of byte; Total14: longint); 4: (Buf200: array[0..341] of byte;
+Total16: longint); 5: (Buf201: array[0..347] of byte; Num17: word); 6: (Buf202: array[0..377] of byte; Val72: byte); 7: (
+  Buf208: array[0..357] of byte; Total17: longint); 8: (Buf262: array[0..369] of byte; Val90: byte); 9: (Buf263:
+  array[0..378] of
+byte; Num38: word) end; PFields102=^TFields102;
+  TFields103=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..273] of byte; Num36: word); 2: (
+  Buf191: array[0..16] of byte; Val86: byte); 3: (Buf193: array[0..13] of byte; Val67: byte); 4: (Buf194: array[0..281]
+  of byte;
+Val84: byte); 5: (Buf195: array[0..16] of byte; Temp16: TByteArray8); 6: (Buf196: array[0..5] of byte; Num20: word); 7: (
+  Buf209: array[0..15] of byte; Val45: byte); 8: (Buf210: array[0..271] of byte; Num24: word); 9: (Buf211: array[0..24]
+  of byte;
+Val5: byte); 10: (Buf212: array[0..54] of byte; Val41: byte); 11: (Buf213: array[0..9] of byte; Total9: longint); 12: (
+  Buf214: array[0..62] of byte; Val31: byte); 13: (Buf215: array[0..54] of byte; Idx3: integer); 14: (Buf227:
+  array[0..73] of
+byte; Val2: byte); 15: (Buf236: array[0..282] of byte; Val83: byte); 16: (Buf237: array[0..14] of byte; Val36: byte) end;
+  PFields103=^TFields103;
+  TFields104=record case byte of 0: (Buf192: array[0..377] of byte; Val72: byte); 1: (Buf197: array[0..369] of byte;
+Temp17: TByteArray8); 2: (Buf198: array[0..357] of byte; Total17: longint); 3: (Buf199: array[0..349] of byte; Temp5:
+  TByteArray8); 4: (
+  Buf200: array[0..12] of byte; Temp18: TCallBack8); 5: (Buf201: array[0..369] of byte; Val90: byte); 6: (Buf202:
+  array[0..378] of
+byte; Num38: word); 7: (Total12: longint); 8: (Buf262: array[0..30] of byte; Num14: word); 9: (Buf263: array[0..22] of
+  byte;
+Num37: word); 10: (Buf264: array[0..345] of byte; Num16: word); 11: (Buf265: array[0..32] of byte; Num25: word); 12: (
+  Buf266: array[0..400] of byte; Temp19: TCallBack6); 13: (Buf267: array[0..325] of byte; Temp13: TCallBack2); 14: (
+  Buf268: array[0..388] of byte; Temp20: TCallBack6) end; PFields104=^TFields104;
+  TFields105=record case byte of 0: (Addr: pointer) end; PFields105=^TFields105;
+  TFields106=record case byte of 0: (Buf192: array[0..333] of byte; Temp21: TCallBack6) end; PFields106=^TFields106;
+  TFields107=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..62] of byte; Val31: byte); 2: (Buf191:
+  array[0..63]
+of byte; Val88: byte); 3: (Buf193: array[0..13] of byte; Val67: byte); 4: (Buf194: array[0..14] of byte; Val36: byte); 5:
+  (
+  Buf195: array[0..273] of byte; Num36: word); 6: (Buf196: array[0..74] of byte; Val85: byte); 7: (Buf209: array[0..281]
+  of byte;
+Val84: byte); 8: (Buf210: array[0..60] of byte; Val23: byte) end; PFields107=^TFields107;
+  TFields108=record case byte of 0: (Buf192: array[0..248] of byte; Val91: byte); 1: (Buf197: array[0..253] of byte;
+Num39: word); 2: (Total12: longint); 3: (Buf199: array[0..30] of byte; Num14: word); 4: (Buf200: array[0..337] of byte;
+Total14: longint); 5: (Buf201: array[0..341] of byte; Total16: longint); 6: (Buf202: array[0..347] of byte; Num17: word);
+  7: (
+  Buf208: array[0..377] of byte; Val72: byte); 8: (Buf262: array[0..357] of byte; Total17: longint); 9: (Buf263:
+  array[0..369] of
+byte; Val90: byte); 10: (Buf264: array[0..378] of byte; Num38: word) end; PFields108=^TFields108;
+  TFields109=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..273] of byte; Num36: word); 2: (
+  Buf191: array[0..16] of byte; Val86: byte); 3: (Buf193: array[0..13] of byte; Val67: byte); 4: (Buf194: array[0..281]
+  of byte;
+Val84: byte); 5: (Buf195: array[0..16] of byte; Temp16: TByteArray8); 6: (Buf196: array[0..15] of byte; Val45: byte); 7: (
+  Buf209: array[0..5] of byte; Num20: word); 8: (Buf210: array[0..271] of byte; Num24: word); 9: (Buf211: array[0..24] of
+  byte;
+Val5: byte); 10: (Buf212: array[0..60] of byte; Val23: byte); 11: (Buf213: array[0..68] of byte; Num29: word); 12: (
+  Buf214: array[0..72] of byte; Val92: byte); 13: (Buf215: array[0..64] of byte; Addr5: pointer); 14: (Buf227:
+  array[0..68] of
+byte; Val93: byte); 15: (Buf236: array[0..70] of byte; Num40: word); 16: (Buf237: array[0..63] of byte; Val88: byte); 17:
+  (
+  Buf238: array[0..54] of byte; Num21: word); 18: (Buf239: array[0..56] of byte; Num13: word); 19: (Buf240: array[0..267]
+  of
+byte; Val39: byte); 20: (Buf241: array[0..9] of byte; Addr4: pointer); 21: (Buf242: array[0..263] of byte; Total11:
+  longint);
+ 22: (Buf243: array[0..3] of byte; Num15: word); 23: (Buf269: array[0..68] of byte; Buf225: array[0..1] of record v: word;
+  f: array[1..5] of byte end); 24: (Buf270: array[0..67] of byte; Buf216: array[0..1] of record v: byte; f: array[1..6] of
+byte end); 25: (Buf271: array[0..70] of byte; Buf217: array[0..1] of record v: word; f: array[1..5] of byte end); 26: (
+  Buf272: array[0..73] of byte; Buf273: array[0..1] of record v: byte; f: array[1..6] of byte end); 27: (
+  Buf274: array[0..269] of byte; Num41: word); 28: (Buf275: array[0..68] of byte; Buf226: array[0..1] of record v:
+  integer;
+ f: array[1..5] of byte end); 29: (Buf276: array[0..9] of byte; Total9: longint); 30: (Buf277: array[0..14] of byte;
+Val36: byte) end; PFields109=^TFields109;
+  TFields110=record case byte of 0: (Buf192: array[0..377] of byte; Val72: byte); 1: (Buf197: array[0..369] of byte;
+Temp17: TByteArray8); 2: (Buf198: array[0..357] of byte; Total17: longint); 3: (Buf199: array[0..349] of byte; Temp5:
+  TByteArray8); 4: (
+  Buf200: array[0..12] of byte; Temp18: TCallBack8); 5: (Buf201: array[0..369] of byte; Val90: byte); 6: (Buf202:
+  array[0..378] of
+byte; Num38: word); 7: (Total12: longint); 8: (Buf262: array[0..30] of byte; Num14: word); 9: (Buf263: array[0..22] of
+  byte;
+Num37: word); 10: (Buf264: array[0..345] of byte; Num16: word); 11: (Buf265: array[0..121] of byte; Temp22: TCallBack11);
+12: (Buf266: array[0..41] of byte; Val51: byte); 13: (Buf267: array[0..41] of byte; Temp8: TStr79); 14: (Buf268:
+  array[0..41]
+of byte; Temp7: string); 15: (Buf278: array[0..380] of byte; Temp23: TCallBack6); 16: (Buf279: array[0..548] of byte;
+Total8: longint); 17: (Buf280: array[0..384] of byte; Temp24: TCallBack16); 18: (Buf281: array[0..325] of byte;
+Temp13: TCallBack2); 19: (Buf282: array[0..349] of byte; Val87: byte); 20: (Buf283: array[0..28] of byte; Num6: word);
+21: (Buf284: array[0..34] of byte; Num42: word); 22: (Buf285: array[0..24] of byte; Num28: word); 23: (Buf286:
+  array[0..388]
+of byte; Temp20: TCallBack6) end; PFields110=^TFields110;
+  TFields111=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..13] of byte; Val67: byte) end;
+  PFields111=^TFields111;
+  TFields112=record case byte of 0: (Buf192: array[0..333] of byte; Temp21: TCallBack6) end; PFields112=^TFields112;
+  TDataFields=record case byte of 0: (z: array[1..13] of byte); 1: (p: array[1..11] of byte; v: word) end;
+  TDataFields2=record case byte of 0: (z: array[1..13] of byte); 1: (p: array[1..7] of byte; v: byte) end;
+var
+  KermitLocalView: TByteArray13 absolute KermitLocal;
+  KermitRemoteView: TByteArray13 absolute KermitRemote;
+  KermitStatesBuffer: array[0..1] of byte absolute KermitStates;
+  KermitStartBuffer: array[0..1] of byte absolute KermitStart;
+  KermitSendBuffer: array[0..1] of byte absolute KermitSend;
+  KermitRecvBuffer: array[0..1] of byte absolute KermitRecv;
+  KermFlag4Buffer: array[0..1] of byte absolute KermFlag4;
+  KermitEndBuffer: array[0..1] of byte absolute KermitEnd;
+  InfoAddrView: TCallBack absolute InfoAddr;
+  UIAddr2View: TCallBack2 absolute UIAddr2;
+  UIAddr3View: TCallBack3 absolute UIAddr3;
+  FaxCAddr3View: TCallBack9 absolute FaxCAddr3;
+{ Clear flag. }
+procedure ClearFlag(var Flags; FlagMask: word); inline($58/$5F/$07/$F7/$D0/$26/$21/$05);
+{ Ctl . }
+function Ctl(C: byte): byte; inline($58/$35/$40/$00);
+{ Dec . }
+function Dec64(W: word): word; inline($58/$48/$79/$03/$B8/$3F/$00);
+{ Flag is set. }
+function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
+{ Hi bit. }
+function HiBit(C: byte): byte; inline($58/$0D/$80/$00);
+{ Inc . }
+function Inc64(W: word): word; inline($58/$40/$25/$3F/$00);
+{ Is ctl. }
+function IsCtl(C: byte): byte; inline($58/$25/$7F/$00/$3D/$20/$00/$7D/$06/$B8/$01/$00/$E9/$0E/$00/$3D/$7F/$00/$75/$06/
+$B8/$01/$00/$E9/$03/$00/$B8/$00/$00);
+{ Is hi bit. }
+function IsHiBit(C: byte): byte; inline($58/$A9/$80/$00/$75/$06/$B8/$00/$00/$E9/$03/$00/$B8/$01/$00);
+{ Set flag. }
+procedure SetFlag(var Flags; FlagMask: word); inline($58/$5F/$07/$26/$09/$05);
+{ To char. }
+function ToChar(C: byte): byte; inline($58/$05/$20/$00);
+{ Un char. }
+function UnChar(C: byte): byte; inline($58/$2D/$20/$00);
+{ Allocate ap kermit. }
+function AllocateApKermit2(Arg: pointer): byte;
 begin
-  AllocateApKermit(Arg, Arg2, Arg3, KermFlag2View, XferLong6Index);
-end;
-{ Install the service routine. }
-procedure AllocateApKermit(var Arg8; Arg9: integer; Arg4: integer; Arg2: TByteArray16; Arg3: integer);
-var Total2: longint;
-  Val22: byte absolute Total2;
-  ParamView: TDataView absolute Arg4;
-  Temp3: TDataView absolute Arg2;
-begin
-  DigiNum3Index := 0;
-  longint(Arg8) := 0;
-  ApAbsPclSetStatus(Val22, ParamView.Total, Arg3);
-  if (DigiNum3Index=0) then
-  begin
-    if (not TryGetMem(Arg8, 98)) then
-    begin
-      DigiLong3View(ParamView.Total, 8);
-      FreeApAbsPcl(Val22);
-    end
-    else
-    begin
-      YL(pointer(Arg8))^ := Total2;
-      with PVariant18(pointer(Arg8))^ do
-      begin
-        with PVariant29(ItemPtr17)^ do
-        begin
-          if ((not TryGetMem(ItemValue47, 1024)) or (not TryGetMem(ItemValue54, 2048))) then
-          begin
-            DigiLong3View(ParamView.Total, 8);
-            FreeApAbsPcl(Val22);
-          end
-          else
-          begin
-            if (not TryGetMem(ItemValue58, 3286)) then
-            begin
-              ReleaseMem(ItemValue47, 1024);
-              ReleaseMem(ItemValue54, 2048);
-              DigiLong3View(ParamView.Total, 8);
-              FreeApAbsPcl(Val22);
-            end
-            else
-            begin
-              ItemValue69 := 7;
-              ItemCount20 := 0;
-              ItemIndex43 := Temp3.Val;
-              ItemValue72 := 0;
-              ItemIndex36 := (KermitLocalValue * 18);
-              ItemValue50 := 0;
-              ItemValue51 := 0;
-              ItemField13 := Arg2;
-              ItemValue48 := 32;
-              ItemValue52 := KermFlagValue;
-              ItemValue70 := 1;
-              ItemValue53 := 0;
-              ItemValue55 := 0;
-              ItemIndex38 := 0;
-              ItemIndex37 := 0;
-              ItemValue56 := 0;
-              ItemValue57 := 0;
-              ItemIndex44 := KermNum2Index;
-              ItemIndex45 := KermNum3Index;
-              ItemPtr24 := @ApKermitRemoveFile;
-              ItemPtr23 := @RunApKermit3;
-              ItemValue71 := KermitStatesBuffer[(ItemValue49 - 48)];
-            end;
-          end;
-        end;
-      end;
+  with PFields(Arg)^ do begin
+    with PFields2(Addr)^ do begin
+      AllocateApKermit2 := TryGetMem(Val, Val2 * Num6);
     end;
   end;
 end;
 { Free ap kermit. }
-procedure FreeApKermit(var Arg3);
+procedure FreeApKermit2(Arg: pointer);
 begin
-  with PVariant39(pointer(Arg3))^ do
-  begin
-    with PVariant50(ItemPtr30)^ do
-      ReleaseMem(ItemValue78, 3286);
-    ReleaseMem(ItemValue76, 1024);
-    ReleaseMem(ItemValue77, 2048);
-    FreeApAbsPcl(ItemValue75);
+  with PFields3(Arg)^ do begin
+    with PFields4(Addr)^ do begin
+      ReleaseMem(Val, Val2 * Num6);
+    end;
   end;
-  ReleaseMem(Arg3, 98);
 end;
 { Set the Kermit packet. }
-procedure SetApKermit(Arg2: pointer; Arg3: integer);
-var Num7: word absolute Arg3;
+procedure SetApKermit16(Arg: pointer);
 begin
-  with PVariant60(Arg2)^ do
-  begin
-    with PVariant70(ItemPtr48)^ do
-    begin
-      if (Num7>1024) then
-      begin
-        DigiLong3View(ItemCount43, 18904);
-        exit;
+  with PFields5(Arg)^ do begin
+    with PFields6(Addr)^ do begin
+      Val8 := 7;
+      Total8 := 0;
+      Num6 := ord(KermitLocal[1]);
+      Val9 := 0;
+      Val3 := 0;
+      Val4 := 0;
+      Temp := KermitLocalView;
+      Val5 := 32;
+      Val6 := KermFlag;
+      Val10 := 1;
+      Val7 := 0;
+      Num7 := KermNum2;
+      Num8 := KermNum3;
+    end;
+  end;
+end;
+{ Init kermit. }
+procedure InitKermit(var Arg; Arg2: longint);
+begin
+  ApKermitSetStatus(Arg, Arg2, KermitLocalView, XferNum3);
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus(var Arg; Arg2: longint; Arg3: TByteArray13; Arg4: word);
+var
+  Val94: byte;
+  Val95: array[1..2] of byte;
+  Val96: byte;
+  Val97: byte absolute Val96;
+  Total26: longint absolute Val96;
+begin
+  SetPortStatus(0);
+  longint(Arg) := 0;
+  ApAbsPclSetStatus(Val97, Arg2, Arg4);
+  if PortStatus=0 then begin
+    if TryGetMem(Arg, 291)=0 then begin
+      FaxCAddr3View(Arg2, 8);
+      FreeApAbsPcl4(Val97);
+    end else begin
+      with PFields7(pointer(Arg))^ do begin
+        Total9 := 0;
+        Total10 := 0;
+        Total11 := 0;
       end;
-      if (Num7>0) then
-      begin
-        SetFlag(ItemWord23, 8192);
-        with ItemField19 do
-        begin
-          ItemValue31 := (ItemValue31 or 2);
-          ItemIndex26 := Arg3;
-        end;
-        DispatchApKermit(Arg2, 2);
-        exit;
-      end;
-      ClearFlag(ItemWord23, 8192);
-    end;
-    with ItemField19 do
-      ItemValue31 := (ItemValue31 and 253);
-  end;
-end;
-{ Dispatch the Kermit packet. }
-procedure DispatchApKermit(Arg2: pointer; Arg3: byte);
-begin
-  with PVariant79(Arg2)^ do
-  begin
-    with ItemField25 do
-    begin
-      case Arg3 of
-        1:
-          ItemValue133 := 49;
-        2:
-          ItemValue133 := 50;
-        5:
-          ItemValue133 := 51;
-      else
-        DigiLong3View(YL(ItemPtr65)^, 18904);
-        ItemValue133 := 49;
-      end;
-      PDataView(ItemPtr65)^.Val14 := KermitStatesBuffer[(ItemValue133 - 48)];
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit2(Arg3: pointer);
-var padL: array[1..4] of byte;
-begin
-  with PVariant2(YP(Arg3)^)^ do
-  begin
-    if (ItemValue=0) then
-    begin
-      ItemCount2 := 0;
-      ItemIndex2 := 0;
-    end;
-    ItemCount := 0;
-    ItemCount3 := 0;
-    ItemCount4 := 0;
-    ItemIndex3 := 0;
-    ItemIndex4 := 0;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit3(Arg3: pointer);
-begin
-  with PVariant9(Arg3)^ do
-  begin
-    with PVariant10(ItemPtr10)^ do
-    begin
-      PDataView(ItemPtr11)^.Val19 := 1;
-      ItemValue36 := 0;
-      DigiNum3Index := 0;
-      SetApKermit2(Arg3);
-      DigiNum3Index := 9909;
-      ShowFirstStatus(Arg3);
-      ItemValue33 := 0;
-      ItemValue32 := 0;
-      ApKermitStartTimerPacket(Arg3);
-      ShowLastStatus(Arg3);
-      PDataView(ItemPtr11)^.Val19 := 0;
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit4(Arg3: pointer);
-begin
-  with PVariant11(Arg3)^ do
-  begin
-    with PVariant12(ItemPtr12)^ do
-    begin
-      ItemValue39 := 1;
-      ItemIndex30 := 1;
-      PDataView(ItemPtr13)^.Val19 := 1;
-      DigiNum3Index := 0;
-      SetApKermit2(Arg3);
-      DigiNum3Index := 9909;
-      ShowFirstStatus(Arg3);
-      ItemValue38 := 0;
-      ItemValue37 := 4;
-      ApKermitStartTimerPacket(Arg3);
-      ShowLastStatus(Arg3);
-      PDataView(ItemPtr13)^.Val19 := 0;
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit5(Arg2: pointer; Arg3: byte);
-begin
-  with PVariant13(Arg2)^ do
-  begin
-    with PVariant14(ItemPtr14)^ do
-    begin
-      if ((ItemValue41=0) or ((ItemValue40=49) or (ItemValue40=50))) then
-        ItemCount14 := word(UpdateChecksum(Arg3, ItemIndex32));
-    end;
-    if ((ItemValue41=0) or (ItemValue40=51)) then
-      ItemIndex31 := UpdateCrcKermit(Arg3, ItemIndex31);
-  end;
-end;
-{ Dispatch the Kermit packet. }
-procedure DispatchApKermit2(Arg3: pointer);
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Val23: byte;
-  Val24: byte;
-begin
-  with PVariant15(Arg3)^ do
-  begin
-    with PVariant16(ItemPtr15)^ do
-    begin
-      if (ItemValue43<>0) then
-        Val24 := ItemValue42
-      else
-        Val24 := 49;
-      case Val24 of
-        49:
-        begin
-          Idx3 := ItemValue44;
-          Val23 := ToChar((((Num8 shr 6) + word(Idx3)) and 63));
-          UILongView(ItemCount15, Val23);
-        end;
-        50:
-        begin
-          Idx3 := ItemIndex34;
-          Val23 := ToChar(((Num8 shr 6) and 63));
-          UILongView(ItemCount15, Val23);
-          Val23 := ToChar((Idx3 and 63));
-          UILongView(ItemCount15, Val23);
-        end;
-        51:
-        begin
-          Idx3 := ItemIndex33;
-          Val23 := ToChar(((Num8 shr 12) and 15));
-          UILongView(ItemCount15, Val23);
-          Val23 := ToChar(((Num8 shr 6) and 63));
-          UILongView(ItemCount15, Val23);
-          Val23 := ToChar((Idx3 and 63));
-          UILongView(ItemCount15, Val23);
-        end;
-      end;
-    end;
-  end;
-end;
-{ Return the Kermit packet. }
-function GetApKermit2(Arg3: pointer): boolean;
-var Idx4: integer;
-  Num9: word absolute Idx4;
-  Num10: word;
-  Idx5: integer absolute Num10;
-  Val25: byte;
-  Val26: byte;
-begin
-  with PVariant17(Arg3)^ do
-  begin
-    with PVariant19(ItemPtr16)^ do
-    begin
-      GetApKermit2 := false;
-      SetApKermit8(Arg3, Val25);
-      if (DigiNum3Index=0) then
-      begin
-        if (ItemValue46<>0) then
-          Val26 := ItemValue45
-        else
-          Val26 := 49;
-        case Val26 of
-          49:
-          begin
-            Idx4 := ItemValue59;
-            Num9 := (((Num9 shr 6) + word(Idx4)) and 63);
-            if (Val25<>Idx4) then exit;
+      PLongAt0(longint(Arg))^ := Total26;
+      with PFields8(pointer(Arg))^ do begin
+        with PFields9(Addr2)^ do begin
+          SetApKermit16(pointer(Arg));
+          Addr3 := @ApKermitRemoveFile2;
+          Temp2 := Arg3;
+          if (TDataFields(Arg3).v)=0 then begin
+            Num9 := TOctetView(Arg3).v;
+          end else begin
+            Num9 := TDataFields(Arg3).v;
           end;
-          50:
-          begin
-            Idx4 := ItemIndex39;
-            Num10 := ((Num9 shr 6) and 63);
-            if (Val25<>Idx5) then exit;
-            SetApKermit8(Arg3, Val25);
-            if (DigiNum3Index<>0) then exit;
-            Idx5 := (Idx4 and 63);
-            if (Val25<>Idx5) then exit;
+          if (TOctetView2(Arg3).v)=0 then begin
+            Val11 := 1;
+          end else begin
+            Val11 := TOctetView2(Arg3).v;
           end;
-          51:
-          begin
-            Idx4 := ItemIndex35;
-            Num10 := ((Num9 shr 12) and 15);
-            if (Val25<>Idx5) then exit;
-            SetApKermit8(Arg3, Val25);
-            if (DigiNum3Index<>0) then exit;
-            Num10 := ((Num9 shr 6) and 63);
-            if (Val25<>Idx5) then exit;
-            SetApKermit8(Arg3, Val25);
-            if (DigiNum3Index<>0) then exit;
-            Idx5 := (Idx4 and 63);
-            if (Val25<>Idx5) then exit;
-          end;
+          Val14 := KermitStatesBuffer[(TDataFields2(Arg3).v) - 48];
         end;
-        GetApKermit2 := true;
-      end;
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit6(Arg3: pointer);
-begin
-  if (KermFlag3Value<>0) then exit;
-  with PVariant20(Arg3)^ do
-  begin
-    with PVariant21(ItemPtr18)^ do
-    begin
-      KermFlag3Value := 1;
-      if (KermNumValue<>0) then
-        ApKermitCopyData5(Arg3, 'Canceled')
-      else
-      begin
-        if (ItemValue60<>0) then
-          ItemValue61 := 1
-        else
-        begin
-          ItemIndex40 := 1;
-          POctet(ItemPtr19)^ := 68;
-          ProcessApKermit(Arg3, 90);
-        end;
-      end;
-    end;
-  end;
-  KermFlag3Value := 0;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit7(Arg3: pointer);
-var Idx3: integer;
-  padL: array[1..4] of byte;
-begin
-  with PVariant22(YP(Arg3)^)^ do
-  begin
-    Idx3 := DigiNum3Index;
-    SetApKermit6(Arg3);
-    DigiLong3View(ItemCount16, 9902);
-  end;
-  SetApAbsPcl4(Arg3, 0, 0);
-  if (Idx3<>2926) then
-    DigiNum3Index := Idx3;
-end;
-{ Call the Kermit packet. }
-procedure RunApKermit(Arg3: pointer);
-begin
-  with PVariant23(Arg3)^ do
-  begin
-    with PVariant24(ItemPtr20)^ do
-      UILongView(ItemCount17, ItemValue63);
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit8(Arg: pointer; var Arg3);
-begin
-  with PVariant25(Arg)^ do
-  begin
-    with PVariant26(ItemPtr21)^ do
-      ApComStartTimer(ItemCount18, Arg3, ItemIndex41);
-  end;
-  if (DigiNum3Index=0) then
-    byte(Arg3) := UnChar(byte(Arg3));
-end;
-{ Put to char. }
-procedure PutToChar(Arg2: pointer; Arg3: byte);
-var padL: array[1..8] of byte;
-begin
-  UILongView(YL(YP(Arg2)^)^, ToChar(Arg3));
-end;
-{ Poll the Kermit packet. }
-procedure PollApKermit(Arg10: pointer; var Arg9; var Arg; var Arg3);
-var Val27: byte;
-  Val28: byte;
-  Val23: byte;
-  Val24: byte;
-begin
-  Val27 := 0;
-  Val28 := 0;
-  Val23 := 0;
-  Val24 := 0;
-  integer(Arg3) := 1;
-  with PVariant27(Arg10)^ do
-  begin
-    with PVariant28(ItemPtr22)^ do
-    begin
-      with ItemField14 do
-      begin
-        repeat
-          ApComStartTimer(ItemCount19, Arg9, ItemIndex42);
-          if (DigiNum3Index<>0) then exit;
-          SetApKermit5(Arg10, byte(Arg9));
-          inc(integer(Arg));
-          if ((byte(Arg9)=ItemValue65) and ((ItemValue67<>0) and (Val23=0))) then
-          begin
-            if (Val28<>0) then exit;
-            Val23 := 1;
-          end
-          else
-          begin
-            if (byte(Arg9)=ItemValue64) then
-            begin
-              if (Val28<>0) then
-              begin
-                if (Val23<>0) then
-                  byte(Arg9) := (byte(Arg9) or 128);
-                exit;
-              end
-              else
-                Val28 := 1;
-            end
-            else
-            begin
-              if ((byte(Arg9)=ItemValue66) and ((ItemValue68<>0) and (Val24=0))) then
-              begin
-                if (Val28<>0) then
-                begin
-                  if (Val23<>0) then
-                    byte(Arg9) := (byte(Arg9) or 128);
-                  exit;
-                end
-                else
-                begin
-                  ApComStartTimer(ItemCount19, Arg9, ItemIndex42);
-                  if (DigiNum3Index<>0) then exit;
-                  SetApKermit5(Arg10, byte(Arg9));
-                  Val24 := 1;
-                  inc(integer(Arg));
-                  integer(Arg3) := UnChar(byte(Arg9));
-                end;
-              end
-              else
-              begin
-                Val27 := 1;
-                if ((Val23<>0) and (ItemValue67<>0)) then
-                  byte(Arg9) := (byte(Arg9) or 128);
-                if (Val28<>0) then
-                begin
-                  if (((ItemValue64 or 128)=byte(Arg9)) or (((ItemValue68<>0) and ((ItemValue66 or 128)=byte(Arg9))) or ((
-  (
-  ItemValue67<>0) and ((ItemValue65 or 128)=byte(Arg9))) or (byte(Arg9)=ItemValue66)))) then continue;
-                  byte(Arg9) := Ctl(byte(Arg9));
-                end;
-              end;
-            end;
-          end;
-        until (Val27<>0);
-      end;
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit9(Arg: pointer; Arg2: byte; Arg3: integer);
-var Val27: byte;
-  Val29: byte absolute Arg3;
-  Num7: word absolute Arg3;
-begin
-  with PVariant30(Arg)^ do
-  begin
-    with PVariant31(ItemPtr25)^ do
-    begin
-      ItemCount22 := 0;
-      ItemIndex47 := 0;
-      UILongView(ItemCount21, 1);
-      if (Num7<=96) then
-      begin
-        PutToChar(Arg, Val29);
-        PutToChar(Arg, ItemValue73);
-        UILongView(ItemCount21, Arg2);
-        SetApKermit5(Arg, ToChar(Val29));
-        SetApKermit5(Arg, ToChar(ItemValue73));
-        SetApKermit5(Arg, Arg2);
-      end
-      else
-      begin
-        dec(Arg3, 2);
-        PutToChar(Arg, 0);
-        PutToChar(Arg, ItemValue73);
-        UILongView(ItemCount21, Arg2);
-        Val27 := 32;
-        inc(Val27, ToChar(ItemValue73));
-        inc(Val27, Arg2);
-        PutToChar(Arg, (Num7 div 95));
-        inc(Val27, ToChar((Num7 div 95)));
-        PutToChar(Arg, (Num7 mod 95));
-        inc(Val27, ToChar((Num7 mod 95)));
-        Val27 := ((Val27 + (Val27 shr 6)) and 63);
-        PutToChar(Arg, Val27);
-        SetApKermit5(Arg, ToChar(0));
-        SetApKermit5(Arg, ToChar(ItemValue73));
-        SetApKermit5(Arg, Arg2);
-        SetApKermit5(Arg, ToChar((Num7 div 95)));
-        SetApKermit5(Arg, ToChar((Num7 mod 95)));
-        SetApKermit5(Arg, ToChar(Val27));
-      end;
-      ItemIndex46 := ItemIndex48;
-    end;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit10(Arg4: pointer; Arg: byte; Arg2: byte; Arg3: integer);
-var Val29: byte absolute Arg3;
-  padL: array[1..2] of byte;
-begin
-  with PVariant32(Arg4)^ do
-  begin
-    with PVariant33(ItemPtr26)^ do
-    begin
-      ItemCount24 := 0;
-      ItemIndex49 := 0;
-      UILongView(ItemCount23, 1);
-      PutToChar(Arg4, Val29);
-      PutToChar(Arg4, Arg2);
-      UILongView(ItemCount23, Arg);
-    end;
-  end;
-  SetApKermit5(Arg4, ToChar(Val29));
-  SetApKermit5(Arg4, ToChar(Arg2));
-  SetApKermit5(Arg4, Arg);
-end;
-{ Scan the Kermit packet. }
-procedure ScanApKermit(Arg3: pointer);
-var Val27: byte;
-  Idx4: integer;
-  Num9: word absolute Idx4;
-begin
-  with PVariant34(Arg3)^ do
-  begin
-    with PVariant35(ItemPtr27)^ do
-    begin
-      Idx4 := 0;
-      while (Num9<=1024) do
-      begin
-        ApComStartTimer(ItemCount25, Val27, ItemIndex50);
-        if (DigiNum3Index<>0) then exit;
-        if (Val27=1) then exit;
-        inc(Idx4);
-      end;
-      DigiLong3View(ItemCount25, 9929);
-    end;
-  end;
-end;
-{ Return the Kermit packet. }
-function GetApKermit3(Arg3: pointer): boolean;
-var padL: array[1..2] of byte;
-begin
-  with PVariant36(Arg3)^ do
-    GetApKermit3 := ((ItemIndex52>0) and (GetApKermit(Arg3, ItemIndex51)=word(ItemIndex52)));
-end;
-{ Call the Kermit packet. }
-function RunApKermit2(Arg3: pointer): boolean;
-var Idx4: integer;
-  { Return the Kermit packet. }
-  function GetApKermit4(Idx6: integer): integer;
-  begin
-    dec(Idx6);
-    if (Idx6<1) then
-      Idx6 := PDataView(Arg3)^.Idx2;
-    GetApKermit4 := Idx6;
-  end;
-begin
-  with PVariant37(Arg3)^ do
-  begin
-    with PVariant38(ItemPtr28)^ do
-    begin
-      if (ItemIndex53=ItemIndex54) then
-      begin
-        RunApKermit2 := false;
-        exit;
-      end;
-    end;
-    RunApKermit2 := true;
-    Idx4 := ItemIndex53;
-    repeat
-      if (PDataView(ItemPtr29)^.Buf7[Idx4].f=0) then exit;
-      Idx4 := GetApKermit4(Idx4);
-    until (GetApKermit4(ItemIndex54)=Idx4);
-    RunApKermit2 := false;
-  end;
-end;
-{ Return the Kermit packet. }
-function GetApKermit5(Arg2: pointer; Arg3: integer): integer;
-var Idx7: integer;
-  Num11: word absolute Idx7;
-begin
-  with PVariant40(Arg2)^ do
-  begin
-    GetApKermit5 := (-1);
-    Idx7 := ItemIndex56;
-    repeat
-      if (PDataView(ItemPtr31)^.Buf5[Idx7].f=Arg3) then
-      begin
-        GetApKermit5 := Idx7;
-        exit;
-      end;
-      Num11 := GetApKermit(Arg2, Idx7);
-    until (GetApKermit(Arg2, ItemIndex55)=word(Idx7));
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit11(Arg2: pointer; Arg3: integer);
-var Idx3: integer;
-begin
-  with PVariant41(Arg2)^ do
-  begin
-    Idx3 := GetApKermit5(Arg2, Arg3);
-    if (Idx3<0) then exit;
-    PDataView(ItemPtr32)^.Buf7[Idx3].f := 1;
-    if (Idx3=ItemIndex57) then
-      ItemWord15 := GetApKermit(Arg2, ItemIndex57);
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit12(Arg2: pointer; Arg3: integer);
-var padL: array[1..2] of byte;
-begin
-  with PVariant42(Arg2)^ do
-  begin
-    ItemWord16 := GetApKermit(Arg2, ItemIndex58);
-    if (ItemIndex58=ItemIndex59) then
-      ItemWord17 := GetApKermit(Arg2, ItemIndex59);
-    PDataView(ItemPtr33)^.Buf5[ItemIndex58].f := Arg3;
-    if (ItemIndex59=0) then
-      ItemIndex59 := 1;
-  end;
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit13(Arg3: pointer);
-begin
-  with PDataView(Arg3)^ do
-    Val15 := Val16;
-end;
-{ Dispatch the Kermit packet. }
-procedure DispatchApKermit3(Arg3: pointer);
-var Val27: byte;
-  Val28: byte;
-  Val23: byte;
-  Temp4: boolean;
-  Val24: byte absolute Temp4;
-  Val30: byte;
-begin
-  with PVariant43(Arg3)^ do
-  begin
-    with PVariant44(ItemPtr34)^ do
-    begin
-      if (PDataView(ItemPtr35)^.Temp<>0) then
-        SetApKermit7(Arg3)
-      else
-      begin
-        ScanApKermit(Arg3);
-        if (DigiNum3Index=0) then
-        begin
-          ItemCount27 := 0;
-          ItemIndex62 := 0;
-          Val30 := 32;
-          SetApKermit8(Arg3, Val27);
-          if (DigiNum3Index=0) then
-          begin
-            Temp4 := (Val27=0);
-            ItemIndex60 := Val27;
-            SetApKermit5(Arg3, ToChar(Val27));
-            SetApKermit8(Arg3, Val27);
-            if (DigiNum3Index=0) then
-            begin
-              ItemIndex61 := Val27;
-              SetApKermit5(Arg3, ToChar(Val27));
-              inc(Val30, ToChar(Val27));
-              ApComStartTimer(ItemCount26, Val27, ItemIndex63);
-              if (DigiNum3Index=0) then
-              begin
-                ItemValue79 := Val27;
-                SetApKermit5(Arg3, Val27);
-                inc(Val30, Val27);
-                if (Val24<>0) then
-                begin
-                  SetApKermit8(Arg3, Val28);
-                  SetApKermit5(Arg3, ToChar(Val28));
-                  SetApKermit8(Arg3, Val23);
-                  SetApKermit5(Arg3, ToChar(Val23));
-                  ItemIndex60 := ((Val28 * 95) + Val23);
-                  inc(Val30, ToChar(Val28));
-                  inc(Val30, ToChar(Val23));
-                  Val30 := ((Val30 + (Val30 shr 6)) and 63);
-                  SetApKermit8(Arg3, Val28);
-                  if (Val28<>Val30) then
-                  begin
-                    DigiLong3View(ItemCount26, 19915);
-                    exit;
-                  end;
-                  SetApKermit5(Arg3, ToChar(Val28));
-                  inc(ItemIndex60, 2);
-                end;
-                if (ItemValue82<>0) then
-                  dec(ItemIndex60, KermFlag4Buffer[(ItemValue80 - 48)])
-                else
-                  dec(ItemIndex60, KermitWaitValue);
-                if (ItemIndex60<0) then
-                  ItemIndex60 := 0;
-                case ItemValue79 of
-                  83, 89:
-                    ItemValue81 := 0;
-                else
-                  ItemValue81 := 1;
-                end;
-              end;
-            end;
-          end;
-        end;
-      end;
-    end;
-  end;
-end;
-{ Return the Kermit packet. }
-function GetApKermit6(Arg3: pointer): boolean;
-var Val28: byte;
-  Idx7: integer;
-  Num11: word absolute Idx7;
-  padL: array[1..4] of byte;
-begin
-  with PVariant45(YP(Arg3)^)^ do
-  begin
-    GetApKermit6 := false;
-    Idx7 := 0;
-    repeat
-      if (PDataView(ItemPtr36)^.Temp<>0) then
-      begin
-        SetApKermit7(Arg3);
-        exit;
-      end;
-      if (UILong2View(ItemCount28)=0) then exit;
-      RegFLongView(ItemCount28, Val28);
-      if (DigiNum3Index<>0) then exit;
-      if (Val28=1) then
-      begin
-        GetApKermit6 := true;
-        exit;
-      end;
-      inc(Idx7);
-    until (Num11>1024);
-    if (Num11>=1024) then
-      DigiLong3View(ItemCount28, 9929);
-  end;
-end;
-{ Dispatch the Kermit packet. }
-procedure DispatchApKermit4(Arg3: pointer);
-var Val27: byte;
-  padX: byte;
-  padL: array[1..2] of byte;
-begin
-  with PVariant46(Arg3)^ do
-  begin
-    with PVariant47(ItemPtr37)^ do
-    begin
-      if (PDataView(ItemPtr38)^.Temp<>0) then
-        SetApKermit7(Arg3)
-      else
-      begin
-        ItemCount30 := 0;
-        ItemIndex66 := 0;
-        SetApKermit8(Arg3, Val27);
-        if (DigiNum3Index=0) then
-        begin
-          if (ItemValue86<>0) then
-            ItemIndex64 := (Val27 - KermFlag5Buffer[(ItemValue84 - 48)])
-          else
-            ItemIndex64 := (Val27 - KermitReplyValue);
-          SetApKermit5(Arg3, ToChar(Val27));
-          SetApKermit8(Arg3, Val27);
-          if (DigiNum3Index<>0) then exit;
-          ItemIndex65 := Val27;
-          SetApKermit5(Arg3, ToChar(Val27));
-          ApComStartTimer(ItemCount29, Val27, ItemIndex67);
-          if (DigiNum3Index<>0) then exit;
-          ItemValue83 := Val27;
-          SetApKermit5(Arg3, Val27);
-          case ItemValue83 of
-            83, 89:
-              ItemValue85 := 0;
-          else
-            ItemValue85 := 1;
-          end;
-        end;
-      end;
-    end;
-  end;
-end;
-{ Check the file operation. }
-procedure ApKermitRemoveFile(Arg3: pointer);
-begin
-  with PVariant48(Arg3)^ do
-  begin
-    with PVariant49(ItemPtr39)^ do
-    begin
-      if (ItemValue89<>0) then
-      begin
-        if (ItemValue87<>0) then
-        begin
-          ItemCount31 := filesize(ItemField15);
-          getftime(ItemField15, ItemCount32);
-          close(ItemField15);
-          if (ioresult<>0) then;
-          ReleaseMem(ItemValue88, 8192);
-          ItemValue89 := 0;
-        end
-        else
-          ApAbsPclWriteBlock(Arg3);
-        if ((ItemWord18>=1) and (POctet(ItemPtr40)^=68)) then
-        begin
-          erase(ItemField15);
-          if (ioresult=0) then;
-        end;
-      end;
-    end;
-  end;
-end;
-{ Initialise the work area. }
-procedure ApKermitClearBuffer(Arg10: pointer; var Arg9; var Arg; var Arg3);
-var Idx3: integer;
-  Val28: byte absolute Idx3;
-  Num8: word absolute Idx3;
-  Idx7: integer;
-  Val24: byte absolute Idx7;
-  Num11: word absolute Idx7;
-  Idx8: integer;
-  Num12: word absolute Idx8;
-  Val26: byte;
-begin
-  with PVariant51(Arg10)^ do
-  begin
-    with PVariant52(ItemPtr41)^ do
-    begin
-      byte(Arg9) := 0;
-      Idx3 := 1;
-      Idx8 := 1;
-      while (Num8<=word(Arg)) do
-      begin
-        if ((ItemValue92<>0) and (ItemValue91<>68)) then
-          PollApKermit(Arg10, Val26, Val28, Val24)
-        else
-        begin
-          Idx7 := 1;
-          inc(Idx3);
-          ApComStartTimer(ItemCount33, Val26, ItemIndex68);
-          SetApKermit5(Arg10, Val26);
-        end;
-        if (DigiNum3Index<>0) then exit;
-        if (Idx7=1) then
-        begin
-          TDataView(Arg9).Buf2[Idx8] := Val26;
-          inc(Idx8);
-        end
-        else
-        begin
-          if ((Num8 + Num11)<=((1024 - Num12) + 1)) then
-          begin
-            fillchar(TDataView(Arg9).Buf2[Idx8], Idx7, Val26);
-            inc(Idx8, Idx7);
-          end
-          else
-          begin
-            DigiLong3View(ItemCount33, 9950);
+        if (TryGetMem(Val12, 1024)=0) or (TryGetMem(Val13, 1024)=0) then begin
+          FaxCAddr3View(Arg2, 8);
+        end else begin
+          if (AllocateApKermit2(pointer(Arg)))=0 then begin
+            FaxCAddr3View(Arg2, 8);
+          end else begin
             exit;
           end;
         end;
       end;
-      integer(Arg) := (Idx8 - 1);
+      FreeApKermit3(Arg);
     end;
   end;
 end;
-{ Read the next block. }
-function ApKermitReadBlock(Arg9: pointer; var Arg; var Arg3): boolean;
-var Num9: word;
-  Idx4: integer absolute Num9;
-  Idx5: integer;
-  Num10: word absolute Idx5;
-  Idx9: integer;
-  padL: array[1..4] of byte;
+{ Free ap kermit. }
+procedure FreeApKermit3(var Arg);
 begin
-  with PVariant53(YP(Arg9)^)^ do
-  begin
-    ApKermitReadBlock := false;
-    DigiNum3Index := 0;
-    Idx5 := integer(Arg3);
-    blockread(ItemField16, Arg, Idx5, Num9);
-    Idx9 := ioresult;
-    if (Idx9<>0) then
-    begin
-      DigiLong3View(ItemCount34, (Idx9 + 0));
-      ApKermitReadBlock := true;
-      integer(Arg3) := 0;
-      exit;
-    end
-    else
-      integer(Arg3) := Idx4;
+  with PFields10(pointer(Arg))^ do begin
+    with PFields11(Addr)^ do begin
+      FreeApKermit2(pointer(Arg));
+      FreeApAbsPcl4(Val15);
+      ReleaseMem(Val16, 1024);
+      ReleaseMem(Val17, 1024);
+    end;
   end;
-  ApKermitReadBlock := (Num9<Num10);
+  ReleaseMem(Arg, 291);
 end;
-{ Call the Kermit packet. }
-function RunApKermit3(Arg4: pointer; var Arg2; Arg3: integer): byte;
-var Idx4: integer;
-  Val23: byte absolute Idx4;
-  Num9: word absolute Idx4;
-  Val24: byte;
-  Idx8: integer;
-  Val25: byte absolute Idx8;
-  Buf12: array[1..255] of byte;
-  Val31: byte absolute Buf12;
-  Val32: byte;
-  Num13: word;
-  Idx10: integer absolute Num13;
-  Idx11: integer;
-  Buf13: array[1..2] of byte;
-  Val33: byte absolute Buf13;
-  Num7: word absolute Arg3;
-  { Write the buffered data. }
-  procedure PollApKermit2(var Temp5; var QC; var Idx6);
-  var Val34: byte;
-    Val35: byte;
-    Val36: byte;
-    Val37: byte;
-  begin
-    Val34 := 0;
-    Val35 := 0;
-    Val36 := 0;
-    Val37 := 0;
-    integer(Idx6) := 1;
-    with PVariant54(Arg4)^ do
-    begin
-      with PVariant55(ItemPtr42)^ do
-      begin
-        with ItemField17 do
-        begin
-          repeat
-            byte(QC) := TDataView(Arg2).Buf2[integer(Temp5)];
-            inc(integer(Temp5));
-            if ((byte(QC)=ItemValue94) and ((ItemValue96<>0) and (Val36=0))) then
-            begin
-              if (Val35<>0) then exit;
-              Val36 := 1;
-            end
-            else
-            begin
-              if (byte(QC)=ItemValue93) then
-              begin
-                if (Val35<>0) then
-                begin
-                  if (Val36<>0) then
-                    byte(QC) := (byte(QC) or 128);
-                  exit;
-                end
-                else
-                  Val35 := 1;
-              end
-              else
-              begin
-                if ((byte(QC)=ItemValue95) and ((ItemValue97<>0) and (Val37=0))) then
-                begin
-                  if (Val35<>0) then
-                  begin
-                    if (Val36<>0) then
-                      byte(QC) := (byte(QC) or 128);
-                    exit;
-                  end
-                  else
-                  begin
-                    Val37 := 1;
-                    byte(QC) := TDataView(Arg2).Buf2[integer(Temp5)];
-                    inc(integer(Temp5));
-                    integer(Idx6) := UnChar(byte(QC));
-                  end;
-                end
-                else
-                begin
-                  Val34 := 1;
-                  if ((Val36<>0) and (ItemValue96<>0)) then
-                    byte(QC) := (byte(QC) or 128);
-                  if (Val35<>0) then
-                  begin
-                    if (((ItemValue93 or 128)=byte(QC)) or (((ItemValue97<>0) and ((ItemValue95 or 128)=byte(QC))) or (((
-  ItemValue96<>0) and ((ItemValue94 or 128)=byte(QC))) or (byte(QC)=ItemValue95)))) then continue;
-                    byte(QC) := Ctl(byte(QC));
-                  end;
-                end;
-              end;
-            end;
-          until (Val34<>0);
+{ Set the Kermit packet. }
+procedure SetApKermit17(Arg: pointer; Arg2: word);
+begin
+  with PFields12(Arg)^ do begin
+    with PFields13(Addr)^ do begin
+      if Arg2>1024 then begin
+        FaxCAddr3View(Total12, 18904);
+      end else begin
+        FreeApKermit2(Arg);
+        if Arg2>0 then begin
+          SetFlag(Val20, 8192);
+          with PFields14(@Val19)^ do begin
+            Val21 := Val21 or 2;
+            Num10 := Arg2;
+          end;
+          Num6 := Arg2;
+        end else begin
+          ClearFlag(Val20, 8192);
+          with PFields15(@Val19)^ do begin
+            Val22 := Val22 and 253;
+          end;
+          Num6 := 80;
+        end;
+        if AllocateApKermit2(Arg)=0 then begin
+          FaxCAddr3View(Total12, 8);
         end;
       end;
     end;
   end;
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit5(Arg: pointer; Arg2: byte);
 begin
-  with PVariant56(Arg4)^ do
-  begin
-    with PVariant57(ItemPtr43)^ do
-    begin
-      if (ItemValue99<>0) then
-      begin
-        DigiNum3Index := 0;
-        RunApKermit3 := 1;
-        if (ItemValue100=0) then
-        begin
-          DigiLong3View(ItemCount35, 103);
-          exit;
-        end;
-        if FlagIsSet(ItemIndex70, 4) then
-        begin
-          if (FlagIsSet(PDataView(ItemPtr45)^.Val18, 2) and FlagIsSet(PDataView(ItemPtr45)^.Val17, 32)) then
-            Val33 := 1
-          else
-            Val33 := 0;
-          SetRTS(ItemPtr45, Val33);
-        end;
-        Idx11 := 0;
-        Idx4 := 1;
-        ItemIndex69 := 0;
-        while ((Num9<=Num7) and (Idx11=0)) do
-        begin
-          PollApKermit2(Val23, Val24, Val25);
-          if (Idx8>1) then
-          begin
-            inc(ItemIndex69, Idx8);
-            fillchar(Val31, Idx8, Val24);
-            Val32 := Val25;
-            blockwrite(ItemField18, Val31, Val32, Num13);               { Write the buffered data. }
-            Idx11 := ioresult;
-            if (longint(Num13)<>Idx8) then
-              Idx11 := 160;
-          end
-          else
-          begin
-            inc(ItemIndex69);
-            blockwrite(ItemField18, Val24, 1, Num13);
-            Idx11 := ioresult;
-            if (Idx10<>1) then
-              Idx11 := 160;
-          end;
-        end;
-        if FlagIsSet(ItemIndex70, 4) then
-          SetRTS(ItemPtr45, byte((Val33=0)));
-        if (Idx11<>0) then
-        begin
-          DigiLong3View(ItemCount35, (Idx11 + 0));
-          exit;
-        end;
-        RunApKermit3 := 0;
-      end
-      else
-      begin
-        Idx4 := 1;
-        ItemIndex69 := 0;
-        while (Num9<=Num7) do
-        begin
-          PollApKermit2(Val23, Val24, Val25);
-          if (Idx8>1) then
-          begin
-            fillchar(PDataView(ItemPtr44)^.Buf2[(ItemIndex69 + 1)], Idx8, Val24);
-            inc(ItemIndex69, Idx8);
-          end
-          else
-          begin
-            PDataView(ItemPtr44)^.Buf2[(ItemIndex69 + 1)] := Val24;
-            inc(ItemIndex69);
-          end;
-        end;
-        RunApKermit3 := byte(RunApAbsPcl4(Arg4, POctet(ItemPtr44)^, ItemIndex69));
+  with PFields16(Arg)^ do begin
+    with PFields17(Addr)^ do begin
+      if (Val23=0) or (Val24=49) or (Val24=50) then begin
+        Total13 := UpdateChecksum(Arg2, Num12);
       end;
-      inc(ItemCount37, ItemWord19);
-      inc(ItemCount38, ItemWord19);
-      if (ItemCount36>0) then
-        dec(ItemCount36, ItemWord19);
+    end;
+    if (Val23=0) or (Val24=51) then begin
+      Num11 := UpdateCrcKermit(Arg2, Num11);
     end;
   end;
 end;
 { Dispatch the Kermit packet. }
-procedure DispatchApKermit5(Arg3: pointer);
-label Branch;
-var Val27: byte;
-  Val28: byte;
+procedure DispatchApKermit2(Arg: pointer);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+  Val98: byte;
+  Val99: byte absolute Val98;
+  Arg5: array[1..1] of byte;
 begin
-  with PVariant58(Arg3)^ do
-  begin
-    with PVariant59(ItemPtr46)^ do
-    begin
-      ItemIndex71 := 0;
-      DispatchApKermit3(Arg3);
-      if (DigiNum3Index=0) then
-      begin
-        if (ItemWord20>1024) then
-          ItemIndex71 := 1024;
-        ItemIndex72 := ItemIndex71;
-        if (ItemIndex72<>0) then
-        begin
-          ApKermitClearBuffer(Arg3, POctet(ItemPtr47)^, ItemValue101, Val27);
-          if (DigiNum3Index<>0) then goto Branch;
-        end
-        else
-        begin
-          if (ItemValue102<>78) then
-            POctet(ItemPtr47)^ := 0;
+  with PFields18(Arg)^ do begin
+    with PFields19(Addr)^ do begin
+      if Val23<>0 then begin
+        Val25 := Val24;
+      end else begin
+        Val25 := 49;
+      end;
+      case Val25 of
+        49: begin
+          Num43 := Val26;
+          Val99 := ToChar(((Num43 shr 6) + Num43) and 63);
+          UIAddr2View(Total12, Val99);
         end;
-        if (not GetApKermit2(Arg3)) then
-        begin
-          if ((DigiNum3Word mod 10000)=2926) then
-            goto Branch
-          else
-            DigiLong3View(ItemCount39, 19915);
-        end
-        else
-          ApComStartTimer(ItemCount39, Val28, ItemIndex73);
-      end;
-    end;
-Branch:
-    case DigiNum3Index of
-      0:
-      begin
-      end;
-      2923:
-        ItemValue102 := 0;
-      2926:
-      begin
-        SetApKermit7(Arg3);
-        ItemValue102 := 69;
-      end;
-    else
-      ItemValue102 := 69;
-    end;
-  end;
-end;
-{ Return the Kermit packet. }
-function GetApKermit7(Arg3: pointer): boolean;
-label Branch2;
-var Val28: byte;
-  Val23: byte;
-begin
-  with PVariant61(Arg3)^ do
-  begin
-    with PVariant62(ItemPtr49)^ do
-    begin
-      GetApKermit7 := false;
-      if (not GetApKermit6(Arg3)) then
-      begin
-        if (DigiNum3Index=9902) then
-          goto Branch2
-        else
-          exit;
-      end;
-      DigiNum3Index := 0;
-      DispatchApKermit4(Arg3);
-      if (DigiNum3Index=0) then
-      begin
-        ItemIndex76 := ItemIndex75;
-        ApKermitClearBuffer(Arg3, POctet(ItemPtr50)^, ItemValue104, Val28);
-        if (DigiNum3Index<>0) then goto Branch2;
-        if (not GetApKermit2(Arg3)) then
-        begin
-          if ((DigiNum3Word mod 10000)=2926) then
-            goto Branch2
-          else
-            DigiLong3View(ItemCount40, 19915);
-        end
-        else
-        begin
-          ApComStartTimer(ItemCount40, Val23, ItemIndex77);
-          DigiNum3Index := 0;
+        50: begin
+          Num43 := Num12;
+          Val99 := ToChar((Num43 shr 6) and 63);
+          UIAddr2View(Total12, Val99);
+          Val99 := ToChar(Num43 and 63);
+          UIAddr2View(Total12, Val99);
+        end;
+        51: begin
+          Num43 := Num11;
+          Val99 := ToChar((Num43 shr 12) and 15);
+          UIAddr2View(Total12, Val99);
+          Val99 := ToChar((Num43 shr 6) and 63);
+          UIAddr2View(Total12, Val99);
+          Val99 := ToChar(Num43 and 63);
+          UIAddr2View(Total12, Val99);
         end;
       end;
     end;
-Branch2:
-    GetApKermit7 := true;
-    case DigiNum3Index of
-      0:
-      begin
+  end;
+end;
+{ Put to char. }
+procedure PutToChar(Arg: pointer; Arg2: byte);
+var
+  Arg5: array[1..8] of byte;
+begin
+  UIAddr2View(PLongAt0(PLongAt0(longint(Arg))^)^, ToChar(Arg2));
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit9(Arg: pointer; Arg2: byte; Arg3: word);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+begin
+  with PFields20(Arg)^ do begin
+    with PFields21(Addr)^ do begin
+      Total13 := 0;
+      Num11 := 0;
+      UIAddr2View(Total12, 1);
+      if Arg3<=96 then begin
+        PutToChar(Arg, TFieldRec(Arg3).v);
+        PutToChar(Arg, Val27);
+        UIAddr2View(Total12, Arg2);
+        SetApKermit5(Arg, ToChar(TFieldRec(Arg3).v));
+        SetApKermit5(Arg, ToChar(Val27));
+        SetApKermit5(Arg, Arg2);
+      end else begin
+        dec(Arg3, 2);
+        PutToChar(Arg, 0);
+        PutToChar(Arg, Val27);
+        UIAddr2View(Total12, Arg2);
+        Val101 := 32;
+        inc(Val101, ToChar(Val27));
+        inc(Val101, Arg2);
+        PutToChar(Arg, Arg3 div 95);
+        inc(Val101, ToChar(Arg3 div 95));
+        PutToChar(Arg, Arg3 mod 95);
+        inc(Val101, ToChar(Arg3 mod 95));
+        Val101 := (Val101 + (Val101 shr 6)) and 63;
+        PutToChar(Arg, Val101);
+        SetApKermit5(Arg, ToChar(0));
+        SetApKermit5(Arg, ToChar(Val27));
+        SetApKermit5(Arg, Arg2);
+        SetApKermit5(Arg, ToChar(Arg3 div 95));
+        SetApKermit5(Arg, ToChar(Arg3 mod 95));
+        SetApKermit5(Arg, ToChar(Val101));
       end;
-      2923:
-        ItemValue105 := 0;
-    else
-      ItemValue105 := 69;
+      Num13 := Num14;
     end;
   end;
 end;
-{ Copy the data to the destination. }
-procedure ApKermitCopyData(Arg3: pointer);
-var Temp6: TStr67;
-  Temp7: TStr8;
-  Temp8: string absolute Temp7;
-  Temp9: TStr4;
-  Temp10: string absolute Temp9;
+{ Check the result of the port operation. }
+procedure ApKermitCheckStatus(Arg: pointer; var Arg2; Arg3: word; Arg4: byte);
+var
+  Buf287: array[1..2] of byte;
+  Val102: byte absolute Buf287;
+  Num43: word absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Num44: word absolute Buf288;
 begin
-  with PVariant63(Arg3)^ do
-  begin
-    with PVariant64(ItemPtr51)^ do
-    begin
-      move(POctet(ItemPtr52)^, ItemValue108, ItemIndex78);
-      ItemValue107 := ItemValue106;
-      if (not FlagIsSet(ItemIndex79, 2)) then
-      begin
-        fsplit(ItemText2, Temp6, Temp7, Temp9);
-        ItemField20 := GetStrCase(ItemText3)+Temp8+Temp10;
-        ItemField20 := UpperText(ItemText2);
+  with PFields22(Arg)^ do begin
+    with PFields23(Addr)^ do begin
+      if Arg3=0 then begin
+        exit;
       end;
-    end;
-  end;
-end;
-{ Ap kermit check status. }
-procedure ApKermitCheckStatus(Arg9: pointer; var Arg; Arg2: integer; Arg3: byte);
-var Idx3: integer;
-  Val28: byte absolute Idx3;
-  Num11: word;
-  Idx7: integer absolute Num11;
-  Num14: word absolute Arg2;
-  padL: array[1..4] of byte;
-begin
-  with PVariant65(YP(Arg9)^)^ do
-  begin
-    if (Arg2=0) then exit;
-    ApComCopyData(ItemPtr53, Arg, Arg2, Val28);
-    if ((DigiNum3Index<>0) or (Idx3<>Arg2)) then
-      DigiLong3View(ItemCount41, 12921)
-    else
-    begin
-      for Num11 := 1 to Num14 do
-      begin
-        SetApKermit5(Arg9, TDataView(Arg).Buf2[Idx7]);
-        if (DigiNum3Index<>0) then exit;
+      ApComCopyData(Addr2, Arg2, Arg3, Val102);
+      if (PortStatus<>0) or (Num43<>Arg3) then begin
+        FaxCAddr3View(Total12, 12921);
+      end else begin
+        for Num44 := 1 to Arg3 do begin
+          SetApKermit5(Arg, TByteArray2Form2(Arg2)[Num44]);
+        end;
       end;
     end;
   end;
 end;
 { Call the Kermit packet. }
-procedure RunApKermit4(Arg9: integer; Arg4: integer; var Arg2; Arg3: integer);
-var Buf14: array[1..5] of byte;
-  Val30: byte absolute Buf14;
-  ParamView: TDataView absolute Arg4;
+procedure RunApKermit(Arg: pointer);
 begin
-  ApKermitCheckStatus(ParamView.Addr, Arg2, Arg3, Val30);
+  with PFields24(Arg)^ do begin
+    with PFields25(Addr)^ do begin
+      UIAddr2View(Total12, Val28);
+    end;
+  end;
 end;
-{ Set the Kermit packet. }
-procedure SetApKermit14(Arg3: pointer);
-var Val27: byte;
-  padL: array[1..1] of byte;
+{ Process the Kermit packet. }
+procedure ProcessApKermit(Arg: pointer; Arg2: byte);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+  Val98: byte;
+  Val99: byte absolute Val98;
 begin
-  with PVariant66(Arg3)^ do
-  begin
-    with PVariant67(ItemPtr54)^ do
-    begin
-      if FlagIsSet(ItemIndex84, 8192) then
-      begin
-        ClearFlag(ItemWord22, 16384);
-        with ItemField22 do
-        begin
-          ItemValue34 := (ItemValue34 and 251);
-          ItemIndex27 := 0;
+  with PFields26(Arg)^ do begin
+    with PFields27(Addr)^ do begin
+      with PFields28(@Val19)^ do begin
+        for Val99 := 1 to Val29 do begin
+          UIAddr2View(Total12, Val30);
         end;
       end;
-      SetApKermit9(Arg3, 83, 16);
-      with ItemField21 do
-      begin
-        ItemIndex80 := (ItemIndex80 and 31);
-        PutToChar(Arg3, ItemValue109);
-        PutToChar(Arg3, ItemValue110);
-        PutToChar(Arg3, ItemValue111);
-        UILongView(ItemCount42, Ctl(ItemValue112));
-        PutToChar(Arg3, ItemValue113);
-        UILongView(ItemCount42, ItemValue114);
-        UILongView(ItemCount42, ItemValue115);
-        UILongView(ItemCount42, ItemValue116);
-        UILongView(ItemCount42, ItemValue117);
-        PutToChar(Arg3, ItemValue118);
-        PutToChar(Arg3, ItemValue119);
-        PutToChar(Arg3, (ItemWord21 div 95));
-        PutToChar(Arg3, (ItemWord21 mod 95));
-        Val27 := ItemValue116;
-        ItemValue116 := 49;
-        SetApKermit5(Arg3, ToChar(ItemValue109));
-        SetApKermit5(Arg3, ToChar(ItemValue110));
-        SetApKermit5(Arg3, ToChar(ItemValue111));
-        SetApKermit5(Arg3, Ctl(ItemValue112));
-        SetApKermit5(Arg3, ToChar(ItemValue113));
-        SetApKermit5(Arg3, ItemValue114);
-        SetApKermit5(Arg3, ItemValue115);
-        SetApKermit5(Arg3, Val27);
-        SetApKermit5(Arg3, ItemValue117);
-        SetApKermit5(Arg3, ToChar(ItemValue118));
-        SetApKermit5(Arg3, ToChar(ItemValue119));
-        SetApKermit5(Arg3, ToChar((ItemWord21 div 95)));
-        SetApKermit5(Arg3, ToChar((ItemWord21 mod 95)));
-        DispatchApKermit2(Arg3);
-        RunApKermit(Arg3);
-        FlushInBuffer(ItemIndex83, ItemIndex82);
-        ItemValue116 := Val27;
+    end;
+    Num43 := (KermitSendBuffer[Val24 - 48]) + Num15;
+    SetApKermit9(Arg, Arg2, Num43);
+    ApKermitCheckStatus(Arg, Addr4^, Num15, Arg2);
+  end;
+  DispatchApKermit2(Arg);
+  RunApKermit(Arg);
+end;
+{ Copy the data to the destination. }
+procedure ApKermitCopyData5(Arg: pointer; Arg2: string);
+begin
+  with PFields29(Arg)^ do begin
+    with PFields30(Addr)^ do begin
+      Num14 := Inc64(Num14);
+    end;
+    Num15 := TOctetView5(Arg2).v;
+    move(TOctetView6(Arg2).v, Addr4^, Num15);
+  end;
+  ProcessApKermit(Arg, 69);
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit18(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Arg5: array[1..1] of byte;
+begin
+  with PFields31(Arg)^ do begin
+    with PFields32(Addr)^ do begin
+      if KermFlag2<>0 then begin
+        ApKermitCopyData5(Arg, 'Canceled');
+      end else begin
+        if Val31<>0 then begin
+          Val101 := KermitRecvBuffer[Val24 - 48];
+          POctetAt03(Total9)^ := 90;
+          SetApKermit9(Arg, 89, Val101 + 1);
+          ApKermitCheckStatus(Arg, Addr4^, 1, 89);
+          DispatchApKermit2(Arg);
+          RunApKermit(Arg);
+        end else begin
+          Num15 := 1;
+          POctetAt03(Total9)^ := 68;
+          Num14 := Inc64(Num14);
+          ProcessApKermit(Arg, 90);
+        end;
+      end;
+    end;
+  end;
+end;
+{ Call the Kermit packet. }
+procedure RunApKermit8(Arg: pointer);
+var
+  Arg5: array[1..2] of byte;
+begin
+  with PFields33(Arg)^ do begin
+    with PFields34(Addr)^ do begin
+      SetApKermit18(Arg);
+      FaxCAddr3View(Total12, 9902);
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit14(Arg: pointer): byte;
+var
+  Arg5: array[1..8] of byte;
+begin
+  if (PFieldAt121(PLongAt0(PLongAt0(longint(Arg))^)^)^.v)<>0 then begin
+    RunApKermit8(Arg);
+    GetApKermit14 := 1;
+  end else begin
+    GetApKermit14 := 0;
+  end;
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit2(Arg: pointer);
+begin
+  with PFields35(Arg)^ do begin
+    with PFields36(Addr)^ do begin
+      if Val32=0 then begin
+        Total14 := 0;
+        Num14 := 0;
+      end;
+      Total15 := 0;
+      Total16 := 0;
+      Total17 := 0;
+      Num16 := 0;
+      Num17 := 0;
+    end;
+  end;
+end;
+{ Poll the Kermit packet. }
+procedure PollApKermit2(Arg: longint; var Arg2; var Arg3; var Arg4);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Buf287: byte;
+  Val102: byte absolute Buf287;
+  Val98: byte;
+  Val99: byte absolute Val98;
+  Buf288: byte;
+  Val103: byte absolute Buf288;
+begin
+  with PFields37(pointer(Arg))^ do begin
+    Val101 := 0;
+    Val102 := 0;
+    Val99 := 0;
+    Val103 := 0;
+    word(Arg4) := 1;
+    with PFields38(@Val19)^ do begin
+      repeat
+        byte(Arg2) := POctetAt02(Total11)^[word(Arg3)];
+        inc(word(Arg3));
+        if (byte(Arg2)=Val33) and (Val3<>0) and (Val99=0) then begin
+          if Val102<>0 then begin
+            exit;
+          end;
+          Val99 := 1;
+        end else begin
+          if byte(Arg2)=Val34 then begin
+            if Val102<>0 then begin
+              if Val99<>0 then begin
+                byte(Arg2) := byte(Arg2) or 128;
+              end;
+              exit;
+            end else begin
+              Val102 := 1;
+            end;
+          end else begin
+            if (byte(Arg2)=Val35) and (Val4<>0) and (Val103=0) then begin
+              if Val102<>0 then begin
+                if Val99<>0 then begin
+                  byte(Arg2) := byte(Arg2) or 128;
+                end;
+                exit;
+              end else begin
+                byte(Arg2) := POctetAt02(Total11)^[word(Arg3)];
+                inc(word(Arg3));
+                Val103 := 1;
+                word(Arg4) := UnChar(byte(Arg2));
+              end;
+            end else begin
+              Val101 := 1;
+              if (Val99<>0) and (Val3<>0) then begin
+                byte(Arg2) := byte(Arg2) or 128;
+              end;
+              if Val102<>0 then begin
+                if ((Val34 or 128)=byte(Arg2)) or ((Val4<>0) and ((Val35 or 128)=byte(Arg2))) or ((Val3<>0) and ((
+Val33 or 128)=byte(Arg2))) or (byte(Arg2)=Val35) then begin
+                end else begin
+                  byte(Arg2) := Ctl(byte(Arg2));
+                end;
+              end;
+            end;
+          end;
+        end;
+      until Val101<>0;
+    end;
+  end;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus2(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+begin
+  with PFields39(Arg)^ do begin
+    with PFields40(Addr)^ do begin
+      SetPortStatus(9938);
+      if Val36<>0 then begin
+        Total13 := Total18;
+        Num11 := Num18;
+      end;
+      while (UIAddr3View(Total12)<>0) and (Val36<>7) do begin
+        InfoAddrView(Total12, @Val101);
+        if PortStatus<>0 then begin
+          exit;
+        end;
+        case Val36 of
+          0: begin
+            if Val101=1 then begin
+              Val36 := 1;
+              Total13 := 0;
+              Num11 := 0;
+              Num19 := 32;
+            end;
+          end;
+          1: begin
+            Val36 := 2;
+            SetApKermit5(Arg, Val101);
+            Val101 := UnChar(Val101);
+            Val37 := byte(Val101=0);
+            Num20 := Val101;
+          end;
+          2: begin
+            Val36 := 3;
+            SetApKermit5(Arg, Val101);
+            inc(Num19, Val101);
+            Val101 := UnChar(Val101);
+            Num21 := Val101;
+          end;
+          3: begin
+            Val5 := Val101;
+            SetApKermit5(Arg, Val101);
+            inc(Num19, Val101);
+            if Val37<>0 then begin
+              Val36 := 4;
+            end else begin
+              Val36 := 7;
+            end;
+          end;
+          4: begin
+            Val36 := 5;
+            SetApKermit5(Arg, Val101);
+            inc(Num19, Val101);
+            Val101 := UnChar(Val101);
+            Num20 := Val101 * 95;
+          end;
+          5: begin
+            Val36 := 6;
+            SetApKermit5(Arg, Val101);
+            inc(Num19, Val101);
+            Val101 := UnChar(Val101);
+            inc(Num20, Val101);
+          end;
+          6: begin
+            Val36 := 7;
+            Num19 := ((Num19 shr 6) + Num19) and 63;
+            SetApKermit5(Arg, Val101);
+            Val101 := UnChar(Val101);
+            if Val101=Val38 then begin
+              FaxCAddr3View(Total12, 19915);
+            end;
+            inc(Num20, 2);
+          end;
+        end;
+      end;
+      if Val36=7 then begin
+        SetPortStatus(9937);
+        if Val23<>0 then begin
+          dec(Num20, KermFlag4Buffer[Val24 - 48]);
+        end else begin
+          dec(Num20, KermitWait);
+        end;
+        if Idx<0 then begin
+          Num20 := 0;
+        end;
+      end else begin
+        SetPortStatus(9938);
+        Total18 := Total13;
+        Num18 := Num11;
+      end;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit15(Arg: pointer; Arg2: integer): word;
+begin
+  with PFields41(Arg)^ do begin
+    inc(Arg2);
+    if Val2<Arg2 then begin
+      Arg2 := 1;
+    end;
+  end;
+  GetApKermit15 := Arg2;
+end;
+{ Return the Kermit packet. }
+function GetApKermit16(Arg: pointer; Arg2: word): word;
+begin
+  with PFields42(Arg)^ do begin
+    dec(Arg2);
+    if Arg2=0 then begin
+      Arg2 := Val2;
+    end;
+  end;
+  GetApKermit16 := Arg2;
+end;
+{ Return the Kermit packet. }
+function GetApKermit17(Arg: pointer): byte;
+var
+  Arg5: array[1..2] of byte;
+begin
+  with PFields43(Arg)^ do begin
+    GetApKermit17 := Buf216[GetApKermit15(Arg, Val39)].v;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit18(Arg: pointer): byte;
+var
+  Val94: byte;
+  Val98: byte;
+  Idx4: integer absolute Val98;
+begin
+  with PFields44(Arg)^ do begin
+    GetApKermit18 := 1;
+    for Idx4 := 1 to Val2 do begin
+      if Buf216[Idx4].v<>0 then begin
+        exit;
+      end;
+    end;
+  end;
+  GetApKermit18 := 0;
+end;
+{ Return the Kermit packet. }
+function GetApKermit19(Arg: pointer; Arg2: word): word;
+var
+  Buf288: array[1..2] of byte;
+  Idx5: integer absolute Buf288;
+begin
+  with PFields45(Arg)^ do begin
+    GetApKermit19 := 65535;
+    for Idx5 := 1 to Val2 do begin
+      if Buf217[Idx5].v=Arg2 then begin
+        GetApKermit19 := Idx5;
+        exit;
+      end;
+    end;
+  end;
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit19(Arg: longint; Arg2: word);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+begin
+  with PFields46(pointer(Arg))^ do begin
+    Num43 := GetApKermit19(pointer(Arg), Arg2);
+    if Num43<>65535 then begin
+      Buf216[Num43].v := 0;
+    end;
+  end;
+end;
+{ Call the Kermit packet. }
+procedure RunApKermit9(Arg: pointer; Arg2: byte);
+var
+  Buf287: array[1..2] of byte;
+  Val102: byte absolute Buf287;
+  Num43: word absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Num44: word absolute Buf288;
+  Buf289: array[1..2] of byte;
+  Num45: word absolute Buf289;
+  Buf290: array[1..2] of byte;
+  Val104: byte absolute Buf290;
+  Num46: word absolute Buf290;
+  Buf291: array[1..2] of byte;
+  Num47: word absolute Buf291;
+  Buf292: array[1..2] of byte;
+  Num48: word absolute Buf292;
+  Val105: byte;
+  Val106: byte absolute Val105;
+  Val107: byte;
+  Val108: byte absolute Val107;
+  { Initialise the work area. }
+  procedure ApKermitClearBuffer2;
+  begin
+    with PFields47(Arg)^ do begin
+      with PFields48(Addr)^ do begin
+        Val108 := Temp3(longint(Arg), @Addr5^, 1024);
+        inc(Total8, 1024);
+      end;
+    end;
+    Num44 := 1;
+    Num47 := 1024;
+  end;
+begin
+  with PFields49(Arg)^ do begin
+    with PFields50(Addr6)^ do begin
+      Num43 := (word(Arg2) - 1) * Num22;
+      Num45 := Num43 + Buf218[Arg2].v;
+      Num44 := 1;
+      Val108 := 0;
+      repeat
+        PollApKermit2(longint(Arg), Val106, Val102, Val104);
+        if Num46=1 then begin
+          POctetAt0(Total19)^[Num44] := Val106;
+          inc(Num44);
+        end else begin
+          Num47 := 1024 - (Num44 - 1);
+          Num48 := Num46;
+          repeat
+            if Num47>=Num48 then begin
+              fillchar(POctetAt0(Total19)^[Num44], Num48, Val106);
+              inc(Num44, Num48);
+              Num48 := 0;
+            end else begin
+              fillchar(POctetAt0(Total19)^[Num44], Num47, Val106);
+              inc(Num44, Num47);
+              dec(Num48, Num47);
+            end;
+            if Num44=1025 then begin
+              ApKermitClearBuffer2;
+            end;
+          until (Num48=0) or (Val108<>0);
+        end;
+        if Num44=1025 then begin
+          ApKermitClearBuffer2;
+        end;
+      until (Num43=Num45) or (Val108<>0);
+      if Num44<>1 then begin
+        Val108 := Temp4(longint(Arg), @Addr7^, Num44 - 1);
+        inc(Total20, Num44 - 1);
+      end;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit20(Arg: longint; Arg2: byte; Arg3: byte): byte;
+var
+  Val94: byte;
+  Val98: byte;
+  Idx4: integer absolute Val98;
+begin
+  with PFields51(pointer(Arg))^ do begin
+    Idx4 := Arg2 - Arg3;
+    if Idx4>0 then begin
+      GetApKermit20 := byte(Idx4<32);
+    end else begin
+      GetApKermit20 := byte(abs(Idx4)>32);
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit21(Arg: pointer): byte;
+begin
+  with PFields52(Arg)^ do begin
+    if Val2=1 then begin
+      GetApKermit21 := Val41;
+    end else begin
+      GetApKermit21 := Buf222[Val42].v;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit22(Arg: pointer): byte;
+var
+  Buf287: byte;
+  Val102: byte absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Val103: byte absolute Buf288;
+begin
+  with PFields53(Arg)^ do begin
+    with PFields54(Addr)^ do begin
+      if Val2=1 then begin
+        GetApKermit22 := Val41;
+      end else begin
+        Val102 := GetApKermit16(Arg, Val39);
+        Val103 := 0;
+        repeat
+          with PFields55(@Buf223[Val102])^ do begin
+            if (Val43<>0) or (Val44=0) then begin
+              inc(Val103);
+            end;
+          end;
+          Val102 := GetApKermit16(Arg, Val102);
+        until Val102=Val39;
+        inc(Val103, Val41);
+        if Val103>64 then begin
+          dec(Val103, 64);
+        end;
+        GetApKermit22 := Val103;
+      end;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit23(Arg: longint; Arg2: byte; Arg3: byte): byte;
+begin
+  with PFields56(pointer(Arg))^ do begin
+    if Arg2>Arg3 then begin
+      GetApKermit23 := Arg2 - Arg3;
+    end else begin
+      GetApKermit23 := (Arg2 + 64) - Arg3;
+    end;
+  end;
+end;
+{ Copy the data to the destination. }
+procedure ApKermitCopyData6(Arg: pointer; Arg2: byte);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Buf287: byte;
+  Val102: byte absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Num44: word absolute Buf288;
+  Buf289: array[1..2] of byte;
+  Num45: word absolute Buf289;
+begin
+  with PFields57(Arg)^ do begin
+    with PFields58(Addr)^ do begin
+      Val102 := Buf222[Val39].v;
+      if (GetApKermit20(longint(Arg), Arg2, Val102))<>0 then begin
+        Num45 := GetApKermit23(longint(Arg), Arg2, Val102);
+        for Num44 := 1 to Num45 do begin
+          Val39 := GetApKermit15(Arg, Val39);
+          if Val39=Val42 then begin
+            if Buf216[Val42].v<>0 then begin
+              RunApKermit9(Arg, Val42);
+              Buf216[Val42].v := 0;
+              Buf224[Val42].v := 0;
+            end;
+            Val42 := GetApKermit15(Arg, Val42);
+          end;
+        end;
+        Num44 := Val39;
+      end else begin
+        Val101 := Val102;
+        Num44 := Val39;
+        while Val101<>Arg2 do begin
+          Val101 := Dec64(Val101);
+          Num44 := GetApKermit16(Arg, Num44);
+        end;
+      end;
+      Buf217[Num44].v := Arg2;
+      Buf224[Num44].v := 1;
+      Buf225[Num44].v := Num20;
+      Buf216[Num44].v := 1;
+      move(Addr4^, POctetAt02(Total11)^[(Num44 - 1) * Num6], Num20);
+    end;
+  end;
+end;
+{ Call the Kermit packet. }
+procedure RunApKermit5(Arg: longint);
+begin
+  with PFields59(pointer(Arg))^ do begin
+    SetApKermit9(pointer(Arg), 78, 3);
+    DispatchApKermit2(pointer(Arg));
+    RunApKermit(pointer(Arg));
+  end;
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit20(Arg: pointer; Arg2: byte);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Buf287: byte;
+  Val102: byte absolute Buf287;
+begin
+  with PFields60(Arg)^ do begin
+    with PFields61(Addr)^ do begin
+      Val101 := KermitEndBuffer[Val24 - 48];
+      Val102 := Val27;
+      Num14 := Arg2;
+      SetApKermit9(Arg, 89, Val101);
+      DispatchApKermit2(Arg);
+      RunApKermit(Arg);
+      Num14 := Val102;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit24(Arg: pointer; Arg2: byte): word;
+var
+  Buf288: array[1..2] of byte;
+  Val103: byte absolute Buf288;
+  Num44: word absolute Buf288;
+  Buf289: array[1..2] of byte;
+  Num45: word absolute Buf289;
+  Buf290: array[1..2] of byte;
+  Num46: word absolute Buf290;
+  Buf291: array[1..2] of byte;
+  Val109: byte absolute Buf291;
+  Num47: word absolute Buf291;
+  Val110: byte;
+  Val111: byte absolute Val110;
+begin
+  with PFields62(Arg)^ do begin
+    with PFields63(Addr)^ do begin
+      Num44 := (word(Arg2) - 1) * Num6;
+    end;
+    Num46 := Num44 + Buf226[Arg2].v;
+  end;
+  Num45 := 1;
+  repeat
+    PollApKermit2(longint(Arg), Val111, Val103, Val109);
+    inc(Num45, Num47);
+  until Num44=Num46;
+  GetApKermit24 := Num45 - 1;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus3(Arg: pointer);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Num44: word absolute Buf288;
+begin
+  with PFields64(Arg)^ do begin
+    with PFields65(Addr)^ do begin
+      SetPortStatus(0);
+      if (((GetApKermit20(longint(Arg), Val41, GetApKermit21(Arg)))<>0) or (GetApKermit21(Arg)=Num21)) and (((
+  GetApKermit20(longint(
+Arg), GetApKermit22(Arg), Val41))<>0) or (GetApKermit22(Arg)=Num21)) then begin
+        ApKermitCopyData6(Arg, Val41);
+        if PortStatus<>0 then begin
+          exit;
+        end;
+        if (GetApKermit20(longint(Arg), Val41, Val27))<>0 then begin
+          Num43 := Num14;
+          repeat
+            RunApKermit5(longint(Arg));
+            Num43 := Inc64(Num43);
+          until Num43=Num21;
+        end else begin
+          if Num21=Num14 then begin
+            Num44 := GetApKermit24(Arg, Val39);
+            inc(Total16, Num44);
+            dec(Total14, Num44);
+            Total17 := ElapsedTime(Temp5);
+          end;
+        end;
+        SetApKermit20(Arg, Val41);
+        Num14 := Inc64(Buf217[Val39].v);
+      end else begin
+        Num14 := Num14;
+      end;
+    end;
+  end;
+end;
+{ Return the Kermit packet. }
+function GetApKermit25(Arg: pointer; Arg2: byte; Arg3: byte): byte;
+begin
+  with PFields66(Arg)^ do begin
+    inc(Arg2, Arg3);
+    if Arg2>Val2 then begin
+      dec(Arg2, Val2);
+    end;
+  end;
+  GetApKermit25 := Arg2;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus4(Arg: pointer);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Val103: byte absolute Buf288;
+  Num44: word absolute Buf288;
+begin
+  with PFields67(Arg)^ do begin
+    with PFields68(Addr)^ do begin
+      Num43 := GetApKermit25(Arg, Val39, 1);
+      Num44 := Num43;
+      repeat
+        with PFields69(@Buf223[Num44])^ do begin
+          if Val44<>0 then begin
+            if Val43<>0 then begin
+              RunApKermit9(Arg, Val103);
+            end else begin
+              SetPortStatus(2930);
+              FaxCAddr3View(Total12, 2930);
+              exit;
+            end;
+          end;
+        end;
+        Num44 := GetApKermit25(Arg, Val103, 1);
+      until Num44=Num43;
+    end;
+  end;
+end;
+{ Check the file operation. }
+procedure ApKermitRemoveFile2(Arg: pointer);
+begin
+  with PFields70(Arg)^ do begin
+    with PFields71(Addr)^ do begin
+      if Val9<>0 then begin
+        ApAbsPclWriteBlock(Arg);
+        if (Num23>=1) and ((POctetAt03(Total9)^)=68) then begin
+          erase(Temp6);
+          if ioresult=0 then begin
+          end;
+        end;
+      end;
+    end;
+  end;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus5(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Buf288: array[1..3] of byte;
+  Num44: word absolute Buf288;
+  Buf289: array[1..2] of byte;
+  Num45: word absolute Buf289;
+  Buf290: array[1..2] of byte;
+  Num46: word absolute Buf290;
+begin
+  with PFields72(Arg)^ do begin
+    with PFields73(Addr)^ do begin
+      if Num20>1024 then begin
+        Num20 := 1024;
+      end;
+      Num23 := Num20;
+      if Num24<>1 then begin
+        Total13 := Total18;
+        Num11 := Num18;
+      end;
+      if Val23<>0 then begin
+        Val25 := Val24;
+      end else begin
+        Val25 := 49;
+      end;
+      while UIAddr3View(Total12)<>0 do begin
+        InfoAddrView(Total12, @Val101);
+        case Val45 of
+          0: begin
+            POctetAt0(Total9)^[Num24] := Val101;
+            SetApKermit5(Arg, Val101);
+            inc(Num24);
+            if Num24>Num20 then begin
+              Val45 := 1;
+            end;
+          end;
+          1: begin
+            Val46 := UnChar(Val101);
+            if Val25=49 then begin
+              Num44 := Val26;
+              Num44 := ((Num44 shr 6) + Num44) and 63;
+              if Val46<>Num44 then begin
+                FaxCAddr3View(Total12, 9915);
+              end else begin
+                SetPortStatus(9954);
+              end;
+              exit;
+            end else begin
+              Val45 := 2;
+            end;
+          end;
+          2: begin
+            Val47 := UnChar(Val101);
+            if Val25=50 then begin
+              Num44 := (Total13 shr 6) and 63;
+              Num45 := Total13 and 63;
+              if (Val46<>Num44) or (Val47<>Num45) then begin
+                FaxCAddr3View(Total12, 9915);
+              end else begin
+                SetPortStatus(9954);
+              end;
+              exit;
+            end else begin
+              Val45 := 3;
+            end;
+          end;
+          3: begin
+            Val48 := UnChar(Val101);
+            Num44 := (Num11 shr 12) and 15;
+            Num45 := (Num11 shr 6) and 63;
+            Num46 := Num11 and 63;
+            if (Val46<>Num44) or (Val47<>Num45) or (Val48<>Num46) then begin
+              FaxCAddr3View(Total12, 9915);
+            end else begin
+              SetPortStatus(9954);
+            end;
+            exit;
+          end;
+        end;
+      end;
+      SetPortStatus(9955);
+      Total18 := Total13;
+    end;
+    Num18 := Num11;
+  end;
+end;
+{ Copy the data to the destination. }
+procedure ApKermitCopyData(Arg: pointer);
+var
+  Buf293: array[1..68] of byte;
+  Temp25: TStr67 absolute Buf293;
+  Val94: array[1..8] of byte;
+  Val112: byte;
+  Temp26: string absolute Val112;
+  Temp27: TStr8 absolute Val112;
+  Buf294: array[1..5] of byte;
+  Temp28: string absolute Buf294;
+  Temp29: TStr4 absolute Buf294;
+begin
+  with PFields74(Arg)^ do begin
+    with PFields75(Addr)^ do begin
+      move(Addr4^, Val50, Num23);
+      Val51 := Val49;
+      if FlagIsSet(Num25, 2)=0 then begin
+        fsplit(Temp7, Temp25, Temp27, Temp29);
+        Temp8 := GetStrCase(Temp9)+Temp26+Temp28;
+        Temp8 := UpperText(Temp7);
+      end;
+    end;
+  end;
+end;
+{ Set the Kermit packet. }
+procedure SetApKermit14(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Arg5: array[1..1] of byte;
+begin
+  with PFields76(Arg)^ do begin
+    with PFields77(Addr)^ do begin
+      SetApKermit9(Arg, 83, 16);
+      with PFields78(@Val19)^ do begin
+        Val52 := Val52 and 31;
+        PutToChar(Arg, Val44);
+        PutToChar(Arg, Val53);
+        PutToChar(Arg, Val29);
+        UIAddr2View(Total12, Ctl(Val30));
+        PutToChar(Arg, Val54);
+        UIAddr2View(Total12, Val43);
+        UIAddr2View(Total12, Val55);
+        UIAddr2View(Total12, Val56);
+        UIAddr2View(Total12, Val57);
+        PutToChar(Arg, Val21);
+        PutToChar(Arg, Val52);
+        PutToChar(Arg, Num10 div 95);
+        PutToChar(Arg, Num10 mod 95);
+        Val101 := Val56;
+        Val56 := 49;
+        SetApKermit5(Arg, ToChar(Val44));
+        SetApKermit5(Arg, ToChar(Val53));
+        SetApKermit5(Arg, ToChar(Val29));
+        SetApKermit5(Arg, Ctl(Val30));
+        SetApKermit5(Arg, ToChar(Val54));
+        SetApKermit5(Arg, Val43);
+        SetApKermit5(Arg, Val55);
+        SetApKermit5(Arg, Val101);
+        SetApKermit5(Arg, Val57);
+        SetApKermit5(Arg, ToChar(Val21));
+        SetApKermit5(Arg, ToChar(Val52));
+        SetApKermit5(Arg, ToChar(Num10 div 95));
+        SetApKermit5(Arg, ToChar(Num10 mod 95));
+        DispatchApKermit2(Arg);
+        RunApKermit(Arg);
+        FlushInBuffer(Total12);
+        Val56 := Val101;
       end;
     end;
   end;
 end;
 { Ap kermit write text. }
-procedure ApKermitWriteText(Arg3: pointer);
-var Idx3: integer;
+procedure ApKermitWriteText(Arg: pointer);
+var
+  Buf287: array[1..2] of byte;
+  Idx6: integer absolute Buf287;
 begin
-  with PVariant68(Arg3)^ do
-  begin
-    for Idx3 := 1 to ItemIndex85 do
-      write(PDataView(ItemPtr55)^.Buf3[Idx3]);
-  end;
-end;
-{ Process the Kermit packet. }
-procedure ProcessApKermit(Arg2: pointer; Arg3: byte);
-var Idx3: integer;
-  Val23: byte;
-begin
-  with PVariant69(Arg2)^ do
-  begin
-    with PVariant71(ItemPtr56)^ do
-    begin
-      with ItemField23 do
-      begin
-        for Val23 := 1 to ItemValue121 do
-          UILongView(ItemCount44, ItemValue122);
-      end;
-      Idx3 := (KermitSendBuffer[(ItemValue123 - 48)] + ItemIndex86);
-      SetApKermit9(Arg2, Arg3, Idx3);
-      ApKermitCheckStatus(Arg2, POctet(ItemPtr57)^, ItemIndex86, Arg3);
-      if (PDataView(ItemPtr58)^.Temp<>0) then
-      begin
-        SetApKermit7(Arg2);
-        exit;
-      end;
-    end;
-  end;
-  DispatchApKermit2(Arg2);
-  RunApKermit(Arg2);
-end;
-{ Process the Kermit packet. }
-procedure ProcessApKermit2(Arg2: pointer; Arg3: integer);
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Val23: byte;
-  Idx12: integer absolute Arg2;
-  Temp3: TDataView absolute Arg2;
-  padL: array[1..1] of byte;
-begin
-  with PVariant72(Arg2)^ do
-  begin
-    with PVariant73(ItemPtr59)^ do
-    begin
-      with ItemField24 do
-      begin
-        for Val23 := 1 to ItemValue124 do
-          UILongView(ItemCount45, ItemValue125);
-      end;
-      Idx3 := PDataView(ItemPtr60)^.Buf4[Arg3].f;
-      inc(Idx3, KermitRecvBuffer[(ItemValue126 - 48)]);
-      if (((Num8 + 20)>OutBuffFree(ItemIndex88, ItemIndex87)) and (not ApAbsPclStartTimer(Arg2, (Idx3 + 20),
-  ItemIndex89))) then
-      begin
-        if ((DigiNum3Word mod 10000)=2926) then
-          SetApKermit7(Arg2)
-        else
-          DigiLong3View(ItemCount45, 2921);
-        exit;
-      end;
-    end;
-    SetApKermit10(Arg2, 68, PDataView(ItemPtr60)^.Buf6[Arg3].f, Idx3);
-    dec(Idx3, KermitRecvBuffer[(ItemValue126 - 48)]);
-    RunApKermit4(Temp3.Idx, Idx12, PDataView(ItemPtr60)^.Buf10[Arg3].f, Idx3);
-  end;
-  if (DigiNum3Index<>0) then exit;
-  DispatchApKermit2(Arg2);
-  RunApKermit(Arg2);
-end;
-{ Copy the data to the destination. }
-procedure ApKermitCopyData2(Arg3: pointer);
-var Temp11: TVariantFieldRec13;
-begin
-  with PVariant74(Arg3)^ do
-  begin
-    with PVariant75(ItemPtr61)^ do
-    begin
-      if FlagIsSet(ItemIndex91, 8) then
-        Temp11.Temp2 := ItemText4
-      else
-        Temp11.Temp2 := StrCaseCopyText3(ItemText4);
-    end;
-    move(Temp11.Val21, POctet(ItemPtr62)^, Temp11.Val20);
-    ItemIndex90 := Temp11.Val20;
-  end;
-  ProcessApKermit(Arg3, 70);
-end;
-{ Set the Kermit packet. }
-procedure SetApKermit15(Arg2: pointer; Arg3: byte);
-var Val27: byte;
-  Val28: byte;
-begin
-  with PVariant76(Arg2)^ do
-  begin
-    with PVariant77(ItemPtr63)^ do
-    begin
-      Val28 := ItemValue131;
-      ItemIndex92 := Arg3;
-      Val27 := KermitEndBuffer[(ItemValue128 - 48)];
-      if ((ItemValue129<>0) and (ItemValue130<>0)) then
-      begin
-        POctet(ItemPtr64)^ := 68;
-        inc(Val27);
-        SetApKermit9(Arg2, 89, (Val27 + 1));
-        ApKermitCheckStatus(Arg2, POctet(ItemPtr64)^, 1, 89);
-      end
-      else
-        SetApKermit9(Arg2, 89, Val27);
-      DispatchApKermit2(Arg2);
-      RunApKermit(Arg2);
-      ItemValue127 := 0;
-      ItemIndex92 := Val28;
-    end;
-  end;
-end;
-{ Call the Kermit packet. }
-procedure RunApKermit5(Arg2: pointer; Arg3: byte);
-var padL: array[1..4] of byte;
-begin
-  with PVariant78(YP(Arg2)^)^ do
-    SetApKermit9(Arg2, 78, 3);
-  DispatchApKermit2(Arg2);
-  RunApKermit(Arg2);
-end;
-{ Copy the data to the destination. }
-procedure ApKermitCopyData3(Arg3: pointer);
-var Val27: byte;
-  Idx4: integer;
-  Num9: word absolute Idx4;
-begin
-  with PVariant80(Arg3)^ do
-  begin
-    with PVariant81(ItemPtr66)^ do
-    begin
-      ItemValue149 := 0;
-      ItemValue150 := 0;
-      ItemValue148 := 0;
-      ItemValue147 := 0;
-      ItemField27 := KermitRemoteView;
-      move(POctet(ItemPtr67)^, ItemValue142, ItemIndex94);
-      Val27 := ItemValue145;
-      if (((Val27=ItemValue140) and ((Val27>32) and (Val27<63))) or ((Val27>95) and (Val27<127))) then
-        ItemValue148 := 1;
-      Val27 := ItemValue143;
-      if (((Val27>32) and (Val27<63)) or ((Val27>95) and (Val27<127))) then
-      begin
-        ItemValue147 := 1;
-        ItemValue138 := ItemValue143;
-      end;
-      if (ItemValue147=0) then
-      begin
-        Val27 := ItemValue138;
-        if ((((Val27>32) and (Val27<63)) or ((Val27>95) and (Val27<127))) and (ItemValue143=89)) then
-          ItemValue147 := 1;
-      end;
-      if (((ItemValue146 and 2)<>0) and FlagIsSet(ItemIndex100, 8192)) then
-      begin
-        ItemValue141 := (ItemValue141 or 2);
-        Idx4 := ((UnChar(PDataView(ItemPtr67)^.Val12) * 95) + UnChar(PDataView(ItemPtr67)^.Val13));
-        if (Idx4=0) then
-          ItemIndex96 := ItemValue137
-        else
-        begin
-          if ((Num9>0) and (Num9<=1024)) then
-            ItemIndex96 := Idx4
-          else
-            ItemIndex96 := 500;
-        end;
-        ItemValue149 := 1;
-      end;
-      if (((ItemValue146 and 4)<>0) and (FlagIsSet(ItemIndex100, 16384) and (ItemValue149=0))) then
-      begin
-        ItemValue141 := (ItemValue141 or 4);
-        Val27 := (ItemIndex97 and 31);
-        if (Val27<ItemWord24) then
-          ItemIndex95 := Val27;
-        if (Val27>1) then
-          ItemValue150 := 1;
-      end;
-      if (ItemValue136=0) then
-        ItemValue139 := ItemValue144
-      else
-      begin
-        if (ItemValue139<>ItemValue144) then
-          ItemValue139 := 49;
-      end;
-      ItemValue151 := KermitStatesBuffer[(ItemValue139 - 48)];
-      with ItemField26 do
-      begin
-        if (ItemValue149<>0) then
-          ItemIndex99 := ItemIndex93
-        else
-          ItemIndex99 := ItemValue134;
-        ItemIndex98 := (ItemValue135 * 18);
-      end;
-      if (ItemValue150<>0) then
-        ItemIndex101 := KermitRetriesIndex
-      else
-        ItemIndex101 := KermNum3Index;
+  with PFields79(Arg)^ do begin
+    for Idx6 := 1 to Idx2 do begin
+      write(output, chr(POctetAt0(Total9)^[Idx6]));
     end;
   end;
 end;
 { Copy the data to the destination. }
-procedure ApKermitCopyData4(Arg3: pointer);
-var Val27: byte;
+procedure ApKermitCopyData7(Arg: pointer; Arg2: word);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
 begin
-  with PVariant82(Arg3)^ do
-  begin
-    with PVariant83(ItemPtr68)^ do
-    begin
-      if FlagIsSet(ItemIndex103, 8192) then
-      begin
-        ClearFlag(ItemWord26, 16384);
-        with ItemField28 do
-        begin
-          ItemValue35 := (ItemValue35 and 251);
-          ItemIndex28 := 0;
+  with PFields80(Arg)^ do begin
+    with PFields81(Addr)^ do begin
+      Num15 := Buf225[Arg2].v;
+      move(POctetAt02(Total11)^[(Arg2 - 1) * Num6], Addr4^, Num15);
+      Num43 := Num14;
+      Num14 := Buf217[Arg2].v;
+      ProcessApKermit(Arg, 68);
+      Num14 := Num43;
+    end;
+  end;
+end;
+{ Copy the data to the destination. }
+procedure ApKermitCopyData2(Arg: pointer);
+var
+  Val94: array[1..78] of byte;
+  Val113: byte;
+  Val114: byte absolute Val113;
+  Val115: byte;
+  Val116: byte absolute Val115;
+  Temp30: TStr79 absolute Val115;
+begin
+  with PFields82(Arg)^ do begin
+    with PFields83(Addr)^ do begin
+      if FlagIsSet(Num25, 8)<>0 then begin
+        Temp30 := Temp7;
+      end else begin
+        Temp30 := StrCaseCopyText3(Temp7);
+      end;
+    end;
+    move(Val114, Addr4^, Val116);
+    Num15 := Val116;
+  end;
+  ProcessApKermit(Arg, 70);
+end;
+{ Check the result of the port operation. }
+procedure ApKermitSetStatus6(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+  Val94: byte;
+  Val98: byte;
+  Num49: word absolute Val98;
+  Val95: byte;
+  Val117: byte;
+  Val118: byte absolute Val117;
+  Num50: word absolute Val117;
+  Val119: byte;
+  Val120: byte;
+  Num51: word absolute Val120;
+begin
+  with PFields84(Arg)^ do begin
+    with PFields85(Addr)^ do begin
+      SetPortStatus(0);
+      Val4 := 0;
+      Val3 := 0;
+      Temp10 := KermitRemoteView;
+      move(Addr4^, Val58, Num20);
+      Val101 := Val59;
+      if (Val101=Val60) and (((Val101>32) and (Val101<63)) or ((Val101>95) and (Val101<127))) then begin
+        Val4 := 1;
+      end;
+      Val101 := Val61;
+      if ((Val101>32) and (Val101<63)) or ((Val101>95) and (Val101<127)) then begin
+        Val3 := 1;
+        Val62 := Val61;
+      end;
+      if Val3=0 then begin
+        Val101 := Val62;
+        if (((Val101>32) and (Val101<63)) or ((Val101>95) and (Val101<127))) and (Val61=89) then begin
+          Val3 := 1;
         end;
       end;
-      move(ItemValue152, POctet(ItemPtr69)^, 13);
-      PDataView(ItemPtr69)^.Val12 := (ItemWord25 div 95);
-      PDataView(ItemPtr69)^.Val13 := (ItemWord25 mod 95);
-      Val27 := 16;
-      SetApKermit9(Arg3, 89, Val27);
-      PutToChar(Arg3, POctet(ItemPtr69)^);
-      SetApKermit5(Arg3, ToChar(POctet(ItemPtr69)^));
-      PutToChar(Arg3, PDataView(ItemPtr69)^.Val2);
-      SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val2));
-      PutToChar(Arg3, PDataView(ItemPtr69)^.Val3);
-      SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val3));
-      UILongView(ItemCount46, Ctl(PDataView(ItemPtr69)^.Val4));
-      SetApKermit5(Arg3, Ctl(PDataView(ItemPtr69)^.Val4));
-      PutToChar(Arg3, PDataView(ItemPtr69)^.Val5);
-      SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val5));
-      UILongView(ItemCount46, PDataView(ItemPtr69)^.Val6);
-      SetApKermit5(Arg3, PDataView(ItemPtr69)^.Val6);
-      UILongView(ItemCount46, PDataView(ItemPtr69)^.Val7);
-      SetApKermit5(Arg3, PDataView(ItemPtr69)^.Val7);
-      UILongView(ItemCount46, PDataView(ItemPtr69)^.Val8);
-      SetApKermit5(Arg3, PDataView(ItemPtr69)^.Val8);
-      UILongView(ItemCount46, PDataView(ItemPtr69)^.Val9);
-    end;
-    SetApKermit5(Arg3, PDataView(ItemPtr69)^.Val9);
-    PutToChar(Arg3, PDataView(ItemPtr69)^.Val10);
-    SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val10));
-    PutToChar(Arg3, PDataView(ItemPtr69)^.Val11);
-    SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val11));
-    PutToChar(Arg3, PDataView(ItemPtr69)^.Val12);
-    SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val12));
-    PutToChar(Arg3, PDataView(ItemPtr69)^.Val13);
-    SetApKermit5(Arg3, ToChar(PDataView(ItemPtr69)^.Val13));
-    DispatchApKermit2(Arg3);
-    RunApKermit(Arg3);
-    ItemValue154 := 1;
-  end;
-end;
-{ Copy the data to the destination. }
-procedure ApKermitCopyData5(Arg: pointer; Arg3: string);
-var Temp12: TDataView absolute Arg3;
-begin
-  with PVariant84(Arg)^ do
-  begin
-    with PVariant85(ItemPtr70)^ do
-      ItemWord27 := Inc64(ItemWord27);
-    ItemIndex104 := Temp12.Val;
-    move(Temp12.Val2, POctet(ItemPtr71)^, ItemIndex104);
-  end;
-  ProcessApKermit(Arg, 69);
-end;
-{ Return the Kermit packet. }
-function GetApKermit8(Arg3: pointer): boolean;
-begin
-  with PVariant86(Arg3)^ do
-  begin
-    with PVariant87(ItemPtr72)^ do
-    begin
-      if ((DigiNum3Word mod 10000)=9902) then
-        GetApKermit8 := true
-      else
-      begin
-        inc(ItemValue155);
-        if (ItemValue155>ItemWord29) then
-          GetApKermit8 := true
-        else
-        begin
-          GetApKermit8 := false;
-          inc(ItemIndex107);
-          inc(ItemIndex108);
-          if ((ItemValue156<>0) and (ItemValue157<>0)) then
-          with ItemField29 do
-          if ItemWord14>95 then begin
-            ItemWord14 := (ItemWord14 div 2);
-            ItemIndex106 := ItemIndex29;
+      if ((Val63 and 2)<>0) and (FlagIsSet(Num25, 8192)<>0) then begin
+        Val64 := Val64 or 2;
+        with PFields86(Addr4)^ do begin
+          Num49 := ((UnChar(POctetAt11(Total9)^.v)) * 95) + UnChar(Val70);
+        end;
+        if Num49=0 then begin
+          Num26 := Val19;
+        end else begin
+          if (Num49>0) and (Num49<=1024) then begin
+            Num26 := Num49;
+          end else begin
+            Num26 := 500;
+          end;
+        end;
+        Val7 := 1;
+      end;
+      Num50 := Val2;
+      if ((Val63 and 4)<>0) and (FlagIsSet(Num25, 16384)<>0) then begin
+        Val64 := Val64 or 4;
+        Val101 := Val65 and 31;
+        if Val101<Val66 then begin
+          Val66 := Val101;
+          Num50 := Val101;
+        end;
+      end else begin
+        Num50 := 1;
+        Val66 := 1;
+      end;
+      if Val67=23 then begin
+        if (Val68>=49) and (Val68<=51) then begin
+          Val24 := Val68;
+        end else begin
+          if Val24<>Val68 then begin
+            Val24 := 49;
           end;
         end;
       end;
+      Val69 := KermitStatesBuffer[Val24 - 48];
+      Num51 := Num6;
+      with PFields87(@Val19)^ do begin
+        if Val7<>0 then begin
+          Num51 := Num27;
+        end else begin
+          Num51 := Val71;
+        end;
+      end;
+      if Num50>1 then begin
+        Num8 := KermNum4;
+      end else begin
+        Num8 := KermNum3;
+      end;
+      if (Val2<>Num50) or (Num51<>Num6) then begin
+        FreeApKermit2(Arg);
+        Val2 := Val118;
+        Num6 := Num51;
+        if AllocateApKermit2(Arg)=0 then begin
+          FaxCAddr3View(Total12, 8);
+        end;
+      end;
     end;
   end;
 end;
-{ Return the Kermit packet. }
-function GetApKermit9(Arg2: pointer; Arg3: integer): boolean;
-var Idx4: integer;
+{ Copy the data to the destination. }
+procedure ApKermitCopyData4(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
 begin
-  with PVariant88(Arg2)^ do
-  begin
-    with PVariant89(ItemPtr73)^ do
-    begin
-      if ((DigiNum3Word mod 10000)=9902) then
-        GetApKermit9 := true
-      else
-      begin
-        GetApKermit9 := false;
-        Idx4 := GetApKermit5(Arg2, Arg3);
-        if (Idx4>0) then
-        begin
-          inc(PDataView(ItemPtr74)^.Buf8[Idx4].f);
-          if (PDataView(ItemPtr74)^.Buf8[Idx4].f>ItemWord30) then
-            GetApKermit9 := true
-          else
-          begin
-            GetApKermit9 := false;
-            inc(ItemIndex109);
-            inc(ItemIndex110);
-          end;
-        end
-        else
-        begin
-          GetApKermit9 := false;
-          inc(ItemIndex109);
-          inc(ItemIndex110);
-        end;
+  with PFields88(Arg)^ do begin
+    with PFields89(Addr)^ do begin
+      move(Val19, Addr4^, 13);
+      POctetAt11(Total9)^.v := Num26 div 95;
+      POctetAt12(Total9)^.v := Num26 mod 95;
+      Val101 := 16;
+      SetApKermit9(Arg, 89, Val101);
+      PutToChar(Arg, POctetAt03(Total9)^);
+      SetApKermit5(Arg, ToChar(POctetAt03(Total9)^));
+      PutToChar(Arg, POctetAt1(Total9)^.v);
+      SetApKermit5(Arg, ToChar(POctetAt1(Total9)^.v));
+      PutToChar(Arg, POctetAt2(Total9)^.v);
+      SetApKermit5(Arg, ToChar(POctetAt2(Total9)^.v));
+      UIAddr2View(Total12, Ctl(POctetAt3(Total9)^.v));
+      SetApKermit5(Arg, Ctl(POctetAt3(Total9)^.v));
+      PutToChar(Arg, POctetAt4(Total9)^.v);
+      SetApKermit5(Arg, ToChar(POctetAt4(Total9)^.v));
+      UIAddr2View(Total12, POctetAt5(Total9)^.v);
+      SetApKermit5(Arg, POctetAt5(Total9)^.v);
+      UIAddr2View(Total12, POctetAt6(Total9)^.v);
+      SetApKermit5(Arg, POctetAt6(Total9)^.v);
+      UIAddr2View(Total12, POctetAt7(Total9)^.v);
+      SetApKermit5(Arg, POctetAt7(Total9)^.v);
+      UIAddr2View(Total12, POctetAt8(Total9)^.v);
+    end;
+    SetApKermit5(Arg, POctetAt8(Total9)^.v);
+    PutToChar(Arg, POctetAt9(Total9)^.v);
+    SetApKermit5(Arg, ToChar(POctetAt9(Total9)^.v));
+    PutToChar(Arg, POctetAt10(Total9)^.v);
+    SetApKermit5(Arg, ToChar(POctetAt10(Total9)^.v));
+    PutToChar(Arg, POctetAt11(Total9)^.v);
+    SetApKermit5(Arg, ToChar(POctetAt11(Total9)^.v));
+    PutToChar(Arg, POctetAt12(Total9)^.v);
+    SetApKermit5(Arg, ToChar(POctetAt12(Total9)^.v));
+    DispatchApKermit2(Arg);
+    RunApKermit(Arg);
+    Val23 := 1;
+  end;
+end;
+{ Check the result of the port operation. }
+function ApKermitCheckStatus2(Arg: pointer): byte;
+begin
+  with PFields90(Arg)^ do begin
+    with PFields91(Addr)^ do begin
+      Val72 := 1;
+      if (PortStatus mod 10000)=9902 then begin
+        ApKermitCheckStatus2 := 1;
+      end else begin
+        inc(Num16);
+        inc(Num17);
+        ApKermitCheckStatus2 := byte(Num16>Num28);
       end;
     end;
   end;
 end;
 { Call the Kermit packet. }
-procedure RunApKermit6(Arg3: pointer);
-label Branch3;
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Idx7: integer;
-  Num11: word absolute Idx7;
-  Idx8: integer;
-  Num12: word absolute Idx8;
-  Idx13: integer;
-  Val38: byte absolute Idx13;
-  Val39: byte;
-  Idx14: integer;
-  Num15: word absolute Idx14;
+procedure RunApKermit6(Arg: pointer);
+var
+  Buf287: array[1..2] of byte;
+  Num43: word absolute Buf287;
+  Buf288: array[1..2] of byte;
+  Num44: word absolute Buf288;
+  Buf289: array[1..2] of byte;
+  Num45: word absolute Buf289;
+  Buf290: array[1..2] of byte;
+  Val104: byte absolute Buf290;
+  Num46: word absolute Buf290;
+  Val121: byte;
+  Val122: byte absolute Val121;
+  Val94: byte;
+  Val110: byte;
+  Num52: word absolute Val110; label Branch;
   { Return the Kermit packet. }
-  function GetApKermit10(QC: byte; var Idx6): boolean;
-  label Branch4;
-  var Idx15: integer;
-    Num16: word absolute Idx15;
+  function GetApKermit26(Val123: byte; var Temp31): byte;
+  var
+    Val94: byte;
+    Val124: byte;
+    Num53: word absolute Val124;
   begin
-    with PVariant90(Arg3)^ do
-    begin
-      with PVariant91(ItemPtr75)^ do
-        Idx15 := Idx3;
-      integer(Idx6) := 1;
-  Branch4:
-      if ((PDataView(ItemPtr76)^.Buf2[Idx15]=QC) and (Num16<=ItemWord31)) then
-      begin
-        if (word(Idx6)<94) then
-        begin
-          inc(integer(Idx6));
-          inc(Idx15);
-          goto Branch4;
+    with PFields92(Arg)^ do begin
+      with PFields93(Addr)^ do begin
+        Num53 := Num43;
+        word(Temp31) := 1;
+        while (Num53<=Num29) and ((POctetAt0(Total10)^[Num53])=Val123) and (word(Temp31)<94) do begin
+          inc(word(Temp31));
+          inc(Num53);
         end;
+        GetApKermit26 := byte(Val6<word(Temp31));
       end;
-      GetApKermit10 := (ItemValue158<word(Idx6));
     end;
   end;
-  { Return the Kermit packet. }
-  function GetApKermit11: boolean;
+  { Check the result of the port operation. }
+  function ApKermitSetStatus7: byte;
   begin
-    with PVariant92(Arg3)^ do
-    begin
-      with PVariant93(ItemPtr77)^ do
-      begin
-        GetApKermit11 := false;
-        if ((ItemValue161=0) or (Num8<=ItemWord32)) then
-        begin
-          if (Num8>1024) then
-          begin
-            ItemIndex111 := 1024;
-            ItemFlag3 := ApKermitReadBlock(Arg3, POctet(ItemPtr78)^, ItemValue160);
-            if (not ((ItemValue161=0) or (ItemIndex111<>0))) then exit;
-            if (DigiNum3Index=0) then
-            begin
-              Idx3 := 1;
-              inc(ItemCount47, ItemWord32);
-            end
-            else
-            begin
-              SetApKermit7(Arg3);
+    with PFields94(Arg)^ do begin
+      with PFields95(Addr6)^ do begin
+        ApKermitSetStatus7 := 0;
+        if (Val73=0) or (Num43<=Num30) then begin
+          if Num43>1024 then begin
+            Num30 := 1024;
+            Val73 := Temp11(longint(Arg), @Addr7^, @Val74);
+            if (Val73<>0) and (Num30=0) then begin
+              exit;
+            end;
+            if PortStatus=0 then begin
+              Num43 := 1;
+              inc(Total20, Num30);
+            end else begin
+              RunApKermit8(Arg);
               exit;
             end;
           end;
-          GetApKermit11 := true;
+          ApKermitSetStatus7 := 1;
         end;
       end;
     end;
   end;
 begin
-  with PVariant94(Arg3)^ do
-  begin
-    with PVariant95(ItemPtr79)^ do
-    begin
-      if ((ItemValue169<>0) and (ItemWord34>ItemWord33)) then
-      begin
-        DigiNum3Index := 9908;
-        exit;
-      end;
-      with ItemField30 do
-      begin
-        Idx3 := ItemIndex114;
-        Idx7 := 1;
-        Idx14 := 0;
-        if (ItemValue168<>0) then
-          Idx8 := (ItemIndex113 - 5)
-        else
-          Idx8 := (ItemValue165 - 5);
-        while (Num11<Num12) do
-        begin
-          Val39 := PDataView(ItemPtr81)^.Buf2[Idx3];
-          inc(Idx3);
-          inc(Idx14);
-          if ((ItemValue167<>0) and GetApKermit10(Val39, Val38)) then
-          begin
-            PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue164;
-            PDataView(ItemPtr80)^.Buf2[(Idx7 + 1)] := ToChar(Val38);
-            inc(Idx7, 2);
-            inc(Idx3, (Idx13 - 1));
-            inc(Idx14, (Idx13 - 1));
+  with PFields96(Arg)^ do begin
+    with PFields97(Addr8)^ do begin
+      if (Val75<>0) and (Num31>Num32) then begin
+        SetPortStatus(9908);
+      end else begin
+        with PFields98(@Val76)^ do begin
+          Num43 := Num31;
+          Num44 := 1;
+          Num52 := 0;
+          if Val77<>0 then begin
+            Num45 := Num33 - 5;
+          end else begin
+            Num45 := Val76 - 5;
           end;
-          if (ItemValue166<>0) then
-          begin
-            if ((Val39=ItemValue163) or ((ItemValue163 or 128)=Val39)) then
-            begin
-              if IsHiBit(Val39) then
-              begin
-                PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue163;
-                inc(Idx7);
-              end;
-              PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue162;
-              PDataView(ItemPtr80)^.Buf2[(Idx7 + 1)] := ItemValue163;
-              inc(Idx7, 2);
-              goto Branch3;
-            end
-            else
-            begin
-              if IsHiBit(Val39) then
-              begin
-                Val39 := (Val39 and 127);
-                PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue163;
-                inc(Idx7);
+          while Num44<Num45 do begin
+            Val122 := POctetAt0(Total21)^[Num43];
+            inc(Num43);
+            inc(Num52);
+            if (Val78<>0) and (GetApKermit26(Val122, Val104)<>0) then begin
+              POctetAt0(Total22)^[Num44] := Val80;
+              POctetAt0(Total22)^[Num44 + 1] := ToChar(Val104);
+              inc(Num44, 2);
+              inc(Num43, Num46 - 1);
+              inc(Num52, Num46 - 1);
+            end;
+            if Val79<>0 then begin
+              if (Val122=Val81) or ((Val81 or 128)=Val122) then begin
+                if IsHiBit(Val122)<>0 then begin
+                  POctetAt0(Total22)^[Num44] := Val81;
+                  inc(Num44);
+                end;
+                POctetAt0(Total22)^[Num44] := Val82;
+                POctetAt0(Total22)^[Num44 + 1] := Val81;
+                inc(Num44, 2);
+                goto Branch;
+              end else begin
+                if IsHiBit(Val122)<>0 then begin
+                  Val122 := Val122 and 127;
+                  POctetAt0(Total22)^[Num44] := Val81;
+                  inc(Num44);
+                end;
               end;
             end;
-          end;
-          if IsCtl(Val39) then
-          begin
-            PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue162;
-            PDataView(ItemPtr80)^.Buf2[(Idx7 + 1)] := Ctl(Val39);
-            inc(Idx7, 2);
-          end
-          else
-          begin
-            if ((Val39=ItemValue162) or (HiBit(ItemValue162)=Val39)) then
-            begin
-              PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue162;
-              PDataView(ItemPtr80)^.Buf2[(Idx7 + 1)] := Val39;
-              inc(Idx7, 2);
-            end
-            else
-            begin
-              if ((ItemValue167<>0) and ((Val39=ItemValue164) or (HiBit(ItemValue164)=Val39))) then
-              begin
-                PDataView(ItemPtr80)^.Buf2[Idx7] := ItemValue162;
-                PDataView(ItemPtr80)^.Buf2[(Idx7 + 1)] := Val39;
-                inc(Idx7, 2);
-              end
-              else
-              begin
-                PDataView(ItemPtr80)^.Buf2[Idx7] := Val39;
-                inc(Idx7);
+            if IsCtl(Val122)<>0 then begin
+              POctetAt0(Total22)^[Num44] := Val82;
+              POctetAt0(Total22)^[Num44 + 1] := Ctl(Val122);
+              inc(Num44, 2);
+            end else begin
+              if (Val122=Val82) or (HiBit(Val82)=Val122) then begin
+                POctetAt0(Total22)^[Num44] := Val82;
+                POctetAt0(Total22)^[Num44 + 1] := Val122;
+                inc(Num44, 2);
+              end else begin
+                if (Val78<>0) and ((Val122=Val80) or (HiBit(Val80)=Val122)) then begin
+                  POctetAt0(Total22)^[Num44] := Val82;
+                  POctetAt0(Total22)^[Num44 + 1] := Val122;
+                  inc(Num44, 2);
+                end else begin
+                  POctetAt0(Total22)^[Num44] := Val122;
+                  inc(Num44);
+                end;
               end;
             end;
-          end;
-Branch3:
-          if (not GetApKermit11) then
-          begin
-            ItemIndex112 := (Idx7 - 1);
-            dec(ItemCount48, Num15);
-            inc(ItemCount49, Num15);
-            ItemCount50 := ElapsedTime(ItemField31);
-            ItemIndex114 := Idx3;
-            exit;
+            Branch: ;
+            if ApKermitSetStatus7=0 then begin
+              Num34 := Num44 - 1;
+              dec(Total23, Num52);
+              inc(Total24, Num52);
+              Total25 := ElapsedTime(Temp12);
+              Num31 := Num43;
+              exit;
+            end;
           end;
         end;
+        Num34 := Num44 - 1;
+        dec(Total23, Num52);
+        inc(Total24, Num52);
+        Total25 := ElapsedTime(Temp12);
+        Num31 := Num43;
       end;
-      ItemIndex112 := (Idx7 - 1);
-      dec(ItemCount48, Num15);
-      inc(ItemCount49, Num15);
-      ItemCount50 := ElapsedTime(ItemField31);
     end;
-    ItemIndex114 := Idx3;
   end;
 end;
-{ Call the Kermit packet. }
-procedure RunApKermit7(Arg3: pointer);
-label Branch5;
-var Idx3: integer;
-  Num8: word absolute Idx3;
-  Idx7: integer;
-  Num11: word absolute Idx7;
-  Idx8: integer;
-  Num12: word absolute Idx8;
-  Idx13: integer;
-  Val38: byte absolute Idx13;
-  Val39: byte;
-  Idx14: integer;
-  Num15: word absolute Idx14;
-  { Return the Kermit packet. }
-  function GetApKermit12(QC: byte; var Idx6): boolean;
-  label Branch6;
-  var Idx15: integer;
-    Num16: word absolute Idx15;
-  begin
-    with PVariant96(Arg3)^ do
-    begin
-      with PVariant97(ItemPtr82)^ do
-        Idx15 := Idx3;
-      integer(Idx6) := 1;
-  Branch6:
-      if ((PDataView(ItemPtr83)^.Buf2[Idx15]=QC) and (Num16<=ItemWord35)) then
-      begin
-        if (word(Idx6)<94) then
-        begin
-          inc(integer(Idx6));
-          inc(Idx15);
-          goto Branch6;
-        end;
-      end;
-      GetApKermit12 := (ItemValue170<word(Idx6));
-    end;
-  end;
-  { Return the Kermit packet. }
-  function GetApKermit13: boolean;
-  begin
-    with PVariant3(Arg3)^ do
-    begin
-      with PVariant4(ItemPtr)^ do
-      begin
-        GetApKermit13 := false;
-        if (not ((ItemValue3=0) or (Num8<=ItemWord2))) then exit;
-        if (Num8>1024) then
-        begin
-          ItemIndex5 := 1024;
-          ItemFlag := ApKermitReadBlock(Arg3, POctet(ItemPtr2)^, ItemValue2);
-          if (DigiNum3Index=0) then
-          begin
-            Idx3 := 1;
-            inc(ItemCount5, ItemWord2);
-          end
-          else
-          begin
-            SetApKermit7(Arg3);
-            exit;
-          end;
-        end;
-        GetApKermit13 := true;
-      end;
-    end;
-  end;
+{ Start the timeout. }
+procedure ApKermitSetStatusFile(Arg: pointer);
 begin
-  with PVariant5(Arg3)^ do
-  begin
-    with PVariant6(ItemPtr3)^ do
-    begin
-      DigiNum3Index := 0;
-      if ((ItemValue10<>0) and (ItemWord4>ItemWord3)) then
-      begin
-        DigiNum3Index := 9908;
-        exit;
-      end;
-      with ItemField do
-      begin
-        Idx3 := ItemIndex6;
-        Idx7 := 1;
-        Idx14 := 0;
-        Idx8 := (ItemValue7 - 5);
-        while (Num11<Num12) do
-        begin
-          Val39 := PDataView(ItemPtr4)^.Buf2[Idx3];
-          inc(Idx3);
-          inc(Idx14);
-          if ((ItemValue9<>0) and GetApKermit12(Val39, Val38)) then
-          begin
-            PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue6;
-            PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[(Idx7 + 1)] := ToChar(Val38);
-            inc(Idx7, 2);
-            inc(Idx3, (Idx13 - 1));
-            inc(Idx14, (Idx13 - 1));
-          end;
-          if (ItemValue8<>0) then
-          begin
-            if ((Val39=ItemValue5) or ((ItemValue5 or 128)=Val39)) then
-            begin
-              if IsHiBit(Val39) then
-              begin
-                PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue5;
-                inc(Idx7);
-              end;
-              PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue4;
-              PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[(Idx7 + 1)] := ItemValue5;
-              inc(Idx7, 2);
-              goto Branch5;
-            end
-            else
-            begin
-              if IsHiBit(Val39) then
-              begin
-                Val39 := (Val39 and 127);
-                PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue5;
-                inc(Idx7);
-              end;
-            end;
-          end;
-          if IsCtl(Val39) then
-          begin
-            PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue4;
-            PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[(Idx7 + 1)] := Ctl(Val39);
-            inc(Idx7, 2);
-          end
-          else
-          begin
-            if ((Val39=ItemValue4) or (HiBit(ItemValue4)=Val39)) then
-            begin
-              PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue4;
-              PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[(Idx7 + 1)] := Val39;
-              inc(Idx7, 2);
-            end
-            else
-            begin
-              if ((ItemValue9<>0) and ((Val39=ItemValue6) or (HiBit(ItemValue6)=Val39))) then
-              begin
-                PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := ItemValue4;
-                PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[(Idx7 + 1)] := Val39;
-                inc(Idx7, 2);
-              end
-              else
-              begin
-                PDataView(ItemPtr5)^.Buf9[ItemIndex7].f[Idx7] := Val39;
-                inc(Idx7);
-              end;
-            end;
-          end;
-Branch5:
-          if (not GetApKermit13) then
-          begin
-            PDataView(ItemPtr5)^.Buf4[ItemIndex7].f := (Idx7 - 1);
-            PDataView(ItemPtr5)^.Buf7[ItemIndex7].f := 0;
-            PDataView(ItemPtr5)^.Buf8[ItemIndex7].f := 0;
-            PDataView(ItemPtr5)^.Buf5[ItemIndex7].f := ItemIndex8;
-            ItemWord5 := Inc64(ItemWord5);
-            dec(ItemCount6, Num15);
-            inc(ItemCount7, Num15);
-            ItemCount8 := ElapsedTime(ItemField2);
-            ItemIndex6 := Idx3;
-            exit;
+  with PFields99(Arg)^ do begin
+    with PFields100(Addr)^ do begin
+      Val67 := 30;
+      ApKermitCopyData(Arg);
+      Temp13(longint(Arg), 0);
+      Val83 := 0;
+      if (Temp14(longint(Arg)))=0 then begin
+        SetApKermit18(Arg);
+        Val83 := 1;
+      end else begin
+        Total8 := 0;
+        Num14 := Inc64(Num21);
+        Num16 := 0;
+        NewTimer(Val87, 1);
+        Val84 := 0;
+        Total14 := 0;
+        Total16 := 0;
+        Num17 := 0;
+        Total15 := 0;
+        SetPortStatus(0);
+        Temp15(longint(Arg));
+        if PortStatus=0 then begin
+          Val31 := 1;
+          SetApKermit20(Arg, Val41);
+          Val39 := 1;
+          Val42 := 1;
+          fillchar(Val85, 189, 0);
+          Num35 := Num21;
+          Val67 := 26;
+          NewTimer(Val86, Num37);                                       { Start the timeout. }
+        end else begin
+          if PortStatus=9911 then begin
+            Val83 := 1;
+            ApKermitCopyData5(Arg, 'Not allowed to overwrite existing file');
+            SetPortStatus(9911);
+          end else begin
+            Num36 := PortStatus;
+            ApKermitCopyData5(Arg, 'Error opening or writing file');
+            SetPortStatus(Num36);
           end;
         end;
       end;
-      PDataView(ItemPtr5)^.Buf4[ItemIndex7].f := (Idx7 - 1);
-      PDataView(ItemPtr5)^.Buf7[ItemIndex7].f := 0;
-      PDataView(ItemPtr5)^.Buf8[ItemIndex7].f := 0;
-      PDataView(ItemPtr5)^.Buf5[ItemIndex7].f := ItemIndex8;
-      ItemWord5 := Inc64(ItemWord5);
-      dec(ItemCount6, Num15);
-      inc(ItemCount7, Num15);
-      ItemCount8 := ElapsedTime(ItemField2);
     end;
-    ItemIndex6 := Idx3;
   end;
 end;
-{ Check for timeout. }
-procedure ApKermitStartTimerPacket(Arg3: pointer);
-var Val27: byte;
-  Temp13: boolean absolute Val27;
-  Val28: byte;
-  Val23: byte;
-  Val24: byte;
-  Idx8: integer;
-  Idx13: integer;
-  Buf15: array[1..3] of byte;
-  Idx14: integer absolute Buf15;
-  Val40: byte absolute Buf15;
-  Num15: word absolute Buf15;
-  Total3: longint absolute Arg3;
+{ Start the timeout. }
+procedure ApKermitSetStatus8(Arg: pointer);
 begin
-  with PVariant7(Arg3)^ do
-  begin
-    with PVariant8(ItemPtr6)^ do
-    begin
-      ItemIndex23 := 0;
-      ItemValue11 := 0;
-      ItemValue12 := 0;
-      Val28 := 0;
-      Val24 := 0;
-      Val23 := 0;
-      ItemValue18 := 0;
-      ItemValue21 := 0;
-      Val27 := 0;
-      ItemIndex18 := 0;
-      ItemIndex19 := 0;
-      ItemValue23 := 0;
-      ItemCount10 := 0;
-      ItemCount11 := 0;
-      ItemIndex25 := 0;
-      ItemIndex15 := 0;
-      ItemValue30 := 1;
-      SetApKermit2(Arg3);
+  with PFields101(Arg)^ do begin
+    with PFields102(Addr)^ do begin
+      POctetAt107(Total12)^.v := 1;
+      Val89 := 0;
+      SetPortStatus(0);
+      Num14 := 0;
+      Val31 := 0;
+      Val88 := 0;
+      Total14 := 0;
+      Total16 := 0;
+      Num17 := 0;
+      Val72 := 1;
+      Val67 := 21;
+      Val36 := 0;
+      Num36 := 0;
+      fillchar(Val85, 189, 0);
+      Total17 := 0;
+      SetApKermit2(Arg);
+      ShowFirstStatus(Arg);
+      NewTimer(Val90, Num38);
+    end;
+    Val39 := 1;
+    Val42 := 1;
+    Val84 := 0;
+    Val23 := 0;
+  end;
+end;
+{ Start the timeout. }
+function ApKermitSetStatusProtocol(Arg: pointer): byte;
+begin
+  with PFields103(Arg)^ do begin
+    with PFields104(Addr)^ do begin
+      SetPortStatus(Num36);
+      if (PortStatus<>9902) and (GetApKermit14(Arg)<>0) then begin
+        SetPortStatus(9902);
+        NewTimer(Val86, KermNum);
+        Val67 := 29;
+      end;
+      if (Val72<>0) or (TimerExpired(Temp17)<>0) then begin
+        if Val84<>0 then begin
+          Total17 := ElapsedTime(Temp5);
+        end;
+        Temp18(longint(Arg), 0, 0);
+        NewTimer(Val90, Num38);
+        Val72 := 0;
+      end;
+      if Val67 in [22, 24, 26] then begin
+        if UIAddr3View(Total12)<>0 then begin
+          ApKermitSetStatus2(Arg);
+          case PortStatus of
+            0, 9938, 9937: begin
+            end;
+            else begin
+              if ApKermitCheckStatus2(Arg)<>0 then begin
+                Val67 := 30;
+              end;
+            end;
+          end;
+        end else begin
+          if TimerExpired(Temp16)<>0 then begin
+            if ApKermitCheckStatus2(Arg)<>0 then begin
+              Val67 := 30;
+            end else begin
+              SetPortStatus(2923);
+            end;
+          end else begin
+            SetPortStatus(9938);
+          end;
+        end;
+      end;
+      if Val67 in [23, 25, 27] then begin
+        if UIAddr3View(Total12)<>0 then begin
+          ApKermitSetStatus5(Arg);
+          case PortStatus of
+            0, 9955, 9954: begin
+            end;
+            else begin
+              Val72 := 1;
+              if ApKermitCheckStatus2(Arg)<>0 then begin
+                Val67 := 30;
+              end;
+            end;
+          end;
+        end else begin
+          if TimerExpired(Temp16)<>0 then begin
+            Val72 := 1;
+            if ApKermitCheckStatus2(Arg)<>0 then begin
+              Val67 := 30;
+            end else begin
+              SetPortStatus(2923);
+            end;
+          end else begin
+            SetPortStatus(9955);
+          end;
+        end;
+      end;
+      case Val67 of
+        21: begin
+          Num14 := 0;
+          NewTimer(Val86, Num37);                                       { Start the timeout. }
+          Val67 := 22;
+          Num20 := 0;
+        end;
+        22: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 23;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              NewTimer(Val86, Num37);
+            end;
+          end;
+        end;
+        23: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                83: begin
+                  ApKermitSetStatus6(Arg);
+                  if PortStatus=0 then begin
+                    ApKermitCopyData4(Arg);
+                    Num16 := 0;
+                    Val67 := 24;
+                  end else begin
+                    Val67 := 30;
+                  end;
+                end;
+                69: begin
+                  Val67 := 30;
+                end;
+                else begin
+                  Val67 := 22;
+                  NewTimer(Val86, Num37);                               { Start the timeout. }
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 22;
+              NewTimer(Val86, Num37);
+            end;
+          end;
+        end;
+        24: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 25;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              RunApKermit5(longint(Arg));
+            end;
+          end;
+        end;
+        25: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                70: begin
+                  ApKermitSetStatusFile(Arg);
+                end;
+                83: begin
+                  ApKermitSetStatus6(Arg);
+                  if PortStatus=0 then begin
+                    ApKermitCopyData4(Arg);
+                    Num16 := 0;
+                    Val67 := 24;
+                  end else begin
+                    Val67 := 30;
+                  end;
+                end;
+                88: begin
+                  if FlagIsSet(Num25, 4096)<>0 then begin
+                    ApKermitWriteText(Arg);
+                  end;
+                end;
+                66: begin
+                  SetApKermit20(Arg, Val41);
+                  Val67 := 28;
+                end;
+                90: begin
+                  SetApKermit20(Arg, Val41);
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    ApKermitCopyData5(Arg, 'Failed to syncronize protocol');
+                    Val67 := 30;
+                  end;
+                  Val67 := 24;
+                end;
+                else begin
+                  Val67 := 30;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 24;
+              RunApKermit5(longint(Arg));
+              NewTimer(Val86, Num37);                                   { Start the timeout. }
+            end;
+          end;
+        end;
+        26: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 27;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              NewTimer(Val86, Num37);
+            end;
+          end;
+        end;
+        27: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                68: begin
+                  Val72 := 1;
+                  ApKermitSetStatus3(Arg);
+                  if PortStatus=0 then begin
+                    Num16 := 0;
+                    Val67 := 26;
+                    NewTimer(Val86, Num37);                             { Start the timeout. }
+                  end else begin
+                    Num36 := PortStatus;
+                    SetApKermit18(Arg);
+                    SetPortStatus(Num36);
+                    Val67 := 30;
+                  end;
+                end;
+                90: begin
+                  if (POctetAt03(Total9)^)=68 then begin
+                    Val67 := 30;
+                    SetPortStatus(9902);
+                  end else begin
+                    ApKermitSetStatus4(Arg);
+                    Temp19(longint(Arg));
+                    SetPortStatus(0);
+                    Temp13(longint(Arg), 1);
+                    Val31 := 0;
+                    SetApKermit20(Arg, Val41);
+                    Num14 := GetApKermit15(Arg, Idx3);
+                    Num16 := 0;
+                    Val67 := 24;
+                    Val84 := 0;
+                  end;
+                end;
+                70: begin
+                  SetApKermit20(Arg, Val41);
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    ApKermitCopyData5(Arg, 'Failed to syncronize protocol');
+                    Val67 := 30;
+                  end else begin
+                    NewTimer(Val86, Num37);                             { Start the timeout. }
+                  end;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              if Val2=1 then begin
+                RunApKermit5(longint(Arg));
+              end;
+              Val67 := 26;
+              NewTimer(Val86, Num37);
+            end;
+          end;
+        end;
+        28: begin
+          Val67 := 31;
+          ShowLastStatus(Arg);
+          POctetAt107(Total12)^.v := 0;
+        end;
+        29: begin
+          if (TimerExpired(Temp16)<>0) or (OutBuffUsed(Total12)<=1) then begin
+            Val67 := 30;
+          end;
+        end;
+        30: begin
+          if PortStatus=0 then begin
+            SetPortStatus(9902);
+          end;
+          Temp20(longint(Arg));
+          if Val83<>0 then begin
+            Temp13(longint(Arg), 3);
+          end else begin
+            Temp13(longint(Arg), 2);
+          end;
+          Val67 := 31;
+          ShowLastStatus(Arg);
+          POctetAt107(Total12)^.v := 0;
+        end;
+      end;
+    end;
+    if PortStatus=9937 then begin
+      Val36 := 0;
+    end;
+    case PortStatus of
+      9937, 9938, 9954, 9955: begin
+        SetPortStatus(0);
+      end;
+    end;
+    Num36 := PortStatus;
+    case Val67 of
+      22, 23, 24, 25, 26, 27, 29: begin
+        ApKermitSetStatusProtocol := 1;
+      end;
+      21, 30, 28: begin
+        ApKermitSetStatusProtocol := 0;
+      end;
+      31: begin
+        ApKermitSetStatusProtocol := 2;
+      end;
+    end;
+  end;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitCheckStatus3(Arg: pointer);
+var
+  Val100: byte;
+  Val101: byte absolute Val100;
+begin
+  with PFields105(Arg)^ do begin
+    with PFields106(Addr)^ do begin
+      ApKermitSetStatus8(Arg);
+      if PortStatus<>0 then begin
+        exit;
+      end;
       repeat
-        if (TimerExpired(ItemField10) or (ItemValue30<>0)) then
-        begin
-          ItemValue30 := 0;
-          NewTimer(ItemValue29, ItemWord13);                            { Start the timeout. }
-          ItemField4(Total3, 0, 0);
+        Val101 := ApKermitSetStatusProtocol(Arg);
+        if Val101=1 then begin
+          Temp21(longint(Arg));
         end;
-        case ItemValue13 of
-          0:
-          begin
-            ItemIndex23 := 0;
-            if (ItemValue12=0) then
-              ItemValue11 := 0;
-            Idx13 := ItemIndex14;
-            ItemIndex14 := ItemIndex22;
-            DispatchApKermit5(Arg3);
-            ItemIndex14 := Idx13;
-            ItemValue30 := 1;
-            case ItemValue14 of
-              83:
-              begin
-                ApKermitCopyData3(Arg3);
-                ApKermitCopyData4(Arg3);
-                ItemWord12 := Inc64(ItemWord12);
-                ItemIndex24 := 0;
-                ItemValue13 := 1;
-              end;
-              0:
-              begin
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Timeout waiting for RecInit packet');
-                  ItemValue13 := 14;
-                end
-                else
-                begin
-                  RunApKermit5(Arg3, ItemValue26);
-                  ItemValue12 := 1;
-                  ItemValue13 := 0;
-                end;
-              end;
-              69:
-                ItemValue13 := 14;
-            else
-              ApKermitCopyData5(Arg3, 'Failed to syncronize protocol');
-              ItemValue13 := 14;
+      until Val101=2;
+    end;
+  end;
+end;
+{ Start the timeout. }
+procedure ApKermitSetStatus9(Arg: pointer);
+begin
+  with PFields107(Arg)^ do begin
+    with PFields108(Addr)^ do begin
+      Val91 := 1;
+      Num39 := 0;
+      POctetAt107(Total12)^.v := 1;
+      SetPortStatus(0);
+      Num14 := 0;
+      Val31 := 0;
+      Val88 := 0;
+      Total14 := 0;
+      Total16 := 0;
+      Num17 := 0;
+      Val72 := 1;
+      Val67 := 0;
+      Val36 := 0;
+      Num36 := 0;
+      fillchar(Val85, 189, 0);
+      Total17 := 0;
+      SetApKermit2(Arg);
+      ShowFirstStatus(Arg);
+      NewTimer(Val90, Num38);
+    end;
+    Val84 := 0;
+    Val23 := 0;
+  end;
+end;
+{ Start the timeout. }
+function ApKermitSetStatus10(Arg: pointer): byte;
+begin
+  with PFields109(Arg)^ do begin
+    with PFields110(Addr)^ do begin
+      SetPortStatus(Num36);
+      if (PortStatus<>9902) and (GetApKermit14(Arg)<>0) then begin
+        SetPortStatus(9902);
+        NewTimer(Val86, KermNum);
+        Val67 := 18;
+      end;
+      if (Val72<>0) or (TimerExpired(Temp17)<>0) then begin
+        if Val84<>0 then begin
+          Total17 := ElapsedTime(Temp5);
+        end;
+        Temp18(longint(Arg), 0, 0);
+        NewTimer(Val90, Num38);
+        Val72 := 0;
+      end;
+      if Val67 in [1, 5, 9, 12, 15] then begin
+        if UIAddr3View(Total12)<>0 then begin
+          ApKermitSetStatus2(Arg);
+        end else begin
+          if TimerExpired(Temp16)<>0 then begin
+            Val72 := 1;
+            if ApKermitCheckStatus2(Arg)<>0 then begin
+              Val67 := 19;
+            end else begin
+              SetPortStatus(2923);
             end;
-          end;
-          1:
-          begin
-            ItemValue30 := 1;
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              70:
-              begin
-                ApKermitCopyData(Arg3);
-                ItemField7(Total3, 0);
-                ItemValue18 := 1;
-                if (ItemField8(Total3)=0) then
-                begin
-                  SetApKermit6(Arg3);
-                  ItemField7(Total3, 3);
-                  ItemValue18 := 0;
-                  ItemValue13 := 14;
-                end
-                else
-                begin
-                  ApAbsPclAssignFile3(Arg3);
-                  if (DigiNum3Index=0) then
-                  begin
-                    ItemCount13 := 0;
-                    SetApKermit15(Arg3, ItemValue26);
-                    ItemWord12 := Inc64(ItemWord12);
-                    ItemIndex24 := 0;
-                    if (ItemValue22<>0) then
-                      ItemValue13 := 3
-                    else
-                      ItemValue13 := 2;
-                    NewTimer(ItemValue28, 1);                           { Start the timeout. }
-                    ItemCount10 := 0;
-                    ItemCount11 := 0;
-                    ItemIndex25 := 0;
-                    ItemIndex15 := 0;
-                    SetApKermit2(Arg3);
-                  end
-                  else
-                  begin
-                    if (DigiNum3Index=9911) then
-                    begin
-                      ItemField7(Total3, 3);
-                      ApKermitCopyData5(Arg3, 'Not allowed to overwrite existing file');
-                      DigiNum3Index := 9911;
-                      ItemValue18 := 0;
-                    end
-                    else
-                    begin
-                      Idx8 := DigiNum3Index;
-                      ApKermitCopyData5(Arg3, 'Error opening or writing file');
-                      DigiNum3Index := Idx8;
-                    end;
-                    ItemValue13 := 14;
-                  end;
-                end;
-              end;
-              88:
-                ApKermitWriteText(Arg3);
-              66:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                ItemValue13 := 13;
-              end;
-              90:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Failed to syncronize protocol');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-                ItemValue13 := 1;
-              end;
-              0:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Timeout waiting for File packet');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-              end;
-              69:
-                ItemValue13 := 14;
-            else
-              ApKermitCopyData5(Arg3, 'Blockcheck or other error');
-              ItemValue13 := 14;
-            end;
-          end;
-          2:
-          begin
-            ItemValue30 := 1;
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              68:
-              begin
-                if (ItemIndex23=ItemIndex12) then
-                begin
-                  Val23 := ItemField11(Total3, POctet(ItemPtr7)^, ItemIndex11);
-                  if (Val23<>0) then
-                  begin
-                    Idx8 := DigiNum3Index;
-                    SetApKermit6(Arg3);
-                    DigiNum3Index := Idx8;
-                    ItemValue13 := 14;
-                  end
-                  else
-                  begin
-                    ItemCount12 := ElapsedTime(ItemField9);
-                    SetApKermit15(Arg3, ItemValue26);
-                    ItemWord12 := Inc64(ItemWord12);
-                    ItemIndex24 := 0;
-                  end;
-                end
-                else
-                begin
-                  SetApKermit15(Arg3, ItemValue16);
-                  if GetApKermit8(Arg3) then
-                  begin
-                    ApKermitCopyData5(Arg3, 'Timeout waiting for Data packet');
-                    ItemValue13 := 14;
-                  end
-                  else
-                    ItemValue12 := 1;
-                end;
-              end;
-              90:
-              begin
-                if (POctet(ItemPtr7)^=68) then
-                begin
-                  ItemValue13 := 14;
-                  DigiNum3Index := 9902;
-                end
-                else
-                begin
-                  ItemField12(Total3);
-                  DigiNum3Index := 0;
-                  ItemField7(Total3, 1);
-                  ItemValue18 := 0;
-                  SetApKermit15(Arg3, ItemValue26);
-                  ItemWord12 := Inc64(ItemWord12);
-                  ItemIndex24 := 0;
-                  ItemIndex15 := 0;
-                  ItemValue13 := 1;
-                end;
-              end;
-              70:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Failed to syncronize protocol');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-              end;
-              0:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Timeout waiting for Data packet');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-              end;
-            else
-              if ((DigiNum3Index=9902) or ((ItemValue14=69) and (DigiNum3Index=0))) then
-              begin
-                ApKermitCopyData5(Arg3, 'Canceled');
-                ItemValue13 := 14;
-              end
-              else
-              begin
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Blockcheck or other error');
-                  ItemValue13 := 14;
-                end
-                else
-                begin
-                  ItemValue12 := 1;
-                  RunApKermit5(Arg3, ItemValue26);
-                  ItemValue13 := 2;
-                end;
-              end;
-            end;
-          end;
-          3:
-          begin
-            ItemValue30 := 1;
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              68:
-              begin
-                if (ItemIndex12=ItemIndex23) then
-                begin
-                  SetApKermit15(Arg3, ItemValue26);
-                  Val23 := ItemField11(Total3, POctet(ItemPtr7)^, ItemIndex11);
-                  if (Val23<>0) then
-                  begin
-                    Idx8 := DigiNum3Index;
-                    SetApKermit6(Arg3);
-                    DigiNum3Index := Idx8;
-                    ItemValue13 := 14;
-                  end
-                  else
-                  begin
-                    SetApKermit12(Arg3, ItemIndex23);
-                    ItemCount12 := ElapsedTime(ItemField9);
-                    ItemWord12 := Inc64(ItemWord12);
-                    ItemIndex24 := 0;
-                  end;
-                end
-                else
-                begin
-                  if GetApKermit8(Arg3) then
-                  begin
-                    ApKermitCopyData5(Arg3, 'Canceled');
-                    ItemValue13 := 14;
-                  end
-                  else
-                  begin
-                    ItemValue12 := 1;
-                    if (GetApKermit5(Arg3, ItemIndex12)<=0) then
-                      ItemValue13 := 3
-                    else
-                    begin
-                      if ((ItemWord8>ItemWord12) or ((ItemWord12 - ItemWord7)>ItemWord8)) then
-                      begin
-                        Idx14 := ItemIndex12;
-                        while (longint(Idx14)<>Inc64(ItemWord12)) do
-                        begin
-                          RunApKermit5(Arg3, Val40);
-                          Num15 := Inc64(Num15);
-                        end;
-                        ItemValue13 := 3;
-                      end
-                      else
-                      begin
-                        RunApKermit5(Arg3, ItemValue26);
-                        ItemValue13 := 3;
-                      end;
-                    end;
-                  end;
-                end;
-              end;
-              90:
-              begin
-                if (POctet(ItemPtr7)^=68) then
-                begin
-                  ItemValue13 := 14;
-                  DigiNum3Index := 9902;
-                end
-                else
-                begin
-                  ItemField12(Total3);
-                  DigiNum3Index := 0;
-                  ItemField7(Total3, 1);
-                  ItemValue18 := 0;
-                  SetApKermit15(Arg3, ItemValue26);
-                  ItemWord12 := Inc64(ItemWord12);
-                  ItemIndex24 := 0;
-                  ItemIndex15 := 0;
-                  ItemValue13 := 1;
-                end;
-              end;
-              70:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Failed to syncronize protocol');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-              end;
-              0:
-              begin
-                SetApKermit15(Arg3, ItemValue26);
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Timeout waiting for Data packet');
-                  ItemValue13 := 14;
-                end
-                else
-                  ItemValue12 := 1;
-              end;
-            else
-              if (((DigiNum3Word mod 10000)=9902) or ((ItemValue14=69) and (DigiNum3Index=0))) then
-              begin
-                ApKermitCopyData5(Arg3, 'Canceled');
-                ItemValue13 := 14;
-              end
-              else
-              begin
-                if GetApKermit8(Arg3) then
-                begin
-                  ApKermitCopyData5(Arg3, 'Blockcheck or other error');
-                  ItemValue13 := 14;
-                end
-                else
-                begin
-                  ItemValue12 := 1;
-                  RunApKermit5(Arg3, ItemValue26);
-                  ItemValue14 := 68;
-                  ItemValue13 := 3;
-                end;
-              end;
-            end;
-          end;
-          4:
-          begin
-            ItemIndex23 := 0;
-            if (ItemValue12=0) then
-              ItemValue11 := 0;
-            SetApKermit14(Arg3);
-            Idx13 := ItemIndex14;
-            ItemIndex14 := ItemIndex22;
-            DispatchApKermit5(Arg3);
-            ItemIndex14 := Idx13;
-            ItemValue30 := 1;
-            case ItemValue14 of
-              89:
-              begin
-                ApKermitCopyData3(Arg3);
-                ItemValue13 := 5;
-                ItemWord12 := Inc64(ItemWord12);
-                ItemIndex24 := 0;
-                ItemValue17 := 1;
-              end;
-              69:
-                ItemValue13 := 14;
-            else
-              if GetApKermit8(Arg3) then
-                ItemValue13 := 14
-              else
-              begin
-                ItemValue13 := 4;
-                ItemValue12 := 1;
-              end;
-            end;
-          end;
-          5:
-          begin
-            ItemValue30 := 1;
-            SetApKermit2(Arg3);
-            if (ItemField6(Total3, ItemValue27)=0) then
-              ItemValue13 := 14
-            else
-            begin
-              ItemValue30 := 1;
-              ItemField5 := UpperText(ItemText);
-              ApAbsPclAssignFile(Arg3);
-              if (DigiNum3Index<>0) then
-                ItemValue13 := 14
-              else
-              begin
-                ItemValue13 := 6;
-                ItemValue20 := 0;
-                ItemValue21 := 1;
-                ItemField7(Total3, 4);
-              end;
-            end;
-          end;
-          6:
-          begin
-            ItemValue30 := 1;
-            ApKermitCopyData2(Arg3);
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              89:
-              begin
-                if (ItemIndex12=ItemIndex13) then
-                begin
-                  ItemWord12 := Inc64(ItemWord12);
-                  ItemIndex24 := 0;
-                  if (ItemValue22<>0) then
-                  begin
-                    ItemValue13 := 8;
-                    ItemCount9 := 65537;
-                  end
-                  else
-                    ItemValue13 := 7;
-                  ItemIndex16 := 1024;
-                  ItemFlag2 := ApKermitReadBlock(Arg3, POctet(ItemPtr8)^, ItemValue19);
-                  if (DigiNum3Index<>0) then
-                  begin
-                    Idx8 := DigiNum3Index;
-                    SetApKermit6(Arg3);
-                    DigiNum3Index := Idx8;
-                    ItemValue13 := 14;
-                  end
-                  else
-                  begin
-                    ItemCount13 := ItemWord9;
-                    ItemIndex25 := 0;
-                    NewTimer(ItemValue28, 1);                           { Start the timeout. }
-                    ItemIndex17 := 1;
-                    ItemValue12 := 0;
-                    if (ItemValue22=0) then
-                      RunApKermit6(Arg3);
-                    ItemValue30 := 0;
-                  end;
-                end;
-              end;
-              69:
-                ItemValue13 := 14;
-            else
-              if GetApKermit8(Arg3) then
-                ItemValue13 := 14
-              else
-              begin
-                ItemValue12 := 1;
-                ItemValue13 := 6;
-              end;
-            end;
-          end;
-          7:
-          begin
-            ItemValue30 := 1;
-            ProcessApKermit(Arg3, 68);
-            if (DigiNum3Index<>0) then
-              ItemValue13 := 14
-            else
-            begin
-              ItemIndex10 := 0;
-              DispatchApKermit5(Arg3);
-              case ItemValue14 of
-                89:
-                begin
-                  ItemWord12 := Inc64(ItemWord12);
-                  ItemIndex24 := 0;
-                  if ((ItemWord6>0) and (POctet(ItemPtr7)^ in [68, 88])) then
-                  begin
-                    Val23 := 1;
-                    ItemValue13 := 10;
-                  end
-                  else
-                  begin
-                    RunApKermit6(Arg3);
-                    if (DigiNum3Index=9908) then
-                      ItemValue13 := 10
-                    else
-                    begin
-                      if (DigiNum3Index<>0) then
-                        ItemValue13 := 14;
-                    end;
-                  end;
-                end;
-                69:
-                  ItemValue13 := 14;
-                0, 78:
-                begin
-                  if GetApKermit8(Arg3) then
-                    ItemValue13 := 14
-                  else
-                  begin
-                    ItemValue12 := 1;
-                    ItemValue13 := 7;
-                  end;
-                end;
-              else
-                ItemValue13 := 14;
-              end;
-            end;
-          end;
-          8:
-          begin
-            if GetApKermit3(Arg3) then
-            begin
-              if (TimerExpired(ItemField3) or (Val27<>0)) then
-              begin
-                if TimerExpired(ItemField3) then
-                begin
-                  inc(ItemValue25);
-                  if (ItemValue25>ItemWord11) then
-                    ItemValue13 := 14
-                  else
-                  begin
-                    NewTimerSecs(ItemValue24, ItemValue15);
-                    Val27 := 1;
-                    SetApKermit13(Arg3);
-                    ItemValue12 := 1;
-                    ItemValue30 := 1;
-                    ProcessApKermit2(Arg3, ItemValue23);
-                    if (DigiNum3Index<>0) then
-                      ItemValue13 := 14;
-                    ItemValue23 := GetApKermit(Arg3, ItemValue23);
-                    Temp13 := (ItemValue23=ItemIndex19);
-                    ItemValue13 := 9;
-                  end;
-                end
-                else
-                begin
-                  ItemValue30 := 1;
-                  ProcessApKermit2(Arg3, ItemValue23);
-                  if (DigiNum3Index<>0) then
-                    ItemValue13 := 14;
-                  ItemValue23 := GetApKermit(Arg3, ItemValue23);
-                  Temp13 := (ItemValue23=ItemIndex19);
-                  ItemValue13 := 9;
-                end;
-              end
-              else
-                ItemValue13 := 9;
-            end
-            else
-            begin
-              if (ItemValue12<>0) then
-              begin
-                ProcessApKermit2(Arg3, ItemValue23);
-                if (DigiNum3Index<>0) then
-                  ItemValue13 := 14
-                else
-                begin
-                  ItemValue30 := 1;
-                  ItemCount12 := ElapsedTime(ItemField9);
-                  Val27 := 0;
-                  ItemValue23 := GetApKermit(Arg3, ItemValue23);
-                  if (ItemValue23=ItemIndex18) then
-                    ItemValue12 := 0;
-                  ItemValue13 := 9;
-                end;
-                NewTimerSecs(ItemValue24, ItemValue15);
-              end
-              else
-              begin
-                ItemValue25 := 0;
-                ItemValue30 := 1;
-                ItemCount12 := ElapsedTime(ItemField9);
-                RunApKermit7(Arg3);
-                if (DigiNum3Index=9908) then
-                  ItemValue13 := 11
-                else
-                begin
-                  if (DigiNum3Index<>0) then
-                    ItemValue13 := 14
-                  else
-                  begin
-                    ProcessApKermit2(Arg3, ItemIndex18);
-                    Val27 := 0;
-                    if (DigiNum3Index<>0) then
-                      ItemValue13 := 14
-                    else
-                    begin
-                      ItemWord10 := GetApKermit(Arg3, ItemIndex18);
-                      ItemValue13 := 9;
-                    end;
-                    NewTimerSecs(ItemValue24, ItemValue15);
-                  end;
-                end;
-              end;
-            end;
-          end;
-          9:
-          begin
-            if (Val24<>0) then
-              ItemValue13 := 11
-            else
-              ItemValue13 := 8;
-            DigiNum3Index := 0;
-            if GetApKermit7(Arg3) then
-            begin
-              case ItemValue14 of
-                89:
-                begin
-                  if ((ItemWord6>0) and (POctet(ItemPtr7)^ in [88, 90])) then
-                  begin
-                    Val23 := 1;
-                    ItemValue13 := 10;
-                  end
-                  else
-                  begin
-                    SetApKermit11(Arg3, ItemIndex12);
-                    NewTimerSecs(ItemValue24, ItemValue15);
-                    if (Val24<>0) then
-                      ItemValue30 := 1;
-                    ItemValue13 := 8;
-                  end;
-                end;
-                0:
-                begin
-                  SetApKermit13(Arg3);
-                  if (DigiNum3Index<>0) then
-                    ItemValue13 := 14;
-                  ItemValue12 := 1;
-                  ProcessApKermit2(Arg3, ItemValue23);
-                  if (DigiNum3Index<>0) then
-                    ItemValue13 := 14;
-                end;
-                69, 78:
-                begin
-                  if ((DigiNum3Word mod 10000)=9902) then
-                    ItemValue13 := 14
-                  else
-                  begin
-                    if GetApKermit9(Arg3, ItemIndex12) then
-                      ItemValue13 := 14
-                    else
-                    begin
-                      ItemValue12 := 1;
-                      Idx14 := GetApKermit5(Arg3, ItemIndex12);
-                      if (Idx14>0) then
-                      begin
-                        ItemValue23 := Val40;
-                        inc(PDataView(ItemPtr9)^.Buf8[ItemValue23].f);
-                        if (PDataView(ItemPtr9)^.Buf8[ItemValue23].f>ItemWord11) then
-                        begin
-                          ApKermitCopyData5(Arg3, 'Canceled');
-                          ItemValue13 := 14;
-                        end;
-                      end;
-                    end;
-                  end;
-                end;
-              else
-                ItemValue13 := 14;
-              end;
-            end;
-          end;
-          10:
-          begin
-            ItemValue30 := 1;
-            FreeApAbsPcl3(Arg3);
-            DigiNum3Index := 0;
-            ItemField7(Total3, 5);
-            ItemValue21 := 0;
-            ItemIndex9 := 0;
-            if (Val23<>0) then
-            begin
-              ItemIndex9 := 1;
-              POctet(ItemPtr7)^ := 68;
-            end;
-            ProcessApKermit(Arg3, 90);
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              89:
-              begin
-                ItemWord12 := Inc64(ItemWord12);
-                ItemIndex24 := 0;
-                if ((Val23<>0) or (ItemField6(Total3, ItemValue27)=0)) then
-                begin
-                  ItemValue13 := 12;
-                  DigiNum3Index := 0;
-                end
-                else
-                begin
-                  SetApKermit2(Arg3);
-                  ItemField5 := UpperText(ItemText);
-                  ApAbsPclAssignFile(Arg3);
-                  if (DigiNum3Index<>0) then
-                    ItemValue13 := 14
-                  else
-                  begin
-                    ItemValue13 := 6;
-                    ItemIndex19 := 0;
-                    ItemIndex18 := 0;
-                    ItemValue20 := 0;
-                    Val24 := 0;
-                    ItemField7(Total3, 4);
-                    ItemValue21 := 1;
-                    ApTimerStartTimer(36);
-                  end;
-                end;
-              end;
-            else
-              ItemValue13 := 14;
-            end;
-          end;
-          11:
-          begin
-            Val24 := 1;
-            if RunApKermit2(Arg3) then
-              ItemValue13 := 9
-            else
-              ItemValue13 := 10;
-          end;
-          12:
-          begin
-            ItemValue30 := 1;
-            ItemIndex9 := 0;
-            ApTimerStartTimer(36);
-            ProcessApKermit(Arg3, 66);
-            DispatchApKermit5(Arg3);
-            case ItemValue14 of
-              89:
-                ItemValue13 := 13;
-            else
-              ItemValue13 := 14;
-            end;
-          end;
-          13:
-            Val28 := 1;
-          14:
-          begin
-            ItemValue30 := 1;
-            if (DigiNum3Index=0) then
-              DigiNum3Index := 9902;
-            if (ItemValue18<>0) then
-            begin
-              ItemField12(Total3);
-              ItemField7(Total3, 2);
-            end
-            else
-            begin
-              if (ItemValue21<>0) then
-              begin
-                FreeApAbsPcl3(Arg3);
-                ItemField7(Total3, 6);
-              end;
-            end;
-            Val28 := 1;
+          end else begin
+            SetPortStatus(9938);
           end;
         end;
-      until (Val28<>0);
-      FlushInBuffer(ItemIndex21, ItemIndex20);
+      end;
+      if Val67 in [2, 6, 10, 13, 16] then begin
+        if UIAddr3View(Total12)<>0 then begin
+          ApKermitSetStatus5(Arg);
+          case PortStatus of
+            0, 9955, 9954: begin
+            end;
+            else begin
+              Val72 := 1;
+              if ApKermitCheckStatus2(Arg)<>0 then begin
+                Val67 := 19;
+              end;
+            end;
+          end;
+        end else begin
+          if TimerExpired(Temp16)<>0 then begin
+            Val72 := 1;
+            if ApKermitCheckStatus2(Arg)<>0 then begin
+              Val67 := 19;
+            end else begin
+              SetPortStatus(2923);
+            end;
+          end else begin
+            SetPortStatus(9955);
+          end;
+        end;
+      end;
+      case Val67 of
+        0: begin
+          Num14 := 0;
+          SetApKermit14(Arg);
+          NewTimer(Val86, Num37);                                       { Start the timeout. }
+          Val67 := 1;
+        end;
+        1: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 2;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              Val67 := 0;
+            end;
+          end;
+        end;
+        2: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                89: begin
+                  ApKermitSetStatus6(Arg);
+                  if PortStatus=0 then begin
+                    Val67 := 3;
+                    Num16 := 0;
+                    Val23 := 1;
+                  end else begin
+                    Val67 := 19;
+                  end;
+                end;
+                69: begin
+                  Val67 := 19;
+                end;
+                else begin
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    Val67 := 19;
+                  end else begin
+                    Val67 := 0;
+                  end;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 0;
+            end;
+          end;
+        end;
+        3: begin
+          Val72 := 1;
+          SetApKermit2(Arg);
+          if (Temp22(longint(Arg), @Val51))=0 then begin
+            Val67 := 19;
+          end else begin
+            Val72 := 1;
+            Temp8 := UpperText(Temp7);
+            Temp23(longint(Arg));
+            if PortStatus=0 then begin
+              Num29 := 1024;
+              Total8 := 0;
+              Val92 := Temp24(longint(Arg), @Addr5^, @Val93);
+              if PortStatus=0 then begin
+                Total8 := Num29;
+                Num40 := 1;
+                Val88 := 1;
+                Temp13(longint(Arg), 4);
+                Val67 := 4;
+                NewTimer(Val87, 1);                                     { Start the timeout. }
+                Val84 := 1;
+              end else begin
+                Val67 := 19;
+              end;
+            end else begin
+              Val67 := 19;
+            end;
+          end;
+        end;
+        4: begin
+          Val72 := 1;
+          Num14 := Inc64(Num14);
+          ApKermitCopyData2(Arg);
+          NewTimer(Val86, Num37);
+          Val67 := 5;
+        end;
+        5: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 6;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              Val67 := 4;
+            end;
+          end;
+        end;
+        6: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                89: begin
+                  if Num21=Num13 then begin
+                    Num16 := 0;
+                    Val39 := 1;
+                    Val67 := 7;
+                  end else begin
+                    if ApKermitCheckStatus2(Arg)<>0 then begin
+                      Val67 := 19;
+                    end else begin
+                      Val67 := 4;
+                    end;
+                  end;
+                end;
+                90, 69: begin
+                  Val67 := 19;
+                end;
+                else begin
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    Val67 := 19;
+                  end else begin
+                    Val67 := 4;
+                  end;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 4;
+            end;
+          end;
+        end;
+        7: begin
+          if GetApKermit17(Arg)=0 then begin
+            RunApKermit6(Arg);
+            if PortStatus=9908 then begin
+              if GetApKermit18(Arg)<>0 then begin
+                Val67 := 9;
+              end else begin
+                Val67 := 11;
+              end;
+            end else begin
+              Num14 := Inc64(Num14);
+              Val39 := GetApKermit15(Arg, Val39);
+              move(Addr4^, POctetAt02(Total11)^[(word(Val39) - 1) * Num6], Num15);
+              Buf225[Val39].v := Num15;
+              Buf216[Val39].v := 1;
+              Buf217[Val39].v := Num14;
+              Buf273[Val39].v := 0;
+              Num41 := Val39;
+              Val67 := 8;
+              NewTimer(Val86, Num42);                                   { Start the timeout. }
+            end;
+          end else begin
+            Val67 := 9;
+          end;
+        end;
+        8: begin
+          if (Buf226[Num41].v + 20)<OutBuffFree(Total12) then begin
+            Val72 := 1;
+            ApKermitCopyData7(Arg, Num41);
+            Val67 := 9;
+            NewTimer(Val86, Num37);
+          end else begin
+            if TimerExpired(Temp16)<>0 then begin
+              FaxCAddr3View(Total12, 2923);
+              Val67 := 19;
+            end;
+          end;
+        end;
+        9: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 10;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+              Val67 := 7;
+            end;
+            else begin
+              Val67 := 8;
+              NewTimer(Val86, Num42);                                   { Start the timeout. }
+            end;
+          end;
+        end;
+        10: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                89: begin
+                  Num16 := 0;
+                  if (Num20>0) and ((POctetAt03(Total9)^) in [68, 88, 90]) then begin
+                    Val67 := 19;
+                  end else begin
+                    SetApKermit19(longint(Arg), Num21);
+                    Val67 := 7;
+                    NewTimer(Val86, Num37);
+                  end;
+                end;
+                69: begin
+                  Val67 := 19;
+                end;
+                else begin
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    Val67 := 19;
+                  end else begin
+                    Num41 := GetApKermit19(Arg, Num21);
+                    if Num41<>65535 then begin
+                      inc(Buf273[Num41].v);
+                      if Buf273[Num41].v<Num28 then begin
+                        Val67 := 8;
+                        NewTimer(Val86, Num42);                         { Start the timeout. }
+                      end else begin
+                        Val67 := 19;
+                      end;
+                    end else begin
+                      Num41 := Val39;
+                      Val67 := 7;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 8;
+            end;
+          end;
+        end;
+        11: begin
+          Val72 := 1;
+          Temp20(longint(Arg));
+          SetPortStatus(0);
+          Temp13(longint(Arg), 5);
+          Val88 := 0;
+          Num15 := 0;
+          Num14 := Inc64(Num14);
+          ProcessApKermit(Arg, 90);
+          Val67 := 12;
+          NewTimer(Val86, Num37);                                       { Start the timeout. }
+        end;
+        12: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 13;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              Val67 := 11;
+            end;
+          end;
+        end;
+        13: begin
+          case PortStatus of
+            9954: begin
+              case Val5 of
+                89: begin
+                  Num16 := 0;
+                  if (Temp22(longint(Arg), @Val51))=0 then begin
+                    Val67 := 14;
+                    SetPortStatus(0);
+                  end else begin
+                    SetApKermit2(Arg);
+                    Temp8 := UpperText(Temp7);
+                    Temp23(longint(Arg));
+                    if PortStatus=0 then begin
+                      Num29 := 1024;
+                      Total8 := 0;
+                      Val92 := Temp24(longint(Arg), @Addr5^, @Val93);
+                      if PortStatus=0 then begin
+                        Total8 := Num29;
+                        Num40 := 1;
+                        Val88 := 1;
+                        Temp13(longint(Arg), 4);
+                        Val67 := 4;
+                        NewTimer(Val87, 1);                             { Start the timeout. }
+                        Val84 := 1;
+                      end else begin
+                        Val67 := 19;
+                      end;
+                    end else begin
+                      Val67 := 19;
+                    end;
+                  end;
+                end;
+                69: begin
+                  Val67 := 19;
+                end;
+                else begin
+                  if ApKermitCheckStatus2(Arg)<>0 then begin
+                    Val67 := 19;
+                  end else begin
+                    Val67 := 11;
+                  end;
+                end;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 11;
+            end;
+          end;
+        end;
+        14: begin
+          Val72 := 1;
+          Num15 := 0;
+          Num14 := Inc64(Num14);
+          ProcessApKermit(Arg, 66);
+          Val67 := 15;
+        end;
+        15: begin
+          case PortStatus of
+            9937: begin
+              Val67 := 16;
+              Val45 := KermitStartBuffer[shortint(byte(Num20=0))];
+              Num24 := 1;
+            end;
+            9938: begin
+            end;
+            else begin
+              Val67 := 14;
+            end;
+          end;
+        end;
+        16: begin
+          case PortStatus of
+            9954: begin
+              if Val5 in [89] then begin
+                Val67 := 17;
+              end else begin
+                Val67 := 19;
+              end;
+            end;
+            9955: begin
+            end;
+            else begin
+              Val67 := 14;
+            end;
+          end;
+        end;
+        17: begin
+          Val67 := 20;
+          ShowLastStatus(Arg);
+          Val84 := 0;
+          POctetAt107(Total12)^.v := 0;
+        end;
+        18: begin
+          if (TimerExpired(Temp16)<>0) or (OutBuffUsed(Total12)<=1) then begin
+            Val67 := 19;
+          end;
+        end;
+        19: begin
+          if PortStatus=0 then begin
+            SetPortStatus(9902);
+          end;
+          Temp20(longint(Arg));
+          Temp13(longint(Arg), 6);
+          Val67 := 20;
+          ShowLastStatus(Arg);
+          Val84 := 0;
+          POctetAt107(Total12)^.v := 0;
+        end;
+      end;
+    end;
+    if PortStatus=9937 then begin
+      Val36 := 0;
+    end;
+    case PortStatus of
+      9937, 9938, 9954, 9955: begin
+        SetPortStatus(0);
+      end;
+    end;
+    Num36 := PortStatus;
+    case Val67 of
+      1, 2, 5, 6, 9, 10, 12, 13, 15, 16, 18: begin
+        ApKermitSetStatus10 := 1;
+      end;
+      0, 3, 4, 7, 8, 11, 14, 17, 19: begin
+        ApKermitSetStatus10 := 0;
+      end;
+      20: begin
+        ApKermitSetStatus10 := 2;
+      end;
+    end;
+  end;
+end;
+{ Check the result of the port operation. }
+procedure ApKermitCheckStatus4(Arg: pointer);
+begin
+  with PFields111(Arg)^ do begin
+    with PFields112(Addr)^ do begin
+      ApKermitSetStatus9(Arg);
+      if PortStatus<>0 then begin
+        exit;
+      end;
+      Val67 := 0;
+      repeat
+        Temp21(longint(Arg));
+      until ApKermitSetStatus10(Arg)=2;
     end;
   end;
 end;
