@@ -1,0 +1,375 @@
+{
+  "units": [
+    {
+      "name": "TermMain"
+    },
+    {
+      "name": "ExecSwap"
+    },
+    {
+      "name": "Config"
+    },
+    {
+      "name": "TermHelp"
+    },
+    {
+      "name": "Dialogs"
+    },
+    {
+      "name": "TermUI"
+    },
+    {
+      "name": "InfoText"
+    },
+    {
+      "name": "ImportPB"
+    },
+    {
+      "name": "SetupGen"
+    },
+    {
+      "name": "ProtoCfg"
+    },
+    {
+      "name": "ModemCfg"
+    },
+    {
+      "name": "PortCfg"
+    },
+    {
+      "name": "IrqProbe"
+    },
+    {
+      "name": "UserCfg"
+    },
+    {
+      "name": "EntryEd"
+    },
+    {
+      "name": "Startup"
+    },
+    {
+      "name": "TermLogo"
+    },
+    {
+      "name": "RegForm"
+    },
+    {
+      "name": "TermKeys"
+    },
+    {
+      "name": "DialLog"
+    },
+    {
+      "name": "MailInit"
+    },
+    {
+      "name": "FidoMail"
+    },
+    {
+      "name": "FileTags"
+    },
+    {
+      "name": "HostMode"
+    },
+    {
+      "name": "EmsProbe"
+    },
+    {
+      "name": "AnsiAttr"
+    },
+    {
+      "name": "EmsiLink"
+    },
+    {
+      "name": "NodeList"
+    },
+    {
+      "name": "CdPlayer"
+    },
+    {
+      "name": "EmsiReq"
+    },
+    {
+      "name": "Iemsi"
+    },
+    {
+      "name": "FileTime"
+    },
+    {
+      "name": "FaxRecv"
+    },
+    {
+      "name": "PcxImage"
+    },
+    {
+      "name": "CostEdit"
+    },
+    {
+      "name": "TermUtil"
+    },
+    {
+      "name": "ApDigi14"
+    },
+    {
+      "name": "ApFossil"
+    },
+    {
+      "name": "ApInt14"
+    },
+    {
+      "name": "ExtProto"
+    },
+    {
+      "name": "FileMgr"
+    },
+    {
+      "name": "FileAttr"
+    },
+    {
+      "name": "NumFmt"
+    },
+    {
+      "name": "XferWin"
+    },
+    {
+      "name": "ApUart"
+    },
+    {
+      "name": "ApAscii"
+    },
+    {
+      "name": "ApKermit"
+    },
+    {
+      "name": "ApZmodem"
+    },
+    {
+      "name": "ApYmodem"
+    },
+    {
+      "name": "ApXmodem"
+    },
+    {
+      "name": "ApAbsPcl"
+    },
+    {
+      "name": "PhoneBk"
+    },
+    {
+      "name": "CallStat"
+    },
+    {
+      "name": "HelpList"
+    },
+    {
+      "name": "MoreHelp"
+    },
+    {
+      "name": "PhoneSrt"
+    },
+    {
+      "name": "Dialer"
+    },
+    {
+      "name": "RegInfo"
+    },
+    {
+      "name": "LoginMac"
+    },
+    {
+      "name": "ApCom"
+    },
+    {
+      "name": "ApTimer"
+    },
+    {
+      "name": "FileUtil"
+    },
+    {
+      "name": "TermEmul"
+    },
+    {
+      "name": "SoundQ"
+    },
+    {
+      "name": "SoundTmr"
+    },
+    {
+      "name": "ReleaseU"
+    },
+    {
+      "name": "PhoneIO"
+    },
+    {
+      "name": "PhoneImp"
+    },
+    {
+      "name": "CpuProbe"
+    },
+    {
+      "name": "HyperDsk"
+    },
+    {
+      "name": "ApPort"
+    },
+    {
+      "name": "ApMisc"
+    },
+    {
+      "name": "DateCalc"
+    },
+    {
+      "name": "HeapUtil"
+    },
+    {
+      "name": "StrCase"
+    },
+    {
+      "name": "UtilInit"
+    },
+    {
+      "name": "WinPick"
+    },
+    {
+      "name": "KeyInput"
+    },
+    {
+      "name": "TaskEnv"
+    },
+    {
+      "name": "Windows"
+    },
+    {
+      "name": "MouseDrv"
+    },
+    {
+      "name": "MenuFmt"
+    },
+    {
+      "name": "StrUtil"
+    },
+    {
+      "name": "HexTools"
+    },
+    {
+      "name": "Country"
+    },
+    {
+      "name": "ProgPath"
+    },
+    {
+      "name": "Calendar"
+    },
+    {
+      "name": "OverlayM"
+    },
+    {
+      "name": "XmsDrv"
+    },
+    {
+      "name": "OpCrt"
+    },
+    {
+      "name": "BootInit"
+    }
+  ],
+  "link_order": [
+    "Overlay",
+    "BootInit",
+    "Dos",
+    "TTypes",
+    "TermVars",
+    "TermCnst",
+    "TermMain",
+    "ExecSwap",
+    "Config",
+    "TermHelp",
+    "Dialogs",
+    "TermUI",
+    "InfoText",
+    "ImportPB",
+    "SetupGen",
+    "ProtoCfg",
+    "ModemCfg",
+    "PortCfg",
+    "IrqProbe",
+    "UserCfg",
+    "EntryEd",
+    "Startup",
+    "TermLogo",
+    "RegForm",
+    "TermKeys",
+    "DialLog",
+    "MailInit",
+    "FidoMail",
+    "FileTags",
+    "HostMode",
+    "EmsProbe",
+    "AnsiAttr",
+    "EmsiLink",
+    "NodeList",
+    "CdPlayer",
+    "EmsiReq",
+    "Iemsi",
+    "FileTime",
+    "FaxRecv",
+    "PcxImage",
+    "CostEdit",
+    "TermUtil",
+    "ApDigi14",
+    "ApFossil",
+    "ApInt14",
+    "ExtProto",
+    "FileMgr",
+    "FileAttr",
+    "NumFmt",
+    "XferWin",
+    "ApUart",
+    "ApAscii",
+    "ApKermit",
+    "ApZmodem",
+    "ApYmodem",
+    "ApXmodem",
+    "ApAbsPcl",
+    "PhoneBk",
+    "CallStat",
+    "HelpList",
+    "MoreHelp",
+    "PhoneSrt",
+    "Dialer",
+    "RegInfo",
+    "LoginMac",
+    "ApCom",
+    "ApTimer",
+    "FileUtil",
+    "TermEmul",
+    "SoundQ",
+    "SoundTmr",
+    "ReleaseU",
+    "PhoneIO",
+    "PhoneImp",
+    "CpuProbe",
+    "HyperDsk",
+    "ApPort",
+    "ApMisc",
+    "DateCalc",
+    "HeapUtil",
+    "StrCase",
+    "UtilInit",
+    "WinPick",
+    "KeyInput",
+    "TaskEnv",
+    "Windows",
+    "MouseDrv",
+    "MenuFmt",
+    "StrUtil",
+    "HexTools",
+    "Country",
+    "ProgPath",
+    "Calendar",
+    "OverlayM",
+    "XmsDrv",
+    "OpCrt"
+  ]
+}
