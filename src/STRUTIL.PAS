@@ -27,6 +27,8 @@ function RepeatChar(Code: byte; Width: byte): string;
 function PadRight(S: string; Width: byte): string;
 function StrUtilCopyData(Arg: string; Arg2: byte): string;
 function GetStrUtil10(Arg: string; Arg2: word): string;
+function StrUtilGet(Arg: string; Arg2: word): string;
+function StrUtilGet2(Arg: string; Arg2: byte): string;
 function AddBackslash(Path: string): string;
 function StripBackslash(Path: string): string;
 function GetStrUtil11(Arg: word): string;
@@ -54,8 +56,8 @@ uses Dos, Overlay, TermCnst, TermVars, HexTools;
 type
   TDataFields=record case byte of 0: (z: array[1..256] of byte); 1: (p: array[1..2] of byte; v: byte) end;
 var
-  Slot29: longint absolute RandSeed;
-  Slot169: word absolute RandSeed;
+  Slot65: longint absolute RandSeed;
+  Slot168: word absolute RandSeed;
   StrUFlagView: TStr1 absolute StrUFlag;
 { Extract the required part of the string. }
 procedure StrUtilCopyText(var Arg: openstring; Arg2: string; Arg3: byte);
@@ -201,9 +203,9 @@ end;
 { Mark overflow with a question mark. }
 function NumberField(Number: longint; Width: byte): string;
 var
-  Buf190: array[1..22] of byte;
-  Val3: byte absolute Buf190;
-  Temp: TStr20 absolute Buf190;
+  Buf194: array[1..22] of byte;
+  Val3: byte absolute Buf194;
+  Temp: TStr20 absolute Buf194;
 begin
   str(Number: Width, Temp);
   if Val3>Width then begin
@@ -214,8 +216,8 @@ end;
 { Convert the number to decimal without leading blanks. }
 function LongStr(Number: longint): string;
 var
-  Buf191: array[1..12] of byte;
-  Temp2: TStr11 absolute Buf191;
+  Buf195: array[1..12] of byte;
+  Temp2: TStr11 absolute Buf195;
 begin
   str(Number, Temp2);
   LongStr := Temp2;
@@ -223,9 +225,9 @@ end;
 { Fill the field with leading zeroes. }
 function ZeroPad(Number: longint; Width: byte): string;
 var
-  Buf191: array[1..12] of byte;
-  Val4: byte absolute Buf191;
-  Temp2: TStr11 absolute Buf191;
+  Buf195: array[1..12] of byte;
+  Val4: byte absolute Buf195;
+  Temp2: TStr11 absolute Buf195;
 begin
   str(Number, Temp2);
   while Val4<Width do begin
@@ -248,14 +250,14 @@ end;
 { Convert the text to a number. }
 function LeadingNumber(S: string): longint;
 var
-  Buf192: array[1..2] of byte;
-  Idx2: integer absolute Buf192;
-  Num6: word absolute Buf192;
-  Buf193: array[1..4] of byte;
-  Total8: longint absolute Buf193;
-  Num7: word absolute Buf193;
-  Buf194: array[1..6] of byte;
-  Temp3: real absolute Buf194;
+  Buf196: array[1..2] of byte;
+  Idx2: integer absolute Buf196;
+  Num6: word absolute Buf196;
+  Buf197: array[1..4] of byte;
+  Total8: longint absolute Buf197;
+  Num7: word absolute Buf197;
+  Buf198: array[1..6] of byte;
+  Temp3: real absolute Buf198;
 begin
   if (TOctetView5(S).v)=0 then begin
     LeadingNumber := 0;
@@ -285,9 +287,9 @@ end;
 { Convert the number to text. }
 function FormatReal(Arg: real; Arg2: byte; Arg3: byte): string;
 var
-  Buf190: array[1..22] of byte;
-  Val3: byte absolute Buf190;
-  Temp: TStr20 absolute Buf190;
+  Buf194: array[1..22] of byte;
+  Val3: byte absolute Buf194;
+  Temp: TStr20 absolute Buf194;
 begin
   str(Arg: Arg2: Arg3, Temp);
   if Val3>Arg2 then begin
@@ -318,9 +320,9 @@ end;
 { Locate the text in the string. }
 function StrUtilCopyText3(Arg: longint; Arg2: byte): string;
 var
-  Buf190: array[1..22] of byte;
-  Val3: byte absolute Buf190;
-  Temp: TStr20 absolute Buf190;
+  Buf194: array[1..22] of byte;
+  Val3: byte absolute Buf194;
+  Temp: TStr20 absolute Buf194;
 begin
   Temp := NumberField(Arg, 11);
   while pos(' ', Temp)<>0 do begin
@@ -404,7 +406,7 @@ end;
 { Build a row of up to 132 characters. }
 function RepeatChar(Code: byte; Width: byte): string;
 var
-  Buf195: array[1..254] of byte;
+  Buf199: array[1..254] of byte;
   Val11: byte;
   Val12: byte absolute Val11;
   Val13: byte;
@@ -421,9 +423,9 @@ end;
 { Copy the data to the destination. }
 function PadRight(S: string; Width: byte): string;
 var
-  Buf195: array[1..254] of byte;
+  Buf199: array[1..254] of byte;
   Val15: byte;
-  Buf196: array[1..2] of byte absolute Val15;
+  Buf200: array[1..2] of byte absolute Val15;
   Val16: byte absolute Val15;
   Val17: byte;
   Val18: byte absolute Val17;
@@ -435,7 +437,7 @@ begin
     Val18 := Width;
     move(TOctetView6(S).v, Val16, TOctetView5(S).v);
     if (TOctetView5(S).v)<255 then begin
-      fillchar(Buf196[succ(TOctetView5(S).v)], Width - (TOctetView5(S).v), 32);
+      fillchar(Buf200[succ(TOctetView5(S).v)], Width - (TOctetView5(S).v), 32);
     end;
     PadRight := Temp5;
   end;
@@ -443,9 +445,9 @@ end;
 { Copy the data to the destination. }
 function StrUtilCopyData(Arg: string; Arg2: byte): string;
 var
-  Buf195: array[1..254] of byte;
+  Buf199: array[1..254] of byte;
   Val15: byte;
-  Buf196: array[1..2] of byte absolute Val15;
+  Buf200: array[1..2] of byte absolute Val15;
   Val16: byte absolute Val15;
   Val17: byte;
   Val18: byte absolute Val17;
@@ -456,7 +458,7 @@ begin
   end else begin
     if (TOctetView5(Arg).v)<255 then begin
       Val18 := Arg2;
-      move(TOctetView6(Arg).v, Buf196[(Arg2 + 1) - (TOctetView5(Arg).v)], TOctetView5(Arg).v);
+      move(TOctetView6(Arg).v, Buf200[(Arg2 + 1) - (TOctetView5(Arg).v)], TOctetView5(Arg).v);
       fillchar(Val16, Arg2 - (TOctetView5(Arg).v), 32);
       StrUtilCopyData := Temp5;
     end;
@@ -472,6 +474,27 @@ begin
     Arg := Arg+' ';
   end;
   GetStrUtil10 := Arg;
+end;
+{ Str util get. }
+function StrUtilGet(Arg: string; Arg2: word): string;
+var
+  Val5: byte;
+  Val6: byte absolute Val5;
+begin
+  for Val6 := 1 to TFieldRec(Arg2).v do begin
+    Arg := ' '+Arg;
+  end;
+  StrUtilGet := Arg;
+end;
+{ Remove characters from the string. }
+function StrUtilGet2(Arg: string; Arg2: byte): string;
+begin
+  if (TOctetView5(Arg).v)<=Arg2 then begin
+    StrUtilGet2 := Arg;
+  end else begin
+    delete(Arg, Arg2, 255);
+    StrUtilGet2 := Arg+#16;
+  end;
 end;
 { Add backslash. }
 function AddBackslash(Path: string): string;
@@ -497,20 +520,20 @@ end;
 { Return the string value. }
 function GetStrUtil11(Arg: word): string;
 var
-  Buf197: array[1..18] of byte;
-  Buf198: array[0..1] of byte absolute Buf197;
-  Temp6: TStr16 absolute Buf197;
-  Buf199: array[1..2] of byte;
-  Num8: word absolute Buf199;
-  Buf190: array[1..2] of byte;
-  Num9: word absolute Buf190;
+  Buf201: array[1..18] of byte;
+  Buf202: array[0..1] of byte absolute Buf201;
+  Temp6: TStr16 absolute Buf201;
+  Buf203: array[1..2] of byte;
+  Num8: word absolute Buf203;
+  Buf194: array[1..2] of byte;
+  Num9: word absolute Buf194;
 begin
   if Arg<256 then begin
     Temp6 := '00000000';
     for Num8 := 0 to 7 do begin
       Num9 := 1 shl Num8;
       if (Arg and Num9)=Num9 then begin
-        Buf198[8 - Num8] := 49;
+        Buf202[8 - Num8] := 49;
       end;
     end;
   end else begin
@@ -518,7 +541,7 @@ begin
     for Num8 := 0 to 15 do begin
       Num9 := 1 shl Num8;
       if (Arg and Num9)=Num9 then begin
-        Buf198[16 - Num8] := 49;
+        Buf202[16 - Num8] := 49;
       end;
     end;
   end;
@@ -549,9 +572,9 @@ var
   Val6: byte absolute Val5;
   Val2: byte;
   Val19: byte absolute Val2;
-  Buf200: array[1..82] of byte;
-  Val20: byte absolute Buf200;
-  Temp7: TStr80 absolute Buf200;
+  Buf204: array[1..82] of byte;
+  Val20: byte absolute Buf204;
+  Temp7: TStr80 absolute Buf204;
 begin
   Val20 := 0;
   Val6 := 1;
@@ -657,8 +680,8 @@ function GetStrUtil12(Arg: string; Arg2: string): byte;
 var
   Val23: byte;
   Val24: byte absolute Val23;
-  Buf201: byte;
-  Val25: byte absolute Buf201;
+  Buf205: byte;
+  Val25: byte absolute Buf205;
   Val26: byte;
   Val27: byte absolute Val26;
 begin
@@ -684,7 +707,7 @@ var
   Val5: byte;
   Val6: byte absolute Val5;
 begin
-  Slot29 := Arg2;
+  Slot65 := Arg2;
   for Val6 := 1 to TOctetView5(Arg).v do begin
     TOctetView4(Arg).v[Val6] := (TOctetView4(Arg).v[Val6]) xor RunStrUtil(256);
   end;
@@ -693,8 +716,8 @@ end;
 { Return the string value. }
 function GetStrUtil14(Arg: string; Arg2: longint; Arg3: longint): string;
 var
-  Buf202: array[1..4] of byte;
-  Total9: longint absolute Buf202;
+  Buf206: array[1..4] of byte;
+  Total9: longint absolute Buf206;
   Val28: byte;
   Val29: byte absolute Val28;
 begin
@@ -725,9 +748,9 @@ var
   Val19: byte absolute Val2;
   Val21: byte;
   Val22: byte absolute Val21;
-  Buf201: array[1..257] of byte;
-  Val25: byte absolute Buf201;
-  Temp8: string absolute Buf201;
+  Buf205: array[1..257] of byte;
+  Val25: byte absolute Buf205;
+  Temp8: string absolute Buf205;
 begin
   if (pos('%', S)<>0) and ((TOctetView5(S).v)>3) then begin
     Val22 := 1;
@@ -761,9 +784,9 @@ function StrUtilCopyText7(Arg: string): string;
 var
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf203: array[1..257] of byte;
-  Val30: byte absolute Buf203;
-  Temp9: string absolute Buf203;
+  Buf207: array[1..257] of byte;
+  Val30: byte absolute Buf207;
+  Temp9: string absolute Buf207;
 begin
   Val30 := 0;
   for Val6 := 1 to TOctetView5(Arg).v do begin
@@ -785,9 +808,9 @@ function GetStrUtil15(Arg: string): string;
 var
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf203: array[1..257] of byte;
-  Val30: byte absolute Buf203;
-  Temp9: string absolute Buf203;
+  Buf207: array[1..257] of byte;
+  Val30: byte absolute Buf207;
+  Temp9: string absolute Buf207;
 begin
   Val30 := 0;
   Val6 := 1;
@@ -811,8 +834,8 @@ end;
 { Call the string value. }
 function RunStrUtil(Arg: word): word; assembler;
 asm
-    mov ax,Slot169
-    mov bx,word ptr Slot29+2
+    mov ax,Slot168
+    mov bx,word ptr Slot65+2
     mov cx,ax
     mul StrUNum
     shl cx,1
@@ -830,8 +853,8 @@ asm
     add dh,bl
     add ax,1
     adc dx,0
-    mov Slot169,ax
-    mov word ptr Slot29+2,dx
+    mov Slot168,ax
+    mov word ptr Slot65+2,dx
     xor ax,ax
     mov bx,Arg
     or bx,bx
@@ -849,11 +872,11 @@ var
   { Fold the text to upper case. }
   procedure PadStrUtil(var Temp10: openstring);
   var
-    Buf204: array[1..10] of byte;
-    Temp11: string absolute Buf204;
-    Temp12: TStr8 absolute Buf204;
-    Buf205: array[1..4] of byte;
-    Temp13: TStr3 absolute Buf205;
+    Buf208: array[1..10] of byte;
+    Temp11: string absolute Buf208;
+    Temp12: TStr8 absolute Buf208;
+    Buf209: array[1..4] of byte;
+    Temp13: TStr3 absolute Buf209;
   begin
     Temp13 := '   ';
     Val24 := pos('.', Temp10);
@@ -910,31 +933,31 @@ end;
 { Remove characters from the string. }
 function StrUtilDeleteText4(Arg: longint): string;
 var
-  Buf197: array[1..18] of byte;
-  Buf198: array[0..1] of byte absolute Buf197;
-  Temp6: TStr16 absolute Buf197;
-  Buf199: array[1..2] of byte;
-  Num8: word absolute Buf199;
-  Buf190: array[1..2] of byte;
-  Num9: word absolute Buf190;
-  Buf206: array[1..2] of byte;
-  Num10: word absolute Buf206;
+  Buf201: array[1..18] of byte;
+  Buf202: array[0..1] of byte absolute Buf201;
+  Temp6: TStr16 absolute Buf201;
+  Buf203: array[1..2] of byte;
+  Num8: word absolute Buf203;
+  Buf194: array[1..2] of byte;
+  Num9: word absolute Buf194;
+  Buf210: array[1..2] of byte;
+  Num10: word absolute Buf210;
 begin
   Temp6 := NumberField(Arg, 8);
-  if WinPFlag16<>0 then begin
+  if WinPFlag17<>0 then begin
     Num9 := 1;
-    for Num10 := 1 to WinPFlag16 do begin
+    for Num10 := 1 to WinPFlag17 do begin
       Num9 := 10 * Num9;
     end;
     if Num9<=Arg then begin
       delete(Temp6, 1, 1);
-      insert(StrUFlagView, Temp6, 8 - WinPFlag16);
+      insert(StrUFlagView, Temp6, 8 - WinPFlag17);
     end else begin
       delete(Temp6, 1, 2);
-      insert('0'+StrUFlagView, Temp6, 7 - WinPFlag16);
+      insert('0'+StrUFlagView, Temp6, 7 - WinPFlag17);
       for Num8 := 6 to 8 do begin
-        if Buf198[Num8]=32 then begin
-          Buf198[Num8] := 48;
+        if Buf202[Num8]=32 then begin
+          Buf202[Num8] := 48;
         end;
       end;
     end;
@@ -947,9 +970,9 @@ end;
 { Copy the data to the destination. }
 procedure StrUtilCopyData2(Arg: longint; var Arg2; var Arg3);
 var
-  Buf207: array[1..4] of byte;
-  Val31: byte absolute Buf207;
-  Total10: longint absolute Buf207;
+  Buf211: array[1..4] of byte;
+  Val31: byte absolute Buf211;
+  Total10: longint absolute Buf211;
 begin
   move(Arg, Val31, 4);
   word(Arg3) := Total10 and 65535;
@@ -977,5 +1000,5 @@ end;
 begin
   StrUArea := '.';
   StrUFlagView := ',';
-  WinPFlag16 := 2;
+  WinPFlag17 := 2;
 end.

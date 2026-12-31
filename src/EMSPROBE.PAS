@@ -21,7 +21,7 @@ begin
   @CompareA: cmp byte ptr es:[bx],$CF
     jne @StepB
     jmp @DoneE
-  @StepB: mov dx,$1E
+  @StepB: mov dx,$1A
     inc dx
     mov ax,$3D02
     int $21

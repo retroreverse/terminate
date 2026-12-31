@@ -105,7 +105,11 @@ begin
   TaskFlag := 0;
   if byte(dosversion)>=20 then begin
     TaskFlag := 1;
-    UIFlag27Word := ((lo(dosversion) div 10) * 256) + hi(dosversion);
+    if hi(dosversion)>=30 then begin
+      UIFlag27Word := ((hi(dosversion) div 10) * 256) + (hi(dosversion) mod 10);
+    end else begin
+      UIFlag27Word := ((lo(dosversion) div 10) * 256) + hi(dosversion);
+    end;
   end else begin
     TaskFlag2Word := 18048;
     intr(47, Registers(TaskFlag2View));

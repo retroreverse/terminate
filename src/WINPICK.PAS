@@ -33,24 +33,24 @@ uses Dos, Overlay, TermCnst, TermVars, KeyInput, TaskEnv, Windows, MouseDrv, Men
 type
   THandler=function(Arg8: pointer; Arg: pointer): byte;
 var
-  ConfigCharsView: ZSet absolute ConfigChars;
-  AllCharsView: ZSet absolute AllChars;
+  ConfBufView: ZSet absolute ConfBuf;
+  ConfBuf2View: ZSet absolute ConfBuf2;
   HelpFlagView: TStr40 absolute HelpFlag;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   ModeBufBuffer: array[0..1] of TStr80 absolute ModeBuf;
   HelpAddrView: THandler absolute HelpAddr;
   HelpBufPtr: pointer absolute HelpBuf;
   HelpBufView: TCallBack15 absolute HelpBuf;
-  ConfFlag4Buffer: array[0..1] of byte absolute ConfFlag4;
-  ConfFlag14Buffer: array[0..1] of byte absolute ConfFlag14;
-  DialBuf2Buffer: array[0..1] of TStr132 absolute DialBuf2;
+  ConfFlag5Buffer: array[0..1] of byte absolute ConfFlag5;
+  ConfFlag15Buffer: array[0..1] of byte absolute ConfFlag15;
+  DialBufBuffer: array[0..1] of TStr132 absolute DialBuf;
   ConfBuf5Buffer: array[0..1] of word absolute ConfBuf5;
   ConfNumValue: byte absolute ConfNum;
   WinPAddrView: TCallBack15 absolute WinPAddr;
   UIAddrView: TCallBack15 absolute UIAddr;
   Slot66: array[0..1] of record v: byte; f: array[1..21] of byte end absolute ModeFlag2;
   Slot67: array[0..1] of record v: byte; f: array[1..21] of byte end absolute ModeFlag3;
-  Slot152: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WinPFlag14;
+  Slot151: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WinPFlag15;
   StrUFlagView: TStr1 absolute StrUFlag;
 Num6: word absolute $0040: $0017;
 {$F-}
@@ -76,13 +76,13 @@ end;
 { Call the Keyboard BIOS. }
 function WinPickCallDos: byte;
 var
-  Buf190: byte;
-  Buf191: array[1..18] of byte;
+  Buf194: byte;
+  Buf195: array[1..18] of byte;
   Val: byte;
   Val2: byte absolute Val;
-  Buf192: byte;
-  Val3: byte absolute Buf192;
-  Temp: TByteArray20 absolute Buf192;
+  Buf196: byte;
+  Val3: byte absolute Buf196;
+  Temp: TByteArray20 absolute Buf196;
 begin
   Val2 := 2;
   intr(22, Registers(Temp));
@@ -165,16 +165,16 @@ var
   Val6: byte absolute Val5;
 begin
   for Val6 := 16 downto 2 do begin
-    DialBuf2Buffer[Val6] := DialBuf2Buffer[Val6 - 1];
+    DialBufBuffer[Val6] := DialBufBuffer[Val6 - 1];
   end;
   WinPArea := copy(Arg, 1, 133);
 end;
 { Run win pick. }
 procedure RunWinPick3;
 var Val7: byte; Val8: byte absolute Val7; Val9: byte; Val10: byte absolute Val9; Val11: byte; Val12: byte absolute
-Val11; Val4: byte; Val13: byte absolute Val4; Buf193: array[1..2128] of byte; Buf194: array[1..2] of
-array[0..132] of byte absolute Buf193; Val14: byte absolute Buf193; Temp2: TStr132 absolute Buf193; Val15: byte;
-  Val16: byte absolute Val15; Buf195: array[1..3] of byte; Val17: byte absolute Buf195;
+Val11; Val4: byte; Val13: byte absolute Val4; Buf197: array[1..2128] of byte; Buf198: array[1..2] of
+array[0..132] of byte absolute Buf197; Val14: byte absolute Buf197; Temp2: TStr132 absolute Buf197; Val15: byte;
+  Val16: byte absolute Val15; Buf199: array[1..3] of byte; Val17: byte absolute Buf199;
 {$F-}
   { Process win pick. }
   procedure ProcessWinPick;
@@ -184,10 +184,10 @@ array[0..132] of byte absolute Buf193; Val14: byte absolute Buf193; Temp2: TStr1
     Val20: byte;
     Val21: byte absolute Val20;
   begin
-    for Val19 := 1 to WinPFlag4 do begin
-      for Val21 := 0 to byte(WinPFlag5 - 1) do begin
-        Buf194[Val19][Val21] := ReadCellAttr(WinPFlag2 + Val21, (WinPFlag3 + Val19) - 1);
-        PutCellAttr(WinPFlag2 + Val21, (WinPFlag3 + Val19) - 1, SetuFlag);
+    for Val19 := 1 to WinPFlag5 do begin
+      for Val21 := 0 to byte(WinPFlag6 - 1) do begin
+        Buf198[Val19][Val21] := ReadCellAttr(WinPFlag3 + Val21, (WinPFlag4 + Val19) - 1);
+        PutCellAttr(WinPFlag3 + Val21, (WinPFlag4 + Val19) - 1, HostFlag);
       end;
     end;
   end;
@@ -201,9 +201,9 @@ array[0..132] of byte absolute Buf193; Val14: byte absolute Buf193; Temp2: TStr1
     Val20: byte;
     Val21: byte absolute Val20;
   begin
-    for Val19 := 1 to WinPFlag4 do begin
-      for Val21 := 0 to byte(WinPFlag5 - 1) do begin
-        PutCellAttr(WinPFlag2 + Val21, (WinPFlag3 + Val19) - 1, Buf194[Val19][Val21]);
+    for Val19 := 1 to WinPFlag5 do begin
+      for Val21 := 0 to byte(WinPFlag6 - 1) do begin
+        PutCellAttr(WinPFlag3 + Val21, (WinPFlag4 + Val19) - 1, Buf198[Val19][Val21]);
       end;
     end;
   end;
@@ -213,207 +213,207 @@ begin
   Val16 := WindFlag24;
   WindFlag24 := 0;
   DialFlag := 0;
-  if ((WinPFlag3 + WinPFlag4) - 1)>ScreenRows then begin
-    WinPFlag3 := ScreenRows - (WinPFlag4 - 1);
+  if ((WinPFlag4 + WinPFlag5) - 1)>ScreenRows then begin
+    WinPFlag4 := ScreenRows - (WinPFlag5 - 1);
   end;
-  if WinPFlag5>ScreenCols then begin
-    WinPFlag5 := ScreenCols;
+  if WinPFlag6>ScreenCols then begin
+    WinPFlag6 := ScreenCols;
   end;
-  if (WinPFlag2 + WinPFlag5)>ScreenCols then begin
-    WinPFlag2 := 1;
+  if (WinPFlag3 + WinPFlag6)>ScreenCols then begin
+    WinPFlag3 := 1;
   end;
   repeat
-    if WinPFlag6<>0 then begin
-      SetMousePos(WinPFlag2, WinPFlag3);
+    if WinPFlag7<>0 then begin
+      SetMousePos(WinPFlag3, WinPFlag4);
     end;
     ProcessWinPick;
     repeat
-      if (WinPFlag6<>0) and ((MouseCol<>WinPFlag2) or (MouseRow<>WinPFlag3)) then begin
+      if (WinPFlag7<>0) and ((MouseCol<>WinPFlag3) or (MouseRow<>WinPFlag4)) then begin
         WinPickReadKey;
-        WinPFlag2 := MouseCol;
-        WinPFlag3 := MouseRow;
-        if ((WinPFlag3 + WinPFlag4) - 1)>ScreenRows then begin
-          WinPFlag3 := (ScreenRows - WinPFlag4) + 1;
+        WinPFlag3 := MouseCol;
+        WinPFlag4 := MouseRow;
+        if ((WinPFlag4 + WinPFlag5) - 1)>ScreenRows then begin
+          WinPFlag4 := (ScreenRows - WinPFlag5) + 1;
         end;
-        if WinPFlag2>((ScreenCols - WinPFlag5) + 1) then begin
-          WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+        if WinPFlag3>((ScreenCols - WinPFlag6) + 1) then begin
+          WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
         end;
-        SetMousePos(WinPFlag2, WinPFlag3);
+        SetMousePos(WinPFlag3, WinPFlag4);
         ProcessWinPick;
       end;
       RunTaskEnv2;
-    until (KeyReady<>0) or ((WinPFlag6<>0) and (GetMouseDrv<>0));
+    until (KeyReady<>0) or ((WinPFlag7<>0) and (GetMouseDrv<>0));
     if KeyReady<>0 then begin
       LastKey := ReadKeyCode;
     end else begin
-      if (WinPFlag6<>0) and (GetMouseDrv<>0) then begin
-        DialFlag4 := 0;
+      if (WinPFlag7<>0) and (GetMouseDrv<>0) then begin
+        DialFlag5 := 0;
         LastKey := GetMouseDrv2;
         if LastKey=61184 then begin
           LastKey := 13;
-          while MouseRelease(1, Val17, SetuFlag2, MouseKeys)=0 do begin
+          while MouseRelease(1, Val17, SetuFlag2, KeysFlag6)=0 do begin
             RunTaskEnv2;
           end;
         end else begin
           if LastKey=60928 then begin
             WinPickReadKey;
-            WinPFlag2 := 1;
             WinPFlag3 := 1;
+            WinPFlag4 := 1;
             ProcessWinPick;
-            SetMousePos(WinPFlag5, WinPFlag4);
+            SetMousePos(WinPFlag6, WinPFlag5);
             Val8 := 1;
             Val10 := 1;
-            while MouseRelease(2, Val17, SetuFlag2, MouseKeys)=0 do begin
-              if (MouseRow<>WinPFlag4) or (MouseCol<>WinPFlag5) then begin
+            while MouseRelease(2, Val17, SetuFlag2, KeysFlag6)=0 do begin
+              if (MouseRow<>WinPFlag5) or (MouseCol<>WinPFlag6) then begin
                 WinPickReadKey;
-                WinPFlag5 := MouseCol;
-                if WinPFlag5>ScreenCols then begin
-                  WinPFlag5 := ScreenCols;
+                WinPFlag6 := MouseCol;
+                if WinPFlag6>ScreenCols then begin
+                  WinPFlag6 := ScreenCols;
+                end else begin
+                  if WinPFlag6<1 then begin
+                    WinPFlag6 := 1;
+                  end;
+                end;
+                WinPFlag5 := MouseRow;
+                if WinPFlag5>16 then begin
+                  WinPFlag5 := 16;
                 end else begin
                   if WinPFlag5<1 then begin
                     WinPFlag5 := 1;
                   end;
                 end;
-                WinPFlag4 := MouseRow;
-                if WinPFlag4>16 then begin
-                  WinPFlag4 := 16;
-                end else begin
-                  if WinPFlag4<1 then begin
-                    WinPFlag4 := 1;
-                  end;
-                end;
-                SetMousePos(WinPFlag5, WinPFlag4);
+                SetMousePos(WinPFlag6, WinPFlag5);
                 ProcessWinPick;
               end;
             end;
           end;
         end;
-        DialFlag4 := 1;
+        DialFlag5 := 1;
       end;
     end;
     WinPickReadKey;
     case LastKey of
       328: begin
         if GetWinPick4<>0 then begin
-          if WinPFlag4>1 then begin
-            dec(WinPFlag4);
+          if WinPFlag5>1 then begin
+            dec(WinPFlag5);
           end;
         end else begin
-          dec(WinPFlag3);
-          if WinPFlag3<1 then begin
-            WinPFlag3 := (ScreenRows - WinPFlag4) + 1;
+          dec(WinPFlag4);
+          if WinPFlag4<1 then begin
+            WinPFlag4 := (ScreenRows - WinPFlag5) + 1;
           end;
         end;
       end;
       336: begin
         if GetWinPick4<>0 then begin
-          if ((WinPFlag4 + WinPFlag3)>ScreenRows) and (WinPFlag4<16) then begin
-            dec(WinPFlag3);
+          if ((WinPFlag5 + WinPFlag4)>ScreenRows) and (WinPFlag5<16) then begin
+            dec(WinPFlag4);
           end;
-          if WinPFlag4<16 then begin
-            inc(WinPFlag4);
+          if WinPFlag5<16 then begin
+            inc(WinPFlag5);
           end;
         end else begin
-          inc(WinPFlag3);
-          if ((WinPFlag3 + WinPFlag4) - 1)>ScreenRows then begin
-            WinPFlag3 := 1;
+          inc(WinPFlag4);
+          if ((WinPFlag4 + WinPFlag5) - 1)>ScreenRows then begin
+            WinPFlag4 := 1;
           end;
         end;
       end;
       331: begin
         if GetWinPick4<>0 then begin
-          if WinPFlag5>1 then begin
-            dec(WinPFlag5);
+          if WinPFlag6>1 then begin
+            dec(WinPFlag6);
           end;
         end else begin
-          dec(WinPFlag2);
-          if WinPFlag2=0 then begin
-            WinPFlag2 := 1;
+          dec(WinPFlag3);
+          if WinPFlag3=0 then begin
+            WinPFlag3 := 1;
           end;
         end;
       end;
       333: begin
         if GetWinPick4<>0 then begin
-          if (WinPFlag5<ScreenCols) and (WinPFlag5<132) then begin
-            inc(WinPFlag5);
+          if (WinPFlag6<ScreenCols) and (WinPFlag6<132) then begin
+            inc(WinPFlag6);
           end;
-          if WinPFlag2>((ScreenCols - WinPFlag5) + 1) then begin
-            WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+          if WinPFlag3>((ScreenCols - WinPFlag6) + 1) then begin
+            WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
           end;
         end else begin
-          inc(WinPFlag2);
-          if WinPFlag2>((ScreenCols - WinPFlag5) + 1) then begin
-            WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+          inc(WinPFlag3);
+          if WinPFlag3>((ScreenCols - WinPFlag6) + 1) then begin
+            WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
           end;
         end;
       end;
       327: begin
-        if WinPFlag2=1 then begin
-          WinPFlag3 := 1;
+        if WinPFlag3=1 then begin
+          WinPFlag4 := 1;
         end else begin
-          WinPFlag2 := 1;
+          WinPFlag3 := 1;
         end;
       end;
       335: begin
-        if WinPFlag2=((ScreenCols - WinPFlag5) + 1) then begin
-          WinPFlag3 := (ScreenRows - WinPFlag4) + 1;
+        if WinPFlag3=((ScreenCols - WinPFlag6) + 1) then begin
+          WinPFlag4 := (ScreenRows - WinPFlag5) + 1;
         end else begin
-          WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+          WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
         end;
       end;
       329: begin
-        if WinPFlag3>5 then begin
-          dec(WinPFlag3, 5);
+        if WinPFlag4>5 then begin
+          dec(WinPFlag4, 5);
+        end else begin
+          WinPFlag4 := 1;
+        end;
+      end;
+      337: begin
+        if WinPFlag4<(((ScreenRows - WinPFlag5) + 1) - 5) then begin
+          inc(WinPFlag4, 5);
+        end else begin
+          WinPFlag4 := (ScreenRows - WinPFlag5) + 1;
+        end;
+      end;
+      271: begin
+        if WinPFlag3>10 then begin
+          dec(WinPFlag3, 10);
         end else begin
           WinPFlag3 := 1;
         end;
       end;
-      337: begin
-        if WinPFlag3<(((ScreenRows - WinPFlag4) + 1) - 5) then begin
-          inc(WinPFlag3, 5);
-        end else begin
-          WinPFlag3 := (ScreenRows - WinPFlag4) + 1;
-        end;
-      end;
-      271: begin
-        if WinPFlag2>10 then begin
-          dec(WinPFlag2, 10);
-        end else begin
-          WinPFlag2 := 1;
-        end;
-      end;
       9: begin
-        if WinPFlag5<(ScreenCols - 10) then begin
-          if WinPFlag2<((ScreenCols - WinPFlag5) - 10) then begin
-            inc(WinPFlag2, 10);
+        if WinPFlag6<(ScreenCols - 10) then begin
+          if WinPFlag3<((ScreenCols - WinPFlag6) - 10) then begin
+            inc(WinPFlag3, 10);
           end else begin
-            WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+            WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
           end;
         end else begin
-          WinPFlag2 := (ScreenCols - WinPFlag5) + 1;
+          WinPFlag3 := (ScreenCols - WinPFlag6) + 1;
         end;
       end;
       13: begin
-        for Val12 := WinPFlag4 downto 1 do begin
+        for Val12 := WinPFlag5 downto 1 do begin
           Val14 := 0;
-          for Val13 := 0 to byte(WinPFlag5 - 1) do begin
-            Temp2 := Temp2+chr(ReadCellChar(WinPFlag2 + Val13, (WinPFlag3 + Val12) - 1));
+          for Val13 := 0 to byte(WinPFlag6 - 1) do begin
+            Temp2 := Temp2+chr(ReadCellChar(WinPFlag3 + Val13, (WinPFlag4 + Val12) - 1));
           end;
           WinPickCopyText(TrimRight(Temp2));
         end;
-        SmarFlag3 := WinPFlag4;
+        WinPFlag2 := WinPFlag5;
       end;
       90, 122: begin
-        WinPFlag5 := ScreenCols;
-        if WinPFlag5>132 then begin
-          WinPFlag5 := 132;
+        WinPFlag6 := ScreenCols;
+        if WinPFlag6>132 then begin
+          WinPFlag6 := 132;
         end;
-        WinPFlag2 := 1;
         WinPFlag3 := 1;
-        if (WinPFlag4<>16) or (WinPFlag5<>ScreenCols) then begin
-          WinPFlag4 := 16;
+        WinPFlag4 := 1;
+        if (WinPFlag5<>16) or (WinPFlag6<>ScreenCols) then begin
+          WinPFlag5 := 16;
         end else begin
-          WinPFlag4 := 1;
+          WinPFlag5 := 1;
         end;
       end;
     end;
@@ -424,9 +424,9 @@ begin
 end;
 { Run win pick. }
 function RunWinPick4(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; var Arg6: openstring; Arg7: ZSet): word;
-var Buf196: array[1..2] of byte; Idx: integer absolute Buf196; Buf197: array[1..134] of byte; Temp3: TStr133 absolute
-Buf197; Val22: byte; Val23: byte absolute Val22; Val24: byte; Val25: byte absolute Val24; Buf198: array[1..2] of byte;
-  Val26: byte absolute Buf198; Val27: byte; Val28: byte absolute Val27; Temp4: shortint absolute Val27; Val29: byte;
+var Buf200: array[1..2] of byte; Idx: integer absolute Buf200; Buf201: array[1..134] of byte; Temp3: TStr133 absolute
+Buf201; Val22: byte; Val23: byte absolute Val22; Val24: byte; Val25: byte absolute Val24; Buf202: array[1..2] of byte;
+  Val26: byte absolute Buf202; Val27: byte; Val28: byte absolute Val27; Temp4: shortint absolute Val27; Val29: byte;
   Val30: byte absolute Val29; Val31: byte; Val32: byte absolute Val31;
 {$F-}
   { Get win pick. }
@@ -458,8 +458,8 @@ Buf197; Val22: byte; Val23: byte absolute Val22; Val24: byte; Val25: byte absolu
     Val18: byte;
     Val19: byte absolute Val18;
   begin
-    if WinPFlag7=1 then begin
-      WinPFlag7 := 0;
+    if WinPFlag8=1 then begin
+      WinPFlag8 := 0;
       for Val19 := 0 to byte(Arg5 - 1) do begin
         WriteAt(Arg + Val19, Arg2, chr(WinPFlag));
       end;
@@ -470,9 +470,12 @@ Buf197; Val22: byte; Val23: byte absolute Val22; Val24: byte; Val25: byte absolu
   end;
 {$F+}
 begin
+  if UserFlag2<>0 then begin
+    WinPFlag2 := 0;
+  end;
   Val28 := 0;
   WindowsCallDos2(Val23, Val25);
-  if WinPFlag9<>0 then begin
+  if WinPFlag10<>0 then begin
     RunWindows5;
   end else begin
     RunWindows3;
@@ -490,7 +493,7 @@ begin
   Val30 := 1;
   LastKey := 0;
   repeat
-    if (WinPFlag7=0) and (Val30<>0) then begin
+    if (WinPFlag8=0) and (Val30<>0) then begin
       Val30 := 0;
       Val26 := Arg4;
       DrawWinPick;
@@ -510,19 +513,19 @@ begin
     if LastKey<>27 then begin
       case LastKey of
         331: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           if Idx>0 then begin
             dec(Idx);
           end;
         end;
         333: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           if byte(Arg6[0])>Idx then begin
             inc(Idx);
           end;
         end;
         372: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           inc(Idx);
           while (byte(Arg6[Idx])<>32) and (byte(Arg6[0])>Idx) do begin
             inc(Idx);
@@ -540,7 +543,7 @@ begin
           end;
         end;
         371: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           dec(Idx);
           if byte(Arg6[Idx])=32 then begin
             while (byte(Arg6[Idx])=32) and (Idx>0) do begin
@@ -564,8 +567,8 @@ begin
             if Val28=17 then begin
               Val28 := 1;
             end;
-            Arg6 := copy(DialBuf2Buffer[Temp4], 1, Arg5);
-            WinPFlag7 := 1;
+            Arg6 := copy(DialBufBuffer[Temp4], 1, Arg5);
+            WinPFlag8 := 1;
             Val30 := 1;
             Val26 := GetWindows(Arg4);
             Idx := byte(Arg6[0]);
@@ -578,8 +581,8 @@ begin
             if Temp4<=0 then begin
               Val28 := 16;
             end;
-            Arg6 := copy(DialBuf2Buffer[Temp4], 1, Arg5);
-            WinPFlag7 := 1;
+            Arg6 := copy(DialBufBuffer[Temp4], 1, Arg5);
+            WinPFlag8 := 1;
             Val30 := 1;
             Val26 := GetWindows(Arg4);
             Idx := byte(Arg6[0]);
@@ -587,16 +590,16 @@ begin
           end;
         end;
         327: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           Idx := 0;
         end;
         335: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           Idx := byte(Arg6[0]);
         end;
         338: begin
-          WinPFlag9 := byte(WinPFlag9=0);
-          if WinPFlag9<>0 then begin
+          WinPFlag10 := byte(WinPFlag10=0);
+          if WinPFlag10<>0 then begin
             RunWindows5;
           end else begin
             RunWindows3;
@@ -608,7 +611,7 @@ begin
           WriteAt(Arg, Arg2, GetWinPick8(Arg6)+chr(WinPFlag));
         end;
         8: begin
-          WinPFlag7 := 0;
+          WinPFlag8 := 0;
           if Idx>0 then begin
             delete(Arg6, Idx, 1);
             WriteAt(Arg, Arg2, GetWinPick8(Arg6)+chr(WinPFlag));
@@ -616,17 +619,17 @@ begin
           end;
         end;
         286, 16..255: begin
-          if (WinPFlag8 in Arg7) or (LastKey=286) then begin
+          if (WinPFlag9 in Arg7) or (LastKey=286) then begin
             DrawWinPick2;
             if (Arg5>Idx) and (byte(Arg6[0])<=Arg5) then begin
               if (UserFlag<>0) and (LastKey<>286) then begin
                 if byte(Arg6[0])=Idx then begin
-                  Arg6 := Arg6+chr(UpperCode(WinPFlag8));
+                  Arg6 := Arg6+chr(UpperCode(WinPFlag9));
                 end else begin
-                  if (WinPFlag9<>0) and (byte(Arg6[0])<Arg5) then begin
-                    insert(chr(UpperCode(WinPFlag8)), Arg6, Idx + 1);
+                  if (WinPFlag10<>0) and (byte(Arg6[0])<Arg5) then begin
+                    insert(chr(UpperCode(WinPFlag9)), Arg6, Idx + 1);
                   end else begin
-                    byte(Arg6[Idx + 1]) := UpperCode(WinPFlag8);
+                    byte(Arg6[Idx + 1]) := UpperCode(WinPFlag9);
                   end;
                 end;
               end else begin
@@ -636,7 +639,7 @@ begin
                   end else begin
                     Val32 := 0;
                   end;
-                  if ShowWindows(CentreCol - 20, 2, SetuFlag17, SetuFlag15, SetuFlag13, SetuFlag16, Val32, 0)=27 then
+                  if ShowWindows(CentreCol - 20, 2, HostFlag14, HostFlag12, HostFlag10, HostFlag13, Val32, 0)=27 then
   begin
                     LastKey := 65278;
                   end else begin
@@ -649,16 +652,16 @@ begin
                 end;
                 if LastKey<>65278 then begin
                   if byte(Arg6[0])=Idx then begin
-                    Arg6 := Arg6+chr(WinPFlag8);
+                    Arg6 := Arg6+chr(WinPFlag9);
                   end else begin
-                    if WinPFlag9<>0 then begin
+                    if WinPFlag10<>0 then begin
                       if byte(Arg6[0])<Arg5 then begin
-                        insert(chr(WinPFlag8), Arg6, Idx + 1);
+                        insert(chr(WinPFlag9), Arg6, Idx + 1);
                       end else begin
                         dec(Idx);
                       end;
                     end else begin
-                      byte(Arg6[Idx + 1]) := WinPFlag8;
+                      byte(Arg6[Idx + 1]) := WinPFlag9;
                     end;
                   end;
                   LastKey := 0;
@@ -684,11 +687,11 @@ LastKey=9) or (LastKey=315)));
       end;
     end;
   end;
-  UserFlag51 := Arg3;
+  UserFlag50 := Arg3;
   ProcessWindows3(Arg, Arg2, 32, Arg5);
   WriteAt(Arg, Arg2, GetWinPick8(Arg6));
   SetCursorPos(Val23, Val25);
-  WinPFlag7 := 1;
+  WinPFlag8 := 1;
   RunWinPick4 := LastKey;
 end;
 { Write the text in the active window. }
@@ -702,7 +705,7 @@ var
 begin
   Temp6 := LongStr(byte(Arg7));
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp6, ConfigCharsView);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp6, ConfBufView);
   UserFlag2 := 1;
   Num8 := LeadingNumber(Temp6);
   if Arg6<Num8 then begin
@@ -724,7 +727,7 @@ var
 begin
   Temp7 := chr(byte(Arg5));
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, 1, Temp7, AllCharsView);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, 1, Temp7, ConfBuf2View);
   UserFlag2 := 1;
   byte(Arg5) := Val12;
   GetWinPick9 := LastKey;
@@ -737,7 +740,7 @@ var
 begin
   Temp8 := LongStr(word(Arg7));
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp8, ConfigCharsView);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp8, ConfBufView);
   UserFlag2 := 1;
   word(Arg7) := LeadingNumber(Temp8);
   if word(Arg7)>Arg6 then begin
@@ -754,7 +757,7 @@ var
 begin
   Temp8 := LongStr(integer(Arg7));
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp8, ConfigCharsView+[45]);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp8, ConfBufView+[45]);
   UserFlag2 := 1;
   word(Arg7) := LeadingNumber(Temp8);
   if integer(Arg7)>Arg6 then begin
@@ -766,12 +769,12 @@ end;
 { Write the text in the active window. }
 function DrawWinPick6(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: longint; var Arg7): word;
 var
-  Buf199: array[1..16] of byte;
-  Temp9: TStr15 absolute Buf199;
+  Buf203: array[1..16] of byte;
+  Temp9: TStr15 absolute Buf203;
 begin
   Temp9 := LongStr(longint(Arg7));
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp9, ConfigCharsView);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp9, ConfBufView);
   UserFlag2 := 1;
   longint(Arg7) := LeadingNumber(Temp9);
   if longint(Arg7)>Arg6 then begin
@@ -783,16 +786,16 @@ end;
 { Write the text in the active window. }
 function DrawWinPick7(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: longint; var Arg7): word;
 var
-  Buf199: array[1..16] of byte;
-  Val36: byte absolute Buf199;
-  Temp9: TStr15 absolute Buf199;
-  Buf192: array[1..4] of byte;
-  Total8: longint absolute Buf192;
+  Buf203: array[1..16] of byte;
+  Val36: byte absolute Buf203;
+  Temp9: TStr15 absolute Buf203;
+  Buf196: array[1..4] of byte;
+  Total8: longint absolute Buf196;
   Val37: byte;
   Val38: byte absolute Val37;
 begin
   Total8 := 1;
-  for Val38 := 1 to WinPFlag16 do begin
+  for Val38 := 1 to WinPFlag17 do begin
     Total8 := Total8 * 10;
   end;
   Arg6 := Arg6 * Total8;
@@ -804,40 +807,40 @@ begin
   end;
   if longint(Arg7)=0 then begin
     Temp9 := '0';
-    if WinPFlag16<>0 then begin
+    if WinPFlag17<>0 then begin
       Temp9 := Temp9+StrUFlagView;
-      for Val38 := 1 to WinPFlag16 do begin
+      for Val38 := 1 to WinPFlag17 do begin
         Temp9 := Temp9+'0';
       end;
     end;
   end else begin
-    if WinPFlag16=0 then begin
+    if WinPFlag17=0 then begin
       Temp9 := LongStr(longint(Arg7));
     end else begin
       if longint(Arg7)<Total8 then begin
-        Temp9 := ZeroPad(longint(Arg7), WinPFlag16);
+        Temp9 := ZeroPad(longint(Arg7), WinPFlag17);
       end else begin
         Temp9 := LongStr(longint(Arg7));
       end;
-      insert(StrUFlagView, Temp9, (Val36 - WinPFlag16) + 1);
+      insert(StrUFlagView, Temp9, (Val36 - WinPFlag17) + 1);
     end;
   end;
   UserFlag2 := 0;
-  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp9, ConfigCharsView+[WinPFlag15]);
+  LastKey := RunWinPick4(Arg, Arg2, Arg3, Arg4, Arg5, Temp9, ConfBufView+[WinPFlag16]);
   UserFlag2 := 1;
-  if (pos(chr(WinPFlag15), Temp9))<>0 then begin
-    longint(Arg7) := (LeadingNumber(copy(Temp9, 1, (pos(chr(WinPFlag15), Temp9)) - 1))) * Total8;
-    Temp9 := copy(Temp9, (pos(chr(WinPFlag15), Temp9)) + 1, WinPFlag16);
-    if Val36=WinPFlag16 then begin
+  if (pos(chr(WinPFlag16), Temp9))<>0 then begin
+    longint(Arg7) := (LeadingNumber(copy(Temp9, 1, (pos(chr(WinPFlag16), Temp9)) - 1))) * Total8;
+    Temp9 := copy(Temp9, (pos(chr(WinPFlag16), Temp9)) + 1, WinPFlag17);
+    if Val36=WinPFlag17 then begin
       inc(longint(Arg7), LeadingNumber(Temp9));
     end else begin
-      if Val36=(WinPFlag16 - 1) then begin
+      if Val36=(WinPFlag17 - 1) then begin
         inc(longint(Arg7), LeadingNumber(Temp9) * 10);
       end else begin
-        if Val36=(WinPFlag16 - 2) then begin
+        if Val36=(WinPFlag17 - 2) then begin
           inc(longint(Arg7), LeadingNumber(Temp9) * 100);
         end else begin
-          if Val36=(WinPFlag16 - 3) then begin
+          if Val36=(WinPFlag17 - 3) then begin
             inc(longint(Arg7), LeadingNumber(Temp9) * 1000);
           end;
         end;
@@ -898,9 +901,9 @@ var
   Val43: byte absolute Val42;
   Val34: byte;
   Val35: byte absolute Val34;
-  Buf190: array[1..132] of byte;
+  Buf194: array[1..132] of byte;
   Val44: byte;
-  Buf200: array[0..1] of byte absolute Val44;
+  Buf204: array[0..1] of byte absolute Val44;
   Val45: byte;
   Val46: byte absolute Val45;
   Num9: word absolute Val45;
@@ -919,8 +922,8 @@ begin
   Val56 := CursorRow;
   LastKey := 0;
   RunMouseDrv16;
-  if WinPFlag12=0 then begin
-    WinPFlag12 := ScreenRows;
+  if WinPFlag13=0 then begin
+    WinPFlag13 := ScreenRows;
   end;
   if byte(Arg3)>Arg2 then begin
     byte(Arg3) := Arg2;
@@ -929,14 +932,14 @@ begin
       byte(Arg3) := 1;
     end;
   end;
-  Val12 := UserFlag51;
+  Val12 := UserFlag50;
   if (Arg7<>1) and (Arg7<>2) then begin
     fillchar(HelpArea3, 2025, 0);
   end;
   Val43 := 0;
   Val41 := byte(Arg3);
   if Arg6=0 then begin
-    if Slot152[WindFlag14].v=0 then begin
+    if Slot151[WindFlag14].v=0 then begin
       Val40 := (Slot67[WindFlag14].v - Slot66[WindFlag14].v) - 1;
     end else begin
       Val40 := (Slot67[WindFlag14].v - Slot66[WindFlag14].v) - 2;
@@ -948,19 +951,19 @@ begin
   repeat
     StartClock(6);                                                      { Mark the start of the interval. }
     WinPAddrView;
-    if ConfFlag4Buffer[Val41]=0 then begin
-      while (ConfFlag4Buffer[Val41]=0) and (Val41<Arg2) and (Val41<25) do begin
+    if ConfFlag5Buffer[Val41]=0 then begin
+      while (ConfFlag5Buffer[Val41]=0) and (Val41<Arg2) and (Val41<25) do begin
         inc(Val41);
       end;
-      if ConfFlag4Buffer[Val41]=0 then begin
-        while (ConfFlag4Buffer[Val41]=0) and (Val41>1) do begin
+      if ConfFlag5Buffer[Val41]=0 then begin
+        while (ConfFlag5Buffer[Val41]=0) and (Val41>1) do begin
           dec(Val41);
         end;
       end;
     end;
     if Val43<>Val41 then begin
       for Val35 := Arg5 to Val40 do begin
-        Buf200[Val35] := ReadCellAttr(Val35, (Val41 + Arg) - 1);
+        Buf204[Val35] := ReadCellAttr(Val35, (Val41 + Arg) - 1);
         PutCellAttr(Val35, (Val41 + Arg) - 1, Arg4);
       end;
       Val35 := Arg5;
@@ -971,8 +974,8 @@ begin
     end;
     if (Arg7=1) and (LastKey<>10) and (Val41<=25) then begin
       WindFlag24 := 0;
-      UserFlag51 := 7;
-      WriteAt(WinPFlag11, WinPFlag12, PadRight(ModeBufBuffer[Val41], WinPFlag10));
+      UserFlag50 := 7;
+      WindowsCopyText(WinPFlag12, WinPFlag13, PadRight(ModeBufBuffer[Val41], WinPFlag11));
       WindFlag24 := 1;
     end;
     if LastKey=10 then begin
@@ -983,7 +986,7 @@ begin
     end else begin
       if XferFlag8<>0 then begin
         if Arg7=1 then begin
-          RunWindows10(WinPFlag11, WinPFlag12);
+          RunWindows10(WinPFlag12, WinPFlag13);
         end else begin
           StartTone(1000);
           WaitMillis(50);
@@ -993,7 +996,7 @@ begin
         end;
       end;
     end;
-    if WinPFlag6<>0 then begin
+    if WinPFlag7<>0 then begin
       RunMouseDrv15;
     end;
     while (GetMouseDrv3=0) and (HelpAddrView(@Val54, @Val56)=0) do begin
@@ -1048,13 +1051,13 @@ begin
             Val41 := Arg2;
           end;
           if Val41<=25 then begin
-            while (ConfFlag4Buffer[Val41]=0) and (Val41>1) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41>1) do begin
               dec(Val41);
             end;
-            if (Val41=1) and (ConfFlag4Buffer[Val41]=0) then begin
+            if (Val41=1) and (ConfFlag5Buffer[Val41]=0) then begin
               Val41 := Arg2;
             end;
-            while (ConfFlag4Buffer[Val41]=0) and (Val41>1) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41>1) do begin
               dec(Val41);
             end;
           end;
@@ -1066,13 +1069,13 @@ begin
             Val41 := 1;
           end;
           if Val41<=25 then begin
-            while (ConfFlag4Buffer[Val41]=0) and (Val41<Arg2) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41<Arg2) do begin
               inc(Val41);
             end;
-            if (Val41=Arg2) and (ConfFlag4Buffer[Val41]=0) then begin
+            if (Val41=Arg2) and (ConfFlag5Buffer[Val41]=0) then begin
               Val41 := 1;
             end;
-            while (ConfFlag4Buffer[Val41]=0) and (Val41<Arg2) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41<Arg2) do begin
               inc(Val41);
             end;
           end;
@@ -1080,7 +1083,7 @@ begin
         327, 329: begin
           Val41 := 1;
           if Val41<=25 then begin
-            while (ConfFlag4Buffer[Val41]=0) and (Val41<Arg2) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41<Arg2) do begin
               inc(Val41);
             end;
           end;
@@ -1088,7 +1091,7 @@ begin
         335, 337: begin
           Val41 := Arg2;
           if Val41<=25 then begin
-            while (ConfFlag4Buffer[Val41]=0) and (Val41>1) do begin
+            while (ConfFlag5Buffer[Val41]=0) and (Val41>1) do begin
               dec(Val41);
             end;
           end;
@@ -1097,12 +1100,12 @@ begin
           Val48 := 0;
           Val35 := 1;
           while (Val35<=Arg2) and (Val48=0) do begin
-            if (LastKey=61184) and ((((Val35 + WindFlag30) + Arg) - 1)=PhonFlag16) and ((ConfFlag2<>0) or (
-ConfFlag4Buffer[Val35]<>0)) then begin
+            if (LastKey=61184) and ((((Val35 + WindFlag30) + Arg) - 1)=PhonFlag10) and ((ConfFlag2<>0) or (
+ConfFlag5Buffer[Val35]<>0)) then begin
               Val48 := Val35;
             end else begin
-              if (ConfFlag14Buffer[Val35]=UpperCode(WinPFlag8)) and (ConfFlag14Buffer[Val35]<>0) and ((ConfFlag2<>0) or (
-ConfFlag4Buffer[Val35]<>0)) and (LastKey<256) then begin
+              if (ConfFlag15Buffer[Val35]=UpperCode(WinPFlag9)) and (ConfFlag15Buffer[Val35]<>0) and ((ConfFlag2<>0) or (
+ConfFlag5Buffer[Val35]<>0)) and (LastKey<256) then begin
                 Val48 := Val35;
               end;
             end;
@@ -1111,15 +1114,15 @@ ConfFlag4Buffer[Val35]<>0)) and (LastKey<256) then begin
           if Val48<>0 then begin
             if (Arg7=1) and (Val41<>Val48) and (Val41<=25) then begin
               WindFlag24 := 0;
-              UserFlag51 := 7;
-              WindowsCopyText(WinPFlag11, WinPFlag12, PadRight(ModeBufBuffer[Val48], WinPFlag10));
+              UserFlag50 := 7;
+              WindowsCopyText(WinPFlag12, WinPFlag13, PadRight(ModeBufBuffer[Val48], WinPFlag11));
               WindFlag24 := 1;
             end;
             Val41 := Val48;
             if Val43<>Val41 then begin
               for Num9 := Arg5 to Val40 do begin
-                PutCellAttr(Val46, (Val43 + Arg) - 1, Buf200[Num9]);
-                Buf200[Num9] := ReadCellAttr(Val46, (Val41 + Arg) - 1);
+                PutCellAttr(Val46, (Val43 + Arg) - 1, Buf204[Num9]);
+                Buf204[Num9] := ReadCellAttr(Val46, (Val41 + Arg) - 1);
                 PutCellAttr(Val46, (Val41 + Arg) - 1, Arg4);
               end;
             end;
@@ -1131,12 +1134,12 @@ ConfFlag4Buffer[Val35]<>0)) and (LastKey<256) then begin
     end;
     if (Val43<>Val41) and (LastKey<>4095) and (LastKey<>65535) then begin
       for Val35 := Arg5 to Val40 do begin
-        PutCellAttr(Val35, (Val43 + Arg) - 1, Buf200[Val35]);
+        PutCellAttr(Val35, (Val43 + Arg) - 1, Buf204[Val35]);
       end;
     end;
   until (LastKey=13) or (LastKey=27) or (LastKey=4095) or (LastKey=65535) or (LastKey=301);
   for Val35 := Arg5 to Val40 do begin
-    PutCellAttr(Val35, (Val41 + Arg) - 1, Buf200[Val35]);
+    PutCellAttr(Val35, (Val41 + Arg) - 1, Buf204[Val35]);
   end;
   byte(Arg3) := Val41;
   if (LastKey=27) or (LastKey=301) then begin
@@ -1161,19 +1164,19 @@ ConfFlag4Buffer[Val35]<>0)) and (LastKey<256) then begin
   if Arg7<>2 then begin
     ConfFlag2 := 1;
     for Val35 := 1 to 25 do begin
-      ConfFlag4Buffer[Val35] := 1;
-      ConfFlag14Buffer[Val35] := 255;
+      ConfFlag5Buffer[Val35] := 1;
+      ConfFlag15Buffer[Val35] := 255;
     end;
     ConfFlag3 := 0;
     fillchar(ConfNumValue, 70, 0);
-    WinPFlag10 := 80;
-    WinPFlag11 := 1;
-    WinPFlag12 := 0;
+    WinPFlag11 := 80;
+    WinPFlag12 := 1;
+    WinPFlag13 := 0;
   end;
   HelpBufPtr := @RunWinPick6;
   MoveCursor(Val54, Val56);
   LastKey := 0;
-  UserFlag51 := Val12;
+  UserFlag50 := Val12;
   RunMouseDrv16;
 end;
 begin
@@ -1183,9 +1186,9 @@ begin
   HelpAddr := @GetWinPick11;
   HelpBufPtr := @RunWinPick6;
   fillchar(WinPArea, 2128, 0);
-  for WinPFlag13 := 1 to 25 do begin
-    ConfFlag4Buffer[WinPFlag13] := 1;
-    ConfFlag14Buffer[WinPFlag13] := 255;
+  for WinPFlag14 := 1 to 25 do begin
+    ConfFlag5Buffer[WinPFlag14] := 1;
+    ConfFlag15Buffer[WinPFlag14] := 255;
   end;
   fillchar(HelpArea3, 2025, 0);
   fillchar(ConfNumValue, 70, 0);

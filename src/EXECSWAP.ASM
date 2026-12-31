@@ -22,7 +22,6 @@ data    segment word public
         extrn   XmsDNum:word
         extrn   XmsDNum2:word
         extrn   PrefixSeg:word
-        extrn   DosError:word
 data    ends
 code    segment byte public
 Saved   dw 0
@@ -545,10 +544,10 @@ Branch39:
         int 21h                         ; DOS services
         mov ds,word ptr cs:Saved15
         mov ax,word ptr cs:Saved7
-        mov word ptr DosError,ax
+        mov word ptr PrefixSeg+43002,ax
         pop bp
         retf 8
-        nop
+        db 090h
 
 ; Set Swap Messages.
 SetSwapMessages:

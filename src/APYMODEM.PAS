@@ -16,100 +16,100 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, ApXmodem, ApAbsPcl, ApCom, ApTimer, ApMisc, HeapUtil, StrCase;
 type
   TDataFields=record case byte of 0: (p: array[0..126] of byte; v: byte) end; PField=^TDataFields;
-  TFields=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..4] of byte; Val2: byte); 2: (Buf191: array[0..5] of
-byte; Val3: byte); 3: (Buf192: array[0..6] of byte; Val4: byte); 4: (Buf193: array[0..7] of byte; Val5: byte); 5: (
-  Buf194: array[0..8] of byte; Val6: byte) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Buf195: array[0..365] of byte; Num6: word); 1: (Buf196: array[0..367] of byte;
-Num7: word); 2: (Buf197: array[0..21] of byte; Val7: byte); 3: (Buf198: array[0..16] of byte; Val8: byte); 4: (
-  Buf199: array[0..3] of byte; Val9: byte); 5: (Buf200: array[0..362] of byte; Val10: byte); 6: (Buf201: array[0..557] of
+  TFields=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..4] of byte; Val2: byte); 2: (Buf195: array[0..5] of
+byte; Val3: byte); 3: (Buf196: array[0..6] of byte; Val4: byte); 4: (Buf197: array[0..7] of byte; Val5: byte); 5: (
+  Buf198: array[0..8] of byte; Val6: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf199: array[0..365] of byte; Num6: word); 1: (Buf200: array[0..367] of byte;
+Num7: word); 2: (Buf201: array[0..21] of byte; Val7: byte); 3: (Buf202: array[0..16] of byte; Val8: byte); 4: (
+  Buf203: array[0..3] of byte; Val9: byte); 5: (Buf204: array[0..362] of byte; Val10: byte); 6: (Buf205: array[0..557] of
   byte;
 Val11: byte) end; PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf202: array[0..126] of byte; Val12: byte) end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..125] of byte; Val13: byte); 2: (Buf191:
+  TFields3=record case byte of 0: (Buf206: array[0..126] of byte; Val12: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..125] of byte; Val13: byte); 2: (Buf195:
   array[0..40]
 of byte; Val14: byte) end; PFields4=^TFields4;
-  TFields5=record case byte of 0: (Buf195: array[0..248] of byte; Val15: byte); 1: (Buf196: array[0..253] of byte;
+  TFields5=record case byte of 0: (Buf199: array[0..248] of byte; Val15: byte); 1: (Buf200: array[0..253] of byte;
 Num8: word); 2: (Total8: longint) end; PFields5=^TFields5;
-  TFields6=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..6] of byte; Val4: byte) end;
+  TFields6=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..6] of byte; Val4: byte) end;
   PFields6=^TFields6;
-  TFields7=record case byte of 0: (Buf195: array[0..345] of byte; Num9: word); 1: (Buf196: array[0..347] of byte;
+  TFields7=record case byte of 0: (Buf199: array[0..345] of byte; Num9: word); 1: (Buf200: array[0..347] of byte;
 Num10: word) end; PFields7=^TFields7;
-  TFields8=record case byte of 0: (Addr2: pointer); 1: (Buf203: array[0..40] of byte; Val16: byte); 2: (Buf204:
+  TFields8=record case byte of 0: (Addr2: pointer); 1: (Buf207: array[0..40] of byte; Val16: byte); 2: (Buf208:
   array[0..16]
-of byte; Val17: byte); 3: (Buf205: array[0..8] of byte; Val18: byte); 4: (Buf206: array[0..6] of byte; Val19: byte); 5: (
-  Buf207: array[0..16] of byte; Temp: TByteArray8); 6: (Buf208: array[0..41] of byte; Val20: byte); 7: (Buf209:
+of byte; Val17: byte); 3: (Buf209: array[0..8] of byte; Val18: byte); 4: (Buf210: array[0..6] of byte; Val19: byte); 5: (
+  Buf211: array[0..16] of byte; Temp: TByteArray8); 6: (Buf212: array[0..41] of byte; Val20: byte); 7: (Buf213:
   array[0..41] of byte;
-Temp2: string); 8: (Buf210: array[0..126] of byte; Addr3: pointer); 9: (Buf211: array[0..121] of byte; Total9: longint);
-10: (Buf212: array[0..126] of byte; Total10: longint); 11: (Buf213: array[0..4] of byte; Val21: byte); 12: (Buf214:
+Temp2: string); 8: (Buf214: array[0..126] of byte; Addr3: pointer); 9: (Buf215: array[0..121] of byte; Total9: longint);
+10: (Buf216: array[0..126] of byte; Total10: longint); 11: (Buf217: array[0..4] of byte; Val21: byte); 12: (Buf218:
   array[0..3]
-of byte; Val22: byte); 13: (Buf215: array[0..29] of byte; Num11: word); 14: (Buf216: array[0..31] of byte; Num12: word);
+of byte; Val22: byte); 13: (Buf219: array[0..29] of byte; Num11: word); 14: (Buf220: array[0..31] of byte; Num12: word);
   15: (
-  Buf217: array[0..125] of byte; Val23: byte); 16: (Buf218: array[0..5] of byte; Val24: byte); 17: (Buf219: array[0..7]
+  Buf221: array[0..125] of byte; Val23: byte); 16: (Buf222: array[0..5] of byte; Val24: byte); 17: (Buf223: array[0..7]
   of byte;
-Val25: byte); 18: (Buf220: array[0..39] of byte; Val26: byte); 19: (Buf221: array[0..10] of byte; Num13: word) end;
+Val25: byte); 18: (Buf224: array[0..39] of byte; Val26: byte); 19: (Buf225: array[0..10] of byte; Num13: word) end;
   PFields8=^TFields8;
-  TFields9=record case byte of 0: (Buf222: array[0..325] of byte; Temp3: TCallBack2); 1: (Buf223: array[0..369] of byte;
-Temp4: TByteArray8); 2: (Buf224: array[0..377] of byte; Val27: byte); 3: (Buf225: array[0..369] of byte; Val28: byte); 4:
+  TFields9=record case byte of 0: (Buf226: array[0..325] of byte; Temp3: TCallBack2); 1: (Buf227: array[0..369] of byte;
+Temp4: TByteArray8); 2: (Buf228: array[0..377] of byte; Val27: byte); 3: (Buf229: array[0..369] of byte; Val28: byte); 4:
   (
-  Buf226: array[0..378] of byte; Num14: word); 5: (Buf227: array[0..26] of byte; Num15: word); 6: (Total11: longint); 7: (
-  Buf228: array[0..349] of byte; Val29: byte); 8: (Buf229: array[0..34] of byte; Num16: word); 9: (Buf230: array[0..121]
+  Buf230: array[0..378] of byte; Num14: word); 5: (Buf231: array[0..26] of byte; Num15: word); 6: (Total11: longint); 7: (
+  Buf232: array[0..349] of byte; Val29: byte); 8: (Buf233: array[0..34] of byte; Num16: word); 9: (Buf234: array[0..121]
   of byte;
-Temp5: TCallBack11); 10: (Buf231: array[0..41] of byte; Temp6: TStr79); 11: (Buf232: array[0..32] of byte; Num17: word);
+Temp5: TCallBack11); 10: (Buf235: array[0..41] of byte; Temp6: TStr79); 11: (Buf236: array[0..32] of byte; Num17: word);
   12: (
-  Buf233: array[0..380] of byte; Temp7: TCallBack6); 13: (Buf234: array[0..4] of byte; Total12: longint); 14: (
-  Buf235: array[0..8] of byte; Total13: longint); 15: (Buf236: array[0..28] of byte; Num18: word); 16: (Buf237:
+  Buf237: array[0..380] of byte; Temp7: TCallBack6); 13: (Buf238: array[0..4] of byte; Total12: longint); 14: (
+  Buf239: array[0..8] of byte; Total13: longint); 15: (Buf240: array[0..28] of byte; Num18: word); 16: (Buf241:
   array[0..337] of
-byte; Total14: longint); 17: (Buf238: array[0..341] of byte; Total15: longint); 18: (Buf239: array[0..357] of byte;
-Total16: longint); 19: (Buf240: array[0..41] of byte; Val30: byte); 20: (Buf241: array[0..30] of byte; Num19: word); 21: (
-  Buf242: array[0..361] of byte; Val31: byte); 22: (Buf243: array[0..21] of byte; Val32: byte); 23: (Buf244:
+byte; Total14: longint); 17: (Buf242: array[0..341] of byte; Total15: longint); 18: (Buf243: array[0..357] of byte;
+Total16: longint); 19: (Buf244: array[0..41] of byte; Val30: byte); 20: (Buf245: array[0..30] of byte; Num19: word); 21: (
+  Buf246: array[0..361] of byte; Val31: byte); 22: (Buf247: array[0..21] of byte; Val32: byte); 23: (Buf248:
   array[0..388] of
 byte; Temp8: TCallBack6) end; PFields9=^TFields9;
   TFields10=record case byte of 0: (Addr: pointer) end; PFields10=^TFields10;
-  TFields11=record case byte of 0: (Buf195: array[0..333] of byte; Temp9: TCallBack6) end; PFields11=^TFields11;
-  TFields12=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..40] of byte; Val14: byte) end;
+  TFields11=record case byte of 0: (Buf199: array[0..333] of byte; Temp9: TCallBack6) end; PFields11=^TFields11;
+  TFields12=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..40] of byte; Val14: byte) end;
   PFields12=^TFields12;
-  TFields13=record case byte of 0: (Total8: longint); 1: (Buf196: array[0..36] of byte; Val33: byte); 2: (Buf197:
+  TFields13=record case byte of 0: (Total8: longint); 1: (Buf200: array[0..36] of byte; Val33: byte); 2: (Buf201:
   array[0..377]
 of byte; Val34: byte) end; PFields13=^TFields13;
-  TFields14=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..6] of byte; Val4: byte) end;
+  TFields14=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..6] of byte; Val4: byte) end;
   PFields14=^TFields14;
-  TFields15=record case byte of 0: (Buf195: array[0..345] of byte; Num9: word); 1: (Buf196: array[0..347] of byte;
+  TFields15=record case byte of 0: (Buf199: array[0..345] of byte; Num9: word); 1: (Buf200: array[0..347] of byte;
 Num10: word) end; PFields15=^TFields15;
-  TFields16=record case byte of 0: (Addr2: pointer); 1: (Buf203: array[0..40] of byte; Val16: byte); 2: (Buf204:
+  TFields16=record case byte of 0: (Addr2: pointer); 1: (Buf207: array[0..40] of byte; Val16: byte); 2: (Buf208:
   array[0..126]
-of byte; Addr3: pointer); 3: (Buf205: array[0..35] of byte; Num20: word); 4: (Buf206: array[0..4] of byte; Val21: byte);
+of byte; Addr3: pointer); 3: (Buf209: array[0..35] of byte; Num20: word); 4: (Buf210: array[0..4] of byte; Val21: byte);
   5: (
-  Buf207: array[0..16] of byte; Val17: byte); 6: (Buf208: array[0..16] of byte; Temp: TByteArray8); 7: (Buf209:
+  Buf211: array[0..16] of byte; Val17: byte); 6: (Buf212: array[0..16] of byte; Temp: TByteArray8); 7: (Buf213:
   array[0..12] of byte;
-Val35: byte); 8: (Buf210: array[0..14] of byte; Val36: byte); 9: (Buf211: array[0..15] of byte; Val37: byte); 10: (
-  Buf212: array[0..9] of byte; Val38: byte); 11: (Buf213: array[0..33] of byte; Num21: word); 12: (Buf214: array[0..8] of
+Val35: byte); 8: (Buf214: array[0..14] of byte; Val36: byte); 9: (Buf215: array[0..15] of byte; Val37: byte); 10: (
+  Buf216: array[0..9] of byte; Val38: byte); 11: (Buf217: array[0..33] of byte; Num21: word); 12: (Buf218: array[0..8] of
   byte;
-Val18: byte); 13: (Buf215: array[0..6] of byte; Val19: byte); 14: (Buf216: array[0..126] of byte; Total10: longint); 15: (
-  Buf217: array[0..130] of byte; Total17: longint); 16: (Buf218: array[0..7] of byte; Val25: byte); 17: (Buf219:
+Val18: byte); 13: (Buf219: array[0..6] of byte; Val19: byte); 14: (Buf220: array[0..126] of byte; Total10: longint); 15: (
+  Buf221: array[0..130] of byte; Total17: longint); 16: (Buf222: array[0..7] of byte; Val25: byte); 17: (Buf223:
   array[0..121] of
 byte; Total9: longint) end; PFields16=^TFields16;
-  TFields17=record case byte of 0: (Buf222: array[0..369] of byte; Temp4: TByteArray8); 1: (Buf223: array[0..377] of byte;
-Val27: byte); 2: (Buf224: array[0..369] of byte; Val28: byte); 3: (Buf225: array[0..378] of byte; Num14: word); 4: (
-  Buf226: array[0..361] of byte; Val31: byte); 5: (Buf227: array[0..4] of byte; Total12: longint); 6: (Buf245:
+  TFields17=record case byte of 0: (Buf226: array[0..369] of byte; Temp4: TByteArray8); 1: (Buf227: array[0..377] of byte;
+Val27: byte); 2: (Buf228: array[0..369] of byte; Val28: byte); 3: (Buf229: array[0..378] of byte; Num14: word); 4: (
+  Buf230: array[0..361] of byte; Val31: byte); 5: (Buf231: array[0..4] of byte; Total12: longint); 6: (Buf249:
   array[0..337] of byte;
- Total14: longint); 7: (Buf228: array[0..341] of byte; Total15: longint); 8: (Buf229: array[0..357] of byte; Total16:
+ Total14: longint); 7: (Buf232: array[0..341] of byte; Total15: longint); 8: (Buf233: array[0..357] of byte; Total16:
   longint);
-9: (Buf230: array[0..30] of byte; Num19: word); 10: (Buf231: array[0..41] of byte; Val30: byte); 11: (Buf232:
+9: (Buf234: array[0..30] of byte; Num19: word); 10: (Buf235: array[0..41] of byte; Val30: byte); 11: (Buf236:
   array[0..21] of
-byte; Val32: byte); 12: (Total11: longint); 13: (Buf234: array[0..22] of byte; Num22: word); 14: (Buf235: array[0..345]
+byte; Val32: byte); 12: (Total11: longint); 13: (Buf238: array[0..22] of byte; Num22: word); 14: (Buf239: array[0..345]
   of byte;
- Num23: word); 15: (Buf236: array[0..28] of byte; Num18: word); 16: (Buf237: array[0..349] of byte; Val29: byte); 17: (
-  Buf238: array[0..41] of byte; Temp6: TStr79); 18: (Buf239: array[0..41] of byte; Temp10: string); 19: (Buf240:
+ Num23: word); 15: (Buf240: array[0..28] of byte; Num18: word); 16: (Buf241: array[0..349] of byte; Val29: byte); 17: (
+  Buf242: array[0..41] of byte; Temp6: TStr79); 18: (Buf243: array[0..41] of byte; Temp10: string); 19: (Buf244:
   array[0..32]
-of byte; Num17: word); 20: (Buf241: array[0..257] of byte; Temp11: string); 21: (Buf242: array[0..12] of byte;
-Temp12: TCallBack8) end; PFields17=^TFields17;
+of byte; Num17: word); 20: (Buf245: array[0..257] of byte; Temp11: string); 21: (Buf246: array[0..12] of byte;
+Temp12: TCallBack7) end; PFields17=^TFields17;
   TFields18=record case byte of 0: (Addr: pointer) end; PFields18=^TFields18;
-  TFields19=record case byte of 0: (Buf195: array[0..333] of byte; Temp9: TCallBack6) end; PFields19=^TFields19;
+  TFields19=record case byte of 0: (Buf199: array[0..333] of byte; Temp9: TCallBack6) end; PFields19=^TFields19;
 var
   InfoAddrView: TCallBack absolute InfoAddr;
   UIAddr2View: TCallBack2 absolute UIAddr2;
   UIAddr3View: TCallBack3 absolute UIAddr3;
-  FaxCAddr3View: TCallBack9 absolute FaxCAddr3;
+  FaxCAddr2View: TCallBack9 absolute FaxCAddr2;
 { Flag is set. }
 function FlagIsSet(Flags, FlagMask: word): byte; inline($5A/$58/$21/$D0/$74/$02/$B0/$01);
 { Lo case mac. }
@@ -122,9 +122,9 @@ end;
 { Check the result of the port operation. }
 procedure ApYmodemSetStatus(var Arg; Arg2: longint; Arg3: byte; Arg4: byte; Arg5: word);
 var
-  Buf246: array[1..4] of byte;
-  Val39: byte absolute Buf246;
-  Total18: longint absolute Buf246;
+  Buf250: array[1..4] of byte;
+  Val39: byte absolute Buf250;
+  Total18: longint absolute Buf250;
 begin
   SetPortStatus(0);
   longint(Arg) := 0;
@@ -132,12 +132,12 @@ begin
   if PortStatus=0 then begin
     if TryGetMem(Arg, 135)=0 then begin
       FreeApAbsPcl4(Val39);
-      FaxCAddr3View(Arg2, 8);
+      FaxCAddr2View(Arg2, 8);
     end else begin
       if (TryGetMem(PField(longint(Arg))^.v, 1024))=0 then begin
         FreeApAbsPcl4(Val39);
         ReleaseMem(Arg, 135);
-        FaxCAddr3View(Arg2, 8);
+        FaxCAddr2View(Arg2, 8);
       end else begin
         if (TryGetMem(POctetAt26(longint(Arg))^.v, 1029))=0 then begin
           FreeApAbsPcl4(Val39);
@@ -202,25 +202,25 @@ end;
 { Call the Ymodem batch. }
 function RunApYmodem2(Arg: pointer): byte;
 var
-  Buf247: array[1..255] of byte;
-  Buf248: array[1..2] of byte absolute Buf247;
-  Val40: byte absolute Buf247;
+  Buf251: array[1..255] of byte;
+  Buf252: array[1..2] of byte absolute Buf251;
+  Val40: byte absolute Buf251;
   Val41: byte;
   Val42: byte absolute Val41;
   Temp13: string absolute Val41;
   Val43: byte;
   Val44: byte absolute Val43;
-  Buf249: array[1..2] of byte;
-  Idx: integer absolute Buf249;
-  Buf250: array[1..68] of byte;
-  Temp14: TStr67 absolute Buf250;
+  Buf253: array[1..2] of byte;
+  Idx: integer absolute Buf253;
+  Buf254: array[1..68] of byte;
+  Temp14: TStr67 absolute Buf254;
   Val45: array[1..8] of byte;
   Val46: byte;
   Temp15: string absolute Val46;
   Temp16: TStr8 absolute Val46;
-  Buf251: array[1..5] of byte;
-  Temp17: string absolute Buf251;
-  Temp18: TStr4 absolute Buf251;
+  Buf255: array[1..5] of byte;
+  Temp17: string absolute Buf255;
+  Temp18: TStr4 absolute Buf255;
   Val47: byte;
   Val48: byte absolute Val47;
   Val49: byte;
@@ -294,9 +294,9 @@ begin
             end;
             Val44 := Val42;
             for Idx := 1 to Val44 do begin
-              Buf248[Idx] := LoCaseMac(Buf248[Idx]);
-              if Buf248[Idx]=92 then begin
-                Buf248[Idx] := 47;
+              Buf252[Idx] := LoCaseMac(Buf252[Idx]);
+              if Buf252[Idx]=92 then begin
+                Buf252[Idx] := 47;
               end;
             end;
             move(Val40, Addr3^, Val44);
@@ -329,7 +329,7 @@ begin
               Num11 := 0;
               Num12 := 1;
             end else begin
-              FaxCAddr3View(Total11, PortStatus);
+              FaxCAddr2View(Total11, PortStatus);
               ShowLastStatus(Arg);
               Val16 := 11;
               POctetAt107(Total11)^.v := 0;
@@ -503,35 +503,35 @@ end;
 function RunApYmodem3(Arg: pointer): byte;
 var
   Val45: byte;
-  Buf252: array[1..66] of byte;
+  Buf256: array[1..66] of byte;
   Val53: byte;
   Temp19: TStr67 absolute Val53;
-  Buf253: array[1..9] of byte;
-  Temp20: string absolute Buf253;
-  Temp21: TStr8 absolute Buf253;
-  Buf254: array[1..4] of byte;
+  Buf257: array[1..9] of byte;
+  Temp20: string absolute Buf257;
+  Temp21: TStr8 absolute Buf257;
+  Buf258: array[1..4] of byte;
   Val54: byte;
   Temp22: string absolute Val54;
   Temp23: TStr4 absolute Val54;
   Val55: byte;
   Val56: byte absolute Val55;
-  Buf255: array[1..128] of byte;
-  Val57: byte absolute Buf255;
-  Temp24: file absolute Buf255;
-  Buf256: array[1..256] of byte;
-  Buf257: array[0..1] of byte absolute Buf256;
-  Val58: byte absolute Buf256;
-  Temp25: string absolute Buf256;
-  Buf258: array[1..4] of byte;
-  Total19: longint absolute Buf258;
-  Buf259: array[1..2] of byte;
-  Val59: byte absolute Buf259;
-  Num24: word absolute Buf259;
-  Buf260: array[1..2] of byte;
-  Idx2: integer absolute Buf260;
-  Buf261: array[1..2] of byte;
-  Val60: byte absolute Buf261;
-  Idx3: integer absolute Buf261;
+  Buf259: array[1..128] of byte;
+  Val57: byte absolute Buf259;
+  Temp24: file absolute Buf259;
+  Buf260: array[1..256] of byte;
+  Buf261: array[0..1] of byte absolute Buf260;
+  Val58: byte absolute Buf260;
+  Temp25: string absolute Buf260;
+  Buf262: array[1..4] of byte;
+  Total19: longint absolute Buf262;
+  Buf263: array[1..2] of byte;
+  Val59: byte absolute Buf263;
+  Num24: word absolute Buf263;
+  Buf264: array[1..2] of byte;
+  Idx2: integer absolute Buf264;
+  Buf265: array[1..2] of byte;
+  Val60: byte absolute Buf265;
+  Idx3: integer absolute Buf265;
   Val61: byte;
   Val62: byte absolute Val61;
   Val63: byte;
@@ -543,10 +543,10 @@ var
   Num26: word absolute Val66;
   Val67: byte;
   Val68: byte absolute Val67;
-  Buf262: array[1..2] of byte;
-  Num27: word absolute Buf262;
-  Buf263: array[1..2] of byte;
-  Num28: word absolute Buf263; label Branch;
+  Buf266: array[1..2] of byte;
+  Num27: word absolute Buf266;
+  Buf267: array[1..2] of byte;
+  Num28: word absolute Buf267; label Branch;
   { Check for timeout. }
   function ApYmodemAssignFile: byte;
   begin
@@ -587,7 +587,7 @@ begin
           Val21 := 0;
           Num24 := 128;
           Num19 := 0;
-          NewTimer(Val17, ZmodFlag4);                                   { Start the timeout. }
+          NewTimer(Val17, ZmodFlag3);                                   { Start the timeout. }
           Val16 := 13;
         end;
         13: begin
@@ -713,15 +713,15 @@ begin
             Idx3 := 0;
             while ((POctetAt0(Total10)^[Idx2])<>0) and (Idx2<255) do begin
               inc(Idx3);
-              Buf257[Idx3] := POctetAt0(Total10)^[Idx2];
+              Buf261[Idx3] := POctetAt0(Total10)^[Idx2];
               inc(Idx2);
             end;
             Val58 := Val60;
             for Idx3 := 1 to Val58 do begin
-              if Buf257[Idx3]=47 then begin
-                Buf257[Idx3] := 92;
+              if Buf261[Idx3]=47 then begin
+                Buf261[Idx3] := 92;
               end;
-              Buf257[Idx3] := CountryUpper(Buf257[Idx3]);
+              Buf261[Idx3] := CountryUpper(Buf261[Idx3]);
             end;
             Temp6 := Temp25;
             fsplit(Temp10, Temp19, Temp21, Temp23);
@@ -731,7 +731,7 @@ begin
             Idx3 := 1;
             inc(Idx2);
             while ((POctetAt0(Total10)^[Idx2])<>0) and ((POctetAt0(Total10)^[Idx2])<>32) and (Idx3<=255) do begin
-              Buf257[Idx3] := POctetAt0(Total10)^[Idx2];
+              Buf261[Idx3] := POctetAt0(Total10)^[Idx2];
               inc(Idx3);
               inc(Idx2);
             end;
@@ -749,7 +749,7 @@ begin
             Idx3 := 1;
             inc(Idx2);
             while ((POctetAt0(Total10)^[Idx2])<>0) and ((POctetAt0(Total10)^[Idx2])<>32) and (Idx3<=255) do begin
-              Buf257[Idx3] := POctetAt0(Total10)^[Idx2];
+              Buf261[Idx3] := POctetAt0(Total10)^[Idx2];
               inc(Idx3);
               inc(Idx2);
             end;
@@ -760,7 +760,7 @@ begin
             end else begin
               Total17 := OctalStr2Long(Temp25);
               if Total17=0 then begin
-                FaxCAddr3View(Total11, 19913);
+                FaxCAddr2View(Total11, 19913);
                 Total17 := 0;
                 Temp12(longint(Arg), 0, 0);
                 SetPortStatus(0);
@@ -802,7 +802,7 @@ begin
                     truncate(Temp24);
                     Num26 := ioresult;
                     if Num26<>0 then begin
-                      FaxCAddr3View(Total11, Num26 + 10000);
+                      FaxCAddr2View(Total11, Num26 + 10000);
                       SetPortStatus(0);
                     end;
                   end;
@@ -812,7 +812,7 @@ begin
                   setftime(Val57, Total17);
                   Num26 := ioresult;
                   if Num26<>0 then begin
-                    FaxCAddr3View(Total11, Num26 + 10000);
+                    FaxCAddr2View(Total11, Num26 + 10000);
                     SetPortStatus(0);
                   end;
                 end;

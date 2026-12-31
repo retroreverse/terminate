@@ -16,9 +16,9 @@ function EraseFile(FileName: string): byte;
 implementation
 uses Dos, Overlay, TermCnst, TermVars, StrUtil;
 var
+  FileFlag11Word: word absolute FileFlag11;
+  DosRegs: TByteArray20 absolute FileFlag11;                      { DOS register block }
   FileFlag13Word: word absolute FileFlag13;
-  DosRegs: TByteArray20 absolute FileFlag13;                      { DOS register block }
-  FileFlag15Word: word absolute FileFlag15;
   DosStatus: word absolute DosError;                              { DOS result code }
 { Look up the name in the DOS directory. }
 function FileExists(FileName: string): byte;
@@ -33,8 +33,8 @@ end;
 { Return the file size or -1 on open error. }
 function FileLength(FileName: string): longint;
 var
-  Buf190: array[1..128] of byte;
-  Temp: file absolute Buf190;
+  Buf194: array[1..128] of byte;
+  Temp: file absolute Buf194;
 begin
   assign(Temp, FileName);
   reset(Temp, 1);
@@ -57,7 +57,7 @@ begin
   FileNum12 := ofs(byte(Path[1]));
   FileNum15 := seg(Path);
   FileNum13 := ofs(byte(Path[1]));
-  FileFlag14 := 96;
+  FileFlag12 := 96;
   intr(33, Registers(DosRegs));
   if (FileNum16 and 1)=1 then begin
     exit;
@@ -102,32 +102,32 @@ end;
 { Multiply the cluster count by the cluster size. }
 function DriveCapacity(Drive: byte): longint;
 begin
-  FileFlag14 := 54;
-  FileFlag15 := Drive;
+  FileFlag12 := 54;
+  FileFlag13 := Drive;
   intr(33, Registers(DosRegs));
-  if FileFlag13Word=65535 then begin
+  if FileFlag11Word=65535 then begin
     DriveCapacity := -1;
   end else begin
-    if (FileFlag15Word=65535) or ((FileFlag15Word * (longint(FileFlag13Word) * FileNum11))=1073725440) then begin
+    if (FileFlag13Word=65535) or ((FileFlag13Word * (longint(FileFlag11Word) * FileNum11))=1073725440) then begin
       DriveCapacity := 1;
     end else begin
-      DriveCapacity := FileFlag15Word * (longint(FileFlag13Word) * FileNum11);
+      DriveCapacity := FileFlag13Word * (longint(FileFlag11Word) * FileNum11);
     end;
   end;
 end;
 { Return the available space on the selected drive. }
 function DriveFree(Drive: byte): longint;
 begin
-  FileFlag14 := 54;
-  FileFlag15 := Drive;
+  FileFlag12 := 54;
+  FileFlag13 := Drive;
   intr(33, Registers(DosRegs));
-  if FileFlag13Word=65535 then begin
+  if FileFlag11Word=65535 then begin
     DriveFree := -1;
   end else begin
-    if (FileNum10=65535) or ((FileNum11 * (longint(FileFlag13Word) * FileNum10))=1073725440) then begin
+    if (FileNum10=65535) or ((FileNum11 * (longint(FileFlag11Word) * FileNum10))=1073725440) then begin
       DriveFree := 1;
     end else begin
-      DriveFree := FileNum11 * (longint(FileFlag13Word) * FileNum10);
+      DriveFree := FileNum11 * (longint(FileFlag11Word) * FileNum10);
     end;
   end;
 end;
@@ -136,8 +136,8 @@ function MakeDirectories(Path: TStr79): byte;
 var
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf191: array[1..3] of byte;
-  Num6: word absolute Buf191;
+  Buf195: array[1..3] of byte;
+  Num6: word absolute Buf195;
 begin
   Path := AddBackslash(Path);
   for Val6 := 2 to TOctetView15(Path).v do begin
@@ -151,8 +151,8 @@ end;
 { Delete the file and report success. }
 function EraseFile(FileName: string): byte;
 var
-  Buf192: array[1..128] of byte;
-  Temp2: file absolute Buf192;
+  Buf196: array[1..128] of byte;
+  Temp2: file absolute Buf196;
 begin
   assign(Temp2, FileName);
   erase(Temp2);

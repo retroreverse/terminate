@@ -11,15 +11,15 @@ uses Dos, Overlay, TermCnst, TermVars, Windows, StrUtil;
 { Centre the title on the text screen. }
 procedure DrawLogo(Row: word);
 var
-  Buf190: array[1..160] of byte;
+  Buf194: array[1..160] of byte;
   Val: byte;
   Val2: byte absolute Val;
   Val3: byte;
   Temp: TStr160 absolute Val3;
-  Buf191: array[1..2] of byte;
-  Num6: word absolute Buf191;
-  Buf192: array[1..2] of byte;
-  Num7: word absolute Buf192;
+  Buf195: array[1..2] of byte;
+  Num6: word absolute Buf195;
+  Buf196: array[1..2] of byte;
+  Num7: word absolute Buf196;
 begin
   Num6 := CentreCol - 40;
   dec(Row);
@@ -70,13 +70,13 @@ end;
 { Allow for the width of the current screen. }
 procedure TermLogoCopyData(Arg: word; Arg2: word);
 var
-  Buf190: array[1..32] of byte;
+  Buf194: array[1..32] of byte;
   Val4: byte;
   Val5: byte absolute Val4;
   Val6: byte;
   Temp2: TStr32 absolute Val6;
-  Buf193: array[1..2] of byte;
-  Num8: word absolute Buf193;
+  Buf197: array[1..2] of byte;
+  Num8: word absolute Buf197;
 begin
   dec(TFieldRec(Arg2).v);
   Num8 := ((TFieldRec(Arg2).v) * (ScreenCols shl 1)) + ((TFieldRec(Arg).v) shl 1);
@@ -105,24 +105,24 @@ end;
 { Allow for the width of the current screen. }
 procedure DrawTermLogoFax;
 var
-  Buf190: array[1..62] of byte;
+  Buf194: array[1..62] of byte;
   Val7: byte;
   Val8: byte absolute Val7;
   Val9: byte;
   Temp3: TStr62 absolute Val9;
-  Buf194: array[1..2] of byte;
-  Val10: byte absolute Buf194;
-  Num9: word absolute Buf194;
-  Buf195: array[1..2] of byte;
-  Num10: word absolute Buf195;
-  Buf196: array[1..2] of byte;
-  Num11: word absolute Buf196;
-  Buf197: array[1..2] of byte;
-  Num12: word absolute Buf197;
+  Buf198: array[1..2] of byte;
+  Val10: byte absolute Buf198;
+  Num9: word absolute Buf198;
+  Buf199: array[1..2] of byte;
+  Num10: word absolute Buf199;
+  Buf200: array[1..2] of byte;
+  Num11: word absolute Buf200;
+  Buf201: array[1..2] of byte;
+  Num12: word absolute Buf201;
 begin
   Num9 := ScreenCols - 41;
   Num10 := 6;
-  UserFlag51 := 8;
+  UserFlag50 := 8;
   Temp3 := RepeatChar(32, 39);
   for Num11 := 0 to 10 do begin
     WriteAt(Val10, Num11 + Num10, Temp3);

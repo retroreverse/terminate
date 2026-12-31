@@ -17,20 +17,20 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, XmsDrv;
 type
   THandler=procedure(Arg5: byte; Arg: word);
-  TFields=record case byte of 0: (Buf190: array[0..21] of byte; Val: byte); 1: (Buf191: array[0..14] of byte;
-Val2: byte); 2: (Buf192: array[0..22] of byte; Val3: byte); 3: (Buf193: array[0..14] of byte; Num6: word); 4: (Val4:
+  TFields=record case byte of 0: (Buf194: array[0..21] of byte; Val: byte); 1: (Buf195: array[0..14] of byte;
+Val2: byte); 2: (Buf196: array[0..22] of byte; Val3: byte); 3: (Buf197: array[0..14] of byte; Num6: word); 4: (Val4:
   byte);
-5: (Buf194: array[0..7] of byte; Val5: byte); 6: (Buf195: array[0..12] of byte; Num7: word) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Buf190: array[0..0] of byte; Val6: byte); 1: (Buf191: array[0..15] of byte; Num8:
+5: (Buf198: array[0..7] of byte; Val5: byte); 6: (Buf199: array[0..12] of byte; Num7: word) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf194: array[0..0] of byte; Val6: byte); 1: (Buf195: array[0..15] of byte; Num8:
   word);
- 2: (Buf192: array[0..1] of byte; Num9: word); 3: (Buf193: array[0..17] of byte; Val7: byte) end;
+ 2: (Buf196: array[0..1] of byte; Num9: word); 3: (Buf197: array[0..17] of byte; Val7: byte) end;
   PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf196: array[0..0] of byte; Val8: byte); 1: (Buf197: array[0..13] of byte; Num10:
+  TFields3=record case byte of 0: (Buf200: array[0..0] of byte; Val8: byte); 1: (Buf201: array[0..13] of byte; Num10:
   word);
-2: (Buf198: array[0..5] of byte; Num11: word) end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Buf199: array[0..0] of byte; Val9: byte); 1: (Buf200: array[0..15] of byte; Num12:
+2: (Buf202: array[0..5] of byte; Num11: word) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf203: array[0..0] of byte; Val9: byte); 1: (Buf204: array[0..15] of byte; Num12:
   word);
- 2: (Buf201: array[0..1] of byte; Num13: word) end; PFields4=^TFields4;
+ 2: (Buf205: array[0..1] of byte; Num13: word) end; PFields4=^TFields4;
   TDataFields=record case byte of 0: (z: array[1..4] of byte); 1: (v: THandler) end;
 var
   ExecFlag3Word: word absolute ExecFlag3;
@@ -60,14 +60,14 @@ function LinearAddress(Arg: longint; Arg2: pointer): longint; forward;
 { Set the swap information. }
 procedure SetExecSwap(Arg: word);
 var
-  Buf202: array[1..6] of byte;
-  Num14: word absolute Buf202;
-  Buf203: array[1..8] of byte;
-  Num15: word absolute Buf203;
-  Buf204: array[1..2] of byte;
-  Num16: word absolute Buf204;
-  Buf205: array[1..2] of byte;
-  Num17: word absolute Buf205;
+  Buf206: array[1..6] of byte;
+  Num14: word absolute Buf206;
+  Buf207: array[1..8] of byte;
+  Num15: word absolute Buf207;
+  Buf208: array[1..2] of byte;
+  Num16: word absolute Buf208;
+  Buf209: array[1..2] of byte;
+  Num17: word absolute Buf209;
   Val10: byte;
   Val11: byte absolute Val10;
   Val12: byte;
@@ -118,13 +118,13 @@ var
   Val19: byte;
   Num18: word absolute Val19;
   Val20: byte;
-  Buf206: array[1..6] of byte;
+  Buf210: array[1..6] of byte;
   Val21: byte;
   Num19: word absolute Val21;
   Val22: byte;
   Val23: byte;
   Num20: word absolute Val23;
-  Buf207: byte;
+  Buf211: byte;
   Val10: byte;
   Num21: word absolute Val10;
   Val12: byte;
@@ -196,13 +196,13 @@ var
   Val16: byte absolute Val15;
   Val28: byte;
   Val29: byte absolute Val28;
-  Buf202: array[1..2] of byte;
-  Num14: word absolute Buf202;
-  Buf208: array[1..4] of byte;
-  Addr: pointer absolute Buf208;
-  Buf203: array[1..4] of byte;
-  Total9: longint absolute Buf203;
-  Addr2: pointer absolute Buf203;
+  Buf206: array[1..2] of byte;
+  Num14: word absolute Buf206;
+  Buf212: array[1..4] of byte;
+  Addr: pointer absolute Buf212;
+  Buf207: array[1..4] of byte;
+  Total9: longint absolute Buf207;
+  Addr2: pointer absolute Buf207;
   Val21: byte;
   Val30: byte absolute Val21;
   Val14: byte;
@@ -213,15 +213,15 @@ var
   Val31: byte;
   Num23: word absolute Val31;
   Val20: byte;
-  Buf206: array[1..2] of byte;
+  Buf210: array[1..2] of byte;
   Val32: byte;
   Num24: word absolute Val32;
   Val22: byte;
-  Buf207: array[1..2] of byte;
+  Buf211: array[1..2] of byte;
   Val33: byte;
   Val34: byte absolute Val33;
   Val35: byte;
-  Buf209: array[1..2] of byte;
+  Buf213: array[1..2] of byte;
   Val36: byte;
   Num25: word absolute Val36;
   Val37: byte;
@@ -422,8 +422,8 @@ var
   Num31: word absolute Val47;
   Val48: byte;
   Val49: byte absolute Val48;
-  Buf210: array[1..6] of byte;
-  Num32: word absolute Buf210;
+  Buf214: array[1..6] of byte;
+  Num32: word absolute Buf214;
 begin
   ExecSwapFindText := 0;
   if (SwapToEms<>0) or (SwapToDisk<>0) then begin
@@ -484,19 +484,19 @@ end;
 { Check the DOS return code. }
 function ExecSwapCopyText(Arg: string; Arg2: byte; Arg3: pointer; Arg4: TStr79): word;
 var
-  Buf211: array[1..128] of byte;
-  Total10: longint absolute Buf211;
-  Temp6: TStr127 absolute Buf211;
-  Buf212: array[1..128] of byte;
-  Val50: byte absolute Buf212;
-  Total11: longint absolute Buf212;
-  Temp7: TStr127 absolute Buf212;
-  Buf213: array[1..4] of byte;
-  Total12: longint absolute Buf213;
-  Buf214: array[1..2] of byte;
-  Num33: word absolute Buf214;
-  Buf215: array[1..2] of byte;
-  Num34: word absolute Buf215;
+  Buf215: array[1..128] of byte;
+  Total10: longint absolute Buf215;
+  Temp6: TStr127 absolute Buf215;
+  Buf216: array[1..128] of byte;
+  Val50: byte absolute Buf216;
+  Total11: longint absolute Buf216;
+  Temp7: TStr127 absolute Buf216;
+  Buf217: array[1..4] of byte;
+  Total12: longint absolute Buf217;
+  Buf218: array[1..2] of byte;
+  Num33: word absolute Buf218;
+  Buf219: array[1..2] of byte;
+  Num34: word absolute Buf219;
 begin
   if ExecSwapFindText(Slot2, Arg4)=0 then begin
     ExecSwapCopyText := 65531;
@@ -555,15 +555,15 @@ begin
 end;
 { Call the swap information. }
 function RunExecSwap2(Arg: string; Arg2: byte): word;
-var Buf216: array[1..12] of byte; Val51: byte absolute Buf216; Addr4: pointer absolute Buf216; Buf217: array[1..2] of
+var Buf220: array[1..12] of byte; Val51: byte absolute Buf220; Addr4: pointer absolute Buf220; Buf221: array[1..2] of
   byte;
-  Val52: byte absolute Buf217; Num35: word absolute Buf217; Buf218: array[1..2] of byte; Num36: word absolute Buf218;
-  Buf219: array[1..2] of byte; Val53: byte absolute Buf219; Num37: word absolute Buf219; Buf220: array[1..4] of byte;
-  Total13: longint absolute Buf220; Buf221: array[1..2] of byte; Num38: word absolute Buf221; Buf222: array[1..128] of
+  Val52: byte absolute Buf221; Num35: word absolute Buf221; Buf222: array[1..2] of byte; Num36: word absolute Buf222;
+  Buf223: array[1..2] of byte; Val53: byte absolute Buf223; Num37: word absolute Buf223; Buf224: array[1..4] of byte;
+  Total13: longint absolute Buf224; Buf225: array[1..2] of byte; Num38: word absolute Buf225; Buf226: array[1..128] of
   byte;
-  Temp8: TStr127 absolute Buf222; Buf223: array[1..128] of byte; Val54: byte absolute Buf223; Temp9: TStr127 absolute
-  Buf223;
- Buf224: array[1..20] of byte; Val55: byte absolute Buf224; Temp10: TByteArray20 absolute Buf224;
+  Temp8: TStr127 absolute Buf226; Buf227: array[1..128] of byte; Val54: byte absolute Buf227; Temp9: TStr127 absolute
+  Buf227;
+ Buf228: array[1..20] of byte; Val55: byte absolute Buf228; Temp10: TByteArray20 absolute Buf228;
 {$F-}
   { Return the swap information. }
   function GetExecSwap4(var Addr3): byte;

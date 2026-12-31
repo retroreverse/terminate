@@ -9,19 +9,17 @@ function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; W
   byte;
 procedure RunTerminate;
 implementation
-uses Dos, Overlay, TermCnst, TermVars, ExecSwap, Config, Dialogs, TermKeys, TermUtil, TermEng, TermEmul, SoundQ, CpuProbe,
+uses Dos, Overlay, TermCnst, TermVars, ExecSwap, Config, Dialogs, TermUtil, TermKeys, TermEng, TermEmul, SoundQ, CpuProbe,
   FileUtil, WinPick, KeyInput, Windows, MouseDrv, MenuFmt, StrUtil, OpCrt;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
   BiosSeg: word absolute Seg0040;                                 { BIOS data area }
   SwapSize: longint absolute SwapBytes;                           { Amount to swap }
   UITotalPtr: pointer absolute UITotal;
-  EngStreamValue: byte absolute EngStream;
-  Slot: array[0..1] of record v: byte; f: array[1..55] of byte end absolute MainFlag6;
-  MainFlag7Word: word absolute MainFlag7;
-  FileFlag26View: TStr60 absolute FileFlag26;
-  UIStreamValue: byte absolute UIStream;
+  Slot: array[0..1] of record v: byte; f: array[1..55] of byte end absolute MainFlag5;
+  MainFlag6Word: word absolute MainFlag6;
+  FileFlag24View: TStr60 absolute FileFlag24;
   UtilArea11Value: byte absolute UtilArea11;
   ProgFlagView: TStr80 absolute ProgFlag;
   MainAddrView: TCallBack2 absolute MainAddr;
@@ -72,10 +70,10 @@ end;
 function RunExternalProgram(Command: string; Arguments: string; SwapOut: byte; WaitForReturn: byte; RestoreDir: byte):
   byte;
 var
-  Buf190: array[1..4] of byte;
-  Total8: longint absolute Buf190;
-  Buf191: array[1..2] of byte;
-  Num6: word absolute Buf191;
+  Buf194: array[1..4] of byte;
+  Total8: longint absolute Buf194;
+  Buf195: array[1..2] of byte;
+  Num6: word absolute Buf195;
   Val: byte;
   Val2: byte absolute Val;
   Val3: byte;
@@ -86,64 +84,49 @@ var
   Val8: byte absolute Val7;
   Val9: byte;
   Val10: byte absolute Val9;
-  Val11: byte;
-  Val12: byte absolute Val11;
-  Val13: byte;
-  Val14: byte absolute Val13;
-  Buf192: array[1..81] of byte;
-  Temp: TStr79 absolute Buf192;
-  Buf193: array[1..12] of byte;
-  Val15: byte absolute Buf193;
-  Val16: byte;
-  Val17: byte absolute Val16;
+  Buf196: array[1..81] of byte;
+  Temp: TStr79 absolute Buf196;
+  Buf197: array[1..12] of byte;
+  Val11: byte absolute Buf197;
+  Val12: byte;
+  Val13: byte absolute Val12;
+  Val14: byte;
+  Val15: byte absolute Val14;
 begin
-  if SetuFlag66<>0 then begin
+  if SetuFlag41<>0 then begin
     CpuProbeCallDos2;
   end;
   RunExternalProgram := 0;
   DosStatus := 0;
   meml[BiosSeg: 240] := -1413825858;
-  Val12 := ScreenRows;
-  Val14 := ScreenCols;
-  SetTermEmul16(Val17);
+  Val8 := ScreenRows;
+  Val10 := ScreenCols;
+  SetTermEmul16(Val13);
   OpenWindow(1, 1, ScreenCols, ScreenRows, 7, 7, 0, 0, 0, '');          { Save the screen for the dialogue. }
   if MousFlag4<>0 then begin
     RunMouseDrv16;
     SetMouseDrv2;
   end;
   DialogsCallDos3;
-  UserFlag51 := 7;
+  UserFlag50 := 7;
   PositionWindows2;
   RunWindows3;
-  if StarFlag23=0 then begin
-    if EngFlag24<>0 then begin
-      close(UIStream);
-      FidoNum3 := ioresult;
-      Val4 := 1;
-    end else begin
-      Val4 := 0;
+  if StarFlag27=0 then begin
+    TermUtilUpdate3;
+    if MainFlag7<>0 then begin
+      if MainFlag8<>0 then begin
+        DialogsWriteBlock;
+      end;
+      freemem(UITotalPtr, MainFlag6Word);
+      freemem(DialAddr, MainFlag6Word);
     end;
-    if MainFlag5<>0 then begin
-      close(EngStream);
-      FidoNum3 := ioresult;
-      Val6 := 1;
-    end else begin
-      Val6 := 0;
-    end;
-    MainAddr3View(EngTotal, @Val15);
+    MainAddr3View(EngTotal, @Val11);
     if Slot[XferFlag22].v<>0 then begin
       RunTermEng7;
     end else begin
       MainAddr2View(EngTotal, 0);
     end;
     SoundQSetVector2(0);
-    if MainFlag8<>0 then begin
-      if MainFlag9<>0 then begin
-        DialogsWriteBlock;
-      end;
-      freemem(UITotalPtr, MainFlag7Word);                               { Return the work area to the heap. }
-      freemem(DialAddr, MainFlag7Word);
-    end;
   end;
   Total8 := ExitAddress;
   Num6 := pos('!E', UpperString(Arguments));
@@ -171,23 +154,45 @@ begin
       Command := Command+' /C';
     end;
   end;
-  if MainFlag10<>0 then begin
-    {$I+}writeln(output, #10'Program          : '+ExpandEnv(Command)); {$I-}
-    {$I+}writeln(output, 'Parameters       : '+StrUtilFindText('!W', StrUtilFindText('!M', StrUtilFindText('!w',
-  StrUtilFindText('!m',
-ExpandEnv(FormatTermUtil6(Arguments))))))); {$I-}
+  Val15 := 0;
+  Num6 := pos('!25', Arguments);
+  if Num6<>0 then begin
+    delete(Arguments, Num6, 3);
+    RunWindows8;
+    Val15 := 1;
+  end;
+  Num6 := pos('!30', Arguments);
+  if Num6<>0 then begin
+    delete(Arguments, Num6, 3);
+    ProcessWindows4;
+    Val15 := 1;
+  end;
+  Num6 := pos('!43', Arguments);
+  if Num6=0 then begin
+    Num6 := pos('!50', Arguments);
+  end;
+  if Num6<>0 then begin
+    delete(Arguments, Num6, 3);
+    RunWindows9;
+    Val15 := 1;
+  end;
+  if MainFlag9<>0 then begin
+    writeln(output, #10'Program          : '+ExpandEnv(Command));
+    writeln(output, 'Parameters       : '+StrUtilFindText('!W', StrUtilFindText('!M', StrUtilFindText('!w',
+  StrUtilFindText('!m', ExpandEnv(
+FormatTermUtil6(Arguments)))))));
   end;
   Arguments := TrimRight(ExpandEnv(FormatTermUtil6(Command+' '+Arguments)));
   TermUtilFindText2(Arguments, 255, SwapOut, WaitForReturn);
   Arguments := ReplaceChars(Arguments, [1], 33);
-  if MainFlag10<>0 then begin
-    {$I+}writeln(output, 'Swap out memory  : '+YesNo(SwapOut)+#13#10+'Wait for return  : '+YesNo(WaitForReturn)+#13#10+
-'Change directory : '+YesNo(Val2)+#13#10); {$I-}
+  if MainFlag9<>0 then begin
+    writeln(output, 'Swap out memory  : '+YesNo(SwapOut)+#13#10+'Wait for return  : '+YesNo(WaitForReturn)+#13#10+
+'Change directory : '+YesNo(Val2)+#13#10);
   end;
   MainFlag3 := 1;
   MainFlag := 1;
   MainFlag4 := 1;
-  case SetuFlag37 of
+  case SetuFlag12 of
     0: begin
       MainFlag4 := 0;
     end;
@@ -210,18 +215,18 @@ ExpandEnv(FormatTermUtil6(Arguments))))))); {$I-}
   MainFlag2 := 0;
   ExecFlag := 0;
   setcbreak(boolean(1));
-  MainFlag11 := 1;
+  MainFlag10 := 1;
   if SwapOut<>0 then begin
     Temp := ExpandEnv(SetuArea4);
     if GetStrUtil8([58, 92], Temp)=0 then begin
       Temp := ProgFlagView+Temp;
     end;
     Num6 := ExecSwapCopyText(Arguments, 0, @ReportSwapProgress, Temp);
-    if SetuFlag29<>0 then begin
+    if HostFlag26<>0 then begin
       WindowsCallDos6(1);
     end;
     setcbreak(boolean(0));
-    MainFlag11 := 0;
+    MainFlag10 := 0;
     if Num6=0 then begin
       RunExternalProgram := 1;
     end else begin
@@ -242,11 +247,11 @@ ExpandEnv(FormatTermUtil6(Arguments))))))); {$I-}
     MainFlag3 := 0;
     MainFlag := 0;
     Num6 := RunExecSwap2(Arguments, 0);
-    if SetuFlag29<>0 then begin
+    if HostFlag26<>0 then begin
       WindowsCallDos6(1);
     end;
     setcbreak(boolean(0));
-    MainFlag11 := 0;
+    MainFlag10 := 0;
     if Num6=0 then begin
       RunExternalProgram := 1;
     end else begin
@@ -255,21 +260,21 @@ ExpandEnv(FormatTermUtil6(Arguments))))))); {$I-}
     end;
   end;
   ScanWinPick2;
+  StartClock(6);                                                        { Mark the start of the interval. }
   if (DosStatus=0) and (Num6=0) and (WaitForReturn<>0) then begin
     RunWindows4;
-    WriteColourAt(1, ScreenRows, InfoFlag16, PadRight(CentreText('Press any key to return to Terminate', ScreenCols shr
-  1),
+    WriteColourAt(1, ScreenRows, TranFlag6, PadRight(CentreText('Press any key to return to Terminate', ScreenCols shr 1),
 ScreenCols));
     LastKey := ReadKeyCode;
     ScanWinPick2;
   end;
   ExitAddress := Total8;
-  if StarFlag23<>0 then begin
-    getdir(0, FileFlag26View);
-    FileFlag26View := AddBackslash(FileFlag26View);
+  if StarFlag27<>0 then begin
+    getdir(0, FileFlag24View);
+    FileFlag24View := AddBackslash(FileFlag24View);
   end else begin
     SoundQSetVector2(1);
-    MainAddr4View(EngTotal, @Val15);
+    MainAddr4View(EngTotal, @Val11);
     if Slot[XferFlag22].v<>0 then begin
       ReportTermEngAddress(1);
     end else begin
@@ -280,44 +285,49 @@ ScreenCols));
       FidoNum3 := ioresult;
     end;
     LastKey := 0;
-    if MainFlag8<>0 then begin
+    if MainFlag7<>0 then begin
       ConfigAllocBufferMemory;
-      if MainFlag9<>0 then begin
+      if MainFlag8<>0 then begin
         DialogsReadBlock2;
       end;
     end;
-    if Val4<>0 then begin
-      EngFlag24 := TermUtilCreateFile2(UIStreamValue);
-      if EngFlag24=0 then begin
-        ShowErrorMessage('Error reopening capture file', 1);
-      end;
-    end;
-    if Val6<>0 then begin
-      MainFlag5 := TermUtilCreateFile2(EngStreamValue);
-      if MainFlag5=0 then begin
-        ShowErrorMessage('Error reopening log file', 1);
-      end;
-    end;
+    TermUtilUpdate4;
   end;
-  Val8 := ScreenRows;
-  Val10 := ScreenCols;
+  Val4 := ScreenRows;
+  Val6 := ScreenCols;
   WindowsCallDos;
-  if (Val8<>ScreenRows) or (Val10<>ScreenCols) or (Val12<>ScreenRows) or (Val14<>ScreenCols) then begin
-    if (SetuFlag27=0) and (Val8<>ScreenRows) then begin
-      if Val8=25 then begin
-        RunWindows8;
-      end else begin
-        if Val8=30 then begin
-          ProcessWindows4;
+  if (Val4<>ScreenRows) or (Val6<>ScreenCols) or (Val8<>ScreenRows) or (Val10<>ScreenCols) then begin
+    if HostFlag24=0 then begin
+      if Val4<>ScreenRows then begin
+        if Val4=25 then begin
+          RunWindows8;
         end else begin
-          if Val8 in [43, 50] then begin
-            RunWindows9;
+          if Val4=30 then begin
+            ProcessWindows4;
+          end else begin
+            if Val4 in [43, 50] then begin
+              RunWindows9;
+            end;
+          end;
+        end;
+      end else begin
+        if Val15<>0 then begin
+          if Val8=25 then begin
+            RunWindows8;
+          end else begin
+            if Val8=30 then begin
+              ProcessWindows4;
+            end else begin
+              if Val8 in [43, 50] then begin
+                RunWindows9;
+              end;
+            end;
           end;
         end;
       end;
     end;
     DialogsCallDos;
-    UserFlag51 := SetuFlag30;
+    UserFlag50 := SetuFlag9;
     PositionWindows2;
   end else begin
     if MousFlag4<>0 then begin
@@ -327,18 +337,17 @@ ScreenCols));
       SetMouseWindow(1, 1, ScreenCols, ScreenRows);
     end;
   end;
-  if SetuFlag29<>0 then begin
+  if HostFlag26<>0 then begin
     WindowsCallDos6(1);
   end;
   meml[BiosSeg: 240] := 0;
   CloseWindow;
-  if (StarFlag23=0) and (WindFlag14=0) then begin
-    Val8 := CursorCol;
-    Val10 := CursorRow;
-    SetTermEmul11(Val17);
-    SetTermEmul12(Val8, Val10);
+  if (StarFlag27=0) and (WindFlag14=0) then begin
+    Val4 := CursorCol;
+    Val6 := CursorRow;
+    SetTermEmul11(Val13);
+    SetTermEmul12(Val4, Val6);
   end;
-  StartClock(6);                                                        { Mark the start of the interval. }
 end;
 { Start Terminate. }
 procedure RunTerminate;

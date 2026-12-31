@@ -1,8 +1,9 @@
-"""Translate the existing 1.41 and 1.50 compiler inputs to the shared vocabulary."""
+"""Translate the existing 1.41, 1.50 and 1.51 compiler inputs to the shared vocabulary."""
 
 import argparse
 import csv
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 import style
 
 RECON = Path(__file__).resolve().parent
-TERMINALS = RECON.parent.parent
+TERMINALS = Path(os.environ.get("TERMINATE_SOURCES", RECON.parent.parent))
 ASM_NAMES = {
     "A00DB": "ExecSwap",
     "A056B": "UartIsr",
@@ -20,6 +21,7 @@ ASM_NAMES = {
     "A0E58": "CrtA",
     "CC4CPU": "CpuType",
     "U0702A": "VideoA",
+    "U0528A": "VideoA",
 }
 OLD_ROUTINE = re.compile(r"P[0-9A-F]{4}_[0-9A-F]{4}", re.I)
 TOKEN = re.compile(
@@ -34,6 +36,7 @@ OLD_ASM = re.compile(r"(?:L|D|G|B|W|Q|T|V|P)[0-9A-F]{4}(?:_[0-9A-F]+)?", re.I)
 OLD_GLOBAL = {
     "1.41": re.compile(r"m[\dA-F]{4}", re.I),
     "1.50": re.compile(r"[GV]_[\dA-F]{4}\w*", re.I),
+    "1.51": re.compile(r"[GV]_[\dA-F]{4}\w*", re.I),
 }
 BANNED = re.compile(
     r"[\da-f]{4}:[\da-f]{4}|\bwas\s+\w+|\b(?:original|match|byte|exact|reconstruct\w*|"
@@ -98,6 +101,7 @@ GLOBAL_NAMES = {
         "V_59BEB": "SwapMode",
         "V_B4D0S79": "ShellDirectory",
     },
+    "1.51": {},
 }
 
 
@@ -118,9 +122,10 @@ OVERRIDES = {
         "P0CEE_0175": "ChangeDirectory",
         "P06D6_2D90": "ShowErrorMessage",
     },
+    "1.51": {},
 }
 
-for v, prefix, start in (("1.41", "M", 0x3F96), ("1.50", "V_", 0x3D76)):
+for v, prefix, start in (("1.41", "M", 0x3F96), ("1.50", "V_", 0x3D76), ("1.51", "V_", 0x3CA2)):
     for offset, label in zip(
         (0, 8, 60, 112, 164, 216, 226),
         (
@@ -143,7 +148,7 @@ for v, prefix, start in (("1.41", "M", 0x3F96), ("1.50", "V_", 0x3D76)):
                 216: "S8",
                 226: "S9",
             }[offset]
-            if v == "1.50"
+            if v in ("1.50", "1.51")
             else ""
         )
         GLOBAL_NAMES[v][prefix + f"{start + offset:04X}" + suffix] = label
@@ -152,6 +157,20 @@ for v, prefix, start in (("1.41", "M", 0x3F96), ("1.50", "V_", 0x3D76)):
 def clean_tables(text, version):
     # The first seven Pascal strings are the public distribution data.
     # Keep the compiler responsible for every literal and all relocations.
+    if version == "1.51":
+        def fmt_lit(m):
+            rhs = m.group(1)
+            raw = bytearray()
+            for tok in re.finditer(r"#(\d+)|'((?:[^']|'')*)'", rhs):
+                if tok.group(1):
+                    raw.append(int(tok.group(1)))
+                else:
+                    raw.extend(tok.group(2).replace("''", "'").encode("cp437"))
+            return ":=" + "+\r\n    ".join(
+                "".join("#" + str(b) for b in raw[i : i + 22])
+                for i in range(0, len(raw), 22)
+            ) + ";"
+        return re.sub(r"(?m):=(.*?);", fmt_lit, text, count=7)
     import sys
 
     sys.path.insert(0, str(RECON.parent / "tools"))
@@ -216,7 +235,20 @@ def pascal_names(version):
         if version == "1.41"
         else {}
     )
-    if version == "1.50":
+    if version == "1.51":
+        for row in read_tsv("GLOBAL_MAP.TSV"):
+            if row["1.51"]:
+                names[row["1.51"].upper()] = row["pascal"]
+        names.update(
+            {
+                "V_2808X20": "DosRegs",
+                "V_3C42W": "ClockHour",
+                "V_3C44W": "ClockMinute",
+                "V_3C46W": "ClockSecond",
+                "V_3C48W": "ClockFrac",
+            }
+        )
+    elif version == "1.50":
         names.update(
             {
                 "V_3CE8B": "ScreenCols",
@@ -526,7 +558,7 @@ def wrap(text):
 def transform(path, text, names, unit):
     asm = path.suffix == ".ASM"
     regex = ASM_TOKEN if asm else TOKEN
-    if path.parent.parent.name == "terminate-150" and not asm:
+    if path.parent.parent.name in ("terminate-150", "terminate-151") and not asm:
         text = style.inline_labels(text)
     local = local_names(text, names, asm)
 
@@ -551,7 +583,7 @@ def transform(path, text, names, unit):
     changed = regex.sub(rename, text)
     if not asm:
         changed = style.format_pascal(changed)
-        if path.parent.parent.name == "terminate-150":
+        if path.parent.parent.name in ("terminate-150", "terminate-151"):
             changed = style.declarations(changed)
     header = style.title(unit, SEMANTIC, ROLES)
     if asm:
@@ -568,7 +600,7 @@ def main():
     global ROLES
     ROLES = {r["unit"]: r["role"] for r in read_tsv("UNIT_MAP.TSV")}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=("1.41", "1.50"))
+    parser.add_argument("version", choices=("1.41", "1.50", "1.51"))
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     version = args.version

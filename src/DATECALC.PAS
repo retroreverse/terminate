@@ -103,10 +103,10 @@ end;
 { Set date calc. }
 procedure SetDateCalc(Arg: longint; var Arg2; var Arg3; var Arg4);
 var
-  Buf190: array[1..4] of byte;
-  Total8: longint absolute Buf190;
-  Buf191: array[1..4] of byte;
-  Total9: longint absolute Buf191;
+  Buf194: array[1..4] of byte;
+  Total8: longint absolute Buf194;
+  Buf195: array[1..4] of byte;
+  Total9: longint absolute Buf195;
 begin
   if Arg=(-1) then begin
     word(Arg2) := 0;
@@ -157,8 +157,8 @@ end;
 { Seconds since midnight. }
 function SecondsSinceMidnight(Arg: byte; Arg2: byte; Arg3: byte): longint;
 var
-  Buf191: array[1..4] of byte;
-  Total9: longint absolute Buf191;
+  Buf195: array[1..4] of byte;
+  Total9: longint absolute Buf195;
 begin
   Arg := Arg mod 24;
   Total9 := Arg3 + ((longint(Arg) * 3600) + (longint(Arg2) * 60));
@@ -232,13 +232,13 @@ end;
 { Read the system date. }
 procedure DateCalcReadDate;
 var
-  Buf192: array[1..2] of byte;
-  Val: byte absolute Buf192;
-  Num6: word absolute Buf192;
-  Buf190: array[1..2] of byte;
-  Num7: word absolute Buf190;
-  Buf193: array[1..2] of byte;
-  Num8: word absolute Buf193;
+  Buf196: array[1..2] of byte;
+  Val: byte absolute Buf196;
+  Num6: word absolute Buf196;
+  Buf194: array[1..2] of byte;
+  Num7: word absolute Buf194;
+  Buf197: array[1..2] of byte;
+  Num8: word absolute Buf197;
 begin
   getdate(DateNum, Num6, Num7, Num8);
   DateFlag := Val;

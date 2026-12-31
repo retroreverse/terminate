@@ -6,7 +6,7 @@ uses TTypes;
 function GetDialogs: TStr30;
 procedure SetDialogsPassword(var Arg);
 function ReportDialogsEditor(Arg: string): byte;
-function ReportDialogsList(Arg: string): byte;
+function ReportDialogsList(Arg: string; Arg2: byte): byte;
 procedure SetDialogs;
 procedure SetDialogs2;
 procedure DialogsCallDos;
@@ -19,14 +19,16 @@ function ConfirmChoice(Arg: TStr80; Arg2: byte; Arg3: byte): byte;
 function ShowDialogs(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: byte; Arg5: byte): byte;
 function ShowDialogs2(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: byte; Arg6: byte): byte;
 function ShowDialogs5(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: byte; Arg7: byte): byte;
+function DialogsGet(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: TStr80; Arg7: TStr80;
+  Arg8: byte; Arg9: byte): byte;
 procedure DialogsAssignFile(Arg: string; Arg2: byte);
 procedure ReportDialogsCarrier3(Arg: byte; Arg2: byte);
 function DialogsAssignFile2(Arg: byte): byte;
 procedure DialogsAssignFile4;
-function GetDialogsTerminal(Arg: byte): string;
+function DialogsGet2(Arg: byte): string;
 function GetDialogsProtocol(Arg: byte): string;
 function ShowDialogsPassword(Arg: TStr40): string;
-procedure RunDialogs2;
+procedure DialogsUpdate;
 function GetDialogs3(Arg: byte): byte;
 function PadDialogsDevice(Arg: byte): string;
 procedure ShowDialogsDevice(Arg: byte; var Arg2);
@@ -41,19 +43,22 @@ procedure DrawDialogsCall(Arg: TStr40);
 function ShowDialogsMenu: word;
 function GetDialogs2(Arg: byte): byte;
 function RunDialogs(Arg: TStr79; Arg2: TStr79; Arg3: longint; Arg4: byte): byte;
+procedure DialogsUpdate2;
+procedure RunDialogs2;
 implementation
-uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, TermUI, Zones, TermUtil, TermEng, FileView, FileUtil, ApCom,
-  WinPick, KeyInput, TaskEnv, Windows, MouseDrv, MenuFmt, StrUtil, Country, StrCase, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, TermUI, Zones, TermUtil, TermEng, SoundQ, FileView, FileUtil,
+  ApCom, WinPick, KeyInput, TaskEnv, Windows, MouseDrv, MenuFmt, StrUtil, Country, StrCase, Calendar, OpCrt;
 type
   TDataFields=record case byte of 0: (z: array[1..80] of byte); 1: (p: array[1..2] of byte; v: byte) end;
 var
-  AllCharsView: ZSet absolute AllChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  ConfBuf2View: ZSet absolute ConfBuf2;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
-  HostFlag2Buffer: array[0..1] of byte absolute HostFlag2;
+  MonthNamesBuffer: array[0..1] of TStr9 absolute MonthNames;
+  HostFlag8Buffer: array[0..1] of byte absolute HostFlag8;
   HelpBufPtr: pointer absolute HelpBuf;
-  Slot22: array[0..1] of record v: byte; f: array[1..132] of byte end absolute DialBuf2;
-  DialBuf2Buffer: array[0..1] of TStr132 absolute DialBuf2;
+  Slot23: array[0..1] of record v: byte; f: array[1..132] of byte end absolute DialBuf;
+  DialBufBuffer: array[0..1] of TStr132 absolute DialBuf;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
   EngTotalPtr: pointer absolute EngTotal;
   UITotalPtr: pointer absolute UITotal;
@@ -61,32 +66,32 @@ var
   EntrBufBuffer: array[0..1] of TStr20 absolute EntrBuf;
   InfoFlag13View: TStr20 absolute InfoFlag13;
   EntrBuf3Buffer: array[0..1] of TStr40 absolute EntrBuf3;
-  SetuFlag26Buffer: array[0..1] of word absolute SetuFlag26;
-  DialFlag8Word: word absolute DialFlag8;
-  SetuFlag29Buffer: array[0..1] of TStr55 absolute SetuFlag29;
-  Slot23: array[0..1] of record v: byte; f: array[1..55] of byte end absolute DialFlag9;
-  MainFlag7Word: word absolute MainFlag7;
-  SetuFlag38Buffer: array[0..1] of TStr65 absolute SetuFlag38;
-  DialFlag11View: TStr1 absolute DialFlag11;
-  Slot24: array[0..1] of record v: byte; f: array[1..50] of byte end absolute DialFlag12;
-  DialFlag12Buffer: array[0..1] of TStr50 absolute DialFlag12;
-  Slot25: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
-  DialBuf3View: TStr20 absolute DialBuf3;
+  HostFlag23Buffer: array[0..1] of word absolute HostFlag23;
+  DialFlag9Word: word absolute DialFlag9;
+  HostFlag26Buffer: array[0..1] of TStr55 absolute HostFlag26;
+  Slot24: array[0..1] of record v: byte; f: array[1..55] of byte end absolute DialFlag10;
+  MainFlag6Word: word absolute MainFlag6;
+  SetuFlag13Buffer: array[0..1] of TStr65 absolute SetuFlag13;
+  DialFlag12View: TStr1 absolute DialFlag12;
+  Slot25: array[0..1] of record v: byte; f: array[1..50] of byte end absolute DialFlag13;
+  DialFlag13Buffer: array[0..1] of TStr50 absolute DialFlag13;
+  Slot26: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
+  DialBuf2View: TStr20 absolute DialBuf2;
   InfoArea54Value: byte absolute InfoArea54;
   InfoArea55Value: byte absolute InfoArea55;
-  UtilFlag6View: TStr46 absolute UtilFlag6;
-  Slot26: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf5;
+  UtilFlag13View: TStr46 absolute UtilFlag13;
+  Slot27: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf5;
   UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
-  DialBuf4View: TStr60 absolute DialBuf4;
-  FileFlag26View: TStr60 absolute FileFlag26;
-  FidoStreamView: file absolute FidoStream;
+  DialBuf3View: TStr60 absolute DialBuf3;
+  FileFlag24View: TStr60 absolute FileFlag24;
+  PhonStreamView: file absolute PhonStream;
   PhonNum3Value: byte absolute PhonNum3;
   CallTotal3Value: byte absolute CallTotal3;
   CallTotal4Value: byte absolute CallTotal4;
-  UIFlag43Word: word absolute UIFlag43;
-  UIFlag43View: TByteArray20 absolute UIFlag43;
+  UIFlag39Word: word absolute UIFlag39;
+  UIFlag39View: TByteArray20 absolute UIFlag39;
   EmsiNum2View: TByteArray12 absolute EmsiNum2;
-  ImpoFlag7Text: string absolute ImpoFlag7;
+  ImpoFlag8Text: string absolute ImpoFlag8;
   ConfBuf9View: TByteArray43 absolute ConfBuf9;
   ProgFlagView: TStr80 absolute ProgFlag;
   WindFlag34Word: word absolute WindFlag34;
@@ -94,13 +99,13 @@ var
 { Get dialogs. }
 function GetDialogs: TStr30;
 var
-  Buf190: array[1..32] of byte;
-  Val: byte absolute Buf190;
-  Temp: TStr30 absolute Buf190;
+  Buf194: array[1..32] of byte;
+  Val: byte absolute Buf194;
+  Temp: TStr30 absolute Buf194;
 begin
   randomize;
   Val := 0;
-  for FileNum19 := 1 to DialFlag10 do begin
+  for CallNum := 1 to DialFlag11 do begin
     ImpoFlag6 := 0;
     while not (ImpoFlag6 in [48..49, 97..122]) do begin
       ImpoFlag6 := random(256);
@@ -112,7 +117,7 @@ end;
 { Set dialogs password. }
 procedure SetDialogsPassword(var Arg);
 begin
-  if (DialFlag10<>0) and (byte(Arg)=0) then begin
+  if (DialFlag11<>0) and (byte(Arg)=0) then begin
     TimeTermUtil4('Generating password', 10, 0);
     TStr30(Arg) := GetDialogs;
   end;
@@ -130,14 +135,14 @@ begin
   end;
 end;
 { Locate the text in the string. }
-function ReportDialogsList(Arg: string): byte;
+function ReportDialogsList(Arg: string; Arg2: byte): byte;
 begin
   ReportDialogsList := 0;
   if InfoArea55Value=0 then begin
     ShowErrorMessage('No viewer defined, (Alt-O,F)', 1);
   end else begin
     if (pos('@LIST', UpperText(InfoArea55)))<>0 then begin
-      ReportDialogsList := RunFileView(ReplaceChars(Arg, [1], 33), 0, 0);
+      ReportDialogsList := RunFileView(ReplaceChars(Arg, [1], 33), Arg2, 0, 0);
     end else begin
       if RunExternalProgram('', InfoArea55+' '+Arg, 0, 0, 1)<>0 then begin
         ReportDialogsList := 1;
@@ -181,10 +186,10 @@ end;
 { Allow for the width of the current screen. }
 procedure SetDialogs2;
 begin
-  if (SetuFlag26<>0) and (ScreenCols>80) then begin
-    FileFlag39 := (ScreenCols - 80) shr 1;
+  if (HostFlag23<>0) and (ScreenCols>80) then begin
+    EngFlag34 := (ScreenCols - 80) shr 1;
   end else begin
-    FileFlag39 := 0;
+    EngFlag34 := 0;
   end;
 end;
 { Allow for the width of the current screen. }
@@ -194,14 +199,14 @@ begin
     RunMouseDrv16;
     SetMouseDrv2;
   end;
-  if KeysFlag25<>0 then begin
-    EmulFlag15 := ScreenRows - 1;
+  if KeysFlag24<>0 then begin
+    EmulFlag17 := ScreenRows - 1;
   end else begin
-    EmulFlag15 := ScreenRows;
+    EmulFlag17 := ScreenRows;
   end;
-  EmulFlag16 := ScreenCols;
+  EmulFlag18 := ScreenCols;
   if WindFlag13>=2 then begin
-    case SetuFlag27 of
+    case HostFlag24 of
       1: begin
         if ScreenRows<>25 then begin
           RunWindows8;
@@ -218,24 +223,24 @@ begin
         end;
       end;
       4: begin
-        FidoFlag23 := 0;
-        for FileNum19 := 1 to 4 do begin
-          if SetuFlag26Buffer[FileNum19]<>0 then begin
-            FidoFlag23 := 1;
+        FidoFlag25 := 0;
+        for CallNum := 1 to 4 do begin
+          if HostFlag23Buffer[CallNum]<>0 then begin
+            FidoFlag25 := 1;
           end;
         end;
-        if FidoFlag23<>0 then begin
-          UIFlag43Word := DialNum2;
-          DialNum12 := DialFlag8Word;
+        if FidoFlag25<>0 then begin
+          UIFlag39Word := DialNum2;
+          DialNum12 := DialFlag9Word;
           DialNum13 := DialNum3;
           DialNum14 := DialNum4;
-          intr(16, Registers(UIFlag43View));
+          intr(16, Registers(UIFlag39View));
           WindowsCallDos;
         end;
       end;
     end;
   end;
-  if StarFlag23=0 then begin
+  if StarFlag27=0 then begin
     SetDialogs4;
     SetDialogs2;
     if MousFlag4<>0 then begin
@@ -245,7 +250,7 @@ begin
       SetMouseWindow(1, 1, ScreenCols, ScreenRows);
     end;
   end;
-  if SetuFlag29<>0 then begin
+  if HostFlag26<>0 then begin
     WindowsCallDos6(1);
   end;
 end;
@@ -253,7 +258,7 @@ end;
 procedure DialogsCallDos3;
 begin
   if WindFlag13>=2 then begin
-    case SetuFlag27 of
+    case HostFlag24 of
       1: begin
         if ScreenRows<>25 then begin
           RunWindows8;
@@ -270,42 +275,42 @@ begin
         end;
       end;
       4: begin
-        FidoFlag23 := 0;
-        for FileNum19 := 9 to 12 do begin
-          if SetuFlag26Buffer[FileNum19]<>0 then begin
-            FidoFlag23 := 1;
+        FidoFlag25 := 0;
+        for CallNum := 9 to 12 do begin
+          if HostFlag23Buffer[CallNum]<>0 then begin
+            FidoFlag25 := 1;
           end;
         end;
-        if FidoFlag23<>0 then begin
-          UIFlag43Word := DialNum5;
+        if FidoFlag25<>0 then begin
+          UIFlag39Word := DialNum5;
           DialNum12 := DialNum6;
           DialNum13 := DialNum7;
           DialNum14 := DialNum8;
-          intr(16, Registers(UIFlag43View));
+          intr(16, Registers(UIFlag39View));
           WindowsCallDos;
         end;
       end;
     end;
   end;
-  if SetuFlag29<>0 then begin
+  if HostFlag26<>0 then begin
     WindowsCallDos6(0);
   end;
 end;
 { Allow for the width of the current screen. }
 procedure SetDialogs4;
 begin
-  if KeysFlag25<>0 then begin
-    EmulFlag15 := ScreenRows - 1;
+  if KeysFlag24<>0 then begin
+    EmulFlag17 := ScreenRows - 1;
     WindFlag34Word := (((ScreenRows - 2) * 256) + ScreenCols) - 1;
   end else begin
-    EmulFlag15 := ScreenRows;
+    EmulFlag17 := ScreenRows;
     WindFlag34Word := (((ScreenRows - 1) * 256) + ScreenCols) - 1;
-    ProcessWindows2(1, ScreenRows, ScreenCols, ScreenRows, SetuFlag30, 32);
+    ProcessWindows2(1, ScreenRows, ScreenCols, ScreenRows, SetuFlag9, 32);
   end;
   EngFlag11 := 0;
-  EmulFlag16 := ScreenCols;
-  ReportTermUtil(StarFlag22);
-  if SetuFlag53<>0 then begin
+  EmulFlag18 := ScreenCols;
+  ReportTermUtil(StarFlag26);
+  if SetuFlag28<>0 then begin
     RunMouseDrv15;
   end;
   RunMouseDrv4;
@@ -314,10 +319,10 @@ end;
 procedure ReportDialogs;
 begin
   SetWinPick3(0);
-  KeysFlag21 := 0;
+  KeysFlag20 := 0;
   DialFlag3 := 0;
   ShowErrorMessage('Doorway mode is OFF', 1);
-  KeysFlag25 := DialFlag19;
+  KeysFlag24 := DialFlag19;
   if DialFlag19<>0 then begin
     SetDialogs4;
     RunTermEng6(DialFlag17, DialFlag18);
@@ -327,10 +332,10 @@ end;
 { Mark the start of the interval. }
 procedure ReportDialogsCarrier(Arg: longint);
 var
-  Buf191: array[1..4] of byte;
-  Total8: longint absolute Buf191;
+  Buf195: array[1..4] of byte;
+  Total8: longint absolute Buf195;
 begin
-  if KeysFlag21<>0 then begin
+  if KeysFlag20<>0 then begin
     ReportDialogs;
   end;
   if Arg=0 then begin
@@ -345,35 +350,37 @@ begin
     inc(PWordAt227(DialTotalBuffer[KeysPosn])^.v);
   end;
   PadTermUtilTime(1, Total8);
-  KeysFlag12 := SetuFlag47;
-  KeysFlag13 := SetuFlag49;
+  KeysFlag11 := SetuFlag22;
+  KeysFlag12 := SetuFlag24;
   DialNum := 0;
-  KeysFlag19 := 0;
+  KeysFlag18 := 0;
   EngFlag10 := 0;
   EngFlag37 := 0;
   EngFlag38 := 0;
   DialFlag21 := 0;
+  KeysFlag26 := 0;
   KeysFlag27 := 0;
-  KeysFlag28 := 0;
   EmsiFlag := 0;
-  KeysFlag24 := KeysFlag18;
-  DialTotal5 := ConfTotal5;
-  StarFlag20 := 0;
-  EmsiFlag6 := 0;
+  KeysFlag23 := KeysFlag17;
+  DialTotal6 := ConfTotal5;
+  XferFlag21 := SetuFlag70;
+  StarFlag24 := 0;
   EmsiFlag7 := 0;
-  if KeysFlag22<>0 then begin
+  EmsiFlag8 := 0;
+  if KeysFlag21<>0 then begin
     ShowErrorMessage('Carrier lost, chat session disabled', 1);
     ShowTermUIScreen(0);
   end;
-  if EngFlag24<>0 then begin
-    writeln(UIStream, #13#10+RepeatChar(CallFlag2, 79)+#13#10);
-    close(UIStream);
+  if UtilFlag24<>0 then begin
+    writeln(UtilStream, #13#10+RepeatChar(CallFlag3, 79)+#13#10);
     FidoNum3 := ioresult;
-    EngFlag24 := 0;
+    close(UtilStream);
+    FidoNum3 := ioresult;
+    UtilFlag24 := 0;
     ShowErrorMessage('Capture file closed', 1);
   end;
   StartClock(1);                                                        { Mark the start of the interval. }
-  if SetuFlag67<>0 then begin
+  if SetuFlag42<>0 then begin
     LastKey := 65264;
   end else begin
     LastKey := 0;
@@ -382,7 +389,7 @@ end;
 { Mark the start of the interval. }
 procedure ReportDialogsCarrier2(Arg: byte);
 begin
-  if KeysFlag21<>0 then begin
+  if KeysFlag20<>0 then begin
     ReportDialogs;
   end;
   if ModeFlag6<>0 then begin
@@ -393,7 +400,7 @@ begin
   end else begin
     UpperTermEngDial(ModeArea8, 0);
   end;
-  DialFlag6 := 0;
+  DialFlag7 := 0;
   StartClock(6);
   while (GetApCom3(EngTotal)<>0) and (((ElapsedSecs(6)<5) and (KeyReady=0)) or (ElapsedSecs(6)<2)) do begin
     RunTaskEnv2;
@@ -402,7 +409,7 @@ begin
     ShowErrorMessage('Carrier still high, could not hangup', 1);
   end else begin
     StartClock(6);
-    while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(6)<5) do begin
+    while (TermEngCopyData(HostFlag39)<>0) and (ElapsedSecs(6)<5) do begin
       RunTaskEnv2;
     end;
     FlushInBuffer(EngTotal);
@@ -416,8 +423,8 @@ function ConfirmChoice(Arg: TStr80; Arg2: byte; Arg3: byte): byte;
 var
   Val2: byte;
   Val3: byte absolute Val2;
-  Buf192: array[1..3] of byte;
-  Num6: word absolute Buf192;
+  Buf196: array[1..3] of byte;
+  Num6: word absolute Buf196;
   Val4: byte;
   Val5: byte absolute Val4;
 begin
@@ -435,16 +442,16 @@ begin
   end;
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 3, Val5 - 2, (CentreCol + ((TOctetView17(Arg).v) shr 1)) + 3,
   Val5 + 3,
-SetuFlag31, SetuFlag31, 0, 1, SetuFlag32, '');
+ConfFlag30, ConfFlag30, 0, 1, HostFlag27, '');
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 2, Val5 - 1, (CentreCol + ((TOctetView17(Arg).v) shr 1)) + 2,
   Val5 + 2,
-SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, Arg);
-  UserFlag51 := SetuFlag33;
+ConfFlag30, UserFlag9, 1, 0, HostFlag27, Arg);
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, 'Yes');
   WriteAt(2, 2, 'No');
-  ConfFlag15 := 89;
-  ConfFlag16 := 78;
-  Num6 := PickItem(1, 2, Val3, SetuFlag36, 1, 0, 0);
+  ConfFlag16 := 89;
+  ConfFlag17 := 78;
+  Num6 := PickItem(1, 2, Val3, ConfFlag31, 1, 0, 0);
   CloseWindow;
   CloseWindow;
   CloseTermUtil;
@@ -463,22 +470,22 @@ function ShowDialogs(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: byte; Arg5: 
 var
   Val6: byte;
   Val7: byte absolute Val6;
-  Buf193: array[1..3] of byte;
-  Num7: word absolute Buf193;
+  Buf197: array[1..3] of byte;
+  Num7: word absolute Buf197;
 begin
   Val7 := Arg5;
   Arg := ' '+Arg+' ';
   ShowTermUtil4;
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 3, (ScreenRows shr 1) - 3, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 3, (
-ScreenRows shr 1) + 2, SetuFlag31, SetuFlag31, 0, 1, SetuFlag32, '');
+ScreenRows shr 1) + 2, ConfFlag30, ConfFlag30, 0, 1, HostFlag27, '');
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 2, (ScreenRows shr 1) - 2, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 2, (
-ScreenRows shr 1) + 1, SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, Arg);
-  UserFlag51 := SetuFlag33;
+ScreenRows shr 1) + 1, ConfFlag30, UserFlag9, 1, 0, HostFlag27, Arg);
+  UserFlag50 := UserFlag9;
   WindowsCopyText(2, 1, Arg2);
   WindowsCopyText(2, 2, Arg3);
-  Num7 := PickItem(1, 2, Val7, SetuFlag36, 1, 0, 0);
+  Num7 := PickItem(1, 2, Val7, ConfFlag31, 1, 0, 0);
   CloseWindow;
   CloseWindow;
   CloseTermUtil;
@@ -493,23 +500,23 @@ function ShowDialogs2(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg
 var
   Val8: byte;
   Val9: byte absolute Val8;
-  Buf194: array[1..3] of byte;
-  Num8: word absolute Buf194;
+  Buf198: array[1..3] of byte;
+  Num8: word absolute Buf198;
 begin
   Val9 := Arg6;
   Arg := ' '+Arg+' ';
   ShowTermUtil4;
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 3, (ScreenRows shr 1) - 3, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 3, (
-ScreenRows shr 1) + 3, SetuFlag31, SetuFlag31, 0, 1, SetuFlag32, '');
+ScreenRows shr 1) + 3, ConfFlag30, ConfFlag30, 0, 1, HostFlag27, '');
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 2, (ScreenRows shr 1) - 2, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 2, (
-ScreenRows shr 1) + 2, SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, Arg);
-  UserFlag51 := SetuFlag33;
+ScreenRows shr 1) + 2, ConfFlag30, UserFlag9, 1, 0, HostFlag27, Arg);
+  UserFlag50 := UserFlag9;
   WindowsCopyText(2, 1, Arg2);
   WindowsCopyText(2, 2, Arg3);
   WindowsCopyText(2, 3, Arg4);
-  Num8 := PickItem(1, 3, Val9, SetuFlag36, 1, 0, 0);
+  Num8 := PickItem(1, 3, Val9, ConfFlag31, 1, 0, 0);
   CloseWindow;
   CloseWindow;
   CloseTermUtil;
@@ -524,24 +531,24 @@ function ShowDialogs5(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg
 var
   Val10: byte;
   Val11: byte absolute Val10;
-  Buf195: array[1..3] of byte;
-  Num9: word absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Num9: word absolute Buf199;
 begin
   Val11 := Arg7;
   Arg := ' '+Arg+' ';
   ShowTermUtil4;
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 3, (ScreenRows shr 1) - 4, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 3, (
-ScreenRows shr 1) + 3, SetuFlag31, SetuFlag31, 0, 1, SetuFlag32, '');
+ScreenRows shr 1) + 3, ConfFlag30, ConfFlag30, 0, 1, HostFlag27, '');
   OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 2, (ScreenRows shr 1) - 3, (CentreCol + ((TOctetView17(Arg).v)
   shr 1)) + 2, (
-ScreenRows shr 1) + 2, SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, Arg);
-  UserFlag51 := SetuFlag33;
+ScreenRows shr 1) + 2, ConfFlag30, UserFlag9, 1, 0, HostFlag27, Arg);
+  UserFlag50 := UserFlag9;
   WindowsCopyText(2, 1, Arg2);
   WindowsCopyText(2, 2, Arg3);
   WindowsCopyText(2, 3, Arg4);
   WindowsCopyText(2, 4, Arg5);
-  Num9 := PickItem(1, 4, Val11, SetuFlag36, 1, 0, 0);
+  Num9 := PickItem(1, 4, Val11, ConfFlag31, 1, 0, 0);
   CloseWindow;
   CloseWindow;
   CloseTermUtil;
@@ -551,21 +558,56 @@ ScreenRows shr 1) + 2, SetuFlag31, SetuFlag33, 1, 0, SetuFlag32, Arg);
     ShowDialogs5 := Val11;
   end;
 end;
+{ Save the screen for the dialogue. }
+function DialogsGet(Arg: TStr80; Arg2: TStr80; Arg3: TStr80; Arg4: TStr80; Arg5: TStr80; Arg6: TStr80; Arg7: TStr80;
+  Arg8: byte; Arg9: byte): byte;
+var
+  Val12: byte;
+  Val13: byte absolute Val12;
+  Buf200: array[1..3] of byte;
+  Num10: word absolute Buf200;
+begin
+  Val13 := Arg9;
+  Arg := ' '+Arg+' ';
+  ShowTermUtil4;
+  OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 3, (ScreenRows shr 1) - 5, (CentreCol + ((TOctetView17(Arg).v)
+  shr 1)) + 3, (
+ScreenRows shr 1) + 4, ConfFlag30, ConfFlag30, 0, 1, HostFlag27, '');
+  OpenWindow((CentreCol - ((TOctetView17(Arg).v) shr 1)) - 2, (ScreenRows shr 1) - 4, (CentreCol + ((TOctetView17(Arg).v)
+  shr 1)) + 2, (
+ScreenRows shr 1) + 3, ConfFlag30, UserFlag9, 1, 0, HostFlag27, Arg);
+  UserFlag50 := UserFlag9;
+  WindowsCopyText(2, 1, Arg2);
+  WindowsCopyText(2, 2, Arg3);
+  WindowsCopyText(2, 3, Arg4);
+  WindowsCopyText(2, 4, Arg5);
+  WindowsCopyText(2, 5, Arg6);
+  WindowsCopyText(2, 6, Arg7);
+  Num10 := PickItem(1, 6, Val13, ConfFlag31, 1, 0, 0);
+  CloseWindow;
+  CloseWindow;
+  CloseTermUtil;
+  if Num10=27 then begin
+    DialogsGet := Arg8;
+  end else begin
+    DialogsGet := Val13;
+  end;
+end;
 { Check the file operation. }
 procedure DialogsAssignFile(Arg: string; Arg2: byte);
 var
-  Buf196: array[1..256] of byte;
-  Temp2: file absolute Buf196;
-  Temp3: text absolute Buf196;
-  Buf197: array[1..256] of byte;
-  Temp4: file absolute Buf197;
-  Temp5: text absolute Buf197;
-  Buf198: array[1..254] of byte;
-  Val12: byte;
-  Val13: byte absolute Val12;
+  Buf201: array[1..256] of byte;
+  Temp2: file absolute Buf201;
+  Temp3: text absolute Buf201;
+  Buf202: array[1..256] of byte;
+  Temp4: file absolute Buf202;
+  Temp5: text absolute Buf202;
+  Buf203: array[1..254] of byte;
   Val14: byte;
   Val15: byte absolute Val14;
-  Temp6: string absolute Val14;
+  Val16: byte;
+  Val17: byte absolute Val16;
+  Temp6: string absolute Val16;
 begin
   if chr(Arg2)='' then begin
     exit;
@@ -576,7 +618,7 @@ begin
   rewrite(Temp5);
   while (byte(eof(Temp3)))=0 do begin
     readln(Temp3, Temp6);
-    if (Val15<>0) and (Val13<>Arg2) then begin
+    if (Val17<>0) and (Val15<>Arg2) then begin
       writeln(Temp5, Temp6);
     end;
   end;
@@ -589,30 +631,30 @@ end;
 { Report dialogs carrier. }
 procedure ReportDialogsCarrier3(Arg: byte; Arg2: byte);
 var
-  Val16: byte;
-  Val17: byte absolute Val16;
+  Val18: byte;
+  Val19: byte absolute Val18;
 begin
   TermEngClearBuffer;
-  Val17 := 0;
+  Val19 := 0;
   if Arg2<>0 then begin
-    Val17 := 1;
+    Val19 := 1;
   end else begin
     if GetApCom3(EngTotal)<>0 then begin
       ShowErrorMessage('Carrier detected, Init string not sent', 1);
     end else begin
-      Val17 := 1;
+      Val19 := 1;
     end;
   end;
   if Arg<>0 then begin
-    for FileNum19 := 1 to 10 do begin
-      if Slot24[FileNum19].v<>0 then begin
-        UpperTermEngDial(DialFlag12Buffer[FileNum19], 0);
+    for CallNum := 1 to 10 do begin
+      if Slot25[CallNum].v<>0 then begin
+        UpperTermEngDial(DialFlag13Buffer[CallNum], 0);
         WaitTicks(50);
       end;
     end;
   end else begin
-    if Val17<>0 then begin
-      UpperTermEngDial(DialFlag12Buffer[Slot23[XferFlag22].v], 0);
+    if Val19<>0 then begin
+      UpperTermEngDial(DialFlag13Buffer[Slot24[XferFlag22].v], 0);
     end;
   end;
 end;
@@ -620,26 +662,26 @@ end;
 function DialogsAssignFile2(Arg: byte): byte;
 begin
   DialogsAssignFile2 := 0;
-  if GetStrUtil8([58, 92], DialBuf4View)<>0 then begin
-    assign(FidoStream, ExpandEnv(DialBuf4View));
+  if GetStrUtil8([58, 92], DialBuf3View)<>0 then begin
+    assign(PhonStream, ExpandEnv(DialBuf3View));
   end else begin
-    assign(FidoStream, ProgFlagView+ExpandEnv(DialBuf4View));
+    assign(PhonStream, ProgFlagView+ExpandEnv(DialBuf3View));
   end;
-  reset(FidoStream);
+  reset(PhonStream);
   FidoNum3 := ioresult;
   if FidoNum3=0 then begin
-    for FileNum19 := 1 to 16 do begin
-      Slot22[FileNum19].v := 0;
+    for CallNum := 1 to 16 do begin
+      Slot23[CallNum].v := 0;
     end;
-    FileNum19 := 0;
-    {$I+}while ((byte(eof(FidoStream)))=0) and (FileNum19<16) do begin{$I-}
-      {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
-      if ImpoFlag7<>0 then begin
-        inc(FileNum19);
-        DialBuf2Buffer[FileNum19] := copy(ImpoFlag7Text, 1, ScreenCols);
+    CallNum := 0;
+    {$I+}while ((byte(eof(PhonStream)))=0) and (CallNum<16) do begin{$I-}
+      {$I+}readln(PhonStream, ImpoFlag8Text); {$I-}
+      if ImpoFlag8<>0 then begin
+        inc(CallNum);
+        DialBufBuffer[CallNum] := copy(ImpoFlag8Text, 1, ScreenCols);
       end;
     end;
-    close(FidoStream);
+    close(PhonStream);
     FidoNum3 := ioresult;
     DialogsAssignFile2 := byte(FidoNum3=0);
   end else begin
@@ -651,69 +693,69 @@ end;
 { Check the file operation. }
 procedure DialogsAssignFile4;
 begin
-  if pos(':', DialBuf4View)<>0 then begin
-    assign(FidoStream, ExpandEnv(DialBuf4View));
+  if pos(':', DialBuf3View)<>0 then begin
+    assign(PhonStream, ExpandEnv(DialBuf3View));
   end else begin
-    assign(FidoStream, ProgFlagView+ExpandEnv(DialBuf4View));
+    assign(PhonStream, ProgFlagView+ExpandEnv(DialBuf3View));
   end;
-  rewrite(FidoStream);
+  rewrite(PhonStream);
   FidoNum3 := ioresult;
   if FidoNum3=0 then begin
-    SetuNum5 := 0;
-    for FileNum19 := 1 to 16 do begin
-      if Slot22[FileNum19].v<>0 then begin
-        {$I+}writeln(FidoStream, DialBuf2Buffer[FileNum19]); {$I-}
-        inc(SetuNum5);
+    SetuNum4 := 0;
+    for CallNum := 1 to 16 do begin
+      if Slot23[CallNum].v<>0 then begin
+        {$I+}writeln(PhonStream, DialBufBuffer[CallNum]); {$I-}
+        inc(SetuNum4);
       end;
     end;
-    close(FidoStream);
-    if SetuNum5=0 then begin
-      erase(FidoStreamView);
+    close(PhonStream);
+    if SetuNum4=0 then begin
+      erase(PhonStreamView);
     end;
     FidoNum3 := ioresult;
   end else begin
     ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
   end;
 end;
-{ Get dialogs terminal. }
-function GetDialogsTerminal(Arg: byte): string;
+{ Dialogs get. }
+function DialogsGet2(Arg: byte): string;
 begin
   case Arg of
     1: begin
-      GetDialogsTerminal := 'Avatar/ANSI ≥ Avatar/0* with ANSI-BBS fallback';
+      DialogsGet2 := 'Avatar/ANSI '+chr(DialFlag4)+' Avatar/0* with ANSI-BBS fallback';
     end;
     2: begin
-      GetDialogsTerminal := 'Avatar/ANSI ≥ Avatar/0* with ANSI fallback';
+      DialogsGet2 := 'Avatar/ANSI '+chr(DialFlag4)+' Avatar/0* with ANSI fallback';
     end;
     3: begin
-      GetDialogsTerminal := 'Avatar      ≥ Avatar/0* without ANSI fallback';
+      DialogsGet2 := 'Avatar      '+chr(DialFlag4)+' Avatar/0* without ANSI fallback';
     end;
     4: begin
-      GetDialogsTerminal := 'Avatar/ANSI ≥ Avatar/1 with ANSI-BBS fallback';
+      DialogsGet2 := 'Avatar/ANSI '+chr(DialFlag4)+' Avatar/1 with ANSI-BBS fallback';
     end;
     5: begin
-      GetDialogsTerminal := 'Avatar/ANSI ≥ Avatar/1 with ANSI fallback';
+      DialogsGet2 := 'Avatar/ANSI '+chr(DialFlag4)+' Avatar/1 with ANSI fallback';
     end;
     6: begin
-      GetDialogsTerminal := 'Avatar      ≥ Avatar/1 without ANSI fallback';
+      DialogsGet2 := 'Avatar      '+chr(DialFlag4)+' Avatar/1 without ANSI fallback';
     end;
     7: begin
-      GetDialogsTerminal := 'ANSI-BBS    ≥ Only use ANSI for Bulletin Boards';
+      DialogsGet2 := 'ANSI-BBS    '+chr(DialFlag4)+' Only use ANSI for Bulletin Boards';
     end;
     8: begin
-      GetDialogsTerminal := 'ANSI/VT-100 ≥ Normal ANSI / VT-100 terminal';
+      DialogsGet2 := 'ANSI        '+chr(DialFlag4)+' Normal ANSI';
     end;
     9: begin
-      GetDialogsTerminal := 'VT-52       ≥ Digital Equipment Corp.';
+      DialogsGet2 := 'VT-52       '+chr(DialFlag4)+' Digital Equipment Corp.';
     end;
     10: begin
-      GetDialogsTerminal := 'VT-102      ≥ Enh. VT-100 (Internet, CompuServe)';
+      DialogsGet2 := 'VT-102      '+chr(DialFlag4)+' Enh. VT-100 (Internet, CompuServe)';
     end;
     11: begin
-      GetDialogsTerminal := 'VT-220      ≥ Not available yet';
+      DialogsGet2 := 'VT-220      '+chr(DialFlag4)+' Not available yet';
     end;
     12: begin
-      GetDialogsTerminal := 'TTY         ≥ Disable all emulations';
+      DialogsGet2 := 'TTY         '+chr(DialFlag4)+' Disable all emulations';
     end;
   end;
 end;
@@ -756,46 +798,45 @@ end;
 { Save the screen for the dialogue. }
 function ShowDialogsPassword(Arg: TStr40): string;
 var
-  Buf199: array[1..18] of byte;
-  Val18: byte absolute Buf199;
-  Temp7: TStr16 absolute Buf199;
-  Temp8: string absolute Buf199;
+  Buf204: array[1..18] of byte;
+  Val20: byte absolute Buf204;
+  Temp7: TStr16 absolute Buf204;
+  Temp8: string absolute Buf204;
 begin
   OpenWindow(CentreCol - 16, 7, CentreCol + 16, 11, 112, 112, 3, 2, 112, ' '+Arg+' ');
   WriteAt(2, 2, 'Password:');
-  Val18 := 0;
+  Val20 := 0;
   DialFlag2 := 254;
   UserFlag2 := 0;
   UserFlag := 1;
-  LastKey := RunWinPick4(12, 2, 7, 112, 16, Temp7, AllCharsView);
+  LastKey := RunWinPick4(12, 2, 7, 112, 16, Temp7, ConfBuf2View);
   UserFlag2 := 1;
   DialFlag2 := 0;
   UserFlag := 0;
   CloseWindow;
   ShowDialogsPassword := Temp8;
 end;
-{ Run dialogs. }
-procedure RunDialogs2;
+{ Dialogs update. }
+procedure DialogsUpdate;
 var
-  Val19: array[1..2] of byte;
-  Num10: word absolute Val19;
+  Arg10: array[1..2] of byte;
   { Save the screen for the dialogue. }
   function ShowDialogsPage(Temp9: byte): word;
   var
-    Buf200: array[1..2] of byte;
-    Num11: word absolute Buf200;
-    Buf201: array[1..2] of byte;
-    Val20: byte absolute Buf201;
-    Num12: word absolute Buf201;
-    Buf202: array[1..2] of byte;
-    Val21: byte absolute Buf202;
-    Num13: word absolute Buf202;
+    Buf205: array[1..2] of byte;
+    Num11: word absolute Buf205;
+    Buf206: array[1..2] of byte;
+    Val21: byte absolute Buf206;
+    Num12: word absolute Buf206;
+    Buf207: array[1..2] of byte;
+    Val22: byte absolute Buf207;
+    Num13: word absolute Buf207;
   begin
     for Num11 := 0 to 20 do begin
       if (Temp9 + Num11)<=81 then begin
-        WriteColourAt(3, Num11 + 3, SetuFlag34, NumberField(GetCountry10(Temp9 + Num11), 3));
+        WriteColourAt(3, Num11 + 3, SetuFlag10, NumberField(GetCountry10(Temp9 + Num11), 3));
         WriteAt(8, Num11 + 3, PadRight(GetCountry9(Temp9 + Num11), 38));
-        GetCountry11(Temp9 + Num11, Val20, Val21);
+        GetCountry11(Temp9 + Num11, Val21, Val22);
         if Num13=0 then begin
           WriteAt(48, Num11 + 3, 'GMT');
         end else begin
@@ -807,7 +848,7 @@ var
           WriteAt(65, Num11 + 3, FormatZones(Num12));
         end;
       end else begin
-        WriteColourAt(3, Num11 + 3, SetuFlag33, '   ');
+        WriteColourAt(3, Num11 + 3, UserFlag9, '   ');
         WriteAt(8, Num11 + 3, RepeatChar(32, 38));
         WriteAt(48, Num11 + 3, '     ');
         WriteAt(65, Num11 + 3, '     ');
@@ -816,10 +857,10 @@ var
       end;
     end;
     while KeyReady=0 do begin
-      WriteColourAt(71, 25, SetuFlag34, ZonesReadTime(ZonePosn));
+      WriteColourAt(71, 25, SetuFlag10, ZonesReadTime(ZonePosn));
       for Num11 := 0 to 20 do begin
         if (Temp9 + Num11)<=81 then begin
-          GetCountry11(Temp9 + Num11, Val20, Val21);
+          GetCountry11(Temp9 + Num11, Val21, Val22);
           WriteAt(54, Num11 + 3, ZonesReadTime(integer(Num13) + ZonePosn));
           WriteAt(71, Num11 + 3, ZonesReadTime(integer(Num12) + ZonePosn));
         end;
@@ -829,29 +870,30 @@ var
     ShowDialogsPage := ReadKeyCode;
   end;
 begin
-  OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
+  OpenWindow(CentreCol - 39, 1, CentreCol + 40, 25, ConfFlag30, UserFlag9, 0, 0, HostFlag27, '');
   RunWindows4;
-  WriteColourAt(2, 1, FileFlag16, 'Code  Country                                GMT-lowest       GMT-highest');
-  WriteColourAt(1, 2, SetuFlag31, '⁄ƒƒƒƒ¬'+RepeatChar(196, 39)+'¬ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¬ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒø');
+  WriteColourAt(2, 1, FileFlag14, 'Code  Country                                GMT-lowest       GMT-highest');
+  WriteColourAt(1, 2, ConfFlag30, '⁄ƒƒƒƒ¬'+RepeatChar(TranFlag, 39)+'¬ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¬ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒø');
   ProcessWindows(1, 3, 1, 23, 179);
   ProcessWindows(6, 3, 6, 23, 179);
   ProcessWindows(46, 3, 46, 23, 179);
   ProcessWindows(63, 3, 63, 23, 179);
   ProcessWindows(80, 3, 80, 23, 179);
-  WriteColourAt(1, 24, SetuFlag31, '¿ƒƒƒƒ¡'+RepeatChar(196, 39)+'¡ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¡ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒŸ');
-  WriteColourAt(1, 25, FileFlag16, 'RETURN=Next page  ESC=Exit');
-  WriteColourAt(48, 25, SetuFlag33, 'Greenwich Mean Time');
-  Num10 := ShowDialogsPage(1);
-  if Num10<>27 then begin
-    ShowDialogsPage(22);
+  WriteColourAt(1, 24, ConfFlag30, '¿ƒƒƒƒ¡'+RepeatChar(196, 39)+'¡ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒ¡ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒŸ');
+  WriteColourAt(1, 25, FileFlag14, 'RETURN=Next page  ESC=Exit');
+  WriteColourAt(48, 25, UserFlag9, 'Greenwich Mean Time');
+  LastKey := ShowDialogsPage(1);
+  if LastKey<>27 then begin
+    LastKey := ShowDialogsPage(22);
   end;
-  if Num10<>27 then begin
-    ShowDialogsPage(43);
+  if LastKey<>27 then begin
+    LastKey := ShowDialogsPage(43);
   end;
-  if Num10<>27 then begin
-    ShowDialogsPage(64);
+  if LastKey<>27 then begin
+    LastKey := ShowDialogsPage(64);
   end;
   CloseWindow;
+  LastKey := 0;
 end;
 { Get dialogs. }
 function GetDialogs3(Arg: byte): byte;
@@ -871,8 +913,8 @@ end;
 { Pad dialogs device. }
 function PadDialogsDevice(Arg: byte): string;
 var
-  Buf203: array[1..22] of byte;
-  Temp10: TStr20 absolute Buf203;
+  Buf208: array[1..22] of byte;
+  Temp10: TStr20 absolute Buf208;
 begin
   case Arg of
     255: begin
@@ -882,7 +924,7 @@ begin
       Temp10 := 'Default device';
     end;
     1..10: begin
-      Temp10 := SetuFlag29Buffer[Arg];
+      Temp10 := HostFlag26Buffer[Arg];
     end;
     else begin
       Temp10 := 'Device error';
@@ -896,28 +938,28 @@ begin
   if XferFlag8<>0 then begin
     Arg := 2;
   end;
-  OpenWindow(Arg, 6, Arg + 23, 19, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Device ');
-  UserFlag51 := SetuFlag33;
+  OpenWindow(Arg, 6, Arg + 23, 19, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Device ');
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, PadDialogsDevice(0));
   WriteAt(2, 2, PadDialogsDevice(255));
   for Arg := 1 to 10 do begin
-    WriteAt(2, Arg + 2, SetuFlag29Buffer[Arg]);
+    WriteAt(2, Arg + 2, HostFlag26Buffer[Arg]);
   end;
   case byte(Arg2) of
     0: begin
-      PhonFlag40 := 1;
+      FileFlag32 := 1;
     end;
     255: begin
-      PhonFlag40 := 2;
+      FileFlag32 := 2;
     end;
     1..10: begin
-      PhonFlag40 := byte(Arg2) + 2;
+      FileFlag32 := byte(Arg2) + 2;
     end;
   end;
   SetHelpTopic('COMMUNIC.HLP', '');
   HelpBufPtr := @ShowContextHelp;
-  if PickItem(1, 12, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
-    case PhonFlag40 of
+  if PickItem(1, 12, FileFlag32, ConfFlag31, 1, 0, 0)=13 then begin
+    case FileFlag32 of
       1: begin
         byte(Arg2) := 0;
       end;
@@ -925,7 +967,7 @@ begin
         byte(Arg2) := 255;
       end;
       3..12: begin
-        byte(Arg2) := PhonFlag40 - 2;
+        byte(Arg2) := FileFlag32 - 2;
       end;
     end;
   end else begin
@@ -1080,28 +1122,28 @@ end;
 { Start the directory search. }
 procedure DialogsReadBlockFile;
 var
-  Buf204: array[1..18] of byte;
-  Total9: longint absolute Buf204;
-  Buf205: array[1..26] of byte;
-  Temp11: TByteArray43 absolute Buf205;
-  Buf206: array[1..128] of byte;
-  Temp12: file absolute Buf206;
-  Buf207: array[1..128] of byte;
-  Temp13: file absolute Buf207;
-  Buf208: array[1..4] of byte;
-  Addr: pointer absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num14: word absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Num15: word absolute Buf210;
-  Buf211: array[1..2] of byte;
-  Num16: word absolute Buf211;
-  Val22: byte;
-  Val23: byte absolute Val22;
-  Buf212: array[1..5] of byte;
-  Total10: longint absolute Buf212;
-  Buf213: array[1..80] of byte;
-  Temp14: TStr79 absolute Buf213;
+  Buf209: array[1..18] of byte;
+  Total9: longint absolute Buf209;
+  Buf210: array[1..26] of byte;
+  Temp11: TByteArray43 absolute Buf210;
+  Buf211: array[1..128] of byte;
+  Temp12: file absolute Buf211;
+  Buf212: array[1..128] of byte;
+  Temp13: file absolute Buf212;
+  Buf213: array[1..4] of byte;
+  Addr: pointer absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Num14: word absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Num15: word absolute Buf215;
+  Buf216: array[1..2] of byte;
+  Num16: word absolute Buf216;
+  Val23: byte;
+  Val24: byte absolute Val23;
+  Buf217: array[1..5] of byte;
+  Total10: longint absolute Buf217;
+  Buf218: array[1..80] of byte;
+  Temp14: TStr79 absolute Buf218;
 begin
   if maxavail<4096 then begin
   end else begin
@@ -1111,7 +1153,7 @@ begin
       Temp14 := ProgFlagView+ExpandEnv(DialArea31);
     end;
     findfirst(Temp14, 32, SearchRec(Temp11));                           { Start the directory search. }
-    if (DosStatus=0) and (SetuNum2<(Total9 div 1024)) then begin
+    if (DosStatus=0) and (SetuNum<(Total9 div 1024)) then begin
       getmem(Addr, 2048);
       ShowTermUtil('Adjusting size of logfile please wait');
       ShowTermUtilTransfer(3);
@@ -1119,18 +1161,18 @@ begin
       reset(Temp12, 1);
       if ioresult=0 then begin
         seek(Temp12, Total9 div 2);
-        Val23 := 0;
+        Val24 := 0;
         Total10 := Total9 div 2;
         Num14 := 1;
-        while (Val23<>10) and (Total10<Total9) and (Num14=1) do begin
-          blockread(Temp12, Val23, 1, Num14);
+        while (Val24<>10) and (Total10<Total9) and (Num14=1) do begin
+          blockread(Temp12, Val24, 1, Num14);
           inc(Total10, 1);
         end;
-        assign(FidoStream, GetStrCase(DirectoryPart(Temp14))+'ADJUST.LOG');
-        rewrite(FidoStream);
-        writeln(FidoStream, #13#10+CentreText('Terminate log file', 40));
-        writeln(FidoStream, RepeatChar(196, 80));
-        close(FidoStream);
+        assign(PhonStream, GetStrCase(DirectoryPart(Temp14))+'ADJUST.LOG');
+        rewrite(PhonStream);
+        writeln(PhonStream, #13#10+CentreText('Terminate log file', 40));
+        writeln(PhonStream, RepeatChar(TranFlag, 80));
+        close(PhonStream);
         assign(Temp13, GetStrCase(DirectoryPart(Temp14))+'ADJUST.LOG');
         reset(Temp13, 1);
         seek(Temp13, filesize(Temp13));
@@ -1153,74 +1195,74 @@ end;
 { Password checking settings and help. }
 function DialogsAllocBufferPassword(var Arg; Arg2: word): byte;
 var
-  Buf214: array[1..13] of byte;
-  Temp15: TStr12 absolute Buf214;
-  Buf215: array[1..256] of byte;
-  Temp16: text absolute Buf215;
-  Buf216: array[1..4] of byte;
-  Addr2: pointer absolute Buf216;
-  Val24: byte;
-  Val25: byte absolute Val24;
-  Buf207: array[1..25] of byte;
-  Temp17: TStr24 absolute Buf207;
-  Buf198: array[1..24] of byte;
-  Val26: byte;
-  Val27: byte absolute Val26;
-  Val28: byte;
-  Val29: byte absolute Val28;
-  Temp18: TStr24 absolute Val28;
-  Val30: byte;
-  Val31: byte absolute Val30;
+  Buf219: array[1..13] of byte;
+  Temp15: TStr12 absolute Buf219;
+  Buf220: array[1..256] of byte;
+  Temp16: text absolute Buf220;
+  Buf221: array[1..4] of byte;
+  Addr2: pointer absolute Buf221;
+  Val25: byte;
+  Val26: byte absolute Val25;
+  Buf212: array[1..25] of byte;
+  Temp17: TStr24 absolute Buf212;
+  Buf203: array[1..24] of byte;
+  Val27: byte;
+  Val28: byte absolute Val27;
+  Val29: byte;
+  Val30: byte absolute Val29;
+  Temp18: TStr24 absolute Val29;
+  Val31: byte;
+  Val32: byte absolute Val31;
 begin
   Temp15 := 'PASSWORD.BAD';
   DialogsAllocBufferPassword := 1;
-  if DialFlag14<>0 then begin
+  if DialFlag15<>0 then begin
     Temp18 := UpperText(TrimRight(string(Arg)));
-    if Val29<>0 then begin
-      Val25 := 0;
-      for Val31 := 1 to 10 do begin
-        if (Slot26[Val31].v<>0) and ((pos(Temp18, UpperText(UserBuf5Buffer[Val31])))<>0) then begin
-          Val25 := 1;
+    if Val30<>0 then begin
+      Val26 := 0;
+      for Val32 := 1 to 10 do begin
+        if (Slot27[Val32].v<>0) and ((pos(Temp18, UpperText(UserBuf5Buffer[Val32])))<>0) then begin
+          Val26 := 1;
         end;
       end;
-      if Val29<=3 then begin
-        Val25 := 1;
+      if Val30<=3 then begin
+        Val26 := 1;
       end else begin
-        if TrimChars(Temp18, [Val27])='' then begin
-          Val25 := 1;
+        if TrimChars(Temp18, [Val28])='' then begin
+          Val26 := 1;
         end else begin
-          if (TrimChars(Temp18, [48..57])='') and (Val29<6) then begin
-            Val25 := 1;
+          if (TrimChars(Temp18, [48..57])='') and (Val30<6) then begin
+            Val26 := 1;
           end;
         end;
       end;
-      if Val25=0 then begin
+      if Val26=0 then begin
         getmem(Addr2, 8192);                                            { Allocate the work area. }
         if TermUtilFindFile(Temp15)<>0 then begin
-          assign(Temp16, UtilFlag6View+Temp15);
+          assign(Temp16, UtilFlag13View+Temp15);
         end else begin
           assign(Temp16, Temp15);
         end;
         {$I+}settextbuf(Temp16, Addr2^, 8192); {$I-}
         reset(Temp16);
         if ioresult=0 then begin
-          Val25 := 0;
-          {$I+}while ((byte(eof(Temp16)))=0) and (Val25=0) do begin{$I-}
+          Val26 := 0;
+          {$I+}while ((byte(eof(Temp16)))=0) and (Val26=0) do begin{$I-}
             {$I+}readln(Temp16, Temp17); {$I-}
             if UpperText(Temp17)=Temp18 then begin
-              Val25 := 1;
+              Val26 := 1;
             end;
           end;
           close(Temp16);
           FidoNum3 := ioresult;
         end else begin
           if ConfirmChoice('PASSWORD.BAD not found, turn this option off ?', 0, 0)<>0 then begin
-            DialFlag14 := 0;
+            DialFlag15 := 0;
           end;
         end;
         freemem(Addr2, 8192);
       end;
-      if Val25<>0 then begin
+      if Val26<>0 then begin
         SetHelpTopic('TOGGLESM.HLP', '^hPassword checking^n');          { Select help for this screen. }
         HelpBufPtr := @ShowContextHelp;
         if (ConfirmChoice('WARNING BAD PASSWORD ('+string(Arg)+'), USE ANYWAY (F1 for help)', 0, 0))=0 then begin
@@ -1234,10 +1276,10 @@ end;
 { Window for String grabber. }
 procedure ShowDialogs4;
 begin
-  if DialFlag<>0 then begin
-    OpenWindow(CentreCol - 36, 4, CentreCol + 36, 15, SetuFlag31, SetuFlag33, 3, 2, SetuFlag32, ' String grabber ');
+  if (SetuFlag76<>0) and (DialFlag<>0) then begin
+    OpenWindow(CentreCol - 36, 4, CentreCol + 36, 15, ConfFlag30, UserFlag9, 3, 2, HostFlag27, ' String grabber ');
     RunWindows4;
-    UserFlag51 := SetuFlag33;
+    UserFlag50 := UserFlag9;
     WriteAt(2, 2, 'This function allows you to insert a string into the string buffer.');
     WriteAt(2, 3, 'You can recall the string in any input string function, by pressing');
     WriteAt(2, 4, 'Cursor up/down. Up to 16 strings can be saved with this function.');
@@ -1257,33 +1299,33 @@ begin
   assign(ImpoArea5, ProgFlagView+'TERMINAT.SBK');
   rewrite(ImpoArea5, 1);
   blockwrite(ImpoArea5, EngNum4Value, 4);
-  CallTotal3 := MainFlag7Word;
+  CallTotal3 := MainFlag6Word;
   blockwrite(ImpoArea5, CallTotal3Value, 4);
-  blockwrite(ImpoArea5, UITotalPtr^, MainFlag7Word);
-  blockwrite(ImpoArea5, DialAddr^, MainFlag7Word);
+  blockwrite(ImpoArea5, UITotalPtr^, MainFlag6Word);
+  blockwrite(ImpoArea5, DialAddr^, MainFlag6Word);
   close(ImpoArea5);
   FidoNum3 := ioresult;
 end;
 { Read the next block. }
 procedure DialogsReadBlock2;
 var
-  Buf191: array[1..4] of byte;
-  Val32: byte absolute Buf191;
-  Total8: longint absolute Buf191;
-  Num17: word absolute Buf191;
+  Buf195: array[1..4] of byte;
+  Val33: byte absolute Buf195;
+  Total8: longint absolute Buf195;
+  Num17: word absolute Buf195;
 begin
   assign(ImpoArea5, ProgFlagView+'TERMINAT.SBK');
   reset(ImpoArea5, 1);
   if ioresult=0 then begin
     blockread(ImpoArea5, EngNum4Value, 4);
-    blockread(ImpoArea5, Val32, 4);
-    if MainFlag7Word>=Total8 then begin
+    blockread(ImpoArea5, Val33, 4);
+    if MainFlag6Word>=Total8 then begin
       blockread(ImpoArea5, UITotalPtr^, Num17);
       blockread(ImpoArea5, DialAddr^, Num17);
     end else begin
-      blockread(ImpoArea5, UITotalPtr^, MainFlag7Word);
+      blockread(ImpoArea5, UITotalPtr^, MainFlag6Word);
       seek(ImpoArea5, (Total8 div 2) + 8);
-      blockread(ImpoArea5, DialAddr^, MainFlag7Word);
+      blockread(ImpoArea5, DialAddr^, MainFlag6Word);
     end;
     close(ImpoArea5);
     FidoNum3 := ioresult;
@@ -1292,28 +1334,28 @@ end;
 { Save the screen for the dialogue. }
 procedure ShowDialogsConfiguration;
 var
-  Val16: byte;
-  Val17: byte absolute Val16;
-  Val19: byte;
-  Val33: byte absolute Val19;
-  Val34: byte;
-  Val35: byte absolute Val34;
-  Buf191: byte;
-  Val32: byte absolute Buf191;
-  Val36: byte;
-  Val37: byte absolute Val36;
-  Buf217: byte;
-  Val38: byte absolute Buf217;
+  Val18: byte;
+  Val19: byte absolute Val18;
+  Buf222: byte;
+  Val34: byte absolute Buf222;
+  Val35: byte;
+  Val36: byte absolute Val35;
+  Buf195: byte;
+  Val33: byte absolute Buf195;
+  Val37: byte;
+  Val38: byte absolute Val37;
+  Buf223: byte;
+  Val39: byte absolute Buf223;
 begin
   ScanWinPick2;
-  Val37 := EngFlag6;
+  Val38 := EngFlag6;
   EngFlag6 := 1;
-  Val38 := DialFlag5;
-  DialFlag5 := 1;
-  OpenWindow(CentreCol - 37, 3, CentreCol + 38, 14, InfoFlag14, InfoFlag14, 3, 1, InfoFlag15, GetStrUtil14(
+  Val39 := DialFlag6;
+  DialFlag6 := 1;
+  OpenWindow(CentreCol - 37, 3, CentreCol + 38, 14, TranFlag4, TranFlag4, 3, 1, TranFlag5, GetStrUtil14(
   'ÈÅ#'#31'J'#11'ä'#19'„8'#1'Ig¿©ÿ',
 11327, -1161946306));
-  UserFlag51 := InfoFlag15;
+  UserFlag50 := TranFlag5;
   WriteAt(17, 2, GetStrUtil14('ÒÇ˝~|P¸§V9Ëg˙RæÔ&gÚa^¬MÏÍµ'#4'¸ÑÒâÕ⁄d%Ò©'#3'q…', 71961, -1161930384));
   WriteAt(3, 4, GetStrUtil14(
 'Çm•w'#1'2 ≥i∞ê¯]4'#18#6'É∫úôm'#25'îìñ'#0'ë'#14'%'#20'§Ë2âÆmNçh|\ —35Ÿ'#17'˚¢'#29'≥Ñí®òOïGú¬∞ﬁ'#127'1˚êì^'#12, 55099,
@@ -1327,29 +1369,29 @@ begin
   WriteAt(3, 7, chr(HelpFlag3)+' Change configuration '+chr(HelpFlag2)+'  menu (ALT-O)');
   WriteAt(6, 9, GetStrUtil14(
 #3'HSüÓ·'#23#17#21'3B8Ç+˚'#15#255#15'˘9¡¨√WjWpÄı„kòœÃY'#27'qàOY'#2'p®Â©jï§&}>;NŸœ8∂'#127'û”', 61697, -1161920165));
-  ColourRect(40, 6, 58, 6, SetuFlag33);
-  PutCellAttr(41, 6, FileFlag16);
-  PutCellAttr(3, 7, SetuFlag31);
-  PutCellAttr(26, 7, SetuFlag31);
-  if XferFlag8=0 then begin
-    Val17 := GetWinPick6;
-    Val33 := GetWinPick5;
-    Val35 := GetWinPick7;
+  ColourRect(40, 6, 58, 6, UserFlag9);
+  PutCellAttr(41, 6, FileFlag14);
+  PutCellAttr(3, 7, ConfFlag30);
+  PutCellAttr(26, 7, ConfFlag30);
+  if (XferFlag8=0) and (TaskFlag=0) then begin
+    Val19 := GetWinPick6;
+    Val34 := GetWinPick5;
+    Val36 := GetWinPick7;
     SetWinPick(0);
     SetWinPick2(0);
     SetWinPick3(0);
-    Val32 := 0;
+    Val33 := 0;
     MoveCursor(1, 2);
     while (KeyReady=0) and (GetMouseDrv=0) do begin
       StartClock(6);                                                    { Mark the start of the interval. }
       while (KeyReady=0) and (ElapsedTicks(6)<15) do begin
         RunTaskEnv2;
       end;
-      inc(Val32);
-      if Val32>3 then begin
-        Val32 := 1;
+      inc(Val33);
+      if Val33>3 then begin
+        Val33 := 1;
       end;
-      case Val32 of
+      case Val33 of
         1: begin
           SetWinPick2(0);
           SetWinPick(0);
@@ -1367,15 +1409,14 @@ begin
         end;
       end;
     end;
-    SetWinPick(Val33);
-    SetWinPick2(Val17);
-    SetWinPick3(Val35);
+    SetWinPick(Val34);
+    SetWinPick2(Val19);
+    SetWinPick3(Val36);
+  end else begin
+    LastKey := ReadKeyCode;
   end;
-  EngFlag6 := Val37;
-  DialFlag5 := Val38;
-  if GetMouseDrv<>0 then begin
-    LastKey := GetMouseDrv2;
-  end;
+  EngFlag6 := Val38;
+  DialFlag6 := Val39;
   ScanWinPick2;
   CloseWindow;
 end;
@@ -1388,11 +1429,11 @@ begin
   end;
   TermEngClearBuffer;
   WaitTicks(50);
-  ImpoFlag7Text := 'Answering call';
-  if ModeFlag7<>0 then begin
-    UpperTermEngDial(DialBuf3View, 0);
-    ShowErrorMessage(ImpoFlag7Text, 1);
-    RunTermEng3(ImpoFlag7Text);
+  ImpoFlag8Text := 'Answering call';
+  if UIFlag32<>0 then begin
+    UpperTermEngDial(DialBuf2View, 0);
+    ShowErrorMessage(ImpoFlag8Text, 1);
+    RunTermEng3(ImpoFlag8Text);
   end else begin
     ShowTermUtil('Incoming call, press Y to pick up phone     ');
     if (TOctetView10(Arg).v)<>0 then begin
@@ -1406,8 +1447,8 @@ begin
     if KeyReady<>0 then begin
       LastKey := GetWinPick10(ReadKeyCode);
       if LastKey=89 then begin
-        RunTermEng3(ImpoFlag7Text);
-        UpperTermEngDial(DialBuf3View, 0);
+        RunTermEng3(ImpoFlag8Text);
+        UpperTermEngDial(DialBuf2View, 0);
       end;
     end;
     TermEngClearBuffer;
@@ -1416,39 +1457,39 @@ end;
 { Save the screen for the dialogue. }
 function ShowDialogsMenu: word;
 var
-  Buf191: array[1..2] of byte;
-  Val32: byte absolute Buf191;
-  Num17: word absolute Buf191;
-  Buf217: array[1..2] of byte;
-  Num18: word absolute Buf217;
+  Buf195: array[1..2] of byte;
+  Val33: byte absolute Buf195;
+  Num17: word absolute Buf195;
+  Buf223: array[1..2] of byte;
+  Num18: word absolute Buf223;
 begin
-  OpenWindow(1, 1, 80, 25, UIFlag33, InfoFlag22, 0, 0, 0, '');
+  OpenWindow(1, 1, 80, 25, TranFlag13, TranFlag12, 0, 0, 0, '');
   RunWindows4;
-  if SetuFlag53<>0 then begin
+  if SetuFlag28<>0 then begin
     RunMouseDrv15;
-    DialFlag4 := 1;
+    DialFlag5 := 1;
     if GetMouseDrv<>0 then begin
-      while (MouseRelease(1, PhonNum3Value, SetuFlag2, MouseKeys)=0) and (MouseRelease(2, PhonNum3Value, SetuFlag2,
-  MouseKeys)=0) do begin
+      while (MouseRelease(1, PhonNum3Value, SetuFlag2, KeysFlag6)=0) and (MouseRelease(2, PhonNum3Value, SetuFlag2,
+  KeysFlag6)=0) do begin
         RunTaskEnv2;
       end;
     end;
   end;
-  UserFlag51 := UIFlag33;
-  WriteAt(16, 1, '≥');
-  WriteAt(80, 1, '≥');
-  WriteAt(16, 2, '≥');
-  WriteAt(80, 2, '≥');
-  WriteAt(16, 3, '¿'+RepeatChar(196, 63)+'Ÿ');
-  UserFlag51 := InfoFlag22;
+  UserFlag50 := TranFlag13;
+  WriteAt(16, 1, chr(DialFlag4));
+  WriteAt(80, 1, chr(DialFlag4));
+  WriteAt(16, 2, chr(DialFlag4));
+  WriteAt(80, 2, chr(DialFlag4));
+  WriteAt(16, 3, '¿'+RepeatChar(TranFlag, 63)+'Ÿ');
+  UserFlag50 := TranFlag12;
   WriteAt(18, 1, 'VISIBLE FAST (tm) access menu. Press key or left mouse button');
   WriteAt(21, 2, 'Press mouse button in lower right corner for this menu');
-  UserFlag51 := UIFlag33;
+  UserFlag50 := TranFlag13;
   for Num17 := 1 to 25 do begin
-    WriteAt(2, Val32, 'Alt-'+chr(Num17 + 64));
+    WriteAt(2, Val33, 'Alt-'+chr(Num17 + 64));
   end;
-  UserFlag51 := InfoFlag22;
-  WriteAt(8, 1, 'Editor');
+  UserFlag50 := TranFlag12;
+  WriteAt(8, 1, 'SmartPd');
   WriteAt(8, 2, 'ScrBack');
   WriteAt(8, 3, 'ClrScr');
   WriteAt(8, 4, 'PhoneBk');
@@ -1473,7 +1514,7 @@ begin
   WriteAt(8, 23, 'Xlate');
   WriteAt(8, 24, 'Exit');
   WriteAt(8, 25, 'Chat');
-  UserFlag51 := UIFlag33;
+  UserFlag50 := TranFlag13;
   for Num17 := 1 to 9 do begin
     WriteAt(16, Num17 + 4, 'Alt-F'+LongStr(Num17));
   end;
@@ -1483,7 +1524,7 @@ begin
     WriteAt(16, Num17 + 15, 'Alt-'+LongStr(Num17));
   end;
   WriteAt(16, 25, 'Alt-0');
-  UserFlag51 := InfoFlag22;
+  UserFlag50 := TranFlag12;
   WriteAt(23, 5, 'Status<');
   WriteAt(23, 6, 'Status>');
   WriteAt(23, 7, 'Pause');
@@ -1505,25 +1546,25 @@ begin
   WriteAt(23, 23, 'Alt');
   WriteAt(23, 24, 'Sh+Ctrl');
   WriteAt(23, 25, 'AutoCap');
-  UserFlag51 := UIFlag33;
+  UserFlag50 := TranFlag13;
   for Num17 := 1 to 9 do begin
     WriteAt(31, Num17 + 4, 'C-Sh-F'+LongStr(Num17));
   end;
   WriteAt(31, 14, 'C-Sh-F0');
-  UserFlag51 := InfoFlag22;
+  UserFlag50 := TranFlag12;
   for Num17 := 1 to 10 do begin
-    WriteAt(39, Num17 + 4, SetuFlag38Buffer[Num17]);
+    WriteAt(39, Num17 + 4, SetuFlag13Buffer[Num17]);
   end;
-  UserFlag51 := UIFlag33;
+  UserFlag50 := TranFlag13;
   for Num17 := 1 to 9 do begin
     WriteAt(44, Num17 + 4, 'C-F'+LongStr(Num17));
   end;
   WriteAt(44, 14, 'C-F0');
-  UserFlag51 := InfoFlag22;
+  UserFlag50 := TranFlag12;
   for Num17 := 1 to 10 do begin
     WriteAt(49, Num17 + 4, copy(EntrBuf3Buffer[Num17], 1, 31));
   end;
-  UserFlag51 := UIFlag33;
+  UserFlag50 := TranFlag13;
   for Num17 := 1 to 9 do begin
     WriteAt(31, Num17 + 15, 'F'+LongStr(Num17));
   end;
@@ -1532,14 +1573,14 @@ begin
     WriteAt(55, Num17 + 15, 'S-F'+LongStr(Num17));
   end;
   WriteAt(55, 25, 'S-F0');
-  UserFlag51 := InfoFlag22;
+  UserFlag50 := TranFlag12;
   for Num17 := 17 to 26 do begin
     WriteAt(34, Num17 - 1, EntrBufBuffer[Num17]);
   end;
   for Num17 := 39 to 48 do begin
     WriteAt(60, Num17 - 23, EntrBufBuffer[Num17]);
   end;
-  if StarFlag16<>7 then begin
+  if StarFlag17<>7 then begin
     ScanMenuFmt(500);
     ScanWinPick2;
     ShowDialogsConfiguration;
@@ -1559,32 +1600,32 @@ begin
           LastKey := 27;
         end else begin
           Num17 := MouseCol;
-          SetuNum5 := MouseRow;
-          if (Num17<>80) or (SetuNum5<>25) then begin
-            if (Num17<=14) and (SetuNum5<=25) then begin
-              Num18 := HostFlag2Buffer[SetuNum5] + 256;
+          SetuNum4 := MouseRow;
+          if (Num17<>80) or (SetuNum4<>25) then begin
+            if (Num17<=14) and (SetuNum4<=25) then begin
+              Num18 := HostFlag8Buffer[SetuNum4] + 256;
             end else begin
-              if (Num17>=15) and (Num17<=29) and (SetuNum5>=5) and (SetuNum5<=14) then begin
-                Num18 := (SetuNum5 + 360) - 5;
+              if (Num17>=15) and (Num17<=29) and (SetuNum4>=5) and (SetuNum4<=14) then begin
+                Num18 := (SetuNum4 + 360) - 5;
               end else begin
-                if (Num17>=15) and (Num17<=29) and (SetuNum5=15) then begin
+                if (Num17>=15) and (Num17<=29) and (SetuNum4=15) then begin
                   Num18 := 396;
                 end else begin
-                  if (Num17>=15) and (Num17<=29) and (SetuNum5>=16) and (SetuNum5<=25) then begin
-                    Num18 := (SetuNum5 + 376) - 16;
+                  if (Num17>=15) and (Num17<=29) and (SetuNum4>=16) and (SetuNum4<=25) then begin
+                    Num18 := (SetuNum4 + 376) - 16;
                   end else begin
-                    if (Num17>=44) and (Num17<=80) and (SetuNum5>=5) and (SetuNum5<=14) then begin
-                      Num18 := (SetuNum5 + 350) - 5;
+                    if (Num17>=44) and (Num17<=80) and (SetuNum4>=5) and (SetuNum4<=14) then begin
+                      Num18 := (SetuNum4 + 350) - 5;
                     end else begin
-                      if (Num17>=31) and (Num17<=54) and (SetuNum5>=16) and (SetuNum5<=25) then begin
-                        Num18 := (SetuNum5 + 315) - 16;
+                      if (Num17>=31) and (Num17<=54) and (SetuNum4>=16) and (SetuNum4<=25) then begin
+                        Num18 := (SetuNum4 + 315) - 16;
                       end else begin
-                        if (Num17>=55) and (Num17<=80) and (SetuNum5>=16) and (SetuNum5<=25) then begin
-                          Num18 := (SetuNum5 + 340) - 16;
+                        if (Num17>=55) and (Num17<=80) and (SetuNum4>=16) and (SetuNum4<=25) then begin
+                          Num18 := (SetuNum4 + 340) - 16;
                         end else begin
-                          if (Num17>=31) and (Num17<=43) and (SetuNum5>=5) and (SetuNum5<=14) then begin
+                          if (Num17>=31) and (Num17<=43) and (SetuNum4>=5) and (SetuNum4<=14) then begin
                             KeysFlag4 := 1;
-                            Num18 := (SetuNum5 + 350) - 5;
+                            Num18 := (SetuNum4 + 350) - 5;
                           end;
                         end;
                       end;
@@ -1599,7 +1640,7 @@ begin
     until (Num18<>0) or (KeyReady<>0) or (LastKey=27);
   end;
   CloseWindow;
-  DialFlag4 := 1;
+  DialFlag5 := 1;
   ShowDialogsMenu := Num18;
 end;
 { Get dialogs. }
@@ -1612,7 +1653,7 @@ begin
     end;
   end else begin
     GetDialogs2 := 0;
-    if Slot25[Arg].v<>0 then begin
+    if Slot26[Arg].v<>0 then begin
       GetDialogs2 := 1;
     end;
   end;
@@ -1620,36 +1661,36 @@ end;
 { Run dialogs. }
 function RunDialogs(Arg: TStr79; Arg2: TStr79; Arg3: longint; Arg4: byte): byte;
 var
-  Buf218: array[1..128] of byte;
-  Val39: byte absolute Buf218;
-  Temp19: file absolute Buf218;
-  Buf219: array[1..128] of byte;
-  Val40: byte absolute Buf219;
-  Temp20: file absolute Buf219;
-  Buf220: array[1..2] of byte;
-  Num19: word absolute Buf220;
-  Buf221: array[1..2] of byte;
-  Num20: word absolute Buf221;
-  Buf222: array[1..2] of byte;
-  Num21: word absolute Buf222;
-  Buf223: array[1..4] of byte;
-  Addr3: pointer absolute Buf223;
-  Buf224: array[1..2] of byte;
-  Num22: word absolute Buf224;
-  Buf225: array[1..4] of byte;
-  Total11: longint absolute Buf225;
+  Buf224: array[1..128] of byte;
+  Val40: byte absolute Buf224;
+  Temp19: file absolute Buf224;
+  Buf225: array[1..128] of byte;
+  Val41: byte absolute Buf225;
+  Temp20: file absolute Buf225;
+  Buf226: array[1..2] of byte;
+  Num19: word absolute Buf226;
+  Buf227: array[1..2] of byte;
+  Num20: word absolute Buf227;
+  Buf228: array[1..2] of byte;
+  Num21: word absolute Buf228;
+  Buf229: array[1..4] of byte;
+  Addr3: pointer absolute Buf229;
+  Buf230: array[1..2] of byte;
+  Num22: word absolute Buf230;
+  Buf231: array[1..4] of byte;
+  Total11: longint absolute Buf231;
   { Window for Copying. }
   procedure DialogsReadBlockFile2(Temp9: string);
   begin
     close(Temp19);
     reset(Temp20, 128);
-    setftime(Val40, DialTotal4);
+    setftime(Val41, DialTotal5);
     close(Temp20);
-    setfattr(Val39, Num19);
+    setfattr(Val40, Num19);
     if LastKey=27 then begin
       erase(Temp20);
     end else begin
-      setfattr(Val40, Num19);
+      setfattr(Val41, Num19);
     end;
     FidoNum3 := ioresult;
     if (TOctetView5(Temp9).v)<>0 then begin
@@ -1659,10 +1700,10 @@ var
 begin
   RunDialogs := 0;
   if ((TOctetView16(Arg2).v)<>92) and ((TDataFields(Arg2).v)<>58) then begin
-    Arg2 := FileFlag26View+Arg2;
+    Arg2 := FileFlag24View+Arg2;
   end;
   if Arg4<>0 then begin
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 12, InfoFlag14, InfoFlag14, 3, 0, InfoFlag15, ' Copying ');
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, 12, TranFlag4, TranFlag4, 3, 0, TranFlag5, ' Copying ');
   end;
   if maxavail>57344 then begin
     Num22 := 57344;
@@ -1677,7 +1718,7 @@ begin
   end;
   Arg := fexpand(Arg);
   Arg2 := fexpand(Arg2);
-  UserFlag51 := InfoFlag14;
+  UserFlag50 := TranFlag4;
   WriteAt(2, 2, 'From   : '+PadRight(copy(Arg, 1, 60), 60));
   WriteAt(2, 3, 'Info   : '+RepeatChar(32, 55));
   WriteAt(2, 4, 'To     : '+PadRight(copy(Arg2, 1, 60), 60));
@@ -1691,36 +1732,37 @@ begin
   if DosStatus<>0 then begin
     ShowErrorMessage(FormatDialogsError(DosStatus), 1);
   end else begin
-    Arg3 := HostTotal;
-    unpacktime(DialTotal4, DateTime(EmsiNum2View));
-    WriteAt(11, 3, PadRight(LongStr(HostTotal)+' bytes', 16)+'  '+ZeroPad(EmsiNum3, 2)+DialFlag11View+
-MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+GetMenuFmt2(EmsiNum4, EmsiNum5, EmsiNum6));
-    ColourRect(11, 2, 75, 6, InfoFlag15);
+    Arg3 := NodeTotal2;
+    unpacktime(DialTotal5, DateTime(EmsiNum2View));
+    WriteAt(11, 3, PadRight(LongStr(NodeTotal2)+' bytes', 16)+'  '+ZeroPad(EmsiNum3, 2)+DialFlag12View+
+MonthAbbrevBuffer[HostNum2]+DialFlag12View+LongStr(EmsiNum2)+'  '+GetMenuFmt2(EmsiNum4, EmsiNum5, EmsiNum6));
+    ColourRect(11, 2, 75, 6, TranFlag5);
     assign(Temp19, Arg);
-    getfattr(Val39, Num19);
-    setfattr(Val39, 32);
+    getfattr(Val40, Num19);
+    setfattr(Val40, 32);
     reset(Temp19, 1);
     if ioresult<>0 then begin
-      setfattr(Val39, Num19);
+      setfattr(Val40, Num19);
       ShowErrorMessage('Could not open file', 1);
     end else begin
-      if FileFlag37=0 then begin
+      if FileFlag35=0 then begin
         findfirst(Arg2, 63, SearchRec(ConfBuf9View));
         if DosStatus=0 then begin
-          unpacktime(DialTotal4, DateTime(EmsiNum2View));
-          WriteColourAt(11, 5, InfoFlag15 or 128, PadRight(LongStr(HostTotal)+' bytes', 16)+'  '+ZeroPad(EmsiNum3, 2)+
-DialFlag11View+MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+GetMenuFmt2(EmsiNum4, EmsiNum5, EmsiNum6));
-          PhonFlag40 := ShowDialogs2(Arg2+' exists', 'Overwrite', 'Overwrite all', 'Skip', 0, 1);
-          if PhonFlag40=0 then begin
+          unpacktime(DialTotal5, DateTime(EmsiNum2View));
+          WriteColourAt(11, 5, TranFlag5 or 128, PadRight(LongStr(NodeTotal2)+' bytes', 16)+'  '+ZeroPad(EmsiNum3, 2)+
+DialFlag12View+MonthAbbrevBuffer[HostNum2]+DialFlag12View+LongStr(EmsiNum2)+'  '+GetMenuFmt2(EmsiNum4, EmsiNum5,
+  EmsiNum6));
+          FileFlag32 := ShowDialogs2(Arg2+' exists', 'Overwrite', 'Overwrite all', 'Skip', 0, 1);
+          if FileFlag32=0 then begin
             close(Temp19);
             FidoNum3 := ioresult;
             LastKey := 27;
             exit;
           end else begin
-            if PhonFlag40=2 then begin
-              FileFlag37 := 1;
+            if FileFlag32=2 then begin
+              FileFlag35 := 1;
             end else begin
-              if PhonFlag40=3 then begin
+              if FileFlag32=3 then begin
                 close(Temp19);
                 FidoNum3 := ioresult;
                 LastKey := 0;
@@ -1733,7 +1775,7 @@ DialFlag11View+MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+
       assign(Temp20, Arg2);
       rewrite(Temp20, 1);
       if ioresult<>0 then begin
-        setfattr(Val39, Num19);
+        setfattr(Val40, Num19);
         ShowErrorMessage('Could not write to file', 1);
       end else begin
         getmem(Addr3, Num22);                                           { Allocate the work area. }
@@ -1756,7 +1798,7 @@ DialFlag11View+MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+
               exit;
             end;
             inc(CallTotal3, Num21);
-            WriteColourAt(11, 8, InfoFlag15, LongStr(CallTotal3));
+            WriteColourAt(11, 8, TranFlag5, LongStr(CallTotal3));
             if ElapsedSecs(8)>0 then begin
               WriteAt(11, 9, LongStr((CallTotal3 div 1024) div ElapsedSecs(8))+'   ');
             end;
@@ -1771,7 +1813,7 @@ DialFlag11View+MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+
               CallTotal4 := 50;
             end;
             if CallTotal5<>CallTotal4 then begin
-              WriteColourAt(25, 8, InfoFlag14, RepeatChar(219, CallTotal4Value));
+              WriteColourAt(25, 8, TranFlag4, RepeatChar(219, CallTotal4Value));
             end;
             CallTotal5 := CallTotal4;
             if KeyReady<>0 then begin
@@ -1810,6 +1852,207 @@ DialFlag11View+MonthAbbrevBuffer[HostNum]+DialFlag11View+LongStr(EmsiNum2)+'  '+
             CloseWindow;
           end;
         end;
+      end;
+    end;
+  end;
+end;
+{ Window for Birthday (when were you born). }
+procedure DialogsUpdate2;
+var
+  Buf222: array[1..2] of byte;
+  Val34: byte absolute Buf222;
+  Num23: word absolute Buf222;
+  Buf195: array[1..2] of byte;
+  Val33: byte absolute Buf195;
+  Num17: word absolute Buf195;
+  Buf223: array[1..2] of byte;
+  Val39: byte absolute Buf223;
+  Num18: word absolute Buf223;
+  Temp21: TByteArray6 absolute Buf223;
+  Val42: byte;
+  Val43: byte absolute Val42;
+  Buf232: array[1..3] of byte;
+  Val44: byte absolute Buf232;
+  Num24: word absolute Buf232;
+  Arg10: array[1..2] of byte;
+begin
+  DaysToDate(IemsNum, Val39);
+  if Num18<1000 then begin
+    inc(Num18, 1900);
+  end;
+  OpenWindow(CentreCol - 25, 2, CentreCol + 25, 6, ConfFlag30, ConfFlag30, 3, 1, HostFlag27,
+  ' Birthday (when were you born) ');
+  UserFlag50 := ConfFlag30;
+  ProcessWindows(8, 1, 8, 3, 179);
+  WriteAt(8, 0, chr(UserFlag3));
+  WriteAt(8, 4, chr(UserFlag4));
+  UserFlag50 := UserFlag9;
+  WriteAt(2, 1, 'Year');
+  WriteAt(17, 1, '1950,1960,1970... (4 digits)');
+  WriteAt(2, 2, 'Month');
+  WriteAt(2, 3, 'Day');
+  repeat
+    repeat
+      DrawWinPick4(10, 1, SetuFlag10, SetuFlag11, 4, 1990, Val39);
+    until (Num18>1899) and (Num18<1991);
+    OpenWindow(CentreCol - 10, 2, CentreCol + 10, 15, ConfFlag30, ConfFlag30, 1, 1, HostFlag27, ' Month ');
+    for Num24 := 1 to 12 do begin
+      WriteColourAt(2, Val44, UserFlag9, MonthNamesBuffer[Num24]);
+    end;
+    Val43 := Val33;
+    Num24 := PickItem(1, 12, Val43, ConfFlag31, 1, 0, 0);
+    Num17 := Val43;
+    CloseWindow;
+    WriteAt(10, 2, PadRight(MonthNamesBuffer[Num17], 15));
+    repeat
+      DrawWinPick4(10, 3, SetuFlag10, SetuFlag11, 2, 31, Val34);
+    until (Num23>0) and (Num23<32);
+  until (ConfirmChoice('Is your birthday '+ZeroPad(Num23, 2)+DialFlag12View+MonthAbbrevBuffer[Num17]+DialFlag12View+
+  NumberField(Num18,
+4), 0, 1))<>0;
+  CloseWindow;
+  IemsNum := DateToDays(Temp21);
+end;
+{ Run dialogs. }
+procedure RunDialogs2;
+  { Dialogs update. }
+  procedure DialogsUpdate3(Temp9: string);
+  var
+    Val45: byte;
+    Val46: byte absolute Val45;
+  begin
+    for Val46 := 1 to TOctetView5(Temp9).v do begin
+      {$I+}write(output, chr(TOctetView4(Temp9).v[Val46])); {$I-}
+      RunTermEng4;
+    end;
+  end;
+  { Save the screen for the dialogue. }
+  procedure DialogsUpdate4(var Temp9: openstring; Val47: byte);
+  begin
+    byte(Temp9[0]) := 0;
+    repeat
+      ImpoFlag6 := ReadKeyChar;
+      RunTermEng4;
+      if (byte(Temp9[0])>0) and (ImpoFlag6=8) then begin
+        delete(Temp9, byte(Temp9[0]), 1);
+        {$I+}write(output, #8' '#8); {$I-}
+      end else begin
+        if (byte(Temp9[0])<Val47) and (ImpoFlag6>31) then begin
+          {$I+}write(output, chr(ImpoFlag6)); {$I-}
+          Temp9 := Temp9+chr(ImpoFlag6);
+        end;
+      end;
+    until ImpoFlag6 in [13, 27];
+  end;
+begin
+  OpenWindow(1, 1, ScreenCols, ScreenRows, 7, 7, 0, 0, 7, '');
+  UserFlag50 := 7;
+  ClearWindow;
+  RunWindows5;
+  DialogsUpdate3('              '#13#10);
+  DialogsUpdate3('              '#13#10);
+  repeat
+    DialogsUpdate3(GetStrUtil13(#28'q4B≥QZo∞W', 43021));
+    DialogsUpdate4(ImpoFlag8Text, 20);
+    {$I+}writeln(output, chr(10)); {$I-}
+    if ImpoFlag6=27 then begin
+      CloseWindow;
+      exit;
+    end;
+    ImpoFlag8Text := UpperText(ImpoFlag8Text);
+    if ((pos(GetStrUtil13('a'#3'™a§˘l5¨ó', 5386), ImpoFlag8Text))<>0) or (ImpoFlag8Text=GetStrUtil13('j•'#5'<', 49817))
+  then begin
+      DialogsUpdate3(GetStrUtil14('”•˚Ω'#255'm<”lKÙ”î9'#18'Ü'#16'r', 39069, -1161952599));
+    end else begin
+      if (pos(GetStrUtil13('XOﬂŸ‹WVâ'#18'W', 50116), ImpoFlag8Text))<>0 then begin
+        DialogsUpdate3(GetStrUtil13('BÁÈTÃ‹Ä≥åÑg'#24'äe¢', 42328));
+        DialogsUpdate3(GetStrUtil13('›V´ç«—ºTòÆt'#24, 30622));
+        DialogsUpdate3(GetStrUtil13(',_Ø¸∫nØIw∑Œ', 8430));
+        DialogsUpdate3(GetStrUtil13('√Ë√ÜÏŸ|X', 33716));
+        DialogsUpdate3(GetStrUtil13('¸$Ñ≤k‘ÿf', 78274));
+        DialogsUpdate3(GetStrUtil13('Û'#3#17'å'#28'8˙P¸*', 84856));
+        DialogsUpdate3(GetStrUtil14('B£ò’ì'#26'ë', 64303, -1161944627));
+        DialogsUpdate3(GetStrUtil13('2ënkrqp', 10864));
+        DialogsUpdate3(GetStrUtil13('nêƒÊ∑∑ØÁﬁÿæOUq¶'#27, 92566));
+        DialogsUpdate3(GetStrUtil13('îµ'#23#6#8'‚õÕñƒ“g&Í⁄ÍóSÑ‡TX', 32522));
+        DialogsUpdate3(GetStrUtil13('“¯wk…c'#30'Q~myF∑/r'#24, 41774));
+        DialogsUpdate3(GetStrUtil13('Â*∞Æ≠˚™ùU7√]:pi'#16'‹weΩ'#6'W'#5, 58400));
+        DialogsUpdate3(GetStrUtil13('Í'#3']6%1^¸/ÍV6¸ÿ #Ôç◊ÕÆgî≠'#9'{¶r¯', 84527));
+        DialogsUpdate3(GetStrUtil13('´''ΩÔ@π'#19'ﬂ|˚&≠âπ..∞”T(Á–À˜'#19'=µøµBM◊w'#6#26'mÚvŒ⁄—zF∞', 62920));
+        WaitTicks(200);
+        DialogsUpdate3(GetStrUtil13('F'#8'¨ò:ﬁók›$Z∫’'#19'qp∏Är?T≤Á—Èﬁ', 47348));
+      end else begin
+        if (pos(GetStrUtil13('„ø OÕ', 95707), ImpoFlag8Text))<>0 then begin
+          DialogsUpdate3(GetStrUtil13(
+'#GG9'#6'∏Í;XhÍ]¨˘£\^Úø{˜8ÓI'#20'(ÇTƒ˙Q…Db‹Ñç≠π†dz'#31#27'è¨ùÍ4≤⁄Œ1π'#2'æêw¨'#28'Ωµ‰'#29'Ó.ë'#30'}', 64574));
+          DialogsUpdate3(GetStrUtil13('è£”$Ô⁄>'#26'Fmá'#24'{N¡Êecl^ôeM'#21'b'#2'ÿ=', 27982));
+        end else begin
+          if ((pos(GetStrUtil13(#14'/yæ', 49611), ImpoFlag8Text))<>0) or ((pos(GetStrUtil13('.'#8'#', 98226),
+  ImpoFlag8Text))<>0)
+or ((pos(GetStrUtil13('U'#0'I', 47138), ImpoFlag8Text))<>0) or ((pos(GetStrUtil13('úÃ©Ã', 806), ImpoFlag8Text))<>0) then
+  begin
+            DialogsUpdate3(GetStrUtil13('“t∑ì2Œ˚µ√'#31'†€‰8¥IòX#›tÔ§M'#22'~x∞¿'#15'Ãz¢Q'#18'.@»)tjƒùÍf', 39037));
+            for CallNum := 1 to 25 do begin
+              DialogsUpdate3('.');
+              WaitTicks(10);
+            end;
+            for SetuNum4 := 1 to 3 do begin
+              for CallNum := 800 to 1500 do begin
+                RunSoundQ3(CallNum);
+                WaitMillis(2);
+                RunSoundQ3(1500 - CallNum);
+                WaitMillis(2);
+              end;
+            end;
+            RunSoundQ6;
+            WaitTicks(250);
+            DialogsUpdate3(#13#10+GetStrUtil13('_≈ ﬂÓ0‘D'#18'W'#24'Ø'#29'`£[√jU9‘≈è#»', 56440)+#13#10);
+            StopTone;
+            WaitTicks(100);
+            CloseWindow;
+            exit;
+          end else begin
+            if ImpoFlag8Text<>GetStrUtil13('ÌÂ\1ú´', 15682) then begin
+              DialogsUpdate3('IDENTIFICATION NOT RECOGNIZED BY SYSTEM'#13#10);
+              DialogsUpdate3(GetStrUtil13('_≈ ﬂÓ0‘D'#18'W'#24'Ø'#29'`£[√jU9‘≈è#»', 56440)+#13#10);
+              WaitTicks(100);
+              CloseWindow;
+              exit;
+            end;
+          end;
+        end;
+      end;
+    end;
+  until ImpoFlag8Text=GetStrUtil13('ÌÂ\1ú´', 15682);
+  DialogsUpdate3(GetStrUtil13('∂∏„ùë}o'#1'„…O^Ÿ¸Î+'#20'ä’è'#17'—“áñZä·Ûe•', 19382));
+  DialogsUpdate3(GetStrUtil13('˝∫…,u¬I÷'#3'Ω∑†ŸõdË«0Å'#28'wdá¥<]'#3'yOû', 76319));
+  DialogsUpdate4(ImpoFlag8Text, 79);
+  {$I+}writeln(output, chr(10)); {$I-}
+  if ImpoFlag6=27 then begin
+    CloseWindow;
+  end else begin
+    DialogsUpdate3(GetStrUtil13('ó@q>≥˛≈x’'#30'¶Ø÷˘†¬6'#26'dóF4.˚Ë^€ÛŒ“F'#30'˜§ˆC¿*P¶ZléìÈ‹ ''^Ú1'#15'PÆ™+•Ä¸ÉÏu'#17,
+58255));
+    DialogsUpdate3(GetStrUtil13('Ï…‘tm≥‰1Ç=hIz'#22'hU\õ¿Q†Ã‰'#31'ç'#9'∂â^JŒ.óYG`cã›úqb', 82660));
+    DialogsUpdate4(ImpoFlag8Text, 79);
+    {$I+}writeln(output, chr(10)); {$I-}
+    if ImpoFlag6=27 then begin
+      CloseWindow;
+    end else begin
+      DialogsUpdate3(GetStrUtil13('7∂'#20'Ö'#8'πÎ√πlËΩÊ', 48443));
+      WaitTicks(100);
+      DialogsUpdate3(GetStrUtil13('œj¡”2b'#10'Ø∂√M[uVªA/„≈3-Ûjx', 40993));
+      DialogsUpdate4(ImpoFlag8Text, 79);
+      {$I+}writeln(output, chr(10)); {$I-}
+      if ImpoFlag6=27 then begin
+        CloseWindow;
+      end else begin
+        DialogsUpdate3(GetStrUtil13('ÂëOPˆ¯Äµ¶õ˜‹,'#31'µ'#28#0'G™hˆ¯L§±'#30'$·†@/3'#28#9'‡3ﬂ–˛ı€Zy', 36847));
+        DialogsUpdate4(ImpoFlag8Text, 79);
+        {$I+}writeln(output, chr(10)); {$I-}
+        DialogsUpdate3(GetStrUtil13('À.‚©¿Å', 24878));
+        WaitTicks(100);
+        CloseWindow;
       end;
     end;
   end;

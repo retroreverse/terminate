@@ -14,39 +14,39 @@ end; PField2=^TBlock1;
   end)
 end; PField3=^TBlock12;
 var
-  AllCharsView: ZSet absolute AllChars;
+  ConfBuf2View: ZSet absolute ConfBuf2;
   HelpArea2Value: byte absolute HelpArea2;
   HelpFlagView: TStr40 absolute HelpFlag;
   HelpPosnCount: longint absolute HelpPosn;
   HelpPosn2Value: byte absolute HelpPosn2;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   HelpAddrCount: longint absolute HelpAddr;
   HelpBufCount: longint absolute HelpBuf;
   HelpBufPtr: pointer absolute HelpBuf;
-  ConfFlag4Buffer: array[0..1] of byte absolute ConfFlag4;
+  ConfFlag5Buffer: array[0..1] of byte absolute ConfFlag5;
   HelpFlag4View: TStr46 absolute HelpFlag4;
-  FileNum19Value: byte absolute FileNum19;
-  ImpoFlag7Text: string absolute ImpoFlag7;
+  CallNumValue: byte absolute CallNum;
+  ImpoFlag8Text: string absolute ImpoFlag8;
   ConfBuf9View: TByteArray43 absolute ConfBuf9;
   ProgFlagView: TStr80 absolute ProgFlag;
   DosStatus: word absolute DosError;                              { DOS result code }
 { Show context help. }
 procedure ShowContextHelp;
 var
-  Buf190: array[1..4] of byte;
-  Total8: longint absolute Buf190;
-  Addr: pointer absolute Buf190;
-  Buf191: array[1..256] of byte;
-  Temp: text absolute Buf191;
-  Buf192: array[1..2] of byte;
-  Idx: integer absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Val: byte absolute Buf193;
-  Idx2: integer absolute Buf193;
+  Buf194: array[1..4] of byte;
+  Total8: longint absolute Buf194;
+  Addr: pointer absolute Buf194;
+  Buf195: array[1..256] of byte;
+  Temp: text absolute Buf195;
+  Buf196: array[1..2] of byte;
+  Idx: integer absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Val: byte absolute Buf197;
+  Idx2: integer absolute Buf197;
   Val2: byte;
   Val3: byte absolute Val2;
-  Buf194: array[1..81] of byte;
-  Temp2: TStr79 absolute Buf194;
+  Buf198: array[1..81] of byte;
+  Temp2: TStr79 absolute Buf198;
   Val4: byte;
   Val5: byte absolute Val4;
   Val6: byte;
@@ -61,28 +61,28 @@ var
   Val15: byte absolute Val14;
   Val16: byte;
   Val17: byte absolute Val16;
-  Buf195: array[1..21] of byte;
-  Val18: byte absolute Buf195;
-  Temp3: TStr20 absolute Buf195;
-  Buf196: array[1..80] of byte;
-  Temp4: TStr79 absolute Buf196;
-  Buf197: array[1..4] of byte;
-  Total9: longint absolute Buf197;
-  Buf198: array[1..4] of byte;
-  Total10: longint absolute Buf198;
-  Buf199: array[1..26] of byte;
-  Val19: byte absolute Buf199;
+  Buf199: array[1..21] of byte;
+  Val18: byte absolute Buf199;
+  Temp3: TStr20 absolute Buf199;
+  Buf200: array[1..80] of byte;
+  Temp4: TStr79 absolute Buf200;
+  Buf201: array[1..4] of byte;
+  Total9: longint absolute Buf201;
+  Buf202: array[1..4] of byte;
+  Total10: longint absolute Buf202;
+  Buf203: array[1..26] of byte;
+  Val19: byte absolute Buf203;
   Arg: array[1..2] of byte;
   { Run term help. }
   procedure RunTermHelp;
   var
-    Buf200: array[1..24] of byte;
-    Buf201: array[1..2] of byte absolute Buf200;
-    Val20: byte absolute Buf200;
+    Buf204: array[1..24] of byte;
+    Buf205: array[1..2] of byte absolute Buf204;
+    Val20: byte absolute Buf204;
     Val21: byte;
     Val22: byte absolute Val21;
-    Buf202: array[1..81] of byte;
-    Temp5: TStr79 absolute Buf202;
+    Buf206: array[1..81] of byte;
+    Temp5: TStr79 absolute Buf206;
     { Window for Available help files. }
     function TermHelpFindFileText(TCharArray1: byte): string;
     begin
@@ -164,12 +164,12 @@ var
     end else begin
       Temp5 := HelpFlag4View;
     end;
-    OpenWindow(CentreCol - 30, 1, CentreCol + 30, 25, InfoFlag14, InfoFlag15, 3, 0, InfoFlag15, ' Available help files ');
+    OpenWindow(CentreCol - 30, 1, CentreCol + 30, 25, TranFlag4, TranFlag5, 3, 0, TranFlag5, ' Available help files ');
     fillchar(Val20, 23, 0);
-    UserFlag51 := InfoFlag14;
+    UserFlag50 := TranFlag4;
     WriteAt(21, 24, chr(HelpFlag3)+' F1 Color codes '+chr(HelpFlag2));
     WriteAt(1, 0, chr(HelpFlag3)+'Description                Helpfile       Available Size');
-    UserFlag51 := InfoFlag15;
+    UserFlag50 := TranFlag5;
     WriteAt(2, 1, 'Terminal mode');
     WriteAt(2, 2, 'Terminate configuration');
     WriteAt(2, 3, 'Screen and Colors');
@@ -193,24 +193,24 @@ var
     WriteAt(2, 21, 'International information');
     WriteAt(2, 22, 'End of manual / Credits');
     WriteAt(2, 23, 'View compiled manual');
-    SetuNum5 := 0;
-    for FileNum19 := 1 to 23 do begin
-      WriteAt(29, FileNum19Value, TermHelpFindFileText(FileNum19Value));
-      findfirst(Temp5+TermHelpFindFileText(FileNum19Value), 32, SearchRec(ConfBuf9View));
-      WriteAt(44, FileNum19Value, YesNo(byte(DosStatus=0)));
-      Buf201[FileNum19] := byte(DosStatus=0);
+    SetuNum4 := 0;
+    for CallNum := 1 to 23 do begin
+      WriteAt(29, CallNumValue, TermHelpFindFileText(CallNumValue));
+      findfirst(Temp5+TermHelpFindFileText(CallNumValue), 32, SearchRec(ConfBuf9View));
+      WriteAt(44, CallNumValue, YesNo(byte(DosStatus=0)));
+      Buf205[CallNum] := byte(DosStatus=0);
       if DosStatus=0 then begin
-        inc(SetuNum5);
-        WriteAt(54, FileNum19Value, NumberField(HostTotal div 1024, 3)+'k');
+        inc(SetuNum4);
+        WriteAt(54, CallNumValue, NumberField(NodeTotal2 div 1024, 3)+'k');
       end;
     end;
-    if SetuNum5=0 then begin
+    if SetuNum4=0 then begin
       ShowErrorMessage('No help files available in '+Temp5, 1);
       ReadKeyCode;
       LastKey := 0;
     end else begin
       Val22 := 1;
-      while (Val22<23) and (TermHelpFindFileText(Val22)<>HelpArea) and (Buf201[Val22]<>0) do begin
+      while (Val22<23) and (TermHelpFindFileText(Val22)<>HelpArea) and (Buf205[Val22]<>0) do begin
         inc(Val22);
       end;
       if Val22=23 then begin
@@ -218,36 +218,36 @@ var
       end;
       repeat
         ConfFlag2 := 0;
-        for FileNum19 := 1 to 23 do begin
-          ConfFlag4Buffer[FileNum19] := Buf201[FileNum19];
+        for CallNum := 1 to 23 do begin
+          ConfFlag5Buffer[CallNum] := Buf205[CallNum];
         end;
         ConfFlag3 := 1;
         ConfNum := 315;
-        LastKey := PickItem(1, 23, Val22, SetuFlag36, 29, 40, 2);
+        LastKey := PickItem(1, 23, Val22, ConfFlag31, 29, 40, 2);
         if LastKey=315 then begin
-          OpenWindow(CentreCol - 17, 5, CentreCol + 17, 15, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
+          OpenWindow(CentreCol - 17, 5, CentreCol + 17, 15, ConfFlag30, UserFlag9, 3, 1, HostFlag27,
   ' Color codes in helpfiles ');
           WriteAt(2, 2, '^n   Normal text color');
-          ColourRect(7, 2, 32, 2, SetuFlag33);
+          ColourRect(7, 2, 32, 2, UserFlag9);
           WriteAt(2, 3, '^h   Highlighted text color');
-          ColourRect(7, 3, 32, 3, SetuFlag34);
+          ColourRect(7, 3, 32, 3, SetuFlag10);
           WriteAt(2, 4, '^b   Bold text color');
-          ColourRect(7, 4, 32, 4, FileFlag16);
+          ColourRect(7, 4, 32, 4, FileFlag14);
           WriteAt(2, 5, '^r   Menu bar color');
-          ColourRect(7, 5, 32, 5, SetuFlag36);
+          ColourRect(7, 5, 32, 5, ConfFlag31);
           WriteAt(2, 6, '^m   Menu color');
-          ColourRect(7, 6, 32, 6, SetuFlag31);
+          ColourRect(7, 6, 32, 6, ConfFlag30);
           WriteAt(2, 7, '^t   Menu head color');
-          ColourRect(7, 7, 32, 7, SetuFlag32);
+          ColourRect(7, 7, 32, 7, HostFlag27);
           WriteAt(2, 8, '^f   Toggle flash/blink');
-          ColourRect(7, 8, 32, 8, SetuFlag33 or 128);
+          ColourRect(7, 8, 32, 8, UserFlag9 or 128);
           ReadKeyCode;
           CloseWindow;
           LastKey := 0;
         end else begin
           if LastKey<>27 then begin
             if Val22=23 then begin
-              ReportDialogsList(Temp5+TermHelpFindFileText(Val22));
+              ReportDialogsList(Temp5+TermHelpFindFileText(Val22), 0);
               LastKey := 0;
             end else begin
               SetHelpTopic(TermHelpFindFileText(Val22), '');            { Select help for this screen. }
@@ -265,14 +265,14 @@ var
   { Allow for the current screen height. }
   procedure DrawTermHelp;
   var
-    Buf203: array[1..2] of byte;
-    Idx3: integer absolute Buf203;
+    Buf207: array[1..2] of byte;
+    Idx3: integer absolute Buf207;
     Val23: array[1..2] of byte;
     Idx4: integer absolute Val23;
   begin
-    ColourRect(1, HelpPosn2Value, 78, HelpPosn2Value, SetuFlag36);
+    ColourRect(1, HelpPosn2Value, 78, HelpPosn2Value, ConfFlag31);
     MoveCursor(1, HelpPosn2Value);
-    UserFlag51 := SetuFlag31;
+    UserFlag50 := ConfFlag30;
     ProcessWindows(79, 2, 79, Idx2 - 1, 177);
     Idx3 := Idx2 - 2;
     if (Idx div 10)<>0 then begin
@@ -284,15 +284,15 @@ var
       Idx4 := Idx3 - 1;
     end;
     PutCellChar(79, Idx4 + 2, 254);
-    WriteColourAt(49, ScreenRows - 1, SetuFlag32, NumberField(HelpPosn, 3));
+    WriteColourAt(49, ScreenRows - 1, HostFlag27, NumberField(HelpPosn, 3));
   end;
   { Display the text with its screen attribute. }
   procedure DrawTermHelp2(Val24: word; Num6: word);
   var
     Val25: byte;
     Val26: byte absolute Val25;
-    Buf203: byte;
-    Val27: byte absolute Buf203;
+    Buf207: byte;
+    Val27: byte absolute Buf207;
     Val28: byte;
     Val29: byte absolute Val28;
     Val23: byte;
@@ -313,22 +313,22 @@ var
 in [98, 102, 104, 109..110, 114, 116]) then begin
           case POctetAt02(PField2(Total8)^.v[Num6].v)^[Val27 + 1] of
             110: begin
-              Val3 := SetuFlag33;
+              Val3 := UserFlag9;
             end;
             109: begin
-              Val3 := SetuFlag31;
+              Val3 := ConfFlag30;
             end;
             104: begin
-              Val3 := SetuFlag34;
+              Val3 := SetuFlag10;
             end;
             98: begin
-              Val3 := FileFlag16;
+              Val3 := FileFlag14;
             end;
             116: begin
-              Val3 := SetuFlag32;
+              Val3 := HostFlag27;
             end;
             114: begin
-              Val3 := SetuFlag36;
+              Val3 := ConfFlag31;
             end;
             102: begin
               Val3 := Val3 xor 128;
@@ -340,25 +340,25 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
           WriteColourAt(Val29, TFieldRec(Val24).v, Val3, chr(POctetAt02(PField2(Total8)^.v[Num6].v)^[Val27]));
         end;
       end;
-      WriteColourAt(Val29 + 1, TFieldRec(Val24).v, SetuFlag33, RepeatChar(32, 78 - Val29));
+      WriteColourAt(Val29 + 1, TFieldRec(Val24).v, UserFlag9, RepeatChar(32, 78 - Val29));
     end;
   end;
   { Process term help. }
   procedure ProcessTermHelp(Val24: byte);
   begin
     if Idx<=Idx2 then begin
-      for FileNum19 := 1 to Idx do begin
-        DrawTermHelp2(FileNum19, FileNum19);
+      for CallNum := 1 to Idx do begin
+        DrawTermHelp2(CallNum, CallNum);
       end;
-      for FileNum19 := word(Idx) + 1 to Idx2 do begin
-        ProcessWindows2(1, FileNum19Value, 79, FileNum19Value, 3, 32);
+      for CallNum := word(Idx) + 1 to Idx2 do begin
+        ProcessWindows2(1, CallNumValue, 79, CallNumValue, 3, 32);
       end;
     end else begin
-      for FileNum19 := 1 to Idx2 do begin
-        if Idx>=((HelpPosn - HelpPosn2) + FileNum19) then begin
-          DrawTermHelp2(FileNum19, word((HelpPosn - HelpPosn2) + FileNum19));
+      for CallNum := 1 to Idx2 do begin
+        if Idx>=((HelpPosn - HelpPosn2) + CallNum) then begin
+          DrawTermHelp2(CallNum, word((HelpPosn - HelpPosn2) + CallNum));
         end else begin
-          ProcessWindows2(1, FileNum19Value, 79, FileNum19Value, 3, 32);
+          ProcessWindows2(1, CallNumValue, 79, CallNumValue, 3, 32);
         end;
       end;
     end;
@@ -379,7 +379,7 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
     end else begin
       if HelpPosn>1 then begin
         DrawTermHelp2(HelpPosn2, HelpPosn);
-        DispatchWindows(2, 1, 1, 78, ScreenRows - 2, 1, SetuFlag33);
+        DispatchWindows(2, 1, 1, 78, ScreenRows - 2, 1, UserFlag9);
         dec(HelpPosn);
         DrawTermHelp2(HelpPosn2, HelpPosn);
         DrawTermHelp;
@@ -399,7 +399,7 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
         DrawTermHelp;
       end else begin
         DrawTermHelp2(HelpPosn2, HelpPosn);
-        DispatchWindows(1, 1, 1, 78, ScreenRows - 2, 1, SetuFlag33);
+        DispatchWindows(1, 1, 1, 78, ScreenRows - 2, 1, UserFlag9);
         inc(HelpPosn);
         DrawTermHelp2(HelpPosn2, HelpPosn);
         DrawTermHelp;
@@ -409,8 +409,8 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
   { Return the work area to the heap. }
   procedure TermHelpFreeBuffer2;
   var
-    Buf203: array[1..2] of byte;
-    Num7: word absolute Buf203;
+    Buf207: array[1..2] of byte;
+    Num7: word absolute Buf207;
   begin
     for Num7 := 1 to Idx do begin
       freemem(PField3(Total8)^.v[Num7].v, (POctetAt03(PField2(Total8)^.v[Num7].v)^) + 1);
@@ -535,9 +535,9 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
   { Start the directory search. }
   function TermHelpAllocBufferMemory: byte;
   var
-    Buf204: array[1..257] of byte;
-    Val31: byte absolute Buf204;
-    Temp6: string absolute Buf204;
+    Buf208: array[1..257] of byte;
+    Val31: byte absolute Buf208;
+    Temp6: string absolute Buf208;
   begin
     TermHelpAllocBufferMemory := 0;
     Idx := 0;
@@ -551,22 +551,22 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
       Temp2 := ProgFlagView+HelpArea;
     end;
     assign(Temp, Temp2);
-    settextbuf(Temp, UIFlag40, 4096);
+    settextbuf(Temp, PhonFlag33, 4096);
     reset(Temp);
     if ioresult=0 then begin
-      Val3 := SetuFlag33;
+      Val3 := UserFlag9;
       ShowTermUtil('Loading helpfile');
       while ((byte(eof(Temp)))=0) and (Idx<1000) and (maxavail>10000) do begin
         inc(Idx);
         readln(Temp, Temp6);
-        if (InfoNum3=850) or (SetuFlag28<>0) then begin
+        if (InfoNum3=850) or (HostFlag25<>0) then begin
           ProcessTermHelp2(Temp6, 255);
         end;
         getmem(PField3(Total8)^.v[Idx].v, Val31 + 1);                   { Allocate the work area. }
         PText255At0(PField2(Total8)^.v[Idx].v)^ := Temp6;
-        FileNum19 := pos(#12, PText255At0(PField2(Total8)^.v[Idx].v)^);
-        if FileNum19<>0 then begin
-          delete(PText255At0(PField2(Total8)^.v[Idx].v)^, FileNum19, 1);
+        CallNum := pos(#12, PText255At0(PField2(Total8)^.v[Idx].v)^);
+        if CallNum<>0 then begin
+          delete(PText255At0(PField2(Total8)^.v[Idx].v)^, CallNum, 1);
         end;
         PField(Total8)^[Idx].v := Val3;
         if (pos('^', PText255At0(PField2(Total8)^.v[Idx].v)^))<>0 then begin
@@ -579,27 +579,27 @@ in [98, 102, 104, 109..110, 114, 116]) then begin
           Val17 := GetStrUtil12('^f', PText255At0(PField2(Total8)^.v[Idx].v)^);
           if (Val5>Val9) and (Val5>Val7) and (Val5>Val11) and (Val5>Val13) and (Val5>Val15) and (
 Val5>Val17) then begin
-            Val3 := SetuFlag34;
+            Val3 := SetuFlag10;
           end else begin
             if (Val9>Val5) and (Val9>Val7) and (Val9>Val11) and (Val9>Val13) and (Val9>Val15) and (
 Val9>Val17) then begin
-              Val3 := FileFlag16;
+              Val3 := FileFlag14;
             end else begin
               if (Val7>Val5) and (Val7>Val9) and (Val7>Val11) and (Val7>Val13) and (Val7>Val15) and (
 Val7>Val17) then begin
-                Val3 := SetuFlag33;
+                Val3 := UserFlag9;
               end else begin
                 if (Val11>Val5) and (Val11>Val9) and (Val11>Val7) and (Val11>Val13) and (Val11>Val15)
 and (Val11>Val17) then begin
-                  Val3 := SetuFlag32;
+                  Val3 := HostFlag27;
                 end else begin
                   if (Val13>Val5) and (Val13>Val9) and (Val13>Val11) and (Val13>Val7) and (Val13>Val15)
 and (Val13>Val17) then begin
-                    Val3 := SetuFlag31;
+                    Val3 := ConfFlag30;
                   end else begin
                     if (Val15>Val5) and (Val15>Val9) and (Val15>Val11) and (Val15>Val7) and (
 Val15>Val13) and (Val15>Val17) then begin
-                      Val3 := SetuFlag36;
+                      Val3 := ConfFlag31;
                     end else begin
                       if (Val17>Val5) and (Val17>Val9) and (Val17>Val11) and (Val17>Val7) and (
 Val17>Val13) and (Val17>Val15) then begin
@@ -641,26 +641,26 @@ Val17>Val13) and (Val17>Val15) then begin
     if HelpPosn>Idx then begin
       HelpPosn := Idx;
     end;
-    FidoFlag23 := 0;
+    FidoFlag25 := 0;
     if Val18<>0 then begin
-      for FileNum19 := HelpPosn to Idx do begin
-        if (pos(Temp3, UpperString(PText255At0(PField2(Total8)^.v[FileNum19].v)^)))<>0 then begin
-          HelpPosn := FileNum19;
-          FileNum19 := Idx;
-          FidoFlag23 := 1;
+      for CallNum := HelpPosn to Idx do begin
+        if (pos(Temp3, UpperString(PText255At0(PField2(Total8)^.v[CallNum].v)^)))<>0 then begin
+          HelpPosn := CallNum;
+          CallNum := Idx;
+          FidoFlag25 := 1;
         end;
       end;
     end;
     if HelpFlag<>0 then begin
-      for FileNum19 := word(HelpPosn) + 1 to Idx do begin
-        if (pos(HelpFlagView, UpperString(PText255At0(PField2(Total8)^.v[FileNum19].v)^)))<>0 then begin
-          HelpPosn := FileNum19;
-          FileNum19 := Idx;
-          FidoFlag23 := 1;
+      for CallNum := word(HelpPosn) + 1 to Idx do begin
+        if (pos(HelpFlagView, UpperString(PText255At0(PField2(Total8)^.v[CallNum].v)^)))<>0 then begin
+          HelpPosn := CallNum;
+          CallNum := Idx;
+          FidoFlag25 := 1;
         end;
       end;
     end;
-    if FidoFlag23<>0 then begin
+    if FidoFlag25<>0 then begin
       UpperTermHelp := 1;
       if Idx<=Idx2 then begin
         HelpPosn2 := HelpPosn;
@@ -685,19 +685,19 @@ Val17>Val13) and (Val17>Val15) then begin
       getmem(Addr, 5000);
       if TermHelpAllocBufferMemory<>0 then begin
         Idx2 := ScreenRows - 2;
-        OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, '');
+        OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, ConfFlag30, UserFlag9, 3, 0, HostFlag27, '');
         DrawTermHelp;
-        UserFlag51 := SetuFlag31;
-        Val3 := SetuFlag33;
+        UserFlag50 := ConfFlag30;
+        Val3 := UserFlag9;
         PutCellChar(79, 1, 30);
         PutCellChar(79, Val, 31);
-        ImpoFlag7Text := chr(HelpFlag3)+' '+HelpArea+' '+chr(HelpFlag2);
-        WriteAt(79 - ImpoFlag7, ScreenRows - 1, ImpoFlag7Text);
+        ImpoFlag8Text := chr(HelpFlag3)+' '+HelpArea+' '+chr(HelpFlag2);
+        WriteAt(79 - ImpoFlag8, ScreenRows - 1, ImpoFlag8Text);
         WriteAt(2, ScreenRows - 1, chr(HelpFlag3)+' F Find keyword  E Edit  F1,L Load other '+chr(HelpFlag2));
         WriteAt(47, ScreenRows - 1, chr(HelpFlag3)+'     '+chr(HelpFlag2));
-        ColourRect(3, ScreenRows - 1, 43, ScreenRows - 1, SetuFlag32);
-        ColourRect(48, ScreenRows - 1, 52, ScreenRows - 1, SetuFlag32);
-        ColourRect(80 - ImpoFlag7, ScreenRows - 1, 77, ScreenRows - 1, SetuFlag32);
+        ColourRect(3, ScreenRows - 1, 43, ScreenRows - 1, HostFlag27);
+        ColourRect(48, ScreenRows - 1, 52, ScreenRows - 1, HostFlag27);
+        ColourRect(80 - ImpoFlag8, ScreenRows - 1, 77, ScreenRows - 1, HostFlag27);
         RunWindows4;
         if (HelpArea2Value<>0) or (HelpFlag<>0) then begin
           HelpPosnCount := 65537;
@@ -781,12 +781,12 @@ Val17>Val13) and (Val17>Val15) then begin
             end;
             70, 102: begin
               UserFlag := 1;
-              ImpoFlag7Text := Temp3;
-              SetuNum5 := ShowTermUtil2(ImpoFlag7Text, 'Forward search, Enter keyword to find', 39, AllCharsView);
-              Temp3 := copy(ImpoFlag7Text, 1, 20);
+              ImpoFlag8Text := Temp3;
+              SetuNum4 := ShowTermUtil2(ImpoFlag8Text, 'Forward search, Enter keyword to find', 39, ConfBuf2View);
+              Temp3 := copy(ImpoFlag8Text, 1, 20);
               UserFlag := 0;
               HelpFlag := 0;
-              if (SetuNum5<>27) and (SetuNum5<>65535) then begin
+              if (SetuNum4<>27) and (SetuNum4<>65535) then begin
                 UpperTermHelp;
               end;
             end;
@@ -806,7 +806,7 @@ begin
   HelpBufPtr := @RunWinPick6;
   Total10 := HelpAddrCount;
   HelpAddr := @GetWinPick11;
-  move(ConfFlag5, Val19, 25);
+  move(ConfFlag6, Val19, 25);
   repeat
     TermHelpAllocBufferMemory2;
     if LastKey=69 then begin
@@ -822,6 +822,6 @@ begin
   HelpBufCount := Total9;
   HelpAddrCount := Total10;
   HelpArea := Temp4;
-  move(Val19, ConfFlag5, 25);
+  move(Val19, ConfFlag6, 25);
 end;
 end.

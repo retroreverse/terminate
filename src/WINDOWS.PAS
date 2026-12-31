@@ -24,6 +24,7 @@ procedure ProcessWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: by
 procedure ProcessWindows2(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte);
 procedure ProcessWindows3(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte);
 procedure WriteAt(Col: byte; Row: byte; S: string);
+procedure WindowsUpdate(Arg: byte; Arg2: byte; Arg3: string);
 procedure WriteColourAt(Col: byte; Row: byte; Attr: byte; S: string);
 procedure WindowsCopyText(Arg: byte; Arg2: byte; Arg3: string);
 procedure WriteNumberAt(Arg: byte; Arg2: byte; Arg3: longint);
@@ -42,8 +43,9 @@ procedure CloseWindows2;
 function RunWindows6(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; var Arg6): word;
 function ShowWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; var Arg7; Arg8: byte): word;
 procedure DispatchWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte);
-procedure DispatchWindows2(Arg: word);
+procedure WindowsUpdate2(Arg: word);
 procedure RunWindows10(Arg: byte; Arg2: byte);
+procedure WindowsUpdate3;
 procedure PollWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte);
 procedure RunWindows7(Arg: word; Arg2: word; Arg3: word);
 procedure WindowsCallDos3;
@@ -52,39 +54,37 @@ procedure WindowsCallDos5;
 implementation
 uses Dos, Overlay, TermCnst, TermVars, KeyInput, MouseDrv, StrUtil, HexTools, OpCrt;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  WindFlag5Buffer: array[0..1] of TStr8 absolute WindFlag5;
-  Slot153: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag6;
-  Slot154: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag7;
-  Slot155: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag8;
-  Slot156: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag9;
-  Slot157: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag10;
-  Slot158: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag11;
-  Slot159: array[0..1] of record v: byte; f: array[1..8] of byte end absolute WindFlag12;
-  Slot160: array[0..1] of record v: byte; f: array[1..8] of byte end absolute FrameBlanks;
-  Frames437Buffer: array[0..1] of TStr8 absolute Frames437;
-  Frames850Buffer: array[0..1] of TStr8 absolute Frames850;
-  Slot133: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag15;
-  Slot134: array[0..1] of record v: byte; f: array[1..21] of byte end absolute StarFlag10;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
+  WindFlag6Buffer: array[0..1] of array[0..9] of byte absolute WindFlag6;
+  Slot152: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag7;
+  Slot153: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag8;
+  Slot154: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag9;
+  Slot155: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag10;
+  Slot156: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag11;
+  Slot157: array[0..1] of record v: byte; f: array[1..9] of byte end absolute FrameBlanks;
+  Slot158: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindFlag12;
+  Slot159: array[0..1] of record v: byte; f: array[1..9] of byte end absolute WindBuf;
+  Slot129: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag15;
+  Slot130: array[0..1] of record v: byte; f: array[1..21] of byte end absolute StarFlag11;
   Slot66: array[0..1] of record v: byte; f: array[1..21] of byte end absolute ModeFlag2;
-  Slot161: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag16;
+  Slot160: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag16;
   Slot67: array[0..1] of record v: byte; f: array[1..21] of byte end absolute ModeFlag3;
-  Slot162: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag17;
-  Slot135: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag3;
-  Slot136: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag4;
-  Slot137: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag5;
-  Slot163: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag18;
+  Slot161: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag17;
+  Slot131: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag3;
+  Slot132: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag4;
+  Slot133: array[0..1] of record v: byte; f: array[1..21] of byte end absolute EngFlag5;
+  Slot162: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag18;
   WindFlag18Buffer: array[0..1] of TByteArray22 absolute WindFlag18;
-  Slot164: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag19;
+  Slot163: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag19;
   WindFlag19Buffer: array[0..1] of TByteArray22 absolute WindFlag19;
-  Slot138: array[0..1] of record v: word; f: array[1..20] of byte end absolute EngBuf2;
-  Slot139: array[0..1] of record v: word; f: array[1..20] of byte end absolute UINum2;
-  Slot165: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag20;
-  Slot166: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag21;
-  Slot152: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WinPFlag14;
-  Slot167: array[0..1] of record v: longint; f: array[1..18] of byte end absolute WindBuf4;
-  Slot168: array[0..1] of record v: pointer; f: array[1..18] of byte end absolute WindBuf4;
-  StarFlag25Word: word absolute StarFlag25;
+  Slot134: array[0..1] of record v: word; f: array[1..20] of byte end absolute EngBuf2;
+  Slot135: array[0..1] of record v: word; f: array[1..20] of byte end absolute UINum4;
+  Slot164: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag20;
+  Slot165: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WindFlag21;
+  Slot151: array[0..1] of record v: byte; f: array[1..21] of byte end absolute WinPFlag15;
+  Slot166: array[0..1] of record v: longint; f: array[1..18] of byte end absolute WindBuf2;
+  Slot167: array[0..1] of record v: pointer; f: array[1..18] of byte end absolute WindBuf2;
+  StarFlag29Word: word absolute StarFlag29;
   WindFlag34Word: word absolute WindFlag34;
 Val: byte absolute $0040: $0084;
 { Set the window state. }
@@ -92,36 +92,36 @@ procedure SetWindows3;
 begin
   WindFlag31 := CursorCol;
   WindFlag32 := CursorRow;
-  WindFlag33 := UserFlag51;
-  WindNum := StarFlag25Word;
+  WindFlag33 := UserFlag50;
+  WindNum := StarFlag29Word;
   WindNum2 := WindFlag34Word;
 end;
 { Position the cursor in the window. }
 procedure PositionWindows;
 begin
   MoveCursor(WindFlag31, WindFlag32);
-  UserFlag51 := WindFlag33;
-  StarFlag25Word := WindNum;
+  UserFlag50 := WindFlag33;
+  StarFlag29Word := WindNum;
   WindFlag34Word := WindNum2;
 end;
 { Allow for the width of the current screen. }
 procedure PositionWindows2;
 begin
-  ProcessWindows2(1, 1, ScreenCols, ScreenRows, UserFlag51, 32);
+  ProcessWindows2(1, 1, ScreenCols, ScreenRows, UserFlag50, 32);
   MoveCursor(1, 1);
 end;
 { Allow for the width of the current screen. }
 procedure WindowsCallDos;
 var
-  Buf190: array[1..16] of byte;
+  Buf194: array[1..16] of byte;
   Val2: byte;
   Val3: byte absolute Val2;
   Val4: byte;
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf191: byte;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf195: byte;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   Num6 := 3840;
   intr(16, Registers(Temp));
@@ -155,7 +155,7 @@ begin
       ScreenCols := 200;
     end;
   end;
-  StarFlag25Word := 0;
+  StarFlag29Word := 0;
   WindFlag34Word := ((ScreenRows shl 8) + ScreenCols) - 1;
   InitVideo;
 end;
@@ -168,21 +168,21 @@ end;
 { Process the window state. }
 procedure ProcessWindows4;
 var
-  Buf192: array[1..4] of byte;
-  Total8: longint absolute Buf192;
-  Buf193: array[1..4] of byte;
-  Total9: longint absolute Buf193;
-  Buf194: array[1..4] of byte;
-  Total10: longint absolute Buf194;
-  Buf195: array[1..4] of byte;
-  Total11: longint absolute Buf195;
+  Buf196: array[1..4] of byte;
+  Total8: longint absolute Buf196;
+  Buf197: array[1..4] of byte;
+  Total9: longint absolute Buf197;
+  Buf198: array[1..4] of byte;
+  Total10: longint absolute Buf198;
+  Buf199: array[1..4] of byte;
+  Total11: longint absolute Buf199;
   Val7: array[1..2] of byte;
-  Buf196: array[0..1] of word absolute Val7;
+  Buf200: array[0..1] of word absolute Val7;
   Num7: word absolute Val7;
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf191: byte;
-  Val8: byte absolute Buf191;
+  Buf195: byte;
+  Val8: byte absolute Buf195;
 begin
   if WindFlag13=4 then begin
     SetTextMode(3);
@@ -197,7 +197,7 @@ begin
       cli
     end;
     for Val6 := 1 to 8 do begin
-      portw[Num7] := Buf196[Val6];
+      portw[Num7] := Buf200[Val6];
     end;
     Val8 := port[972];
     Val8 := Val8 and 51;
@@ -245,8 +245,8 @@ end;
 { Access the text display directly. }
 function ReadCellChar(Col: byte; Row: byte): byte;
 var
-  Buf197: byte;
-  Val9: byte absolute Buf197;
+  Buf201: byte;
+  Val9: byte absolute Buf201;
 begin
   if DirectVideo<>0 then begin
     ReadCellChar := mem[VideoSeg: CellOffset(Col, Row)];
@@ -274,8 +274,8 @@ end;
 { Access the text display directly. }
 function ReadCellAttr(Col: byte; Row: byte): byte;
 var
-  Buf197: byte;
-  Val9: byte absolute Buf197;
+  Buf201: byte;
+  Val9: byte absolute Buf201;
 begin
   if DirectVideo<>0 then begin
     ReadCellAttr := mem[VideoSeg: CellOffset(Col, Row) + 1];
@@ -329,7 +329,7 @@ begin
         mov ah,9
         mov al,Val11
         mov bh,0
-        mov bl,UserFlag51
+        mov bl,UserFlag50
         mov cx,1
         int $10
       end;
@@ -375,8 +375,8 @@ end;
 { Return the window state. }
 function GetWindows(Arg: byte): byte;
 var
-  Buf197: byte;
-  Val9: byte absolute Buf197;
+  Buf201: byte;
+  Val9: byte absolute Buf201;
 begin
   Val9 := Arg and 136;
   Val9 := (Val9 or ((Arg and 7) shl 4)) or ((Arg and 112) shr 4);
@@ -387,8 +387,8 @@ procedure ColourRect(Left: byte; Top: byte; Right: byte; Bottom: byte; Attr: byt
 var
   Val10: byte;
   Val11: byte absolute Val10;
-  Buf197: byte;
-  Val9: byte absolute Buf197;
+  Buf201: byte;
+  Val9: byte absolute Buf201;
 begin
   if WindFlag23<>0 then begin
     for Val11 := Left to Right do begin
@@ -416,7 +416,7 @@ var
   Val10: byte;
   Val11: byte absolute Val10;
 begin
-  UserFlag51 := Arg5;
+  UserFlag50 := Arg5;
   if WindFlag23<>0 then begin
     if Arg>Arg3 then begin
       Arg := Arg3;
@@ -434,8 +434,8 @@ procedure ProcessWindows3(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte);
 var
   Val10: byte;
   Val11: byte absolute Val10;
-  Buf192: array[1..3] of byte;
-  Num8: word absolute Buf192;
+  Buf196: array[1..3] of byte;
+  Num8: word absolute Buf196;
 begin
   if (WindFlag23<>0) and (Arg4>0) then begin
     if DirectVideo<>0 then begin
@@ -444,7 +444,7 @@ begin
         WaitRetrace;
       end;
       for Val11 := 0 to pred(Arg4) do begin
-        memw[VideoSeg: word(Val11 shl 1) + Num8] := Arg3 + swap(UserFlag51);
+        memw[VideoSeg: word(Val11 shl 1) + Num8] := Arg3 + swap(UserFlag50);
       end;
     end else begin
       if WindFlag24<>0 then begin
@@ -464,7 +464,7 @@ begin
         mov ah,9
         mov al,Val11
         mov bh,0
-        mov bl,UserFlag51
+        mov bl,UserFlag50
         mov cx,Num8
         int $10
       end;
@@ -474,8 +474,8 @@ end;
 { Write text relative to the current window. }
 procedure WriteAt(Col: byte; Row: byte; S: string);
 var
-  Buf198: array[1..2] of byte;
-  Num9: word absolute Buf198;
+  Buf202: array[1..2] of byte;
+  Num9: word absolute Buf202;
   Val12: byte;
   Val13: byte absolute Val12;
   Val14: byte;
@@ -500,7 +500,7 @@ begin
         $A1/VideoSeg/
         $8E/$C0/
         $8B/$BE/Num9/
-        $A0/UserFlag51/
+        $A0/UserFlag50/
         $8A/$E0/
         $BE/$00/$00/
         $8A/$8E/S/
@@ -532,7 +532,7 @@ begin
           mov ah,9
           mov al,Val15
           mov bh,0
-          mov bl,UserFlag51
+          mov bl,UserFlag50
           mov cx,1
           int $10
         end;
@@ -540,10 +540,20 @@ begin
     end;
   end;
 end;
+{ Write the text in the active window. }
+procedure WindowsUpdate(Arg: byte; Arg2: byte; Arg3: string);
+var
+  Val16: byte;
+  Val17: byte absolute Val16;
+begin
+  for Val17 := 1 to TOctetView5(Arg3).v do begin
+    WriteAt(Arg, (Arg2 + Val17) - 1, chr(TOctetView4(Arg3).v[Val17]));
+  end;
+end;
 { Select the attribute for this line of text. }
 procedure WriteColourAt(Col: byte; Row: byte; Attr: byte; S: string);
 begin
-  UserFlag51 := Attr;
+  UserFlag50 := Attr;
   WriteAt(Col, Row, S);
 end;
 { Extract the required part of the string. }
@@ -551,8 +561,8 @@ procedure WindowsCopyText(Arg: byte; Arg2: byte; Arg3: string);
 var
   Val16: byte;
   Val17: byte absolute Val16;
-  Buf198: byte;
-  Val18: byte absolute Buf198;
+  Buf202: byte;
+  Val18: byte absolute Buf202;
 begin
   if (TOctetView5(Arg3).v)<>0 then begin
     Val18 := 1;
@@ -563,10 +573,10 @@ begin
         while ((TOctetView4(Arg3).v[Arg + 1]) in [48..57]) and (Arg<(Val18 + 3)) do begin
           inc(Arg);
         end;
-        UserFlag51 := word(LeadingNumber(copy(Arg3, Val18 + 1, Arg - Val18)));
+        UserFlag50 := word(LeadingNumber(copy(Arg3, Val18 + 1, Arg - Val18)));
         delete(Arg3, Val18, (Arg - Val18) + 1);
       end else begin
-        PutCellAttr(Val17, Arg2, UserFlag51);
+        PutCellAttr(Val17, Arg2, UserFlag50);
         PutCellChar(Val17, Arg2, TOctetView4(Arg3).v[Val18]);
         inc(Val17);
         inc(Val18);
@@ -582,11 +592,11 @@ end;
 { Call the Video BIOS. }
 procedure SetCursorPos(Col: byte; Row: byte);
 var
-  Buf195: array[1..16] of byte;
-  Num10: word absolute Buf195;
-  Buf191: array[1..4] of byte;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf199: array[1..16] of byte;
+  Num10: word absolute Buf199;
+  Buf195: array[1..4] of byte;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   Num6 := 256;
   Num10 := (Col shl 8) + Row;
@@ -595,14 +605,14 @@ end;
 { Call the Video BIOS. }
 procedure WindowsCallDos2(var Arg; var Arg2);
 var
-  Buf190: array[1..14] of byte;
+  Buf194: array[1..14] of byte;
   Val19: byte;
   Val20: byte absolute Val19;
-  Buf195: byte;
-  Val21: byte absolute Buf195;
-  Buf191: array[1..4] of byte;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf199: byte;
+  Val21: byte absolute Buf199;
+  Buf195: array[1..4] of byte;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   Num6 := 3840;
   intr(16, Registers(Temp));
@@ -655,51 +665,51 @@ end;
 { Write the text in the active window. }
 procedure DrawWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte);
 var
-  Buf199: array[1..134] of byte;
-  Temp2: TStr132 absolute Buf199;
+  Buf203: array[1..134] of byte;
+  Temp2: TStr132 absolute Buf203;
   Val22: byte;
   Val23: byte absolute Val22;
 begin
-  UserFlag51 := Arg5;
-  Temp2 := chr(Slot153[Arg6].v);
+  UserFlag50 := Arg5;
+  Temp2 := chr(Slot152[Arg6].v);
   for Val23 := Arg to byte(Arg3 - 2) do begin
-    Temp2 := Temp2+chr(Slot157[Arg6].v);
+    Temp2 := Temp2+chr(Slot156[Arg6].v);
   end;
-  Temp2 := Temp2+chr(Slot154[Arg6].v);
+  Temp2 := Temp2+chr(Slot153[Arg6].v);
   WriteAt(Arg, Arg2, Temp2);
   if Arg7<>0 then begin
-    Temp2 := GetStrUtil10(chr(Slot158[Arg6].v), (Arg3 - Arg) - 1)+chr(Slot158[Arg6].v);
+    Temp2 := GetStrUtil10(chr(Slot157[Arg6].v), (Arg3 - Arg) - 1)+chr(Slot157[Arg6].v);
     for Val23 := byte(Arg2 + 1) to Arg4 do begin
       WriteAt(Arg, Val23, Temp2);
     end;
   end else begin
     for Val23 := byte(Arg2 + 1) to Arg4 do begin
-      WriteAt(Arg, Val23, chr(Slot158[Arg6].v));
-      WriteAt(Arg3, Val23, chr(Slot158[Arg6].v));
+      WriteAt(Arg, Val23, chr(Slot157[Arg6].v));
+      WriteAt(Arg3, Val23, chr(Slot157[Arg6].v));
     end;
   end;
-  Temp2 := chr(Slot155[Arg6].v);
+  Temp2 := chr(Slot154[Arg6].v);
   for Val23 := Arg to byte(Arg3 - 2) do begin
-    Temp2 := Temp2+chr(Slot157[Arg6].v);
+    Temp2 := Temp2+chr(Slot156[Arg6].v);
   end;
-  Temp2 := Temp2+chr(Slot156[Arg6].v);
+  Temp2 := Temp2+chr(Slot155[Arg6].v);
   WriteAt(Arg, Arg4, Temp2);
 end;
 { Poll the window state. }
 procedure PollWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte);
 var
+  Buf201: array[1..2] of byte;
+  Val9: byte absolute Buf201;
+  Idx: integer absolute Buf201;
+  Buf196: array[1..2] of byte;
+  Val24: byte absolute Buf196;
+  Idx2: integer absolute Buf196;
+  Buf204: array[1..2] of byte;
+  Val25: byte absolute Buf204;
+  Idx3: integer absolute Buf204;
   Buf197: array[1..2] of byte;
-  Val9: byte absolute Buf197;
-  Idx: integer absolute Buf197;
-  Buf192: array[1..2] of byte;
-  Val24: byte absolute Buf192;
-  Idx2: integer absolute Buf192;
-  Buf200: array[1..2] of byte;
-  Val25: byte absolute Buf200;
-  Idx3: integer absolute Buf200;
-  Buf193: array[1..2] of byte;
-  Val26: byte absolute Buf193;
-  Idx4: integer absolute Buf193;
+  Val26: byte absolute Buf197;
+  Idx4: integer absolute Buf197;
 begin
   Idx3 := (((Arg3 - Arg) shr 1) + Arg) + 2;
   Idx := Idx3 - 3;
@@ -731,7 +741,7 @@ begin
     if Arg4<Idx4 then begin
       Idx4 := Arg4;
     end;
-    WaitMillis(SetuNum * 5);
+    WaitMillis(HostNum * 5);
   until (Arg=Idx) and (Arg2=Idx2) and (Arg3=Idx3) and (Arg4=Idx4);
   DrawWindows(Val9, Val24, Val25, Val26, Arg5, Arg6, Arg7);
 end;
@@ -739,29 +749,29 @@ end;
 procedure OpenWindow(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; Arg6: byte; Arg7: byte; Arg8: byte; Arg9:
   byte; Arg10: string);
 var
-  Buf198: array[1..2] of byte;
-  Val18: byte absolute Buf198;
-  Num9: word absolute Buf198;
+  Buf202: array[1..2] of byte;
+  Val18: byte absolute Buf202;
+  Num9: word absolute Buf202;
 begin
   if (Arg8<>0) and (Arg3<ScreenCols) and (Arg4<ScreenRows) then begin
     inc(Arg3);
     inc(Arg4);
   end;
   inc(WindFlag14);
-  Slot133[WindFlag14].v := CursorCol;
-  Slot134[WindFlag14].v := CursorRow;
-  Slot137[WindFlag14].v := UserFlag51;
+  Slot129[WindFlag14].v := CursorCol;
+  Slot130[WindFlag14].v := CursorRow;
+  Slot133[WindFlag14].v := UserFlag50;
   Slot66[WindFlag14].v := Arg;
-  Slot161[WindFlag14].v := Arg2;
+  Slot160[WindFlag14].v := Arg2;
   Slot67[WindFlag14].v := Arg3;
-  Slot162[WindFlag14].v := Arg4;
-  Slot135[WindFlag14].v := WindFlag29;
-  Slot136[WindFlag14].v := WindFlag30;
-  Slot138[WindFlag14].v := StarFlag25Word;
-  Slot139[WindFlag14].v := WindFlag34Word;
-  Slot165[WindFlag14].v := WindFlag24;
+  Slot161[WindFlag14].v := Arg4;
+  Slot131[WindFlag14].v := WindFlag29;
+  Slot132[WindFlag14].v := WindFlag30;
+  Slot134[WindFlag14].v := StarFlag29Word;
+  Slot135[WindFlag14].v := WindFlag34Word;
+  Slot164[WindFlag14].v := WindFlag24;
   WindFlag24 := 0;
-  Slot166[WindFlag14].v := MousFlag5;
+  Slot165[WindFlag14].v := MousFlag5;
   WindowsCallDos2(WindFlag18Buffer[WindFlag14], WindFlag19Buffer[WindFlag14]);
   RunWindows4;
   RunMouseDrv16;
@@ -770,17 +780,17 @@ begin
     writeln(output, 'Not enough memory for window : ', WindFlag14);
     halt(255);
   end;
-  getmem(Slot168[WindFlag14].v, (((Arg3 - Arg) + 1) shl 1) * ((Arg4 - Arg2) + 1));
+  getmem(Slot167[WindFlag14].v, (((Arg3 - Arg) + 1) shl 1) * ((Arg4 - Arg2) + 1));
   for Num9 := word(Arg2) - 1 to word(Arg4) - 1 do begin
-    move(mem[VideoSeg: ((word(Arg) - 1) shl 1) + ((ScreenCols * Num9) shl 1)], POctetAt02(Slot167[WindFlag14].v)^[(((word(
+    move(mem[VideoSeg: ((word(Arg) - 1) shl 1) + ((ScreenCols * Num9) shl 1)], POctetAt02(Slot166[WindFlag14].v)^[(((word(
 Arg3) - Arg) + 1) shl 1) * (Num9 - (word(Arg2) - 1))], ((Arg3 - Arg) + 1) shl 1);
   end;
   if Arg8<>0 then begin
-    Slot152[WindFlag14].v := 1;
+    Slot151[WindFlag14].v := 1;
     dec(Arg3);
     dec(Arg4);
   end else begin
-    Slot152[WindFlag14].v := 0;
+    Slot151[WindFlag14].v := 0;
   end;
   if EngFlag6<>0 then begin
     Num9 := 800;
@@ -798,17 +808,17 @@ Arg3) - Arg) + 1) shl 1) * (Num9 - (word(Arg2) - 1))], ((Arg3 - Arg) + 1) shl 1)
     end;
     StopTone;
   end;
-  if DialFlag5<>0 then begin
+  if DialFlag6<>0 then begin
     PollWindows(Arg, Arg2, Arg3, Arg4, Arg5, Arg7, 1);
   end else begin
     DrawWindows(Arg, Arg2, Arg3, Arg4, Arg5, Arg7, 1);
   end;
   if (TOctetView5(Arg10).v)<>0 then begin
     Arg10 := copy(Arg10, 1, (Arg3 - Arg) - 3);
-    UserFlag51 := Arg5;
-    WriteAt((Arg3 - (TOctetView5(Arg10).v)) - 2, Arg2, chr(Slot160[Arg7].v));
-    WriteAt(Arg3 - 1, Arg2, chr(Slot159[Arg7].v));
-    UserFlag51 := Arg9;
+    UserFlag50 := Arg5;
+    WriteAt((Arg3 - (TOctetView5(Arg10).v)) - 2, Arg2, chr(Slot159[Arg7].v));
+    WriteAt(Arg3 - 1, Arg2, chr(Slot158[Arg7].v));
+    UserFlag50 := Arg9;
     WriteAt((Arg3 - (TOctetView5(Arg10).v)) - 1, Arg2, Arg10);
   end;
   if Arg8<>0 then begin
@@ -832,7 +842,7 @@ Arg3) - Arg) + 1) shl 1) * (Num9 - (word(Arg2) - 1))], ((Arg3 - Arg) + 1) shl 1)
     end;
   end;
   ColourRect(Arg + 1, Arg2 + 1, Arg3 - 1, Arg4 - 1, Arg6);
-  UserFlag51 := Arg6;
+  UserFlag50 := Arg6;
   if Arg7=0 then begin
     SetWindow(Arg, Arg2, Arg3, Arg4);
     WindFlag29 := Arg - 1;
@@ -849,14 +859,14 @@ Arg3) - Arg) + 1) shl 1) * (Num9 - (word(Arg2) - 1))], ((Arg3 - Arg) + 1) shl 1)
     end;
   end;
   MoveCursor(1, 1);
-  SetCursorPos(Slot163[WindFlag14].v, Slot164[WindFlag14].v);
+  SetCursorPos(Slot162[WindFlag14].v, Slot163[WindFlag14].v);
   WindFlag24 := 1;
 end;
 { Put back the screen under the top window. }
 procedure CloseWindow;
 var
-  Buf197: array[1..2] of byte;
-  Num11: word absolute Buf197;
+  Buf201: array[1..2] of byte;
+  Num11: word absolute Buf201;
 begin
   if WindFlag14<>0 then begin
     RunMouseDrv16;
@@ -876,22 +886,22 @@ begin
       end;
       StopTone;
     end;
-    for Num11 := word(Slot161[WindFlag14].v) - 1 to word(Slot162[WindFlag14].v) - 1 do begin
-      move(POctetAt02(Slot167[WindFlag14].v)^[(((word(Slot67[WindFlag14].v) - Slot66[WindFlag14].v) + 1) shl 1) * (
-Num11 - (word(Slot161[WindFlag14].v) - 1))], mem[VideoSeg: ((word(Slot66[WindFlag14].v) - 1) shl 1) + ((ScreenCols *
+    for Num11 := word(Slot160[WindFlag14].v) - 1 to word(Slot161[WindFlag14].v) - 1 do begin
+      move(POctetAt02(Slot166[WindFlag14].v)^[(((word(Slot67[WindFlag14].v) - Slot66[WindFlag14].v) + 1) shl 1) * (
+Num11 - (word(Slot160[WindFlag14].v) - 1))], mem[VideoSeg: ((word(Slot66[WindFlag14].v) - 1) shl 1) + ((ScreenCols *
 Num11) shl 1)], ((Slot67[WindFlag14].v - Slot66[WindFlag14].v) + 1) shl 1);
     end;
-    freemem(Slot168[WindFlag14].v, (((Slot67[WindFlag14].v - Slot66[WindFlag14].v) + 1) shl 1) * ((
-Slot162[WindFlag14].v - Slot161[WindFlag14].v) + 1));
-    UserFlag51 := Slot137[WindFlag14].v;
-    WindFlag29 := Slot135[WindFlag14].v;
-    WindFlag30 := Slot136[WindFlag14].v;
-    StarFlag25Word := Slot138[WindFlag14].v;
-    WindFlag34Word := Slot139[WindFlag14].v;
-    WindFlag24 := Slot165[WindFlag14].v;
-    MoveCursor(Slot133[WindFlag14].v, Slot134[WindFlag14].v);
-    SetCursorPos(Slot163[WindFlag14].v, Slot164[WindFlag14].v);
-    RunMouseDrv3(Slot166[WindFlag14].v);
+    freemem(Slot167[WindFlag14].v, (((Slot67[WindFlag14].v - Slot66[WindFlag14].v) + 1) shl 1) * ((
+Slot161[WindFlag14].v - Slot160[WindFlag14].v) + 1));
+    UserFlag50 := Slot133[WindFlag14].v;
+    WindFlag29 := Slot131[WindFlag14].v;
+    WindFlag30 := Slot132[WindFlag14].v;
+    StarFlag29Word := Slot134[WindFlag14].v;
+    WindFlag34Word := Slot135[WindFlag14].v;
+    WindFlag24 := Slot164[WindFlag14].v;
+    MoveCursor(Slot129[WindFlag14].v, Slot130[WindFlag14].v);
+    SetCursorPos(Slot162[WindFlag14].v, Slot163[WindFlag14].v);
+    RunMouseDrv3(Slot165[WindFlag14].v);
     dec(WindFlag14);
   end;
 end;
@@ -907,12 +917,12 @@ function RunWindows6(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; 
 var
   Val27: byte;
   Val28: byte absolute Val27;
-  Buf192: byte;
-  Val24: byte absolute Buf192;
+  Buf196: byte;
+  Val24: byte absolute Buf196;
   Val29: byte;
   Val30: byte absolute Val29;
-  Buf200: byte;
-  Val25: byte absolute Buf200;
+  Buf204: byte;
+  Val25: byte absolute Buf204;
   Val31: byte;
   Val32: byte absolute Val31;
   { Window for Select color. }
@@ -949,10 +959,10 @@ begin
   Val24 := (word(byte(Arg6))) div 16;
   repeat
     WriteColourAt(Val28 + 3, Val24 + 4, ((Val24 * 16) + Val28) + Val25, #15);
-    UserFlag51 := ((Val24 * 16) + Val28) + Val25;
+    UserFlag50 := ((Val24 * 16) + Val28) + Val25;
     WriteAt(1, 2, '    Sample color    ');
-    Val30 := UserFlag51;
-    UserFlag51 := Arg4;
+    Val30 := UserFlag50;
+    UserFlag50 := Arg4;
     WriteAt(3, 14, GetStrUtil11(Val30)+','+HexOctet(Val30)+'h,'+NumberField(Val30, 3));
     WriteAt(3, 3, '                ');
     WriteAt(Val28 + 3, 3, #25);
@@ -966,7 +976,7 @@ begin
     WriteAt(19, Val24 + 4, #27);
     MoveCursor(Val28 + 3, Val24 + 4);
     LastKey := ReadKeyCode;
-    UserFlag51 := ((Val24 * 16) + Val28) + Val25;
+    UserFlag50 := ((Val24 * 16) + Val28) + Val25;
     WriteAt(Val28 + 3, Val24 + 4, 'þ');
     case LastKey of
       327: begin
@@ -1023,8 +1033,8 @@ function ShowWindows(Arg: byte; Arg2: byte; Arg3: byte; Arg4: byte; Arg5: byte; 
 var
   Val27: byte;
   Val28: byte absolute Val27;
-  Buf192: byte;
-  Val24: byte absolute Buf192;
+  Buf196: byte;
+  Val24: byte absolute Buf196;
   Val29: byte;
   Val30: byte absolute Val29;
 begin
@@ -1032,12 +1042,12 @@ begin
     OpenWindow(1, 1, ScreenCols, ScreenRows, 0, 0, 0, 0, 0, '');
   end;
   if Arg8<>0 then begin
-    OpenWindow(Arg, Arg2, Arg + 37, Arg2 + 21, Arg4, Arg5, 3, 1, Arg6, ' Ascii chart ');
+    OpenWindow(Arg, Arg2, Arg + 37, Arg2 + 23, Arg4, Arg5, 3, 1, Arg6, ' Ascii chart ');
   end else begin
-    OpenWindow(Arg, Arg2, Arg + 38, Arg2 + 21, Arg4, Arg5, 3, 1, Arg6, ' Select character ');
+    OpenWindow(Arg, Arg2, Arg + 38, Arg2 + 23, Arg4, Arg5, 3, 1, Arg6, ' Select character ');
   end;
   RunWindows4;
-  UserFlag51 := Arg5;
+  UserFlag50 := Arg5;
   for Val24 := 0 to 15 do begin
     for Val28 := 0 to 15 do begin
       WriteAt((Val28 shl 1) + 4, Val24 + 4, chr((Val24 * 16) + Val28));
@@ -1048,9 +1058,10 @@ begin
     end;
     LastKey := ReadKeyCode;
   end else begin
-    UserFlag51 := Arg5;
+    WriteAt(6, 21, 'Alt-num keypad to position');
+    UserFlag50 := Arg5;
     WriteAt(3, 2, '   ASCII     HEX dd BIN ');
-    UserFlag51 := Arg4;
+    UserFlag50 := Arg4;
     Val28 := byte(Arg7) mod 16;
     Val24 := (word(byte(Arg7))) div 16;
     repeat
@@ -1073,6 +1084,10 @@ begin
       LastKey := ReadKeyCode;
       PutCellAttr((Val28 shl 1) + 4, Val24 + 4, Arg5);
       case LastKey of
+        0..12, 14..26, 28..255: begin
+          Val24 := LastKey div 16;
+          Val28 := LastKey mod 16;
+        end;
         327: begin
           Val24 := 0;
           Val28 := 0;
@@ -1177,7 +1192,7 @@ begin
           asm
             mov ah,6
             mov al,Arg6
-            mov bh,UserFlag51
+            mov bh,UserFlag50
             mov cl,Arg2
             mov ch,Arg3
             mov dl,Arg4
@@ -1215,7 +1230,7 @@ begin
           asm
             mov ah,7
             mov al,Arg6
-            mov bh,UserFlag51
+            mov bh,UserFlag50
             mov cl,Arg2
             mov ch,Arg3
             mov dl,Arg4
@@ -1272,17 +1287,17 @@ end;
 { Call the Video BIOS. }
 procedure WindowsCallDos3;
 var
-  Buf195: array[1..16] of byte;
-  Num10: word absolute Buf195;
+  Buf199: array[1..16] of byte;
+  Num10: word absolute Buf199;
   Val2: byte;
   Val3: byte absolute Val2;
   Val7: byte;
   Val37: byte absolute Val7;
-  Buf191: array[1..2] of byte;
-  Val8: byte absolute Buf191;
-  Total12: longint absolute Buf191;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf195: array[1..2] of byte;
+  Val8: byte absolute Buf195;
+  Total12: longint absolute Buf195;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   WindFlag13 := 4;
   Num6 := 7168;
@@ -1333,8 +1348,8 @@ begin
     WindFlag22 := byte(VideoSeg=47104);
   end;
   WindowsCallDos;
-  StarFlag14 := ScreenRows;
-  StarFlag15 := ScreenCols;
+  StarFlag15 := ScreenRows;
+  StarFlag16 := ScreenCols;
   if WindFlag13=1 then begin
     CheckSnow := 1;
   end else begin
@@ -1344,24 +1359,24 @@ end;
 { Initialise the work area. }
 procedure WindowsCallDos4;
 var
-  Buf197: array[1..2] of byte;
-  Num11: word absolute Buf197;
-  Buf192: array[1..2] of byte;
-  Val24: byte absolute Buf192;
-  Buf200: array[1..2] of byte;
-  Num12: word absolute Buf200;
-  Buf201: array[1..4] of byte;
-  Num13: word absolute Buf201;
+  Buf201: array[1..2] of byte;
+  Num11: word absolute Buf201;
+  Buf196: array[1..2] of byte;
+  Val24: byte absolute Buf196;
+  Buf204: array[1..2] of byte;
+  Num12: word absolute Buf204;
+  Buf205: array[1..4] of byte;
+  Num13: word absolute Buf205;
   Val7: array[1..8] of byte;
   Num7: word absolute Val7;
   Val5: byte;
   Val6: byte absolute Val5;
-  Buf191: byte;
-  Val8: byte absolute Buf191;
-  Buf202: array[1..4] of byte;
-  Val38: byte absolute Buf202;
-  Num14: word absolute Buf202;
-  Temp3: TByteArray20 absolute Buf202;
+  Buf195: byte;
+  Val8: byte absolute Buf195;
+  Buf206: array[1..4] of byte;
+  Val38: byte absolute Buf206;
+  Num14: word absolute Buf206;
+  Temp3: TByteArray20 absolute Buf206;
 begin
   fillchar(Val38, 20, 0);
   Num14 := 17420;
@@ -1374,16 +1389,54 @@ begin
     InfoNum3 := Num11;
   end;
 end;
-{ Dispatch the window state. }
-procedure DispatchWindows2(Arg: word);
+{ Windows update. }
+procedure WindowsUpdate2(Arg: word);
 var
-  Val10: byte;
-  Val11: byte absolute Val10;
+  Buf207: array[1..66] of byte;
+  Buf208: array[0..1] of byte absolute Buf207;
+  Temp4: TStr64 absolute Buf207;
+  Buf209: array[1..66] of byte;
+  Buf210: array[0..1] of byte absolute Buf209;
+  Temp5: TStr64 absolute Buf209;
+  Buf211: array[1..66] of byte;
+  Buf212: array[0..1] of byte absolute Buf211;
+  Temp6: TStr64 absolute Buf211;
+  Val39: byte;
+  Val40: byte absolute Val39;
+  Val41: byte;
+  Val42: byte absolute Val41;
 begin
+  Temp4 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÕ¸Ô¾Í³ÆµØÖ·Ó½ÄºÇ¶×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ ÆµØ';
+  Temp5 := '         Ú¿ÀÙÄ³Ã´ÅÉ»È¼ÍºÌ¹ÎÚ¿ÀÙÄ³Ã´ØÉ»È¼ÍºÌ¹×****-|||*ÄÄÄÄÄ Ã´ÅÍÍÍÍÍ Ì¹Î';
+  Temp6 := '         ++++-|+++++++-|+++++++-|+++++++-|+++****-|||+----- +++----- +++';
   case Arg of
+    100: begin
+      for Val40 := 0 to 7 do begin
+        for Val42 := 1 to 9 do begin
+          WindFlag6Buffer[Val40][Val42] := Buf212[(Val40 * 9) + Val42];
+        end;
+      end;
+      UserFlag3 := 43;
+      UserFlag4 := 43;
+      HelpFlag2 := 43;
+      HelpFlag3 := 43;
+      UIFlag12 := 43;
+      UIFlag13 := 43;
+      PhonFlag3 := 124;
+      PhonFlag4 := 124;
+      WindFlag := 61;
+      WindFlag2 := 43;
+      WindFlag3 := 43;
+      WindFlag4 := 43;
+      WindFlag5 := 43;
+      TranFlag := 45;
+      DialFlag4 := 124;
+    end;
     865: begin
-      for Val11 := 0 to 7 do begin
-        WindFlag5Buffer[Val11] := Frames437Buffer[Val11];
+      for Val40 := 0 to 7 do begin
+        for Val42 := 1 to 9 do begin
+          WindFlag6Buffer[Val40][Val42] := Buf208[(Val40 * 9) + Val42];
+        end;
       end;
       UserFlag3 := 209;
       UserFlag4 := 207;
@@ -1391,17 +1444,21 @@ begin
       HelpFlag3 := 181;
       UIFlag12 := 198;
       UIFlag13 := 181;
-      PhonFlag4 := 221;
-      PhonFlag5 := 222;
-      PhonFlag6 := 205;
-      WindFlag := 213;
-      WindFlag2 := 184;
-      WindFlag3 := 212;
-      WindFlag4 := 190;
+      PhonFlag3 := 221;
+      PhonFlag4 := 222;
+      WindFlag := 205;
+      WindFlag2 := 213;
+      WindFlag3 := 184;
+      WindFlag4 := 212;
+      WindFlag5 := 190;
+      TranFlag := 196;
+      DialFlag4 := 179;
     end;
     else begin
-      for Val11 := 0 to 7 do begin
-        WindFlag5Buffer[Val11] := Frames850Buffer[Val11];
+      for Val40 := 0 to 7 do begin
+        for Val42 := 1 to 9 do begin
+          WindFlag6Buffer[Val40][Val42] := Buf210[(Val40 * 9) + Val42];
+        end;
       end;
       UserFlag3 := 194;
       UserFlag4 := 193;
@@ -1409,27 +1466,29 @@ begin
       HelpFlag3 := 180;
       UIFlag12 := 204;
       UIFlag13 := 185;
+      PhonFlag3 := 219;
       PhonFlag4 := 219;
-      PhonFlag5 := 219;
-      PhonFlag6 := 196;
-      WindFlag := 218;
-      WindFlag2 := 191;
-      WindFlag3 := 192;
-      WindFlag4 := 217;
+      WindFlag := 196;
+      WindFlag2 := 218;
+      WindFlag3 := 191;
+      WindFlag4 := 192;
+      WindFlag5 := 217;
+      TranFlag := 196;
+      DialFlag4 := 179;
     end;
   end;
 end;
 { Call the Video BIOS. }
 procedure WindowsCallDos6(Arg: byte);
 var
-  Buf190: array[1..16] of byte;
+  Buf194: array[1..16] of byte;
   Val2: byte;
   Val3: byte absolute Val2;
   Val7: byte;
   Val37: byte absolute Val7;
-  Buf191: array[1..2] of byte;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf195: array[1..2] of byte;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   if not (WindFlag13 in [2..4]) then begin
   end else begin
@@ -1439,33 +1498,38 @@ begin
     intr(16, Registers(Temp));
   end;
 end;
+{ Windows update. }
+procedure WindowsUpdate3;
+begin
+  if (InfoNum3<>865) and (InfoNum3<>863) and (InfoNum3<>860) and (InfoNum3<>437) and (InfoNum3<>0) then begin
+    WindowsUpdate2(850);
+  end else begin
+    WindowsUpdate2(865);
+  end;
+end;
 { Access the text display directly. }
 procedure WindowsCallDos5;
 var
-  Buf191: array[1..20] of byte;
-  Val8: byte absolute Buf191;
-  Num6: word absolute Buf191;
-  Temp: TByteArray20 absolute Buf191;
+  Buf195: array[1..20] of byte;
+  Val8: byte absolute Buf195;
+  Num6: word absolute Buf195;
+  Temp: TByteArray20 absolute Buf195;
 begin
   WindowsCallDos4;
-  if (InfoNum3<>865) and (InfoNum3<>863) and (InfoNum3<>860) and (InfoNum3<>437) and (InfoNum3<>0) then begin
-    DispatchWindows2(850);
-  end else begin
-    DispatchWindows2(865);
-  end;
+  WindowsUpdate3;
   WindFlag27 := 0;
   WindFlag28 := 0;
   WindFlag14 := 0;
   fillchar(WindFlag15, 726, 0);
   Slot66[WindFlag14].v := 1;
-  Slot161[WindFlag14].v := 1;
+  Slot160[WindFlag14].v := 1;
   Slot67[WindFlag14].v := WindFlag34 + 1;
-  Slot162[WindFlag14].v := WindFlag35 + 1;
-  Slot138[WindFlag14].v := StarFlag25Word;
-  Slot139[WindFlag14].v := WindFlag34Word;
-  Slot133[WindFlag14].v := CursorCol;
-  Slot134[WindFlag14].v := CursorRow;
-  StarFlag13 := UserFlag51;
+  Slot161[WindFlag14].v := WindFlag35 + 1;
+  Slot134[WindFlag14].v := StarFlag29Word;
+  Slot135[WindFlag14].v := WindFlag34Word;
+  Slot129[WindFlag14].v := CursorCol;
+  Slot130[WindFlag14].v := CursorRow;
+  StarFlag14 := UserFlag50;
   Num6 := 3840;
   intr(16, Registers(Temp));
   if Val8=7 then begin
@@ -1475,20 +1539,20 @@ begin
   end;
   WindFlag25 := Val8;
   WindFlag22 := byte(VideoSeg=47104);
-  WindowsCallDos2(StarFlag11, StarFlag12);
+  WindowsCallDos2(StarFlag12, StarFlag13);
   WindFlag24 := 0;
   EngFlag6 := 0;
   WindFlag23 := 1;
   WindFlag29 := 0;
   WindFlag30 := 0;
-  SetuNum := 1;
-  DialFlag5 := 0;
-  SetuFlag12 := 7;
-  SetuFlag13 := 3;
-  SetuFlag14 := 14;
-  SetuFlag15 := 11;
-  SetuFlag16 := 30;
-  SetuFlag17 := 113;
+  HostNum := 1;
+  DialFlag6 := 0;
+  HostFlag9 := 7;
+  HostFlag10 := 3;
+  HostFlag11 := 14;
+  HostFlag12 := 11;
+  HostFlag13 := 30;
+  HostFlag14 := 113;
 end;
 begin
   WindowsCallDos5;

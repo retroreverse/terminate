@@ -4,762 +4,743 @@
 unit TermCnst;
 interface
 uses TTypes;
-type
-  TSetting = 0..255;
-  TBitMask = 0..255;
-  TFaxCode = packed record
-    Code, Bits: word;
-  end;
-
 const
-  MainFlag: byte = 1;
-  ExecFlag: byte = 1;
-  ExecFlag2: byte = 0;
-  MainFlag2: byte = 1;
-  MainFlag3: byte = 0;
-  MainFlag4: byte = 1;
-  ExecFlag3: byte = 32;
-  UIFlag: byte = 78;
-  InfoFlag: byte = 0;
-  ScreenShades: array[1..13] of char = #0#2'€€'#2'€€'#2'≤≤'#2'±±';
-  StatusDots: array[1..4] of char = '˙˙.'#0;
-  EmsPFlag: byte = 0;
-  { DOS device name for the expanded memory manager. }
-  EmsDriver: array[1..11] of char = #0#9'EMMXXXX0'#0;
-  RowChoices: array[0..4] of string[6] = ('Auto  ', '25    ', '30    ', '43/50 ', 'Custom');
-  RowChoiceEnd: char = #0;
-  MenuChoices: string[10] = 'Yes       ';
-  MenuOnly: array[1..5] of char = #10'Only';
-  EmulFlag: char = ' ';
-  MenuChoiceText: array[1..17] of char='menus'#10'No        '#0;
-  SwapChoices: array[1..7] of char = #12'XMS/EM';
-  EmulFlag2: char = 'S';
-  SwapChoiceText: array[1..10] of char='/Disk'#12'EMS/';
-  DefFlag: char = 'X';
-  SwapDiskText: array[1..38] of char = 'MS/Disk'#8'XMS/Disk'#0#0#0#0#8'EMS/Disk'#0#0#0#0#4'Disk';
-  SetupChoices: array[1..85] of char =
-    #0#0#0#0#0#0#0#0#4'None'#0#0#0#0#0#0#0#0#9'Options 1'#0#0#0#0#0 +
-    #0#0#0#0#0#0#9'Options 2'#0#0#0#0#0#0#0#0#0#0#0#16'External' +
-    ' support'#0#0#0#0#0;
-  NewlineModes: array[0..2] of string[5] = ('None', 'Strip', 'CR+LF');
-  IrqPFlag: byte = 0;
-  IrqOffsets: array[0..7] of TSetting = (8, 24, 40, 56, 0, 0, 1, 2);
-  IrqPFlag2: byte = 3;
-  IrqPFlag3: byte = 0;
-  DefFlag2: byte = 4;
-  RegIFlag: byte = 1;
-  DefFlag3: byte = 0;
-  RegITotal: longint = 0;
-  StarFlag: byte = 0;
-  DefFlag4: byte = 0;
-  ModeTotal: longint = -1;
-  RegITotal2: longint = 0;
-  RegITotal3: longint = 0;
-  UtilFlag: byte = 0;
-  DefFlag5: byte = 0;
-  FidoFlag: byte = 6;
-  DefFlag6: byte = 30;
-  FidoFlag2: byte = 30;
-  DefFlag7: byte = 0;
-  ZmodemRequest: string[7] = '**'#24'B00';
-  ZmodemInit: string[7] = '**'#24'B01';
-  MailCommands: array[0..13] of string[15] = (
-    'Call Boss', 'Call system', 'Send files', 'File requests', 'Kill mail',
-    'Auto request', 'Pick up mail', 'Send AKA''s', 'Zoom mail', 'Main address',
-    'Send message', 'Change mail', 'Mail editor', 'Import');
-  MailExport: string[15] = 'Export';
-  FaxRFlag: byte = 1;
-  FaxRFlag2: byte = 0;
-  FaxRFlag3: byte = 0;
-  FaxRFlag4: byte = 0;
-  FaxRFlag5: byte = 0;
-  FaxRetryDelay: array[0..2] of TBitMask = ($00, $20, $4E);
-  FaxRNum: word = 65535;
-  FaxRFlag6: byte = 0;
-  FaxRFlag7: byte = 0;
-  FaxPNum: word = 1;
-  FaxPNum2: word = 0;
-  FaxPNum3: word = 60;
-  PclReset: string[3] = #27'E';
-  PclHighRes: string[7] = #27'*t300R';
-  PclLowRes: string[7] = #27'*t150R';
-  PclRasterOn: string[5] = #27'*r0A';
-  PclRasterOff: string[5] = #27'*rB';
-  PclData: string[3] = #27'*b';
-  PclWidth: string[1] = 'W';
-  PclRunLength: string[5] = #27'*b2M';
-  PclDelta: string[5] = #27'*b3M';
-  PclSkip: string[5] = #27'*b0W';
-  PclMove: string[3] = #27'*b';
-  PclRows: string[1] = 'Y';
-  PclMargin: string[5] = #27'&l1E';
-  PclWideLine: string[11] = #27'*b6WÅ'#255'Å'#255'’'#255;
-  PclShortLine: string[9] = #27'*b4WÅ'#255'Î'#255;
-  EpsonReset: string[5] = #27'@';
-  FormFeed: string[3] = #12;
-  FaxModeBits: array[0..3] of TSetting = (0, 1, 1, 3);
-  FaxDTotal: longint = 0;
-  FaxDTotal2: longint = 0;
-  FaxDTotal3: longint = 0;
-  FaxDFlag: byte = 1;
-  DefFlag8: byte = 0;
-  FaxDNum: word = 65535;
-  FaxQNum: word = 73;
-  FaxQNum2: word = 182;
-  FaxQNum3: word = 546;
-  FaxQFlag: byte = 13;
-  DefFlag9: byte = 10;
-  FaxCNum: word = 8;
-  FaxCNum2: word = 25;
-  FaxCNum3: word = 500;
-  FaxScanTimes: array[0..15] of TSetting = (0, 0, 5, 5, 10, 5, 10, 10, 20, 10, 20, 20, 40, 20, 40, 40);
-  FaxScanCodes: array[0..11] of TSetting = (112, 112, 16, 16, 32, 16, 32, 32, 0, 32, 0, 0);
-  FaxRateText: array[0..3] of TSetting = (64, 0, 64, 64);
-  FaxModulations: array[0..4] of string[3] = ('24', '48', '72', '96', '121');
-  FaxFastPrefix: array[1..2] of char = #3'1';
-  FaxRateTail: array[1..2] of char = '45';
-  FaxSpeeds: array[0..5] of word = (2400, 4800, 7200, 9600, 12000, 14400);
-  FaxDNum2: word = 1;
-  FaxCNum4: word = 2;
-  FaxSNum: word = 546;
-  FaxCNum5: word = 1092;
-  FaxCNum6: word = 1092;
-  FaxQNum4: word = 18;
-  FaxOptions: string[41] = 'ATE0Q0V1X4S0=0';
-  FaxCNum7: word = 10000;
-  FaxCNum8: word = 10;
-  FaxCNum9: word = 500;
-  FaxCNum10: word = 20;
-  FaxCNum11: word = 1000;
-  FaxCNum12: word = 100;
-  FaxCNum13: word = 40;
-  FaxCNum14: word = 200;
-  FaxCNum15: word = 500;
-  FaxLineCount: word = 18;
-  FaxCNum16: word = 0;
-  FaxCNum17: word = 500;
-  FaxDNum3: word = 2;
-  FaxNum: word = 16;
-  FaxSignature: array[1..6] of char = 'APF10'#26;
-
+MainFlag: byte=1;
+ExecFlag: byte=1;
+ExecFlag2: byte=0;
+MainFlag2: byte=1;
+MainFlag3: byte=0;
+MainFlag4: byte=1;
+ExecFlag3: byte=32;
+UIFlag: byte=78;
+InfoFlag: byte=0;
+  DefBuf: array[1..4] of byte=(0, 2, 219, 219);
+  SetuBuf: array[1..9] of byte=(2, 219, 219, 2, 178, 178, 2, 177, 177);
+EmsPFlag: byte=0;
+  EmsDriver: array[1..67] of byte=(0, 9, 69, 77, 77, 88, 88, 88, 88, 48, 0, 9, 79, 112, 116, 105, 111, 110, 115, 32, 49,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,
+79, 112, 116, 105, 111, 110, 115, 32, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 69, 120, 116, 101, 114, 110, 97, 108, 32,
+  115, 117, 112, 112);
+EmulFlag: byte=111;
+  DefBuf2: array[1..7] of byte=(114, 116, 0, 0, 0, 0, 0);
+  NewlineModes: array[1..17] of byte=(4, 78, 111, 110, 101, 0, 5, 83, 116, 114, 105, 112, 5, 67, 82, 43, 76);
+EmulFlag2: byte=70;
+IrqPFlag: byte=0;
+  DefBuf3: array[1..8] of byte=(8, 24, 40, 56, 0, 0, 1, 2);
+IrqPFlag2: byte=3;
+IrqPFlag3: byte=0;
+DefFlag: byte=4;
+RegIFlag: byte=1;
+DefFlag2: byte=0;
+StarTotal: longint=0;
+StarFlag: byte=0;
+DefFlag3: byte=0;
+RegITotal: longint=0;
+RegITotal2: longint=0;
+UtilFlag: byte=0;
+DefFlag4: byte=0;
+FidoFlag: byte=6;
+DefFlag5: byte=30;
+FidoFlag2: byte=30;
+  DefBuf4: array[1..9] of byte=(0, 6, 42, 42, 24, 66, 48, 48, 0);
+  FidoBuf: array[1..8] of byte=(6, 42, 42, 24, 66, 48, 49, 0);
+UtilFlag2: byte=5;
+UtilFlag3: byte=72;
+UtilFlag4: byte=79;
+  DefBuf5: array[1..45] of byte=(83, 84, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0);
+  TranBuf: array[1..4] of byte=(250, 250, 46, 0);
+ModeTotal: longint=-1;
+CdPlFlag: byte=0;
+VersFlag: byte=1;
+FaxRFlag: byte=1;
+FaxRFlag2: byte=0;
+FaxRFlag3: byte=0;
+FaxRFlag4: byte=0;
+FaxRFlag5: byte=0;
+  DefBuf6: array[1..3] of byte=(0, 32, 78);
+FaxRNum: word=65535;
+FaxRFlag6: byte=0;
+FaxRFlag7: byte=0;
+FaxPNum: word=1;
+FaxPNum2: word=0;
+FaxPNum3: word=60;
+  PclReset: array[1..4] of byte=(2, 27, 69, 0);
+  FaxPBuf: array[1..8] of byte=(7, 27, 42, 116, 51, 48, 48, 82);
+  FaxPBuf2: array[1..8] of byte=(7, 27, 42, 116, 49, 53, 48, 82);
+  FaxPBuf3: array[1..6] of byte=(5, 27, 42, 114, 48, 65);
+  FaxPBuf4: array[1..6] of byte=(4, 27, 42, 114, 66, 0);
+  FaxPBuf5: array[1..4] of byte=(3, 27, 42, 98);
+  FaxPBuf6: array[1..2] of byte=(1, 87);
+  FaxPBuf7: array[1..6] of byte=(5, 27, 42, 98, 50, 77);
+  FaxPBuf8: array[1..6] of byte=(5, 27, 42, 98, 51, 77);
+  FaxPBuf9: array[1..6] of byte=(5, 27, 42, 98, 48, 87);
+  FaxPBuf10: array[1..4] of byte=(3, 27, 42, 98);
+  FaxPBuf11: array[1..2] of byte=(1, 89);
+  FaxPBuf12: array[1..6] of byte=(5, 27, 38, 108, 49, 69);
+  FaxPBuf13: array[1..12] of byte=(11, 27, 42, 98, 54, 87, 129, 255, 129, 255, 213, 255);
+  FaxPBuf14: array[1..10] of byte=(9, 27, 42, 98, 52, 87, 129, 255, 235, 255);
+  FaxPBuf15: array[1..6] of byte=(2, 27, 64, 0, 0, 0);
+  FaxPBuf16: array[1..4] of byte=(1, 12, 0, 0);
+  FaxPBuf17: array[1..4] of byte=(0, 1, 1, 3);
+FaxDTotal: longint=0;
+  FaxDBuf: array[1..2] of byte=(0, 0);
+DefNum: word=0;
+  FaxDBuf2: array[1..2] of byte=(0, 0);
+DefNum2: word=0;
+FaxDFlag: byte=1;
+DefFlag6: byte=0;
+FaxDNum: word=65535;
+FaxQNum: word=73;
+FaxQNum2: word=182;
+FaxQNum3: word=546;
+FaxQFlag: byte=13;
+DefFlag7: byte=10;
+FaxCNum: word=8;
+FaxCNum2: word=25;
+FaxCNum3: word=500;
+  FaxCBuf: array[1..16] of byte=(0, 0, 5, 5, 10, 5, 10, 10, 20, 10, 20, 20, 40, 20, 40, 40);
+  FaxCBuf2: array[1..12] of byte=(112, 112, 16, 16, 32, 16, 32, 32, 0, 32, 0, 0);
+  FaxCBuf3: array[1..26] of byte=(64, 0, 64, 64, 2, 50, 52, 0, 2, 52, 56, 0, 2, 55, 50, 0, 2, 57, 54, 0, 3, 49, 50, 49, 3,
+  49);
+  FaxCBuf4: array[1..14] of byte=(52, 53, 96, 9, 192, 18, 32, 28, 128, 37, 224, 46, 64, 56);
+FaxDNum2: word=1;
+FaxCNum4: word=2;
+FaxSNum: word=546;
+FaxCNum5: word=1092;
+FaxCNum6: word=1092;
+FaxQNum4: word=18;
+  FaxCBuf5: array[1..42] of byte=(14, 65, 84, 69, 48, 81, 48, 86, 49, 88, 52, 83, 48, 61, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0);
+FaxCNum7: word=10000;
+FaxCNum8: word=10;
+FaxCNum9: word=500;
+FaxCNum10: word=20;
+FaxCNum11: word=1000;
+FaxCNum12: word=100;
+FaxCNum13: word=40;
+FaxCNum14: word=200;
+FaxCNum15: word=500;
+  DefBuf7: array[1..2] of byte=(18, 0);
+FaxCNum16: word=0;
+FaxCNum17: word=500;
+FaxDNum3: word=2;
+FaxNum: word=16;
+FaxSignature: byte=65;
+  DefBuf8: array[1..5] of byte=(80, 70, 49, 48, 26);
 FaxCArea: TStr79='APFAX.FNT';
-  FaxNum2: word = 50;
-  FaxNum3: word = 0;
-  FaxNum4: word = 4;
-  FaxNum5: word = 3;
-  FaxFlag2: byte = 0;
-  FaxBitMask: array[0..8] of TBitMask = ($00, $80, $40, $20, $10, $08, $04, $02, $01);
-  FaxNum6: word = 24576;
-  FaxTotal: longint = 134351888;
-  FaxTotal2: longint = 268637232;
-  FaxNum7: word = 1;
-  FaxNum8: word = 12;
-  FaxFlag3: byte = 1;
-  DefFlag10: byte = 0;
-  FaxNum9: word = 16;
-  FaxFlags: array[0..1] of TBitMask = ($10, $20);
-  { Group 3 terminating runs and multiples of 64 pixels. }
-  FaxWhiteTerm: array[0..63] of TFaxCode = (
-    (Code: $35; Bits: 8), (Code: $7; Bits: 6), (Code: $7; Bits: 4),
-    (Code: $8; Bits: 4), (Code: $B; Bits: 4), (Code: $C; Bits: 4),
-    (Code: $E; Bits: 4), (Code: $F; Bits: 4), (Code: $13; Bits: 5),
-    (Code: $14; Bits: 5), (Code: $7; Bits: 5), (Code: $8; Bits: 5),
-    (Code: $8; Bits: 6), (Code: $3; Bits: 6), (Code: $34; Bits: 6),
-    (Code: $35; Bits: 6), (Code: $2A; Bits: 6), (Code: $2B; Bits: 6),
-    (Code: $27; Bits: 7), (Code: $C; Bits: 7), (Code: $8; Bits: 7),
-    (Code: $17; Bits: 7), (Code: $3; Bits: 7), (Code: $4; Bits: 7),
-    (Code: $28; Bits: 7), (Code: $2B; Bits: 7), (Code: $13; Bits: 7),
-    (Code: $24; Bits: 7), (Code: $18; Bits: 7), (Code: $2; Bits: 8),
-    (Code: $3; Bits: 8), (Code: $1A; Bits: 8), (Code: $1B; Bits: 8),
-    (Code: $12; Bits: 8), (Code: $13; Bits: 8), (Code: $14; Bits: 8),
-    (Code: $15; Bits: 8), (Code: $16; Bits: 8), (Code: $17; Bits: 8),
-    (Code: $28; Bits: 8), (Code: $29; Bits: 8), (Code: $2A; Bits: 8),
-    (Code: $2B; Bits: 8), (Code: $2C; Bits: 8), (Code: $2D; Bits: 8),
-    (Code: $4; Bits: 8), (Code: $5; Bits: 8), (Code: $A; Bits: 8),
-    (Code: $B; Bits: 8), (Code: $52; Bits: 8), (Code: $53; Bits: 8),
-    (Code: $54; Bits: 8), (Code: $55; Bits: 8), (Code: $24; Bits: 8),
-    (Code: $25; Bits: 8), (Code: $58; Bits: 8), (Code: $59; Bits: 8),
-    (Code: $5A; Bits: 8), (Code: $5B; Bits: 8), (Code: $4A; Bits: 8),
-    (Code: $4B; Bits: 8), (Code: $32; Bits: 8), (Code: $33; Bits: 8),
-    (Code: $34; Bits: 8));
-
-  FaxWhiteMakeup: array[0..26] of TFaxCode = (
-    (Code: $1B; Bits: 5), (Code: $12; Bits: 5), (Code: $17; Bits: 6),
-    (Code: $37; Bits: 7), (Code: $36; Bits: 8), (Code: $37; Bits: 8),
-    (Code: $64; Bits: 8), (Code: $65; Bits: 8), (Code: $68; Bits: 8),
-    (Code: $67; Bits: 8), (Code: $CC; Bits: 9), (Code: $CD; Bits: 9),
-    (Code: $D2; Bits: 9), (Code: $D3; Bits: 9), (Code: $D4; Bits: 9),
-    (Code: $D5; Bits: 9), (Code: $D6; Bits: 9), (Code: $D7; Bits: 9),
-    (Code: $D8; Bits: 9), (Code: $D9; Bits: 9), (Code: $DA; Bits: 9),
-    (Code: $DB; Bits: 9), (Code: $98; Bits: 9), (Code: $99; Bits: 9),
-    (Code: $9A; Bits: 9), (Code: $18; Bits: 6), (Code: $9B; Bits: 9));
-
-  FaxBlackTerm: array[0..63] of TFaxCode = (
-    (Code: $37; Bits: 10), (Code: $2; Bits: 3), (Code: $3; Bits: 2),
-    (Code: $2; Bits: 2), (Code: $3; Bits: 3), (Code: $3; Bits: 4),
-    (Code: $2; Bits: 4), (Code: $3; Bits: 5), (Code: $5; Bits: 6),
-    (Code: $4; Bits: 6), (Code: $4; Bits: 7), (Code: $5; Bits: 7),
-    (Code: $7; Bits: 7), (Code: $4; Bits: 8), (Code: $7; Bits: 8),
-    (Code: $18; Bits: 9), (Code: $17; Bits: 10), (Code: $18; Bits: 10),
-    (Code: $8; Bits: 10), (Code: $67; Bits: 11), (Code: $68; Bits: 11),
-    (Code: $6C; Bits: 11), (Code: $37; Bits: 11), (Code: $28; Bits: 11),
-    (Code: $17; Bits: 11), (Code: $18; Bits: 11), (Code: $CA; Bits: 12),
-    (Code: $CB; Bits: 12), (Code: $CC; Bits: 12), (Code: $CD; Bits: 12),
-    (Code: $68; Bits: 12), (Code: $69; Bits: 12), (Code: $6A; Bits: 12),
-    (Code: $6B; Bits: 12), (Code: $D2; Bits: 12), (Code: $D3; Bits: 12),
-    (Code: $D4; Bits: 12), (Code: $D5; Bits: 12), (Code: $D6; Bits: 12),
-    (Code: $D7; Bits: 12), (Code: $6C; Bits: 12), (Code: $6D; Bits: 12),
-    (Code: $DA; Bits: 12), (Code: $DB; Bits: 12), (Code: $54; Bits: 12),
-    (Code: $55; Bits: 12), (Code: $56; Bits: 12), (Code: $57; Bits: 12),
-    (Code: $64; Bits: 12), (Code: $65; Bits: 12), (Code: $52; Bits: 12),
-    (Code: $53; Bits: 12), (Code: $24; Bits: 12), (Code: $37; Bits: 12),
-    (Code: $38; Bits: 12), (Code: $27; Bits: 12), (Code: $28; Bits: 12),
-    (Code: $58; Bits: 12), (Code: $59; Bits: 12), (Code: $2B; Bits: 12),
-    (Code: $2C; Bits: 12), (Code: $5A; Bits: 12), (Code: $66; Bits: 12),
-    (Code: $67; Bits: 12));
-
-  FaxBlackMakeup: array[0..26] of TFaxCode = (
-    (Code: $F; Bits: 10), (Code: $C8; Bits: 12), (Code: $C9; Bits: 12),
-    (Code: $5B; Bits: 12), (Code: $33; Bits: 12), (Code: $34; Bits: 12),
-    (Code: $35; Bits: 12), (Code: $6C; Bits: 13), (Code: $6D; Bits: 13),
-    (Code: $4A; Bits: 13), (Code: $4B; Bits: 13), (Code: $4C; Bits: 13),
-    (Code: $4D; Bits: 13), (Code: $72; Bits: 13), (Code: $73; Bits: 13),
-    (Code: $74; Bits: 13), (Code: $75; Bits: 13), (Code: $76; Bits: 13),
-    (Code: $77; Bits: 13), (Code: $52; Bits: 13), (Code: $53; Bits: 13),
-    (Code: $54; Bits: 13), (Code: $55; Bits: 13), (Code: $5A; Bits: 13),
-    (Code: $5B; Bits: 13), (Code: $64; Bits: 13), (Code: $65; Bits: 13));
-
-  FaxLeftMask: array[0..7] of TBitMask = ($FF, $80, $C0, $E0, $F0, $F8, $FC, $FE);
-  FaxPageWidth: array[0..1] of word = ($06BF, $035F);
-  FaxPageHeight: array[0..1] of word = ($00D8, $006C);
-  IemsFlag: byte = 0;
-  DefFlag11: byte = 0;
-  FidoFlag3: byte = 0;
-  FidoFlag4: byte = 0;
-  NodeFlag: byte = 1;
-  NodeFlag2: byte = 2;
-  NodeFlag3: byte = 4;
-  NodeFlag4: byte = 8;
-  NodeFlag5: byte = 16;
-  DefBuf14: array[1..2] of char=' @';
-  NodeFlag6: byte = 128;
-SmarArea: TStr8='SMARTPAD';
-  SmarFlag: byte = 0;
-  SmarFlag2: byte = 1;
-  DefFlag12: byte = 0;
-  StarFlag2: byte = 0;
-  DefFlag13: byte = 0;
-  PhonFlag: byte = 188;
-  DefFlag14: byte = 0;
-  PhonFlag2: byte = 0;
-  PhoneKeys: array[1..23] of char = #0'SPDUWOTXF'#0'A'#0#0'L'#0#0#0'N'#0#0#0#0;
-  EngNum: word = 0;
-  EngNum2: word = 40960;
-  FossFlag: byte = 3;
-  FossFlag2: byte = 128;
-  EmulFlag3: byte = 0;
-  DefFlag15: byte = 0;
-  EmulTotal: longint = 0;
-  EmulFlag4: byte = 0;
-  DefFlag16: byte = 0;
-  EmulFlag5: byte = 0;
-  EmulFlag6: byte = 0;
-  EmulFlag7: byte = 1;
-  EmulFlag8: byte = 0;
-  EmulFlag9: byte = 1;
-  EmulFlag10: byte = 0;
-  TabStops: array[0..16] of TBitMask = (
-    $00, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02,
-    $02, $02, $02, $02, $02);
-  EmulFlag11: byte = 0;
-  EmulFlag12: byte = 0;
-  DefFlag17: byte = 0;
-  EmulFlag13: byte = 0;
-  DefFlag18: byte = 0;
-  SounPosn: integer = 0;
-  SounFlag: byte = 0;
-  DefFlag19: byte = 0;
-  SounFlag2: byte = 1;
-  DefFlag20: byte = 0;
-  SounNum: word = 65535;
-  SpeakerIndex: byte = 1;
-  NoteHz: byte = 0;
-  { Speaker frequencies in semitone order. }
-  SpeakerHz: array[0..95] of word = (
-    33, 35, 37, 39, 41, 44, 46, 49, 52, 55,
-    58, 62, 65, 69, 73, 78, 82, 87, 93, 98,
-    104, 110, 117, 123, 131, 139, 147, 156, 165, 175,
-    185, 196, 208, 220, 233, 247, 262, 277, 294, 311,
-    330, 349, 370, 392, 415, 440, 466, 494, 523, 554,
-    587, 622, 659, 698, 740, 784, 831, 880, 932, 987,
-    1047, 1109, 1175, 1245, 1329, 1397, 1480, 1568, 1661, 1760,
-    1865, 1976, 2093, 2217, 2349, 2489, 2637, 2794, 2960, 3136,
-    3322, 3520, 3729, 3951, 4186, 4435, 4699, 4978, 5274, 5588,
-    5920, 6272, 6645, 7040, 7459, 7902);
-  NoteNumbers: array[0..13] of TSetting = (10, 11, 12, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9);
-  OplPorts: byte = $88;
-  OplPortTail: byte = 3;
-  OplDataPort: word = $0389;
-  EmulFlag14: byte = 3;
-  EmulFlag15: byte = 25;
-  EmulFlag16: byte = 80;
-  KeysFlag: byte = 3;
-  EmulFlag17: byte = 0;
-  EmulFlag18: byte = 0;
-  UtilFlag2: byte = 1;
-  KeysFlag2: byte = 1;
-  EmulFlag19: byte = 1;
-  EmulFlag20: byte = 0;
-  SounFlag5: byte = 0;
-  EmulFlag21: byte = 0;
-  AvtPrefix: array[1..4] of char = #5'AVT';
-  AvtReply: byte = 49;
-  AvtReplyTail: char = #13;
-  AvtSpace: string[75] = '';
-  UINum: word = 0;
-  UIFlag2: byte = 0;
-  UIFlag3: byte = 0;
-  UIFlag4: byte = 0;
-  DefFlag21: byte = 0;
-  UIFlag5: byte = 0;
-  UIFlag6: byte = 0;
-  CpuPFlag: byte = 0;
-  DefFlag22: byte = 0;
-  UIFlag7: byte = 0;
-  UIFlag8: byte = 0;
-  UIFlag9: byte = 0;
-  DefFlag23: byte = 0;
-  FileFlag: byte = 0;
-  DefFlag24: byte = 0;
-  FileNum: word = 0;
-  CdPlFlag: byte = 0;
-  DefFlag25: byte = 0;
-  UIFlag10: byte = 0;
-  UIFlag11: byte = 0;
-  NumFFlag: byte = 0;
-  DefFlag26: byte = 0;
-  NumFTotal: longint = 0;
-  ConfFlag: byte = 0;
-  SessionWork: string[2] = '';
-  XferFlag: byte = 0;
-  DefFlag27: byte = 0;
-  FileNum2: word = 0;
-  XferFlag2: byte = 0;
-  FidoFlag5: byte = 0;
-  XferTotal: longint = 0;
-  XferTotal2: longint = 0;
-  XferTotal3: longint = 0;
-  XferFlag3: byte = 0;
-  DefFlag28: byte = 0;
-  XferNum: word = 0;
-  XferTotal4: longint = 0;
-  XferTotal5: longint = 0;
-  XferNum2: word = 65535;
-  XferFlag4: byte = 0;
-  WeekdayCodes: array[0..6] of string[2] = ('', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA');
-  ArchiveTypes: array[0..11] of string[3] = (
-    'SU', 'ARC', 'ARJ', 'ZIP', 'LHA',
-    'LZH', 'DWC', 'SQZ', 'ZOO', 'PAK',
-    'HYP', 'EXE');
-  UartNames: array[0..4] of string[11] = ('No UART', '8250B', '8250A/16450', '16550', '16550A');
-  PortAddresses: array[0..7] of word = ($03F8, $02F8, $03E8, $02E8, $4220, $4228, $5220, $5228);
-  PortIrqs: array[0..7] of TSetting = (4, 3, 4, 3, 3, 3, 3, 3);
-  PortControls: array[0..3] of TSetting = (12, 11, 12, 11);
-  UartControls: array[0..3] of TSetting = (11, 11, 11, 11);
-  InfoNum: word = 12832;
-  InfoNum2: word = 12840;
-  UartFlag: byte = 3;
-  DefFlag29: byte = 3;
-  InfoFlag2: byte = 11;
-  PortVectorTail: array[0..2] of TBitMask = ($0B, $E8, $03);
-  UartBuf2: word = 744;
-  PortVectors: array[0..3] of TSetting = (4, 3, 12, 11);
-  UartFlag2: byte = 0;
-  UartOffsets: array[0..7] of TSetting = (8, 24, 40, 56, 0, 0, 1, 2);
-  UartCascade: array[0..2] of TSetting = (3, 0, 4);
-  UartFlag3: byte = 1;
-  UartFlag4: byte = 193;
-  UartFlag5: byte = 0;
-  DefFlag30: byte = 0;
-  UartFlag6: byte = 240;
-  DefFlag31: byte = 0;
-  ProtNum: word = 273;
-  BPlusOptions: string[80] = '#IB1,SSxx,GF,PB,DT';
-  ProtNum2: word = 0;
-  ProtNum3: word = 20;
-  DefFlag32: byte = 0;
-  BPlusMask: array[0..7] of TBitMask = ($FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF);
-  BPlusDefaults: array[0..3] of word = (20, 212, 0, 0);
-  ProtFlag: byte = 1;
-  ProtFlag2: byte = 16;
-  AsciNum: word = 0;
-  AsciNum2: word = 0;
-  AsciFlag: byte = 13;
-  DefFlag33: byte = 0;
-  AsciNum3: word = 364;
-  AsciNum4: word = 60;
-  AsciNum5: word = 30;
-  BPlusCount: word = 0;
-  KermFlag: byte = 4;
-  KermFlag2: byte = 0;
-  DefFlag34: byte = 38;
-  KermNum: word = 182;
-  KermNum2: word = 20;
-  KermNum3: word = 1000;
-  KermNum4: word = 5;
-  DefFlag35: byte = 0;
-  KermitLocal: array[1..13] of char = 'P'#5#0#0#13'#Y1~'#0#0#0#0;
-
-  KermitRemote: array[1..12] of char = 'P'#5#0#0#13'# 1 '#0#0#0;
-  KermitStates: array[0..3] of TSetting = (0, 1, 2, 5);
-  KermitStart: array[0..1] of TSetting = (0, 1);
-  KermitSend: array[0..3] of TSetting = (0, 3, 4, 5);
-  KermitRecv: array[0..3] of TSetting = (0, 3, 4, 5);
-  KermFlag4: byte = 0;
-  KermitWait: byte = 3;
-  KermitWaitTail: array[0..1] of TSetting = (4, 5);
-  KermitEnd: array[0..4] of TSetting = (0, 3, 4, 5, 0);
-  XferFlag5: byte = 0;
-  XferFlag6: byte = 1;
-  XferFlag7: byte = 1;
-  ZmodFlag: byte = 0;
-  ZmodNum: word = 18;
-  ZmodNum2: word = 364;
-  ZmodFlag2: byte = 3;
-  DefFlag36: byte = 0;
-  ZmodNum3: word = 50;
-  ZmodNum4: word = 0;
-  ZmodNum5: word = 20;
-  ZmodemBlocks: array[0..1] of word = ($0400, $2000);
-  ZmodemWindows: array[0..1] of word = ($0800, $4000);
-  ZmodemHex: array[1..16] of char = '0123456789abcdef';
-  ZmodemReceive: array[1..4] of char = 'rz'#13#0;
-
-  YmodFlag: byte = 5;
-  XmodNum: word = 182;
-  YmodNum: word = 5;
-  YmodNum2: word = 1000;
-  DefFlag37: byte = 0;
-  XmodemRetries: array[0..1] of TSetting = (5, 3);
-  XmodemChecks: array[0..1] of TSetting = (4, 2);
-  XmodemLimits: array[0..1] of TSetting = (4, 0);
-  AbsPFlag: byte = 26;
-  AbsPPosn: integer = 0;
-  ZmodFlag4: byte = 9;
-  XferNum3: word = 0;
-  TransferFlags: array[0..1] of TBitMask = ($00, $E0);
-  ZmodFlag5: byte = 0;
-  DefFlag38: byte = 0;
-  BlockProtocols: array[0..5] of string[10] = (
-    'Xmodem', 'XmodemCRC', 'Xmodem1K', 'Xmodem1KG', 'Ymodem',
-    'YmodemG');
+FaxNum2: word=50;
+FaxNum3: word=0;
+FaxNum4: word=4;
+FaxNum5: word=3;
+FaxFlag: byte=0;
+  FaxBuf: array[1..9] of byte=(0, 128, 64, 32, 16, 8, 4, 2, 1);
+FaxNum6: word=24576;
+FaxTotal: longint=134351888;
+FaxTotal2: longint=268637232;
+FaxNum7: word=1;
+FaxNum8: word=12;
+FaxFlag2: byte=1;
+DefFlag8: byte=0;
+FaxNum9: word=16;
+  FaxBuf2: array[1..2] of byte=(16, 32);
+FaxWhiteTerm: byte=53;
+  DefBuf9: array[1..255] of byte=(0, 8, 0, 7, 0, 6, 0, 7, 0, 4, 0, 8, 0, 4, 0, 11, 0, 4, 0, 12, 0, 4, 0, 14, 0, 4, 0, 15,
+  0, 4, 0, 19, 0, 5, 0, 20, 0, 5, 0, 7, 0,
+5, 0, 8, 0, 5, 0, 8, 0, 6, 0, 3, 0, 6, 0, 52, 0, 6, 0, 53, 0, 6, 0, 42, 0, 6, 0, 43, 0, 6, 0, 39, 0, 7, 0, 12, 0, 7, 0, 8,
+  0, 7, 0, 23, 0, 7, 0, 3, 0, 7, 0, 4, 0, 7, 0, 40,
+0, 7, 0, 43, 0, 7, 0, 19, 0, 7, 0, 36, 0, 7, 0, 24, 0, 7, 0, 2, 0, 8, 0, 3, 0, 8, 0, 26, 0, 8, 0, 27, 0, 8, 0, 18, 0, 8,
+  0, 19, 0, 8, 0, 20, 0, 8, 0, 21, 0, 8, 0, 22, 0,
+8, 0, 23, 0, 8, 0, 40, 0, 8, 0, 41, 0, 8, 0, 42, 0, 8, 0, 43, 0, 8, 0, 44, 0, 8, 0, 45, 0, 8, 0, 4, 0, 8, 0, 5, 0, 8, 0,
+  10, 0, 8, 0, 11, 0, 8, 0, 82, 0, 8, 0, 83, 0, 8,
+0, 84, 0, 8, 0, 85, 0, 8, 0, 36, 0, 8, 0, 37, 0, 8, 0, 88, 0, 8, 0, 89, 0, 8, 0, 90, 0, 8, 0, 91, 0, 8, 0, 74, 0, 8, 0,
+  75, 0, 8, 0, 50, 0, 8, 0, 51, 0, 8, 0, 52, 0, 8,
+0);
+FaxWhiteMakeup: byte=27;
+  DefBuf10: array[1..107] of byte=(0, 5, 0, 18, 0, 5, 0, 23, 0, 6, 0, 55, 0, 7, 0, 54, 0, 8, 0, 55, 0, 8, 0, 100, 0, 8, 0,
+  101, 0, 8, 0, 104, 0, 8, 0, 103, 0,
+8, 0, 204, 0, 9, 0, 205, 0, 9, 0, 210, 0, 9, 0, 211, 0, 9, 0, 212, 0, 9, 0, 213, 0, 9, 0, 214, 0, 9, 0, 215, 0, 9, 0, 216,
+  0, 9, 0, 217, 0, 9, 0, 218, 0, 9, 0, 219,
+0, 9, 0, 152, 0, 9, 0, 153, 0, 9, 0, 154, 0, 9, 0, 24, 0, 6, 0, 155, 0, 9, 0);
+FaxBlackTerm: byte=55;
+  DefBuf11: array[1..255] of byte=(0, 10, 0, 2, 0, 3, 0, 3, 0, 2, 0, 2, 0, 2, 0, 3, 0, 3, 0, 3, 0, 4, 0, 2, 0, 4, 0, 3, 0,
+  5, 0, 5, 0, 6, 0, 4, 0, 6, 0, 4, 0, 7, 0,
+5, 0, 7, 0, 7, 0, 7, 0, 4, 0, 8, 0, 7, 0, 8, 0, 24, 0, 9, 0, 23, 0, 10, 0, 24, 0, 10, 0, 8, 0, 10, 0, 103, 0, 11, 0, 104,
+  0, 11, 0, 108, 0, 11, 0, 55, 0, 11, 0, 40, 0,
+11, 0, 23, 0, 11, 0, 24, 0, 11, 0, 202, 0, 12, 0, 203, 0, 12, 0, 204, 0, 12, 0, 205, 0, 12, 0, 104, 0, 12, 0, 105, 0, 12,
+  0, 106, 0, 12, 0, 107, 0, 12, 0, 210,
+0, 12, 0, 211, 0, 12, 0, 212, 0, 12, 0, 213, 0, 12, 0, 214, 0, 12, 0, 215, 0, 12, 0, 108, 0, 12, 0, 109, 0, 12, 0, 218, 0,
+  12, 0, 219, 0, 12, 0, 84, 0, 12, 0,
+85, 0, 12, 0, 86, 0, 12, 0, 87, 0, 12, 0, 100, 0, 12, 0, 101, 0, 12, 0, 82, 0, 12, 0, 83, 0, 12, 0, 36, 0, 12, 0, 55, 0,
+  12, 0, 56, 0, 12, 0, 39, 0, 12, 0, 40, 0,
+12, 0, 88, 0, 12, 0, 89, 0, 12, 0, 43, 0, 12, 0, 44, 0, 12, 0, 90, 0, 12, 0, 102, 0, 12, 0, 103, 0, 12, 0);
+FaxBlackMakeup: byte=15;
+  DefBuf12: array[1..107] of byte=(0, 10, 0, 200, 0, 12, 0, 201, 0, 12, 0, 91, 0, 12, 0, 51, 0, 12, 0, 52, 0, 12, 0, 53,
+  0, 12, 0, 108, 0, 13, 0, 109, 0,
+13, 0, 74, 0, 13, 0, 75, 0, 13, 0, 76, 0, 13, 0, 77, 0, 13, 0, 114, 0, 13, 0, 115, 0, 13, 0, 116, 0, 13, 0, 117, 0, 13, 0,
+  118, 0, 13, 0, 119, 0, 13, 0, 82, 0,
+13, 0, 83, 0, 13, 0, 84, 0, 13, 0, 85, 0, 13, 0, 90, 0, 13, 0, 91, 0, 13, 0, 100, 0, 13, 0, 101, 0, 13, 0);
+  FaxBuf3: array[1..8] of byte=(255, 128, 192, 224, 240, 248, 252, 254);
+  FaxBuf4: array[1..4] of byte=(191, 6, 95, 3);
+  FaxBuf5: array[1..4] of byte=(216, 0, 108, 0);
+IemsFlag: byte=0;
+DefFlag9: byte=0;
+FidoFlag3: byte=0;
+FidoFlag4: byte=0;
+NodeFlag: byte=1;
+NodeFlag2: byte=2;
+NodeFlag3: byte=4;
+NodeFlag4: byte=8;
+NodeFlag5: byte=16;
+  DefBuf13: array[1..2] of char=' @';
+NodeFlag6: byte=128;
+SmarArea: TStr8='SMART';
+SmarFlag: byte=0;
+SmarFlag2: byte=1;
+DefFlag10: byte=0;
+StarFlag2: byte=0;
+DefFlag11: byte=0;
+PhonFlag: byte=188;
+DefFlag12: byte=0;
+CallFlag: byte=0;
+DefFlag13: byte=0;
+EngNum: word=0;
+EngNum2: word=40960;
+FossFlag: byte=3;
+FossFlag2: byte=128;
+EmulFlag3: byte=0;
+DefFlag14: byte=0;
+EmulTotal: longint=0;
+EmulFlag4: byte=0;
+DefFlag15: byte=0;
+  EmulBuf: array[1..34] of byte=(32, 32, 4, 176, 9, 12, 13, 10, 248, 241, 18, 11, 217, 191, 218, 192, 197, 196, 196, 196,
+  196, 196, 195, 180, 193,
+194, 179, 243, 242, 227, 216, 156, 7, 0);
+EmulFlag5: byte=0;
+EmulFlag6: byte=0;
+EmulFlag7: byte=1;
+EmulFlag8: byte=0;
+EmulFlag9: byte=1;
+EmulFlag10: byte=0;
+  TabStops: array[1..17] of byte=(0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2);
+EmulFlag11: byte=0;
+EmulFlag12: byte=0;
+EmulFlag13: byte=0;
+EmulFlag14: byte=0;
+DefFlag16: byte=0;
+EmulFlag15: byte=0;
+DefFlag17: byte=0;
+SounPosn: integer=0;
+SounFlag: byte=0;
+DefFlag18: byte=0;
+SounFlag2: byte=1;
+DefFlag19: byte=0;
+SounNum: word=65535;
+SounFlag3: byte=1;
+  DefBuf14: array[1..193] of byte=(0, 33, 0, 35, 0, 37, 0, 39, 0, 41, 0, 44, 0, 46, 0, 49, 0, 52, 0, 55, 0, 58, 0, 62, 0,
+  65, 0, 69, 0, 73, 0, 78, 0, 82, 0,
+87, 0, 93, 0, 98, 0, 104, 0, 110, 0, 117, 0, 123, 0, 131, 0, 139, 0, 147, 0, 156, 0, 165, 0, 175, 0, 185, 0, 196, 0, 208,
+  0, 220, 0, 233, 0, 247, 0, 6, 1, 21,
+1, 38, 1, 55, 1, 74, 1, 93, 1, 114, 1, 136, 1, 159, 1, 184, 1, 210, 1, 238, 1, 11, 2, 42, 2, 75, 2, 110, 2, 147, 2, 186,
+  2, 228, 2, 16, 3, 63, 3, 112, 3, 164,
+3, 219, 3, 23, 4, 85, 4, 151, 4, 221, 4, 49, 5, 117, 5, 200, 5, 32, 6, 125, 6, 224, 6, 73, 7, 184, 7, 45, 8, 169, 8, 45,
+  9, 185, 9, 77, 10, 234, 10, 144, 11,
+64, 12, 250, 12, 192, 13, 145, 14, 111, 15, 90, 16, 83, 17, 91, 18, 114, 19, 154, 20, 212, 21, 32, 23, 128, 24, 245, 25,
+  128, 27, 35, 29, 222, 30);
+  NoteNumbers: array[1..14] of byte=(10, 11, 12, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9);
+OplPorts: byte=136;
+  DefBuf15: array[1..3] of byte=(3, 137, 3);
+EmulFlag16: byte=3;
+EmulFlag17: byte=25;
+EmulFlag18: byte=80;
+KeysFlag: byte=3;
+EmulFlag19: byte=0;
+EmulFlag20: byte=0;
+UtilFlag5: byte=1;
+KeysFlag2: byte=1;
+EmulFlag21: byte=1;
+EmulFlag22: byte=0;
+SounFlag4: byte=0;
+EmulFlag23: byte=0;
+  StarBuf: array[1..4] of byte=(5, 65, 86, 84);
+EmulFlag24: byte=49;
+  DefBuf16: array[1..77] of byte=(13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+UINum: word=0;
+UIFlag2: byte=0;
+UIFlag3: byte=0;
+UIFlag4: byte=0;
+DefFlag20: byte=0;
+UIFlag5: byte=0;
+UIFlag6: byte=0;
+CpuPFlag: byte=0;
+DefFlag21: byte=0;
+UIFlag7: byte=0;
+UIFlag8: byte=0;
+UIFlag9: byte=0;
+DefFlag22: byte=0;
+FileNum: word=0;
+CdPlFlag2: byte=0;
+DefFlag23: byte=0;
+UIFlag10: byte=0;
+UIFlag11: byte=0;
+NumFFlag: byte=0;
+DefFlag24: byte=0;
+NumFTotal: longint=0;
+ConfFlag: byte=0;
+  DefBuf17: array[1..3] of byte=(0, 0, 0);
+XferFlag: byte=0;
+DefFlag25: byte=0;
+FileNum2: word=0;
+XferFlag2: byte=0;
+DefFlag26: byte=0;
+XferTotal: longint=0;
+XferTotal2: longint=0;
+XferTotal3: longint=0;
+XferFlag3: byte=0;
+DefFlag27: byte=0;
+XferNum: word=0;
+XferTotal4: longint=0;
+XferTotal5: longint=0;
+XferNum2: word=65535;
+XferFlag4: byte=0;
+  XferBuf: array[1..21] of byte=(0, 0, 0, 2, 77, 79, 2, 84, 85, 2, 87, 69, 2, 84, 72, 2, 70, 82, 2, 83, 65);
+  XferBuf2: array[1..52] of byte=(2, 83, 85, 0, 3, 65, 82, 67, 3, 65, 82, 74, 3, 90, 73, 80, 3, 76, 72, 65, 3, 76, 90, 72,
+  3, 68, 87, 67, 3, 83, 81, 90, 3,
+90, 79, 79, 3, 80, 65, 75, 3, 72, 89, 80, 3, 82, 65, 82, 3, 69, 88, 69);
+  PortBuf: array[1..60] of byte=(7, 78, 111, 32, 85, 65, 82, 84, 0, 0, 0, 0, 5, 56, 50, 53, 48, 66, 0, 0, 0, 0, 0, 0, 11,
+  56, 50, 53, 48, 65, 47, 49, 54,
+52, 53, 48, 5, 49, 54, 53, 53, 48, 0, 0, 0, 0, 0, 0, 6, 49, 54, 53, 53, 48, 65, 0, 0, 0, 0, 0);
+  InfoBuf: array[1..16] of byte=(248, 3, 248, 2, 232, 3, 232, 2, 32, 66, 40, 66, 32, 82, 40, 82);
+  InfoBuf2: array[1..8] of byte=(4, 3, 4, 3, 3, 3, 3, 3);
+  InfoBuf3: array[1..4] of byte=(12, 11, 12, 11);
+  UartBuf: array[1..4] of byte=(11, 11, 11, 11);
+InfoNum: word=12832;
+InfoNum2: word=12840;
+UartFlag: byte=3;
+DefFlag28: byte=3;
+InfoFlag2: byte=11;
+  DefBuf18: array[1..3] of byte=(11, 232, 3);
+  UartBuf2: array[1..2] of byte=(232, 2);
+  UartBuf3: array[1..4] of byte=(4, 3, 12, 11);
+UartFlag2: byte=0;
+  UartBuf4: array[1..8] of byte=(8, 24, 40, 56, 0, 0, 1, 2);
+  UartBuf5: array[1..3] of byte=(3, 0, 4);
+UartFlag3: byte=1;
+UartFlag4: byte=193;
+UartFlag5: byte=0;
+DefFlag29: byte=0;
+UartFlag6: byte=240;
+DefFlag30: byte=0;
+ProtNum: word=273;
+  DefBuf19: array[1..81] of byte=(18, 35, 73, 66, 49, 44, 83, 83, 120, 120, 44, 71, 70, 44, 80, 66, 44, 68, 84, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0);
+ProtNum2: word=0;
+ProtNum3: word=20;
+DefFlag31: byte=0;
+  ProtBuf: array[1..8] of byte=(255, 255, 255, 255, 255, 255, 255, 255);
+  ProtBuf2: array[1..8] of byte=(20, 0, 212, 0, 0, 0, 0, 0);
+ProtFlag: byte=1;
+ProtFlag2: byte=16;
+AsciNum: word=0;
+AsciNum2: word=0;
+AsciFlag: byte=13;
+DefFlag32: byte=0;
+AsciNum3: word=364;
+AsciNum4: word=60;
+AsciNum5: word=30;
+  DefBuf20: array[1..2] of byte=(0, 0);
+KermFlag: byte=4;
+KermFlag2: byte=0;
+DefFlag33: byte=38;
+KermNum: word=182;
+KermNum2: word=20;
+KermNum3: word=1000;
+KermNum4: word=5;
+DefFlag34: byte=0;
+KermFlag3: byte=80;
+  DefBuf21: array[1..12] of byte=(5, 0, 0, 13, 35, 89, 49, 126, 0, 0, 0, 0);
+  KermitRemote: array[1..12] of byte=(80, 5, 0, 0, 13, 35, 32, 49, 32, 0, 0, 0);
+  KermBuf: array[1..4] of byte=(0, 1, 2, 5);
+  KermBuf2: array[1..2] of byte=(0, 1);
+  KermBuf3: array[1..4] of byte=(0, 3, 4, 5);
+  KermBuf4: array[1..4] of byte=(0, 3, 4, 5);
+KermFlag4: byte=0;
+KermFlag5: byte=3;
+  DefBuf22: array[1..2] of byte=(4, 5);
+  KermBuf5: array[1..5] of byte=(0, 3, 4, 5, 0);
+XferFlag5: byte=0;
+XferFlag6: byte=1;
+XferFlag7: byte=1;
+ZmodFlag: byte=0;
+ZmodNum: word=18;
+ZmodNum2: word=364;
+ZmodFlag2: byte=3;
+DefFlag35: byte=0;
+ZmodNum3: word=50;
+ZmodNum4: word=0;
+ZmodNum5: word=20;
+  ZmodBuf: array[1..4] of byte=(0, 4, 0, 32);
+  ZmodBuf2: array[1..4] of byte=(0, 8, 0, 64);
+  ZmodBuf3: array[1..16] of byte=(48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102);
+ZmodemReceive: byte=114;
+  DefBuf23: array[1..3] of byte=(122, 13, 0);
+YmodFlag: byte=5;
+XmodNum: word=182;
+YmodNum: word=5;
+YmodNum2: word=1000;
+DefFlag36: byte=0;
+  XmodBuf: array[1..2] of byte=(5, 3);
+  XmodBuf2: array[1..2] of byte=(4, 2);
+  XmodBuf3: array[1..2] of byte=(4, 0);
+AbsPFlag: byte=26;
+AbsPPosn: integer=0;
+ZmodFlag3: byte=9;
+XferNum3: word=0;
+  DefBuf24: array[1..2] of byte=(0, 224);
+ZmodFlag4: byte=0;
+DefFlag37: byte=0;
+  BlockProtocols: array[1..66] of byte=(6, 88, 109, 111, 100, 101, 109, 0, 0, 0, 0, 9, 88, 109, 111, 100, 101, 109, 67,
+  82, 67, 0, 8, 88, 109, 111, 100,
+101, 109, 49, 75, 0, 0, 9, 88, 109, 111, 100, 101, 109, 49, 75, 71, 0, 6, 89, 109, 111, 100, 101, 109, 0, 0, 0, 0, 7, 89,
+  109, 111, 100, 101, 109, 71, 0,
+0, 0);
 XferArea: TStr10='Zmodem';
-  OtherProtocols: array[0..5] of string[10] = ('Kermit', 'Ascii', 'BPlus', 'ZedZap', 'UserProt2', 'UserProt3');
-  ProtocolEnd: char = #0;
-  OctalDigits: array[1..4] of char = '0123';
-  OctalWeights: array[1..4] of char = '4567';
-  OctalPowers: array[0..9] of longint = (1, 8, 64, 512, 4096, 32768, 262144, 2097152, 16777216, 134217728);
-  AbsPBuf3: word = 255;
-  ProtocolChars: array[0..31] of TBitMask = (
-    $00, $00, $00, $00, $00, $00, $FF, $03, $7E, $00, $00, $00,
-    $7E, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00);
-  ConfigChars: array[0..31] of TBitMask = (
-    $00, $00, $00, $00, $00, $00, $FF, $03, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00);
-  AllChars: array[0..31] of TBitMask = (
-    $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF,
-    $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF,
-    $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF);
-  UtilityChars: array[0..31] of TBitMask = (
-    $FF, $FF, $FF, $FF, $05, $8C, $00, $FC, $00, $00, $00, $38,
-    $00, $00, $00, $28, $00, $00, $00, $00, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00);
-  ModemChars: array[0..31] of TBitMask = (
-    $FF, $FF, $FF, $FF, $05, $10, $00, $F8, $00, $00, $00, $00,
-    $00, $00, $00, $28, $00, $00, $00, $00, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00);
-  XferFlag8: byte = 0;
-  KeysFlag3: byte = 1;
-  ModeFlag: byte = 0;
-  KeysFlag4: byte = 0;
+  DefBuf25: array[1..67] of byte=(6, 75, 101, 114, 109, 105, 116, 0, 0, 0, 0, 5, 65, 115, 99, 105, 105, 0, 0, 0, 0, 0, 5,
+  66, 80, 108, 117, 115, 0, 0, 0,
+0, 0, 6, 90, 101, 100, 90, 97, 112, 0, 0, 0, 0, 9, 85, 115, 101, 114, 80, 114, 111, 116, 50, 0, 9, 85, 115, 101, 114, 80,
+  114, 111, 116, 51, 0, 0);
+  AbsPBuf: array[1..4] of byte=(48, 49, 50, 51);
+  AbsPBuf2: array[1..44] of byte=(52, 53, 54, 55, 1, 0, 0, 0, 8, 0, 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 16, 0, 0, 0, 128, 0,
+  0, 0, 0, 4, 0, 0, 0, 32, 0, 0, 0, 0, 1,
+0, 0, 0, 8);
+  AbsPBuf3: array[1..2] of byte=(255, 0);
+  ProtBuf3: array[1..32] of byte=(0, 0, 0, 0, 0, 0, 255, 3, 126, 0, 0, 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0);
+  ConfBuf: array[1..32] of byte=(0, 0, 0, 0, 0, 0, 255, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0);
+  ConfBuf2: array[1..32] of byte=(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+  255, 255, 255, 255, 255,
+255, 255, 255, 255, 255, 255, 255, 255, 255, 255);
+  UtilBuf: array[1..32] of byte=(255, 255, 255, 255, 5, 140, 0, 252, 0, 0, 0, 56, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0);
+  ConfBuf3: array[1..32] of byte=(255, 255, 255, 255, 5, 16, 0, 248, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0);
+XferFlag8: byte=0;
+KeysFlag3: byte=1;
+ModeFlag: byte=0;
+KeysFlag4: byte=0;
 HelpArea: TStr79='';
 HelpArea2: TStr20='';
-  DefFlag39: byte = 0;
-  HelpFlag: byte = 0;
-  WindowWork: string[40] = '';
-  HelpPosn: integer = 1;
-  HelpPosn2: integer = 1;
-  WinPFlag: byte = 176;
-  SmarFlag3: byte = 0;
-  SetuFlag: byte = 113;
-  WinPFlag2: byte = 1;
-  WinPFlag3: byte = 1;
-  WinPFlag4: byte = 1;
-  WinPFlag5: byte = 20;
-  KeysFlag5: byte = 1;
-  DialFlag: byte = 1;
-  WinPFlag6: byte = 0;
-  WinPFlag7: byte = 1;
-  DefFlag40: byte = 0;
-  WinPFlag8: byte = 0;
-  PhonFlag3: byte = 0;
-  DefFlag41: byte = 0;
-  WinPFlag9: byte = 1;
-  UserFlag: byte = 0;
-  UserFlag2: byte = 1;
-  ConfFlag2: byte = 1;
-  WinPFlag10: byte = 80;
-  WinPFlag11: byte = 1;
-  WinPFlag12: byte = 0;
-  ConfFlag3: byte = 0;
-  DefFlag42: byte = 0;
-  KeyIFlag: byte = 0;
-  KeyIFlag2: byte = 0;
-  DialFlag2: byte = 0;
-  DefFlag43: byte = 0;
-  StarFlag3: byte = 0;
-  DialFlag3: byte = 0;
-  InfoFlag3: byte = 0;
-  DefFlag44: byte = 0;
-  InfoNum3: word = 0;
-  UserFlag3: byte = 32;
-  UserFlag4: byte = 32;
-  HelpFlag2: byte = 32;
-  HelpFlag3: byte = 32;
-  UIFlag12: byte = 32;
-  UIFlag13: byte = 32;
-  PhonFlag4: byte = 32;
-  PhonFlag5: byte = 32;
-  PhonFlag6: byte = 32;
-  WindFlag: byte = 32;
-  WindFlag2: byte = 32;
-  WindFlag3: byte = 32;
-  WindFlag4: byte = 32;
-  DefFlag45: byte = 0;
-  WindFlag5: byte = 8;
-  WindFlag6: byte = 32;
-  WindFlag7: byte = 32;
-  WindFlag8: byte = 32;
-  WindFlag9: byte = 32;
-  WindFlag10: byte = 32;
-  WindFlag11: byte = 32;
-  WindFlag12: byte = 32;
-  FrameBlanks: char = #32;
-  EmptyFrames: array[0..6] of string[8] = (
-    '        ', '        ', '        ', '        ', '        ',
-    '        ', '        ');
-  Frames437: array[0..7] of string[8] = (
-    '        ', '⁄ø¿Ÿƒ≥√¥', '…ª»ºÕ∫Ãπ', '’∏‘æÕ≥∆µ', '÷∑”Ωƒ∫«∂',
-    '****-|||', 'ƒƒƒƒƒ √¥', 'ÕÕÕÕÕ ∆µ');
-  Frames850: array[0..7] of string[8] = (
-    '        ', '⁄ø¿Ÿƒ≥√¥', '…ª»ºÕ∫Ãπ', '⁄ø¿Ÿƒ≥√¥', '…ª»ºÕ∫Ãπ',
-    '****-|||', 'ƒƒƒƒƒ √¥', 'ÕÕÕÕÕ Ãπ');
-  DialFlag4: byte = 1;
-  DefFlag46: byte = 0;
-  MousBuf: word = 0;
-  DefNum: word = 0;
-  MousFlag: byte = 0;
-  MousFlag2: byte = 0;
-  MousFlag3: byte = 0;
-  SetuFlag2: byte = 1;
-  MouseKeys: byte = 1;
-  MouseKeyWords: byte = 0;
-  MouseScanCodes: array[0..6] of word = ($EF00, $EE00, $ED00, $EC00, $EB00, $EA00, $E900);
-  MouseBitCount: array[0..7] of TSetting = (0, 1, 1, 2, 1, 2, 2, 3);
-  MonthAbbrev: array[0..9] of string[3] = (
-    '   ', 'Jan', 'Feb', 'Mar', 'Apr',
-    'May', 'Jun', 'Jul', 'Aug', 'Sep');
-  OctoberStart: array[1..2] of char = #3'O';
-  MonthNames: array[1..2] of char = 'ct';
-  LastMonths: array[0..1] of string[3] = ('Nov', 'Dec');
-  LongMonths: array[0..10] of string[9] = (
-    'January', 'February', 'March', 'April', 'May',
-    'June', 'July', 'August', 'September', 'October',
-    'November');
-  DecemberName: array[1..10] of char = #8'December'#0;
-  WeekdayNames: array[0..6] of string[9] = (
-    'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday',
-    'Friday', 'Saturday');
-  MenuFlag: byte = 1;
-  MenuFlag2: byte = 0;
-MenuArea: TStr1='-';
-MenuArea2: TStr1=':';
-  StarFlag4: byte = 0;
-  DefFlag47: byte = 0;
-  StrUNum: word = 33797;
+DefFlag38: byte=0;
+HelpFlag: byte=0;
+  DefBuf26: array[1..41] of byte=(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+HelpPosn: integer=1;
+HelpPosn2: integer=1;
+WinPFlag: byte=176;
+WinPFlag2: byte=0;
+HostFlag: byte=113;
+WinPFlag3: byte=1;
+WinPFlag4: byte=1;
+WinPFlag5: byte=1;
+WinPFlag6: byte=20;
+KeysFlag5: byte=1;
+DialFlag: byte=1;
+WinPFlag7: byte=0;
+WinPFlag8: byte=1;
+DefFlag39: byte=0;
+WinPFlag9: byte=0;
+PhonFlag2: byte=0;
+DefFlag40: byte=0;
+WinPFlag10: byte=1;
+UserFlag: byte=0;
+UserFlag2: byte=1;
+ConfFlag2: byte=1;
+WinPFlag11: byte=80;
+WinPFlag12: byte=1;
+WinPFlag13: byte=0;
+ConfFlag3: byte=0;
+DefFlag41: byte=0;
+KeyIFlag: byte=0;
+KeyIFlag2: byte=0;
+DialFlag2: byte=0;
+DefFlag42: byte=0;
+StarFlag3: byte=0;
+DialFlag3: byte=0;
+InfoFlag3: byte=0;
+DefFlag43: byte=0;
+InfoNum3: word=0;
+UserFlag3: byte=32;
+UserFlag4: byte=32;
+HelpFlag2: byte=32;
+HelpFlag3: byte=32;
+UIFlag12: byte=32;
+UIFlag13: byte=32;
+PhonFlag3: byte=32;
+PhonFlag4: byte=32;
+WindFlag: byte=32;
+WindFlag2: byte=32;
+WindFlag3: byte=32;
+WindFlag4: byte=32;
+WindFlag5: byte=32;
+TranFlag: byte=32;
+DialFlag4: byte=32;
+DefFlag44: byte=0;
+WindFlag6: byte=9;
+WindFlag7: byte=32;
+WindFlag8: byte=32;
+WindFlag9: byte=32;
+WindFlag10: byte=32;
+WindFlag11: byte=32;
+FrameBlanks: byte=32;
+WindFlag12: byte=32;
+  WindBuf: array[1..3] of byte=(32, 32, 9);
+HostFlag2: byte=32;
+HostFlag3: byte=32;
+HostFlag4: byte=32;
+  DefBuf27: array[1..3] of char='   ';
+SmarFlag3: byte=32;
+SmarFlag4: byte=32;
+SetuFlag: byte=32;
+DefFlag45: byte=9;
+HostFlag5: byte=32;
+HostFlag6: byte=32;
+  DefBuf28: array[1..2] of char='  ';
+UIFlag14: byte=32;
+  DefBuf29: array[1..54] of char='    '#9'         '#9'         '#9'         '#9'         '#9'         ';
+DialFlag5: byte=1;
+DefFlag46: byte=0;
+  MousBuf: array[1..2] of byte=(0, 0);
+DefNum3: word=0;
+MousFlag: byte=0;
+MousFlag2: byte=0;
+MousFlag3: byte=0;
+SetuFlag2: byte=1;
+KeysFlag6: byte=1;
+  DefBuf30: array[1..15] of byte=(0, 0, 239, 0, 238, 0, 237, 0, 236, 0, 235, 0, 234, 0, 233);
+  MouseBitCount: array[1..8] of byte=(0, 1, 1, 2, 1, 2, 2, 3);
+  MonthAbbrev: array[1..42] of byte=(3, 32, 32, 32, 3, 74, 97, 110, 3, 70, 101, 98, 3, 77, 97, 114, 3, 65, 112, 114, 3,
+  77, 97, 121, 3, 74, 117, 110, 3,
+74, 117, 108, 3, 65, 117, 103, 3, 83, 101, 112, 3, 79);
+  MonthNames: array[1..120] of byte=(99, 116, 3, 78, 111, 118, 3, 68, 101, 99, 7, 74, 97, 110, 117, 97, 114, 121, 0, 0, 8,
+  70, 101, 98, 114, 117, 97,
+114, 121, 0, 5, 77, 97, 114, 99, 104, 0, 0, 0, 0, 5, 65, 112, 114, 105, 108, 0, 0, 0, 0, 3, 77, 97, 121, 0, 0, 0, 0, 0, 0,
+  4, 74, 117, 110, 101, 0, 0, 0, 0, 0,
+4, 74, 117, 108, 121, 0, 0, 0, 0, 0, 6, 65, 117, 103, 117, 115, 116, 0, 0, 0, 9, 83, 101, 112, 116, 101, 109, 98, 101,
+  114, 7, 79, 99, 116, 111, 98, 101,
+114, 0, 0, 8, 78, 111, 118, 101, 109, 98, 101, 114, 0);
+  CallBuf: array[1..10] of byte=(8, 68, 101, 99, 101, 109, 98, 101, 114, 0);
+  WeekdayNames: array[1..70] of byte=(6, 83, 117, 110, 100, 97, 121, 0, 0, 0, 6, 77, 111, 110, 100, 97, 121, 0, 0, 0, 7,
+  84, 117, 101, 115, 100, 97, 121,
+0, 0, 9, 87, 101, 100, 110, 101, 115, 100, 97, 121, 8, 84, 104, 117, 114, 115, 100, 97, 121, 0, 6, 70, 114, 105, 100, 97,
+  121, 0, 0, 0, 8, 83, 97, 116,
+117, 114, 100, 97, 121, 0);
+MenuFlag: byte=1;
+MenuFlag2: byte=0;
+NodeArea: TStr1='-';
+MenuArea: TStr1=':';
+StarFlag4: byte=0;
+DefFlag47: byte=0;
+StrUNum: word=33797;
 UtilArea: TStr5='     ';
-  SetuFlag3: byte = 0;
-  StarFlag5: byte = 0;
-  EngFlag: byte = 0;
-  UtilFlag3: byte = 149;
-  EmsOption: array[1..5] of char='NOEMS';
-  EmsiFlag: byte = 0;
-  StarFlag6: byte = 0;
-  KeysFlag7: byte = 0;
-  StarTotal: longint = 0;
-  StarFlag7: byte = 255;
-  StarFlag8: byte = 255;
-  StarTotal2: longint = -1;
-  HostFlag: byte = 0;
-  PortFlag: byte = 0;
-  PortFlag2: byte = 0;
-  HostFlag2: byte = 0;
-  { PC scan codes for A through Z. }
-  LetterScans: array[0..25] of TSetting = (
-    30, 48, 46, 32, 18, 33, 34, 35, 23, 36, 37, 38,
-    50, 49, 24, 25, 16, 19, 31, 20, 22, 47, 17, 45,
-    21, 44);
-  DeviceNames: array[0..3] of string[13] = ('No device', 'UART/Serial', 'Interrupt 14h', 'Fossil');
-  DigiName: string[9] = 'Digiboard';
-  BaudRates: array[0..15] of longint = (
-    0, 110, 150, 244, 300, 600, 1200, 1800,
-    2000, 2400, 3600, 4800, 7200, 9600, 19200, 38400);
-  ConfTotal: longint = 57600;
-  HighSpeed: longint = 76800;
-  ConfTotal2: longint = 115200;
-  ConnectRates: array[0..6] of longint = (300, 600, 1200, 2400, 4800, 7200, 9600);
-  ConnectRatesEnd: array[0..0] of TSetting = (224);
-  ModemExtRates: array[1..3] of TSetting = (46, 0, 0);
-  FastConnectRates: array[0..10] of longint = (
-    14400, 16800, 19200, 21600, 24000, 28800, 38400, 57600,
-    64000, 76800, 115200);
-  FaxRates: array[0..5] of longint = (128000, 2400, 4800, 7200, 9600, 12000);
-  FaxRatesEnd: word = 14400;
-  FaxRatePad: byte = 0;
-  BusySpinner: array[1..5] of char = #0'|/-\';
-  KeysFlag8: byte = 0;
-  DefFlag48: byte = 0;
-  SessionKeys: array[1..4] of char = 'J'#13#27' ';
-  KeysFlag9: byte = 25;
-  DefFlag49: byte = 32;
-  KeyPalette: byte = 65;
-  PaletteChars: array[1..72] of char =
-    'BCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789' +
-    ' !"#$%&''()*+,-./:;<=>?@[\]_{|}~^'#0#0#0#0;
-  KeySymbols: array[1..81] of char =
-    #0#0'P ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñòôöõúùûü†' +
-    '°¢£§•¶ß®©™´¨≠ÆØ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔÒÚÛÙ' +
-    'ıˆ˜¯˘˙˚¸˝';
-  KeyBorders: array[1..84] of char =
-    '˛ N ∞±≤€‹ﬂ›ﬁ      ≈≥¥√¿Ÿƒ⁄ø¡¬      Œ' +
-    '∫πÃ»ºÕ…ª À      ÿ≥µ∆‘æÕ’∏œ—      ◊∫∂' +
-    '«”Ωƒ÷∑–“ '#0#0#0;
-  EngNum3: word = 119;
-  UartBufferSize: word = 4096;
-  ComFlag: byte = 128;
-  ParityNames: array[0..4] of string[5] = ('None', 'Odd', 'Even', 'Mark', 'Space');
-  DigiFlag: byte = 17;
-  DigiFlag2: byte = 19;
-  UartFlag7: byte = 2;
-  UartDefaults: array[0..9] of TSetting = (0, 8, 1, 119, 0, 0, 8, 30, 8, 0);
-  ApfHeader: array[1..6] of char = 'APF10'#26;
+StarFlag5: byte=0;
+DefFlag48: byte=0;
+StarNum: word=0;
+StarFlag6: byte=0;
+EngFlag: byte=0;
+UtilFlag6: byte=149;
+  DefBuf31: array[1..6] of char=#0'NOEMS';
+EmsiFlag: byte=0;
+StarFlag7: byte=0;
+UtilFlag7: byte=0;
+StarTotal2: longint=0;
+StarFlag8: byte=255;
+StarFlag9: byte=255;
+StarTotal3: longint=-1;
+HostFlag7: byte=0;
+ConfFlag4: byte=0;
+PortFlag: byte=0;
+HostFlag8: byte=0;
+  LetterScans: array[1..26] of byte=(30, 48, 46, 32, 18, 33, 34, 35, 23, 36, 37, 38, 50, 49, 24, 25, 16, 19, 31, 20, 22,
+  47, 17, 45, 21, 44);
+  PortBuf2: array[1..66] of byte=(9, 78, 111, 32, 100, 101, 118, 105, 99, 101, 0, 0, 0, 0, 11, 85, 65, 82, 84, 47, 83,
+  101, 114, 105, 97, 108, 0, 0,
+13, 73, 110, 116, 101, 114, 114, 117, 112, 116, 32, 49, 52, 104, 6, 70, 111, 115, 115, 105, 108, 0, 0, 0, 0, 0, 0, 0, 9,
+  68, 105, 103, 105, 98, 111, 97,
+114, 100);
+  ConfBuf4: array[1..64] of byte=(0, 0, 0, 0, 110, 0, 0, 0, 150, 0, 0, 0, 244, 0, 0, 0, 44, 1, 0, 0, 88, 2, 0, 0, 176, 4,
+  0, 0, 8, 7, 0, 0, 208, 7, 0, 0, 96, 9,
+0, 0, 16, 14, 0, 0, 192, 18, 0, 0, 32, 28, 0, 0, 128, 37, 0, 0, 0, 75, 0, 0, 0, 150, 0, 0);
+ConfTotal: longint=57600;
+  DefBuf32: array[1..4] of byte=(0, 44, 1, 0);
+ConfTotal2: longint=115200;
+  DefBuf33: array[1..33] of byte=(44, 1, 0, 0, 88, 2, 0, 0, 176, 4, 0, 0, 96, 9, 0, 0, 192, 18, 0, 0, 32, 28, 0, 0, 128,
+  37, 0, 0, 224, 46, 0, 0, 64);
+  EngBuf: array[1..47] of byte=(56, 0, 0, 160, 65, 0, 0, 0, 75, 0, 0, 96, 84, 0, 0, 192, 93, 0, 0, 32, 103, 0, 0, 128,
+  112, 0, 0, 0, 150, 0, 0, 0, 225, 0,
+0, 0, 250, 0, 0, 0, 44, 1, 0, 0, 194, 1, 0);
+  FaxSBuf: array[1..27] of byte=(0, 244, 1, 0, 96, 9, 0, 0, 192, 18, 0, 0, 32, 28, 0, 0, 128, 37, 0, 0, 224, 46, 0, 0, 64,
+  56, 0);
+  HostBuf: array[1..5] of byte=(0, 124, 47, 45, 92);
+KeysFlag7: byte=0;
+DefFlag49: byte=0;
+  KeysBuf: array[1..4] of byte=(74, 13, 27, 32);
+KeysFlag8: byte=25;
+DefFlag50: byte=32;
+KeysFlag9: byte=65;
+  DefBuf34: array[1..237] of byte=(66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87,
+  88, 89, 90, 32, 48, 49, 50,
+51, 52, 53, 54, 55, 56, 57, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 64,
+  91, 92, 93, 95, 123, 124, 125, 126,
+94, 0, 0, 0, 0, 0, 0, 80, 32, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145,
+  146, 147, 148, 149, 150, 152,
+153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 224,
+  225, 226, 227, 228, 229,
+230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253,
+  254, 32, 78, 32, 176, 177,
+178, 219, 220, 223, 221, 222, 32, 32, 32, 32, 32, 32, 197, 179, 180, 195, 192, 217, 196, 218, 191, 193, 194, 32, 32, 32,
+  32, 32, 32, 206, 186, 185,
+204, 200, 188, 205, 201, 187, 202, 203, 32, 32, 32, 32, 32, 32, 216, 179, 181, 198, 212, 190, 205, 213, 184, 207, 209, 32,
+  32, 32, 32, 32, 32, 215,
+186, 182, 199, 211, 189, 196, 214, 183, 208, 210, 32, 0, 0, 0);
+EngNum3: word=119;
+  DefBuf35: array[1..2] of byte=(0, 16);
+ComFlag: byte=128;
+  DefBuf36: array[1..30] of byte=(4, 78, 111, 110, 101, 0, 3, 79, 100, 100, 0, 0, 4, 69, 118, 101, 110, 0, 4, 77, 97, 114,
+  107, 0, 5, 83, 112, 97, 99,
+101);
+DigiFlag: byte=17;
+DigiFlag2: byte=19;
+UartFlag7: byte=2;
+  DefBuf37: array[1..16] of byte=(0, 8, 1, 119, 0, 0, 8, 30, 8, 0, 65, 80, 70, 49, 48, 26);
 FaxRArea: TStr3='APF';
-  { CRC-16, polynomial $1021. }
-  Crc16Table: array[0..255] of word = (
-    $0000, $1021, $2042, $3063, $4084, $50A5, $60C6, $70E7,
-    $8108, $9129, $A14A, $B16B, $C18C, $D1AD, $E1CE, $F1EF,
-    $1231, $0210, $3273, $2252, $52B5, $4294, $72F7, $62D6,
-    $9339, $8318, $B37B, $A35A, $D3BD, $C39C, $F3FF, $E3DE,
-    $2462, $3443, $0420, $1401, $64E6, $74C7, $44A4, $5485,
-    $A56A, $B54B, $8528, $9509, $E5EE, $F5CF, $C5AC, $D58D,
-    $3653, $2672, $1611, $0630, $76D7, $66F6, $5695, $46B4,
-    $B75B, $A77A, $9719, $8738, $F7DF, $E7FE, $D79D, $C7BC,
-    $48C4, $58E5, $6886, $78A7, $0840, $1861, $2802, $3823,
-    $C9CC, $D9ED, $E98E, $F9AF, $8948, $9969, $A90A, $B92B,
-    $5AF5, $4AD4, $7AB7, $6A96, $1A71, $0A50, $3A33, $2A12,
-    $DBFD, $CBDC, $FBBF, $EB9E, $9B79, $8B58, $BB3B, $AB1A,
-    $6CA6, $7C87, $4CE4, $5CC5, $2C22, $3C03, $0C60, $1C41,
-    $EDAE, $FD8F, $CDEC, $DDCD, $AD2A, $BD0B, $8D68, $9D49,
-    $7E97, $6EB6, $5ED5, $4EF4, $3E13, $2E32, $1E51, $0E70,
-    $FF9F, $EFBE, $DFDD, $CFFC, $BF1B, $AF3A, $9F59, $8F78,
-    $9188, $81A9, $B1CA, $A1EB, $D10C, $C12D, $F14E, $E16F,
-    $1080, $00A1, $30C2, $20E3, $5004, $4025, $7046, $6067,
-    $83B9, $9398, $A3FB, $B3DA, $C33D, $D31C, $E37F, $F35E,
-    $02B1, $1290, $22F3, $32D2, $4235, $5214, $6277, $7256,
-    $B5EA, $A5CB, $95A8, $8589, $F56E, $E54F, $D52C, $C50D,
-    $34E2, $24C3, $14A0, $0481, $7466, $6447, $5424, $4405,
-    $A7DB, $B7FA, $8799, $97B8, $E75F, $F77E, $C71D, $D73C,
-    $26D3, $36F2, $0691, $16B0, $6657, $7676, $4615, $5634,
-    $D94C, $C96D, $F90E, $E92F, $99C8, $89E9, $B98A, $A9AB,
-    $5844, $4865, $7806, $6827, $18C0, $08E1, $3882, $28A3,
-    $CB7D, $DB5C, $EB3F, $FB1E, $8BF9, $9BD8, $ABBB, $BB9A,
-    $4A75, $5A54, $6A37, $7A16, $0AF1, $1AD0, $2AB3, $3A92,
-    $FD2E, $ED0F, $DD6C, $CD4D, $BDAA, $AD8B, $9DE8, $8DC9,
-    $7C26, $6C07, $5C64, $4C45, $3CA2, $2C83, $1CE0, $0CC1,
-    $EF1F, $FF3E, $CF5D, $DF7C, $AF9B, $BFBA, $8FD9, $9FF8,
-    $6E17, $7E36, $4E55, $5E74, $2E93, $3EB2, $0ED1, $1EF0);
-  { CRC-32, least significant bit first. }
-  Crc32Table: array[0..255] of longint = (
-    $00000000, $77073096, $EE0E612C, $990951BA, $076DC419, $706AF48F,
-    $E963A535, $9E6495A3, $0EDB8832, $79DCB8A4, $E0D5E91E, $97D2D988,
-    $09B64C2B, $7EB17CBD, $E7B82D07, $90BF1D91, $1DB71064, $6AB020F2,
-    $F3B97148, $84BE41DE, $1ADAD47D, $6DDDE4EB, $F4D4B551, $83D385C7,
-    $136C9856, $646BA8C0, $FD62F97A, $8A65C9EC, $14015C4F, $63066CD9,
-    $FA0F3D63, $8D080DF5, $3B6E20C8, $4C69105E, $D56041E4, $A2677172,
-    $3C03E4D1, $4B04D447, $D20D85FD, $A50AB56B, $35B5A8FA, $42B2986C,
-    $DBBBC9D6, $ACBCF940, $32D86CE3, $45DF5C75, $DCD60DCF, $ABD13D59,
-    $26D930AC, $51DE003A, $C8D75180, $BFD06116, $21B4F4B5, $56B3C423,
-    $CFBA9599, $B8BDA50F, $2802B89E, $5F058808, $C60CD9B2, $B10BE924,
-    $2F6F7C87, $58684C11, $C1611DAB, $B6662D3D, $76DC4190, $01DB7106,
-    $98D220BC, $EFD5102A, $71B18589, $06B6B51F, $9FBFE4A5, $E8B8D433,
-    $7807C9A2, $0F00F934, $9609A88E, $E10E9818, $7F6A0DBB, $086D3D2D,
-    $91646C97, $E6635C01, $6B6B51F4, $1C6C6162, $856530D8, $F262004E,
-    $6C0695ED, $1B01A57B, $8208F4C1, $F50FC457, $65B0D9C6, $12B7E950,
-    $8BBEB8EA, $FCB9887C, $62DD1DDF, $15DA2D49, $8CD37CF3, $FBD44C65,
-    $4DB26158, $3AB551CE, $A3BC0074, $D4BB30E2, $4ADFA541, $3DD895D7,
-    $A4D1C46D, $D3D6F4FB, $4369E96A, $346ED9FC, $AD678846, $DA60B8D0,
-    $44042D73, $33031DE5, $AA0A4C5F, $DD0D7CC9, $5005713C, $270241AA,
-    $BE0B1010, $C90C2086, $5768B525, $206F85B3, $B966D409, $CE61E49F,
-    $5EDEF90E, $29D9C998, $B0D09822, $C7D7A8B4, $59B33D17, $2EB40D81,
-    $B7BD5C3B, $C0BA6CAD, $EDB88320, $9ABFB3B6, $03B6E20C, $74B1D29A,
-    $EAD54739, $9DD277AF, $04DB2615, $73DC1683, $E3630B12, $94643B84,
-    $0D6D6A3E, $7A6A5AA8, $E40ECF0B, $9309FF9D, $0A00AE27, $7D079EB1,
-    $F00F9344, $8708A3D2, $1E01F268, $6906C2FE, $F762575D, $806567CB,
-    $196C3671, $6E6B06E7, $FED41B76, $89D32BE0, $10DA7A5A, $67DD4ACC,
-    $F9B9DF6F, $8EBEEFF9, $17B7BE43, $60B08ED5, $D6D6A3E8, $A1D1937E,
-    $38D8C2C4, $4FDFF252, $D1BB67F1, $A6BC5767, $3FB506DD, $48B2364B,
-    $D80D2BDA, $AF0A1B4C, $36034AF6, $41047A60, $DF60EFC3, $A867DF55,
-    $316E8EEF, $4669BE79, $CB61B38C, $BC66831A, $256FD2A0, $5268E236,
-    $CC0C7795, $BB0B4703, $220216B9, $5505262F, $C5BA3BBE, $B2BD0B28,
-    $2BB45A92, $5CB36A04, $C2D7FFA7, $B5D0CF31, $2CD99E8B, $5BDEAE1D,
-    $9B64C2B0, $EC63F226, $756AA39C, $026D930A, $9C0906A9, $EB0E363F,
-    $72076785, $05005713, $95BF4A82, $E2B87A14, $7BB12BAE, $0CB61B38,
-    $92D28E9B, $E5D5BE0D, $7CDCEFB7, $0BDBDF21, $86D3D2D4, $F1D4E242,
-    $68DDB3F8, $1FDA836E, $81BE16CD, $F6B9265B, $6FB077E1, $18B74777,
-    $88085AE6, $FF0F6A70, $66063BCA, $11010B5C, $8F659EFF, $F862AE69,
-    $616BFFD3, $166CCF45, $A00AE278, $D70DD2EE, $4E048354, $3903B3C2,
-    $A7672661, $D06016F7, $4969474D, $3E6E77DB, $AED16A4A, $D9D65ADC,
-    $40DF0B66, $37D83BF0, $A9BCAE53, $DEBB9EC5, $47B2CF7F, $30B5FFE9,
-    $BDBDF21C, $CABAC28A, $53B39330, $24B4A3A6, $BAD03605, $CDD70693,
-    $54DE5729, $23D967BF, $B3667A2E, $C4614AB8, $5D681B02, $2A6F2B94,
-    $B40BBE37, $C30C8EA1, $5A05DF1B, $2D02EF8D);
-
-  DatePosn: integer = 1900;
-  { DOS case conversion for characters 128 through 165. }
-  DosUpper: array[1..38] of char = 'ÄöEAéAèÄEEEIIIéèêííOôOUUYôöõúùûüAIOU••';
-  DosLower: array[1..38] of char = 'áÅÇÉÑÖÜáàâäãåçÑÜÇëëìîïñóòîÅõúùûü†°¢£§§';
-
-  CaseFlags: array[0..31] of TBitMask = (
-    $01, $00, $00, $00, $00, $00, $00, $04, $00, $00, $00, $10,
-    $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00,
-    $00, $00, $00, $00, $00, $00, $00, $00);
-  StarFlag9: byte = 0;
-  DefFlag51: byte = 0;
-  DefFlag52: byte = 0;
-  DefFlag53: byte = 1;
-  OpCrFlag: byte = 1;
-  DefFlag54: byte = 0;
-  DefFlag55: byte = 255;
-  SetuFlag4: byte = 0;
-  DefFlag56: byte = 32;
-  OpCrFlag2: byte = 39;
-  DefFlag57: byte = 0;
-  VideNum: word = 47104;
-  VideNum2: word = 45056;
-  TimeNum: word = 64;
-  OpCrNum: word = 61440;
-  DefFlag58: byte = 0;
+  Crc16Table: array[1..512] of byte=(0, 0, 33, 16, 66, 32, 99, 48, 132, 64, 165, 80, 198, 96, 231, 112, 8, 129, 41, 145,
+  74, 161, 107, 177, 140, 193,
+173, 209, 206, 225, 239, 241, 49, 18, 16, 2, 115, 50, 82, 34, 181, 82, 148, 66, 247, 114, 214, 98, 57, 147, 24, 131, 123,
+  179, 90, 163, 189, 211, 156,
+195, 255, 243, 222, 227, 98, 36, 67, 52, 32, 4, 1, 20, 230, 100, 199, 116, 164, 68, 133, 84, 106, 165, 75, 181, 40, 133,
+  9, 149, 238, 229, 207, 245,
+172, 197, 141, 213, 83, 54, 114, 38, 17, 22, 48, 6, 215, 118, 246, 102, 149, 86, 180, 70, 91, 183, 122, 167, 25, 151, 56,
+  135, 223, 247, 254, 231,
+157, 215, 188, 199, 196, 72, 229, 88, 134, 104, 167, 120, 64, 8, 97, 24, 2, 40, 35, 56, 204, 201, 237, 217, 142, 233, 175,
+  249, 72, 137, 105, 153, 10,
+169, 43, 185, 245, 90, 212, 74, 183, 122, 150, 106, 113, 26, 80, 10, 51, 58, 18, 42, 253, 219, 220, 203, 191, 251, 158,
+  235, 121, 155, 88, 139, 59,
+187, 26, 171, 166, 108, 135, 124, 228, 76, 197, 92, 34, 44, 3, 60, 96, 12, 65, 28, 174, 237, 143, 253, 236, 205, 205, 221,
+  42, 173, 11, 189, 104, 141,
+73, 157, 151, 126, 182, 110, 213, 94, 244, 78, 19, 62, 50, 46, 81, 30, 112, 14, 159, 255, 190, 239, 221, 223, 252, 207,
+  27, 191, 58, 175, 89, 159,
+120, 143, 136, 145, 169, 129, 202, 177, 235, 161, 12, 209, 45, 193, 78, 241, 111, 225, 128, 16, 161, 0, 194, 48, 227, 32,
+  4, 80, 37, 64, 70, 112, 103,
+96, 185, 131, 152, 147, 251, 163, 218, 179, 61, 195, 28, 211, 127, 227, 94, 243, 177, 2, 144, 18, 243, 34, 210, 50, 53,
+  66, 20, 82, 119, 98, 86, 114,
+234, 181, 203, 165, 168, 149, 137, 133, 110, 245, 79, 229, 44, 213, 13, 197, 226, 52, 195, 36, 160, 20, 129, 4, 102, 116,
+  71, 100, 36, 84, 5, 68, 219,
+167, 250, 183, 153, 135, 184, 151, 95, 231, 126, 247, 29, 199, 60, 215, 211, 38, 242, 54, 145, 6, 176, 22, 87, 102, 118,
+  118, 21, 70, 52, 86, 76, 217,
+109, 201, 14, 249, 47, 233, 200, 153, 233, 137, 138, 185, 171, 169, 68, 88, 101, 72, 6, 120, 39, 104, 192, 24, 225, 8,
+  130, 56, 163, 40, 125, 203, 92,
+219, 63, 235, 30, 251, 249, 139, 216, 155, 187, 171, 154, 187, 117, 74, 84, 90, 55, 106, 22, 122, 241, 10, 208, 26, 179,
+  42, 146, 58, 46, 253, 15,
+237, 108, 221, 77, 205, 170, 189, 139, 173, 232, 157, 201, 141, 38, 124, 7, 108, 100, 92, 69, 76, 162, 60, 131, 44, 224,
+  28, 193, 12, 31, 239, 62,
+255, 93, 207, 124, 223, 155, 175, 186, 191, 217, 143, 248, 159, 23, 110, 54, 126, 85, 78, 116, 94, 147, 46, 178, 62, 209,
+  14, 240, 30);
+Crc32Table: byte=0;
+  DefBuf38: array[1..1023] of byte=(0, 0, 0, 150, 48, 7, 119, 44, 97, 14, 238, 186, 81, 9, 153, 25, 196, 109, 7, 143, 244,
+  106, 112, 53, 165, 99,
+233, 163, 149, 100, 158, 50, 136, 219, 14, 164, 184, 220, 121, 30, 233, 213, 224, 136, 217, 210, 151, 43, 76, 182, 9, 189,
+  124, 177, 126, 7, 45, 184,
+231, 145, 29, 191, 144, 100, 16, 183, 29, 242, 32, 176, 106, 72, 113, 185, 243, 222, 65, 190, 132, 125, 212, 218, 26, 235,
+  228, 221, 109, 81, 181,
+212, 244, 199, 133, 211, 131, 86, 152, 108, 19, 192, 168, 107, 100, 122, 249, 98, 253, 236, 201, 101, 138, 79, 92, 1, 20,
+  217, 108, 6, 99, 99, 61, 15,
+250, 245, 13, 8, 141, 200, 32, 110, 59, 94, 16, 105, 76, 228, 65, 96, 213, 114, 113, 103, 162, 209, 228, 3, 60, 71, 212,
+  4, 75, 253, 133, 13, 210, 107,
+181, 10, 165, 250, 168, 181, 53, 108, 152, 178, 66, 214, 201, 187, 219, 64, 249, 188, 172, 227, 108, 216, 50, 117, 92,
+  223, 69, 207, 13, 214, 220,
+89, 61, 209, 171, 172, 48, 217, 38, 58, 0, 222, 81, 128, 81, 215, 200, 22, 97, 208, 191, 181, 244, 180, 33, 35, 196, 179,
+  86, 153, 149, 186, 207, 15,
+165, 189, 184, 158, 184, 2, 40, 8, 136, 5, 95, 178, 217, 12, 198, 36, 233, 11, 177, 135, 124, 111, 47, 17, 76, 104, 88,
+  171, 29, 97, 193, 61, 45, 102,
+182, 144, 65, 220, 118, 6, 113, 219, 1, 188, 32, 210, 152, 42, 16, 213, 239, 137, 133, 177, 113, 31, 181, 182, 6, 165,
+  228, 191, 159, 51, 212, 184,
+232, 162, 201, 7, 120, 52, 249, 0, 15, 142, 168, 9, 150, 24, 152, 14, 225, 187, 13, 106, 127, 45, 61, 109, 8, 151, 108,
+  100, 145, 1, 92, 99, 230, 244,
+81, 107, 107, 98, 97, 108, 28, 216, 48, 101, 133, 78, 0, 98, 242, 237, 149, 6, 108, 123, 165, 1, 27, 193, 244, 8, 130, 87,
+  196, 15, 245, 198, 217, 176,
+101, 80, 233, 183, 18, 234, 184, 190, 139, 124, 136, 185, 252, 223, 29, 221, 98, 73, 45, 218, 21, 243, 124, 211, 140, 101,
+  76, 212, 251, 88, 97, 178,
+77, 206, 81, 181, 58, 116, 0, 188, 163, 226, 48, 187, 212, 65, 165, 223, 74, 215, 149, 216, 61, 109, 196, 209, 164, 251,
+  244, 214, 211, 106, 233,
+105, 67, 252, 217, 110, 52, 70, 136, 103, 173, 208, 184, 96, 218, 115, 45, 4, 68, 229, 29, 3, 51, 95, 76, 10, 170, 201,
+  124, 13, 221, 60, 113, 5, 80,
+170, 65, 2, 39, 16, 16, 11, 190, 134, 32, 12, 201, 37, 181, 104, 87, 179, 133, 111, 32, 9, 212, 102, 185, 159, 228, 97,
+  206, 14, 249, 222, 94, 152,
+201, 217, 41, 34, 152, 208, 176, 180, 168, 215, 199, 23, 61, 179, 89, 129, 13, 180, 46, 59, 92, 189, 183, 173, 108, 186,
+  192, 32, 131, 184, 237, 182,
+179, 191, 154, 12, 226, 182, 3, 154, 210, 177, 116, 57, 71, 213, 234, 175, 119, 210, 157, 21, 38, 219, 4, 131, 22, 220,
+  115, 18, 11, 99, 227, 132, 59,
+100, 148, 62, 106, 109, 13, 168, 90, 106, 122, 11, 207, 14, 228, 157, 255, 9, 147, 39, 174, 0, 10, 177, 158, 7, 125, 68,
+  147, 15, 240, 210, 163, 8,
+135, 104, 242, 1, 30, 254, 194, 6, 105, 93, 87, 98, 247, 203, 103, 101, 128, 113, 54, 108, 25, 231, 6, 107, 110, 118, 27,
+  212, 254, 224, 43, 211, 137,
+90, 122, 218, 16, 204, 74, 221, 103, 111, 223, 185, 249, 249, 239, 190, 142, 67, 190, 183, 23, 213, 142, 176, 96, 232,
+  163, 214, 214, 126, 147, 209,
+161, 196, 194, 216, 56, 82, 242, 223, 79, 241, 103, 187, 209, 103, 87, 188, 166, 221, 6, 181, 63, 75, 54, 178, 72, 218,
+  43, 13, 216, 76, 27, 10, 175,
+246, 74, 3, 54, 96, 122, 4, 65, 195, 239, 96, 223, 85, 223, 103, 168, 239, 142, 110, 49, 121, 190, 105, 70, 140, 179, 97,
+  203, 26, 131, 102, 188, 160,
+210, 111, 37, 54, 226, 104, 82, 149, 119, 12, 204, 3, 71, 11, 187, 185, 22, 2, 34, 47, 38, 5, 85, 190, 59, 186, 197, 40,
+  11, 189, 178, 146, 90, 180, 43,
+4, 106, 179, 92, 167, 255, 215, 194, 49, 207, 208, 181, 139, 158, 217, 44, 29, 174, 222, 91, 176, 194, 100, 155, 38, 242,
+  99, 236, 156, 163, 106,
+117, 10, 147, 109, 2, 169, 6, 9, 156, 63, 54, 14, 235, 133, 103, 7, 114, 19, 87, 0, 5, 130, 74, 191, 149, 20, 122, 184,
+  226, 174, 43, 177, 123, 56, 27,
+182, 12, 155, 142, 210, 146, 13, 190, 213, 229, 183, 239, 220, 124, 33, 223, 219, 11, 212, 210, 211, 134, 66, 226, 212,
+  241, 248, 179, 221, 104,
+110, 131, 218, 31, 205, 22, 190, 129, 91, 38, 185, 246, 225, 119, 176, 111, 119, 71, 183, 24, 230, 90, 8, 136, 112, 106,
+  15, 255, 202, 59, 6, 102, 92,
+11, 1, 17, 255, 158, 101, 143, 105, 174, 98, 248, 211, 255, 107, 97, 69, 207, 108, 22, 120, 226, 10, 160, 238, 210, 13,
+  215, 84, 131, 4, 78, 194, 179,
+3, 57, 97, 38, 103, 167, 247, 22, 96, 208, 77, 71, 105, 73, 219, 119, 110, 62, 74, 106, 209, 174, 220, 90, 214, 217, 102,
+  11, 223, 64, 240, 59, 216,
+55, 83, 174, 188, 169, 197, 158, 187, 222, 127, 207, 178, 71, 233, 255, 181, 48, 28, 242, 189, 189, 138, 194, 186, 202,
+  48, 147, 179, 83, 166, 163,
+180, 36, 5, 54, 208, 186, 147, 6, 215, 205, 41, 87, 222, 84, 191, 103, 217, 35, 46, 122, 102, 179, 184, 74, 97, 196, 2,
+  27, 104, 93, 148, 43, 111, 42,
+55, 190, 11, 180, 161, 142, 12, 195, 27, 223, 5, 90, 141, 239, 2, 45);
+DatePosn: integer=1900;
+  DosUpper: array[1..38] of byte=(128, 154, 69, 65, 142, 65, 143, 128, 69, 69, 69, 73, 73, 73, 142, 143, 144, 146, 146,
+  79, 153, 79, 85, 85, 89,
+153, 154, 155, 156, 157, 158, 159, 65, 73, 79, 85, 165, 165);
+DosLower: byte=135;
+  DefBuf39: array[1..37] of byte=(129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 132, 134, 130, 145,
+  145, 147, 148, 149, 150,
+151, 152, 148, 129, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 164);
+  StrCBuf: array[1..32] of byte=(1, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0);
+StarFlag10: byte=0;
+DefFlag51: byte=0;
+DefFlag52: byte=0;
+DefFlag53: byte=1;
+OpCrFlag: byte=1;
+DefFlag54: byte=0;
+DefFlag55: byte=255;
+SetuFlag3: byte=0;
+DefFlag56: byte=32;
+OpCrFlag2: byte=39;
+DefFlag57: byte=0;
+VideNum: word=47104;
+VideNum2: word=45056;
+TimeNum: word=64;
+OpCrNum: word=61440;
+DefFlag58: byte=0;
 implementation
 end.

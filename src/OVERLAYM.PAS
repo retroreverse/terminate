@@ -15,42 +15,42 @@ type
   TDataFields2=record case byte of 0: (p: array[0..13] of byte; v: word) end; PField3=^TDataFields2;
   THandler=function(Arg2: word): word;
 var
-  Slot171: integer absolute OvrResult;
-  Slot172: byte absolute OvrFileMode;
-  Slot173: word absolute OvrCodeList;
+  Slot170: integer absolute OvrResult;
+  Slot171: byte absolute OvrFileMode;
+  Slot172: word absolute OvrCodeList;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
   Slot5: pointer absolute ExitProc;
   Slot6: word absolute PrefixSeg;
   BiosSeg: word absolute Seg0040;                                 { BIOS data area }
-  Slot27: byte absolute FileMode;
-  StarArea3Buffer: array[0..1] of byte absolute StarArea3;
-  StarArea3Value: byte absolute StarArea3;
+  Slot28: byte absolute FileMode;
+  StarArea2Buffer: array[0..1] of byte absolute StarArea2;
+  StarArea2Value: byte absolute StarArea2;
   OverNumValue: byte absolute OverNum;
   OverTotal2View: THandler absolute OverTotal2;
   OverPosnWord: word absolute OverPosn;
-  Slot174: longint absolute OvrReadBuf;
-  Slot175: pointer absolute OvrReadBuf;
+  Slot173: longint absolute OvrReadBuf;
+  Slot174: pointer absolute OvrReadBuf;
 { Set overlay m. }
 procedure SetOverlayM;
 begin
   ExitAddress := OverTotal3;
-  Slot174 := OverTotal2;
+  Slot173 := OverTotal2;
   if (OverNum<>0) and (GetXmsDrv4(OverNum)=0) then begin
   end;
 end;
 { Get overlay m. }
 function GetOverlayM: longint;
 var
-  Buf190: array[1..2] of byte;
-  Num6: word absolute Buf190;
-  Buf191: array[1..4] of byte;
-  Total8: longint absolute Buf191;
-  Buf192: array[1..4] of byte;
-  Total9: longint absolute Buf192;
-  Addr: pointer absolute Buf192;
+  Buf194: array[1..2] of byte;
+  Num6: word absolute Buf194;
+  Buf195: array[1..4] of byte;
+  Total8: longint absolute Buf195;
+  Buf196: array[1..4] of byte;
+  Total9: longint absolute Buf196;
+  Addr: pointer absolute Buf196;
 begin
   Total8 := 0;
-  Num6 := Slot173;
+  Num6 := Slot172;
   while Num6<>0 do begin
     Addr := ptr((Num6 + Slot6) + 16, 0);
     inc(Total8, (PWordAt8(Total9)^.v) + 1);
@@ -61,17 +61,17 @@ end;
 { Get overlay m. }
 function GetOverlayM2(Arg: word): word;
 var
-  Buf190: array[1..4] of byte;
-  Total10: longint absolute Buf190;
-  Addr2: pointer absolute Buf190;
-  Buf191: array[1..4] of byte;
-  Total8: longint absolute Buf191;
-  Addr3: pointer absolute Buf191;
-  Buf193: array[1..2] of byte;
-  Num7: word absolute Buf193;
   Buf194: array[1..4] of byte;
-  Total11: longint absolute Buf194;
-  Addr4: pointer absolute Buf194;
+  Total10: longint absolute Buf194;
+  Addr2: pointer absolute Buf194;
+  Buf195: array[1..4] of byte;
+  Total8: longint absolute Buf195;
+  Addr3: pointer absolute Buf195;
+  Buf197: array[1..2] of byte;
+  Num7: word absolute Buf197;
+  Buf198: array[1..4] of byte;
+  Total11: longint absolute Buf198;
+  Addr4: pointer absolute Buf198;
 begin
   Addr4 := ptr(Arg, 0);
   if (PField(Total11)^.v)=0 then begin
@@ -100,30 +100,30 @@ end;
 { Install the service routine. }
 procedure OverlayMCopyTextError;
 var
-  Buf195: array[1..4] of byte;
-  Total12: longint absolute Buf195;
-  Num8: word absolute Buf195;
-  Buf190: array[1..2] of byte;
-  Val2: byte absolute Buf190;
-  Buf196: array[1..2] of byte;
-  Val3: byte absolute Buf196;
-  Num9: word absolute Buf196;
+  Buf199: array[1..4] of byte;
+  Total12: longint absolute Buf199;
+  Num8: word absolute Buf199;
+  Buf194: array[1..2] of byte;
+  Val2: byte absolute Buf194;
+  Buf200: array[1..2] of byte;
+  Val3: byte absolute Buf200;
+  Num9: word absolute Buf200;
 begin
-  Slot171 := 0;
+  Slot170 := 0;
   Total12 := (GetOverlayM + 1023) shr 10;
   if (GetXmsDrv=0) or (GetXmsDrv2(Val2, Val3)<>0) or (not (Num9>=Total12)) or (GetXmsDrv3(Num8, OverNumValue)<>0)
 then begin
-    Slot171 := -6;
+    Slot170 := -6;
   end else begin
     OverTotal4 := 0;
-    OverTotal2 := Slot174;
+    OverTotal2 := Slot173;
     OverTotal3 := ExitAddress;
     Slot5 := @SetOverlayM;
-    Slot175 := @GetOverlayM2;
+    Slot174 := @GetOverlayM2;
   end;
 end;
 begin
-  if (pos('/SKIP ', StarArea3)=0) and ((meml[BiosSeg: 240])=(-1413825858)) then begin
+  if (pos('/SKIP ', StarArea2)=0) and ((meml[BiosSeg: 240])=(-1413825858)) then begin
     write(output, 'Terminate might already be loaded, load again (y/N) ');
     OverFlag4 := ReadKeyChar;
     writeln(output);
@@ -131,41 +131,41 @@ begin
       halt;
     end;
   end;
-  StarArea3Value := 0;
+  StarArea2Value := 0;
   OverFlag2 := 1;
   OverFlag := 1;
   if paramcount<>0 then begin
     for OverPosnWord := 1 to paramcount do begin
-      StarArea3 := StarArea3+paramstr(OverPosnWord)+' ';
+      StarArea2 := StarArea2+paramstr(OverPosnWord)+' ';
     end;
-    for OverPosnWord := 1 to StarArea3Value do begin
-      StarArea3Buffer[OverPosnWord] := byte(upcase(chr(StarArea3Buffer[OverPosnWord])));
+    for OverPosnWord := 1 to StarArea2Value do begin
+      StarArea2Buffer[OverPosnWord] := byte(upcase(chr(StarArea2Buffer[OverPosnWord])));
     end;
-    if pos('?', StarArea3)<>0 then begin
-      StarFlag9 := 1;
+    if pos('?', StarArea2)<>0 then begin
+      StarFlag10 := 1;
     end;
-    if pos('/F ', StarArea3)<>0 then begin
+    if pos('/F ', StarArea2)<>0 then begin
       OverFlag3 := 1;
     end else begin
       OverFlag3 := 0;
     end;
-    if (OverFlag3<>0) or (pos('/DISK ', StarArea3)<>0) or (pos('/CONVERT ', StarArea3)<>0) or (pos('/PRINT ',
-StarArea3)<>0) then begin
+    if (OverFlag3<>0) or (pos('/DISK ', StarArea2)<>0) or (pos('/CONVERT ', StarArea2)<>0) or (pos('/PRINT ',
+StarArea2)<>0) then begin
       OverFlag2 := 0;
       OverFlag := 0;
     end;
-    if pos('/NOXMS ', StarArea3)<>0 then begin
+    if pos('/NOXMS ', StarArea2)<>0 then begin
       OverFlag := 0;
     end;
   end;
   if OverFlag3=0 then begin
     write(output, #13#10'Loading Terminate -=> ');
   end;
-  Slot27 := 194;
-  Slot172 := 194;
+  Slot28 := 194;
+  Slot171 := 194;
   ovrinit(paramstr(0));
-  if Slot171<>0 then begin
-    case Slot171 of
+  if Slot170<>0 then begin
+    case Slot170 of
       -3: begin
         writeln(output, 'Not enough memory for overlayfile');
         halt(254);
@@ -176,8 +176,8 @@ StarArea3)<>0) then begin
       end;
       -1: begin
         ovrinit(copy(paramstr(0), 1, (length(paramstr(0))) - 3)+'oVr');
-        if Slot171<>0 then begin
-          writeln(output, 'Overlay error: ', Slot171);
+        if Slot170<>0 then begin
+          writeln(output, 'Overlay error: ', Slot170);
           halt(254);
         end;
       end;
@@ -187,7 +187,7 @@ StarArea3)<>0) then begin
     if OverFlag<>0 then begin
       OverFlag := 0;
       OverlayMCopyTextError;
-      if Slot171=0 then begin
+      if Slot170=0 then begin
         writeln(output, 'XMS');
         OverFlag := 1;
         OverFlag2 := 0;
@@ -196,7 +196,7 @@ StarArea3)<>0) then begin
     if OverFlag=0 then begin
       OverFlag2 := 0;
       ovrinitems;
-      case Slot171 of
+      case Slot170 of
         -4: begin
           writeln(output, 'Overlay-fil I/O error');
           halt(254);
@@ -212,21 +212,21 @@ StarArea3)<>0) then begin
           OverFlag2 := 1;
         end;
         else begin
-          writeln(output, 'Overlay error : ', Slot171);
+          writeln(output, 'Overlay error : ', Slot170);
           halt(254);
         end;
       end;
     end;
   end else begin
-    if pos('/F ', StarArea3)=0 then begin
+    if pos('/F ', StarArea2)=0 then begin
       writeln(output, 'Disk, Forced');
     end;
   end;
   OverTotal := ovrgetbuf;
-  if pos('/BUF:', StarArea3)<>0 then begin
-    val(copy(StarArea3, pos('/BUF:', StarArea3) + 5, 3), OverTotal5, OverPosn);
+  if pos('/BUF:', StarArea2)<>0 then begin
+    val(copy(StarArea2, pos('/BUF:', StarArea2) + 5, 3), OverTotal5, OverPosn);
     if OverPosnWord<>0 then begin
-      val(copy(StarArea3, pos('/BUF:', StarArea3) + 5, 2), OverTotal5, OverPosn);
+      val(copy(StarArea2, pos('/BUF:', StarArea2) + 5, 2), OverTotal5, OverPosn);
     end;
     if OverTotal5<16 then begin
       OverTotal5 := 16;
@@ -242,10 +242,10 @@ StarArea3)<>0) then begin
     end;
   end else begin
     if memavail>200000 then begin
-      ovrsetbuf(OverTotal + 50000);
+      ovrsetbuf(OverTotal + 65356);
     end else begin
       if memavail>100000 then begin
-        ovrsetbuf(OverTotal + 30000);
+        ovrsetbuf(OverTotal + 40000);
       end else begin
         if memavail>50000 then begin
           ovrsetbuf(OverTotal + 20000);

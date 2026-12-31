@@ -10,10 +10,10 @@ uses Dos, Overlay, TermCnst, TermVars, TermHelp, TermUI, PhoneIO, PhoneImp, Term
 type
 TBlock0=TStr24; PField=^TBlock0;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   PhonPosnValue: byte absolute PhonPosn;
   PhonPosn2Value: byte absolute PhonPosn2;
-  PhonFlag20View: shortint absolute PhonFlag20;
+  PhonFlag14View: shortint absolute PhonFlag14;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
   DialTotalBuffer2: array[0..1] of pointer absolute DialTotal;
   PhonArea4Value: byte absolute PhonArea4;
@@ -32,30 +32,31 @@ var
 ' '+PadRight(PText255At33(DialTotalBuffer[Num7])^.v, 25));
     end;
   end;
-  { Paint pick call. }
+  { Position the cursor in the window. }
   procedure PaintPickCall;
   begin
-    ColourRect(1, PhonFlag20View + 4, 61, PhonFlag20View + 4, InfoFlag21);
+    ColourRect(1, PhonFlag14View + 4, 61, PhonFlag14View + 4, TranFlag11);
+    MoveCursor(1, PhonFlag14View + 4);
   end;
   { Run pick call. }
   procedure RunPickCall;
   begin
-    DrawPickCall(PhonFlag20View, PhonPosn2);
+    DrawPickCall(PhonFlag14View, PhonPosn2);
   end;
   { Allow for the current screen height. }
   procedure RunPickCall2;
   begin
-    if PhonFlag20View>1 then begin
+    if PhonFlag14View>1 then begin
       RunPickCall;
-      dec(PhonFlag20);
+      dec(PhonFlag14);
       dec(PhonPosn2);
       PaintPickCall;
     end else begin
       if PhonPosn2>1 then begin
         RunPickCall;
-        DispatchWindows(2, 1, 5, 61, ScreenRows - 3, 1, InfoFlag20);
+        DispatchWindows(2, 1, 5, 61, ScreenRows - 3, 1, TranFlag10);
         dec(PhonPosn2);
-        DrawPickCall(PhonFlag20View, PhonPosn2);
+        DrawPickCall(PhonFlag14View, PhonPosn2);
         PaintPickCall;
       end;
     end;
@@ -64,16 +65,16 @@ var
   procedure RunPickCall3;
   begin
     if PhonPosn2<PhonPosn then begin
-      if PhonFlag20View<Temp then begin
+      if PhonFlag14View<Temp then begin
         RunPickCall;
-        inc(PhonFlag20);
+        inc(PhonFlag14);
         inc(PhonPosn2);
         PaintPickCall;
       end else begin
         RunPickCall;
-        DispatchWindows(1, 1, 5, 61, ScreenRows - 3, 1, InfoFlag20);
+        DispatchWindows(1, 1, 5, 61, ScreenRows - 3, 1, TranFlag10);
         inc(PhonPosn2);
-        DrawPickCall(PhonFlag20View, PhonPosn2);
+        DrawPickCall(PhonFlag14View, PhonPosn2);
         PaintPickCall;
       end;
     end;
@@ -81,8 +82,8 @@ var
   { Process pick call. }
   procedure ProcessPickCall;
   var
-    Buf190: array[1..2] of byte;
-    Idx: integer absolute Buf190;
+    Buf194: array[1..2] of byte;
+    Idx: integer absolute Buf194;
   begin
     if PhonPosn2>PhonPosn then begin
       PhonPosn2 := PhonPosn;
@@ -90,24 +91,24 @@ var
     if PhonPosn2<1 then begin
       PhonPosn2 := 1;
     end;
-    if PhonFlag20View>PhonPosn2 then begin
-      PhonFlag20 := PhonPosn2Value;
+    if PhonFlag14View>PhonPosn2 then begin
+      PhonFlag14 := PhonPosn2Value;
     end else begin
-      if PhonFlag20View>Temp then begin
-        PhonFlag20 := Val2;
+      if PhonFlag14View>Temp then begin
+        PhonFlag14 := Val2;
       end;
     end;
-    if PhonFlag20View<1 then begin
-      PhonFlag20 := 1;
+    if PhonFlag14View<1 then begin
+      PhonFlag14 := 1;
     end;
     if PhonPosn=0 then begin
-      ProcessWindows2(1, 4, 61, Temp + 4, InfoFlag20, 32);
+      ProcessWindows2(1, 4, 61, Temp + 4, TranFlag10, 32);
     end else begin
       for Idx := 1 to Temp do begin
-        if ((PhonPosn2 - PhonFlag20View) + Idx)<=PhonPosn then begin
-          DrawPickCall(Idx, (PhonPosn2 - PhonFlag20View) + Idx);
+        if ((PhonPosn2 - PhonFlag14View) + Idx)<=PhonPosn then begin
+          DrawPickCall(Idx, (PhonPosn2 - PhonFlag14View) + Idx);
         end else begin
-          ProcessWindows2(1, Idx + 4, 61, Idx + 4, InfoFlag20, 32);
+          ProcessWindows2(1, Idx + 4, 61, Idx + 4, TranFlag10, 32);
         end;
       end;
     end;
@@ -118,9 +119,9 @@ var
   begin
     if PhonPosn2<PhonPosn then begin
       if Temp<PhonPosn then begin
-        PhonFlag20 := Val2;
+        PhonFlag14 := Val2;
       end else begin
-        PhonFlag20 := PhonPosnValue;
+        PhonFlag14 := PhonPosnValue;
       end;
       PhonPosn2 := PhonPosn;
       ProcessPickCall;
@@ -129,32 +130,32 @@ var
 begin
   word(Arg5) := 65535;
   RunPickCall4 := 0;
-  if FidoFlag26=0 then begin
+  if FidoFlag27=0 then begin
     PhoneIOReadBlockPhonebook;
   end;
-  if FidoFlag26=0 then begin
+  if FidoFlag27=0 then begin
     ShowErrorMessage('Could not open phonebook', 1);
   end else begin
     PText30At2(DialTotal)^.v := string(Arg2);
     PText24At33(DialTotal)^.v := string(Arg3);
     POctetAt58(DialTotal)^.v := byte(Arg4);
-    OpenWindow(CentreCol - 23, 1, CentreCol + 40, ScreenRows, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
+    OpenWindow(CentreCol - 23, 1, CentreCol + 40, ScreenRows, ConfFlag30, UserFlag9, 3, 1, HostFlag27,
   ' Pick phone entry ');
-    WriteColourAt(0, 2, SetuFlag31, 'Ã'+RepeatChar(196, 61)+'´');
-    WriteAt(0, 4, 'Ã'+RepeatChar(196, 61)+'´');
+    WriteColourAt(0, 2, ConfFlag30, chr(SmarFlag3)+RepeatChar(TranFlag, 61)+chr(SmarFlag4));
+    WriteAt(0, 4, chr(SmarFlag3)+RepeatChar(TranFlag, 61)+chr(SmarFlag4));
     WriteAt(2, 0, chr(HelpFlag3)+' '+PhonArea4+'.FON'+' '+chr(HelpFlag2));
-    ColourRect(3, 0, PhonArea4Value + 8, 0, SetuFlag32);
-    WriteColourAt(2, 1, SetuFlag33, 'Enter to select  Edit  Add  Manual number');
-    ColourRect(2, 1, 6, 1, FileFlag16);
-    PutCellAttr(19, 1, FileFlag16);
-    PutCellAttr(25, 1, FileFlag16);
-    PutCellAttr(30, 1, FileFlag16);
+    ColourRect(3, 0, PhonArea4Value + 8, 0, HostFlag27);
+    WriteColourAt(2, 1, UserFlag9, 'Enter to select  Edit  Add  Manual number');
+    ColourRect(2, 1, 6, 1, FileFlag14);
+    PutCellAttr(19, 1, FileFlag14);
+    PutCellAttr(25, 1, FileFlag14);
+    PutCellAttr(30, 1, FileFlag14);
     WriteAt(3, 3, '#  Name                           Number');
     Val2 := ScreenRows - 7;
     ProcessPickCall;
     repeat
       SetHelpTopic('FAXMANAG.HLP', '^hPick phone entry^n');             { Select help for this screen. }
-      if WinPFlag6<>0 then begin
+      if WinPFlag7<>0 then begin
         RunMouseDrv15;
       end;
       while GetMouseDrv3=0 do begin
@@ -174,16 +175,16 @@ begin
       RunMouseDrv16;
       case LastKey of
         61184: begin
-          if PhonFlag16>5 then begin
-            dec(PhonFlag16, 5);
-            if (PhonFlag16<=PhonPosn) and (PhonFlag16<=Temp) then begin
-              if PhonFlag16<PhonFlag20View then begin
-                dec(PhonPosn2, PhonFlag20View - PhonFlag16);
-                dec(PhonFlag20, byte(PhonFlag20View - PhonFlag16));
+          if PhonFlag10>5 then begin
+            dec(PhonFlag10, 5);
+            if (PhonFlag10<=PhonPosn) and (PhonFlag10<=Temp) then begin
+              if PhonFlag10<PhonFlag14View then begin
+                dec(PhonPosn2, PhonFlag14View - PhonFlag10);
+                dec(PhonFlag14, byte(PhonFlag14View - PhonFlag10));
               end else begin
-                if PhonFlag16>PhonFlag20View then begin
-                  inc(PhonPosn2, PhonFlag16 - PhonFlag20View);
-                  inc(PhonFlag20, byte(PhonFlag16 - PhonFlag20View));
+                if PhonFlag10>PhonFlag14View then begin
+                  inc(PhonPosn2, PhonFlag10 - PhonFlag14View);
+                  inc(PhonFlag14, byte(PhonFlag10 - PhonFlag14View));
                 end;
               end;
               LastKey := 13;
@@ -206,7 +207,7 @@ begin
             end else begin
               PhonPosn2 := 1;
             end;
-            PhonFlag20 := 1;
+            PhonFlag14 := 1;
             ProcessPickCall;
           end;
         end;
@@ -217,9 +218,9 @@ begin
               PhonPosn2 := PhonPosn;
             end;
             if Temp<PhonPosn then begin
-              PhonFlag20 := Val2;
+              PhonFlag14 := Val2;
             end else begin
-              PhonFlag20 := PhonPosnValue;
+              PhonFlag14 := PhonPosnValue;
             end;
             ProcessPickCall;
           end;
@@ -227,7 +228,7 @@ begin
         327: begin
           if PhonPosn2>1 then begin
             PhonPosn2 := 1;
-            PhonFlag20 := 1;
+            PhonFlag14 := 1;
             ProcessPickCall;
           end;
         end;
@@ -236,7 +237,7 @@ begin
         end;
         69, 101: begin
           if PhonPosn>0 then begin
-            RunPhoneBk(PhonPosn2, Arg6);
+            PhoneBkUpdate(PhonPosn2, Arg6);
             ProcessPickCall;
           end;
         end;
@@ -249,9 +250,9 @@ begin
             if PhonPosn>1 then begin
               POctetAt222(DialTotalBuffer[PhonPosn])^.v := POctetAt222(DialTotalBuffer[PhonPosn - 1])^.v;
             end;
-            PhonPosn4 := PhonPosn;
+            CallPosn2 := PhonPosn;
             PickCallAllocBufferPhone;
-            RunPhoneBk(PhonPosn2, Arg6);
+            PhoneBkUpdate(PhonPosn2, Arg6);
             PhonPosn2 := 1;
             PickCallAllocBufferPhone;
           end;

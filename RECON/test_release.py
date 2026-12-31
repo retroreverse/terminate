@@ -21,7 +21,7 @@ class ReleaseTest(unittest.TestCase):
             targets = {r["version"]: r for r in csv.DictReader(f, delimiter="\t")}
         for version, (_, _, digest) in release.ARCHIVES.items():
             self.assertEqual(digest, targets[version]["release_sha256"])
-            self.assertNotEqual(digest, targets[version]["installed_sha256"])
+            self.assertEqual(digest == targets[version]["installed_sha256"], version in ("1.51", "3.00", "4.00"))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "TERMINAT.EXE"
             path.write_bytes(b"MZ")
@@ -90,7 +90,7 @@ class ReleaseTest(unittest.TestCase):
         layout = json.loads((ROOT / "src/manifest.json").read_text())
         with (ROOT / "RECON/PROC_MATCH.TSV").open() as f:
             names = list(csv.DictReader(f, delimiter="\t"))
-        version = "1.50" if "routines" in layout["units"][0] else "1.41"
+        version = "1.51"
         for unit in layout["units"]:
             name = unit["name"]
             text = (ROOT / "src" / (name.upper() + ".PAS")).read_bytes().decode("cp437")

@@ -8,21 +8,23 @@ function GetFaxSetup(Arg: byte): string;
 procedure RunFaxSetup2;
 implementation
 uses Dos, Overlay, TermCnst, TermVars, Config, TermHelp, Dialogs, TermUI, PhoneIO, TermUtil, FaxInit, FaxDial, FaxClass,
-  TermEng, WinPick, KeyInput, Windows, StrUtil;
+  Dialer, TermEng, WinPick, KeyInput, Windows, StrUtil;
 var
-  AllCharsView: ZSet absolute AllChars;
-  ModemCharsView: ZSet absolute ModemChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  FaxRatesBuffer: array[0..1] of longint absolute FaxRates;
+  ConfBuf2View: ZSet absolute ConfBuf2;
+  ConfBuf3View: ZSet absolute ConfBuf3;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
+  FaxSBufBuffer: array[0..1] of longint absolute FaxSBuf;
   FaxRAddrValue: byte absolute FaxRAddr;
   FaxRAddrCount: longint absolute FaxRAddr;
   HelpBufPtr: pointer absolute HelpBuf;
+  FaxSFlag5View: TStr38 absolute FaxSFlag5;
+  StarFlag22View: TStr16 absolute StarFlag22;
   FaxDNum4Value: byte absolute FaxDNum4;
   FaxSNum3Value: byte absolute FaxSNum3;
-  FaxSFlag10View: TStr12 absolute FaxSFlag10;
-  FaxSFlag10Text: string absolute FaxSFlag10;
+  FaxSFlag11View: TStr12 absolute FaxSFlag11;
+  FaxSFlag11Text: string absolute FaxSFlag11;
   FaxRArea5Value: byte absolute FaxRArea5;
-  FileNum19Value: byte absolute FileNum19;
+  CallNumValue: byte absolute CallNum;
 { Window for Testing modem. }
 procedure ShowFaxSetupError;
 var
@@ -30,55 +32,60 @@ var
   Val2: byte absolute Val;
   Val3: byte;
   Val4: byte absolute Val3;
-  Buf190: array[1..4] of byte;
-  Val5: byte absolute Buf190;
-  Total8: longint absolute Buf190;
+  Buf194: array[1..4] of byte;
+  Val5: byte absolute Buf194;
+  Total8: longint absolute Buf194;
   Val6: byte;
   Val7: byte absolute Val6;
 begin
-  OpenWindow(CentreCol - 30, 5, CentreCol + 30, 17, InfoFlag14, InfoFlag15, 3, 1, InfoFlag15, ' Testing modem ');
+  OpenWindow(CentreCol - 30, 5, CentreCol + 30, 17, TranFlag4, TranFlag5, 3, 1, TranFlag5, ' Testing modem ');
   RunWindows4;
   writeln(output, 'Resetting to defaults...'#10);
+  SetDialer(FaxSFlag, 0);
   FaxSFlag3 := 1;
   FaxSFlag2 := 2;
   FaxSTotal := 9600;
-  FaxSFlag9 := 1;
+  FaxSFlag10 := 1;
   FaxSFlag4 := 48;
-  FaxSArea := 'ATM1V1X4';
-  FaxSArea2 := 'ATDT';
-  FaxRArea8 := InfoArea170;
+  FaxSFlag5 := 0;
+  StarFlag22View := 'ATDT';
+  FaxRArea8 := InfoArea174;
   FaxRAddrCount := 0;
-  FileNum19 := FaxSNum;
+  CallNum := FaxSNum;
   FaxSNum := 120;
-  FaxClassSetStatus9(FaxRAddrValue, '', EngTotal);
-  if FaxRAddrCount<>0 then begin
-    if FaxClassFindText4(FaxRAddr, Val2, Val4, 1)<>0 then begin
-      writeln(output, 'Class 1 : '+YesNo(Val2));
-      writeln(output, 'Class 2 : '+YesNo(Val4));
-      if Val4<>0 then begin
-        FaxSFlag2 := 3;
-        GetFaxClass(FaxRAddr, 3);
-        DispatchFaxClass(FaxRAddr, Val5, Val7);
-        writeln(output, 'Faxmodem supports ', Total8, ' bits/second');
-        if Val7=49 then begin
-          writeln(output, 'Faxmodem supports error correction');
-        end else begin
-          writeln(output, 'Faxmodem does not support error correction');
+  if EngTotal<>0 then begin
+    FaxClassSetStatus9(FaxRAddrValue, '', EngTotal);
+    if FaxRAddrCount<>0 then begin
+      if FaxClassFindText4(FaxRAddr, Val2, Val4, 1)<>0 then begin
+        writeln(output, 'Class 1 : '+YesNo(Val2));
+        writeln(output, 'Class 2 : '+YesNo(Val4));
+        if Val4<>0 then begin
+          FaxSFlag2 := 3;
+          GetFaxClass(FaxRAddr, 3);
+          DispatchFaxClass(FaxRAddr, Val5, Val7);
+          writeln(output, 'Faxmodem supports ', Total8, ' bits/second');
+          if Val7=49 then begin
+            writeln(output, 'Faxmodem supports error correction');
+          end else begin
+            writeln(output, 'Faxmodem does not support error correction');
+          end;
+          FaxSFlag4 := Val7;
         end;
-        FaxSFlag4 := Val7;
+        if FaxClassSetStatus4(FaxRAddr, 'ATZ')<>0 then begin
+          FaxSFlag10 := 0;
+        end;
+        if FaxSFlag10=0 then begin
+          writeln(output, 'Faxmodem supports fast init');
+        end;
+      end else begin
+        writeln(output, 'Could not detect a faxmodem on default device');
       end;
-      if FaxClassSetStatus4(FaxRAddr, 'ATZ')<>0 then begin
-        FaxSFlag9 := 0;
-      end;
-      if FaxSFlag9=0 then begin
-        writeln(output, 'Faxmodem supports fast init');
-      end;
-    end else begin
-      writeln(output, 'Could not detect a faxmodem on default device');
+      FreeFaxClass3(FaxRAddrValue);
     end;
-    FreeFaxClass3(FaxRAddrValue);
   end;
-  FaxSNum := FileNum19;
+  FaxSNum := CallNum;
+  FaxInitUpdate;
+  SetDialer(ImpoFlag, 0);
   writeln(output, #10'Press any key');
   LastKey := ReadKeyCode;
   LastKey := 0;
@@ -113,18 +120,18 @@ procedure RunFaxSetup2;
   { Window for Fax bps Rate. }
   procedure ShowFaxSetup;
   begin
-    OpenWindow(CentreCol - 10, 4, CentreCol + 10, 11, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Fax bps Rate ');
-    UserFlag51 := SetuFlag33;
-    PhonFlag40 := 1;
-    for FileNum19 := 1 to 6 do begin
-      WriteAt(2, FileNum19Value, NumberField(FaxRatesBuffer[FileNum19], 5));
-      if FaxRatesBuffer[FileNum19]=FaxSTotal then begin
-        PhonFlag40 := FileNum19Value;
+    OpenWindow(CentreCol - 10, 4, CentreCol + 10, 11, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Fax bps Rate ');
+    UserFlag50 := UserFlag9;
+    FileFlag32 := 1;
+    for CallNum := 1 to 6 do begin
+      WriteAt(2, CallNumValue, NumberField(FaxSBufBuffer[CallNum], 5));
+      if FaxSBufBuffer[CallNum]=FaxSTotal then begin
+        FileFlag32 := CallNumValue;
       end;
     end;
     SetHelpTopic('FAXMANAG.HLP', '');
-    if PickItem(1, 6, PhonFlag40, SetuFlag36, 1, 0, 0)=13 then begin
-      FaxSTotal := FaxRatesBuffer[PhonFlag40];
+    if PickItem(1, 6, FileFlag32, ConfFlag31, 1, 0, 0)=13 then begin
+      FaxSTotal := FaxSBufBuffer[FileFlag32];
     end;
     CloseWindow;
   end;
@@ -133,31 +140,31 @@ procedure RunFaxSetup2;
     { Printer setup settings and help. }
     procedure ShowFaxSetupPrinter;
     begin
-      OpenWindow(2, 12, 40, 19, SetuFlag31, SetuFlag33, 1, 2, SetuFlag32, ' Select printer ');
-      UserFlag51 := SetuFlag33;
-      for FileNum19 := 1 to 6 do begin
-        WriteAt(2, FileNum19Value, GetFaxSetup(FileNum19Value));
+      OpenWindow(2, 12, 40, 19, ConfFlag30, UserFlag9, 1, 2, HostFlag27, ' Select printer ');
+      UserFlag50 := UserFlag9;
+      for CallNum := 1 to 6 do begin
+        WriteAt(2, CallNumValue, GetFaxSetup(CallNumValue));
       end;
       SetHelpTopic('FAXMANAG.HLP', '^hPrinter setup^n');
       HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 6, FaxRFlag17, SetuFlag36, 1, 0, 0);
+      LastKey := PickItem(1, 6, FaxRFlag17, ConfFlag31, 1, 0, 0);
       CloseWindow;
       LastKey := 0;
     end;
   begin
-    OpenWindow(CentreCol - 37, 15, CentreCol + 38, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Printer setup ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(21, 1, 21, 6, 179);
+    OpenWindow(CentreCol - 37, 15, CentreCol + 38, 22, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Printer setup ');
+    UserFlag50 := ConfFlag30;
+    ProcessWindows(21, 1, 21, 6, DialFlag4);
     WriteAt(21, 0, chr(UserFlag3));
     WriteAt(21, 7, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
+    UserFlag50 := UserFlag9;
     WriteAt(2, 1, 'Printer');
     WriteAt(2, 2, 'Printer path');
     WriteAt(2, 3, 'Auto print');
     WriteAt(2, 4, 'Use scaling');
     WriteAt(2, 5, 'Suppress blanks');
     WriteAt(2, 6, 'Print header');
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     WriteAt(23, 1, GetFaxSetup(FaxRFlag17));
     WriteAt(23, 2, FaxRArea7);
     WriteAt(23, 3, OnOff(FaxRFlag20));
@@ -165,7 +172,6 @@ procedure RunFaxSetup2;
     WriteAt(23, 5, OnOff(FaxRFlag19));
     WriteAt(23, 6, OnOff(FaxRFlag21));
     repeat
-      UserFlag := 1;
       SetHelpTopic('FAXMANAG.HLP', '');                                 { Select help for this screen. }
       HelpBufPtr := @ShowContextHelp;
       HelpArea3 := 'Printer to use';
@@ -174,15 +180,17 @@ procedure RunFaxSetup2;
       HelpArea6 := 'Use scaling to fit fax on page';
       HelpArea7 := 'Suppress blank lines (HP only)';
       HelpArea8 := 'Print header at the top of each page';
-      LastKey := PickItem(1, 6, FaxSFlag13, SetuFlag36, 1, 20, 1);
+      LastKey := PickItem(1, 6, FaxSFlag14, ConfFlag31, 1, 20, 1);
       if LastKey=13 then begin
-        case FaxSFlag13 of
+        case FaxSFlag14 of
           1: begin
             ShowFaxSetupPrinter;
             WriteAt(23, 1, PadRight(GetFaxSetup(FaxRFlag17), 50));
           end;
           2: begin
-            SetuNum5 := GetTermEng3(23, 2, 46, FaxRArea7);
+            UserFlag := 1;
+            SetuNum4 := GetTermEng3(23, 2, 46, FaxRArea7);
+            UserFlag := 0;
           end;
           3: begin
             ToggleOnOff(23, 3, FaxRFlag20);
@@ -205,12 +213,12 @@ procedure RunFaxSetup2;
   { Confirm Edit cover file. }
   procedure ShowFaxSetupPath;
   begin
-    OpenWindow(CentreCol - 37, 12, CentreCol + 38, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Filenames & paths ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(21, 1, 21, 8, 179);
+    OpenWindow(CentreCol - 37, 12, CentreCol + 38, 21, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Filenames & paths ');
+    UserFlag50 := ConfFlag30;
+    ProcessWindows(21, 1, 21, 8, DialFlag4);
     WriteAt(21, 0, chr(UserFlag3));
     WriteAt(21, 9, chr(UserFlag4));
-    UserFlag51 := SetuFlag33;
+    UserFlag50 := UserFlag9;
     WriteAt(2, 1, 'Fax path');
     WriteAt(2, 2, 'Fax receive path');
     WriteAt(2, 3, 'Fax transmit path');
@@ -220,13 +228,13 @@ procedure RunFaxSetup2;
     WriteAt(2, 7, 'Cover page');
     WriteAt(2, 8, 'Fax phonebook');
     WriteAt(31, 8, '.FON');
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     WriteAt(23, 1, FaxCArea5);
     WriteAt(23, 2, FaxRArea4);
-    WriteAt(23, 3, FaxSArea4);
-    WriteAt(23, 4, InfoArea190);
-    WriteAt(23, 5, FaxSFlag10Text);
-    WriteAt(23, 6, FaxSArea5);
+    WriteAt(23, 3, FaxSArea2);
+    WriteAt(23, 4, InfoArea197);
+    WriteAt(23, 5, FaxSFlag11Text);
+    WriteAt(23, 6, FaxSArea3);
     WriteAt(23, 7, FaxRArea5);
     WriteAt(23, 8, FaxRArea6);
     repeat
@@ -241,49 +249,49 @@ procedure RunFaxSetup2;
       HelpArea8 := 'Logo file to use when sending with a CAS modem. Max 1712x800 pixels can be used';
       HelpArea9 := 'Default cover file to use';
       HelpArea10 := 'Phonebook for your fax numbers';
-      LastKey := PickItem(1, 8, FaxSFlag12, SetuFlag36, 1, 20, 1);
+      LastKey := PickItem(1, 8, FaxSFlag13, ConfFlag31, 1, 20, 1);
       if LastKey=13 then begin
-        case FaxSFlag12 of
+        case FaxSFlag13 of
           1: begin
             repeat
-              SetuNum5 := RunWinPick4(23, 1, SetuFlag34, SetuFlag35, 45, FaxCArea5, AllCharsView-ModemCharsView);
+              SetuNum4 := RunWinPick4(23, 1, SetuFlag10, SetuFlag11, 45, FaxCArea5, ConfBuf2View-ConfBuf3View);
               FaxCArea5 := AddBackslash(TrimChars(FaxCArea5, [32]));
             until TermUIFindFileDirectory(FaxCArea5)<>0;
           end;
           2: begin
             repeat
-              SetuNum5 := RunWinPick4(23, 2, SetuFlag34, SetuFlag35, 45, FaxRArea4, AllCharsView-ModemCharsView);
+              SetuNum4 := RunWinPick4(23, 2, SetuFlag10, SetuFlag11, 45, FaxRArea4, ConfBuf2View-ConfBuf3View);
               FaxRArea4 := AddBackslash(TrimChars(FaxRArea4, [32]));
             until TermUIFindFileDirectory(FaxRArea4)<>0;
           end;
           3: begin
             repeat
-              SetuNum5 := RunWinPick4(23, 3, SetuFlag34, SetuFlag35, 45, FaxSArea4, AllCharsView-ModemCharsView);
-              FaxSArea4 := AddBackslash(TrimChars(FaxSArea4, [32]));
-            until TermUIFindFileDirectory(FaxSArea4)<>0;
+              SetuNum4 := RunWinPick4(23, 3, SetuFlag10, SetuFlag11, 45, FaxSArea2, ConfBuf2View-ConfBuf3View);
+              FaxSArea2 := AddBackslash(TrimChars(FaxSArea2, [32]));
+            until TermUIFindFileDirectory(FaxSArea2)<>0;
           end;
           4: begin
-            SetuNum5 := GetTermEng3(23, 4, 12, InfoArea190);
+            SetuNum4 := GetTermEng3(23, 4, 12, InfoArea197);
           end;
           5: begin
-            SetuNum5 := GetTermEng3(23, 5, 12, FaxSFlag10View);
+            SetuNum4 := GetTermEng3(23, 5, 12, FaxSFlag11View);
           end;
           6: begin
-            SetuNum5 := GetTermEng3(23, 6, 12, FaxSArea5);
+            SetuNum4 := GetTermEng3(23, 6, 12, FaxSArea3);
           end;
           7: begin
-            SetuNum5 := GetTermEng3(23, 7, 12, FaxRArea5);
+            SetuNum4 := GetTermEng3(23, 7, 12, FaxRArea5);
             if (FaxRArea5Value<>0) and (ConfirmChoice('Edit cover file', 0, 1)<>0) then begin
               ReportDialogsEditor(FaxCArea5+FaxRArea5);
             end;
           end;
           8: begin
             if ReportTermUtilPassword(2)<>0 then begin
-              if FidoFlag26<>0 then begin
+              if FidoFlag27<>0 then begin
                 PhoneIOWriteBlockPhonebook(0);
               end;
               RunConfig2(FaxRArea6);
-              WriteColourAt(23, 8, SetuFlag34, PadRight(FaxRArea6, 8));
+              WriteColourAt(23, 8, SetuFlag10, PadRight(FaxRArea6, 8));
               PhonArea4 := FaxRArea6;
               PhoneIOReadBlockPhonebook;
             end;
@@ -292,6 +300,7 @@ procedure RunFaxSetup2;
         LastKey := 0;
       end;
     until LastKey=27;
+    UserFlag := 0;
     CloseWindow;
   end;
   { Window for Fax configuration. }
@@ -300,18 +309,18 @@ procedure RunFaxSetup2;
     WriteAt(23, 3, GetFaxDial(FaxSFlag3));
     WriteAt(23, 4, GetFaxDial(FaxSFlag2));
     WriteAt(23, 5, LongStr(FaxSTotal)+'  ');
-    WriteAt(23, 6, PadRight(FaxSArea, 20));
-    WriteAt(23, 7, PadRight(FaxSArea2, 30));
+    WriteAt(23, 6, PadRight(FaxSFlag5View, 38));
+    WriteAt(23, 7, PadRight(StarFlag22View, 16));
     WriteAt(23, 8, OnOff(byte(FaxSFlag4=49)));
-    WriteAt(23, 18, OnOff(FaxSFlag9));
+    WriteAt(23, 18, OnOff(FaxSFlag10));
   end;
 begin
-  OpenWindow(CentreCol - 38, 1, CentreCol + 39, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Fax configuration ');
-  UserFlag51 := SetuFlag31;
-  ProcessWindows(21, 1, 21, 20, 179);
+  OpenWindow(CentreCol - 38, 1, CentreCol + 39, 22, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Fax configuration ');
+  UserFlag50 := ConfFlag30;
+  ProcessWindows(21, 1, 21, 20, DialFlag4);
   WriteAt(21, 0, chr(UserFlag3));
   WriteAt(21, 21, chr(UserFlag4));
-  UserFlag51 := SetuFlag33;
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, 'Auto config');
   WriteAt(2, 2, 'Fax device');
   WriteAt(2, 3, 'Class');
@@ -333,23 +342,22 @@ begin
   WriteAt(2, 18, 'Slow init');
   WriteAt(2, 19, 'Filenames & paths');
   WriteAt(2, 20, 'Printer setup');
-  PutCellAttr(2, 19, FileFlag16);
-  UserFlag51 := SetuFlag34;
+  PutCellAttr(2, 19, FileFlag14);
+  UserFlag50 := SetuFlag10;
   WriteAt(23, 2, PadDialogsDevice(FaxSFlag));
   ShowFaxSetupPage;
   WriteAt(23, 9, FaxRArea3);
   WriteAt(23, 10, OnOff(FaxCFlag));
-  WriteAt(23, 11, LongStr(FaxSFlag5));
+  WriteAt(23, 11, LongStr(FaxSFlag6));
   WriteAt(23, 12, LongStr(FaxRFlag15));
   WriteAt(23, 13, LongStr(FaxDNum4));
   WriteAt(23, 14, LongStr(FaxSNum2));
-  WriteAt(23, 15, copy(FaxSArea3, 1, 53));
-  WriteAt(29, 16, LongStr(FaxSFlag6));
-  WriteAt(48, 16, LongStr(FaxSFlag7));
+  WriteAt(23, 15, copy(FaxSArea, 1, 53));
+  WriteAt(29, 16, LongStr(FaxSFlag7));
+  WriteAt(48, 16, LongStr(FaxSFlag8));
   WriteAt(68, 16, LongStr(FaxSNum3));
-  WriteAt(23, 17, OnOff(FaxSFlag8));
+  WriteAt(23, 17, OnOff(FaxSFlag9));
   repeat
-    UserFlag := 1;
     SetHelpTopic('FAXMANAG.HLP', '');                                   { Select help for this screen. }
     HelpBufPtr := @ShowContextHelp;
     HelpArea3 := 'Test and reset faxmodem to default values';
@@ -372,17 +380,17 @@ begin
     HelpArea20 := 'Use 2400 baud when initialising modem';
     HelpArea21 := 'Setup filenames';
     HelpArea22 := 'Setup printer';
-    UIFlag24 := 70;
-    LastKey := PickItem(1, 20, FaxSFlag11, SetuFlag36, 1, 20, 1);
+    UIFlag23 := 70;
+    LastKey := PickItem(1, 20, FaxSFlag12, ConfFlag31, 1, 20, 1);
     if LastKey=13 then begin
-      case FaxSFlag11 of
+      case FaxSFlag12 of
         1: begin
           ShowFaxSetupError;
           ShowFaxSetupPage;
         end;
         2: begin
           ShowDialogsDevice(50, FaxSFlag);
-          WriteColourAt(23, 2, SetuFlag34, PadDialogsDevice(FaxSFlag));
+          WriteColourAt(23, 2, SetuFlag10, PadDialogsDevice(FaxSFlag));
         end;
         3: begin
           inc(FaxSFlag3);
@@ -401,21 +409,21 @@ begin
         end;
         5: begin
           ShowFaxSetup;
-          WriteColourAt(23, 5, SetuFlag34, LongStr(FaxSTotal)+'  ');
+          WriteColourAt(23, 5, SetuFlag10, LongStr(FaxSTotal)+'  ');
           if FaxSTotal>9600 then begin
             TimeTermUtil4('Setting the baud rate higher than 9600, can result in 2400 connects', 40, 1);
           end;
         end;
         6: begin
           if ConfirmChoice('Select from list', 0, 1)<>0 then begin
-            FaxInitAllocBuffer;
+            FaxInitUpdate;
             ShowFaxSetupPage;
           end else begin
-            SetuNum5 := GetTermEng3(23, 6, 20, FaxSArea);
+            SetuNum4 := GetTermEng3(23, 6, 38, FaxSFlag5View);
           end;
         end;
         7: begin
-          SetuNum5 := GetTermEng3(23, 7, 30, FaxSArea2);
+          SetuNum4 := GetTermEng3(23, 7, 16, StarFlag22View);
         end;
         8: begin
           if FaxSFlag4=48 then begin
@@ -426,21 +434,19 @@ begin
           WriteAt(23, 8, OnOff(byte(FaxSFlag4=49)));
         end;
         9: begin
-          UserFlag := 0;
-          SetuNum5 := GetTermEng3(23, 9, 20, FaxRArea3);
-          UserFlag := 1;
+          SetuNum4 := GetTermEng3(23, 9, 16, FaxRArea3);
         end;
         10: begin
           ToggleOnOff(23, 10, FaxCFlag);
         end;
         11: begin
-          SetuNum5 := DrawWinPick3(23, 11, SetuFlag34, SetuFlag35, 2, 8, FaxSFlag5);
+          SetuNum4 := DrawWinPick3(23, 11, SetuFlag10, SetuFlag11, 2, 8, FaxSFlag6);
         end;
         12: begin
-          SetuNum5 := DrawWinPick3(23, 12, SetuFlag34, SetuFlag35, 2, 100, FaxRFlag15);
+          SetuNum4 := DrawWinPick3(23, 12, SetuFlag10, SetuFlag11, 2, 100, FaxRFlag15);
         end;
         13: begin
-          SetuNum5 := DrawWinPick4(23, 13, SetuFlag34, SetuFlag35, 2, 1000, FaxDNum4Value);
+          SetuNum4 := DrawWinPick4(23, 13, SetuFlag10, SetuFlag11, 2, 1000, FaxDNum4Value);
         end;
         14: begin
           if FaxSNum2=1728 then begin
@@ -448,31 +454,30 @@ begin
           end else begin
             FaxSNum2 := 1728;
           end;
-          WriteColourAt(23, 14, SetuFlag34, LongStr(FaxSNum2));
+          WriteColourAt(23, 14, SetuFlag10, LongStr(FaxSNum2));
         end;
         15: begin
-          LastKey := ShowTermUtil2(FaxSArea3, PadRight('Top line for each faxed page (small font)', 70), 75,
-  AllCharsView);
-          WriteColourAt(23, 15, SetuFlag34, PadRight(copy(FaxSArea3, 1, 53), 53));
+          LastKey := ShowTermUtil2(FaxSArea, PadRight('Top line for each faxed page (small font)', 70), 75, ConfBuf2View);
+          WriteColourAt(23, 15, SetuFlag10, PadRight(copy(FaxSArea, 1, 53), 53));
         end;
         16: begin
-          SetuNum5 := DrawWinPick3(29, 16, SetuFlag34, SetuFlag35, 3, 255, FaxSFlag6);
-          if SetuNum5<>27 then begin
-            SetuNum5 := DrawWinPick3(48, 16, SetuFlag34, SetuFlag35, 3, 255, FaxSFlag7);
+          SetuNum4 := DrawWinPick3(29, 16, SetuFlag10, SetuFlag11, 3, 255, FaxSFlag7);
+          if SetuNum4<>27 then begin
+            SetuNum4 := DrawWinPick3(48, 16, SetuFlag10, SetuFlag11, 3, 255, FaxSFlag8);
           end;
-          if SetuNum5<>27 then begin
-            SetuNum5 := DrawWinPick4(68, 16, SetuFlag34, SetuFlag35, 4, 2048, FaxSNum3Value);
+          if SetuNum4<>27 then begin
+            SetuNum4 := DrawWinPick4(68, 16, SetuFlag10, SetuFlag11, 4, 2048, FaxSNum3Value);
           end;
         end;
         17: begin
-          if StarFlag16=3 then begin
+          if StarFlag17=3 then begin
             ShowDialogsConfiguration;
           end else begin
-            ToggleOnOff(23, 17, FaxSFlag8);
+            ToggleOnOff(23, 17, FaxSFlag9);
           end;
         end;
         18: begin
-          ToggleOnOff(23, 18, FaxSFlag9);
+          ToggleOnOff(23, 18, FaxSFlag10);
         end;
         19: begin
           ShowFaxSetupPath;
@@ -484,7 +489,6 @@ begin
       LastKey := 0;
     end;
   until LastKey=27;
-  UserFlag := 0;
   CloseWindow;
   TermUtilAssignFile3(0);
 end;

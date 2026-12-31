@@ -46,13 +46,13 @@ end;
 { Convert the character to upper case. }
 function HexToLong(S: string): longint;
 var
-  Buf190: array[1..4] of byte;
-  Idx: integer absolute Buf190;
-  Total8: longint absolute Buf190;
-  Buf191: array[1..4] of byte;
-  Total9: longint absolute Buf191;
-  Buf192: array[1..4] of byte;
-  Total10: longint absolute Buf192;
+  Buf194: array[1..4] of byte;
+  Idx: integer absolute Buf194;
+  Total8: longint absolute Buf194;
+  Buf195: array[1..4] of byte;
+  Total9: longint absolute Buf195;
+  Buf196: array[1..4] of byte;
+  Total10: longint absolute Buf196;
   Val: byte;
   Val2: byte absolute Val;
 begin
@@ -82,11 +82,11 @@ function BinaryString(Number: longint; Width: byte): string;
 var
   Val3: byte;
   Val4: byte absolute Val3;
-  Buf193: array[1..5] of byte;
-  Total11: longint absolute Buf193;
-  Buf194: array[1..34] of byte;
-  Val5: byte absolute Buf194;
-  Temp: TStr32 absolute Buf194;
+  Buf197: array[1..5] of byte;
+  Total11: longint absolute Buf197;
+  Buf198: array[1..34] of byte;
+  Val5: byte absolute Buf198;
+  Temp: TStr32 absolute Buf198;
 begin
   Total11 := 1;
   Val5 := 0;

@@ -10,7 +10,7 @@ data    segment word public
         extrn   DosLower:byte
         extrn   DefFlag57:byte
         extrn   StrCArea:byte
-        extrn   StrCBuf4:word
+        extrn   StrCBuf3:word
         extrn   Num:word
 data    ends
 code    segment byte public
@@ -35,7 +35,7 @@ InitCountryTable:
         mov ax,word ptr [bp-0Eh]
         mov word ptr Num,ax
         mov ax,word ptr [bp-10h]
-        mov word ptr StrCBuf4,ax
+        mov word ptr StrCBuf3,ax
 Branch:
         mov sp,bp
         pop bp

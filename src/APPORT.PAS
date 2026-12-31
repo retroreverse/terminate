@@ -45,7 +45,7 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars;
 type
   TDataFields=record case byte of 0: (p: array[0..108] of byte; v: TCallBack5) end; PField=^TDataFields;
-  TFields=record case byte of 0: (Buf190: array[0..2] of byte; Val: byte); 1: (Buf191: array[0..1] of byte; Val2: byte)
+  TFields=record case byte of 0: (Buf194: array[0..2] of byte; Val: byte); 1: (Buf195: array[0..1] of byte; Val2: byte)
 end; PFields=^TFields;
 var
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
@@ -70,7 +70,7 @@ var
   Val11: byte;
   Num8: word absolute Val11;
   Val12: byte;
-  Buf192: array[1..12] of byte;
+  Buf196: array[1..12] of byte;
   Val13: byte;
   Num9: word absolute Val13;
   Val14: byte;
@@ -78,7 +78,7 @@ var
   Num10: word absolute Val15;
   Temp: TByteArray20 absolute Val15;
   Val16: byte;
-  Buf193: array[1..2] of byte;
+  Buf197: array[1..2] of byte;
   Val17: byte;
   Total8: longint absolute Val17;
   Addr2: pointer absolute Val17;
@@ -97,7 +97,7 @@ begin
     Num6 := Num8;
     Num7 := Num9;
     with PFields(Addr)^ do begin
-      if (Val and 128)=128 then begin
+      if ((Val and 128)=128) and (Val2<>248) then begin
         exit;
       end;
       if (Val2<252) or ((Val2=252) and (Val>3)) then begin
@@ -109,8 +109,8 @@ end;
 { Convert the number to text. }
 function ComNameString(Arg: byte): string;
 var
-  Buf194: array[1..4] of byte;
-  Temp2: TStr3 absolute Buf194;
+  Buf198: array[1..4] of byte;
+  Temp2: TStr3 absolute Buf198;
 begin
   str(shortint(Arg) + 1, Temp2);
   ComNameString := 'COM'+Temp2;
@@ -298,7 +298,7 @@ begin
   IrqPAddr2 := @SetApPort26;
   EngAddr10 := @SetApPort27;
   FaxCAddr := @SetApPort28;
-  FaxCAddr2 := @SetApPort29;
+  FaxRAddr2 := @SetApPort29;
   EngAddr11 := @SetApPort30;
   InfoAddr := @SetApPort31;
   UartAddr4 := @SetApPort32;

@@ -38,64 +38,64 @@ function GetApFossil(Arg: longint; var Arg2): byte;
 implementation
 uses Dos, Overlay, TermCnst, TermVars, ApPort, HeapUtil;
 type
-  TFields=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..73] of byte;
-Val4: byte); 2: (Buf192: array[0..80] of byte; Val5: byte); 3: (Buf193: array[0..83] of byte; Val6: byte); 4: (
-  Buf194: array[0..84] of byte; Val7: byte); 5: (Buf195: array[0..85] of byte; Val8: byte); 6: (Buf196: array[0..86] of
+  TFields=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..79] of byte;
+Val: byte); 2: (Buf196: array[0..81] of byte; Val2: byte) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf194: array[0..77] of byte; Val3: byte); 1: (Buf195: array[0..73] of byte;
+Val4: byte); 2: (Buf196: array[0..80] of byte; Val5: byte); 3: (Buf197: array[0..83] of byte; Val6: byte); 4: (
+  Buf198: array[0..84] of byte; Val7: byte); 5: (Buf199: array[0..85] of byte; Val8: byte); 6: (Buf200: array[0..86] of
   byte;
-Val9: byte); 7: (Buf197: array[0..87] of byte; Val10: byte); 8: (Buf198: array[0..101] of byte; Val11: byte); 9: (
-  Buf199: array[0..103] of byte; Val12: byte); 10: (Buf200: array[0..104] of byte; Val13: byte); 11: (Buf201:
+Val9: byte); 7: (Buf201: array[0..87] of byte; Val10: byte); 8: (Buf202: array[0..101] of byte; Val11: byte); 9: (
+  Buf203: array[0..103] of byte; Val12: byte); 10: (Buf204: array[0..104] of byte; Val13: byte); 11: (Buf205:
   array[0..99] of
-byte; Val14: byte); 12: (Buf202: array[0..1] of byte; Num6: word); 13: (Buf203: array[0..92] of byte; Val15: byte); 14: (
-  Buf204: array[0..88] of byte; Val16: byte); 15: (Buf205: array[0..89] of byte; Val17: byte); 16: (Buf206: array[0..90]
+byte; Val14: byte); 12: (Buf206: array[0..1] of byte; Num6: word); 13: (Buf207: array[0..92] of byte; Val15: byte); 14: (
+  Buf208: array[0..88] of byte; Val16: byte); 15: (Buf209: array[0..89] of byte; Val17: byte); 16: (Buf210: array[0..90]
   of
-byte; Val18: byte); 17: (Buf207: array[0..81] of byte; Val2: byte); 18: (Buf208: array[0..108] of byte; Addr: pointer);
-19: (Buf209: array[0..112] of byte; Addr2: pointer); 20: (Buf210: array[0..116] of byte; Total8: longint); 21: (
-  Buf211: array[0..120] of byte; Addr3: pointer); 22: (Buf212: array[0..106] of byte; Val19: byte); 23: (Buf213:
+byte; Val18: byte); 17: (Buf211: array[0..81] of byte; Val2: byte); 18: (Buf212: array[0..108] of byte; Addr: pointer);
+19: (Buf213: array[0..112] of byte; Addr2: pointer); 20: (Buf214: array[0..116] of byte; Total8: longint); 21: (
+  Buf215: array[0..120] of byte; Addr3: pointer); 22: (Buf216: array[0..106] of byte; Val19: byte); 23: (Buf217:
   array[0..107]
-of byte; Val20: byte); 24: (Buf214: array[0..25] of byte; Total9: longint); 25: (Buf215: array[0..29] of byte;
-Total10: longint); 26: (Buf216: array[0..37] of byte; Total11: longint); 27: (Buf217: array[0..3] of byte; Num7: word);
+of byte; Val20: byte); 24: (Buf218: array[0..25] of byte; Total9: longint); 25: (Buf219: array[0..29] of byte;
+Total10: longint); 26: (Buf220: array[0..37] of byte; Total11: longint); 27: (Buf221: array[0..3] of byte; Num7: word);
   28: (
-  Buf218: array[0..5] of byte; Num8: word); 29: (Buf219: array[0..41] of byte; Total12: longint); 30: (Buf220:
+  Buf222: array[0..5] of byte; Num8: word); 29: (Buf223: array[0..41] of byte; Total12: longint); 30: (Buf224:
   array[0..45] of
-byte; Total13: longint); 31: (Buf221: array[0..53] of byte; Total14: longint); 32: (Buf222: array[0..7] of byte; Num9:
+byte; Total13: longint); 31: (Buf225: array[0..53] of byte; Total14: longint); 32: (Buf226: array[0..7] of byte; Num9:
   word);
-33: (Buf223: array[0..9] of byte; Num10: word); 34: (Buf224: array[0..93] of byte; Val21: byte); 35: (Buf225:
+33: (Buf227: array[0..9] of byte; Num10: word); 34: (Buf228: array[0..93] of byte; Val21: byte); 35: (Buf229:
   array[0..57] of
-byte; Total15: longint); 36: (Buf226: array[0..61] of byte; Total16: longint); 37: (Buf227: array[0..65] of byte;
-Total17: longint); 38: (Buf228: array[0..21] of byte; Val22: byte); 39: (Buf229: array[0..95] of byte; Val23: byte); 40: (
-  Buf230: array[0..96] of byte; Val24: byte); 41: (Buf231: array[0..97] of byte; Val25: byte) end;
+byte; Total15: longint); 36: (Buf230: array[0..61] of byte; Total16: longint); 37: (Buf231: array[0..65] of byte;
+Total17: longint); 38: (Buf232: array[0..21] of byte; Val22: byte); 39: (Buf233: array[0..95] of byte; Val23: byte); 40: (
+  Buf234: array[0..96] of byte; Val24: byte); 41: (Buf235: array[0..97] of byte; Val25: byte) end;
   PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf190: array[0..77] of byte; Val3: byte); 1: (Buf191: array[0..1] of byte; Num6: word)
+  TFields3=record case byte of 0: (Buf194: array[0..77] of byte; Val3: byte); 1: (Buf195: array[0..1] of byte; Num6: word)
 end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Buf190: array[0..21] of byte; Total18: longint); 1: (Buf191: array[0..95] of byte;
-Val23: byte); 2: (Buf192: array[0..96] of byte; Val24: byte); 3: (Buf193: array[0..97] of byte; Val25: byte) end;
+  TFields4=record case byte of 0: (Buf194: array[0..21] of byte; Total18: longint); 1: (Buf195: array[0..95] of byte;
+Val23: byte); 2: (Buf196: array[0..96] of byte; Val24: byte); 3: (Buf197: array[0..97] of byte; Val25: byte) end;
   PFields4=^TFields4;
-  TFields5=record case byte of 0: (Buf190: array[0..21] of byte; Total18: longint); 1: (Buf191: array[0..95] of byte;
-Val23: byte); 2: (Buf192: array[0..96] of byte; Val24: byte); 3: (Buf193: array[0..97] of byte; Val25: byte) end;
+  TFields5=record case byte of 0: (Buf194: array[0..21] of byte; Total18: longint); 1: (Buf195: array[0..95] of byte;
+Val23: byte); 2: (Buf196: array[0..96] of byte; Val24: byte); 3: (Buf197: array[0..97] of byte; Val25: byte) end;
   PFields5=^TFields5;
-  TFields6=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..80] of byte;
+  TFields6=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..80] of byte;
 Val5: byte) end; PFields6=^TFields6;
-  TFields7=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..81] of byte;
+  TFields7=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..81] of byte;
 Val2: byte) end; PFields7=^TFields7;
-  TFields8=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields8=^TFields8;
-  TFields9=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields9=^TFields9;
-  TFields10=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..79] of byte;
-Val: byte); 2: (Buf192: array[0..81] of byte; Val2: byte) end; PFields10=^TFields10;
-  TFields11=record case byte of 0: (Buf190: array[0..112] of byte; Addr2: pointer); 1: (Buf191: array[0..112] of byte;
-Temp2: TCallBack); 2: (Buf192: array[0..116] of byte; Total8: longint); 3: (Buf193: array[0..106] of byte; Val19: byte)
+  TFields8=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..79] of byte;
+Val: byte); 2: (Buf196: array[0..81] of byte; Val2: byte) end; PFields8=^TFields8;
+  TFields9=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..79] of byte;
+Val: byte); 2: (Buf196: array[0..81] of byte; Val2: byte) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..79] of byte;
+Val: byte); 2: (Buf196: array[0..81] of byte; Val2: byte) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf194: array[0..112] of byte; Addr2: pointer); 1: (Buf195: array[0..112] of byte;
+Temp2: TCallBack); 2: (Buf196: array[0..116] of byte; Total8: longint); 3: (Buf197: array[0..106] of byte; Val19: byte)
   end;
   PFields11=^TFields11;
-  TFields12=record case byte of 0: (Buf190: array[0..83] of byte; Val6: byte) end; PFields12=^TFields12;
-  TFields13=record case byte of 0: (Buf232: array[0..73] of byte; Temp3: shortint); 1: (Buf233: array[0..103] of byte;
+  TFields12=record case byte of 0: (Buf194: array[0..83] of byte; Val6: byte) end; PFields12=^TFields12;
+  TFields13=record case byte of 0: (Buf236: array[0..73] of byte; Temp3: shortint); 1: (Buf237: array[0..103] of byte;
 Val26: byte) end; PFields13=^TFields13;
-  TFields14=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint); 1: (Buf191: array[0..103] of byte;
-Val12: byte); 2: (Buf192: array[0..83] of byte; Val6: byte) end; PFields14=^TFields14;
-  TFields15=record case byte of 0: (Buf190: array[0..1] of byte; Num6: word) end; PFields15=^TFields15;
-  TFields16=record case byte of 0: (Buf190: array[0..73] of byte; Temp: shortint) end; PFields16=^TFields16;
+  TFields14=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint); 1: (Buf195: array[0..103] of byte;
+Val12: byte); 2: (Buf196: array[0..83] of byte; Val6: byte) end; PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf194: array[0..1] of byte; Num6: word) end; PFields15=^TFields15;
+  TFields16=record case byte of 0: (Buf194: array[0..73] of byte; Temp: shortint) end; PFields16=^TFields16;
 var
   FossFlag3Word: word absolute FossFlag3;
   FaxDFlag4Buffer: array[0..1] of longint absolute FaxDFlag4;
@@ -293,8 +293,8 @@ var
   Val32: byte absolute Val31;
   Val33: byte;
   Val34: byte absolute Val33;
-  Buf234: array[1..2] of byte;
-  Num12: word absolute Buf234;
+  Buf238: array[1..2] of byte;
+  Num12: word absolute Buf238;
 begin
   PortResult := 0;
   FossFlag4 := 0;
@@ -344,7 +344,7 @@ end;
 { Dispatch the FOSSIL driver. }
 procedure DispatchApFossil(Arg: pointer; var Arg2; var Arg3; var Arg4; var Arg5; Arg6: byte);
 var
-  Buf235: array[1..2] of byte;
+  Buf239: array[1..2] of byte;
   Val31: byte;
   Val32: byte absolute Val31;
   Val35: byte;
@@ -632,7 +632,7 @@ end;
 { Set the FOSSIL driver. }
 procedure SetApFossil9(Arg: longint; var Arg2; var Arg3; var Arg4; var Arg5);
 var
-  Buf235: array[1..6] of byte;
+  Buf239: array[1..6] of byte;
   Val39: byte;
   Num13: word absolute Val39;
   Val35: byte;
@@ -645,7 +645,7 @@ var
   Val43: byte;
   Num16: word absolute Val43;
   Val44: byte;
-  Buf236: array[1..6] of byte;
+  Buf240: array[1..6] of byte;
   Val37: byte;
   Val38: byte absolute Val37;
   Val45: byte;
@@ -655,7 +655,7 @@ var
   Val48: byte;
   Num18: word absolute Val48;
   Val49: byte;
-  Buf237: array[1..2] of byte;
+  Buf241: array[1..2] of byte;
   Val50: byte;
   Num19: word absolute Val50;
 begin
@@ -712,7 +712,7 @@ begin
   IrqPAddr2 := @fDonePort;
   EngAddr10 := @fSetLine;
   FaxCAddr := @DispatchApFossil;
-  FaxCAddr2 := @SetApFossil12;
+  FaxRAddr2 := @SetApFossil12;
   EngAddr11 := @SetApFossil5;
   InfoAddr := @fGetChar;
   UIAddr2 := @fPutChar;
@@ -723,7 +723,7 @@ begin
   MainAddr2 := @RunApFossil8;
   MainAddr3 := @RunApFossil9;
   MainAddr4 := @RunApFossil10;
-  FaxCAddr3 := @SetApFossil6;
+  FaxCAddr2 := @SetApFossil6;
   DigiAddr2 := @GetApFossil2;
   DigiAddr3 := @GetApFossil3;
   DigiAddr4 := @RunApFossil11;

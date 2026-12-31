@@ -75,9 +75,9 @@ end;
 { Return the numeric value. }
 function GetNumFmt2(Arg: longint): longint;
 var
-  Buf190: array[1..4] of byte;
-  Val: byte absolute Buf190;
-  Temp: TByteArray3 absolute Buf190;
+  Buf194: array[1..4] of byte;
+  Val: byte absolute Buf194;
+  Temp: TByteArray3 absolute Buf194;
 begin
   SetNumFmt2(Arg, Val);
   GetNumFmt2 := GetNumFmt(Temp);
@@ -89,8 +89,8 @@ var
   Val3: byte absolute Val2;
   Val4: byte;
   Val5: byte absolute Val4;
-  Buf191: byte;
-  Val6: byte absolute Buf191;
+  Buf195: byte;
+  Val6: byte absolute Buf195;
 begin
   SetNumFmt2(Arg, Val6);
   GetNumFmt3 := ZeroPad(Val6, 2)+':'+ZeroPad(Val5, 2)+'.'+ZeroPad((Val3 * 100) div 75, 2);
@@ -102,8 +102,8 @@ var
   Val3: byte absolute Val2;
   Val4: byte;
   Val5: byte absolute Val4;
-  Buf191: byte;
-  Val6: byte absolute Buf191;
+  Buf195: byte;
+  Val6: byte absolute Buf195;
 begin
   SetNumFmt(Arg, Val6);
   GetNumFmt4 := ZeroPad(Val6, 2)+':'+ZeroPad(Val5, 2)+'.'+ZeroPad((Val3 * 100) div 75, 2);
@@ -117,14 +117,14 @@ begin
     NumFNum := 5388;
     intr(47, Registers(NumFNumView));
     UIFlag10Word := NumFNum2;
-    CdPlFlag := 1;
+    CdPlFlag2 := 1;
   end;
 end;
 { Call the Multiplex interrupt. }
 function NumFmtCallDos2(Arg: byte): byte;
 begin
   NumFmtCallDos2 := 0;
-  if CdPlFlag<>0 then begin
+  if CdPlFlag2<>0 then begin
     NumFNum := 5387;
     NumFNum3 := Arg - 1;
     intr(47, Registers(NumFNumView));
@@ -157,12 +157,12 @@ end;
 { Initialise the work area. }
 function NumFmtCallDos4: longint;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val9: byte;
   Num6: word absolute Val9;
   Val10: array[1..3] of byte;
   Val11: byte absolute Val10;
-  Buf193: array[1..4] of byte;
+  Buf197: array[1..4] of byte;
   Val12: byte;
   Total8: longint absolute Val12;
   Val13: byte;
@@ -212,7 +212,7 @@ end;
 { Initialise the work area. }
 function NumFmtCallDos5(Arg: byte): word;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val15: byte;
   Num7: word absolute Val15;
   Val7: array[1..3] of byte;
@@ -221,8 +221,8 @@ var
   Num8: word absolute Val10;
   Val16: byte;
   Val17: byte absolute Val16;
-  Buf194: byte;
-  Val18: byte absolute Buf194;
+  Buf198: byte;
+  Val18: byte absolute Buf198;
 begin
   fillchar(Val18, 4, 0);
   NumFmtClearBuffer(Val8, @Val18);
@@ -239,12 +239,12 @@ end;
 { Initialise the work area. }
 function NumFmtCallDos6: longint;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val9: byte;
   Num6: word absolute Val9;
   Val10: array[1..3] of byte;
   Val11: byte absolute Val10;
-  Buf193: array[1..4] of byte;
+  Buf197: array[1..4] of byte;
   Val12: byte;
   Total8: longint absolute Val12;
   Val13: byte;
@@ -264,8 +264,8 @@ end;
 { Initialise the work area. }
 function NumFmtCallDos7: byte;
 var
-  Buf192: byte;
-  Buf193: array[1..22] of byte;
+  Buf196: byte;
+  Buf197: array[1..22] of byte;
   Val15: byte;
   Num7: word absolute Val15;
   Val7: array[1..3] of byte;
@@ -289,13 +289,13 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos8(var Arg; var Arg2);
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
-  Buf194: array[1..6] of byte;
-  Val18: byte absolute Buf194;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
+  Buf198: array[1..6] of byte;
+  Val18: byte absolute Buf198;
   Val23: byte;
   Val24: byte absolute Val23;
   Val25: byte;
@@ -338,15 +338,15 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos9(Arg: byte; var Arg2; var Arg3);
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
   Val7: array[1..2] of byte;
   Val8: byte absolute Val7;
-  Buf194: array[1..4] of byte;
-  Total9: longint absolute Buf194;
+  Buf198: array[1..4] of byte;
+  Total9: longint absolute Buf198;
   Val23: byte;
   Val24: byte absolute Val23;
   Val25: byte;
@@ -368,9 +368,9 @@ end;
 { Return the numeric value. }
 function GetNumFmt13(Arg: byte): longint;
 var
-  Buf190: array[1..4] of byte;
-  Val: byte absolute Buf190;
-  Total10: longint absolute Buf190;
+  Buf194: array[1..4] of byte;
+  Val: byte absolute Buf194;
+  Total10: longint absolute Buf194;
   Val27: byte;
   Val28: byte absolute Val27;
 begin
@@ -380,8 +380,8 @@ end;
 { Return the numeric value. }
 function GetNumFmt14(Arg: byte): byte;
 var
-  Buf196: array[1..5] of byte;
-  Val29: byte absolute Buf196;
+  Buf200: array[1..5] of byte;
+  Val29: byte absolute Buf200;
   Val30: byte;
   Val31: byte absolute Val30;
 begin
@@ -391,8 +391,8 @@ end;
 { Return the numeric value. }
 function GetNumFmt15(Arg: byte): byte;
 var
-  Buf196: array[1..5] of byte;
-  Val29: byte absolute Buf196;
+  Buf200: array[1..5] of byte;
+  Val29: byte absolute Buf200;
   Val30: byte;
   Val31: byte absolute Val30;
 begin
@@ -402,12 +402,12 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos10(var Arg);
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
-  Buf193: array[1..10] of byte;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
+  Buf197: array[1..10] of byte;
   Val32: byte;
   Temp2: TByteArray10 absolute Val32;
   Val33: byte;
@@ -427,8 +427,8 @@ end;
 { Return the numeric value. }
 function GetNumFmt16: byte;
 var
-  Buf192: byte;
-  Buf193: array[1..8] of byte;
+  Buf196: byte;
+  Buf197: array[1..8] of byte;
   Val35: byte;
   Val36: byte absolute Val35;
   Val37: byte;
@@ -444,15 +444,15 @@ end;
 { Return the numeric value. }
 function GetNumFmt17: longint;
 var
-  Buf192: array[1..4] of byte;
+  Buf196: array[1..4] of byte;
   Val27: byte;
   Val28: byte absolute Val27;
   Val39: byte;
   Val40: byte absolute Val39;
   Val35: byte;
   Val36: byte absolute Val35;
-  Buf197: array[1..3] of byte;
-  Val41: byte absolute Buf197;
+  Buf201: array[1..3] of byte;
+  Val41: byte absolute Buf201;
 begin
   NumFmtCallDos10(Val41);
   GetNumFmt17 := Val28 + ((Val40 * 75) + ((longint(Val36) * 60) * 75));
@@ -478,11 +478,11 @@ end;
 { Call the Multiplex interrupt. }
 procedure NumFmtCallDos11;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
   Val9: byte;
   Val42: byte absolute Val9;
 begin
@@ -498,11 +498,11 @@ end;
 { Call the Multiplex interrupt. }
 procedure NumFmtCallDos12(Arg: byte);
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
   Val9: byte;
   Val42: byte absolute Val9;
   Val7: byte;
@@ -521,11 +521,11 @@ end;
 { Call the Multiplex interrupt. }
 procedure NumFmtCallDos13;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
   Val9: byte;
   Val42: byte absolute Val9;
 begin
@@ -541,11 +541,11 @@ end;
 { Call the Multiplex interrupt. }
 procedure NumFmtCallDos17;
 var
-  Buf192: array[1..22] of byte;
+  Buf196: array[1..22] of byte;
   Val21: byte;
   Num9: word absolute Val21;
-  Buf195: array[1..3] of byte;
-  Val22: byte absolute Buf195;
+  Buf199: array[1..3] of byte;
+  Val22: byte absolute Buf199;
   Val9: byte;
   Val42: byte absolute Val9;
 begin
@@ -561,20 +561,20 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos14(Arg: longint; Arg2: longint);
 var
-  Buf191: array[1..4] of byte;
-  Total11: longint absolute Buf191;
-  Buf190: array[1..4] of byte;
-  Total10: longint absolute Buf190;
+  Buf195: array[1..4] of byte;
+  Total11: longint absolute Buf195;
+  Buf194: array[1..4] of byte;
+  Total10: longint absolute Buf194;
   Val27: byte;
   Val28: byte absolute Val27;
-  Buf192: byte;
-  Buf193: array[1..8] of byte;
+  Buf196: byte;
+  Buf197: array[1..8] of byte;
   Val43: byte;
   Num10: word absolute Val43;
   Val44: byte;
   Val45: byte absolute Val44;
-  Buf198: array[1..2] of byte;
-  Val46: byte absolute Buf198;
+  Buf202: array[1..2] of byte;
+  Val46: byte absolute Buf202;
 begin
   fillchar(Val46, 22, 0);
   Val46 := 22;
@@ -592,13 +592,13 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos15;
 var
-  Buf192: array[1..10] of byte;
+  Buf196: array[1..10] of byte;
   Val35: byte;
   Num11: word absolute Val35;
   Val37: byte;
   Val38: byte absolute Val37;
-  Buf197: array[1..2] of byte;
-  Val41: byte absolute Buf197;
+  Buf201: array[1..2] of byte;
+  Val41: byte absolute Buf201;
 begin
   fillchar(Val41, 13, 0);
   Val41 := 13;
@@ -613,13 +613,13 @@ end;
 { Initialise the work area. }
 procedure NumFmtCallDos16;
 var
-  Buf192: array[1..10] of byte;
+  Buf196: array[1..10] of byte;
   Val35: byte;
   Num11: word absolute Val35;
   Val37: byte;
   Val38: byte absolute Val37;
-  Buf197: array[1..2] of byte;
-  Val41: byte absolute Buf197;
+  Buf201: array[1..2] of byte;
+  Val41: byte absolute Buf201;
 begin
   fillchar(Val41, 13, 0);
   Val41 := 13;

@@ -5,13 +5,14 @@
 program Terminat;
 uses BootInit, OpCrt, XmsDrv, OverlayM, Calendar, UtilInit, StrCase, HeapUtil, DateCalc, ApMisc, ApPort, ProgPath,
   Country, ReleaseU, HexTools, StrUtil, MenuFmt, MouseDrv, Windows, TaskEnv, KeyInput, WinPick, ApTimer, ApCom, ApAbsPcl,
-  ApXmodem, ApYmodem, ApZmodem, ApKermit, ApAscii, ProtoMsg, ApUart, FileUtil, XferWin, NumFmt, FileAttr, FileView,
-  FileMgr, ExtProto, HyperDsk, CpuProbe, SoundTmr, SoundQ, TermEmul, ApInt14, ApFossil, ApDigi14, TermEng, PhoneSrt,
-  MoreHelp, HelpList, CallStat, PhoneBk, SmartPad, Dialer, NodeList, FileTime, Iemsi, EmsiLink, TermLogo, ApFax, FaxData,
-  FaxClass, FaxQueue, FaxDial, FileLock, FaxConv, FaxCover, FaxInit, FaxSetup, PickCall, VideoHW, FaxPrint, FaxRecv,
-  AnsiAttr, HostMode, FileTags, FidoMail, TermUtil, PhoneImp, PhoneIO, EmsiReq, CdPlayer, ScriptUI, DialLog, TermKeys,
-  ModeList, ErrTrap, Version, Startup, RegInfo, CostEdit, EntryEd, UserCfg, IrqProbe, PortCfg, ModemCfg, ProtoCfg,
-  SetupGen, ImportPB, EmsProbe, InfoText, Zones, TermUI, Dialogs, TermHelp, Config, ExecSwap, TermMain;
+  ApXmodem, ApYmodem, ApZmodem, ApKermit, ApAscii, ProtoMsg, ApUart, FileUtil, XferWin, NumFmt, FileAttr, FileMgr,
+  FileTags, FileView, FileMana, ExtProto, HyperDsk, CpuProbe, SoundTmr, SoundQ, TermEmul, ApInt14, ApFossil, ApDigi14,
+  TermEng, PhoneSrt, MoreHelp, HelpList, CallStat, PhoneBk, SmartPad, Dialer, NodeList, FileTime, Iemsi, EmsiLink,
+  TermLogo, ApFax, FaxData, FaxClass, FaxQueue, FaxDial, FileLock, FaxConv, FaxCover, FaxInit, FaxSetup, PickCall,
+  VideoHW, FaxPrint, FaxRecv, FaxPick, EmsiReq, ErrTrap, Version, CdPlayer, ScriptUI, TermKeys, ModeList, TransEd,
+  AnsiAttr, HostMode, FidoMail, TermUtil, PhoneImp, PhoneIO, Startup, RegInfo, CostEdit, EntryEd, UserCfg, HostCfg,
+  IrqProbe, PortCfg, ModemCfg, ProtoCfg, SetupGen, ImportPB, EmsProbe, InfoText, Zones, TermUI, Dialogs, TermHelp, Config,
+  ExecSwap, TermMain;
 {$O Calendar}
 {$O DateCalc}
 {$O ApMisc}
@@ -36,8 +37,10 @@ uses BootInit, OpCrt, XmsDrv, OverlayM, Calendar, UtilInit, StrCase, HeapUtil, D
 {$O XferWin}
 {$O NumFmt}
 {$O FileAttr}
-{$O FileView}
 {$O FileMgr}
+{$O FileTags}
+{$O FileView}
+{$O FileMana}
 {$O ExtProto}
 {$O HyperDsk}
 {$O CpuProbe}
@@ -69,23 +72,25 @@ uses BootInit, OpCrt, XmsDrv, OverlayM, Calendar, UtilInit, StrCase, HeapUtil, D
 {$O PickCall}
 {$O FaxPrint}
 {$O FaxRecv}
+{$O FaxPick}
+{$O EmsiReq}
+{$O Version}
+{$O CdPlayer}
+{$O ScriptUI}
+{$O ModeList}
+{$O TransEd}
 {$O AnsiAttr}
 {$O HostMode}
-{$O FileTags}
 {$O FidoMail}
 {$O TermUtil}
 {$O PhoneImp}
 {$O PhoneIO}
-{$O EmsiReq}
-{$O CdPlayer}
-{$O ScriptUI}
-{$O DialLog}
-{$O ModeList}
-{$O Version}
 {$O Startup}
+{$O RegInfo}
 {$O CostEdit}
 {$O EntryEd}
 {$O UserCfg}
+{$O HostCfg}
 {$O IrqProbe}
 {$O PortCfg}
 {$O ModemCfg}

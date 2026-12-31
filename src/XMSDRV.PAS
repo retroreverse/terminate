@@ -74,21 +74,21 @@ end;
 function SetXmsDrv(Arg: longint; Arg2: word; Arg3: longint; Arg4: word; Arg5: longint): byte;
 var
   Val3: byte;
-  Buf190: array[1..2] of byte;
+  Buf194: array[1..2] of byte;
   Val4: byte;
   Total8: longint absolute Val4;
   Val5: byte;
   Val6: byte;
   Num6: word absolute Val6;
   Val7: byte;
-  Buf191: array[1..2] of byte;
+  Buf195: array[1..2] of byte;
   Val8: byte;
   Total9: longint absolute Val8;
   Val9: byte;
   Val10: byte;
   Num7: word absolute Val10;
   Val11: byte;
-  Buf192: array[1..2] of byte;
+  Buf196: array[1..2] of byte;
   Val12: byte;
   Total10: longint absolute Val12;
 begin
@@ -107,7 +107,7 @@ begin
     pop ds
     push ax
     mov ah,$B
-    call dword ptr es:[$BE6A]
+    call dword ptr es:[$BD9C]
     pop ds
     test ax,1
     jne @ClearRegA

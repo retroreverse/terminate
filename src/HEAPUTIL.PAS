@@ -9,7 +9,7 @@ procedure ReleaseMem(var Block; Size: word);
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 var
-  Slot170: pointer absolute HeapError;
+  Slot169: pointer absolute HeapError;
 { Allow the caller to handle a full heap. }
 function HeapFailure(Size: word): word;
 begin
@@ -34,5 +34,5 @@ begin
   end;
 end;
 begin
-  Slot170 := @HeapFailure;
+  Slot169 := @HeapFailure;
 end.

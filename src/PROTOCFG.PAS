@@ -9,43 +9,43 @@ uses Dos, Overlay, TermCnst, TermVars, Config, TermHelp, Dialogs, TermUI, TermUt
   StrUtil, HexTools;
 var
   NewlineModesBuffer: array[0..1] of TStr5 absolute NewlineModes;
-  ProtocolCharsView: ZSet absolute ProtocolChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  ProtBuf3View: ZSet absolute ProtBuf3;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   HelpBufPtr: pointer absolute HelpBuf;
-  Slot53: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf5;
-  Slot13: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf5;
-  Slot14: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf6;
-  Slot54: array[0..1] of record v: TStr40; f: array[1..222] of byte end absolute ProtBuf6;
-  Slot55: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf7;
-  Slot56: array[0..1] of record v: TStr50; f: array[1..212] of byte end absolute ProtBuf7;
-  Slot15: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ConfFlag31;
-  Slot57: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag6;
+  Slot52: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf4;
+  Slot14: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf4;
+  Slot15: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf5;
+  Slot53: array[0..1] of record v: TStr40; f: array[1..222] of byte end absolute ProtBuf5;
+  Slot54: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf6;
+  Slot55: array[0..1] of record v: TStr50; f: array[1..212] of byte end absolute ProtBuf6;
+  Slot16: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ConfFlag34;
+  Slot56: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag6;
   ProtFlag6Buffer: array[0..1] of TByteArray263 absolute ProtFlag6;
-  Slot34: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag7;
+  Slot33: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag7;
   ProtFlag7Buffer: array[0..1] of TByteArray263 absolute ProtFlag7;
-  Slot35: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag8;
+  Slot34: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag8;
   ProtFlag8Buffer: array[0..1] of TByteArray263 absolute ProtFlag8;
-  Slot25: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
+  Slot26: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
   ProtFlag9Buffer: array[0..1] of TByteArray263 absolute ProtFlag9;
-  Slot16: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag10;
+  Slot17: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag10;
   ProtFlag10Buffer: array[0..1] of TByteArray263 absolute ProtFlag10;
-  Slot58: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf8;
-  Slot59: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf8;
-  Slot60: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf9;
-  Slot61: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf9;
-  Slot62: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag11;
+  Slot57: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf7;
+  Slot58: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf7;
+  Slot59: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf8;
+  Slot60: array[0..1] of record v: TStr60; f: array[1..202] of byte end absolute ProtBuf8;
+  Slot61: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag11;
   ProtFlag11Buffer: array[0..1] of TByteArray263 absolute ProtFlag11;
-  ProtBuf10Buffer: array[0..1] of array[0..262] of byte absolute ProtBuf10;
-  Slot63: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtBuf10;
-  Slot64: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf10;
-  Slot65: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf10;
-  ProtBuf10Buffer2: array[0..1] of TByteArray263 absolute ProtBuf10;
-  Slot17: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag30;
-  Slot18: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag31;
+  ProtBuf9Buffer: array[0..1] of array[0..262] of byte absolute ProtBuf9;
+  Slot62: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtBuf9;
+  Slot63: array[0..1] of record v: TStr20; f: array[1..242] of byte end absolute ProtBuf9;
+  Slot64: array[0..1] of record v: string; f: array[1..7] of byte end absolute ProtBuf9;
+  ProtBuf9Buffer2: array[0..1] of TByteArray263 absolute ProtBuf9;
+  Slot18: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag30;
+  Slot19: array[0..1] of record v: byte; f: array[1..1] of byte end absolute ProtFlag31;
   ProtFlag31Buffer: array[0..1] of TByteArray2 absolute ProtFlag31;
-  FileNum19Value: byte absolute FileNum19;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Text: string absolute UIFlag45;
+  CallNumValue: byte absolute CallNum;
+  ImpoFlag8Text: string absolute ImpoFlag8;
+  UIFlag41Text: string absolute UIFlag41;
 { Run proto cfg. }
 procedure RunProtoCfg3;
   { Extract the required part of the string. }
@@ -57,16 +57,16 @@ procedure RunProtoCfg3;
     if Val<=9 then begin
       PadProtoCfg := copy(GetDialogsProtocol(Val), 1, 20);
     end else begin
-      PadProtoCfg := PadRight(Slot13[Val].v, 20);
+      PadProtoCfg := PadRight(Slot14[Val].v, 20);
     end;
   end;
   { Set proto cfg. }
   procedure SetProtoCfg(var Val);
   begin
-    if (byte(Val)<=9) and ((Slot17[byte(Val)].v)<>0) then begin
+    if (byte(Val)<=9) and ((Slot18[byte(Val)].v)<>0) then begin
       exit;
     end;
-    if (byte(Val)>=10) and ((Slot15[byte(Val)].v)<>0) then begin
+    if (byte(Val)>=10) and ((Slot16[byte(Val)].v)<>0) then begin
       exit;
     end;
     byte(Val) := 1;
@@ -81,34 +81,34 @@ procedure RunProtoCfg3;
   begin
     Temp2 := chr(byte(Temp));
     UserFlag := 1;
-    SetuNum5 := GetTermEng3(Val, Val2, 1, Temp2);
+    SetuNum4 := GetTermEng3(Val, Val2, 1, Temp2);
     UserFlag := 0;
-    FidoFlag23 := 0;
+    FidoFlag25 := 0;
     if (Val4<>32) and (Val4<>byte(Temp)) then begin
       for PhonNum3 := 1 to 10 do begin
-        if Val4=Slot18[PhonNum3].v then begin
-          FidoFlag23 := 1;
+        if Val4=Slot19[PhonNum3].v then begin
+          FidoFlag25 := 1;
         end;
       end;
       for PhonNum3 := 11 to 22 do begin
-        if Slot16[PhonNum3].v=Val4 then begin
-          FidoFlag23 := 1;
+        if Slot17[PhonNum3].v=Val4 then begin
+          FidoFlag25 := 1;
         end;
       end;
     end;
-    if FidoFlag23<>0 then begin
-      UIFlag45 := 0;
+    if FidoFlag25<>0 then begin
+      UIFlag41 := 0;
       for PhonNum3 := 1 to 10 do begin
-        if not (Slot18[PhonNum3].v in [0, 32]) then begin
-          UIFlag45Text := UIFlag45Text+chr(Slot18[PhonNum3].v);
+        if not (Slot19[PhonNum3].v in [0, 32]) then begin
+          UIFlag41Text := UIFlag41Text+chr(Slot19[PhonNum3].v);
         end;
       end;
       for PhonNum3 := 11 to 22 do begin
-        if not (Slot16[PhonNum3].v in [0, 32]) then begin
-          UIFlag45Text := UIFlag45Text+chr(Slot16[PhonNum3].v);
+        if not (Slot17[PhonNum3].v in [0, 32]) then begin
+          UIFlag41Text := UIFlag41Text+chr(Slot17[PhonNum3].v);
         end;
       end;
-      TimeTermUtil4('Use space for no key, keys used: '+UIFlag45Text, 50, 1);
+      TimeTermUtil4('Use space for no key, keys used: '+UIFlag41Text, 50, 1);
     end else begin
       byte(Temp) := Val4;
     end;
@@ -117,12 +117,12 @@ procedure RunProtoCfg3;
   { ASCII send/receive settings and help. }
   procedure ShowProtoCfgReceive;
   begin
-    OpenWindow(CentreCol - 12, 2, CentreCol + 38, 22, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' ASCII transfer ');
-    UserFlag51 := SetuFlag33;
+    OpenWindow(CentreCol - 12, 2, CentreCol + 38, 22, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' ASCII transfer ');
+    UserFlag50 := UserFlag9;
     WriteAt(2, 1, 'Settings for Receive/view and Send/view');
     WriteAt(2, 3, 'Strip high bit');
     WriteAt(2, 4, 'Remote abort char');
-    WriteAt(2, 6, 'Ä Send Ä');
+    WriteAt(2, 6, '- Send -');
     WriteAt(2, 8, 'Local echo');
     WriteAt(2, 9, 'Blank line -=> 1 Space');
     WriteAt(2, 10, 'Line pacing');
@@ -131,10 +131,10 @@ procedure RunProtoCfg3;
     WriteAt(31, 11, '(1/10 seconds)');
     WriteAt(2, 12, 'CR translation');
     WriteAt(2, 13, 'LF translation');
-    WriteAt(2, 15, 'Ä Receive Ä');
+    WriteAt(2, 15, '- Receive -');
     WriteAt(2, 17, 'CR translation');
     WriteAt(2, 18, 'LF translation');
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     WriteAt(27, 3, OnOff(ProtFlag12));
     WriteAt(27, 4, chr(ProtFlag13));
     WriteAt(27, 8, OnOff(ProtFlag14));
@@ -150,23 +150,23 @@ procedure RunProtoCfg3;
       SetHelpTopic('PROTOCOL.HLP', '^hASCII send/receive^n');           { Select help for this screen. }
       HelpBufPtr := @ShowContextHelp;
       ConfFlag2 := 0;
-      ConfFlag5 := 0;
       ConfFlag6 := 0;
-      SetuFlag5 := 0;
+      ConfFlag7 := 0;
+      SetuFlag4 := 0;
       ProtFlag3 := 0;
-      ConfFlag9 := 0;
-      UIFlag19 := 0;
+      ConfFlag10 := 0;
+      UIFlag18 := 0;
       ProtFlag5 := 0;
-      UIFlag20 := 0;
-      LastKey := PickItem(1, 18, ProtFlag37, SetuFlag36, 1, 24, 1);
+      UIFlag19 := 0;
+      LastKey := PickItem(1, 18, ProtFlag37, ConfFlag31, 1, 24, 1);
       if LastKey<>27 then begin
         case ProtFlag37 of
           3: begin
             ToggleOnOff(27, 3, ProtFlag12);
           end;
           4: begin
-            SetuNum5 := ShowWindows(40, 2, SetuFlag36, SetuFlag31, SetuFlag34, SetuFlag32, ProtFlag13, 0);
-            WriteColourAt(27, 4, SetuFlag34, chr(ProtFlag13));
+            SetuNum4 := ShowWindows(40, 2, ConfFlag31, ConfFlag30, SetuFlag10, HostFlag27, ProtFlag13, 0);
+            WriteColourAt(27, 4, SetuFlag10, chr(ProtFlag13));
           end;
           8: begin
             ToggleOnOff(27, 8, ProtFlag14);
@@ -175,10 +175,10 @@ procedure RunProtoCfg3;
             ToggleOnOff(27, 9, ProtFlag15);
           end;
           10: begin
-            SetuNum5 := DrawWinPick3(27, 10, SetuFlag34, SetuFlag35, 3, 255, ProtFlag16);
+            SetuNum4 := DrawWinPick3(27, 10, SetuFlag10, SetuFlag11, 3, 255, ProtFlag16);
           end;
           11: begin
-            SetuNum5 := DrawWinPick3(27, 11, SetuFlag34, SetuFlag35, 3, 255, ProtFlag17);
+            SetuNum4 := DrawWinPick3(27, 11, SetuFlag10, SetuFlag11, 3, 255, ProtFlag17);
           end;
           12: begin
             inc(ProtFlag18);
@@ -220,17 +220,17 @@ procedure RunProtoCfg3;
     { Enable protocols settings and help. }
     procedure ShowProtoCfgProtocol;
     begin
-      OpenWindow(CentreCol - 30, 6, CentreCol + 30, 17, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32,
+      OpenWindow(CentreCol - 30, 6, CentreCol + 30, 17, ConfFlag30, UserFlag9, 3, 1, HostFlag27,
   ' Enable/disable protocols ');
-      for FileNum19 := 1 to 10 do begin
-        if Slot17[FileNum19].v<>0 then begin
-          WriteColourAt(2, FileNum19Value, FileFlag16, chr(FileFlag17));
+      for CallNum := 1 to 10 do begin
+        if Slot18[CallNum].v<>0 then begin
+          WriteColourAt(2, CallNumValue, FileFlag14, chr(FileFlag15));
         end;
-        WriteColourAt(4, FileNum19Value, SetuFlag34, chr(Slot18[FileNum19].v));
-        WriteColourAt(7, FileNum19Value, SetuFlag33, GetDialogsProtocol(FileNum19Value));
+        WriteColourAt(4, CallNumValue, SetuFlag10, chr(Slot19[CallNum].v));
+        WriteColourAt(7, CallNumValue, UserFlag9, GetDialogsProtocol(CallNumValue));
       end;
-      UserFlag51 := SetuFlag31;
-      ProcessWindows(26, 1, 26, 10, 179);
+      UserFlag50 := ConfFlag30;
+      ProcessWindows(26, 1, 26, 10, DialFlag4);
       PutCellChar(26, 0, UserFlag3);
       PutCellChar(26, 11, UserFlag4);
       FormatHelpListFiles(19);
@@ -239,18 +239,18 @@ procedure RunProtoCfg3;
         HelpBufPtr := @ShowContextHelp;
         ConfFlag3 := 1;
         ConfNum := 32;
-        LastKey := PickItem(1, 10, ProtFlag36, SetuFlag36, 4, 4, 1);
+        LastKey := PickItem(1, 10, ProtFlag36, ConfFlag31, 4, 4, 1);
         if LastKey<>27 then begin
           if LastKey=32 then begin
-            Slot17[ProtFlag36].v := byte(Slot17[ProtFlag36].v=0);
-            if Slot17[ProtFlag36].v<>0 then begin
-              WriteColourAt(2, ProtFlag36, FileFlag16, chr(FileFlag17));
+            Slot18[ProtFlag36].v := byte(Slot18[ProtFlag36].v=0);
+            if Slot18[ProtFlag36].v<>0 then begin
+              WriteColourAt(2, ProtFlag36, FileFlag14, chr(FileFlag15));
             end else begin
-              WriteColourAt(2, ProtFlag36, FileFlag16, ' ');
+              WriteColourAt(2, ProtFlag36, FileFlag14, ' ');
             end;
           end else begin
             ProcessProtoCfgKey(4, ProtFlag36, ProtFlag31Buffer[ProtFlag36]);
-            WriteColourAt(4, ProtFlag36, SetuFlag34, chr(Slot18[ProtFlag36].v));
+            WriteColourAt(4, ProtFlag36, SetuFlag10, chr(Slot19[ProtFlag36].v));
           end;
           LastKey := 0;
         end;
@@ -259,12 +259,12 @@ procedure RunProtoCfg3;
       FormatHelpListFiles(18);
     end;
   begin
-    OpenWindow(CentreCol - 23, 4, CentreCol + 22, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Internal protocols ');
-    UserFlag51 := SetuFlag31;
-    ProcessWindows(22, 1, 22, 16, 179);
+    OpenWindow(CentreCol - 23, 4, CentreCol + 22, 21, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Internal protocols ');
+    UserFlag50 := ConfFlag30;
+    ProcessWindows(22, 1, 22, 16, DialFlag4);
     PutCellChar(22, 0, UserFlag3);
     PutCellChar(22, 17, UserFlag4);
-    UserFlag51 := SetuFlag33;
+    UserFlag50 := UserFlag9;
     WriteAt(2, 1, 'Enable protocols');
     WriteAt(2, 2, 'CPS adjust');
     WriteAt(27, 2, '%');
@@ -279,7 +279,7 @@ procedure RunProtoCfg3;
     WriteAt(2, 13, 'Zmodem signature');
     WriteAt(2, 14, 'Auto upload');
     WriteAt(2, 16, 'ASCII send/receive');
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     WriteAt(2, 6, 'Zmodem/ZedZap:');
     WriteAt(24, 2, LongStr(ProtFlag29));
     WriteAt(24, 3, LongStr(ProtFlag30));
@@ -297,20 +297,20 @@ procedure RunProtoCfg3;
       HelpBufPtr := @ShowContextHelp;
       FormatHelpListFiles(18);
       ConfFlag2 := 0;
-      SetuFlag5 := 0;
+      SetuFlag4 := 0;
       ProtFlag3 := 0;
       ProtFlag5 := 0;
-      LastKey := PickItem(1, 16, ProtFlag35, SetuFlag36, 1, 21, 1);
+      LastKey := PickItem(1, 16, ProtFlag35, ConfFlag31, 1, 21, 1);
       if LastKey<>27 then begin
         case ProtFlag35 of
           1: begin
             ShowProtoCfgProtocol;
           end;
           2: begin
-            SetuNum5 := DrawWinPick3(24, 2, SetuFlag34, SetuFlag35, 3, 100, ProtFlag29);
+            SetuNum4 := DrawWinPick3(24, 2, SetuFlag10, SetuFlag11, 3, 100, ProtFlag29);
           end;
           3: begin
-            SetuNum5 := DrawWinPick3(24, 3, SetuFlag34, SetuFlag35, 3, 250, ProtFlag30);
+            SetuNum4 := DrawWinPick3(24, 3, SetuFlag10, SetuFlag11, 3, 250, ProtFlag30);
           end;
           4: begin
             ToggleYesNo(24, 4, ProtFlag31);
@@ -334,7 +334,7 @@ procedure RunProtoCfg3;
             ToggleYesNo(24, 12, ProtFlag27);
           end;
           13: begin
-            SetuNum5 := GetTermEng3(24, 13, 13, ProtArea);
+            SetuNum4 := GetTermEng3(24, 13, 13, ProtArea);
           end;
           14: begin
             ToggleYesNo(24, 14, ProtFlag28);
@@ -353,46 +353,46 @@ procedure RunProtoCfg3;
     { External protocols settings and help. }
     procedure ShowProtoCfgProtocol2;
     begin
-      WriteColourAt(22, 14, SetuFlag34, PadRight(Slot65[ProtFlag40].v, 20));
-      for FileNum19 := 1 to 20 do begin
-        WriteAt((FileNum19 shl 1) + 20, 15, HexOctet(ProtBuf10Buffer[ProtFlag40][FileNum19]));
+      WriteColourAt(22, 14, SetuFlag10, PadRight(Slot64[ProtFlag40].v, 20));
+      for CallNum := 1 to 20 do begin
+        WriteAt((CallNum shl 1) + 20, 15, HexOctet(ProtBuf9Buffer[ProtFlag40][CallNum]));
       end;
     end;
   begin
-    OpenWindow(CentreCol - 20, 6, CentreCol + 13, 19, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' External protocols ');
+    OpenWindow(CentreCol - 20, 6, CentreCol + 13, 19, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' External protocols ');
     repeat
       SetHelpTopic('PROTOCOL.HLP', '^hExternal protocols^n');
-      for FileNum19 := 1 to 12 do begin
-        UserFlag51 := FileFlag16;
-        if (Slot15[FileNum19 + 10].v)<>0 then begin
-          WriteAt(2, FileNum19Value, chr(FileFlag17));
+      for CallNum := 1 to 12 do begin
+        UserFlag50 := FileFlag14;
+        if (Slot16[CallNum + 10].v)<>0 then begin
+          WriteAt(2, CallNumValue, chr(FileFlag15));
         end else begin
-          WriteAt(2, FileNum19Value, ' ');
+          WriteAt(2, CallNumValue, ' ');
         end;
-        UserFlag51 := SetuFlag34;
-        WriteAt(4, FileNum19Value, PadRight(Slot13[FileNum19 + 10].v, 20));
+        UserFlag50 := SetuFlag10;
+        WriteAt(4, CallNumValue, PadRight(Slot14[CallNum + 10].v, 20));
       end;
       FormatHelpListFiles(21);
       ConfFlag3 := 1;
       ConfNum := 32;
       HelpBufPtr := @ShowContextHelp;
-      LastKey := PickItem(1, 12, ProtFlag38, SetuFlag36, 1, 0, 1);
+      LastKey := PickItem(1, 12, ProtFlag38, ConfFlag31, 1, 0, 1);
       if LastKey=32 then begin
-        Slot15[ProtFlag38 + 10].v := byte((Slot15[ProtFlag38 + 10].v)=0);
+        Slot16[ProtFlag38 + 10].v := byte((Slot16[ProtFlag38 + 10].v)=0);
       end else begin
         if LastKey<>27 then begin
           ProtFlag40 := ProtFlag38 + 10;
           if ProtFlag40 in [11..22] then begin
-            OpenWindow(CentreCol - 39, 1, CentreCol + 40, 24, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
+            OpenWindow(CentreCol - 39, 1, CentreCol + 40, 24, ConfFlag30, UserFlag9, 3, 0, HostFlag27,
   ' Change protocol ');
-            UserFlag51 := SetuFlag31;
-            WriteAt(0, 16, 'Ã'+RepeatChar(196, 78)+'´');
-            for FileNum19 := 1 to 15 do begin
-              WriteAt(20, FileNum19Value, '³');
+            UserFlag50 := ConfFlag30;
+            WriteAt(0, 16, chr(SmarFlag3)+RepeatChar(TranFlag, 78)+chr(SmarFlag4));
+            for CallNum := 1 to 15 do begin
+              WriteAt(20, CallNumValue, chr(DialFlag4));
             end;
             WriteAt(20, 0, chr(UserFlag3));
             WriteAt(20, 16, 'Á');
-            UserFlag51 := SetuFlag33;
+            UserFlag50 := UserFlag9;
             WriteAt(2, 1, 'Protocol name');
             WriteAt(2, 2, 'Information');
             WriteAt(2, 3, '[Path]+Filename');
@@ -404,8 +404,8 @@ procedure RunProtoCfg3;
             WriteAt(2, 11, 'Upload parameters');
             WriteAt(2, 12, 'Download param.');
             WriteAt(2, 13, 'Auto-download');
-            WriteAt(22, 9, '!P=COM1-8  !C=COM0-7  !0=DownloadPath  !E=No COMMAND.COM');
-            WriteAt(22, 10, '!M=Swap mem.  !W=Wait after  !B=Baud  !I=Irq  !A=Address');
+            WriteAt(22, 9, '!P=COM1-8   !C=COM0-7   !0=DownPath   !E=No COMMAND.COM');
+            WriteAt(22, 10, '!M=Swap !W=Wait  !B=Baud !L=LinkRate  !I=Irq !A=Address');
             WriteAt(2, 14, 'Signature');
             WriteAt(2, 15, 'Signature hex');
             WriteAt(2, 17, 'If [Path] not is used, protocol path will be used instead.');
@@ -414,51 +414,51 @@ procedure RunProtoCfg3;
             WriteAt(2, 20, 'protocol with the ASCII download (PgDn,A), and then convert the bytes to');
             WriteAt(2, 21, 'hex. Just a small part of the signature 5-10 chars at the most it depends');
             WriteAt(2, 22, 'on how redundant the characters are. All 00 at the end is ignored.');
-            UserFlag51 := SetuFlag34;
-            WriteAt(22, 1, Slot13[ProtFlag40].v);
-            WriteAt(22, 2, Slot14[ProtFlag40].v);
-            WriteAt(22, 3, Slot55[ProtFlag40].v);
-            WriteAt(22, 4, YesNo(Slot57[ProtFlag40].v));
-            WriteAt(22, 5, YesNo(Slot34[ProtFlag40].v));
-            WriteAt(22, 6, YesNo(Slot35[ProtFlag40].v));
-            WriteAt(22, 7, YesNo(Slot25[ProtFlag40].v));
-            WriteAt(22, 8, chr(Slot16[ProtFlag40].v));
-            WriteAt(22, 11, Slot58[ProtFlag40].v);
-            WriteAt(22, 12, Slot60[ProtFlag40].v);
-            WriteAt(22, 13, YesNo(Slot62[ProtFlag40].v));
+            UserFlag50 := SetuFlag10;
+            WriteAt(22, 1, Slot14[ProtFlag40].v);
+            WriteAt(22, 2, Slot15[ProtFlag40].v);
+            WriteAt(22, 3, Slot54[ProtFlag40].v);
+            WriteAt(22, 4, YesNo(Slot56[ProtFlag40].v));
+            WriteAt(22, 5, YesNo(Slot33[ProtFlag40].v));
+            WriteAt(22, 6, YesNo(Slot34[ProtFlag40].v));
+            WriteAt(22, 7, YesNo(Slot26[ProtFlag40].v));
+            WriteAt(22, 8, chr(Slot17[ProtFlag40].v));
+            WriteAt(22, 11, Slot57[ProtFlag40].v);
+            WriteAt(22, 12, Slot59[ProtFlag40].v);
+            WriteAt(22, 13, YesNo(Slot61[ProtFlag40].v));
             ShowProtoCfgProtocol2;
             repeat
               SetHelpTopic('PROTOCOL.HLP', '^t Change protocol ^m');    { Select help for this screen. }
               FormatHelpListFiles(22);
               ConfFlag2 := 0;
               ProtFlag4 := 0;
-              ConfFlag10 := 0;
+              ConfFlag11 := 0;
               HelpBufPtr := @ShowContextHelp;
-              SetuNum5 := PickItem(1, 15, ProtFlag39, SetuFlag36, 1, 19, 1);
-              if SetuNum5<>27 then begin
+              SetuNum4 := PickItem(1, 15, ProtFlag39, ConfFlag31, 1, 19, 1);
+              if SetuNum4<>27 then begin
                 case ProtFlag39 of
                   1: begin
-                    SetuNum5 := GetTermEng3(22, 1, 20, Slot53[ProtFlag40].v);
+                    SetuNum4 := GetTermEng3(22, 1, 20, Slot52[ProtFlag40].v);
                   end;
                   2: begin
-                    SetuNum5 := GetTermEng3(22, 2, 40, Slot54[ProtFlag40].v);
+                    SetuNum4 := GetTermEng3(22, 2, 40, Slot53[ProtFlag40].v);
                   end;
                   3: begin
                     UserFlag := 1;
-                    SetuNum5 := GetTermEng3(22, 3, 50, Slot56[ProtFlag40].v);
+                    SetuNum4 := GetTermEng3(22, 3, 50, Slot55[ProtFlag40].v);
                     UserFlag := 0;
-                    ImpoFlag7 := 0;
-                    if (pos(':', Slot55[ProtFlag40].v)=0) and (pos('\', Slot55[ProtFlag40].v)=0) then begin
-                      ImpoFlag7Text := ExtPArea;
+                    ImpoFlag8 := 0;
+                    if (pos(':', Slot54[ProtFlag40].v)=0) and (pos('\', Slot54[ProtFlag40].v)=0) then begin
+                      ImpoFlag8Text := ExtPArea;
                     end;
-                    ImpoFlag7Text := ImpoFlag7Text+Slot55[ProtFlag40].v;
-                    UIFlag45Text := ImpoFlag7Text;
-                    if RunTermUI5(ImpoFlag7Text, 50, 1, 1)<>0 then begin
+                    ImpoFlag8Text := ImpoFlag8Text+Slot54[ProtFlag40].v;
+                    UIFlag41Text := ImpoFlag8Text;
+                    if RunTermUI5(ImpoFlag8Text, 50, 1, 1)<>0 then begin
                     end;
-                    if UIFlag45Text<>ImpoFlag7Text then begin
-                      Slot56[ProtFlag40].v := ImpoFlag7Text;
+                    if UIFlag41Text<>ImpoFlag8Text then begin
+                      Slot55[ProtFlag40].v := ImpoFlag8Text;
                     end;
-                    WriteAt(22, 3, PadRight(Slot55[ProtFlag40].v, 50));
+                    WriteAt(22, 3, PadRight(Slot54[ProtFlag40].v, 50));
                   end;
                   4: begin
                     ToggleYesNo(22, 4, ProtFlag6Buffer[ProtFlag40]);
@@ -476,48 +476,48 @@ procedure RunProtoCfg3;
                     ProcessProtoCfgKey(22, 8, ProtFlag10Buffer[ProtFlag40]);
                   end;
                   11: begin
-                    SetuNum5 := GetTermEng3(22, 11, 56, Slot59[ProtFlag40].v);
+                    SetuNum4 := GetTermEng3(22, 11, 56, Slot58[ProtFlag40].v);
                   end;
                   12: begin
-                    SetuNum5 := GetTermEng3(22, 12, 56, Slot61[ProtFlag40].v);
+                    SetuNum4 := GetTermEng3(22, 12, 56, Slot60[ProtFlag40].v);
                   end;
                   13: begin
                     ToggleYesNo(22, 13, ProtFlag11Buffer[ProtFlag40]);
                   end;
                   14: begin
-                    fillchar(ImpoFlag7Text, 256, 0);
-                    ImpoFlag7Text := Slot65[ProtFlag40].v;
-                    fillchar(ProtBuf10Buffer2[ProtFlag40], 21, 0);
-                    SetuNum5 := GetTermEng3(22, 14, 20, ImpoFlag7Text);
-                    Slot64[ProtFlag40].v := ImpoFlag7Text;
+                    fillchar(ImpoFlag8Text, 256, 0);
+                    ImpoFlag8Text := Slot64[ProtFlag40].v;
+                    fillchar(ProtBuf9Buffer2[ProtFlag40], 21, 0);
+                    SetuNum4 := GetTermEng3(22, 14, 20, ImpoFlag8Text);
+                    Slot63[ProtFlag40].v := ImpoFlag8Text;
                     ShowProtoCfgProtocol2;
                   end;
                   15: begin
-                    WinPFlag9 := 0;
+                    WinPFlag10 := 0;
                     UserFlag := 1;
-                    FileNum19 := 1;
-                    while (SetuNum5<>27) and (FileNum19<21) do begin
-                      ImpoFlag7Text := HexOctet(ProtBuf10Buffer[ProtFlag40][FileNum19]);
-                      SetuNum5 := RunWinPick4((FileNum19 shl 1) + 20, 15, SetuFlag34, SetuFlag35, 2, ImpoFlag7Text,
-  ProtocolCharsView);
-                      ProtBuf10Buffer[ProtFlag40][FileNum19] := word(HexToLong(ImpoFlag7Text));
-                      inc(FileNum19);
+                    CallNum := 1;
+                    while (SetuNum4<>27) and (CallNum<21) do begin
+                      ImpoFlag8Text := HexOctet(ProtBuf9Buffer[ProtFlag40][CallNum]);
+                      SetuNum4 := RunWinPick4((CallNum shl 1) + 20, 15, SetuFlag10, SetuFlag11, 2, ImpoFlag8Text,
+  ProtBuf3View);
+                      ProtBuf9Buffer[ProtFlag40][CallNum] := word(HexToLong(ImpoFlag8Text));
+                      inc(CallNum);
                     end;
-                    FileNum19 := 20;
-                    while (FileNum19>0) and (ProtBuf10Buffer[ProtFlag40][FileNum19]=0) do begin
-                      dec(FileNum19);
+                    CallNum := 20;
+                    while (CallNum>0) and (ProtBuf9Buffer[ProtFlag40][CallNum]=0) do begin
+                      dec(CallNum);
                     end;
-                    Slot63[ProtFlag40].v := FileNum19Value;
+                    Slot62[ProtFlag40].v := CallNumValue;
                     UserFlag := 0;
-                    WinPFlag9 := 1;
-                    SetuNum5 := 0;
+                    WinPFlag10 := 1;
+                    SetuNum4 := 0;
                     ShowProtoCfgProtocol2;
                   end;
                 end;
-                SetuNum5 := 0;
+                SetuNum4 := 0;
               end;
-            until SetuNum5=27;
-            SetuNum5 := 0;
+            until SetuNum4=27;
+            SetuNum4 := 0;
             CloseWindow;
           end;
           LastKey := 0;
@@ -527,28 +527,28 @@ procedure RunProtoCfg3;
     CloseWindow;
   end;
 begin
-  OpenWindow(CentreCol - 22, 8, CentreCol + 22, 13, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Protocol options ');
-  UserFlag51 := SetuFlag31;
-  for FileNum19 := 1 to 4 do begin
-    WriteAt(17, FileNum19Value, '³');
+  OpenWindow(CentreCol - 22, 8, CentreCol + 22, 13, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Protocol options ');
+  UserFlag50 := ConfFlag30;
+  for CallNum := 1 to 4 do begin
+    WriteAt(17, CallNumValue, chr(DialFlag4));
   end;
   WriteAt(17, 0, chr(UserFlag3));
   WriteAt(17, 5, chr(UserFlag4));
-  UserFlag51 := SetuFlag33;
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, 'Internal');
   WriteAt(2, 2, 'External');
   WriteAt(2, 3, 'Default');
   WriteAt(2, 4, 'Allow auto');
-  WriteColourAt(19, 4, SetuFlag34, YesNo(ProtFlag33));
+  WriteColourAt(19, 4, SetuFlag10, YesNo(ProtFlag33));
   repeat
     SetHelpTopic('PROTOCOL.HLP', '');                                   { Select help for this screen. }
     HelpBufPtr := @ShowContextHelp;
     SetProtoCfg(ProtFlag32);
-    WriteColourAt(19, 3, SetuFlag34, PadProtoCfg(ProtFlag32));
+    WriteColourAt(19, 3, SetuFlag10, PadProtoCfg(ProtFlag32));
     FormatHelpListFiles(17);
     ConfFlag2 := 0;
-    ConfFlag13 := 0;
-    LastKey := PickItem(1, 4, ProtFlag34, SetuFlag36, 1, 16, 1);
+    ConfFlag14 := 0;
+    LastKey := PickItem(1, 4, ProtFlag34, ConfFlag31, 1, 16, 1);
     if LastKey<>27 then begin
       case ProtFlag34 of
         1: begin
@@ -560,8 +560,8 @@ begin
         3: begin
           SetHelpTopic('PROTOCOL.HLP', '^hDefault^n');
           HelpBufPtr := @ShowContextHelp;
-          SetuNum5 := RunConfig5(ProtFlag32, ' Select default protocol ', 0);
-          ExtPFlag := ProtFlag32;
+          SetuNum4 := RunConfig5(ProtFlag32, ' Select default protocol ', 0);
+          ExtPFlag2 := ProtFlag32;
         end;
         4: begin
           ToggleYesNo(19, 4, ProtFlag33);

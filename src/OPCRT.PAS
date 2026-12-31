@@ -29,11 +29,11 @@ var
   OpCrTotal2Ptr: pointer absolute OpCrTotal2;
   OpCrFlag9View: TCharArray6 absolute OpCrFlag9;
   OpCrFlag10View: TCharArray6 absolute OpCrFlag10;
-  Slot176: byte absolute Input;
-  Slot177: text absolute Input;
-Slot178: record case byte of 0: (p: array[1..22] of byte); 1: (q: array[1..22] of byte; v: word) end absolute Input;
-  Slot179: byte absolute Output;
-  Slot180: text absolute Output;
+  Slot175: byte absolute Input;
+  Slot176: text absolute Input;
+Slot177: record case byte of 0: (p: array[1..22] of byte); 1: (q: array[1..22] of byte; v: word) end absolute Input;
+  Slot178: byte absolute Output;
+  Slot179: text absolute Output;
 {$L CRTA}
 {$F-}
 function GetAdapterType: byte; forward;
@@ -124,7 +124,7 @@ end;
 { Write a line of text. }
 procedure FlushScreen;
 begin
-  if (OpCrFlag<>0) and (cseg<>Slot178.v) and (Slot178.v<>OpCrNum2) then begin
+  if (OpCrFlag<>0) and (cseg<>Slot177.v) and (Slot177.v<>OpCrNum2) then begin
     writeln(output, 'Screen unit error!');
     halt(1);
   end;
@@ -139,8 +139,8 @@ end;
 { Done crt. }
 procedure DoneCrt;
 var
-  Buf190: array[1..4] of byte;
-  Addr: pointer absolute Buf190;
+  Buf194: array[1..4] of byte;
+  Addr: pointer absolute Buf194;
 begin
   mark(Addr);
   asm
@@ -149,7 +149,7 @@ begin
     mov ax,word ptr cs:[bx-5]
     mov OpCrNum2,ax
   end;
-  if Slot178.v<>OpCrNum2 then begin
+  if Slot177.v<>OpCrNum2 then begin
     FlushScreen;
   end;
 end;
@@ -180,7 +180,7 @@ procedure StopTone; external;
 begin
   SaveCrtState;
   DoneCrt;
-  MainFlag11 := 1;
+  MainFlag10 := 1;
   OpCrFlag3 := 0;
   getcbreak(boolean(OpCrFlag7));
   setcbreak(boolean(0));
@@ -197,10 +197,10 @@ begin
   if OpCrFlag6=3 then begin
     SetMonoCursor(1);
   end;
-  AssignConsole(Slot176);
-  reset(Slot177);
-  AssignConsole(Slot179);
-  rewrite(Slot180);
+  AssignConsole(Slot175);
+  reset(Slot176);
+  AssignConsole(Slot178);
+  rewrite(Slot179);
   case PWordAt02(OpCrTotal2)^ of
     1543: begin
       if OpCrFlag4=7 then begin

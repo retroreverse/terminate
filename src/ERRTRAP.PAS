@@ -9,7 +9,7 @@ procedure SetErrTrap;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 var
-  Slot101: integer absolute ExitCode;
+  Slot122: integer absolute ExitCode;
   ErrTBufCount: longint absolute ErrTBuf;
   ErrTBufPtr: pointer absolute ErrTBuf;
   ErrTTotal2Word: word absolute ErrTTotal2;
@@ -27,7 +27,7 @@ begin
   end;
   if Arg<>0 then begin
     move(ErrTFlag3, ErrTBufPtr^, 5);
-    Slot101 := 0;
+    Slot122 := 0;
     ErrTTotal := longint(Arg2);
     setintvec(0, @RunErrTrap3);
   end else begin
@@ -61,7 +61,7 @@ end;
 function ErrTrapSetVector2: byte;
 var
   Val: byte;
-  Buf190: array[1..2] of byte;
+  Buf194: array[1..2] of byte;
   Val2: byte;
   Val3: byte absolute Val2;
   Addr: pointer absolute Val2;

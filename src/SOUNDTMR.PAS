@@ -91,12 +91,12 @@ end;
 { Poll the timer state. }
 procedure PollSoundTmr(Arg: word);
 var
-  Buf190: array[1..4] of byte;
-  Total8: longint absolute Buf190;
-  Buf191: array[1..4] of byte;
-  Total9: longint absolute Buf191;
-  Buf192: array[1..4] of byte;
-  Total10: longint absolute Buf192;
+  Buf194: array[1..4] of byte;
+  Total8: longint absolute Buf194;
+  Buf195: array[1..4] of byte;
+  Total9: longint absolute Buf195;
+  Buf196: array[1..4] of byte;
+  Total10: longint absolute Buf196;
 begin
   Total8 := 4194412;
   Total10 := PLongAt0(Total8)^;

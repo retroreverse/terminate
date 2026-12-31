@@ -5,7 +5,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-ROOT = os.environ.get("DEDOS_WORKSPACE", str(Path(__file__).resolve().parents[4]))
+ROOT = os.environ.get("DEDOS_WORKSPACE") or str(Path(__file__).resolve().parents[4])
 EMU = os.environ.get("EMU2", ROOT + "/tools/emu2/emu2")
 HOMES = {"tp700": ROOT + "/toolchains/tp700"}
 

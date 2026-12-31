@@ -12,57 +12,57 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, Dialogs, TermUI, PhoneImp, TermUtil, CpuProbe, WinPick, KeyInput, Windows, MenuFmt,
   StrUtil, OpCrt;
 type
-  TFields=record case byte of 0: (Temp: string); 1: (Val: byte); 2: (Temp2: TStr30); 3: (Buf190: array[0..30] of byte;
-Temp3: string); 4: (Buf191: array[0..30] of byte; Val2: byte); 5: (Buf192: array[0..30] of byte; Temp4: TStr24); 6: (
-  Buf193: array[0..63] of byte; Temp5: string); 7: (Buf194: array[0..63] of byte; Val3: byte); 8: (Buf195: array[0..63] of
-byte; Temp6: TStr8); 9: (Buf196: array[0..75] of byte; Temp7: string); 10: (Buf197: array[0..75] of byte; Val4: byte);
+  TFields=record case byte of 0: (Temp: string); 1: (Val: byte); 2: (Temp2: TStr30); 3: (Buf194: array[0..30] of byte;
+Temp3: string); 4: (Buf195: array[0..30] of byte; Val2: byte); 5: (Buf196: array[0..30] of byte; Temp4: TStr24); 6: (
+  Buf197: array[0..63] of byte; Temp5: string); 7: (Buf198: array[0..63] of byte; Val3: byte); 8: (Buf199: array[0..63] of
+byte; Temp6: TStr8); 9: (Buf200: array[0..75] of byte; Temp7: string); 10: (Buf201: array[0..75] of byte; Val4: byte);
   11: (
-  Buf198: array[0..75] of byte; Temp8: TStr24); 12: (Buf199: array[0..105] of byte; Temp9: string); 13: (
-  Buf200: array[0..105] of byte; Val5: byte); 14: (Buf201: array[0..105] of byte; Temp10: TStr40); 15: (Buf202:
+  Buf202: array[0..75] of byte; Temp8: TStr24); 12: (Buf203: array[0..105] of byte; Temp9: string); 13: (
+  Buf204: array[0..105] of byte; Val5: byte); 14: (Buf205: array[0..105] of byte; Temp10: TStr40); 15: (Buf206:
   array[0..146] of
-byte; Temp11: string); 16: (Buf203: array[0..146] of byte; Val6: byte); 17: (Buf204: array[0..146] of byte;
-Temp12: TStr40); 18: (Buf205: array[0..189] of byte; Temp13: string); 19: (Buf206: array[0..189] of byte; Val7: byte);
+byte; Temp11: string); 16: (Buf207: array[0..146] of byte; Val6: byte); 17: (Buf208: array[0..146] of byte;
+Temp12: TStr40); 18: (Buf209: array[0..189] of byte; Temp13: string); 19: (Buf210: array[0..189] of byte; Val7: byte);
   20: (
-  Buf207: array[0..189] of byte; Temp14: TStr8); 21: (Buf208: array[0..198] of byte; Temp15: string); 22: (Buf209:
+  Buf211: array[0..189] of byte; Temp14: TStr8); 21: (Buf212: array[0..198] of byte; Temp15: string); 22: (Buf213:
   array[0..198]
-of byte; Val8: byte); 23: (Buf210: array[0..198] of byte; Temp16: TStr8); 24: (Buf211: array[0..207] of byte;
-Temp17: string); 25: (Buf212: array[0..207] of byte; Val9: byte); 26: (Buf213: array[0..207] of byte; Temp18: TStr8) end;
+of byte; Val8: byte); 23: (Buf214: array[0..198] of byte; Temp16: TStr8); 24: (Buf215: array[0..207] of byte;
+Temp17: string); 25: (Buf216: array[0..207] of byte; Val9: byte); 26: (Buf217: array[0..207] of byte; Temp18: TStr8) end;
   PFields=^TFields;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  Slot29: longint absolute RandSeed;
-  PhonFlag18View: TStr30 absolute PhonFlag18;
-  CallFlagBuffer: array[0..1] of longint absolute CallFlag;
-  PhonPosn3Count: longint absolute PhonPosn3;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
+  Slot65: longint absolute RandSeed;
+  PhonFlag12View: TStr30 absolute PhonFlag12;
+  CallFlag2Buffer: array[0..1] of longint absolute CallFlag2;
+  CallPosnCount: longint absolute CallPosn;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
   DialTotalBuffer2: array[0..1] of pointer absolute DialTotal;
   DialTotalValue: byte absolute DialTotal;
   DialTotalPtr: pointer absolute DialTotal;
   CallTotal3Word: word absolute CallTotal3;
   ConfBuf9View: TByteArray43 absolute ConfBuf9;
-  CallNum2Value: byte absolute CallNum2;
+  CallNum3Value: byte absolute CallNum3;
   DosStatus: word absolute DosError;                              { DOS result code }
 { Read the system date. }
 procedure PhoneIOReadDate;
 begin
-  fillchar(PhonFlag17, 101, 0);
+  fillchar(PhonFlag11, 101, 0);
   fillchar(DialTotalValue, 2004, 0);
-  PhonFlag21 := 1;
-  PhonFlag20 := 1;
+  PhonFlag15 := 1;
+  PhonFlag14 := 1;
   PhonPosn2 := 1;
-  PhonPosn3Count := 65537;
-  getdate(CallNum, CallNum2, StarNum2, PhonNum4);
-  PhonFlag19 := CallNum2Value;
+  CallPosnCount := 65537;
+  getdate(CallNum2, CallNum3, StarNum3, PhonNum4);
+  PhonFlag13 := CallNum3Value;
 end;
 { Process phone i o. }
 procedure ProcessPhoneIO;
 var
-  Buf214: array[1..2] of byte;
-  Num6: word absolute Buf214;
-  Buf215: array[1..2] of byte;
-  Num7: word absolute Buf215;
+  Buf218: array[1..2] of byte;
+  Num6: word absolute Buf218;
+  Buf219: array[1..2] of byte;
+  Num7: word absolute Buf219;
 begin
-  Slot29 := PhonTotal2 + 3456;
+  Slot65 := PhonTotal2 + 3456;
   for Num6 := 1 to PhonPosn do begin
     for Num7 := 0 to 246 do begin
       mem[seg(DialTotalBuffer2[Num6]^): (ofs(POctetAt2(DialTotalBuffer[Num6])^.v)) + Num7] := (mem[seg(
@@ -74,12 +74,12 @@ end;
 { Read the next block. }
 procedure PhoneIOReadBlock(Arg: longint);
 var
-  Buf216: array[1..128] of byte;
-  Temp19: file absolute Buf216;
-  Buf217: array[1..248] of byte;
-  Val10: byte absolute Buf217;
-  Buf218: array[1..4] of byte;
-  Num8: word absolute Buf218;
+  Buf220: array[1..128] of byte;
+  Temp19: file absolute Buf220;
+  Buf221: array[1..248] of byte;
+  Val10: byte absolute Buf221;
+  Buf222: array[1..4] of byte;
+  Num8: word absolute Buf222;
   Arg2: array[1..2] of byte;
 begin
   assign(Temp19, ExpandEnv(PhonArea2+PhonArea4)+'.BAD');
@@ -88,21 +88,21 @@ begin
   assign(Temp19, ExpandEnv(PhonArea2+PhonArea4)+'.REC');
   rewrite(Temp19, 1);
   FidoNum3 := ioresult;
-  blockread(PhonArea3, PhonFlag17, 101);
+  blockread(PhonArea3, PhonFlag11, 101);
   FidoNum3 := ioresult;
-  PhonFlag21 := 1;
-  PhonFlag20 := 1;
+  PhonFlag15 := 1;
+  PhonFlag14 := 1;
   PhonPosn2 := 1;
-  PhonPosn3Count := 65537;
-  getdate(CallNum, CallNum2, StarNum2, PhonNum4);
-  PhonFlag19 := CallNum2Value;
+  CallPosnCount := 65537;
+  getdate(CallNum2, CallNum3, StarNum3, PhonNum4);
+  PhonFlag13 := CallNum3Value;
   CallTotal3 := Arg;
   CallTotal4 := 101;
   CallTotal3 := CallTotal3 - CallTotal4;
   CallTotal5 := 247;
   CallTotal3 := CallTotal3 div CallTotal5;
   PhonPosn := CallTotal3Word;
-  blockwrite(Temp19, PhonFlag17, 101);                                  { Write the buffered data. }
+  blockwrite(Temp19, PhonFlag11, 101);                                  { Write the buffered data. }
   FidoNum3 := ioresult;
   repeat
     PhoneImpClearBuffer(Val10);
@@ -126,18 +126,18 @@ end;
 { Confirm Insert DAN BBS in top. }
 procedure PhoneIOReadBlockPhonebook;
 var
-  Buf215: array[1..4] of byte;
-  Total8: longint absolute Buf215;
-  Buf219: array[1..2] of byte;
-  Num9: word absolute Buf219;
+  Buf219: array[1..4] of byte;
+  Total8: longint absolute Buf219;
+  Buf223: array[1..2] of byte;
+  Num9: word absolute Buf223;
   Val11: byte;
   Val12: byte absolute Val11;
 begin
-  if FidoFlag26<>0 then begin
+  if FidoFlag27<>0 then begin
     PhoneIOWriteBlockPhonebook(0);
   end;
-  FidoFlag26 := 0;
-  fillchar(PhonFlag17, 101, 0);
+  FidoFlag27 := 0;
+  fillchar(PhonFlag11, 101, 0);
   assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
   reset(PhonArea3, 1);
   FidoNum3 := ioresult;
@@ -179,69 +179,69 @@ begin
     end;
   end;
   if FidoNum3=0 then begin
-    blockread(PhonArea3, PhonFlag17, 101);                              { Read the next block. }
+    blockread(PhonArea3, PhonFlag11, 101);                              { Read the next block. }
     if ((247 * PhonPosn) + 8192)>maxavail then begin
       ShowErrorMessage('Not enough memory to load phonebook', 1);
       PhoneIOReadDate;
       exit;
     end;
-    if (SetuFlag60<>0) and (PhonPosn<>0) then begin
-      PhonFlag20 := 1;
+    if (SetuFlag35<>0) and (PhonPosn<>0) then begin
+      PhonFlag14 := 1;
       PhonPosn2 := 1;
     end;
     if PhonPosn>500 then begin
       PhonPosn := 500;
     end;
     Val12 := 0;
-    for SetuNum5 := 0 to PhonPosn do begin
-      getmem(DialTotalBuffer2[SetuNum5], 249);
-      PWordAt02(DialTotalBuffer[SetuNum5])^ := 0;
-      PhoneImpClearBuffer(POctetAt2(DialTotalBuffer[SetuNum5])^.v);
-      blockread(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum5])^.v, 247);
+    for SetuNum4 := 0 to PhonPosn do begin
+      getmem(DialTotalBuffer2[SetuNum4], 249);
+      PWordAt02(DialTotalBuffer[SetuNum4])^ := 0;
+      PhoneImpClearBuffer(POctetAt2(DialTotalBuffer[SetuNum4])^.v);
+      blockread(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum4])^.v, 247);
       if ioresult<>0 then begin
         if Val12=0 then begin
           ShowErrorMessage('Error in phonebook adjusting size', 1);
         end;
         Val12 := 1;
-        freemem(DialTotalBuffer2[SetuNum5], 249);
+        freemem(DialTotalBuffer2[SetuNum4], 249);
         dec(PhonPosn);
       end;
     end;
     close(PhonArea3);
     FidoNum3 := ioresult;
     assign(PhonArea3, ExpandEnv(PhonArea2+PhonArea4)+'.FON');
-    FidoFlag26 := 1;
-    if PhonFlag17<>0 then begin
+    FidoFlag27 := 1;
+    if PhonFlag11<>0 then begin
       ShowTermUtil('Decrypting phone directory');
       ProcessPhoneIO;
       CloseWindow;
     end;
-    if (PLongAt229(DialTotal)^.v)>864000 then begin
+    if ((PLongAt229(DialTotal)^.v)>864000) or ((PLongAt229(DialTotal)^.v)<0) then begin
       PLongAt229(DialTotal)^.v := 0;
     end;
     if (pos('.9', PhonArea)=0) and (pos('1.', PhonArea)=0) then begin
-      for SetuNum5 := 1 to PhonPosn do begin
-        if ((POctetAt33(DialTotalBuffer[SetuNum5])^.v)=25) or (((POctetAt58(DialTotalBuffer[SetuNum5])^.v)>12) and ((
+      for SetuNum4 := 1 to PhonPosn do begin
+        if ((POctetAt33(DialTotalBuffer[SetuNum4])^.v)=25) or (((POctetAt58(DialTotalBuffer[SetuNum4])^.v)>12) and ((
   POctetAt58(
-DialTotalBuffer[SetuNum5])^.v)<255)) then begin
-          delete(PText255At33(DialTotalBuffer[SetuNum5])^.v, 1, 1);
-          POctetAt58(DialTotalBuffer[SetuNum5])^.v := 0;
+DialTotalBuffer[SetuNum4])^.v)<255)) then begin
+          delete(PText255At33(DialTotalBuffer[SetuNum4])^.v, 1, 1);
+          POctetAt58(DialTotalBuffer[SetuNum4])^.v := 0;
         end;
-        if ((POctetAt76(DialTotalBuffer[SetuNum5])^.v)<1) or ((POctetAt76(DialTotalBuffer[SetuNum5])^.v)>3) then begin
-          POctetAt76(DialTotalBuffer[SetuNum5])^.v := 1;
+        if ((POctetAt76(DialTotalBuffer[SetuNum4])^.v)<1) or ((POctetAt76(DialTotalBuffer[SetuNum4])^.v)>3) then begin
+          POctetAt76(DialTotalBuffer[SetuNum4])^.v := 1;
         end;
-        inc(POctetAt75(DialTotalBuffer[SetuNum5])^.v);
+        inc(POctetAt75(DialTotalBuffer[SetuNum4])^.v);
       end;
     end;
     if pos('1.00', PhonArea)=1 then begin
-      for SetuNum5 := 1 to PhonPosn do begin
-        if (POctetAt76(DialTotalBuffer[SetuNum5])^.v)=4 then begin
-          POctetAt76(DialTotalBuffer[SetuNum5])^.v := 6;
+      for SetuNum4 := 1 to PhonPosn do begin
+        if (POctetAt76(DialTotalBuffer[SetuNum4])^.v)=4 then begin
+          POctetAt76(DialTotalBuffer[SetuNum4])^.v := 6;
         end;
       end;
     end;
-    getdate(CallNum, CallNum2, StarNum2, PhonNum4);                     { Read the system date. }
-    if (InfoFlag83<>0) and (PhonFlag19<>CallNum2) then begin
+    getdate(CallNum2, CallNum3, StarNum3, PhonNum4);                    { Read the system date. }
+    if (FidoFlag12<>0) and (PhonFlag13<>CallNum3) then begin
       LastKey := 89;
       ShowTermUtil('Update monthly costs ?  Y/n    ');
       StartClock(8);
@@ -253,14 +253,14 @@ DialTotalBuffer[SetuNum5])^.v)<255)) then begin
         LastKey := ReadKeyCode;
       end;
       if (GetWinPick10(LastKey)=89) or (LastKey=13) then begin
-        if PhonFlag19>CallNum2 then begin
-          Num9 := (CallNum2 + 12) - PhonFlag19;
+        if PhonFlag13>CallNum3 then begin
+          Num9 := (CallNum3 + 12) - PhonFlag13;
         end else begin
-          Num9 := CallNum2 - PhonFlag19;
+          Num9 := CallNum3 - PhonFlag13;
         end;
-        for SetuNum5 := 1 to Num9 do begin
+        for SetuNum4 := 1 to Num9 do begin
           for PhonNum3 := 2 to 12 do begin
-            CallFlagBuffer[PhonNum3 - 1] := CallFlagBuffer[PhonNum3];
+            CallFlag2Buffer[PhonNum3 - 1] := CallFlag2Buffer[PhonNum3];
           end;
         end;
         CallTotal3 := 0;
@@ -270,36 +270,36 @@ DialTotalBuffer[SetuNum5])^.v)<255)) then begin
         end;
         inc(CallTotal, CallTotal3);
         CallTotal2 := 0;
-        PhonFlag19 := CallNum2Value;
+        PhonFlag13 := CallNum3Value;
       end;
       ScanWinPick2;
     end;
   end else begin
     ShowErrorMessage('No phone directory found, creating new', 1);
     PhoneIOReadDate;
-    PhonFlag18View := 'Private phonebook';
+    PhonFlag12View := 'Private phonebook';
     getmem(DialTotalPtr, 249);                                          { Allocate the work area. }
     PhoneImpClearBuffer(POctetAt2(DialTotal)^.v);
     PWordAt02(DialTotal)^ := 0;
     PText40At108(DialTotal)^.v := 'Manual dial';
-    FidoFlag23 := 1;
-    if StarFlag16<>3 then begin
-      FidoFlag23 := ConfirmChoice('Insert DAN BBS in top', 0, 0);
+    FidoFlag25 := 1;
+    if StarFlag17<>3 then begin
+      FidoFlag25 := ConfirmChoice('Insert DAN BBS in top', 0, 0);
     end;
-    if FidoFlag23<>0 then begin
-      for SetuNum5 := 1 to 14 do begin
+    if FidoFlag25<>0 then begin
+      for SetuNum4 := 1 to 14 do begin
         inc(PhonPosn);
         getmem(DialTotalBuffer2[PhonPosn], 249);
         PWordAt02(DialTotalBuffer[PhonPosn])^ := 0;
         PhoneImpClearBuffer(POctetAt2(DialTotalBuffer[PhonPosn])^.v);
       end;
-      PhonPosn4 := PhonPosn;
+      CallPosn2 := PhonPosn;
       PText30At2(PhonTotal3)^.v := 'ÄGet newest Terminate hereÄ';
       PText24At33(PhonTotal3)^.v := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
       PText30At2(PhonTotal4)^.v := ' ÚÄÄÄÄÄÄÄÄ¿';
-      PText30At2(PhonTotal5)^.v := ' ³        À¿    (ZyXEL)';
-      PText30At2(PhonTotal6)^.v := ' ³  ÚÄÄ¿   ³    (Hst/v32bis)';
-      PText30At2(PhonTotal7)^.v := ' ³  ÀÄÄÙ   ³    (ISDN)';
+      PText30At2(PhonTotal5)^.v := ' ³        À¿     ZyXEL';
+      PText30At2(PhonTotal6)^.v := ' ³  ÚÄÄ¿   ³     Hst/v32bis';
+      PText30At2(PhonTotal7)^.v := ' ³  ÀÄÄÙ   ³     ISDN';
       PText30At2(PhonTotal8)^.v := ' ³ AN BBS ÚÙ';
       PText30At2(PhonTotal9)^.v := ' ÀÄÄÄÄÄÄÄÄÙ';
       PText30At2(PhonTotal11)^.v := 'ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ';
@@ -343,18 +343,18 @@ DialTotalBuffer[SetuNum5])^.v)<255)) then begin
       PText30At2(PhonTotal12)^.v := 'Press P for reg./support-sites';
     end;
     PhoneIOWriteBlockPhonebook(1);
-    FidoFlag26 := 1;
+    FidoFlag27 := 1;
   end;
 end;
 { Write the buffered data. }
 function PhoneIOWriteBlockPhonebook(Arg: byte): byte;
 var
-  Buf220: array[1..101] of byte;
-  Temp20: TStr100 absolute Buf220;
+  Buf224: array[1..101] of byte;
+  Temp20: TStr100 absolute Buf224;
 begin
   PhoneIOWriteBlockPhonebook := 0;
-  if SetuFlag70<>0 then begin
-    if SetuFlag89<>0 then begin
+  if SetuFlag45<>0 then begin
+    if SetuFlag65<>0 then begin
       assign(ImpoArea5, ExpandEnv(PhonArea2+PhonArea4)+'.2BK');
       erase(ImpoArea5);
       FidoNum3 := ioresult;
@@ -370,10 +370,10 @@ begin
   end;
   rewrite(PhonArea3, 1);
   if ioresult=0 then begin
-    PhonFlag17 := 0;
+    PhonFlag11 := 0;
     PhonArea := UtilArea;
-    for SetuNum5 := 0 to PhonPosn do begin
-      with PFields(@POctetAt2(DialTotalBuffer[SetuNum5])^.v)^ do begin
+    for SetuNum4 := 0 to PhonPosn do begin
+      with PFields(@POctetAt2(DialTotalBuffer[SetuNum4])^.v)^ do begin
         Temp20 := Temp;
         fillchar(Val, 31, 0);
         Temp2 := Temp20;
@@ -403,35 +403,35 @@ begin
         Temp18 := Temp20;
       end;
     end;
-    if SetuFlag63<>0 then begin
-      PhonFlag17 := 1;
+    if SetuFlag38<>0 then begin
+      PhonFlag11 := 1;
       randomize;
       PhonTotal2 := RunStrUtil(40000);
       ProcessPhoneIO;
     end;
-    blockwrite(PhonArea3, PhonFlag17, 101);                             { Write the buffered data. }
+    blockwrite(PhonArea3, PhonFlag11, 101);                             { Write the buffered data. }
     if ioresult<>0 then begin
       TermUIWriteLine('Error saving phonebook', 1);
     end;
-    for SetuNum5 := 0 to PhonPosn do begin
-      blockwrite(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum5])^.v, 247);
+    for SetuNum4 := 0 to PhonPosn do begin
+      blockwrite(PhonArea3, POctetAt2(DialTotalBuffer[SetuNum4])^.v, 247);
       if ioresult<>0 then begin
         TermUIWriteLine('Error saving phonebook', 1);
       end;
       if Arg=0 then begin
-        freemem(DialTotalBuffer2[SetuNum5], 249);
+        freemem(DialTotalBuffer2[SetuNum4], 249);
       end;
     end;
-    if SetuFlag63<>0 then begin
+    if SetuFlag38<>0 then begin
       ProcessPhoneIO;
     end;
     if Arg=0 then begin
-      FidoFlag26 := 0;
+      FidoFlag27 := 0;
       PhonPosn := 0;
     end;
     close(PhonArea3);
     FidoNum3 := ioresult;
-    if SetuFlag66<>0 then begin
+    if SetuFlag41<>0 then begin
       CpuProbeCallDos2;
     end;
     PhoneIOWriteBlockPhonebook := 1;
@@ -440,5 +440,5 @@ begin
   end;
 end;
 begin
-  FidoFlag26 := 0;
+  FidoFlag27 := 0;
 end.

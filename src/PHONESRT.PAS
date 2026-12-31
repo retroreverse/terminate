@@ -10,24 +10,24 @@ uses Dos, Overlay, TermCnst, TermVars, TermHelp, Dialogs, TermUtil, WinPick, Win
 type
   TBlock95=record case byte of 0: (p: array[0..148] of byte; v: byte) end; PField=^TBlock95;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   HelpBufPtr: pointer absolute HelpBuf;
-  PhonPosn3Value: byte absolute PhonPosn3;
-  PhonPosn4Value: byte absolute PhonPosn4;
+  CallPosnValue: byte absolute CallPosn;
+  CallPosn2Value: byte absolute CallPosn2;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
 { Run phone srt. }
 procedure RunPhoneSrt(Arg: integer; Arg2: integer);
 var
-  Buf190: array[1..2] of byte;
-  Idx: integer absolute Buf190;
-  Buf191: array[1..2] of byte;
-  Idx2: integer absolute Buf191;
-  Buf192: array[1..2] of byte;
-  Idx3: integer absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Num6: word absolute Buf193;
-  Buf194: array[1..4] of byte;
-  Total8: longint absolute Buf194;
+  Buf194: array[1..2] of byte;
+  Idx: integer absolute Buf194;
+  Buf195: array[1..2] of byte;
+  Idx2: integer absolute Buf195;
+  Buf196: array[1..2] of byte;
+  Idx3: integer absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Num6: word absolute Buf197;
+  Buf198: array[1..4] of byte;
+  Total8: longint absolute Buf198;
   { Fold the text to upper case. }
   procedure UpperPhoneSrt;
   begin
@@ -38,31 +38,31 @@ var
   end;
 begin
   KeysPosn := -1;
-  for FileNum19 := Arg to Arg2 do begin
-    case PhonFlag39 of
+  for CallNum := Arg to Arg2 do begin
+    case PhonFlag32 of
       2: begin
-        if (POctetAt2(DialTotalBuffer[FileNum19])^.v)=0 then begin
-          PText30At2(DialTotalBuffer[FileNum19])^.v := #255;
+        if (POctetAt2(DialTotalBuffer[CallNum])^.v)=0 then begin
+          PText30At2(DialTotalBuffer[CallNum])^.v := #255;
         end;
       end;
       4: begin
-        if (POctetAt33(DialTotalBuffer[FileNum19])^.v)=0 then begin
-          PText24At33(DialTotalBuffer[FileNum19])^.v := #255;
+        if (POctetAt33(DialTotalBuffer[CallNum])^.v)=0 then begin
+          PText24At33(DialTotalBuffer[CallNum])^.v := #255;
         end;
       end;
       8: begin
-        if (POctetAt108(DialTotalBuffer[FileNum19])^.v)=0 then begin
-          PText40At108(DialTotalBuffer[FileNum19])^.v := #255;
+        if (POctetAt108(DialTotalBuffer[CallNum])^.v)=0 then begin
+          PText40At108(DialTotalBuffer[CallNum])^.v := #255;
         end;
       end;
       9: begin
-        if (PField(DialTotalBuffer[FileNum19])^.v)=0 then begin
-          PText40At149(DialTotalBuffer[FileNum19])^.v := #255;
+        if (PField(DialTotalBuffer[CallNum])^.v)=0 then begin
+          PText40At149(DialTotalBuffer[CallNum])^.v := #255;
         end;
       end;
       10: begin
-        if (POctetAt78(DialTotalBuffer[FileNum19])^.v)=0 then begin
-          PText24At78(DialTotalBuffer[FileNum19])^.v := #255;
+        if (POctetAt78(DialTotalBuffer[CallNum])^.v)=0 then begin
+          PText24At78(DialTotalBuffer[CallNum])^.v := #255;
         end;
       end;
     end;
@@ -74,7 +74,7 @@ begin
       Idx3 := Idx2 - Idx;
       while Idx3>0 do begin
         Num6 := Idx3 + Idx;
-        case PhonFlag39 of
+        case PhonFlag32 of
           2: begin
             if UpperString(PText255At2(DialTotalBuffer[(Idx3 + Arg) - 1])^.v)<=UpperString(PText255At2(DialTotalBuffer[(
   Num6 + word(
@@ -183,31 +183,31 @@ Arg)) - 1])^.v) then begin
     end;
     Idx := Idx div 2;
   end;
-  for FileNum19 := Arg to Arg2 do begin
-    case PhonFlag39 of
+  for CallNum := Arg to Arg2 do begin
+    case PhonFlag32 of
       2: begin
-        if PText255At2(DialTotalBuffer[FileNum19])^.v=#255 then begin
-          POctetAt2(DialTotalBuffer[FileNum19])^.v := 0;
+        if PText255At2(DialTotalBuffer[CallNum])^.v=#255 then begin
+          POctetAt2(DialTotalBuffer[CallNum])^.v := 0;
         end;
       end;
       4: begin
-        if PText255At33(DialTotalBuffer[FileNum19])^.v=#255 then begin
-          POctetAt33(DialTotalBuffer[FileNum19])^.v := 0;
+        if PText255At33(DialTotalBuffer[CallNum])^.v=#255 then begin
+          POctetAt33(DialTotalBuffer[CallNum])^.v := 0;
         end;
       end;
       8: begin
-        if PText255At108(DialTotalBuffer[FileNum19])^.v=#255 then begin
-          POctetAt108(DialTotalBuffer[FileNum19])^.v := 0;
+        if PText255At108(DialTotalBuffer[CallNum])^.v=#255 then begin
+          POctetAt108(DialTotalBuffer[CallNum])^.v := 0;
         end;
       end;
       9: begin
-        if PText255At149(DialTotalBuffer[FileNum19])^.v=#255 then begin
-          PField(DialTotalBuffer[FileNum19])^.v := 0;
+        if PText255At149(DialTotalBuffer[CallNum])^.v=#255 then begin
+          PField(DialTotalBuffer[CallNum])^.v := 0;
         end;
       end;
       10: begin
-        if PText255At78(DialTotalBuffer[FileNum19])^.v=#255 then begin
-          POctetAt78(DialTotalBuffer[FileNum19])^.v := 0;
+        if PText255At78(DialTotalBuffer[CallNum])^.v=#255 then begin
+          POctetAt78(DialTotalBuffer[CallNum])^.v := 0;
         end;
       end;
     end;
@@ -216,8 +216,9 @@ end;
 { Window for Sort menu. }
 procedure ShowPhoneSrtMenu;
 begin
-  OpenWindow(50, 2, 78, 16, SetuFlag31, SetuFlag33, 3, 2, SetuFlag32, ' Sort menu ');
-  UserFlag51 := SetuFlag33;
+  ShowTermUtil4;
+  OpenWindow(50, 2, 78, 16, ConfFlag30, UserFlag9, 3, 2, HostFlag27, ' Sort menu ');
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, 'Set Range (    -    )');
   WriteAt(2, 2, 'Names ascending');
   WriteAt(2, 3, 'Names descending');
@@ -231,34 +232,34 @@ begin
   WriteAt(2, 11, 'Color');
   WriteAt(2, 12, 'Name to use');
   WriteAt(2, 13, 'Baudrate');
-  UserFlag51 := SetuFlag34;
-  WriteAt(13, 1, NumberField(PhonPosn3, 4));
-  WriteAt(18, 1, LongStr(PhonPosn4));
+  UserFlag50 := SetuFlag10;
+  WriteAt(13, 1, NumberField(CallPosn, 4));
+  WriteAt(18, 1, LongStr(CallPosn2));
   SetHelpTopic('PHONEBOO.HLP', '^hS^n');
   repeat
     HelpBufPtr := @ShowContextHelp;
-    LastKey := PickItem(1, 13, PhonFlag39, SetuFlag36, 1, 0, 0);
+    LastKey := PickItem(1, 13, PhonFlag32, ConfFlag31, 1, 0, 0);
     if LastKey<>27 then begin
-      if PhonFlag39=1 then begin
-        UserFlag51 := SetuFlag34;
-        SetuNum5 := DrawWinPick5(13, 1, SetuFlag34, SetuFlag35, 4, 500, PhonPosn3Value);
-        if SetuNum5<>27 then begin
-          SetuNum5 := DrawWinPick5(18, 1, SetuFlag34, SetuFlag35, 4, 500, PhonPosn4Value);
+      if PhonFlag32=1 then begin
+        UserFlag50 := SetuFlag10;
+        SetuNum4 := DrawWinPick5(13, 1, SetuFlag10, SetuFlag11, 4, 500, CallPosnValue);
+        if SetuNum4<>27 then begin
+          SetuNum4 := DrawWinPick5(18, 1, SetuFlag10, SetuFlag11, 4, 500, CallPosn2Value);
         end;
-        if PhonPosn4>PhonPosn then begin
-          PhonPosn4 := PhonPosn;
+        if CallPosn2>PhonPosn then begin
+          CallPosn2 := PhonPosn;
         end;
-        if PhonPosn3>PhonPosn4 then begin
-          PhonPosn3 := PhonPosn4;
+        if CallPosn>CallPosn2 then begin
+          CallPosn := CallPosn2;
         end;
-        UserFlag51 := SetuFlag34;
-        WriteAt(13, 1, NumberField(PhonPosn3, 4));
-        WriteAt(18, 1, PadRight(LongStr(PhonPosn4), 4));
+        UserFlag50 := SetuFlag10;
+        WriteAt(13, 1, NumberField(CallPosn, 4));
+        WriteAt(18, 1, PadRight(LongStr(CallPosn2), 4));
         LastKey := 0;
       end else begin
         if ConfirmChoice('Are you sure you want to sort ?', 0, 0)<>0 then begin
           ShowTermUtil('Sorting');
-          RunPhoneSrt(PhonPosn3, PhonPosn4);
+          RunPhoneSrt(CallPosn, CallPosn2);
           CloseWindow;
           LastKey := 27;
         end;
@@ -266,6 +267,7 @@ begin
     end;
   until LastKey=27;
   CloseWindow;
+  CloseTermUtil;
   LastKey := 0;
 end;
 end.

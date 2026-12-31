@@ -1,295 +1,295 @@
-unit	1.41	1.50	3.00	5.00	role
-AnceOf			OVL95		ancestor of the OVL69 object type
-AnsiAttr	U04F2	U06F1			ANSI foreground and background colours
-ApAbsPcl	U078F	U0F25		O092	APABSPCL (abstract protocol)
-ApAscii	U0775	U0F0C			Async Professional ApAscii
-ApCom	U0950	U0F39		O094	APCOM (com-port layer)
-ApDigi14	U052B	U0BFD		O095	modem result handling, Digi driver, APDIGI14
-ApFax		U0816	OVL56	O074	fax encoder / scan-line tables
-ApFossil	U0537	U0C09	OVL71	O028	com driver thunks (FOSSIL; APFOSSIL)
-ApInt14	U0543	U0C15	OVL72	O029	com driver thunks (INT14 / Digi14; APINT14, APDIGI14)
-ApKermit	U0779	U0F10		O088	Kermit protocol, APKERMIT
-ApMisc	U0A29	U125D		O111	APMISC (messages, string conversion)
-ApPort	U0A1C	U124F		O109	APPORT (port base)
-ApTimer	U095C	U0F46		O108	APTIMER (timers)
-ApUart	U056B	U0CF4		R0B56	APUART (interrupt-driven UART, service routines in UARTISR)
-ApXmodem	U0787	U0F1D		O091	Xmodem protocol, APXMODEM
-ApYmodem	U0783	U0F19		O090	Ymodem protocol
-ApZmodem	U077E	U0F14		O089	Zmodem protocol, APZMODEM
-ApmiApmo				R13D9	APMISC/APMODEM resident part (`$O-`)
-ArchHan2			OVL36		archive handling, resembles OOArchiv
-ArchHand			OVL29		archive handling, resembles OOArchiv
-AsynPr10			OVL105		Async Professional, resembles ApMisc
-AsynPr11			RES16		Async Professional, part of ApMisc
-AsynPro2			OVL86		Async Professional Kermit
-AsynPro3			OVL87		Async Professional protocol
-AsynPro4			OVL88		Async Professional protocol
-AsynPro5			OVL89		Async Professional protocol
-AsynPro6			OVL90		Async Professional protocol
-AsynPro7			OVL93		Async Professional timers (ApTimer)
-AsynPro8			OVL103		Async Professional port (ApPort)
-AsynPro9			OVL104		Async Professional, resembles ApMisc
-AsynProf			RES08		Async Professional UART layer, partly assembler
-BitCrc				R0E70	bit/CRC primitives
-BootInit	U0FA9	U1502			program initialisation
-BorlDos			RES22		Borland Dos
-BorlOver			RES24		Borland Overlay
-BuffStre				O110	buffered-stream object
-Calendar	U0D8F	U12E3		O114	day and month calculations
-CallStat	U07A7	U0843		O024	phonebook copy/search, cost report
-CapiIsdn				O096	CAPI 1.1 ISDN driver (Strathrory)
-CdPlayer	U04FC	U06C9		O032	CD player (MSCDEX)
-CharTran			RES11		character translation tables only (data in the code segment)
-Clos			OVL46		
-ClosFile			OVL52		
-ClosList			OVL79		
-ClosRe10			OVL83		
-ClosRes2			OVL25		
-ClosRes3			OVL39		
-ClosRes4			OVL42		
-ClosRes5			OVL50		
-ClosRes6			OVL54		
-ClosRes7			OVL61		
-ClosRes8			OVL63		
-ClosRes9			OVL80		
-ClosUser			OVL84		
-ColoSele			OVL98		
-CommObj			OVL69	O026	small device-layer objects (com-port object methods)
-CompB				O086	CompuServe B Plus protocol
-Config	U0219	U0226			main configuration menu, upload/batch menus
-ConnStar			OVL62		
-ConnStri			OVL91		
-CostComp				O113	cost computation
-CostEdit	U050F	U0272	OVL13	O013	cost file editor
-CounCode			OVL102		
-Country	U0D88	U1247		O107	country/cost tables
-CpuProbe	U0A13	U0CC4	OVL74	O046	CPU detection (assembler part CPUTYPE)
-DateCalc	U0A2D	U1262		O112	calendar dates and times
-DeviDial				O093	device/dial information
-DgroImag				R192F	DGROUP image
-DialLog	U04DA	U06C3			redial / call window
-Dialer	U07B3	U0838		O022	dialler
-Dialogs	U0224	U0232	OVL02	O002	general services: file copy, emulation tables, password generator, messages
-DiskErro			RES19		
-Dos	DOS	DOS	DOS	DOS	
-DosRtl				R1637	Dos (RTL)
-DosUti17			OVL27		
-DosUti18			OVL38		
-DosUti19			OVL43		
-DosUti20			OVL57		
-DosUti21			OVL60		
-DosUti22			OVL81		
-DosUti23			OVL85		
-DosUti24			OVL92		
-DosUti25			RES10		
-DosUti26			OVL97		
-DosUti27			RES12		
-DosUti28			OVL99		
-DosUti29			OVL100		
-DosUti30			OVL101		
-DosUti31			OVL107		
-DosUti32			APINL		
-DosUti33			ALL		
-DosUti34			G		
-DosUti35			LIB		
-DosUti36			SYSL		
-DosUti37			DGROUP		
-DosUti38				BITA	
-DosUti39				CHARSETS	
-DosUti40				CPUTYPE	
-DosUti41				CRTA	
-DosUti42				DISKA	
-DosUti43				EXECSWAP	
-DosUti44				KEYINT	
-DosUti45				MISCA	
-DosUti46				STRCASE	
-DosUti47				UARTISR	
-DownAsci			RES03		
-DownUplo			OVL76		
-EmsProbe	U04E8	U024F	RES02	R0276	expanded memory detection
-EmsiLink	U04F5	U082A		O051	EMSI mailer handshake
-EmsiReq	U04FF	U06CC			IEMSI / EMSI request
-EntrUser			OVL64		
-EntryEd	U0253	U026F			phonebook entry editor
-ErrTrap		U0473	RES04	O033	run-time error reporting
-ErroAddr			OVL33		
-ErroStat			OVL53		
-ExecSwap	U00DB	U00E8	RES01	R0109	EMS/XMS and disk swap (`$O-`, assembler part EXECSWAP)
-ExtProto	U054F	U0CCE		O031	transfer control, disk-space checks, hang-up
-FaxClass		U074C	OVL55	O072	fax Class 1/2 command layer
-FaxComm				O034	fax command-line API
-FaxConv		U0739		O063	text/TIFF/PCX to fax conversion
-FaxCover		U0736		O062	multi-fax
-FaxData		U0756	RES06	R0D77	modem/fax data primitives
-FaxDial		U0742		O070	fax transmit/receive status
-FaxInit		U0733			fax modem init strings
-FaxPick				R0A33	fax pickup / adaptive answer
-FaxPrint		U06FB		O050	printing
-FaxQueue		U0747		O071	temporary queue
-FaxRecv	U0509	U06F4		O049	fax receive service, Class 2 init
-FaxSetup		U0730		O057	fax setup
-FaxTabl				O073	fax table builder
-FaxView				O056	fax viewer, HP LaserJet output, modem test
-FidoMail	U04DF	U06E8	OVL21	O021	FTS file requests / mailer sessions
-FileAttr	U0556	U0CD8			file positions and attributes
-FileClos			OVL40		
-FileLock		U073E		O064	file encryption/hiding
-FileMana				O065	file manager / upload picker
-FileMgr	U0553	U0CD2		O068	file manager, external tools
-FileSend			OVL45		
-FileTags	U04E2	U06EB		O067	file tagging
-FileText			OVL106		file and text file helpers, partly assembler
-FileTime	U0506	U0831			DOS and Unix time conversion
-FileTran			OVL82		
-FileUtil	U0961	U0CEE			file names, directories and free space
-FileView		U0CD5		O066	internal lister
-FileWrit			OVL51		
-FormCoun				O048	formatted counters
-FormScri				O076	formula/script expression functions (F... tokens)
-HeapErro			RES18		heap error handler
-HeapUtil	U0A32	U1267			heap allocation and error handling
-HelpList	U07AA	U0846		O059	context help strings (1)
-HexTools	U0D84	U1240			hexadecimal and binary conversion
-HostCfg			OVL12	O012	host mode setup (users, boss)
-HostMail				O042	host mail/files
-HostMess				O044	host message/bulletin functions
-HostMode	U04E5	U06EE		O041	host mode main
-HostNews				O043	host news compiler
-HostUser				O040	host user database
-HyperDsk	U0A18	U0CCA	OVL75	O047	hardware helper (register-level)
-Iemsi	U0502	U082D		O053	IEMSI server
-ImportPB	U023D	U0259	OVL06	O006	import: Portal of Power, RemoteAccess, BinkleyTerm, Telix
-InfoText	U0238	U024A	OVL20	O020	registration form, help texts, modem hints
-InitOpen			OVL49		
-InteKeyb				R0AD3	interrupt/keyboard handlers (partly assembler, KEYINT)
-IrqProbe	U024C	U0268		O061	fax low-level helper
-IsdnInfo				O098	ISDN/CAPI helper
-IsdnObj				O099	ISDN object
-IsdnUtil				O097	ISDN/CAPI helper
-KeyInput	U0AA0	U0F56			keyboard input and idle processing
-KeyTables			OVL14	O014	checksum / decryption helper (constants deliberately not described)
-KeybWrit			OVL23		
-LineTime			OVL66		
-ListBase				O080	list base object
-LogCfg			OVL18		
-LogiDete				R099C	login detection (EMSI/IEMSI auto-login)
-LoginMac	U094B			O036	login macros, password sending
-LzhRese			OVL30		LZH, resembles OOLzh
-LzhRese2			OVL31		LZH, resembles OOLzh
-MailInit	U04DD				mail initialisation
-MenuFmt	U0B52	U1009		O104	menus
-ModeList		U049D			modem list, texts
-ModemCfg	U0246	U0262	OVL09	O009	modem command strings
-ModemEd			OVL00	O000	modem setup / modem data editor
-MoreHelp	U07AD	U0849		O060	context help strings (2)
-MousAsse			RES14		mouse, assembler
-MouseDrv	U0AF7	U0FAE		R108E	mouse cursor and event handling
-NodeList	U04F8	U0834		O052	nodelist / outbound / PKT bundling
-NumFmt	U0559	U0CDC		O085	number formatting
-NumbRemo			OVL67		
-ObjBase				O101	object base methods
-ObjeTyp2			OVL28		object type with VMT
-ObjeTyp3			OVL34		object type with VMT
-ObjeTyp4			OVL35		object type with VMT
-ObjeTyp5			OVL37		object type with VMT
-ObjeTyp6			OVL94		object type with VMT
-ObjeTyp7			OVL96		object type with VMT
-ObjeType			OVL26		object type with VMT
-OpCrt	U0E58	U13B1	RES21	R153E	OPCRT-style CRT unit (`$O-`, assembler part CRTA)
-OverRtl				R1693	Overlay (RTL)
-Overlay	OVERLAY	OVERLAY	OVERLAY	OVERLAY	
-OverlayM	U0D92	U12E6		R1466	initialisation, overlay manager set-up, load screen
-PartAsse			RES05		partly assembler
-PathPrin			OVL48		
-PbFiles			OVL17	O017	phonebook import/export (Telix, PCPLUS, FrontDoor)
-PbServ			OVL05	O005	phonebook entry service types, setup defaults
-PcxImage	U050C				PCX picture files
-PhonEntr			OVL47		
-PhoneBk	U07A3	U083F			phonebook editor
-PhoneIO	U0A0C	U06CF			phonebook file
-PhoneImp	U0A10	U06D3			phonebook import / export
-PhoneSrt	U07B0	U084C		O025	phonebook sort
-PhoneUI			OVL16	O016	phonebook front end, manual dial
-PickCall		U072D		O055	phone-entry picker (fax)
-PktView				O069	PKT viewer
-PortCfg	U0249	U0265		O058	com-port setup
-PortObj				O100	com-port objects (UART/FOSSIL/CAPI) virtual methods
-ProgPath	U0D8C	U124C			start-up: program path, file-name check
-ProtHelp				O087	protocol helper
-ProtoCfg	U0243	U025F	OVL08	O008	protocol setup (send/receive, ASCII)
-ProtoMsg		U0F07		O019	command-line help screens, status-line control
-ReadRese			OVL78		
-ReceAnsw			OVL44		
-RegForm	U025E				registration screens
-RegInfo	U07B7	U0275			distribution and registration information
-ReleaseU	U0A09	U1244		O106	release string tables
-Run			RES23		
-ScreSave				R1017	screen saver/time slice helper
-ScriComp				O039	script compiler/tokeniser
-ScriFunc				O081	script function names
-ScriInte				O077	script interpreter object
-ScriLabe				O078	script label list object
-ScriQueu				O083	script queue object
-ScriStac				O084	script stack object
-ScriVari				O082	script variable list object
-ScriptUI		U06C6		O035	script engine: run and QuickLearn
-SeleDire			OVL24		
-SendCarr			OVL22		
-SessTime			OVL59		
-SetupGen	U0240	U025C	OVL07	O007	setup: general toggles, memory, editor
-SetupIntl			OVL01	O001	setup: international, colours, printing, keyboard, paths
-SizeFile			OVL77		
-SmalHel2				O054	small helper
-SmalHel3				R13D2	small helper
-SmalHel4				R145F	small helper
-SmartPad		U083C		O038	SmartNote editor
-SortMenu			OVL68		
-SoundQ	U096F	U0C2A	RES09	R0F01	sound queue and timer services
-SoundTmr	U09EC	U0CA7		R0F7E	sound/timer primitives
-StarTime			OVL32		
-Startup	U0256	U046B	OVL15	O015	start-up, configuration upgrade
-StrCase	U0A3C	U1271			strings, upper/lower case (`STRCASE.ASM`)
-StrUtil	U0B59	U1010		R10F1	string and conversion library
-StriHelp			RES17		string helpers, partly assembler
-StriList				O079	string list object
-StriMess			RES15		string and message helpers
-SysLong		SYSLONG			
-SystRtl				R1708	System (RTL, two edited blocks)
-System	SYSTEM	SYSTEM	SYSTEM	SYSTEM	Borland System, edited (see below)
-TFax				O075	T-Fax cover-page/print engine (objects)
-TTypes	TT	TYPES	TYP	TYPES	
-TaskEnv	U0AB3	U0F69		R1036	multitasker detection
-TermCfg			OVL10	O010	terminal setup
-TermCnst	G1	GLOBC		DATA	
-TermEmul	U0966	U0C21	OVL73	O045	PAVT120 emulation (AVT/ANSI/VT)
-TermEng		U084F		R02E9	terminal engine, scroll-back, doorway, keyboard
-TermHelp	U0221	U022F			help / manual menus
-TermKeys	U0261	U04A0	OVL19	O018	keyboard dispatcher, script/DDE commands, avatar/ANSI title
-TermLogo	U025B	U0827			title screen artwork
-TermMain	U000F	U000F	RES00	R000B	DOS shell / swap execution
-TermScr			OVL03	O003	terminal main screen / command-line start-up / chat
-TermSess				R0813	terminal session loop, ASCII download, auto-IEMSI
-TermUI	U0231	U0240			terminal helpers, keyboard translation, status line
-TermUtil	U0512	U06D6			common UI, log, capture
-TermVars	G2	GLOBV	G2		
-Terminat	TERMINAT	TERMINAT	TERMINAT	TERMINAT	main program: unit initialisation calls, then RES00_0EF6
-TextEdit				O037	text editor shell
-TimeErro			OVL58		
-TimeSlic			RES13		time slice release for multitaskers
-TwoObje			OVL41		two object types with VMTs
-UartPort			OVL70	O027	com driver thunks (UART)
-UserCfg	U024F	U026B	OVL11	O011	user profiles, logging, login strings
-UserProf				O023	user-profile picker, tagged entries
-UtilInit	U0A94	U12E2			utility initialisation
-Version		U0470			version and error display
-VideHelp				O105	video helper
-VideoHW		U0702			direct screen access, adapter detection (`U0702A.ASM`)
-VtVt				R0FA4	VT220/VT320 character set to PC code page tables (assembler, CHARSETS)
-WinPick	U0A95	U0F4B		O102	colour picker, ASCII chart
-Windows	U0AE9	U0F9F		O103	window manager
-WritRese			RES07		
-WritTime			OVL65		
-XferWin	U0565	U0CE8		O030	transfer window (upload/download)
-XmsCall			RES20		XMS calls
-XmsDrv	U0E43	U139C		R1529	XMS driver interface (INT 2Fh, function 43h)
-Zones		U0247	OVL04	O004	time-zone selector
+unit	1.41	1.50	1.51	3.00	4.00	5.00	role
+AnceOf				OVL95			ancestor of the OVL69 object type
+AnsiAttr	U04F2	U06F1	U02A6				ANSI foreground and background colours
+ApAbsPcl	U078F	U0F25	U0D60		O090	O092	APABSPCL (abstract protocol)
+ApAscii	U0775	U0F0C	U0D47				Async Professional ApAscii
+ApCom	U0950	U0F39	U0D74		O092	O094	APCOM (com-port layer)
+ApDigi14	U052B	U0BFD	U0A2F		O093	O095	modem result handling, Digi driver, APDIGI14
+ApFax		U0816	U063D	OVL56	O065	O074	fax encoder / scan-line tables
+ApFossil	U0537	U0C09	U0A3B	OVL71	O029	O028	com driver thunks (FOSSIL; APFOSSIL)
+ApInt14	U0543	U0C15	U0A47	OVL72	O030	O029	com driver thunks (INT14 / Digi14; APINT14, APDIGI14)
+ApKermit	U0779	U0F10	U0D4B		O086	O088	Kermit protocol, APKERMIT
+ApmiApmo					R1322	R13D9	APMISC/APMODEM resident part (`$O-`)
+ApMisc	U0A29	U125D	U10AE		O109	O111	APMISC (messages, string conversion)
+ApPort	U0A1C	U124F	U10A0		O107	O109	APPORT (port base)
+ApTimer	U095C	U0F46	U0D81		O106	O108	APTIMER (timers)
+ApUart	U056B	U0CF4	U0B2F		R0BDA	R0B56	APUART (interrupt-driven UART, service routines in UARTISR)
+ApXmodem	U0787	U0F1D	U0D58		O089	O091	Xmodem protocol, APXMODEM
+ApYmodem	U0783	U0F19	U0D54		O088	O090	Ymodem protocol
+ApZmodem	U077E	U0F14	U0D4F		O087	O089	Zmodem protocol, APZMODEM
+ArchHan2				OVL36			archive handling, resembles OOArchiv
+ArchHand				OVL29			archive handling, resembles OOArchiv
+AsynPr10				OVL105			Async Professional, resembles ApMisc
+AsynPr11				RES16			Async Professional, part of ApMisc
+AsynPro2				OVL86			Async Professional Kermit
+AsynPro3				OVL87			Async Professional protocol
+AsynPro4				OVL88			Async Professional protocol
+AsynPro5				OVL89			Async Professional protocol
+AsynPro6				OVL90			Async Professional protocol
+AsynPro7				OVL93			Async Professional timers (ApTimer)
+AsynPro8				OVL103			Async Professional port (ApPort)
+AsynPro9				OVL104			Async Professional, resembles ApMisc
+AsynProf				RES08			Async Professional UART layer, partly assembler
+BitCrc					R0A05	R0E70	bit/CRC primitives
+BootInit	U0FA9	U1502	U1354				program initialisation
+BorlDos				RES22			Borland Dos
+BorlOver				RES24			Borland Overlay
+BuffStre					O108	O110	buffered-stream object
+Calendar	U0D8F	U12E3	U1134		O112	O114	day and month calculations
+CallStat	U07A7	U0843	U066C		O025	O024	phonebook copy/search, cost report
+CapiIsdn					O094	O096	CAPI 1.1 ISDN driver (Strathrory)
+CdPlayer	U04FC	U06C9	U04E3		O043	O032	CD player (MSCDEX)
+CharTran				RES11			character translation tables only (data in the code segment)
+Clos				OVL46			
+ClosFile				OVL52			
+ClosList				OVL79			
+ClosRe10				OVL83			
+ClosRes2				OVL25			
+ClosRes3				OVL39			
+ClosRes4				OVL42			
+ClosRes5				OVL50			
+ClosRes6				OVL54			
+ClosRes7				OVL61			
+ClosRes8				OVL63			
+ClosRes9				OVL80			
+ClosUser				OVL84			
+ColoSele				OVL98			
+CommObj				OVL69	O027	O026	small device-layer objects (com-port object methods)
+CompB					O084	O086	CompuServe B Plus protocol
+Config	U0219	U0226	U022B				main configuration menu, upload/batch menus
+ConnStar				OVL62			
+ConnStri				OVL91			
+CostComp					O111	O113	cost computation
+CostEdit	U050F	U0272	U027A	OVL13	O012	O013	cost file editor
+CounCode				OVL102			
+Country	U0D88	U1247	U1098		O105	O107	country/cost tables
+CpuProbe	U0A13	U0CC4	U0AF7	OVL74	O073	O046	CPU detection (assembler part CPUTYPE)
+DateCalc	U0A2D	U1262	U10B3		O110	O112	calendar dates and times
+DeviDial					O091	O093	device/dial information
+DgroImag					R1877	R192F	DGROUP image
+Dialer	U07B3	U0838	U0660		O023	O022	dialler
+DialLog	U04DA	U06C3					redial / call window
+Dialogs	U0224	U0232	U0237	OVL02	O002	O002	general services: file copy, emulation tables, password generator, messages
+DiskErro				RES19			
+Dos	DOS	DOS		DOS		DOS	
+DosRtl					R157F	R1637	Dos (RTL)
+DosUti17				OVL27			
+DosUti18				OVL38			
+DosUti19				OVL43			
+DosUti20				OVL57			
+DosUti21				OVL60			
+DosUti22				OVL81			
+DosUti23				OVL85			
+DosUti24				OVL92			
+DosUti25				RES10			
+DosUti26				OVL97			
+DosUti27				RES12			
+DosUti28				OVL99			
+DosUti29				OVL100			
+DosUti30				OVL101			
+DosUti31				OVL107			
+DosUti32				APINL			
+DosUti33				ALL			
+DosUti35				LIB			
+DosUti36				SYSL			
+DosUti37				DGROUP			
+DosUti38					BITA	BITA	
+DosUti39					CHARSETS	CHARSETS	
+DosUti40					CPUTYPE	CPUTYPE	
+DosUti41					CRTA	CRTA	
+DosUti42					DISKA	DISKA	
+DosUti43					EXECSWAP	EXECSWAP	
+DosUti44					KEYINT	KEYINT	
+DosUti45					MISCA	MISCA	
+DosUti46					STRCASE	STRCASE	
+DosUti47					UARTISR	UARTISR	
+DownAsci				RES03			
+DownUplo				OVL76			
+EmsiLink	U04F5	U082A	U0651		O021	O051	EMSI mailer handshake
+EmsiReq	U04FF	U06CC	U0513				IEMSI / EMSI request
+EmsProbe	U04E8	U024F	U0254	RES02	R0276	R0276	expanded memory detection
+EntrUser				OVL64			
+EntryEd	U0253	U026F	U0277				phonebook entry editor
+ErroAddr				OVL33			
+ErroStat				OVL53			
+ErrTrap		U0473	U04E9	RES04	O044	O033	run-time error reporting
+ExecSwap	U00DB	U00E8	U00ED	RES01	R0109	R0109	EMS/XMS and disk swap (`$O-`, assembler part EXECSWAP)
+ExtProto	U054F	U0CCE	U0B01		O082	O031	transfer control, disk-space checks, hang-up
+FaxClass		U074C	U0572	OVL55	O064	O072	fax Class 1/2 command layer
+FaxComm					O040	O034	fax command-line API
+FaxConv		U0739	U055F		O060	O063	text/TIFF/PCX to fax conversion
+FaxCover		U0736	U055C		O059	O062	multi-fax
+FaxData		U0756	U057D	RES06	R0AB1	R0D77	modem/fax data primitives
+FaxDial		U0742	U0568		O062	O070	fax transmit/receive status
+FaxInit		U0733	U0559				fax modem init strings
+FaxPick			U0516		O045	R0A33	fax pickup / adaptive answer
+FaxPrint		U06FB	U0521		O051	O050	printing
+FaxQueue		U0747	U056D		O063	O071	temporary queue
+FaxRecv	U0509	U06F4	U051A		O050	O049	fax receive service, Class 2 init
+FaxSetup		U0730	U0556		O054	O057	fax setup
+FaxTabl					O083	O073	fax table builder
+FaxView					O053	O056	fax viewer, HP LaserJet output, modem test
+FidoMail	U04DF	U06E8	U02A0	OVL21	O020	O021	FTS file requests / mailer sessions
+FileAttr	U0556	U0CD8	U0B13				file positions and attributes
+FileClos				OVL40			
+FileLock		U073E	U0564		O061	O064	file encryption/hiding
+FileMana			U0B05		O076	O065	file manager / upload picker
+FileMgr	U0553	U0CD2	U0B10		O079	O068	file manager, external tools
+FileSend				OVL45			
+FileTags	U04E2	U06EB	U0B0D		O078	O067	file tagging
+FileText				OVL106			file and text file helpers, partly assembler
+FileTime	U0506	U0831	U0658				DOS and Unix time conversion
+FileTran				OVL82			
+FileUtil	U0961	U0CEE	U0B29				file names, directories and free space
+FileView		U0CD5	U0B0A		O077	O066	internal lister
+FileWrit				OVL51			
+FormCoun					O049	O048	formatted counters
+FormScri					O034	O076	formula/script expression functions (F... tokens)
+HeapErro				RES18			heap error handler
+HeapUtil	U0A32	U1267	U10B8				heap allocation and error handling
+HelpList	U07AA	U0846	U0670		O056	O059	context help strings (1)
+HexTools	U0D84	U1240	U1091				hexadecimal and binary conversion
+HostCfg			U0270	OVL12	O010	O012	host mode setup (users, boss)
+HostMail					O046	O042	host mail/files
+HostMess						O044	host message/bulletin functions
+HostMode	U04E5	U06EE	U02A3			O041	host mode main
+HostNews					O048	O043	host news compiler
+HostUser					O047	O040	host user database
+HyperDsk	U0A18	U0CCA	U0AFD	OVL75	O074	O047	hardware helper (register-level)
+Iemsi	U0502	U082D	U0654		O070	O053	IEMSI server
+ImportPB	U023D	U0259	U025E	OVL06	O006	O006	import: Portal of Power, RemoteAccess, BinkleyTerm, Telix
+InfoText	U0238	U024A	U0250	OVL20	O019	O020	registration form, help texts, modem hints
+InitOpen				OVL49			
+InteKeyb					R0A50	R0AD3	interrupt/keyboard handlers (partly assembler, KEYINT)
+IrqProbe	U024C	U0268	U026D		O058	O061	fax low-level helper
+IsdnInfo					O096	O098	ISDN/CAPI helper
+IsdnObj					O097	O099	ISDN object
+IsdnUtil					O095	O097	ISDN/CAPI helper
+KeybWrit				OVL23			
+KeyInput	U0AA0	U0F56	U0D91				keyboard input and idle processing
+KeyTables				OVL14	O013	O014	checksum / decryption helper (constants deliberately not described)
+LineTime				OVL66			
+ListBase					O038	O080	list base object
+LogCfg				OVL18			
+LogiDete					R07C6	R099C	login detection (EMSI/IEMSI auto-login)
+LoginMac	U094B				O031	O036	login macros, password sending
+LzhRese				OVL30			LZH, resembles OOLzh
+LzhRese2				OVL31			LZH, resembles OOLzh
+MailInit	U04DD						mail initialisation
+MenuFmt	U0B52	U1009	U0E4A		O102	O104	menus
+ModeList		U049D	U02AD				modem list, texts
+ModemCfg	U0246	U0262	U0267	OVL09	O009	O009	modem command strings
+ModemEd				OVL00	O000	O000	modem setup / modem data editor
+MoreHelp	U07AD	U0849	U0673		O057	O060	context help strings (2)
+MousAsse				RES14			mouse, assembler
+MouseDrv	U0AF7	U0FAE	U0DEF		R0FD8	R108E	mouse cursor and event handling
+NodeList	U04F8	U0834	U065B		O022	O052	nodelist / outbound / PKT bundling
+NumbRemo				OVL67			
+NumFmt	U0559	U0CDC	U0B17		O081	O085	number formatting
+ObjBase					O099	O101	object base methods
+ObjeTyp2				OVL28			object type with VMT
+ObjeTyp3				OVL34			object type with VMT
+ObjeTyp4				OVL35			object type with VMT
+ObjeTyp5				OVL37			object type with VMT
+ObjeTyp6				OVL94			object type with VMT
+ObjeTyp7				OVL96			object type with VMT
+ObjeType				OVL26			object type with VMT
+OpCrt	U0E58	U13B1	U1203	RES21	R1485	R153E	OPCRT-style CRT unit (`$O-`, assembler part CRTA)
+Overlay	OVERLAY	OVERLAY		OVERLAY		OVERLAY	
+OverlayM	U0D92	U12E6	U1138		R13AF	R1466	initialisation, overlay manager set-up, load screen
+OverRtl					R15DB	R1693	Overlay (RTL)
+PartAsse				RES05			partly assembler
+PathPrin				OVL48			
+PbFiles				OVL17	O016	O017	phonebook import/export (Telix, PCPLUS, FrontDoor)
+PbServ				OVL05	O005	O005	phonebook entry service types, setup defaults
+PcxImage	U050C						PCX picture files
+PhoneBk	U07A3	U083F	U0667				phonebook editor
+PhoneImp	U0A10	U06D3	U028A				phonebook import / export
+PhoneIO	U0A0C	U06CF	U0286				phonebook file
+PhonEntr				OVL47			
+PhoneSrt	U07B0	U084C	U0676		O026	O025	phonebook sort
+PhoneUI				OVL16	O015	O016	phonebook front end, manual dial
+PickCall		U072D	U0553		O052	O055	phone-entry picker (fax)
+PktView					O080	O069	PKT viewer
+PortCfg	U0249	U0265	U026A		O055	O058	com-port setup
+PortObj					O098	O100	com-port objects (UART/FOSSIL/CAPI) virtual methods
+ProgPath	U0D8C	U124C	U109D				start-up: program path, file-name check
+ProtHelp					O085	O087	protocol helper
+ProtoCfg	U0243	U025F	U0264	OVL08	O008	O008	protocol setup (send/receive, ASCII)
+ProtoMsg		U0F07	U0D42		O018	O019	command-line help screens, status-line control
+ReadRese				OVL78			
+ReceAnsw				OVL44			
+RegForm	U025E						registration screens
+RegInfo	U07B7	U0275	U027D				distribution and registration information
+ReleaseU	U0A09	U1244	U1095		O104	O106	release string tables
+Run				RES23			
+ScreSave					R0F64	R1017	screen saver/time slice helper
+ScriComp					O033	O039	script compiler/tokeniser
+ScriFunc					O039	O081	script function names
+ScriInte					O035	O077	script interpreter object
+ScriLabe					O036	O078	script label list object
+ScriptUI		U06C6	U04E0		O032	O035	script engine: run and QuickLearn
+ScriQueu					O068	O083	script queue object
+ScriStac					O069	O084	script stack object
+ScriVari					O067	O082	script variable list object
+SeleDire				OVL24			
+SendCarr				OVL22			
+SessTime				OVL59			
+SetupGen	U0240	U025C	U0261	OVL07	O007	O007	setup: general toggles, memory, editor
+SetupIntl				OVL01	O001	O001	setup: international, colours, printing, keyboard, paths
+SizeFile				OVL77			
+SmalHel2					O071	O054	small helper
+SmalHel3					R131B	R13D2	small helper
+SmalHel4					R13A8	R145F	small helper
+SmartPad		U083C	U0664		O041	O038	SmartNote editor
+SortMenu				OVL68			
+SoundQ	U096F	U0C2A	U0A5D	RES09	R0E4F	R0F01	sound queue and timer services
+SoundTmr	U09EC	U0CA7	U0ADA		R0ECC	R0F7E	sound/timer primitives
+StarTime				OVL32			
+Startup	U0256	U046B	U0281	OVL15	O014	O015	start-up, configuration upgrade
+StrCase	U0A3C	U1271	U10C2				strings, upper/lower case (`STRCASE.ASM`)
+StriHelp				RES17			string helpers, partly assembler
+StriList					O037	O079	string list object
+StriMess				RES15			string and message helpers
+StrUtil	U0B59	U1010	U0E51		R103B	R10F1	string and conversion library
+SysLong		SYSLONG	SYSLONG				
+System	SYSTEM	SYSTEM		SYSTEM		SYSTEM	Borland System, edited (see below)
+SystRtl					R1650	R1708	System (RTL, two edited blocks)
+TaskEnv	U0AB3	U0F69	U0DA5		R0F7E	R1036	multitasker detection
+TermCfg				OVL10		O010	terminal setup
+TermCnst	G1	GLOBC	GLOBC	G	DATA	DATA	
+TermEmul	U0966	U0C21	U0A53	OVL73	O072	O045	PAVT120 emulation (AVT/ANSI/VT)
+TermEng		U084F	U0679		R02ED	R02E9	terminal engine, scroll-back, doorway, keyboard
+TermHelp	U0221	U022F	U0234				help / manual menus
+Terminat	TERMINAT	TERMINAT	TERMINAT	TERMINAT		TERMINAT	main program: unit initialisation calls, then RES00_0EF6
+TermKeys	U0261	U04A0	U02B0	OVL19	O017	O018	keyboard dispatcher, script/DDE commands, avatar/ANSI title
+TermLogo	U025B	U0827	U064E				title screen artwork
+TermMain	U000F	U000F	U000F	RES00	R000B	R000B	DOS shell / swap execution
+TermScr				OVL03	O003	O003	terminal main screen / command-line start-up / chat
+TermSess					R0878	R0813	terminal session loop, ASCII download, auto-IEMSI
+TermUI	U0231	U0240	U0246				terminal helpers, keyboard translation, status line
+TermUtil	U0512	U06D6	U028D				common UI, log, capture
+TermVars	G2	GLOBV	GLOBV	G2			
+TextEdit					O042	O037	text editor shell
+TFax					O066	O075	T-Fax cover-page/print engine (objects)
+TimeErro				OVL58			
+TimeSlic				RES13			time slice release for multitaskers
+TransEd			U02A9				translation table editor and file converter
+TTypes	TT	TYPES	TYPES	TYP		TYPES	
+TwoObje				OVL41			two object types with VMTs
+UartPort				OVL70	O028	O027	com driver thunks (UART)
+UserCfg	U024F	U026B	U0273	OVL11	O011	O011	user profiles, logging, login strings
+UserProf					O024	O023	user-profile picker, tagged entries
+UtilInit	U0A94	U12E2	U1133				utility initialisation
+Version		U0470	U04E6				version and error display
+VideHelp					O103	O105	video helper
+VideoHW		U0702	U0528				direct screen access, adapter detection (`U0702A.ASM`)
+VtVt					R0EF2	R0FA4	VT220/VT320 character set to PC code page tables (assembler, CHARSETS)
+Windows	U0AE9	U0F9F	U0DDF		O101	O103	window manager
+WinPick	U0A95	U0F4B	U0D86		O100	O102	colour picker, ASCII chart
+WritRese				RES07			
+WritTime				OVL65			
+XferWin	U0565	U0CE8	U0B23		O075	O030	transfer window (upload/download)
+XmsCall				RES20			XMS calls
+XmsDrv	U0E43	U139C	U11EE		R1470	R1529	XMS driver interface (INT 2Fh, function 43h)
+Zones		U0247	U024D	OVL04	O004	O004	time-zone selector

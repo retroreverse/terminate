@@ -6,16 +6,16 @@ uses TTypes;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 var
-  UIAreaValue: byte absolute UIArea;
-  UIFlag30Buffer: array[0..1] of byte absolute UIFlag30;
-  UIFlag30View: TByteArray256 absolute UIFlag30;
-  UIFlag31View: TByteArray256 absolute UIFlag31;
-  FileNum19Value: byte absolute FileNum19;
+  TranAreaValue: byte absolute TranArea;
+  TranFlag2Buffer: array[0..1] of byte absolute TranFlag2;
+  TranFlag2View: TByteArray256 absolute TranFlag2;
+  TranFlag3View: TByteArray256 absolute TranFlag3;
+  CallNumValue: byte absolute CallNum;
   UtilArea11Buffer: array[0..1] of byte absolute UtilArea11;
   UtilArea11Value: byte absolute UtilArea11;
-  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIArea3Value: byte absolute UIArea3;
+  ImpoFlag8Buffer: array[0..1] of byte absolute ImpoFlag8;
+  ImpoFlag8Text: string absolute ImpoFlag8;
+  TranArea2Value: byte absolute TranArea2;
   ProgFlagBuffer: array[0..1] of byte absolute ProgFlag;
   ProgFlagView: TStr80 absolute ProgFlag;
 begin
@@ -27,45 +27,45 @@ begin
   if pos('\', UtilArea11)=0 then begin
     UtilArea11 := ProgFlagView+'TERMINAT.';
   end;
-  for FileNum19 := 1 to ProgFlag do begin
-    ProgFlagBuffer[FileNum19] := byte(upcase(chr(ProgFlagBuffer[FileNum19])));
+  for CallNum := 1 to ProgFlag do begin
+    ProgFlagBuffer[CallNum] := byte(upcase(chr(ProgFlagBuffer[CallNum])));
   end;
-  for FileNum19 := 1 to UtilArea11Value do begin
-    UtilArea11Buffer[FileNum19] := byte(upcase(chr(UtilArea11Buffer[FileNum19])));
+  for CallNum := 1 to UtilArea11Value do begin
+    UtilArea11Buffer[CallNum] := byte(upcase(chr(UtilArea11Buffer[CallNum])));
   end;
-  ImpoFlag7Text := paramstr(0);
-  for FileNum19 := 1 to ImpoFlag7 do begin
-    ImpoFlag7Buffer[FileNum19] := byte(upcase(chr(ImpoFlag7Buffer[FileNum19])));
+  ImpoFlag8Text := paramstr(0);
+  for CallNum := 1 to ImpoFlag8 do begin
+    ImpoFlag8Buffer[CallNum] := byte(upcase(chr(ImpoFlag8Buffer[CallNum])));
   end;
-  if pos('TERMINAT.EXE', ImpoFlag7Text)=0 then begin
+  if pos('TERMINAT.EXE', ImpoFlag8Text)=0 then begin
     writeln(output, 'You must NOT rename TERMINAT.EXE, please rename back.');
     halt(255);
   end;
-  KeysFlag30 := 0;
-  StarFlag16 := 3;
-  SetuFlag3 := 0;
+  FidoFlag29 := 0;
+  StarFlag17 := 3;
+  StarFlag5 := 0;
   EngFlag35 := 0;
   EngFlag36 := 0;
   KeysNum := 0;
-  fillchar(InfoArea191, 800, 0);
+  fillchar(InfoArea198, 800, 0);
   KeysPosn := -1;
-  KeysFlag22 := 0;
+  KeysFlag21 := 0;
+  KeysFlag26 := 0;
   KeysFlag27 := 0;
-  KeysFlag28 := 0;
-  KeysFlag29 := 0;
-  SetuFlag110 := 0;
+  UtilFlag27 := 0;
+  SetuFlag87 := 0;
   EngFlag37 := 0;
   EngFlag38 := 0;
-  EngFlag29 := 0;
+  EngFlag28 := 0;
   DialNum := 0;
   EngFlag10 := 0;
-  MainFlag5 := 0;
+  UtilFlag10 := 0;
   EngFlag11 := 0;
-  for FileNum19 := 0 to 255 do begin
-    UIFlag30Buffer[FileNum19] := FileNum19Value;
+  for CallNum := 0 to 255 do begin
+    TranFlag2Buffer[CallNum] := CallNumValue;
   end;
-  UIFlag31View := UIFlag30View;
-  UIAreaValue := 0;
-  UIArea3Value := 0;
-  KeysFlag14 := 0;
+  TranFlag3View := TranFlag2View;
+  TranAreaValue := 0;
+  TranArea2Value := 0;
+  KeysFlag13 := 0;
 end.

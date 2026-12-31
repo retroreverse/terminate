@@ -6,13 +6,14 @@ uses TTypes;
 function ValidDate(Arg: TByteArray6): byte;
 function DateToDays(Arg: TByteArray6): word;
 procedure DaysToDate(Arg: word; var Arg2);
+function CalendarGet: word;
 function FullYear(Year: integer): word;
 function LeapYear(Year: integer): byte;
 function MonthLength(Arg: longint): word;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 type
-  TFields=record case byte of 0: (Buf190: array[0..3] of byte; Num6: word); 1: (Buf191: array[0..1] of byte; Num7: word);
+  TFields=record case byte of 0: (Buf194: array[0..3] of byte; Num6: word); 1: (Buf195: array[0..1] of byte; Num7: word);
 2: (Num8: word) end; PFields=^TFields;
   TDataFields=record case byte of 0: (z: array[1..6] of byte); 1: (v: longint) end;
   TDataFields2=record case byte of 0: (z: array[1..6] of byte); 1: (v: word) end;
@@ -105,10 +106,10 @@ end;
 { Days to date. }
 procedure DaysToDate(Arg: word; var Arg2);
 var
-  Buf192: array[1..4] of byte;
-  Total8: longint absolute Buf192;
-  Buf193: array[1..4] of byte;
-  Total9: longint absolute Buf193;
+  Buf196: array[1..4] of byte;
+  Total8: longint absolute Buf196;
+  Buf197: array[1..4] of byte;
+  Total9: longint absolute Buf197;
 begin
   with TFields(Arg2) do begin
     if Arg=65535 then begin
@@ -149,5 +150,30 @@ begin
       end;
     end;
   end;
+end;
+{ Read the system date. }
+function CalendarGet: word;
+var
+  Buf196: array[1..2] of byte;
+  Num9: word absolute Buf196;
+  Buf198: array[1..2] of byte;
+  Num10: word absolute Buf198;
+  Buf197: array[1..2] of byte;
+  Num11: word absolute Buf197;
+  Buf199: array[1..2] of byte;
+  Num12: word absolute Buf199;
+  Buf200: array[1..2] of byte;
+  Num13: word absolute Buf200;
+  Buf201: array[1..2] of byte;
+  Num14: word absolute Buf201;
+  Buf202: array[1..2] of byte;
+  Num15: word absolute Buf202;
+  Temp: TByteArray6 absolute Buf202;
+begin
+  getdate(Num9, Num10, Num11, Num12);
+  Num15 := Num9;
+  Num14 := Num10;
+  Num13 := Num11;
+  CalendarGet := DateToDays(Temp);
 end;
 end.

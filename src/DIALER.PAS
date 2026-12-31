@@ -15,115 +15,116 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, PhoneIO, TermUtil, PhoneBk, TermEng, ApCom, WinPick,
   KeyInput, TaskEnv, Windows, MenuFmt, StrUtil, OpCrt;
 var
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   ConfTotal2Buffer: array[0..1] of longint absolute ConfTotal2;
-  Slot27: byte absolute FileMode;
+  Slot28: byte absolute FileMode;
   HelpBufPtr: pointer absolute HelpBuf;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
-  KeysFlag11Buffer: array[0..1] of byte absolute KeysFlag11;
-  KeysFlag11Text: string absolute KeysFlag11;
+  KeysFlag10Buffer: array[0..1] of byte absolute KeysFlag10;
+  KeysFlag10Text: string absolute KeysFlag10;
   DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
   ConfBuf7Buffer: array[0..1] of TStr25 absolute ConfBuf7;
-  Slot103: array[0..1] of record v: byte; f: array[1..20] of byte end absolute ModeBuf2;
-  ModeBuf2Buffer: array[0..1] of TStr20 absolute ModeBuf2;
-  InfoBuf8Buffer: array[0..1] of TStr28 absolute InfoBuf8;
+  Slot115: array[0..1] of record v: byte; f: array[1..20] of byte end absolute FidoBuf2;
+  FidoBuf2Buffer: array[0..1] of TStr20 absolute FidoBuf2;
+  InfoBuf9Buffer: array[0..1] of TStr28 absolute InfoBuf9;
   UserBuf5Buffer: array[0..1] of TStr189 absolute UserBuf5;
   UserBuf7Buffer: array[0..1] of TStr189 absolute UserBuf7;
-  Slot44: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoBuf;
-  Slot89: array[0..1] of record v: byte; f: array[1..12] of byte end absolute UserBuf11;
-  UserBuf11Buffer: array[0..1] of TStr12 absolute UserBuf11;
-  NodeAreaBuffer: array[0..1] of TStr45 absolute NodeArea;
-  Slot110: array[0..1] of record v: byte; f: array[1..25] of byte end absolute UserBuf15;
-  UserArea16Buffer: array[0..1] of TStr25 absolute UserArea16;
-  FileNum19Value: byte absolute FileNum19;
-  UIFlag42View: TStr8 absolute UIFlag42;
-  StarFlag20View: TStr79 absolute StarFlag20;
-  EmsiFlag5Word: word absolute EmsiFlag5;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Buffer: array[0..1] of byte absolute UIFlag45;
-  UIFlag45Text: string absolute UIFlag45;
-  NodeFlag11View: TStr79 absolute NodeFlag11;
-  NodeArea2Value: byte absolute NodeArea2;
+  Slot43: array[0..1] of record v: word; f: array[1..188] of byte end absolute ImpoBuf;
+  Slot69: array[0..1] of record v: byte; f: array[1..12] of byte end absolute HostBuf2;
+  HostBuf2Buffer: array[0..1] of TStr12 absolute HostBuf2;
+  NodeArea2Buffer: array[0..1] of TStr45 absolute NodeArea2;
+  Slot101: array[0..1] of record v: byte; f: array[1..25] of byte end absolute UserBuf14;
+  UserArea12Buffer: array[0..1] of TStr25 absolute UserArea12;
+  CallNumValue: byte absolute CallNum;
+  UIFlag38View: TStr8 absolute UIFlag38;
+  StarFlag24View: TStr79 absolute StarFlag24;
+  EmsiFlag6Word: word absolute EmsiFlag6;
+  ImpoFlag8Text: string absolute ImpoFlag8;
+  UIFlag41Buffer: array[0..1] of byte absolute UIFlag41;
+  UIFlag41Text: string absolute UIFlag41;
+  NodeFlag10View: TStr79 absolute NodeFlag10;
+  NodeArea3Value: byte absolute NodeArea3;
   ConfBuf9View: TByteArray43 absolute ConfBuf9;
-  FidoFlag28Word: word absolute FidoFlag28;
-  FidoFlag28View: TByteArray8 absolute FidoFlag28;
+  FidoFlag30Word: word absolute FidoFlag30;
+  FidoFlag30View: TByteArray8 absolute FidoFlag30;
   UIAddr3View: TCallBack3 absolute UIAddr3;
   DosStatus: word absolute DosError;                              { DOS result code }
 { Read the system date. }
 procedure DialerReadDateFile(Arg: string; Arg2: string);
 var
-  Buf190: array[1..2] of byte;
-  Num6: word absolute Buf190;
-  Buf191: array[1..2] of byte;
-  Num7: word absolute Buf191;
-  Buf192: array[1..2] of byte;
-  Num8: word absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Num9: word absolute Buf193;
-  Buf194: array[1..256] of byte;
-  Buf195: array[0..1] of byte absolute Buf194;
-  Temp: string absolute Buf194;
+  Buf194: array[1..2] of byte;
+  Num6: word absolute Buf194;
+  Buf195: array[1..2] of byte;
+  Num7: word absolute Buf195;
+  Buf196: array[1..2] of byte;
+  Num8: word absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Num9: word absolute Buf197;
+  Buf198: array[1..256] of byte;
+  Buf199: array[0..1] of byte absolute Buf198;
+  Temp: string absolute Buf198;
 begin
-  DialTotal3 := 0;
+  DialTotal4 := 0;
   DialTotal2 := 0;
-  if (InfoFlag83<>0) and (Slot89[DialFlag22].v<>0) then begin
-    if TermUtilAssignFile(UserBuf11Buffer[DialFlag22])<>0 then begin
-      UIFlag45Text := TrimChars(Arg, [32, 45]);
-      FileNum19 := UIFlag45;
-      while (FileNum19>0) and (UIFlag45Buffer[FileNum19]<>32) and (UIFlag45Buffer[FileNum19] in [48..57]) do begin
-        dec(FileNum19);
+  if (FidoFlag12<>0) and (Slot69[DialFlag22].v<>0) then begin
+    if TermUtilAssignFile(HostBuf2Buffer[DialFlag22])<>0 then begin
+      UIFlag41Text := TrimChars(Arg, [32, 45]);
+      CallNum := UIFlag41;
+      while (CallNum>0) and (UIFlag41Buffer[CallNum]<>32) and (UIFlag41Buffer[CallNum] in [48..57]) do begin
+        dec(CallNum);
       end;
-      delete(UIFlag45Text, 1, FileNum19);
-      UIFlag45Text := UIFlag45Text+TrimChars(Arg2, [32, 45]);
-      FidoFlag23 := 0;
-      PhonFlag40 := MenuFmtReadDate2;
-      if PhonFlag40=0 then begin
-        PhonFlag40 := 7;
+      delete(UIFlag41Text, 1, CallNum);
+      UIFlag41Text := UIFlag41Text+TrimChars(Arg2, [32, 45]);
+      FidoFlag25 := 0;
+      FileFlag32 := MenuFmtReadDate2;
+      if FileFlag32=0 then begin
+        FileFlag32 := 7;
       end;
-      while ((byte(eof(FidoStream)))=0) and (FidoFlag23=0) do begin
-        readln(FidoStream, ImpoFlag7Text);
-        ImpoFlag7Text := UpperString(ImpoFlag7Text);
-        if (ImpoFlag7<>0) and (FidoFlag24<>37) and (WordAt(ImpoFlag7Text, 4)<>'') and (((pos(TrimChars(ReplaceChars(
-WordAt(ImpoFlag7Text, 1), [95], 32), [32, 45]), UIFlag45Text))=1) or (WordAt(ImpoFlag7Text, 1)='ALL')) then begin
-          Temp := WordAt(ImpoFlag7Text, 2);
+      while ((byte(eof(PhonStream)))=0) and (FidoFlag25=0) do begin
+        readln(PhonStream, ImpoFlag8Text);
+        ImpoFlag8Text := UpperString(ImpoFlag8Text);
+        if (ImpoFlag8<>0) and (ImpoFlag9<>37) and (WordAt(ImpoFlag8Text, 4)<>'') and (((pos(TrimChars(ReplaceChars(
+WordAt(ImpoFlag8Text, 1), [95], 32), [32, 45]), UIFlag41Text))=1) or (WordAt(ImpoFlag8Text, 1)='ALL')) then begin
+          Temp := WordAt(ImpoFlag8Text, 2);
           getdate(Num6, Num7, Num8, Num9);                              { Read the system date. }
-          if (Buf195[PhonFlag40] in [88, 120]) or ((copy(Temp, 1, 3)='DT:') and (Num8=(LeadingNumber(copy(Temp,
+          if (Buf199[FileFlag32] in [88, 120]) or ((copy(Temp, 1, 3)='DT:') and (Num8=(LeadingNumber(copy(Temp,
 4, 2)))) and (Num7=(LeadingNumber(copy(Temp, 6, 2))))) then begin
-            Temp := WordAt(ImpoFlag7Text, 3);
-            EmsiFlag5Word := ((LeadingNumber(copy(Temp, 1, 2))) * 60) + (LeadingNumber(copy(Temp, 4, 2)));
+            Temp := WordAt(ImpoFlag8Text, 3);
+            EmsiFlag6Word := ((LeadingNumber(copy(Temp, 1, 2))) * 60) + (LeadingNumber(copy(Temp, 4, 2)));
             DialNum11 := ((LeadingNumber(copy(Temp, 7, 2))) * 60) + (LeadingNumber(copy(Temp, 10, 2)));
-            if EmsiFlag5Word>DialNum11 then begin
+            if EmsiFlag6Word>DialNum11 then begin
               DialNum11 := DialNum11 + 1440;
             end;
-            if MenuFmtReadTime4<EmsiFlag5Word then begin
+            if MenuFmtReadTime4<EmsiFlag6Word then begin
               PhonNum3 := MenuFmtReadTime4 + 1440;
             end else begin
               PhonNum3 := MenuFmtReadTime4;
             end;
-            if (PhonNum3>=EmsiFlag5Word) and (PhonNum3<=DialNum11) then begin
-              DialTotal3 := LeadingNumber(WordAt(ImpoFlag7Text, 4));
-              DialTotal2 := LeadingNumber(WordAt(ImpoFlag7Text, 5));
-              ImpoFlag7Text := 'Costs ';
+            if (PhonNum3>=EmsiFlag6Word) and (PhonNum3<=DialNum11) then begin
+              DialTotal4 := LeadingNumber(WordAt(ImpoFlag8Text, 4));
+              DialTotal2 := LeadingNumber(WordAt(ImpoFlag8Text, 5));
+              DialTotal3 := LeadingNumber(WordAt(ImpoFlag8Text, 6));
+              ImpoFlag8Text := 'Costs ';
               if DialTotal2<>0 then begin
-                ImpoFlag7Text := ImpoFlag7Text+', start '+CallArea+' '+StrUtilDeleteText4(DialTotal2)+' ';
+                ImpoFlag8Text := ImpoFlag8Text+', start '+CallArea+' '+StrUtilDeleteText4(DialTotal2)+' ';
               end;
               if CostNum=0 then begin
-                ImpoFlag7Text := ImpoFlag7Text+CallArea+' '+StrUtilDeleteText4(DialTotal3)+' / minute';
+                ImpoFlag8Text := ImpoFlag8Text+CallArea+' '+StrUtilDeleteText4(DialTotal4)+' / minute';
               end else begin
-                ImpoFlag7Text := ImpoFlag7Text+' Period '+LongStr(DialTotal3)+' seconds / '+StrUtilDeleteText4(CostNum);
+                ImpoFlag8Text := ImpoFlag8Text+' Period '+LongStr(DialTotal4)+' seconds / '+StrUtilDeleteText4(CostNum);
               end;
-              UIFlag45Text := ImpoFlag7Text;
-              if FidoFlag11<>0 then begin
-                ShowErrorMessage(ImpoFlag7Text, 1);
+              UIFlag41Text := ImpoFlag8Text;
+              if FidoFlag13<>0 then begin
+                ShowErrorMessage(ImpoFlag8Text, 1);
               end;
-              FidoFlag23 := 1;
+              FidoFlag25 := 1;
             end;
           end;
         end;
       end;
-      close(FidoStream);
+      close(PhonStream);
       FidoNum3 := ioresult;
-      if FidoFlag23=0 then begin
+      if FidoFlag25=0 then begin
         ShowErrorMessage('Unknown cost', 1);
       end;
     end else begin
@@ -138,63 +139,63 @@ end;
 { Fold the text to upper case. }
 procedure UpperDialer2(Arg: word);
 begin
-  if (DialFlag23=0) and (ConfTotal5<>DialTotal5) and ((DialTotal5=1200) or (DialTotal5=2400) or (DialTotal5=4800) or (
-  DialTotal5=9600) or (
-DialTotal5=19200)) then begin
+  if (DialFlag23=0) and (ConfTotal5<>DialTotal6) and ((DialTotal6=1200) or (DialTotal6=2400) or (DialTotal6=4800) or (
+  DialTotal6=9600) or (
+DialTotal6=19200)) then begin
     UpperTermEngDial(ModeArea11, 0);
-    ConfTotal5 := DialTotal5;
+    ConfTotal5 := DialTotal6;
     ReportTermEngAddress(1);
     UpperTermEngDial(ModeArea12, 0);
   end;
-  XferFlag20 := POctetAt191(DialTotalBuffer[Arg])^.v;
+  XferFlag21 := POctetAt191(DialTotalBuffer[Arg])^.v;
   PWordAt223(DialTotalBuffer[Arg])^.v := UtilNum3;
   PWordAt225(DialTotalBuffer[Arg])^.v := MenuFmtReadTime4;
-  EmsiFlag7 := POctetAt190(DialTotalBuffer[Arg])^.v;
-  EmsiFlag6 := 0;
+  EmsiFlag8 := POctetAt190(DialTotalBuffer[Arg])^.v;
+  EmsiFlag7 := 0;
   PWordAt02(DialTotalBuffer[Arg])^ := 0;
-  if (SetuFlag82<>0) and ((POctetAt2(DialTotalBuffer[Arg])^.v)>5) then begin
-    for FileNum19 := 1 to PhonPosn do begin
+  if (SetuFlag57<>0) and ((POctetAt2(DialTotalBuffer[Arg])^.v)>5) then begin
+    for CallNum := 1 to PhonPosn do begin
       if (pos(UpperString(copy(PText255At2(DialTotalBuffer[Arg])^.v, 1, 6)), UpperString(PText255At2(
-  DialTotalBuffer[FileNum19])^.v)))<>0 then
+  DialTotalBuffer[CallNum])^.v)))<>0 then
 begin
-        PWordAt02(DialTotalBuffer[FileNum19])^ := 0;
+        PWordAt02(DialTotalBuffer[CallNum])^ := 0;
       end;
     end;
   end;
   EngFlag37 := 0;
   EngFlag38 := 0;
-  KeysFlag28 := 0;
-  KeysFlag24 := KeysFlag18;
+  KeysFlag27 := 0;
+  KeysFlag23 := KeysFlag17;
   KeysPosn := Arg;
-  if StarFlag22<>(POctetAt75(DialTotalBuffer[Arg])^.v) then begin
-    StarFlag22 := POctetAt75(DialTotalBuffer[Arg])^.v;
+  if StarFlag26<>(POctetAt75(DialTotalBuffer[Arg])^.v) then begin
+    StarFlag26 := POctetAt75(DialTotalBuffer[Arg])^.v;
     ReportTermUtil(POctetAt75(DialTotalBuffer[Arg])^.v);
     if (POctetAt66(DialTotalBuffer[Arg])^.v)=0 then begin
-      TermUtilAssignFile4(InfoBuf8Buffer[StarFlag22]);
+      TermUtilAssignFile4(InfoBuf9Buffer[StarFlag26]);
     end;
   end;
   if (POctetAt66(DialTotalBuffer[Arg])^.v)<>0 then begin
     TermUtilAssignFile4(PText255At66(DialTotalBuffer[Arg])^.v);
   end;
-  KeysFlag17 := POctetAt107(DialTotalBuffer[Arg])^.v;
-  EmulFlag19 := POctetAt221(DialTotalBuffer[Arg])^.v;
-  EngFlag34 := POctetAt219(DialTotalBuffer[Arg])^.v;
-  UIArea3 := PText255At192(DialTotalBuffer[Arg])^.v;
+  KeysFlag16 := POctetAt107(DialTotalBuffer[Arg])^.v;
+  EmulFlag21 := POctetAt221(DialTotalBuffer[Arg])^.v;
+  EngFlag33 := POctetAt219(DialTotalBuffer[Arg])^.v;
+  TranArea2 := PText255At192(DialTotalBuffer[Arg])^.v;
   TermEngReadBlock3;
   if (POctetAt210(DialTotalBuffer[Arg])^.v)<>0 then begin
     SmarArea := PText255At210(DialTotalBuffer[Arg])^.v;
   end;
   DialerReadDateFile(DialArea29Buffer[POctetAt77(DialTotalBuffer[Arg])^.v], PText255At33(DialTotalBuffer[Arg])^.v);
-  if EngFlag24<>0 then begin
+  if UtilFlag24<>0 then begin
     TermUtilAssignFileCapture(0);
   end;
   if (POctetAt201(DialTotalBuffer[Arg])^.v)<>0 then begin
-    UIArea2 := PText255At201(DialTotalBuffer[Arg])^.v;
-    if KeysFlag23<>0 then begin
+    UtilArea12 := PText255At201(DialTotalBuffer[Arg])^.v;
+    if KeysFlag22<>0 then begin
       TermUtilAssignFileCapture(0);
     end;
   end else begin
-    UIArea2 := SetuArea10;
+    UtilArea12 := SetuArea10;
   end;
 end;
 { Set the dialling state. }
@@ -214,7 +215,7 @@ begin
       SetTermEng9(Val2);
       ReportTermEngAddress(1);
       if Arg2<>0 then begin
-        ReportDialogsCarrier3(0, ModeFlag9);
+        ReportDialogsCarrier3(0, ModeFlag8);
         WaitTicks(150);
       end;
       TermEngClearBuffer;
@@ -222,39 +223,39 @@ begin
       SetTermEng9(Val2);
       ReportTermEngAddress(1);
     end;
-    DialTotal5 := ConfTotal5;
+    DialTotal6 := ConfTotal5;
   end;
 end;
 { Mark the start of the interval. }
 procedure ConfirmDialerSystem(Arg: word);
 var
-  Buf196: array[1..80] of byte;
-  Temp2: TStr79 absolute Buf196;
+  Buf200: array[1..80] of byte;
+  Temp2: TStr79 absolute Buf200;
   Val3: byte;
   Val4: byte absolute Val3;
 begin
-  KeysFlag14 := 0;
+  KeysFlag13 := 0;
   SetDialer(POctetAt58(DialTotalBuffer[Arg])^.v, 1);
   EngFlag11 := 0;
   RunTermEng6(DialFlag17, DialFlag18);
   Val4 := 1;
-  if (UserTotal3>0) and (EngTotal2>UserTotal3) then begin
+  if (HostTotal2>0) and (EngTotal2>HostTotal2) then begin
     TimeTermUtil4('Maximum costs was exceeded, you have used '+StrUtilDeleteText4(EngTotal2), 40, 1);
     if ConfirmChoice('Reset costs used today ?', 0, 0)<>0 then begin
       EngTotal2 := 0;
     end;
     Val4 := ConfirmChoice('Would you like spend more money anyway ?', 0, 0);
   end;
-  FileNum19 := PWordAt103(DialTotalBuffer[Arg])^.v;
-  SetuNum5 := PWordAt105(DialTotalBuffer[Arg])^.v;
-  if FileNum19>SetuNum5 then begin
-    SetuNum5 := SetuNum5 + 1440;
+  CallNum := PWordAt103(DialTotalBuffer[Arg])^.v;
+  SetuNum4 := PWordAt105(DialTotalBuffer[Arg])^.v;
+  if CallNum>SetuNum4 then begin
+    SetuNum4 := SetuNum4 + 1440;
   end;
   PhonNum3 := MenuFmtReadTime4;
-  if PhonNum3<FileNum19 then begin
+  if PhonNum3<CallNum then begin
     PhonNum3 := PhonNum3 + 1440;
   end;
-  if (PhonNum3>SetuNum5) or (PhonNum3<FileNum19) then begin
+  if (PhonNum3>SetuNum4) or (PhonNum3<CallNum) then begin
     Val4 := ConfirmChoice('System is closed or person not available, call anyway', 0, 0);
     if Val4=0 then begin
       if DialPosn<=0 then begin
@@ -284,41 +285,41 @@ end;
 { Mark the start of the interval. }
 procedure TimeDialer(Arg: word);
 begin
-  FidoFlag23 := 0;
-  while FidoFlag23=0 do begin
+  FidoFlag25 := 0;
+  while FidoFlag25=0 do begin
     StartClock(6);
-    UserFlag51 := SetuFlag34;
-    while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(6)<4) do begin
-      {$I+}write(output, chr(HostFlag6)); {$I-}
+    UserFlag50 := SetuFlag10;
+    while (TermEngCopyData(HostFlag39)<>0) and (ElapsedSecs(6)<4) do begin
+      {$I+}write(output, chr(HostFlag39)); {$I-}
     end;
-    SetuNum5 := pos(DialArea29, UpperString(KeysFlag11Text));
-    if SetuNum5<>0 then begin
-      PhonNum3 := SetuNum5;
-      while (PhonNum3<256) and (KeysFlag11Buffer[PhonNum3]<>13) do begin
+    SetuNum4 := pos(DialArea29, UpperString(KeysFlag10Text));
+    if SetuNum4<>0 then begin
+      PhonNum3 := SetuNum4;
+      while (PhonNum3<256) and (KeysFlag10Buffer[PhonNum3]<>13) do begin
         inc(PhonNum3);
       end;
-      if (PhonNum3<256) and (KeysFlag11Buffer[PhonNum3]=13) then begin
-        StarFlag20View := copy(KeysFlag11Text, SetuNum5, PhonNum3 - SetuNum5);
-        PhonNum3 := 20;
-        while (PhonNum3>=1) and (FidoFlag23=0) do begin
-          if (pos(LongStr(ConfTotal2Buffer[PhonNum3]), StarFlag20View))<>0 then begin
-            DialTotal5 := ConfTotal2Buffer[PhonNum3];
-            if SetuFlag65<>0 then begin
-              PLongAt59(DialTotalBuffer[Arg])^.v := DialTotal5;
+      if (PhonNum3<256) and (KeysFlag10Buffer[PhonNum3]=13) then begin
+        StarFlag24View := copy(KeysFlag10Text, SetuNum4, PhonNum3 - SetuNum4);
+        PhonNum3 := 21;
+        while (PhonNum3>=1) and (FidoFlag25=0) do begin
+          if (pos(LongStr(ConfTotal2Buffer[PhonNum3]), StarFlag24View))<>0 then begin
+            DialTotal6 := ConfTotal2Buffer[PhonNum3];
+            if SetuFlag40<>0 then begin
+              PLongAt59(DialTotalBuffer[Arg])^.v := DialTotal6;
             end;
-            FidoFlag23 := 1;
+            FidoFlag25 := 1;
           end;
           dec(PhonNum3);
         end;
-        FidoFlag23 := 1;
-        if DialTotal5=0 then begin
-          DialTotal5 := ConfTotal5;
-          FidoFlag23 := 1;
+        FidoFlag25 := 1;
+        if DialTotal6=0 then begin
+          DialTotal6 := ConfTotal5;
+          FidoFlag25 := 1;
         end;
       end;
     end;
     if ElapsedSecs(7)>=3 then begin
-      FidoFlag23 := 1;
+      FidoFlag25 := 1;
     end;
   end;
 end;
@@ -327,31 +328,31 @@ procedure RunDialer(Arg: word);
 var
   Val5: array[1..2] of byte;
   Num10: word absolute Val5;
-  Buf197: array[1..2] of byte;
-  Val6: byte absolute Buf197;
-  Num11: word absolute Buf197;
-  Buf198: array[1..2] of byte;
-  Val7: byte absolute Buf198;
-  Num12: word absolute Buf198;
-  Buf199: array[1..2] of byte;
-  Num13: word absolute Buf199;
-  Buf200: array[1..2] of byte;
-  Num14: word absolute Buf200;
+  Buf201: array[1..2] of byte;
+  Val6: byte absolute Buf201;
+  Num11: word absolute Buf201;
+  Buf202: array[1..2] of byte;
+  Val7: byte absolute Buf202;
+  Num12: word absolute Buf202;
+  Buf203: array[1..2] of byte;
+  Num13: word absolute Buf203;
+  Buf204: array[1..2] of byte;
+  Num14: word absolute Buf204;
   Val8: byte;
   Val9: byte absolute Val8;
   Val10: byte;
   Val11: byte absolute Val10;
-  Buf201: array[1..2] of byte;
-  Num15: word absolute Buf201;
+  Buf205: array[1..2] of byte;
+  Num15: word absolute Buf205;
   Val12: byte;
   Val13: byte absolute Val12;
   { Window for AutoDialer. }
   procedure ShowDialerCarrier;
   var
-    Buf202: array[1..2] of byte;
-    Num16: word absolute Buf202;
+    Buf206: array[1..2] of byte;
+    Num16: word absolute Buf206;
   begin
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     if DialPosn<=0 then begin
       Num16 := 1;
     end else begin
@@ -366,29 +367,29 @@ var
     WriteAt(17, 7, PadRight(PText255At108(DialTotalBuffer[Num10])^.v, 40));
     WriteAt(17, 8, PadRight(PText255At149(DialTotalBuffer[Num10])^.v, 40));
     if (POctetAt78(DialTotalBuffer[Num10])^.v)<>0 then begin
-      ImpoFlag7Text := GetTermUtil4(PText255At78(DialTotalBuffer[Num10])^.v);
+      ImpoFlag8Text := GetTermUtil4(PText255At78(DialTotalBuffer[Num10])^.v);
     end else begin
-      ImpoFlag7Text := 'Default user password ('+GetTermUtil4(UserBuf7Buffer[POctetAt107(DialTotalBuffer[Num10])^.v])+')';
+      ImpoFlag8Text := 'Default user password ('+GetTermUtil4(UserBuf7Buffer[POctetAt107(DialTotalBuffer[Num10])^.v])+')';
     end;
-    WriteAt(17, 9, PadRight(ImpoFlag7Text, 50));
+    WriteAt(17, 9, PadRight(ImpoFlag8Text, 50));
     WriteAt(34, 10, NumberField(PWordAt227(DialTotalBuffer[Num10])^.v, 5));
     WriteAt(62, 10, NumberField(PLongAt59(DialTotalBuffer[Num10])^.v, 6));
     WriteAt(31, 11, NumberField(PLongAt237(DialTotalBuffer[Num10])^.v, 8));
     WriteAt(60, 11, NumberField(PLongAt233(DialTotalBuffer[Num10])^.v, 8));
     WriteAt(30, 12, PadTermEng(PLongAt229(DialTotalBuffer[Num10])^.v));
     WriteAt(60, 12, StrUtilDeleteText4(PLongAt241(DialTotalBuffer[Num10])^.v));
-    ProcessWindows2(2, 18, 78, ScreenRows - 3, SetuFlag34, 32);
+    ProcessWindows2(2, 18, 78, ScreenRows - 3, SetuFlag10, 32);
     MoveCursor(1, 1);
   end;
 begin
-  if SetuFlag85<>0 then begin
+  if SetuFlag60<>0 then begin
     PhoneIOWriteBlockPhonebook(1);
   end;
   SetTermEng(0);
-  FidoFlag23 := 1;
-  if (GetApCom3(EngTotal)<>0) or (DialFlag6<>0) then begin
-    FidoFlag23 := ConfirmChoice('Carrier Detect is high, hangup ?', 0, 0);
-    if FidoFlag23<>0 then begin
+  FidoFlag25 := 1;
+  if (GetApCom3(EngTotal)<>0) or (DialFlag7<>0) then begin
+    FidoFlag25 := ConfirmChoice('Carrier Detect is high, hangup ?', 0, 0);
+    if FidoFlag25<>0 then begin
       ReportDialogsCarrier2(0);
       FlushInBuffer(EngTotal);
       WaitTicks(25);
@@ -396,16 +397,16 @@ begin
       ShowErrorMessage('Can''t call while carrier detected, aborting', 1);
     end;
   end;
-  if FidoFlag23<>0 then begin
+  if FidoFlag25<>0 then begin
     SetHelpTopic('PHONEBOO.HLP', '^hD^n');                              { Select help for this screen. }
-    DialFlag6 := 0;
-    DialFlag7 := GetApCom3(EngTotal);
-    Val11 := EngFlag34;
-    EngFlag34 := 0;
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows - 1, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
+    DialFlag7 := 0;
+    DialFlag8 := GetApCom3(EngTotal);
+    Val11 := EngFlag33;
+    EngFlag33 := 0;
+    OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows - 1, ConfFlag30, UserFlag9, 3, 0, HostFlag27,
   ' AutoDialer ');
     RunWindows4;
-    UserFlag51 := SetuFlag31;
+    UserFlag50 := ConfFlag30;
     WriteAt(0, 3, 'У'+RepeatChar(196, 78)+'Д');
     WriteAt(0, 15, 'У'+RepeatChar(196, 78)+'Д');
     WriteAt(0, 17, 'У'+RepeatChar(196, 78)+'Д');
@@ -416,10 +417,10 @@ begin
     WriteAt(15, 3, 'Х');
     WriteAt(15, 15, 'С');
     WriteAt(70, ScreenRows - 2, chr(HelpFlag3)+' Modem '+chr(HelpFlag2));
-    ColourRect(71, ScreenRows - 2, 77, ScreenRows - 2, SetuFlag32);
+    ColourRect(71, ScreenRows - 2, 77, ScreenRows - 2, HostFlag27);
     WriteAt(1, ScreenRows - 2, chr(HelpFlag3)+' Alt-J DOS '+chr(HelpFlag2));
-    ColourRect(2, ScreenRows - 2, 12, ScreenRows - 2, SetuFlag32);
-    UserFlag51 := SetuFlag33;
+    ColourRect(2, ScreenRows - 2, 12, ScreenRows - 2, HostFlag27);
+    UserFlag50 := UserFlag9;
     WriteAt(2, 1, 'Dial start');
     WriteAt(42, 1, 'Entries tagged');
     WriteAt(2, 2, 'Attempt');
@@ -437,21 +438,21 @@ begin
     WriteAt(2, 13, 'Last attempt');
     WriteAt(2, 14, 'Next system');
     WriteAt(2, 16, 'Add 15 sec.  Untag  Edit  Retry  Space=cycle');
-    PutCellAttr(2, 16, FileFlag16);
-    PutCellAttr(15, 16, FileFlag16);
-    PutCellAttr(22, 16, FileFlag16);
-    PutCellAttr(28, 16, FileFlag16);
-    ColourRect(35, 16, 39, 16, FileFlag16);
-    if DialFlag15<>0 then begin
+    PutCellAttr(2, 16, FileFlag14);
+    PutCellAttr(15, 16, FileFlag14);
+    PutCellAttr(22, 16, FileFlag14);
+    PutCellAttr(28, 16, FileFlag14);
+    ColourRect(35, 16, 39, 16, FileFlag14);
+    if DialFlag16<>0 then begin
       WriteAt(48, 16, 'ESC=abort  Return=hangup/abort');
-      ColourRect(48, 16, 50, 16, FileFlag16);
-      ColourRect(59, 16, 64, 16, FileFlag16);
+      ColourRect(48, 16, 50, 16, FileFlag14);
+      ColourRect(59, 16, 64, 16, FileFlag14);
     end else begin
       WriteAt(48, 16, 'Return=abort  ESC=hangup/abort');
-      ColourRect(48, 16, 53, 16, FileFlag16);
-      ColourRect(62, 16, 64, 16, FileFlag16);
+      ColourRect(48, 16, 53, 16, FileFlag14);
+      ColourRect(62, 16, 64, 16, FileFlag14);
     end;
-    UserFlag51 := SetuFlag34;
+    UserFlag50 := SetuFlag10;
     WriteAt(17, 1, MenuFmtReadDate+' '+MenuFmtReadTime3);
     Num13 := 0;
     StartClock(5);                                                      { Mark the start of the interval. }
@@ -508,9 +509,9 @@ begin
       end else begin
         Val13 := 1;
       end;
-      WriteColourAt(54, 2, SetuFlag33, 'Aborting in');
+      WriteColourAt(54, 2, UserFlag9, 'Aborting in');
       Val9 := 0;
-      while (Num15>ElapsedSecs(8)) and (DialFlag7=0) and (Val9=0) and (LastKey=0) do begin
+      while (Num15>ElapsedSecs(8)) and (DialFlag8=0) and (Val9=0) and (LastKey=0) do begin
         if KeyReady<>0 then begin
           LastKey := ReadKeyCode;
           case LastKey of
@@ -527,11 +528,11 @@ begin
               LastKey := 0;
             end;
             69, 101: begin
-              RunPhoneBk(Num10, 0);
+              PhoneBkUpdate(Num10, 0);
               ShowDialerCarrier;
             end;
             85, 117: begin
-              if DialPosn>=1 then begin
+              if DialPosn>1 then begin
                 PWordAt02(DialTotalBuffer[Num10])^ := 0;
                 LastKey := 32;
                 dec(DialPosn);
@@ -539,7 +540,12 @@ begin
                   Num14 := PhonPosn2;
                 end;
               end else begin
-                LastKey := 0;
+                if DialPosn=1 then begin
+                  PWordAt02(DialTotalBuffer[Num10])^ := 0;
+                  LastKey := 27;
+                end else begin
+                  LastKey := 0;
+                end;
               end;
             end;
             82, 114: begin
@@ -553,35 +559,35 @@ begin
             end;
           end;
         end;
-        WriteColourAt(66, 2, FileFlag16, NumberField(Num15 - ElapsedSecs(8), 3));
-        if (DialFlag7=0) and (UIAddr3View(EngTotal)<>0) then begin
-          UserFlag51 := SetuFlag34;
+        WriteColourAt(66, 2, FileFlag14, NumberField(Num15 - ElapsedSecs(8), 3));
+        if (DialFlag8=0) and (UIAddr3View(EngTotal)<>0) then begin
+          UserFlag50 := SetuFlag10;
           Num11 := CursorCol;
           Num12 := CursorRow;
           SetWindow(CentreCol - 37, 19, CentreCol + 38, ScreenRows - 2);
           MoveCursor(Val6, Val7);
           StartClock(7);                                                { Mark the start of the interval. }
           while (UIAddr3View(EngTotal)<>0) and (ElapsedSecs(7)<2) and (KeyReady=0) do begin
-            while TermEngCopyData(HostFlag6)<>0 do begin
-              {$I+}write(output, chr(HostFlag6)); {$I-}
+            while TermEngCopyData(HostFlag39)<>0 do begin
+              {$I+}write(output, chr(HostFlag39)); {$I-}
             end;
             WaitTicks(1);
           end;
-          if ((pos(DialArea29, UpperString(KeysFlag11Text)))<>0) and (GetApCom3(EngTotal)<>0) then begin
-            DialFlag7 := 1;
+          if ((pos(DialArea29, UpperString(KeysFlag10Text)))<>0) and (GetApCom3(EngTotal)<>0) then begin
+            DialFlag8 := 1;
             WaitTicks(25);
           end;
-          if DialFlag7=0 then begin
+          if DialFlag8=0 then begin
             for Num11 := 1 to 4 do begin
-              if (Slot103[Num11].v<>0) and ((pos(ModeBuf2Buffer[Num11], UpperString(KeysFlag11Text)))<>0) then begin
+              if (Slot115[Num11].v<>0) and ((pos(FidoBuf2Buffer[Num11], UpperString(KeysFlag10Text)))<>0) then begin
                 Val9 := Val6;
-                if (DialFlag13<>0) and (DialPosn=(-1)) then begin
-                  ShowErrorMessage(ModeBuf2Buffer[Val9], 1);
+                if (DialFlag14<>0) and (DialPosn=(-1)) then begin
+                  ShowErrorMessage(FidoBuf2Buffer[Val9], 1);
                   LastKey := 4095;
                 end;
               end;
             end;
-            if (pos(TermUtilFindText(ModeArea9), UpperString(KeysFlag11Text)))<>0 then begin
+            if (pos(TermUtilFindText(ModeArea9), UpperString(KeysFlag10Text)))<>0 then begin
               LastKey := 13;
             end;
           end;
@@ -589,17 +595,19 @@ begin
         RunTermEng6(DialFlag17, DialFlag18);
         RunTaskEnv2;
       end;
-      if DialFlag7<>0 then begin
-        if UserFlag29=0 then begin
+      if DialFlag8<>0 then begin
+        if HostFlag32=0 then begin
           StartClock(1);                                                { Mark the start of the interval. }
         end;
-        UserFlag51 := FileFlag16;
+        UserFlag50 := FileFlag14;
         WriteAt(17, 13, PadRight('Got carrier, determining connect speed', 61));
         StartClock(7);
         TimeDialer(Num10);
-        if SetuFlag69<>0 then begin
-          OpenWindow(CentreCol - 39, 1, CentreCol + 40, 16, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
-          UserFlag51 := SetuFlag33;
+        inc(DialTotal2, DialTotal3);
+        DialTotal3 := 0;
+        if SetuFlag44<>0 then begin
+          OpenWindow(CentreCol - 39, 1, CentreCol + 40, 16, ConfFlag30, UserFlag9, 0, 0, HostFlag27, '');
+          UserFlag50 := UserFlag9;
           WriteAt(4, 3, '                       м                      мммм                       ');
           WriteAt(4, 4, '  мллллллм   мллллллм лллм   ллл ллм    лллоллллллл  мллллллмплллллллллм ');
           WriteAt(4, 5, ' лллп  пллл лллп  плллоллллм лллнллллм  лллоллп     лллп  пллнппплллпппп ');
@@ -607,46 +615,47 @@ begin
           WriteAt(4, 7, ' оллн    ммоллн   оллнллн плллллнллл плллллолллпп  оллн    мм   оллл     ');
           WriteAt(4, 8, '  лллмммлллнлллмммллл ллн   плллнллн   плллолллм мл лллмммллл   оллл     ');
           WriteAt(4, 9, '   плллллп  пллллллп  ллл    олл лл     олл ллллллл  плллллп     ллн     ');
-          if SetuFlag52<>0 then begin
+          if SetuFlag27<>0 then begin
             ShowTermUtilTransfer(1);
           end;
           ScanMenuFmt(100);
           CloseWindow;
         end else begin
-          if SetuFlag52<>0 then begin
+          if SetuFlag27<>0 then begin
             ShowTermUtilTransfer(1);
           end;
         end;
         LastKey := 4094;
       end;
-      if (DialFlag7=0) and (LastKey=0) then begin
-        UserFlag51 := FileFlag16;
+      if (DialFlag8=0) and (LastKey=0) then begin
+        UserFlag50 := FileFlag14;
         if Val9=0 then begin
           WriteAt(17, 13, PadRight('Time elapsed without connection', 61));
         end else begin
-          WriteAt(17, 13, PadRight(ModeBuf2Buffer[Val9], 61));
+          WriteAt(17, 13, PadRight(FidoBuf2Buffer[Val9], 61));
         end;
         UpperTermEngDial(DialArea30, 0);
       end;
       if LastKey=32 then begin
         UpperTermEngDial(DialArea30, 0);
-        WriteColourAt(17, 13, FileFlag16, PadRight('Skipped', 61));
+        WriteColourAt(17, 13, FileFlag14, PadRight('Skipped', 61));
       end;
-      if ((DialFlag15<>0) and (LastKey=13)) or ((DialFlag15=0) and (LastKey=27)) then begin
+      if ((DialFlag16<>0) and (LastKey=13)) or ((DialFlag16=0) and (LastKey=27)) then begin
+        WriteColourAt(17, 13, FileFlag14, PadRight('Hanging up', 61));
         UpperTermEngDial(DialArea30, 0);
-        WriteColourAt(17, 13, FileFlag16, PadRight('Hanging up', 61));
+        WaitTicks(25);
         ReportDialogsCarrier2(0);
-        if DialFlag13<>0 then begin
+        if DialFlag14<>0 then begin
           LastKey := 4095;
         end else begin
           LastKey := 4093;
         end;
       end;
-      if (Val13=0) and (DialFlag7=0) and ((LastKey=0) or (LastKey=32)) then begin
-        WriteColourAt(54, 2, SetuFlag33, 'Delaying in');
+      if (Val13=0) and (DialFlag8=0) and ((LastKey=0) or (LastKey=32)) then begin
+        WriteColourAt(54, 2, UserFlag9, 'Delaying in');
         StartClock(8);                                                  { Mark the start of the interval. }
         while (FidoNum>ElapsedSecs(8)) and (KeyReady=0) do begin
-          UserFlag51 := FileFlag16;
+          UserFlag50 := FileFlag14;
           WriteAt(65, 2, NumberField(FidoNum - ElapsedSecs(8), 4));
           RunTaskEnv2;
         end;
@@ -662,10 +671,10 @@ begin
         end;
       end;
       if (Val13<>0) and (LastKey<4093) and (LastKey<>27) and (LastKey<>13) then begin
-        WriteColourAt(54, 2, SetuFlag33, 'Pausing for');
+        WriteColourAt(54, 2, UserFlag9, 'Pausing for');
         StartClock(8);
         while (DialNum10>ElapsedSecs(8)) and (KeyReady=0) do begin
-          WriteColourAt(66, 2, FileFlag16, NumberField(DialNum10 - ElapsedSecs(8), 3));
+          WriteColourAt(66, 2, FileFlag14, NumberField(DialNum10 - ElapsedSecs(8), 3));
           RunTermEng6(DialFlag17, DialFlag18);
           RunTaskEnv2;
         end;
@@ -676,12 +685,12 @@ begin
           LastKey := 4094;
         end;
       end;
-    until (DialFlag7<>0) or (LastKey=27) or (LastKey=13) or (LastKey=301) or (LastKey>=4093) or (LastKey=4094);
-    if (DialFlag7<>0) or (LastKey=27) or (LastKey=13) then begin
+    until (DialFlag8<>0) or (LastKey=27) or (LastKey=13) or (LastKey=301) or (LastKey>=4093) or (LastKey=4094);
+    if (DialFlag8<>0) or (LastKey=27) or (LastKey=13) then begin
       UpperDialer2(Num10);
     end;
     CloseWindow;
-    EngFlag34 := Val11;
+    EngFlag33 := Val11;
   end;
   SetTermEng(1);
 end;
@@ -690,49 +699,51 @@ procedure ShowDialerCall(Arg: word);
 var
   Val: byte;
   Val2: byte absolute Val;
-  Buf197: array[1..3] of byte;
-  Num11: word absolute Buf197;
-  Buf198: array[1..2] of byte;
-  Num12: word absolute Buf198;
+  Buf201: array[1..3] of byte;
+  Num11: word absolute Buf201;
+  Buf202: array[1..2] of byte;
+  Num12: word absolute Buf202;
   Val14: byte;
   Val15: byte absolute Val14;
 begin
-  if EngFlag34<>0 then begin
+  if EngFlag33<>0 then begin
     Val2 := 1;
-    EngFlag34 := 0;
+    EngFlag33 := 0;
   end else begin
     Val2 := 0;
   end;
-  OpenWindow(CentreCol - 30, 4, CentreCol + 30, 19, SetuFlag31, SetuFlag33, 3, 2, SetuFlag32, ' Voice call ');
+  OpenWindow(CentreCol - 30, 4, CentreCol + 30, 19, ConfFlag30, UserFlag9, 3, 2, HostFlag27, ' Voice call ');
   RunWindows4;
   if Arg=0 then begin
     Num11 := 0;
   end else begin
     Num11 := PhonPosn2;
   end;
-  WriteColourAt(0, 9, SetuFlag31, 'У'+RepeatChar(196, 59)+'Д');
+  WriteColourAt(0, 9, ConfFlag30, 'У'+RepeatChar(196, 59)+'Д');
   WriteAt(12, 0, chr(UserFlag3));
   ProcessWindows(12, 1, 12, 8, 179);
   WriteAt(12, 9, 'С');
-  WriteColourAt(2, 1, SetuFlag33, 'Human');
+  WriteColourAt(2, 1, UserFlag9, 'Human');
   WriteAt(2, 2, 'Number');
   WriteAt(2, 3, 'Time');
   WriteAt(2, 4, 'Time used');
   WriteAt(2, 5, CallArea);
-  WriteAt(2, 6, UserArea14);
+  WriteAt(2, 6, HostArea5);
   WriteAt(2, 7, 'Comments');
-  EmsiFlag6 := 0;
+  EmsiFlag7 := 0;
   WriteAt(7, 11, 'Pick up phone then press space. Esc to abort');
-  ColourRect(39, 11, 41, 11, FileFlag16);
-  WriteColourAt(14, 1, SetuFlag34, PText255At2(DialTotalBuffer[Num11])^.v);
+  ColourRect(39, 11, 41, 11, FileFlag14);
+  WriteColourAt(14, 1, SetuFlag10, PText255At2(DialTotalBuffer[Num11])^.v);
   WriteAt(14, 2, PText255At33(DialTotalBuffer[Num11])^.v);
   WriteAt(14, 7, PText255At108(DialTotalBuffer[Num11])^.v);
   WriteAt(14, 8, PText255At149(DialTotalBuffer[Num11])^.v);
   Num12 := DialNum9;
   repeat
-    WriteColourAt(7, 13, SetuFlag33, '(A)dd time, Timeout in     seconds');
-    PutCellAttr(8, 13, FileFlag16);
-    ConfirmDialerSystem(Num11);
+    WriteColourAt(7, 13, UserFlag9, '(A)dd time, Timeout in     seconds');
+    PutCellAttr(8, 13, FileFlag14);
+    if StarFlag5<>1 then begin
+      ConfirmDialerSystem(Num11);
+    end;
     FlushInBuffer(EngTotal);
     TermEngClearBuffer;
     StartClock(8);                                                      { Mark the start of the interval. }
@@ -754,22 +765,22 @@ begin
           end;
         end;
       end;
-      WriteColourAt(30, 13, FileFlag16, NumberField(Num12 - ElapsedSecs(8), 3));
+      WriteColourAt(30, 13, FileFlag14, NumberField(Num12 - ElapsedSecs(8), 3));
       StartClock(7);
       while (UIAddr3View(EngTotal)<>0) and (ElapsedSecs(7)<2) and (KeyReady=0) do begin
-        while (TermEngCopyData(HostFlag6)<>0) and (ElapsedSecs(7)<3) do begin
+        while (TermEngCopyData(HostFlag39)<>0) and (ElapsedSecs(7)<3) do begin
           RunTaskEnv2;
         end;
         WaitTicks(1);
       end;
-      if (pos(DialArea29, UpperString(KeysFlag11Text)))<>0 then begin
+      if (pos(DialArea29, UpperString(KeysFlag10Text)))<>0 then begin
         ShowErrorMessage(DialArea29, 1);
         Val15 := 255;
       end else begin
-        for FileNum19 := 1 to 4 do begin
-          if (Slot103[FileNum19].v<>0) and ((pos(ModeBuf2Buffer[FileNum19], UpperString(KeysFlag11Text)))<>0) then begin
-            Val15 := FileNum19Value;
-            ShowErrorMessage(ModeBuf2Buffer[FileNum19], 1);
+        for CallNum := 1 to 4 do begin
+          if (Slot115[CallNum].v<>0) and ((pos(FidoBuf2Buffer[CallNum], UpperString(KeysFlag10Text)))<>0) then begin
+            Val15 := CallNumValue;
+            ShowErrorMessage(FidoBuf2Buffer[CallNum], 1);
           end;
         end;
       end;
@@ -779,10 +790,10 @@ begin
       UpperTermEngDial(DialArea30, 0);
     end;
     if (LastKey<>32) and (LastKey<>27) then begin
-      WriteColourAt(7, 13, SetuFlag33, PadRight('Delaying in     seconds', 40));
+      WriteColourAt(7, 13, UserFlag9, PadRight('Delaying in     seconds', 40));
       StartClock(8);                                                    { Mark the start of the interval. }
       while (DialNum10>ElapsedSecs(8)) and (KeyReady=0) do begin
-        WriteColourAt(19, 13, FileFlag16, NumberField(DialNum10 - ElapsedSecs(8), 3));
+        WriteColourAt(19, 13, FileFlag14, NumberField(DialNum10 - ElapsedSecs(8), 3));
       end;
       LastKey := 0;
       if KeyReady<>0 then begin
@@ -793,52 +804,58 @@ begin
       end;
     end;
   until (LastKey=27) or (LastKey=32);
-  WriteColourAt(7, 13, SetuFlag33, RepeatChar(32, 40));
+  WriteColourAt(7, 13, UserFlag9, RepeatChar(32, 40));
   if LastKey<>27 then begin
+    inc(DialTotal2, DialTotal3);
+    DialTotal3 := 0;
     RunTermEng3('Voice call  : '+PText255At2(DialTotalBuffer[Num11])^.v+', '+PText255At33(DialTotalBuffer[Num11])^.v);
     WriteAt(7, 11, PadRight('Esc         Stop voice call', 48));
     WriteAt(7, 13, 'Return      Continue in Terminate');
-    ColourRect(7, 11, 14, 13, FileFlag16);
+    ColourRect(7, 11, 14, 13, FileFlag14);
     UpperDialer2(Num11);
-    EmsiFlag7 := 0;
-    UIFlag42 := 0;
+    EmsiFlag8 := 0;
+    UIFlag38 := 0;
     EngFlag37 := 0;
     EngFlag38 := 0;
-    DialFlag6 := 1;
-    SetuNum5 := 0;
-    while (SetuNum5<>27) and (SetuNum5<>13) and (DialFlag6<>0) do begin
-      if UIFlag42View<>MenuFmtReadTime3 then begin
-        DialFlag7 := 1;
+    DialFlag7 := 1;
+    SetuNum4 := 0;
+    while (SetuNum4<>27) and (SetuNum4<>13) and (DialFlag7<>0) do begin
+      if UIFlag38View<>MenuFmtReadTime3 then begin
+        DialFlag8 := 1;
         RunTermEng6(DialFlag17, DialFlag18);
-        DialFlag7 := 0;
-        UserFlag51 := SetuFlag34;
+        DialFlag8 := 0;
+        UserFlag50 := SetuFlag10;
         WriteAt(14, 3, MenuFmtReadTime3);
         WriteAt(14, 4, GetMenuFmt(1));
         UtilTotal := (GetTermEng4(ElapsedSecs(1))) + DialTotal2;
-        if (UserTotal2>0) and (UtilTotal>=UserTotal2) then begin
-          UserFlag51 := SetuFlag34 or 128;
+        if (HostTotal>0) and (UtilTotal>=HostTotal) then begin
+          UserFlag50 := SetuFlag10 or 128;
         end else begin
-          UserFlag51 := SetuFlag34;
+          UserFlag50 := SetuFlag10;
         end;
         WriteAt(14, 5, StrUtilDeleteText4(UtilTotal));
-        if UserTotal4<>0 then begin
-          WriteAt(14, 6, StrUtilDeleteText4((UtilTotal * UserTotal4) div 1000));
+        if HostTotal3<>0 then begin
+          WriteAt(14, 6, StrUtilDeleteText4((UtilTotal * HostTotal3) div 1000));
         end;
-        UIFlag42View := MenuFmtReadTime3;
+        UIFlag38View := MenuFmtReadTime3;
       end;
       RunTaskEnv2;
       if KeyReady<>0 then begin
-        SetuNum5 := ReadKeyCode;
-        case SetuNum5 of
+        SetuNum4 := ReadKeyCode;
+        if StarFlag5=1 then begin
+          ShowDialogsConfiguration;
+          SetuNum4 := 27;
+        end;
+        case SetuNum4 of
           27: begin
             ReportDialogsCarrier2(1);
-            if FidoFlag12<>0 then begin
+            if FidoFlag14<>0 then begin
               TimeTermUtil4('You used '+CallArea+' '+StrUtilDeleteText4(UtilTotal), 30, 1);
             end;
             KeysPosn := Num11;
             PadTermUtilTime(1, 0);
             inc(PWordAt227(DialTotalBuffer[Num11])^.v);
-            if DialFlag13<>0 then begin
+            if DialFlag14<>0 then begin
               LastKey := 4095;
             end;
           end;
@@ -848,15 +865,15 @@ begin
         end;
       end;
     end;
-    if SetuNum5<>13 then begin
-      DialFlag6 := 0;
+    if SetuNum4<>13 then begin
+      DialFlag7 := 0;
     end;
   end;
   CloseWindow;
   if Val2<>0 then begin
-    EngFlag34 := 1;
+    EngFlag33 := 1;
   end;
-  EmsiFlag6 := 0;
+  EmsiFlag7 := 0;
 end;
 { Window for Manual dialing. }
 procedure DialerFindFileNumber(Arg: byte);
@@ -866,41 +883,41 @@ var
   Val5: byte;
   Val16: byte absolute Val5;
 begin
-  OpenWindow(CentreCol - 35, 5, CentreCol + 35, 13, SetuFlag31, SetuFlag33, 3, 2, SetuFlag32, ' Manual dialing ');
-  UserFlag51 := SetuFlag31;
-  for FileNum19 := 1 to 7 do begin
-    WriteAt(21, FileNum19Value, 'Г');
+  OpenWindow(CentreCol - 35, 5, CentreCol + 35, 13, ConfFlag30, UserFlag9, 3, 2, HostFlag27, ' Manual dialing ');
+  UserFlag50 := ConfFlag30;
+  for CallNum := 1 to 7 do begin
+    WriteAt(21, CallNumValue, 'Г');
   end;
   WriteAt(21, 0, chr(UserFlag3));
   WriteAt(21, 8, chr(UserFlag4));
-  WriteColourAt(2, 1, SetuFlag33, 'Dial modem number');
+  WriteColourAt(2, 1, UserFlag9, 'Dial modem number');
   WriteAt(2, 2, 'Dial voice number');
   WriteAt(2, 3, 'Search nodelist');
   WriteAt(2, 4, 'Nodelist 1');
   WriteAt(2, 5, 'Nodelist 2');
   WriteAt(2, 6, 'Nodelist 3');
   WriteAt(2, 7, 'Edit manual record');
-  WriteColourAt(23, 1, SetuFlag34, PText255At33(DialTotal)^.v);
+  WriteColourAt(23, 1, SetuFlag10, PText255At33(DialTotal)^.v);
   WriteAt(23, 2, PText255At33(DialTotal)^.v);
-  for FileNum19 := 1 to 3 do begin
-    WriteAt(23, FileNum19 + 3, NodeAreaBuffer[FileNum19]);
+  for CallNum := 1 to 3 do begin
+    WriteAt(23, CallNum + 3, NodeArea2Buffer[CallNum]);
   end;
   POctetAt2(DialTotal)^.v := 0;
   PLongAt241(DialTotal)^.v := CallTotal2;
   ProtFlag40 := 1;
-  NodeFlag11 := 0;
-  NodeArea2Value := 0;
+  NodeFlag10 := 0;
+  NodeArea3Value := 0;
   POctetAt77(DialTotal)^.v := 1;
   repeat
     SetHelpTopic('PHONEBOO.HLP', '^hM^n');                              { Select help for this screen. }
     HelpBufPtr := @ShowContextHelp;
-    LastKey := PickItem(1, 7, ProtFlag40, SetuFlag36, 1, 20, 0);
+    LastKey := PickItem(1, 7, ProtFlag40, ConfFlag31, 1, 20, 0);
     if LastKey=13 then begin
       case ProtFlag40 of
         1..2: begin
-          SetuNum5 := GetTermEng3(23, ProtFlag40, 25, PText24At33(DialTotal)^.v);
+          SetuNum4 := GetTermEng3(23, ProtFlag40, 25, PText24At33(DialTotal)^.v);
           LastKey := 0;
-          if (SetuNum5<>27) and ((POctetAt33(DialTotal)^.v)<>0) then begin
+          if (SetuNum4<>27) and ((POctetAt33(DialTotal)^.v)<>0) then begin
             if Arg=0 then begin
               ShowErrorMessage('You cannot call from here', 1);
             end else begin
@@ -914,29 +931,29 @@ begin
         end;
         3: begin
           UserFlag := 1;
-          SetuNum5 := GetTermEng3(31, 3, 38, NodeFlag11View);
+          SetuNum4 := GetTermEng3(31, 3, 38, NodeFlag10View);
           UserFlag := 0;
-          if (SetuNum5<>27) and (NodeFlag11<>0) then begin
-            FileFlag34 := FormatTermUtil2(NodeFlag11View, Slot44[FidoFlag13].v);
-            WriteColourAt(31, 3, SetuFlag34, PadRight(NodeFlag11View, 38));
-            PhonFlag40 := Slot27;
-            Slot27 := 192;
+          if (SetuNum4<>27) and (NodeFlag10<>0) then begin
+            HostFlag40 := FormatTermUtil2(NodeFlag10View, Slot43[FidoFlag15].v);
+            WriteColourAt(31, 3, SetuFlag10, PadRight(NodeFlag10View, 38));
+            FileFlag32 := Slot28;
+            Slot28 := 192;
             Val16 := 1;
             WriteAt(23, 3, LongStr(Val16));
             repeat
-              FidoFlag23 := 0;
+              FidoFlag25 := 0;
               if TermUtilFindFile2(Val16)<>'' then begin
-                assign(FidoStream, TermUtilFindFile2(Val16));
-                {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
-                reset(FidoStream);
+                assign(PhonStream, TermUtilFindFile2(Val16));
+                {$I+}settextbuf(PhonStream, PhonFlag33, 4096); {$I-}
+                reset(PhonStream);
                 FidoNum3 := ioresult;
                 if FidoNum3=0 then begin
                   WriteAt(23, 3, LongStr(Val16));
-                  UIFlag45 := 0;
+                  UIFlag41 := 0;
                   CallTotal3 := 0;
                   LastKey := 0;
-                  FidoFlag23 := 0;
-                  {$I+}while ((byte(eof(FidoStream)))=0) and (LastKey<>27) and (FidoFlag23=0) do begin{$I-}
+                  FidoFlag25 := 0;
+                  {$I+}while ((byte(eof(PhonStream)))=0) and (LastKey<>27) and (FidoFlag25=0) do begin{$I-}
                     {$I+}if (CallTotal3 mod 100)=0 then begin{$I-}
                       WriteAt(25, 3, NumberField(CallTotal3, 5));
                       if KeyReady<>0 then begin
@@ -944,64 +961,64 @@ begin
                       end;
                     end;
                     FormatTermUtilHost(0);
-                    if ImpoFlag7<>0 then begin
-                      if FileFlag34<>0 then begin
-                        if (GetTermUtil5<>0) and (ImpoFlag7<>0) then begin
-                          FidoFlag23 := 1;
+                    if ImpoFlag8<>0 then begin
+                      if HostFlag40<>0 then begin
+                        if (GetTermUtil5<>0) and (ImpoFlag8<>0) then begin
+                          FidoFlag25 := 1;
                         end;
                       end else begin
-                        if (pos(NodeFlag11View, UpperString(ImpoFlag7Text)))<>0 then begin
-                          FidoFlag23 := 1;
+                        if (pos(NodeFlag10View, UpperString(ImpoFlag8Text)))<>0 then begin
+                          FidoFlag25 := 1;
                         end;
                       end;
                     end;
-                    if FidoFlag23<>0 then begin
-                      FidoFlag28Word := LeadingNumber(UtilArea2);
+                    if FidoFlag25<>0 then begin
+                      FidoFlag30Word := LeadingNumber(UtilArea2);
                       FidoNum4 := LeadingNumber(UtilArea3);
                       FidoNum5 := LeadingNumber(UtilArea4);
                       FidoNum6 := LeadingNumber(UtilArea5);
-                      ConfFlag15 := 89;
-                      ConfFlag16 := 78;
-                      FileNum19 := ShowDialogs2(copy(FormatTermUtil3(FidoFlag28View)+', '+copy(ReplaceChars(
-  StrUtilCopyText4(ImpoFlag7Text, 5),
-[95], 32), 1, 35)+', '+copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 3), [95], 32), 1, 30), 1, ScreenCols - 10),
+                      ConfFlag16 := 89;
+                      ConfFlag17 := 78;
+                      CallNum := ShowDialogs2(copy(FormatTermUtil3(FidoFlag30View)+', '+copy(ReplaceChars(
+  StrUtilCopyText4(ImpoFlag8Text, 5),
+[95], 32), 1, 35)+', '+copy(ReplaceChars(StrUtilCopyText4(ImpoFlag8Text, 3), [95], 32), 1, 30), 1, ScreenCols - 10),
   'Yes', 'No', 'Exit', 3, 1);
-                      case FileNum19 of
+                      case CallNum of
                         1: begin
                           LastKey := 13;
                         end;
                         2: begin
-                          FidoFlag23 := 0;
+                          FidoFlag25 := 0;
                         end;
                         3: begin
                           LastKey := 27;
-                          FidoFlag23 := 0;
+                          FidoFlag25 := 0;
                         end;
                       end;
                     end;
                   end;
-                  close(FidoStream);
+                  close(PhonStream);
                   FidoNum3 := ioresult;
                   WriteAt(25, 3, NumberField(CallTotal3, 5));
-                  UserFlag51 := SetuFlag34;
-                  if FidoFlag23<>0 then begin
-                    NodeFlag11View := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 3), [95], 32), 1, 30);
-                    NodeArea2 := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 6), [95], 32), 1, 25);
-                    if TermUtilFindText4(NodeArea2, Val2)<>0 then begin
-                      POctetAt77(DialTotal)^.v := UserFlag34;
-                      delete(NodeArea2, 1, Slot110[Val2].v);
-                      NodeArea2 := UserArea16Buffer[Val2]+NodeArea2;
+                  UserFlag50 := SetuFlag10;
+                  if FidoFlag25<>0 then begin
+                    NodeFlag10View := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag8Text, 3), [95], 32), 1, 30);
+                    NodeArea3 := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag8Text, 6), [95], 32), 1, 25);
+                    if TermUtilFindText4(NodeArea3, Val2)<>0 then begin
+                      POctetAt77(DialTotal)^.v := UserFlag33;
+                      delete(NodeArea3, 1, Slot101[Val2].v);
+                      NodeArea3 := UserArea12Buffer[Val2]+NodeArea3;
                     end else begin
                       POctetAt77(DialTotal)^.v := 6;
                     end;
-                    for FileNum19 := 1 to 2 do begin
-                      WriteAt(23, FileNum19Value, PadRight(copy(NodeArea2, 1, 30), 30));
+                    for CallNum := 1 to 2 do begin
+                      WriteAt(23, CallNumValue, PadRight(copy(NodeArea3, 1, 30), 30));
                     end;
-                    NodeFlag11View := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag7Text, 3)+', '+StrUtilCopyText4(
-  ImpoFlag7Text, 5), [95], 32), 1, 39);
-                    WriteAt(31, 3, PadRight(copy(NodeFlag11View, 1, 38), 38));
-                    PText30At2(DialTotal)^.v := NodeFlag11View;
-                    PText24At33(DialTotal)^.v := NodeArea2;
+                    NodeFlag10View := copy(ReplaceChars(StrUtilCopyText4(ImpoFlag8Text, 3)+', '+StrUtilCopyText4(
+  ImpoFlag8Text, 5), [95], 32), 1, 39);
+                    WriteAt(31, 3, PadRight(copy(NodeFlag10View, 1, 38), 38));
+                    PText30At2(DialTotal)^.v := NodeFlag10View;
+                    PText24At33(DialTotal)^.v := NodeArea3;
                   end else begin
                     WriteAt(31, 3, PadRight('No luck', 38));
                   end;
@@ -1010,17 +1027,17 @@ begin
                 end;
               end;
               inc(Val16);
-            until (FidoFlag23<>0) or (Val16>3) or (LastKey=27);
+            until (FidoFlag25<>0) or (Val16>3) or (LastKey=27);
             LastKey := 0;
-            Slot27 := PhonFlag40;
+            Slot28 := FileFlag32;
           end;
           LastKey := 0;
         end;
         4..6: begin
           UserFlag := 1;
-          SetuNum5 := GetTermEng3(23, ProtFlag40, 45, NodeAreaBuffer[ProtFlag40 - 3]);
+          SetuNum4 := GetTermEng3(23, ProtFlag40, 45, NodeArea2Buffer[ProtFlag40 - 3]);
           UserFlag := 0;
-          findfirst(NodeAreaBuffer[ProtFlag40 - 3], 32, SearchRec(ConfBuf9View));
+          findfirst(NodeArea2Buffer[ProtFlag40 - 3], 32, SearchRec(ConfBuf9View));
           if DosStatus<>0 then begin
             ShowErrorMessage(FormatDialogsError(DosStatus), 1);
           end;
@@ -1028,7 +1045,7 @@ begin
         end;
         7: begin
           PLongAt241(DialTotal)^.v := CallTotal2;
-          RunPhoneBk(0, 0);
+          PhoneBkUpdate(0, 0);
           CallTotal2 := PLongAt241(DialTotal)^.v;
           LastKey := 0;
         end;

@@ -4,10 +4,10 @@ unit FileMgr;
 interface
 uses TTypes;
 procedure FileMgrClearBuffer(Arg: byte);
-procedure RunFileMgr7(Arg: byte);
+procedure FileMgrUpdate(Arg: byte);
 implementation
-uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, TermUI, TermUtil, TermEng, FileView, FileAttr, NumFmt,
-  FileUtil, ApAbsPcl, WinPick, KeyInput, TaskEnv, Windows, MenuFmt, StrUtil, HexTools, StrCase, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, TermUI, TermUtil, TermEng, FileMana, FileView,
+  FileAttr, NumFmt, FileUtil, ApAbsPcl, WinPick, KeyInput, TaskEnv, Windows, MenuFmt, StrUtil, HexTools, StrCase, OpCrt;
 type
   TBlock0=array[1..2] of record v: byte; f: array[1..22] of byte end; PField=^TBlock0;
   TBlock02=array[1..2] of TByteArray23; PField2=^TBlock02;
@@ -29,143 +29,147 @@ end; PField10=^TDataFields;
   TDataFields3=record case byte of 0: (p: array[0..10] of byte; v: array[1..2] of record v: byte; f: array[1..22] of byte
   end)
 end; PField12=^TDataFields3;
+  TFields=record case byte of 0: (Buf194: array[0..1] of byte; Buf195: array[1..2] of record v: longint;
+  f: array[1..19] of byte end) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf196: array[0..5] of byte; Buf197: array[1..2] of record v: longint;
+  f: array[1..19] of byte end) end; PFields2=^TFields2;
+  TDataFields4=record case byte of 0: (z: array[1..2] of byte); 1: (v: longint) end;
 var
   ConfFlagPtr: pointer absolute ConfFlag;
-  ProtocolCharsView: ZSet absolute ProtocolChars;
-  ConfigCharsView: ZSet absolute ConfigChars;
-  AllCharsView: ZSet absolute AllChars;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
+  ProtBuf3View: ZSet absolute ProtBuf3;
+  ConfBuf2View: ZSet absolute ConfBuf2;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
   MonthAbbrevBuffer: array[0..1] of TStr3 absolute MonthAbbrev;
   WeekdayNamesBuffer: array[0..1] of TStr9 absolute WeekdayNames;
-  HostFlag2Buffer: array[0..1] of byte absolute HostFlag2;
-  Slot145: array[0..1] of record v: byte; f: array[1..13] of byte end absolute FileFlag5;
-  FileFlag5Buffer: array[0..1] of TByteArray14 absolute FileFlag5;
-  Slot146: array[0..1] of record v: byte; f: array[1..13] of byte end absolute FileFlag6;
-  Slot147: array[0..1] of record v: TStr12; f: array[1..1] of byte end absolute FileFlag6;
-  FileFlag6Buffer: array[0..1] of TStr13 absolute FileFlag6;
-  FileBuf2Buffer: array[0..1] of TByteArray14 absolute FileBuf2;
-  FileFlag9View: shortint absolute FileFlag9;
-  FileFlag10View: shortint absolute FileFlag10;
+  HostFlag8Buffer: array[0..1] of byte absolute HostFlag8;
+  Slot144: array[0..1] of record v: byte; f: array[1..13] of byte end absolute FileFlag4;
+  FileFlag4Buffer: array[0..1] of TByteArray14 absolute FileFlag4;
+  Slot145: array[0..1] of record v: byte; f: array[1..13] of byte end absolute FileBuf2;
+  Slot146: array[0..1] of record v: TStr12; f: array[1..1] of byte end absolute FileBuf2;
+  FileBuf2Buffer: array[0..1] of TStr13 absolute FileBuf2;
+  FileBuf3Buffer: array[0..1] of TByteArray14 absolute FileBuf3;
+  FileFlag7View: shortint absolute FileFlag7;
+  FileFlag8View: shortint absolute FileFlag8;
   FilePosn2Count: longint absolute FilePosn2;
-  FileFlag11Index: integer absolute FileFlag11;
-  FileFlag11Count: longint absolute FileFlag11;
-  Slot104: array[0..1] of record v: byte; f: array[1..65] of byte end absolute SetuBuf6;
-  SetuBuf6Buffer: array[0..1] of TStr65 absolute SetuBuf6;
-  Slot25: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
-  FileFlag19View: TStr46 absolute FileFlag19;
-  UtilFlag6View: TStr46 absolute UtilFlag6;
-  FileFlag26Buffer: array[0..1] of byte absolute FileFlag26;
-  FileFlag26View: TStr60 absolute FileFlag26;
-  InfoFlag88View: TStr60 absolute InfoFlag88;
+  FileFlag9Index: integer absolute FileFlag9;
+  FileFlag9Count: longint absolute FileFlag9;
+  Slot114: array[0..1] of record v: byte; f: array[1..65] of byte end absolute SetuBuf2;
+  SetuBuf2Buffer: array[0..1] of TStr65 absolute SetuBuf2;
+  Slot26: array[0..1] of record v: byte; f: array[1..262] of byte end absolute ProtFlag9;
+  FileFlag17View: TStr46 absolute FileFlag17;
+  UtilFlag13View: TStr46 absolute UtilFlag13;
+  FileFlag24Buffer: array[0..1] of byte absolute FileFlag24;
+  FileFlag24View: TStr60 absolute FileFlag24;
+  InfoFlag79View: TStr60 absolute InfoFlag79;
   ImpoArea5Value: byte absolute ImpoArea5;
-  FileNum19Value: byte absolute FileNum19;
-  FileNum19Count: longint absolute FileNum19;
-  SetuNum5Value: byte absolute SetuNum5;
+  CallNumValue: byte absolute CallNum;
   PhonNum3Value: byte absolute PhonNum3;
   UtilArea11Value: byte absolute UtilArea11;
-  EmsiFlag5Word: word absolute EmsiFlag5;
+  EmsiFlag6Word: word absolute EmsiFlag6;
   CallTotal3Value: byte absolute CallTotal3;
   CallTotal3Word: word absolute CallTotal3;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Text: string absolute UIFlag45;
-  FileFlag36View: TStr79 absolute FileFlag36;
-  NodeFlag11View: TStr79 absolute NodeFlag11;
-  FileFlag38Word: word absolute FileFlag38;
+  ImpoFlag8Text: string absolute ImpoFlag8;
+  UIFlag41Text: string absolute UIFlag41;
+  FileFlag34View: TStr79 absolute FileFlag34;
+  NodeFlag10View: TStr79 absolute NodeFlag10;
+  FileNum19Value: byte absolute FileNum19;
   ConfBuf9View: TByteArray43 absolute ConfBuf9;
-  FidoFlag27Text: string absolute FidoFlag27;
+  FidoFlag28Text: string absolute FidoFlag28;
   ProgFlagView: TStr80 absolute ProgFlag;
-  KeysFlag30View: TStr80 absolute KeysFlag30;
-  StarFlag25Word: word absolute StarFlag25;
+  FidoFlag29View: TStr80 absolute FidoFlag29;
   DosStatus: word absolute DosError;                              { DOS result code }
-{ Call the file selection. }
-procedure RunFileMgr7(Arg: byte);
+{ File mgr update. }
+procedure FileMgrUpdate(Arg: byte);
 var
-  Buf190: array[1..14] of byte;
-  Temp: TByteArray14 absolute Buf190;
-  Buf191: array[1..2] of byte;
-  Num6: word absolute Buf191;
-  Buf192: array[1..2] of byte;
-  Num7: word absolute Buf192;
-  Buf193: array[1..4] of byte;
-  Total8: longint absolute Buf193;
-  Buf194: array[1..4] of byte;
-  Total9: longint absolute Buf194;
-  Buf195: array[1..14] of byte;
-  Val: byte absolute Buf195;
-  Temp2: TStr12 absolute Buf195;
-  Buf196: array[1..14] of byte;
-  Temp3: TStr12 absolute Buf196;
-  Buf197: array[1..4] of byte;
-  Total10: longint absolute Buf197;
-  Addr: pointer absolute Buf197;
-  Buf198: array[1..4] of byte;
-  Total11: longint absolute Buf198;
-  Addr2: pointer absolute Buf198;
-  Buf199: array[1..24] of byte;
-  Temp4: TByteArray23 absolute Buf199;
-  Buf200: array[1..4] of byte;
-  Total12: longint absolute Buf200;
+  Buf198: array[1..14] of byte;
+  Temp: TByteArray14 absolute Buf198;
+  Buf199: array[1..2] of byte;
+  Num6: word absolute Buf199;
+  Buf200: array[1..2] of byte;
+  Num7: word absolute Buf200;
   Buf201: array[1..4] of byte;
-  Total13: longint absolute Buf201;
+  Total8: longint absolute Buf201;
   Buf202: array[1..4] of byte;
-  Total14: longint absolute Buf202;
-  Buf203: array[1..4] of byte;
-  Total15: longint absolute Buf203;
-  Buf204: array[1..2] of byte;
-  Num8: word absolute Buf204;
-  Buf205: array[1..2] of byte;
-  Num9: word absolute Buf205;
+  Total9: longint absolute Buf202;
+  Buf203: array[1..14] of byte;
+  Val: byte absolute Buf203;
+  Temp2: TStr12 absolute Buf203;
+  Buf204: array[1..14] of byte;
+  Temp3: TStr12 absolute Buf204;
+  Buf205: array[1..4] of byte;
+  Total10: longint absolute Buf205;
+  Addr: pointer absolute Buf205;
   Buf206: array[1..4] of byte;
-  Total16: longint absolute Buf206;
-  Addr3: pointer absolute Buf206;
+  Total11: longint absolute Buf206;
+  Addr2: pointer absolute Buf206;
+  Buf207: array[1..24] of byte;
+  Temp4: TByteArray23 absolute Buf207;
+  Buf208: array[1..4] of byte;
+  Total12: longint absolute Buf208;
+  Buf209: array[1..4] of byte;
+  Total13: longint absolute Buf209;
+  Buf210: array[1..4] of byte;
+  Total14: longint absolute Buf210;
+  Buf211: array[1..4] of byte;
+  Total15: longint absolute Buf211;
+  Buf212: array[1..2] of byte;
+  Num8: word absolute Buf212;
+  Buf213: array[1..2] of byte;
+  Num9: word absolute Buf213;
   Val2: byte;
   Val3: byte absolute Val2;
-  Buf207: array[1..3] of byte;
-  Val4: byte absolute Buf207;
-  Buf208: array[1..2] of byte;
-  Num10: word absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num11: word absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Val5: byte;
-  Temp5: TCharArray3 absolute Val5;
-  Buf211: array[1..3] of byte;
-  Val6: byte absolute Buf211;
-  Temp6: TCharArray3 absolute Buf211;
-  Buf212: array[1..2] of byte;
-  Num12: word absolute Buf212;
+  Buf214: array[1..5] of byte;
+  Total16: longint absolute Buf214;
+  Addr3: pointer absolute Buf214;
+  Val4: byte;
+  Val5: byte absolute Val4;
+  Buf215: array[1..3] of byte;
+  Val6: byte absolute Buf215;
+  Buf216: array[1..2] of byte;
+  Num10: word absolute Buf216;
+  Buf217: array[1..2] of byte;
+  Num11: word absolute Buf217;
+  Buf218: array[1..2] of byte;
   Val7: byte;
-  Val8: byte absolute Val7;
+  Temp5: TCharArray3 absolute Val7;
+  Buf219: array[1..3] of byte;
+  Val8: byte absolute Buf219;
+  Temp6: TCharArray3 absolute Buf219;
+  Buf220: array[1..2] of byte;
+  Num12: word absolute Buf220;
   Val9: byte;
-  Buf213: array[1..24] of byte;
-  Val10: byte;
-  Val11: byte absolute Val10;
+  Val10: byte absolute Val9;
+  Val11: byte;
+  Buf221: array[1..24] of byte;
   Val12: byte;
-  Buf214: array[1..2] of byte absolute Val12;
   Val13: byte absolute Val12;
   Val14: byte;
+  Buf222: array[1..2] of byte absolute Val14;
   Val15: byte absolute Val14;
+  Temp7: TByteArray26 absolute Val14;
+  Val16: byte;
+  Val17: byte absolute Val16;
   { Process the file selection. }
   procedure ProcessFileMgr;
   begin
-    PhonFlag40 := FileFlag22;
-    FileFlag22 := FileFlag23;
-    FileFlag23 := PhonFlag40;
-    ImpoFlag7Text := FileFlag26View;
-    FileFlag26View := InfoFlag88View;
-    InfoFlag88View := ImpoFlag7Text;
-    ImpoFlag7Text := FileArea;
+    FileFlag32 := FileFlag20;
+    FileFlag20 := FileFlag21;
+    FileFlag21 := FileFlag32;
+    ImpoFlag8Text := FileFlag24View;
+    FileFlag24View := InfoFlag79View;
+    InfoFlag79View := ImpoFlag8Text;
+    ImpoFlag8Text := FileArea;
     FileArea := FileArea2;
-    FileArea2 := ImpoFlag7Text;
-    ImpoFlag7Text := Temp2;
+    FileArea2 := ImpoFlag8Text;
+    ImpoFlag8Text := Temp2;
     Temp2 := Temp3;
-    Temp3 := ImpoFlag7Text;
-    FileNum20 := FilePosn2;
+    Temp3 := ImpoFlag8Text;
+    TranPosn := FilePosn2;
     FilePosn2 := FileNum3;
-    FileNum3 := FileNum20;
-    FileNum20 := FileFlag11Index;
-    FileFlag11Index := FileNum4;
-    FileNum4 := FileNum20;
+    FileNum3 := TranPosn;
+    TranPosn := FileFlag9Index;
+    FileFlag9Index := FileNum4;
+    FileNum4 := TranPosn;
     CallTotal3 := Total12;
     Total12 := Total13;
     Total13 := CallTotal3;
@@ -178,26 +182,26 @@ var
     CallTotal3 := Total8;
     Total8 := Total9;
     Total9 := CallTotal3;
-    FileNum19 := Num8;
+    CallNum := Num8;
     Num8 := Num9;
-    Num9 := FileNum19;
+    Num9 := CallNum;
     if Num9>=Num8 then begin
-      FileNum19 := Num9;
+      CallNum := Num9;
     end else begin
-      FileNum19 := Num8;
+      CallNum := Num8;
     end;
-    for SetuNum5 := 1 to FileNum19 do begin
-      Temp4 := PField2(Total11)^[SetuNum5];
-      PField2(Total11)^[SetuNum5] := PField2(Total10)^[SetuNum5];
-      PField2(Total10)^[SetuNum5] := Temp4;
+    for SetuNum4 := 1 to CallNum do begin
+      Temp4 := PField2(Total11)^[SetuNum4];
+      PField2(Total11)^[SetuNum4] := PField2(Total10)^[SetuNum4];
+      PField2(Total10)^[SetuNum4] := Temp4;
     end;
-    FileNum19 := FileFlag10View;
-    FileFlag10 := FileFlag9;
-    FileFlag9 := FileNum19Value;
-    for FileNum19 := 1 to 8 do begin
-      Temp := FileBuf2Buffer[FileNum19];
-      FileBuf2Buffer[FileNum19] := FileFlag5Buffer[FileNum19];
-      FileFlag5Buffer[FileNum19] := Temp;
+    CallNum := FileFlag8View;
+    FileFlag8 := FileFlag7;
+    FileFlag7 := CallNumValue;
+    for CallNum := 1 to 8 do begin
+      Temp := FileBuf3Buffer[CallNum];
+      FileBuf3Buffer[CallNum] := FileFlag4Buffer[CallNum];
+      FileFlag4Buffer[CallNum] := Temp;
     end;
   end;
   { Call the file selection. }
@@ -205,31 +209,31 @@ var
     { Allow for the width of the current screen. }
     procedure FileMgrAssignFileFiles(TCharArray1: TStr79);
     var
-      Buf215: array[1..80] of byte;
-      Temp7: TStr79 absolute Buf215;
+      Buf223: array[1..80] of byte;
+      Temp8: TStr79 absolute Buf223;
     begin
       ApAbsPclSetStatus3(XferAddr, ConfFlagPtr, TCharArray1);
-      if (FileNum=0) and (FidoFlag10<>0) and ((Num6 + Num7)<=16) then begin
-        assign(FidoStream, AddBackslash(StrCaseCopyText5(TCharArray1))+'FILES.BBS');
-        reset(FidoStream);
+      if (FileNum=0) and (FidoFlag11<>0) and ((Num6 + Num7)<=16) then begin
+        assign(PhonStream, AddBackslash(StrCaseCopyText5(TCharArray1))+'FILES.BBS');
+        reset(PhonStream);
         FileNum := ioresult;
         if FileNum<>0 then begin
-          assign(FidoStream, AddBackslash(StrCaseCopyText5(TCharArray1))+'DESCRIPT.ION');
-          reset(FidoStream);
+          assign(PhonStream, AddBackslash(StrCaseCopyText5(TCharArray1))+'DESCRIPT.ION');
+          reset(PhonStream);
           FileNum := ioresult;
         end;
         if FileNum=0 then begin
-          {$I+}settextbuf(FidoStream, UIFlag40, 4096); {$I-}
-          Temp7 := StrCaseCopyText3(TCharArray1);
-          FidoFlag23 := 0;
+          {$I+}settextbuf(PhonStream, PhonFlag33, 4096); {$I-}
+          Temp8 := StrCaseCopyText3(TCharArray1);
+          FidoFlag25 := 0;
           repeat
-            {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
-            if (pos(Temp7, UpperString(ImpoFlag7Text)))=1 then begin
-              FidoFlag23 := 1;
-              WinPickCopyText(copy(ImpoFlag7Text, 1, ScreenCols));
+            {$I+}readln(PhonStream, ImpoFlag8Text); {$I-}
+            if (pos(Temp8, UpperString(ImpoFlag8Text)))=1 then begin
+              FidoFlag25 := 1;
+              WinPickCopyText(copy(ImpoFlag8Text, 1, ScreenCols));
             end;
-          {$I+}until (FidoFlag23<>0) or ((byte(eof(FidoStream)))<>0); {$I-}
-          close(FidoStream);
+          {$I+}until (FidoFlag25<>0) or ((byte(eof(PhonStream)))<>0); {$I-}
+          close(PhonStream);
           FileNum := ioresult;
         end;
       end;
@@ -238,39 +242,39 @@ var
     FileNum2 := (Num6 + Num7) * 60;
     if (memavail - FileNum2)<40000 then begin
       ShowErrorMessage('Not enough memory', 1);
-      exit;
-    end;
-    if FileNum2=0 then begin
-      FileNum2 := 79;
-    end;
-    ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
-    if ((Num6 + Num7)=0) or (GetDialogs2(ExtPFlag)=0) then begin
-      FileMgrAssignFileFiles(FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-      exit;
-    end;
-    for FileNum19 := 1 to Num8 do begin
-      if (PField(Total10)^[FileNum19].v)<>0 then begin
-        FileMgrAssignFileFiles(FileFlag26View+PField11(Total10)^.v[FileNum19]);
+    end else begin
+      if FileNum2=0 then begin
+        FileNum2 := 79;
       end;
-    end;
-    for FileNum19 := 1 to Num9 do begin
-      if (PField(Total11)^[FileNum19].v)<>0 then begin
-        FileMgrAssignFileFiles(InfoFlag88View+PField11(Total11)^.v[FileNum19]);
+      ApAbsPclSetStatus2(XferAddr, ConfFlag, FileNum2);
+      if ((Num6 + Num7)=0) or (GetDialogs2(ExtPFlag2)=0) then begin
+        FileMgrAssignFileFiles(FileFlag24View+PField11(Total10)^.v[FilePosn2]);
+      end else begin
+        for CallNum := 1 to Num8 do begin
+          if (PField(Total10)^[CallNum].v)<>0 then begin
+            FileMgrAssignFileFiles(FileFlag24View+PField11(Total10)^.v[CallNum]);
+          end;
+        end;
+        for CallNum := 1 to Num9 do begin
+          if (PField(Total11)^[CallNum].v)<>0 then begin
+            FileMgrAssignFileFiles(InfoFlag79View+PField11(Total11)^.v[CallNum]);
+          end;
+        end;
       end;
     end;
   end;
   { Read the next block. }
-  function FileMgrReadBlock(Temp8: string): byte;
+  function FileMgrReadBlock(Temp9: string): byte;
   begin
     FileMgrReadBlock := 0;
-    assign(ImpoArea5, Temp8);
+    assign(ImpoArea5, Temp9);
     reset(ImpoArea5, 1);
     if ioresult=0 then begin
-      blockread(ImpoArea5, Val6, 13);
+      blockread(ImpoArea5, Val8, 13);
       if ioresult=0 then begin
         close(ImpoArea5);
         FidoNum3 := ioresult;
-        Num12 := 1 shl ((Val4 and 7) + 1);
+        Num12 := 1 shl ((Val6 and 7) + 1);
         if (Num10<10000) and (Num11<10000) then begin
           FileMgrReadBlock := 1;
         end;
@@ -278,24 +282,24 @@ var
     end;
   end;
   { Call the file selection. }
-  procedure RunFileMgr2(Temp8: integer; Num13: integer; Num14: word);
+  procedure RunFileMgr2(Temp9: integer; Num13: integer; Num14: word);
   var
-    Val16: byte;
-    Val17: byte absolute Val16;
     Val18: byte;
     Val19: byte absolute Val18;
-    Val20: array[1..4] of byte;
-    Temp9: TStr3 absolute Val20;
-    Buf216: array[1..4] of byte;
-    Temp10: TStr3 absolute Buf216;
-    Buf217: array[1..2] of byte;
-    Idx: integer absolute Buf217;
-    Buf218: array[1..2] of byte;
-    Idx2: integer absolute Buf218;
-    Buf219: array[1..2] of byte;
-    Idx3: integer absolute Buf219;
-    Buf220: array[1..2] of byte;
-    Num15: word absolute Buf220;
+    Val20: byte;
+    Val21: byte absolute Val20;
+    Val22: array[1..4] of byte;
+    Temp10: TStr3 absolute Val22;
+    Buf224: array[1..4] of byte;
+    Temp11: TStr3 absolute Buf224;
+    Buf225: array[1..2] of byte;
+    Idx: integer absolute Buf225;
+    Buf226: array[1..2] of byte;
+    Idx2: integer absolute Buf226;
+    Buf227: array[1..2] of byte;
+    Idx3: integer absolute Buf227;
+    Buf228: array[1..2] of byte;
+    Num15: word absolute Buf228;
     { Locate the text in the string. }
     procedure PadFileMgr(TCharArray1: word; Num16: word);
     begin
@@ -304,8 +308,12 @@ var
       PField2(Total10)^[Num16] := Temp4;
     end;
   begin
-    Idx := (Num13 - Temp8) div 2;
-    Num13 := (Num13 - Temp8) + 1;
+    if (Temp9=1) and (Num13=2) then begin
+      Idx := 1;
+    end else begin
+      Idx := (Num13 - Temp9) div 2;
+    end;
+    Num13 := (Num13 - Temp9) + 1;
     while Idx>0 do begin
       for Idx2 := Idx + 1 to Num13 do begin
         Idx3 := Idx2 - Idx;
@@ -313,47 +321,47 @@ var
           Num15 := Idx3 + Idx;
           case Num14 of
             1: begin
-              if PField11(Total10)^.v[(Idx3 + Temp8) - 1]<=PField11(Total10)^.v[(Num15 + word(Temp8)) - 1] then begin
+              if PField11(Total10)^.v[(Idx3 + Temp9) - 1]<=PField11(Total10)^.v[(Num15 + word(Temp9)) - 1] then begin
                 Idx3 := 0;
               end else begin
-                PadFileMgr((Idx3 + Temp8) - 1, (Num15 + word(Temp8)) - 1);
+                PadFileMgr((Idx3 + Temp9) - 1, (Num15 + word(Temp9)) - 1);
                 Idx3 := Idx3 - Idx;
               end;
             end;
             2: begin
-              Temp9 := '   ';
               Temp10 := '   ';
-              Val17 := pos('.', PField11(Total10)^.v[(Idx3 + Temp8) - 1]);
-              Val19 := pos('.', PField11(Total10)^.v[(Num15 + word(Temp8)) - 1]);
-              if Val17<>0 then begin
-                Temp9 := PadRight(copy(PField11(Total10)^.v[(Idx3 + Temp8) - 1], Val17 + 1, 3), 3);
-              end;
+              Temp11 := '   ';
+              Val19 := pos('.', PField11(Total10)^.v[(Idx3 + Temp9) - 1]);
+              Val21 := pos('.', PField11(Total10)^.v[(Num15 + word(Temp9)) - 1]);
               if Val19<>0 then begin
-                Temp10 := PadRight(copy(PField11(Total10)^.v[(Num15 + word(Temp8)) - 1], Val19 + 1, 3), 3);
+                Temp10 := PadRight(copy(PField11(Total10)^.v[(Idx3 + Temp9) - 1], Val19 + 1, 3), 3);
               end;
-              if Temp9+copy(PField11(Total10)^.v[(Idx3 + Temp8) - 1], 1, Val17 - 1)<Temp10+copy(PField11(
-Total10)^.v[(Num15 + word(Temp8)) - 1], 1, Val19 - 1) then begin
+              if Val21<>0 then begin
+                Temp11 := PadRight(copy(PField11(Total10)^.v[(Num15 + word(Temp9)) - 1], Val21 + 1, 3), 3);
+              end;
+              if Temp10+copy(PField11(Total10)^.v[(Idx3 + Temp9) - 1], 1, Val19 - 1)<Temp11+copy(PField11(
+Total10)^.v[(Num15 + word(Temp9)) - 1], 1, Val21 - 1) then begin
                 Idx3 := 0;
               end else begin
-                PadFileMgr((Idx3 + Temp8) - 1, (Num15 + word(Temp8)) - 1);
+                PadFileMgr((Idx3 + Temp9) - 1, (Num15 + word(Temp9)) - 1);
                 Idx3 := Idx3 - Idx;
               end;
             end;
             3: begin
-              if (PField6(Total10)^.v[(Idx3 + Temp8) - 1].v)>=(PField6(Total10)^.v[(Num15 + word(Temp8)) - 1].v) then
+              if (PField6(Total10)^.v[(Idx3 + Temp9) - 1].v)>=(PField6(Total10)^.v[(Num15 + word(Temp9)) - 1].v) then
 begin
                 Idx3 := 0;
               end else begin
-                PadFileMgr((Idx3 + Temp8) - 1, (Num15 + word(Temp8)) - 1);
+                PadFileMgr((Idx3 + Temp9) - 1, (Num15 + word(Temp9)) - 1);
                 Idx3 := Idx3 - Idx;
               end;
             end;
             4: begin
-              if (PField9(Total10)^.v[(Idx3 + Temp8) - 1].v)>=(PField9(Total10)^.v[(Num15 + word(Temp8)) - 1].v) then
+              if (PField9(Total10)^.v[(Idx3 + Temp9) - 1].v)>=(PField9(Total10)^.v[(Num15 + word(Temp9)) - 1].v) then
 begin
                 Idx3 := 0;
               end else begin
-                PadFileMgr((Idx3 + Temp8) - 1, (Num15 + word(Temp8)) - 1);
+                PadFileMgr((Idx3 + Temp9) - 1, (Num15 + word(Temp9)) - 1);
                 Idx3 := Idx3 - Idx;
               end;
             end;
@@ -370,264 +378,238 @@ begin
     while ((PField5(Total10)^.v[PhonNum3 + 1].v) and 16)=16 do begin
       inc(PhonNum3);
     end;
-    if FileFlag22=3 then begin
+    if FileFlag20=3 then begin
       RunFileMgr2(1, PhonNum3, 3);
     end else begin
       RunFileMgr2(1, PhonNum3, 1);
     end;
-    if FileFlag22<>5 then begin
-      RunFileMgr2(integer(PhonNum3) + 1, Num8, FileFlag22);
+    if FileFlag20<>5 then begin
+      RunFileMgr2(integer(PhonNum3) + 1, Num8, FileFlag20);
     end;
   end;
   { Write the text in the active window. }
-  procedure FileMgrUnpackDate(Temp8: word; Num13: word);
+  procedure FileMgrUnpackDate(Temp9: word; Num13: word);
   var
-    Buf221: array[1..4] of byte;
-    Num17: word absolute Buf221;
-    Val20: array[1..2] of byte;
-    Num18: word absolute Val20;
-    Buf222: array[1..2] of byte;
-    Num19: word absolute Buf222;
-    Buf216: array[1..2] of byte;
-    Num20: word absolute Buf216;
-    Buf217: array[1..2] of byte;
-    Num21: word absolute Buf217;
-    Temp11: TByteArray12 absolute Buf217;
-    Buf218: array[1..2] of byte;
-    Num22: word absolute Buf218;
-    Buf219: array[1..2] of byte;
-    Num23: word absolute Buf219;
+    Val23: array[1..4] of byte;
+    Num17: word absolute Val23;
+    Val22: array[1..2] of byte;
+    Num18: word absolute Val22;
+    Buf229: array[1..2] of byte;
+    Num19: word absolute Buf229;
+    Buf224: array[1..2] of byte;
+    Num20: word absolute Buf224;
+    Buf225: array[1..2] of byte;
+    Num21: word absolute Buf225;
+    Temp12: TByteArray12 absolute Buf225;
+    Buf226: array[1..2] of byte;
+    Num22: word absolute Buf226;
+    Buf227: array[1..2] of byte;
+    Num23: word absolute Buf227;
   begin
     if ((PField5(Total10)^.v[Num13].v) and 16)=16 then begin
-      UserFlag51 := SetuFlag34;
+      UserFlag50 := SetuFlag10;
     end else begin
-      UserFlag51 := SetuFlag33;
+      UserFlag50 := UserFlag9;
     end;
-    if FileFlag24<>0 then begin
-      SetuNum5 := 26;
+    if FileFlag22<>0 then begin
+      SetuNum4 := 26;
     end else begin
-      SetuNum5 := 0;
+      SetuNum4 := 0;
     end;
     if Num8>0 then begin
       Num23 := pos('.', PField11(Total10)^.v[Num13]);
       if Num23<>0 then begin
         Num23 := 0;
-        ImpoFlag7Text := copy(PField11(Total10)^.v[Num13], (pos('.', PField11(Total10)^.v[Num13])) + 1, 12);
-        for Num22 := 1 to Val3 do begin
-          if ImpoFlag7Text=PField4(Total16)^[Num22] then begin
+        ImpoFlag8Text := copy(PField11(Total10)^.v[Num13], (pos('.', PField11(Total10)^.v[Num13])) + 1, 12);
+        for Num22 := 1 to Val5 do begin
+          if ImpoFlag8Text=PField4(Total16)^[Num22] then begin
             Num23 := Num22;
-            Num22 := Val3;
+            Num22 := Val5;
           end;
         end;
       end;
       if Num23<>0 then begin
-        UIFlag45Text := 'ú';
+        UIFlag41Text := 'ú';
       end else begin
-        UIFlag45Text := ' ';
+        UIFlag41Text := ' ';
       end;
-      unpacktime(PField6(Total10)^.v[Num13].v, DateTime(Temp11));
+      unpacktime(PField6(Total10)^.v[Num13].v, DateTime(Temp12));
       if (PField(Total10)^[Num13].v)<>0 then begin
-        ImpoFlag7Text := chr(FileFlag17);
+        ImpoFlag8Text := chr(FileFlag15);
       end else begin
-        ImpoFlag7Text := ' ';
+        ImpoFlag8Text := ' ';
       end;
-      ImpoFlag7Text := ImpoFlag7Text+PadRight(PField11(Total10)^.v[Num13], 13);
-      if FileFlag25<>0 then begin
+      ImpoFlag8Text := ImpoFlag8Text+PadRight(PField11(Total10)^.v[Num13], 13);
+      if FileFlag23<>0 then begin
         if ((PField5(Total10)^.v[Num13].v) and 16)=16 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'   <DIR>  ';
+          ImpoFlag8Text := ImpoFlag8Text+'   <DIR>  ';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+NumberField(PField9(Total10)^.v[Num13].v, 9)+UIFlag45Text;
+          ImpoFlag8Text := ImpoFlag8Text+NumberField(PField9(Total10)^.v[Num13].v, 9)+UIFlag41Text;
         end;
-        WriteAt(SetuNum5 + 29, Temp8 + 5, ImpoFlag7Text);
+        WriteAt(SetuNum4 + 29, Temp9 + 5, ImpoFlag8Text);
         if (PField(Total10)^[Num13].v)<>0 then begin
-          PutCellAttr(SetuNum5 + 29, Temp8 + 5, FileFlag16);
+          PutCellAttr(SetuNum4 + 29, Temp9 + 5, FileFlag14);
         end;
       end else begin
-        ImpoFlag7Text := ImpoFlag7Text+' ';
+        ImpoFlag8Text := ImpoFlag8Text+' ';
         if (Num20>=1) and (Num20<=12) then begin
-          ImpoFlag7Text := ImpoFlag7Text+NumberField(Num19, 2)+'-'+MonthAbbrevBuffer[Num20]+'-'+copy(LongStr(Num21), 3, 2)+
-  ' '+
+          ImpoFlag8Text := ImpoFlag8Text+NumberField(Num19, 2)+'-'+MonthAbbrevBuffer[Num20]+'-'+copy(LongStr(Num21), 3,
+  2)+' '+
 NumberField(Num18, 2)+':'+ZeroPad(Num17, 2);
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+'               ';
+          ImpoFlag8Text := ImpoFlag8Text+'               ';
         end;
         if ((PField5(Total10)^.v[Num13].v) and 16)=16 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'  <DIR>  ';
+          ImpoFlag8Text := ImpoFlag8Text+'  <DIR>  ';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+NumberField(PField9(Total10)^.v[Num13].v, 8)+' ';
+          ImpoFlag8Text := ImpoFlag8Text+NumberField(PField9(Total10)^.v[Num13].v, 8)+' ';
         end;
         if ((PField5(Total10)^.v[Num13].v) and 1)=1 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'R';
+          ImpoFlag8Text := ImpoFlag8Text+'R';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+'-';
+          ImpoFlag8Text := ImpoFlag8Text+'-';
         end;
         if ((PField5(Total10)^.v[Num13].v) and 2)=2 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'H';
+          ImpoFlag8Text := ImpoFlag8Text+'H';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+'-';
+          ImpoFlag8Text := ImpoFlag8Text+'-';
         end;
         if ((PField5(Total10)^.v[Num13].v) and 4)=4 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'S';
+          ImpoFlag8Text := ImpoFlag8Text+'S';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+'-';
+          ImpoFlag8Text := ImpoFlag8Text+'-';
         end;
         if ((PField5(Total10)^.v[Num13].v) and 32)=32 then begin
-          ImpoFlag7Text := ImpoFlag7Text+'A ';
+          ImpoFlag8Text := ImpoFlag8Text+'A ';
         end else begin
-          ImpoFlag7Text := ImpoFlag7Text+'- ';
+          ImpoFlag8Text := ImpoFlag8Text+'- ';
         end;
-        if (((PField5(Total10)^.v[Num13].v) and 16)<>16) and (FileFlag38Word=0) then begin
-          FileFlag38Word := 1;
+        if (((PField5(Total10)^.v[Num13].v) and 16)<>16) and (FileNum19=0) then begin
+          FileNum19 := 1;
         end;
-        ImpoFlag7Text := ImpoFlag7Text+NumberField(((PField9(Total10)^.v[Num13].v) div FileFlag38Word) div 60, 2)+':'+
-  ZeroPad(((
-PField9(Total10)^.v[Num13].v) div FileFlag38Word) mod 60, 2)+UIFlag45Text;
-        WriteAt(29, Temp8 + 5, PadRight(ImpoFlag7Text, 50));
+        ImpoFlag8Text := ImpoFlag8Text+NumberField(((PField9(Total10)^.v[Num13].v) div FileNum19) div 60, 2)+':'+ZeroPad((
+  (
+PField9(Total10)^.v[Num13].v) div FileNum19) mod 60, 2)+UIFlag41Text;
+        WriteAt(29, Temp9 + 5, PadRight(ImpoFlag8Text, 50));
         if (PField(Total10)^[Num13].v)<>0 then begin
-          PutCellAttr(29, Temp8 + 5, FileFlag16);
+          PutCellAttr(29, Temp9 + 5, FileFlag14);
         end;
       end;
-      exit;
+    end else begin
+      if FileFlag23<>0 then begin
+        WriteAt(SetuNum4 + 29, Temp9 + 5, RepeatChar(32, 24));
+      end else begin
+        WriteAt(29, Temp9 + 5, RepeatChar(32, 50));
+      end;
     end;
-    if FileFlag25<>0 then begin
-      WriteAt(SetuNum5 + 29, Temp8 + 5, RepeatChar(32, 24));
-      exit;
-    end;
-    WriteAt(29, Temp8 + 5, RepeatChar(32, 50));
   end;
   { Position the cursor in the window. }
-  procedure PositionFileMgr(Temp8: byte);
+  procedure PositionFileMgr(Temp9: byte);
   var
-    Val16: byte;
-    Val17: byte absolute Val16;
+    Val18: byte;
+    Val19: byte absolute Val18;
   begin
-    if Temp8=0 then begin
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      exit;
-    end;
-    if Num8=0 then begin
-      Val17 := 1;
+    if Temp9=0 then begin
+      FileMgrUnpackDate(FileFlag9Index, FilePosn2);
     end else begin
-      Val17 := FileFlag11;
-    end;
-    if FileFlag25<>0 then begin
-      if FileFlag24=0 then begin
-        ColourRect(29, Val17 + 5, 52, Val17 + 5, SetuFlag36);
-        MoveCursor(30, Val17 + 5);
+      if Num8=0 then begin
+        Val19 := 1;
       end else begin
-        ColourRect(55, Val17 + 5, 78, Val17 + 5, SetuFlag36);
-        MoveCursor(56, Val17 + 5);
+        Val19 := FileFlag9;
       end;
-      exit;
+      if FileFlag23<>0 then begin
+        if FileFlag22=0 then begin
+          ColourRect(29, Val19 + 5, 52, Val19 + 5, ConfFlag31);
+          MoveCursor(30, Val19 + 5);
+        end else begin
+          ColourRect(55, Val19 + 5, 78, Val19 + 5, ConfFlag31);
+          MoveCursor(56, Val19 + 5);
+        end;
+      end else begin
+        ColourRect(29, Val19 + 5, 78, Val19 + 5, ConfFlag31);
+        MoveCursor(30, Val19 + 5);
+      end;
     end;
-    ColourRect(29, Val17 + 5, 78, Val17 + 5, SetuFlag36);
-    MoveCursor(30, Val17 + 5);
   end;
   { Write the text in the active window. }
   procedure DrawFileMgr;
   begin
     Num6 := 0;
     Total8 := 0;
-    for FileNum19 := 1 to Num8 do begin
-      if (PField(Total10)^[FileNum19].v)<>0 then begin
+    for CallNum := 1 to Num8 do begin
+      if (PField(Total10)^[CallNum].v)<>0 then begin
         inc(Num6);
-        inc(Total8, PField9(Total10)^.v[FileNum19].v);
+        inc(Total8, PField9(Total10)^.v[CallNum].v);
       end;
     end;
     if Arg=0 then begin
-      for FileNum19 := 1 to Num9 do begin
-        if (PField(Total11)^[FileNum19].v)<>0 then begin
+      for CallNum := 1 to Num9 do begin
+        if (PField(Total11)^[CallNum].v)<>0 then begin
           inc(Num6);
-          inc(Total8, PField9(Total11)^.v[FileNum19].v);
+          inc(Total8, PField9(Total11)^.v[CallNum].v);
         end;
       end;
     end;
-    UserFlag51 := SetuFlag34;
-    if FileFlag30<>0 then begin
+    UserFlag50 := SetuFlag10;
+    if FileFlag28<>0 then begin
       WriteAt(13, 6, StrUtilCopyText3(Num6, 14));
       WriteAt(13, 7, StrUtilCopyText3(Total8, 14));
-      if FileFlag38Word=0 then begin
-        FileFlag38Word := 1;
+      if FileNum19=0 then begin
+        FileNum19 := 1;
       end;
-      CallTotal3 := Total8 div FileFlag38Word;
+      CallTotal3 := Total8 div FileNum19;
       WriteAt(18, 8, PadTermEng(CallTotal3));
-      WriteAt(22, 14, NumberField(FileFlag38Word, 5));
+      WriteAt(22, 14, NumberField(FileNum19, 5));
     end;
     WriteAt(8, 2, PadRight(FileArea, 12));
-    WriteAt(27, 2, PadRight(copy(FileFlag26View, 1, 51), 51));
-  end;
-  { Write the text in the active window. }
-  procedure DrawFileMgr2;
-  begin
-    UserFlag51 := FileFlag16;
-    if FileFlag24=0 then begin
-      if FileFlag30<>0 then begin
-        WriteAt(26, 13, '2');
-      end;
-      if FileFlag25<>0 then begin
-        WriteAt(30, 5, chr(FileFlag27));
-        WriteAt(77, 5, chr(FileFlag29));
-      end else begin
-        WriteAt(77, 5, chr(FileFlag27));
-      end;
-      exit;
-    end;
-    if FileFlag30<>0 then begin
-      WriteAt(26, 13, '1');
-    end;
-    if FileFlag25<>0 then begin
-      WriteAt(30, 5, chr(FileFlag29));
-      WriteAt(77, 5, chr(FileFlag27));
-      exit;
-    end;
-    WriteAt(77, 5, chr(FileFlag27));
+    WriteAt(27, 2, PadRight(copy(FileFlag24View, 1, 51), 51));
   end;
   { Allow for the current screen height. }
   procedure DrawFileMgr3;
   var
-    Val16: byte;
-    Val17: byte absolute Val16;
-    Buf221: array[1..3] of byte;
-    Num17: word absolute Buf221;
+    Val18: byte;
+    Val19: byte absolute Val18;
+    Val23: array[1..3] of byte;
+    Num17: word absolute Val23;
   begin
-    DrawFileMgr2;
+    FileManaUpdate2;
     if FilePosn2>Num8 then begin
       FilePosn2 := Num8;
     end;
     if FilePosn2<1 then begin
       FilePosn2 := 1;
     end;
-    if FileFlag11Index>FilePosn2 then begin
-      FileFlag11Index := FilePosn2;
+    if FileFlag9Index>FilePosn2 then begin
+      FileFlag9Index := FilePosn2;
     end else begin
-      if Val8<FileFlag11Index then begin
-        FileFlag11Index := Val8;
+      if Val10<FileFlag9Index then begin
+        FileFlag9Index := Val10;
       end;
     end;
-    if FileFlag11Index<1 then begin
-      FileFlag11Index := 1;
+    if FileFlag9Index<1 then begin
+      FileFlag9Index := 1;
     end;
     DrawFileMgr;
-    if FileFlag24<>0 then begin
-      Val17 := 26;
+    if FileFlag22<>0 then begin
+      Val19 := 26;
     end else begin
-      Val17 := 0;
+      Val19 := 0;
     end;
-    for Num17 := 1 to Val8 do begin
-      if Num8>=((FilePosn2 - FileFlag11Index) + Num17) then begin
-        FileMgrUnpackDate(Num17, word((FilePosn2 - FileFlag11Index) + Num17));
+    for Num17 := 1 to Val10 do begin
+      if Num8>=((FilePosn2 - FileFlag9Index) + Num17) then begin
+        FileMgrUnpackDate(Num17, word((FilePosn2 - FileFlag9Index) + Num17));
       end else begin
-        if FileFlag25=0 then begin
-          ProcessWindows2(29, Num17 + 5, 78, Num17 + 5, SetuFlag34, 32);
+        if FileFlag23=0 then begin
+          ProcessWindows2(29, Num17 + 5, 78, Num17 + 5, SetuFlag10, 32);
         end else begin
-          ProcessWindows2(Val17 + 29, Num17 + 5, Val17 + 52, Num17 + 5, SetuFlag34, 32);
+          ProcessWindows2(Val19 + 29, Num17 + 5, Val19 + 52, Num17 + 5, SetuFlag10, 32);
         end;
       end;
     end;
-    if FileFlag25=0 then begin
-      WriteColourAt(30, ScreenRows - 2, SetuFlag31, RepeatChar(196, 48));
+    if FileFlag23=0 then begin
+      WriteColourAt(30, ScreenRows - 2, ConfFlag30, RepeatChar(196, 48));
       if Val<>0 then begin
-        WriteColourAt(76 - Val, ScreenRows - 2, FileFlag16, ' '+Temp2+' ');
+        WriteColourAt(76 - Val, ScreenRows - 2, FileFlag14, ' '+Temp2+' ');
       end;
     end;
     PositionFileMgr(1);
@@ -635,46 +617,46 @@ PField9(Total10)^.v[Num13].v) div FileFlag38Word) mod 60, 2)+UIFlag45Text;
   { Write the text in the active window. }
   procedure DrawFileMgr4;
   begin
-    UserFlag51 := SetuFlag33;
-    for FileNum19 := 1 to 26 do begin
-      if NumFmtCallDos2(FileNum19Value)=0 then begin
-        if (SetuFlag81=0) or ((SetuFlag81<>0) and (Buf214[FileNum19]<>0)) then begin
-          WriteAt((FileNum19 shl 1) + 22, 1, ' '+chr(FileNum19 + 64)+' ');
+    UserFlag50 := UserFlag9;
+    for CallNum := 1 to 26 do begin
+      if NumFmtCallDos2(CallNumValue)=0 then begin
+        if (SetuFlag56=0) or ((SetuFlag56<>0) and (Buf222[CallNum]<>0)) then begin
+          WriteAt((CallNum shl 1) + 22, 1, ' '+chr(CallNum + 64)+' ');
         end;
       end else begin
-        WriteAt((FileNum19 shl 1) + 22, 1, ' '+chr(FileNum19 + 96)+' ');
+        WriteAt((CallNum shl 1) + 22, 1, ' '+chr(CallNum + 96)+' ');
       end;
     end;
-    for FileNum19 := 1 to 26 do begin
-      if Buf214[FileNum19]<>0 then begin
-        PutCellAttr((FileNum19 shl 1) + 23, 1, SetuFlag34);
+    for CallNum := 1 to 26 do begin
+      if Buf222[CallNum]<>0 then begin
+        PutCellAttr((CallNum shl 1) + 23, 1, SetuFlag10);
       end;
     end;
-    Val15 := 0;
-    if (pos(':', FileFlag26View)=2) and (FileFlag27 in [65..90]) then begin
-      PutCellAttr(((FileFlag27 - 65) shl 1) + 25, 1, FileFlag16);
-      Val15 := FileFlag27;
+    Val17 := 0;
+    if (pos(':', FileFlag24View)=2) and (FileFlag25 in [65..90]) then begin
+      PutCellAttr(((FileFlag25 - 65) shl 1) + 25, 1, FileFlag14);
+      Val17 := FileFlag25;
     end;
-    if (pos(':', InfoFlag88View)=2) and (FileFlag29 in [65..90]) then begin
-      UserFlag51 := FileFlag16;
-      WriteAt(((FileFlag29 - 65) shl 1) + 24, 1, 'ú');
-      WriteAt(((FileFlag29 - 65) shl 1) + 26, 1, 'ú');
+    if (pos(':', InfoFlag79View)=2) and (FileFlag27 in [65..90]) then begin
+      UserFlag50 := FileFlag14;
+      WriteAt(((FileFlag27 - 65) shl 1) + 24, 1, 'ú');
+      WriteAt(((FileFlag27 - 65) shl 1) + 26, 1, 'ú');
     end;
   end;
   { Write the text in the active window. }
   procedure DrawFileMgr5;
   var
-    Buf210: array[1..2] of byte;
-    Val21: byte;
-    Val22: byte absolute Val21;
-    Buf221: byte;
-    Val23: byte absolute Buf221;
+    Buf218: array[1..2] of byte;
+    Val24: byte;
+    Val25: byte absolute Val24;
+    Val23: byte;
+    Val26: byte absolute Val23;
   begin
-    if NumFmtCallDos2(Val15 - 64)=0 then begin
-      Total12 := DriveCapacity(Val15 - 64);
-      Total14 := DriveFree(Val15 - 64);
+    if NumFmtCallDos2(Val17 - 64)=0 then begin
+      Total12 := DriveCapacity(Val17 - 64);
+      Total14 := DriveFree(Val17 - 64);
       if Total12<>(-1) then begin
-        UserFlag51 := SetuFlag34;
+        UserFlag50 := SetuFlag10;
         if Total12<>1 then begin
           WriteAt(13, 4, StrUtilCopyText3(Total12, 14));
         end else begin
@@ -686,92 +668,92 @@ PField9(Total10)^.v[Num13].v) div FileFlag38Word) mod 60, 2)+UIFlag45Text;
           WriteAt(13, 5, '      > 1 Giga');
         end;
       end;
-      exit;
+    end else begin
+      UserFlag50 := SetuFlag10;
+      NumFFlag := Val17 - 65;
+      SetNumFmt(NumFmtCallDos6, Val26);
+      CallTotal3 := ((Val25 + (longint(Val26) * 60)) * 75) * NumFmtCallDos5(0);
+      WriteAt(13, 4, ' App.  '+NumberField(CallTotal3 div 1000000, 4)+' MB');
+      WriteAt(13, 5, '        CD-ROM');
     end;
-    UserFlag51 := SetuFlag34;
-    NumFFlag := Val15 - 65;
-    SetNumFmt(NumFmtCallDos6, Val23);
-    CallTotal3 := ((Val22 + (longint(Val23) * 60)) * 75) * NumFmtCallDos5(0);
-    WriteAt(13, 4, ' App.  '+NumberField(CallTotal3 div 1000000, 4)+' MB');
-    WriteAt(13, 5, '        CD-ROM');
   end;
   { Start the directory search. }
-  function FileMgrFindFileFiles(Temp8: byte): byte;
+  function FileMgrFindFileFiles(Temp9: byte): byte;
   begin
     FileMgrFindFileFiles := 0;
-    if ((FileFlag26>1) and (not (FileFlag28 in [58, 92]))) or (FileFlag26=0) then begin
-      if FileFlag27=92 then begin
-        delete(FileFlag26View, 1, 1);
+    if ((FileFlag24>1) and (not (FileFlag26 in [58, 92]))) or (FileFlag24=0) then begin
+      if FileFlag25=92 then begin
+        delete(FileFlag24View, 1, 1);
       end;
-      if Val15<>0 then begin
-        FileFlag26View := chr(Val15)+':\'+FileFlag26View;
+      if Val17<>0 then begin
+        FileFlag24View := chr(Val17)+':\'+FileFlag24View;
       end else begin
-        FileFlag26View := copy(UtilArea11, 1, 3)+FileFlag26View;
+        FileFlag24View := copy(UtilArea11, 1, 3)+FileFlag24View;
       end;
     end else begin
-      if (FileFlag26=2) and (FileFlag28=58) then begin
-        FileFlag26View := FileFlag26View+'\';
+      if (FileFlag24=2) and (FileFlag26=58) then begin
+        FileFlag24View := FileFlag24View+'\';
       end;
     end;
-    FileFlag26View := fexpand(FileFlag26View);
-    if ChangeDirectory(FileFlag26View)<>0 then begin
+    FileFlag24View := fexpand(FileFlag24View);
+    if ChangeDirectory(FileFlag24View)<>0 then begin
     end;
-    UserFlag51 := SetuFlag33;
+    UserFlag50 := UserFlag9;
     WriteAt(45, 3, ' Reading/Sorting ');
-    for FileNum19 := 1 to 1024 do begin
-      fillchar(PField2(Total10)^[FileNum19], 23, 0);
+    for CallNum := 1 to 1024 do begin
+      fillchar(PField2(Total10)^[CallNum], 23, 0);
     end;
     Num8 := 0;
-    findfirst(FileFlag26View+'*.*', 8, SearchRec(ConfBuf9View));        { Start the directory search. }
+    findfirst(FileFlag24View+'*.*', 8, SearchRec(ConfBuf9View));        { Start the directory search. }
     if DosStatus=0 then begin
-      Temp2 := TrimChars(FidoFlag27Text, [46]);
+      Temp2 := TrimChars(FidoFlag28Text, [46]);
     end else begin
       Val := 0;
     end;
-    findfirst(FileFlag26View+'*.*', 55, SearchRec(ConfBuf9View));
+    findfirst(FileFlag24View+'*.*', 55, SearchRec(ConfBuf9View));
     if (DosStatus=0) or (DosStatus=18) then begin
       while (DosStatus=0) and (Num8<1024) do begin
-        if (FileFlag41<>46) and ((FileFlag40 and 16)=16) then begin
+        if (FileFlag37<>46) and ((FileFlag36 and 16)=16) then begin
           inc(Num8);
-          PField5(Total10)^.v[Num8].v := FileFlag40;
-          PField6(Total10)^.v[Num8].v := DialTotal4;
-          PField9(Total10)^.v[Num8].v := HostTotal;
-          PField10(Total10)^.v[Num8].v := FidoFlag27Text;
+          PField5(Total10)^.v[Num8].v := FileFlag36;
+          PField6(Total10)^.v[Num8].v := DialTotal5;
+          PField9(Total10)^.v[Num8].v := NodeTotal2;
+          PField10(Total10)^.v[Num8].v := FidoFlag28Text;
         end;
         findnext(SearchRec(ConfBuf9View));
       end;
-      findfirst(FileFlag26View+FileArea, 39, SearchRec(ConfBuf9View));
+      findfirst(FileFlag24View+FileArea, 39, SearchRec(ConfBuf9View));
       while (DosStatus=0) and (Num8<1024) do begin
         inc(Num8);
-        PField5(Total10)^.v[Num8].v := FileFlag40;
-        PField6(Total10)^.v[Num8].v := DialTotal4;
-        PField9(Total10)^.v[Num8].v := HostTotal;
-        PField10(Total10)^.v[Num8].v := FidoFlag27Text;
+        PField5(Total10)^.v[Num8].v := FileFlag36;
+        PField6(Total10)^.v[Num8].v := DialTotal5;
+        PField9(Total10)^.v[Num8].v := NodeTotal2;
+        PField10(Total10)^.v[Num8].v := FidoFlag28Text;
         findnext(SearchRec(ConfBuf9View));
       end;
       if Num8=1024 then begin
         ShowErrorMessage('Maximum '+LongStr(1024)+' files was reached', 1);
       end;
       ScanFileMgr;
-      WriteColourAt(45, 3, SetuFlag31, RepeatChar(196, 17));
-      if Temp8<>0 then begin
+      WriteColourAt(45, 3, ConfFlag30, RepeatChar(196, 17));
+      if Temp9<>0 then begin
         DrawFileMgr4;
         DrawFileMgr5;
         DrawFileMgr3;
       end;
       FileMgrFindFileFiles := 1;
-      exit;
-    end;
-    if DosStatus<>18 then begin
-      ShowErrorMessage(FormatDialogsError(DosStatus), 1);
+    end else begin
+      if DosStatus<>18 then begin
+        ShowErrorMessage(FormatDialogsError(DosStatus), 1);
+      end;
     end;
   end;
   { Set the file selection. }
-  procedure SetFileMgr(Temp8: byte);
+  procedure SetFileMgr(Temp9: byte);
   begin
-    if FileMgrFindFileFiles(Temp8)=0 then begin
-      FileFlag26View := AddBackslash(ShellDirectory);
-      if FileMgrFindFileFiles(Temp8)=0 then begin
+    if FileMgrFindFileFiles(Temp9)=0 then begin
+      FileFlag24View := AddBackslash(ShellDirectory);
+      if FileMgrFindFileFiles(Temp9)=0 then begin
       end;
     end;
     DrawFileMgr4;
@@ -779,636 +761,275 @@ PField9(Total10)^.v[Num13].v) div FileFlag38Word) mod 60, 2)+UIFlag45Text;
   { Call the file selection. }
   procedure RunFileMgr8;
   var
-    Val16: byte;
-    Val17: byte absolute Val16;
     Val18: byte;
     Val19: byte absolute Val18;
-    Val21: byte;
-    Val22: byte absolute Val21;
-    Buf221: byte;
-    Val23: byte absolute Buf221;
+    Val20: byte;
+    Val21: byte absolute Val20;
     Val24: byte;
     Val25: byte absolute Val24;
-    Val20: byte;
-    Val26: byte absolute Val20;
-    Buf222: array[1..2] of byte;
-    Num19: word absolute Buf222;
-    Buf216: array[1..2] of byte;
-    Num20: word absolute Buf216;
-    Buf217: array[1..2] of byte;
-    Num21: word absolute Buf217;
-    Buf218: array[1..2] of byte;
-    Val27: byte absolute Buf218;
-    Num22: word absolute Buf218;
-    Temp12: TByteArray8 absolute Buf218;
-    Buf223: array[1..14] of byte;
-    Buf224: array[0..1] of byte absolute Buf223;
-    Val28: byte absolute Buf223;
-    Temp13: TStr12 absolute Buf223;
-    Buf225: array[1..80] of byte;
-    Temp14: TStr79 absolute Buf225;
+    Val23: byte;
+    Val26: byte absolute Val23;
+    Val27: byte;
+    Val28: byte absolute Val27;
+    Val22: byte;
+    Val29: byte absolute Val22;
+    Buf229: array[1..2] of byte;
+    Num19: word absolute Buf229;
+    Buf224: array[1..2] of byte;
+    Num20: word absolute Buf224;
+    Buf225: array[1..2] of byte;
+    Num21: word absolute Buf225;
+    Buf226: array[1..2] of byte;
+    Val30: byte absolute Buf226;
+    Num22: word absolute Buf226;
+    Temp13: TByteArray8 absolute Buf226;
+    Buf230: array[1..14] of byte;
+    Buf231: array[0..1] of byte absolute Buf230;
+    Val31: byte absolute Buf230;
+    Temp14: TStr12 absolute Buf230;
+    Buf232: array[1..80] of byte;
+    Temp15: TStr79 absolute Buf232;
     { Allow for the current screen height. }
     procedure DrawFileMgr6;
     begin
-      WriteColourAt(Val17, ScreenRows - 2, SetuFlag31, RepeatChar(196, 23));
+      WriteColourAt(Val19, ScreenRows - 2, ConfFlag30, RepeatChar(196, 23));
     end;
   begin
-    if (FileFlag25<>0) and (FileFlag24<>0) then begin
-      Val17 := 56;
+    if (FileFlag23<>0) and (FileFlag22<>0) then begin
+      Val19 := 56;
     end else begin
-      Val17 := 30;
+      Val19 := 30;
     end;
-    Val23 := 0;
-    Temp13 := PField11(Total10)^.v[FilePosn2];
-    if Val28<>12 then begin
+    Val26 := 0;
+    Temp14 := PField11(Total10)^.v[FilePosn2];
+    if Val31<>12 then begin
       DrawFileMgr6;
-      exit;
-    end;
-    if (RunStrUtil2(Temp13, '*.?LO')<>0) or (RunStrUtil2(Temp13, '*.?UT')<>0) or (RunStrUtil2(Temp13, '*.PNT')<>0) or
-(RunStrUtil2(Temp13, '*.REQ')<>0) or (RunStrUtil2(Temp13, '*.RSP')<>0) then begin
-      Val23 := 1;
-    end;
-    Val22 := 0;
-    if Val23=0 then begin
-      if not (Buf224[Val28] in ProtocolCharsView) then begin
-        DrawFileMgr6;
-        exit;
+    end else begin
+      if (RunStrUtil2(Temp14, '*.?LO')<>0) or (RunStrUtil2(Temp14, '*.?UT')<>0) or (RunStrUtil2(Temp14, '*.PNT')<>0)
+or (RunStrUtil2(Temp14, '*.REQ')<>0) or (RunStrUtil2(Temp14, '*.RSP')<>0) then begin
+        Val26 := 1;
       end;
-      Temp14 := copy(Temp13, Val28 - 2, 2);
-      for Val19 := 0 to 6 do begin
-        if Temp14=UpperString(copy(WeekdayNamesBuffer[Val19], 1, 2)) then begin
-          Val23 := 1;
-          Val22 := 1;
-          Val19 := 6;
+      Val25 := 0;
+      if Val26=0 then begin
+        if not (Buf231[Val31] in ProtBuf3View) then begin
+          DrawFileMgr6;
+          exit;
+        end;
+        Temp15 := copy(Temp14, Val31 - 2, 2);
+        for Val21 := 0 to 6 do begin
+          if Temp15=UpperString(copy(WeekdayNamesBuffer[Val21], 1, 2)) then begin
+            Val26 := 1;
+            Val25 := 1;
+            Val21 := 6;
+          end;
         end;
       end;
-    end;
-    if Val23=0 then begin
-      DrawFileMgr6;
-      exit;
-    end;
-    for Val19 := 1 to 8 do begin
-      if not (Buf224[Val19] in ProtocolCharsView) then begin
+      if Val26=0 then begin
         DrawFileMgr6;
-        exit;
+      end else begin
+        for Val21 := 1 to 8 do begin
+          if not (Buf231[Val21] in ProtBuf3View) then begin
+            DrawFileMgr6;
+            exit;
+          end;
+        end;
+        fillchar(Val30, 8, 0);
+        Val29 := byte(pos('.PNT', FileFlag24View)<>0);
+        Val21 := pos('.', FileFlag24View);
+        if (Val21<>0) and ((FileFlag24Buffer[Val21 + 1]) in ProtBuf3View) and ((FileFlag24Buffer[Val21 + 2]) in
+  ProtBuf3View) and ((
+FileFlag24Buffer[Val21 + 3]) in ProtBuf3View) then begin
+          Val28 := 0;
+          Num22 := HexToLong(copy(FileFlag24View, Val21 + 1, 3));
+        end else begin
+          Val28 := 1;
+          Num22 := FidoNum2;
+        end;
+        if Val29<>0 then begin
+          Temp15 := StripBackslash(FileFlag24View);
+          Num21 := HexToLong(copy(Temp15, GetStrUtil12('\', Temp15) + 1, 4));
+          Num20 := HexToLong(copy(Temp15, GetStrUtil12('\', Temp15) + 5, 4));
+          Num19 := HexToLong(copy(Temp14, 1, 8));
+        end else begin
+          if Val25<>0 then begin
+            Temp15 := Temp14;
+            Temp14 := HexWord(word(InfoNum8 + (65536 - (HexToLong(copy(Temp15, 1, 4))))))+HexWord(word(FileNum17 +
+ (65536 - (HexToLong(copy(Temp15, 5, 4))))));
+          end;
+          Num21 := HexToLong(copy(Temp14, 1, 4));
+          Num20 := HexToLong(copy(Temp14, 5, 4));
+        end;
+        WriteColourAt(Val19, ScreenRows - 2, SetuFlag10, ' '+PadRight(copy(FormatTermUtil3(Temp13), 1, 22), 22));
       end;
     end;
-    fillchar(Val27, 8, 0);
-    Val26 := byte(pos('.PNT', FileFlag26View)<>0);
-    Val19 := pos('.', FileFlag26View);
-    if (Val19<>0) and ((FileFlag26Buffer[Val19 + 1]) in ProtocolCharsView) and
-      ((FileFlag26Buffer[Val19 + 2]) in ProtocolCharsView)
-  and ((
-FileFlag26Buffer[Val19 + 3]) in ProtocolCharsView) then begin
-      Val25 := 0;
-      Num22 := HexToLong(copy(FileFlag26View, Val19 + 1, 3));
-    end else begin
-      Val25 := 1;
-      Num22 := FidoNum2;
-    end;
-    if Val26<>0 then begin
-      Temp14 := StripBackslash(FileFlag26View);
-      Num21 := HexToLong(copy(Temp14, GetStrUtil12('\', Temp14) + 1, 4));
-      Num20 := HexToLong(copy(Temp14, GetStrUtil12('\', Temp14) + 5, 4));
-      Num19 := HexToLong(copy(Temp13, 1, 8));
-    end else begin
-      if Val22<>0 then begin
-        Temp14 := Temp13;
-        Temp13 := HexWord(word(InfoNum8 + (65536 - (HexToLong(copy(Temp14, 1, 4))))))+HexWord(word(FileNum17 + (
-65536 - (HexToLong(copy(Temp14, 5, 4))))));
-      end;
-      Num21 := HexToLong(copy(Temp13, 1, 4));
-      Num20 := HexToLong(copy(Temp13, 5, 4));
-    end;
-    WriteColourAt(Val17, ScreenRows - 2, SetuFlag34, ' '+PadRight(copy(FormatTermUtil3(Temp12), 1, 22), 22));
   end;
   { Call the file selection. }
   procedure RunFileMgr3;
   begin
-    if FileFlag11Index>1 then begin
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      dec(FileFlag11Index);
+    if FileFlag9Index>1 then begin
+      FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+      dec(FileFlag9Index);
       dec(FilePosn2);
       PositionFileMgr(1);
-      exit;
-    end;
-    if FilePosn2>1 then begin
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      if FileFlag25<>0 then begin
-        if FileFlag24=0 then begin
-          DispatchWindows(2, 29, 6, 52, Val8 + 5, 1, SetuFlag33);
+    end else begin
+      if FilePosn2>1 then begin
+        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+        if FileFlag23<>0 then begin
+          if FileFlag22=0 then begin
+            DispatchWindows(2, 29, 6, 52, Val10 + 5, 1, UserFlag9);
+          end else begin
+            DispatchWindows(2, 55, 6, 78, Val10 + 5, 1, UserFlag9);
+          end;
         end else begin
-          DispatchWindows(2, 55, 6, 78, Val8 + 5, 1, SetuFlag33);
+          DispatchWindows(2, 29, 6, 78, Val10 + 5, 1, UserFlag9);
         end;
-      end else begin
-        DispatchWindows(2, 29, 6, 78, Val8 + 5, 1, SetuFlag33);
+        dec(FilePosn2);
+        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+        PositionFileMgr(1);
       end;
-      dec(FilePosn2);
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      PositionFileMgr(1);
     end;
   end;
   { Call the file selection. }
   procedure RunFileMgr4;
   begin
     if FilePosn2<Num8 then begin
-      if Val8>FileFlag11Index then begin
-        FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-        inc(FileFlag11Index);
+      if Val10>FileFlag9Index then begin
+        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+        inc(FileFlag9Index);
         inc(FilePosn2);
         PositionFileMgr(1);
-        exit;
-      end;
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      if FileFlag25<>0 then begin
-        if FileFlag24=0 then begin
-          DispatchWindows(1, 29, 6, 52, Val8 + 5, 1, SetuFlag33);
-        end else begin
-          DispatchWindows(1, 55, 6, 78, Val8 + 5, 1, SetuFlag33);
-        end;
       end else begin
-        DispatchWindows(1, 29, 6, 78, Val8 + 5, 1, SetuFlag33);
-      end;
-      inc(FilePosn2);
-      FileMgrUnpackDate(FileFlag11Index, FilePosn2);
-      PositionFileMgr(1);
-    end;
-  end;
-  { Paint file mgr. }
-  procedure PaintFileMgr;
-  begin
-    ColourRect(8, 15, 26, 15, SetuFlag33);
-    case FileFlag22 of
-      1: begin
-        ColourRect(8, 15, 10, 15, FileFlag16);
-      end;
-      2: begin
-        ColourRect(12, 15, 14, 15, FileFlag16);
-      end;
-      3: begin
-        ColourRect(16, 15, 19, 15, FileFlag16);
-      end;
-      4: begin
-        ColourRect(21, 15, 23, 15, FileFlag16);
-      end;
-      5: begin
-        ColourRect(25, 15, 26, 15, FileFlag16);
+        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+        if FileFlag23<>0 then begin
+          if FileFlag22=0 then begin
+            DispatchWindows(1, 29, 6, 52, Val10 + 5, 1, UserFlag9);
+          end else begin
+            DispatchWindows(1, 55, 6, 78, Val10 + 5, 1, UserFlag9);
+          end;
+        end else begin
+          DispatchWindows(1, 29, 6, 78, Val10 + 5, 1, UserFlag9);
+        end;
+        inc(FilePosn2);
+        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
+        PositionFileMgr(1);
       end;
     end;
   end;
   { Check the file operation. }
-  procedure FileMgrAssignFile(Temp8: word);
+  procedure FileMgrAssignFile(Temp9: word);
   var
-    Arg2: array[1..2] of byte;
+    Arg2: word;
   begin
-    assign(ImpoArea5, FileFlag26View+PField11(Total10)^.v[Temp8]);
+    assign(ImpoArea5, FileFlag24View+PField11(Total10)^.v[Temp9]);
     erase(ImpoArea5);
     if ioresult<>0 then begin
-      ShowErrorMessage('Could not delete: '+PField11(Total10)^.v[Temp8], 1);
+      ShowErrorMessage('Could not delete: '+PField11(Total10)^.v[Temp9], 1);
     end;
     if FilePosn2>Num8 then begin
       FilePosn2 := Num8;
     end;
-    if FileFlag11Index>Num8 then begin
-      FileFlag11Index := Num8;
+    if FileFlag9Index>Num8 then begin
+      FileFlag9Index := Num8;
     end;
-    if FileFlag11Index=0 then begin
-      FileFlag11Index := 1;
+    if FileFlag9Index=0 then begin
+      FileFlag9Index := 1;
     end;
     if FilePosn2=0 then begin
       FilePosn2 := 1;
     end;
   end;
-  { Save the screen for the dialogue. }
-  procedure FileMgrGetDirectoryDrive;
-  var
-    Buf210: array[1..2] of byte;
-    Val21: byte;
-    Val22: byte absolute Val21;
-    Buf221: byte;
-    Val23: byte absolute Buf221;
-    Val24: byte;
-    Val25: byte absolute Val24;
-  begin
-    ImpoFlag7Text := LongStr(FileTotal);
-    SetuNum5 := ShowTermUtil2(ImpoFlag7Text, 'Warn below value', 18, ConfigCharsView);
-    if (SetuNum5<>27) and (SetuNum5<>65535) then begin
-      FileTotal := LeadingNumber(ImpoFlag7Text);
-    end else begin
-      exit;
-    end;
-    ImpoFlag7Text := '30';
-    SetuNum5 := ShowTermUtil2(ImpoFlag7Text, 'Delay seconds', 16, ConfigCharsView);
-    if (SetuNum5<>27) and (SetuNum5<>65535) then begin
-      Val25 := word(LeadingNumber(ImpoFlag7Text));
-    end else begin
-      exit;
-    end;
-    OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, InfoFlag14, InfoFlag14, 0, 0, InfoFlag15, '');
-    for FileNum19 := 2 to 25 do begin
-      WriteAt(1, FileNum19Value, '³');
-      WriteAt(80, FileNum19Value, '³');
-    end;
-    WriteAt(1, 1, chr(WindFlag));
-    WriteAt(80, 1, chr(WindFlag2));
-    WriteAt(2, 1, 'Drive  Size          Free  Current dir  Total             Free');
-    repeat
-      FidoFlag23 := 0;
-      FileFlag33 := 0;
-      FileFlag34 := 0;
-      UserFlag51 := InfoFlag15;
-      for FileNum19 := 3 to 26 do begin
-        WriteAt(4, FileNum19 - 1, chr(FileNum19 + 64));
-        if NumFmtCallDos2(FileNum19Value)<>0 then begin
-          NumFFlag := FileNum19 - 1;
-          SetNumFmt(NumFmtCallDos6, Val23);
-          CallTotal3 := ((Val22 + (longint(Val23) * 60)) * 75) * NumFmtCallDos5(0);
-          WriteColourAt(7, FileNum19 - 1, InfoFlag15, 'CD-ROM  App. '+NumberField(CallTotal3 div 1000000, 4)+' MB');
-          getdir(FileNum19Value, ImpoFlag7Text);
-          WriteAt(29, FileNum19 - 1, ImpoFlag7Text);
-        end else begin
-          if (Buf214[FileNum19]<>0) and (DriveCapacity(FileNum19Value)<>(-1)) then begin
-            if DriveCapacity(FileNum19Value)=1 then begin
-              WriteAt(6, FileNum19 - 1, '>1 Giga');
-              FileFlag33 := 1;
-            end else begin
-              WriteAt(8, FileNum19 - 1, NumberField(DriveCapacity(FileNum19Value) div 1000000, 4)+'M');
-            end;
-            CallTotal5 := DriveFree(FileNum19Value);
-            if CallTotal5<FileTotal then begin
-              UserFlag51 := InfoFlag15 or 128;
-              FidoFlag23 := 1;
-            end else begin
-              UserFlag51 := InfoFlag15;
-            end;
-            if CallTotal5=0 then begin
-              WriteAt(20, FileNum19 - 1, '>1 Giga');
-              FileFlag34 := 1;
-            end else begin
-              WriteAt(13, FileNum19 - 1, StrUtilCopyText3(CallTotal5, 14));
-            end;
-            UserFlag51 := InfoFlag15;
-            getdir(FileNum19Value, ImpoFlag7Text);
-            UIFlag45Text := AddBackslash(ImpoFlag7Text)+'.';
-            if CanonicalPath(UIFlag45Text)<>0 then begin
-              ImpoFlag7Text := UIFlag45Text;
-            end;
-            WriteAt(29, FileNum19 - 1, ImpoFlag7Text);
-          end;
-        end;
-      end;
-      CallTotal3 := 0;
-      CallTotal4 := 0;
-      for FileNum19 := 3 to 26 do begin
-        if Buf214[FileNum19]<>0 then begin
-          CallTotal5 := DriveCapacity(FileNum19Value);
-          CallTotal6 := DriveFree(FileNum19Value);
-          inc(CallTotal3, CallTotal5);
-          inc(CallTotal4, CallTotal6);
-          Buf214[FileNum19] := 0;
-          for SetuNum5 := 3 to 26 do begin
-            if (Buf214[SetuNum5]<>0) and (DriveFree(SetuNum5Value)=CallTotal6) then begin
-              Buf214[SetuNum5] := 0;
-            end;
-          end;
-        end;
-      end;
-      if FileFlag33<>0 then begin
-        WriteAt(49, 1, '>1 Giga');
-      end else begin
-        WriteAt(49, 1, NumberField(CallTotal3 div 1000000, 5)+'M');
-      end;
-      if FileFlag34<>0 then begin
-        WriteAt(65, 1, '>1 Giga');
-      end else begin
-        WriteAt(65, 1, StrUtilCopyText3(CallTotal4, 14));
-      end;
-      if (ScreenRows>25) and ((FileFlag33<>0) or (FileFlag34<>0)) then begin
-        WriteColourAt(22, 26, InfoFlag14, '(OS fails to report larger than 1 Giga)');
-      end;
-      if FidoFlag23<>0 then begin
-        for FileNum19 := 1 to 3 do begin
-          ShowTermUtilTransfer(3);
-        end;
-      end;
-      UserFlag51 := InfoFlag14;
-      StartClock(7);                                                    { Mark the start of the interval. }
-      while (Val25>ElapsedSecs(7)) and (KeyReady=0) do begin
-        RunTaskEnv2;
-      end;
-      for FileNum19 := 3 to 26 do begin
-        if DriveCapacity(FileNum19Value)<>(-1) then begin
-          Buf214[FileNum19] := 1;
-        end else begin
-          Buf214[FileNum19] := 0;
-        end;
-      end;
-    until KeyReady<>0;
-    ScanWinPick2;
-    CloseWindow;
-  end;
   { Allocate the work area. }
   procedure FileMgrAllocBuffer;
   begin
-    FileFlag := 0;
+    Val3 := 0;
     if maxavail>8548 then begin
       getmem(Addr3, 6500);
-      Val3 := 0;
+      Val5 := 0;
       if TermUtilAssignFile('TERMINAT.EXT')<>0 then begin
-        {$I+}while ((byte(eof(FidoStream)))=0) and (Val3<100) do begin{$I-}
-          {$I+}readln(FidoStream, ImpoFlag7Text); {$I-}
-          if (ImpoFlag7<>0) and (FidoFlag24<>37) and (NodeFlag9=58) then begin
-            inc(Val3);
-            PField3(Total16)^[Val3].v := UpperString(TrimRight(copy(ImpoFlag7Text, 1, 3)));
-            PField7(Total16)^.v[Val3].v := StrUtilCopyText6(ImpoFlag7Text, 5);
-            ImpoFlag7Text := WordAt(PField8(Total16)^.v[Val3], 1);
-            if (ImpoFlag7<>0) and (FidoFlag24<>92) and (ImpoFlag8<>58) and (pos('\', ImpoFlag7Text)<>0) then begin
-              PField7(Total16)^.v[Val3].v := ProgFlagView+PField8(Total16)^.v[Val3];
+        {$I+}while ((byte(eof(PhonStream)))=0) and (Val5<100) do begin{$I-}
+          {$I+}readln(PhonStream, ImpoFlag8Text); {$I-}
+          if (ImpoFlag8<>0) and (ImpoFlag9<>37) and (NodeFlag9=58) then begin
+            inc(Val5);
+            PField3(Total16)^[Val5].v := UpperString(TrimRight(copy(ImpoFlag8Text, 1, 3)));
+            PField7(Total16)^.v[Val5].v := StrUtilCopyText6(ImpoFlag8Text, 5);
+            ImpoFlag8Text := WordAt(PField8(Total16)^.v[Val5], 1);
+            if (ImpoFlag8<>0) and (ImpoFlag9<>92) and (ImpoFlag10<>58) and (pos('\', ImpoFlag8Text)<>0) then begin
+              PField7(Total16)^.v[Val5].v := ProgFlagView+PField8(Total16)^.v[Val5];
             end;
           end;
         end;
-        close(FidoStream);
+        close(PhonStream);
         FidoNum3 := ioresult;
-        FileFlag := 1;
+        Val3 := 1;
       end;
     end;
   end;
   { Allow for the current screen height. }
   procedure DrawFileMgrName;
   begin
-    UserFlag51 := SetuFlag31;
-    if FileFlag25<>0 then begin
+    UserFlag50 := ConfFlag30;
+    if FileFlag23<>0 then begin
       WriteAt(28, 5, 'Ã´ Ã'+RepeatChar(196, 21)+'ÂÂ'+RepeatChar(196, 21)+'´ Ã´');
-      for FileNum19 := 6 to word(ScreenRows) - 3 do begin
-        WriteAt(53, FileNum19Value, '³³');
+      for CallNum := 6 to word(ScreenRows) - 3 do begin
+        WriteAt(53, CallNumValue, '³³');
       end;
       WriteAt(30, ScreenRows - 2, RepeatChar(196, 48));
       WriteAt(53, ScreenRows - 2, 'ÁÁ');
-      PutCellAttr(30, 5, SetuFlag34);
-      PutCellAttr(77, 5, SetuFlag34);
-      WriteColourAt(30, 4, SetuFlag33, 'Name              Size    Name              Size');
+      PutCellAttr(30, 5, SetuFlag10);
+      PutCellAttr(77, 5, SetuFlag10);
+      WriteColourAt(30, 4, UserFlag9, 'Name              Size    Name              Size');
     end else begin
       WriteAt(28, 5, 'Ã'+RepeatChar(196, 50)+'´');
       WriteAt(76, 5, '´ Ã');
       WriteAt(53, ScreenRows - 2, 'ÄÄ');
-      WriteColourAt(30, 4, SetuFlag33, 'Name          Date      Time     Size Attr  -=> ');
+      WriteColourAt(30, 4, UserFlag9, 'Name          Date      Time     Size Attr  -=> ');
     end;
-    DrawFileMgr2;
+    FileManaUpdate2;
   end;
   { Set the file selection. }
   procedure SetFileMgr2;
   begin
-    if FileFlag25<>0 then begin
-      FileFlag24 := byte(FileFlag24=0);
+    if FileFlag23<>0 then begin
+      FileFlag22 := byte(FileFlag22=0);
       ProcessFileMgr;
       SetFileMgr(1);
       PositionFileMgr(0);
-      FileFlag24 := byte(FileFlag24=0);
+      FileFlag22 := byte(FileFlag22=0);
       ProcessFileMgr;
       SetFileMgr(1);
-      exit;
-    end;
-    ProcessFileMgr;
-    SetFileMgr(0);
-    ProcessFileMgr;
-    SetFileMgr(1);
-  end;
-  { Call the file selection. }
-  procedure RunFileMgr5;
-  var
-    Buf221: array[1..4] of byte;
-    Total17: longint absolute Buf221;
-    Buf222: array[1..4] of byte;
-    Total18: longint absolute Buf222;
-    Buf217: array[1..4] of byte;
-    Total19: longint absolute Buf217;
-    { Start the directory search. }
-    procedure FileMgrFindFileDirectory(TCharArray1: TStr79);
-    var
-      Buf226: array[1..14] of byte;
-      Temp15: string absolute Buf226;
-      Buf210: array[1..8] of byte;
-      Val29: byte;
-      Val30: byte absolute Val29;
-      Buf227: array[1..21] of byte;
-      Temp16: TByteArray43 absolute Buf227;
-      Buf228: array[1..4] of byte;
-      Total20: longint absolute Buf228;
-      Buf229: array[1..4] of byte;
-      Total21: longint absolute Buf229;
-    begin
-      inc(Total17, 1);
-      {$I+}write(output, '                       '+StripBackslash(fexpand(TCharArray1))); {$I-}
-      findfirst(TCharArray1+'*.*', 63, SearchRec(ConfBuf9View));
-      Total20 := 0;
-      Total21 := 0;
-      while (DosStatus=0) and (LastKey=0) do begin
-        if (FileFlag40 and 16)<>16 then begin
-          inc(Total20, HostTotal);
-          inc(Total21, 1);
-        end;
-        findnext(SearchRec(ConfBuf9View));
-        if KeyReady<>0 then begin
-          LastKey := ReadKeyCode;
-          if LastKey=32 then begin
-            ShowTermUtil('Pausing');
-            ReadKeyCode;
-            LastKey := 0;
-            CloseWindow;
-          end;
-        end;
-      end;
-      {$I+}writeln(output, chr(13), StrUtilCopyText3(Total20, 14)+' '+NumberField(Total21, 5)); {$I-}
-      inc(Total18, Total20);
-      inc(Total19, Total21);
-      findfirst(TCharArray1+'*.*', 63, SearchRec(Temp16));              { Start the directory search. }
-      while (DosStatus=0) and (LastKey=0) do begin
-        if (Temp15<>'.') and (Temp15<>'..') and ((Val30 and 16)=16) then begin
-          FileMgrFindFileDirectory(TCharArray1+Temp15+'\');
-        end;
-        findnext(SearchRec(Temp16));
-      end;
-    end;
-  begin
-    StartClock(6);
-    OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
-' Size of directory and sub-directories (Preorder) Space=Pause ');
-    Total19 := 0;
-    Total18 := 0;
-    Total17 := 0;
-    WriteColourAt(0, 2, SetuFlag31, 'Ã'+RepeatChar(196, ScreenCols - 2)+'´');
-    WriteColourAt(11, 1, FileFlag16, 'Size Files   Path');
-    WriteColourAt(30, 1, SetuFlag34, FileFlag26View);
-    inc(StarFlag25Word, 512);
-    MoveCursor(1, 1);
-    UserFlag51 := SetuFlag33;
-    LastKey := 0;
-    FileMgrFindFileDirectory(FileFlag26View);
-    UserFlag51 := FileFlag16 or 128;
-    if LastKey<>0 then begin
-      {$I+}writeln(output, '    Terminated'); {$I-}
-    end;
-    UserFlag51 := SetuFlag34;
-    {$I+}writeln(output, #10+StrUtilCopyText3(Total18, 14)+' '+NumberField(Total19, 5)+'   ', (Total18 div 1048576),
-' mb (1048k)   ', (Total18 div 1024000), ' mb (1024k)   ', (Total18 div 1000000), ' mb (1000k)'); {$I-}
-    {$I+}writeln(output, '                       Searched ', Total17, ' directories in ', ElapsedSecs(6), ' seconds');
-  {$I-}
-    if FileFlag38Word=0 then begin
-      FileFlag38Word := 1;
-    end;
-    {$I+}writeln(output, '                       Transfer time '+PadTermEng(Total18 div FileFlag38Word)+' with '+LongStr(
-FileFlag38Word)+' Characters Per Second'); {$I-}
-    ScanWinPick2;
-    LastKey := ReadKeyCode;
-    CloseWindow;
-  end;
-  { Call the file selection. }
-  procedure RunFileMgr6;
-  var
-    Buf230: array[1..128] of byte;
-    Val31: byte absolute Buf230;
-    Temp17: file absolute Buf230;
-    Buf231: array[1..4] of byte;
-    Total22: longint absolute Buf231;
-    Buf232: array[1..4] of byte;
-    Total23: longint absolute Buf232;
-    Buf233: array[1..4] of byte;
-    Total24: longint absolute Buf233;
-    { Start the directory search. }
-    procedure FileMgrFindFileDirectory2(TCharArray1: TStr79);
-    var
-      Buf226: array[1..14] of byte;
-      Temp15: string absolute Buf226;
-      Buf210: array[1..8] of byte;
-      Val29: byte;
-      Val30: byte absolute Val29;
-      Buf227: array[1..21] of byte;
-      Temp16: TByteArray43 absolute Buf227;
-      Buf228: array[1..4] of byte;
-      Total20: longint absolute Buf228;
-      Buf229: array[1..4] of byte;
-      Total21: longint absolute Buf229;
-    begin
-      findfirst(TCharArray1+'*.*', 63, SearchRec(Temp16));
-      while (DosStatus=0) and (KeyReady=0) do begin
-        if (Temp15<>'.') and (Temp15<>'..') and ((Val30 and 16)=16) then begin
-          FileMgrFindFileDirectory2(TCharArray1+Temp15+'\');
-        end;
-        findnext(SearchRec(Temp16));
-      end;
-      inc(Total22, 1);
-      {$I+}write(output, RepeatChar(32, 23)+StripBackslash(fexpand(TCharArray1))); {$I-}
-      Total20 := 0;
-      Total21 := 0;
-      findfirst(TCharArray1+'*.*', 63, SearchRec(ConfBuf9View));        { Start the directory search. }
-      while (DosStatus=0) and (KeyReady=0) do begin
-        assign(Temp17, TCharArray1+FidoFlag27Text);
-        setfattr(Val31, 32);
-        if ioresult<>0 then begin
-        end;
-        if (FileFlag40 and 16)<>16 then begin
-          inc(Total20, HostTotal);
-          inc(Total21, 1);
-          erase(Temp17);
-          if ioresult<>0 then begin
-          end;
-        end else begin
-          if (FidoFlag27Text<>'.') and (FidoFlag27Text<>'..') and ((FileFlag40 and 16)=16) then begin
-            rmdir(TCharArray1+FidoFlag27Text);
-            if ioresult<>0 then begin
-            end;
-          end;
-        end;
-        findnext(SearchRec(ConfBuf9View));
-      end;
-      {$I+}writeln(output, chr(13), StrUtilCopyText3(Total20, 14)+' '+NumberField(Total21, 5)); {$I-}
-      inc(Total23, Total20);
-      inc(Total24, Total21);
-    end;
-  begin
-    FidoFlag23 := 0;
-    FileNum19 := 0;
-    findfirst(FileFlag26View+PField11(Total10)^.v[FilePosn2]+'\*.*', 63, SearchRec(ConfBuf9View));
-    while DosStatus=0 do begin
-      if (FidoFlag27Text<>'.') and (FidoFlag27Text<>'..') then begin
-        inc(FileNum19);
-      end;
-      findnext(SearchRec(ConfBuf9View));
-    end;
-    if FileNum19=0 then begin
-      if ConfirmChoice('Remove empty directory ?', 0, 1)<>0 then begin
-        rmdir(FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-        FidoNum3 := ioresult;
-        if FidoNum3<>0 then begin
-          ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
-        end;
-      end;
-      exit;
-    end;
-    FidoFlag23 := ConfirmChoice(PField11(Total10)^.v[FilePosn2]+' has entries, kill all sub-directories ?', 0, 0);
-    if FidoFlag23<>0 then begin
-      FidoFlag23 := ConfirmChoice('Are you sure ?', 0, 0);
-    end;
-    if FidoFlag23<>0 then begin
-      StartClock(6);                                                    { Mark the start of the interval. }
-      OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32,
-' Size of directory and sub-directories (Postorder) ');
-      Total24 := 0;
-      Total23 := 0;
-      Total22 := 0;
-      WriteColourAt(0, 2, SetuFlag31, 'Ã'+RepeatChar(196, ScreenCols - 2)+'´');
-      WriteColourAt(11, 1, FileFlag16, 'Size Files   Path');
-      WriteColourAt(30, 1, SetuFlag34, FileFlag26View);
-      inc(StarFlag25Word, 512);
-      MoveCursor(1, 1);
-      UserFlag51 := SetuFlag33;
-      FileMgrFindFileDirectory2(FileFlag26View+PField11(Total10)^.v[FilePosn2]+'\');
-      UserFlag51 := FileFlag16 or 128;
-      if KeyReady<>0 then begin
-        {$I+}writeln(output, '    Terminated'); {$I-}
-      end else begin
-        rmdir(FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-        FidoNum3 := ioresult;
-        if FidoNum3<>0 then begin
-          ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
-        end;
-      end;
-      UserFlag51 := SetuFlag34;
-      {$I+}writeln(output, #10+StrUtilCopyText3(Total23, 14)+' '+NumberField(Total24, 5)+'   ', (Total23 div 1048576),
-' mb (1048k)   ', (Total23 div 1024000), ' mb (1024k)   ', (Total23 div 1000000), ' mb (1000k)'); {$I-}
-      {$I+}writeln(output, '                       Killed ', Total22, ' directories in ', ElapsedSecs(6), ' seconds');
-  {$I-}
-      ScanWinPick2;
-      LastKey := ReadKeyCode;
-      CloseWindow;
+    end else begin
+      ProcessFileMgr;
+      SetFileMgr(0);
+      ProcessFileMgr;
+      SetFileMgr(1);
     end;
   end;
   { Extract the required part of the string. }
-  function PadFileMgr2(Temp8: string): byte;
+  function PadFileMgr2(Temp9: string): byte;
   var
     Val32: byte;
     Val33: byte absolute Val32;
     Val34: byte;
     Val35: byte absolute Val34;
-    Buf234: array[1..4] of byte;
-    Buf235: array[0..1] of byte absolute Buf234;
-    Temp18: TStr3 absolute Buf234;
-    Buf236: array[1..4] of byte;
-    Buf237: array[0..1] of byte absolute Buf236;
-    Temp19: TStr3 absolute Buf236;
+    Buf233: array[1..4] of byte;
+    Buf234: array[0..1] of byte absolute Buf233;
+    Temp16: TStr3 absolute Buf233;
+    Buf235: array[1..4] of byte;
+    Buf236: array[0..1] of byte absolute Buf235;
+    Temp17: TStr3 absolute Buf235;
   begin
     PadFileMgr2 := 0;
-    Temp8 := Temp8+'  ';
-    Temp8 := copy(Temp8, 1, 3);
-    for Val33 := 1 to Val3 do begin
-      Temp18 := PadRight(PField4(Total16)^[Val33], 3);
-      Temp19 := Temp8;
+    Temp9 := Temp9+'  ';
+    Temp9 := copy(Temp9, 1, 3);
+    for Val33 := 1 to Val5 do begin
+      Temp16 := PadRight(PField4(Total16)^[Val33], 3);
+      Temp17 := Temp9;
       for Val35 := 1 to 3 do begin
-        if Buf235[Val35]=63 then begin
-          Buf237[Val35] := 63;
+        if Buf234[Val35]=63 then begin
+          Buf236[Val35] := 63;
         end;
       end;
-      if Temp19=Temp18 then begin
+      if Temp17=Temp16 then begin
         PadFileMgr2 := Val33;
         exit;
       end;
@@ -1419,27 +1040,27 @@ FileFlag38Word)+' Characters Per Second'); {$I-}
     { Scan the file selection. }
     procedure ScanFileMgr2;
     begin
-      SetuNum5 := FilePosn2 + 1;
-      while ((PField12(Total10)^.v[SetuNum5].v)<>ImpoFlag6) and (SetuNum5<=Num8) do begin
-        inc(SetuNum5);
+      SetuNum4 := FilePosn2 + 1;
+      while ((PField12(Total10)^.v[SetuNum4].v)<>ImpoFlag6) and (SetuNum4<=Num8) do begin
+        inc(SetuNum4);
       end;
-      if SetuNum5>Num8 then begin
-        SetuNum5 := 1;
-        while ((PField12(Total10)^.v[SetuNum5].v)<>ImpoFlag6) and (SetuNum5<=Num8) do begin
-          inc(SetuNum5);
+      if SetuNum4>Num8 then begin
+        SetuNum4 := 1;
+        while ((PField12(Total10)^.v[SetuNum4].v)<>ImpoFlag6) and (SetuNum4<=Num8) do begin
+          inc(SetuNum4);
         end;
       end;
-      if (Num8 + 1)<>SetuNum5 then begin
-        FilePosn2 := SetuNum5;
+      if (Num8 + 1)<>SetuNum4 then begin
+        FilePosn2 := SetuNum4;
         DrawFileMgr3;
       end;
     end;
   begin
-    for FileNum19 := 1 to 26 do begin
-      if HostFlag2Buffer[FileNum19]=(LastKey - 256) then begin
-        ImpoFlag6 := FileNum19 + 64;
+    for CallNum := 1 to 26 do begin
+      if HostFlag8Buffer[CallNum]=(LastKey - 256) then begin
+        ImpoFlag6 := CallNum + 64;
         ScanFileMgr2;
-        FileNum19 := 27;
+        CallNum := 27;
         LastKey := 0;
         exit;
       end;
@@ -1452,63 +1073,21 @@ FileFlag38Word)+' Characters Per Second'); {$I-}
       ScanFileMgr2;
       LastKey := 0;
       exit;
+    end else begin
     end;
   end;
   { Confirm Delete. }
   procedure FileMgrAllocBufferFiles2;
   begin
-    UserFlag51 := SetuFlag33;
-    WriteAt(2, 6, 'Selected');
-    WriteAt(2, 7, 'Bytes');
-    WriteAt(2, 8, 'Transfer time =>');
-    if Arg=0 then begin
-      WriteAt(2, 10, 'Enter Start uploading');
-      ColourRect(2, 10, 6, 10, FileFlag16);
-    end else begin
-      if Arg=2 then begin
-        WriteAt(2, 10, 'Enter to select file');
-        ColourRect(2, 10, 6, 10, FileFlag16);
-      end;
+    if FileFlag23<>0 then begin
+      ProcessFileMgr;
+      FileFlag22 := byte(FileFlag22=0);
+      DrawFileMgr3;
+      PositionFileMgr(0);
+      ProcessFileMgr;
+      FileFlag22 := byte(FileFlag22=0);
     end;
-    WriteAt(2, 11, #27#26'.\  Directory commands');
-    ColourRect(3, 11, 5, 11, FileFlag16);
-    WriteAt(2, 12, '+-*   All  Space (Un)Tag');
-    ColourRect(13, 12, 17, 13, FileFlag16);
-    ColourRect(3, 12, 4, 12, FileFlag16);
-    WriteAt(2, 13, 'TAB   Change to window');
-    ColourRect(3, 13, 4, 13, FileFlag16);
-    WriteAt(2, 14, 'T     CPS estimate');
-    WriteAt(2, 15, 'Sort  Nam/Ext/Date/Siz/No ');
-    ColourRect(2, 11, 2, 15, FileFlag16);
-    PutCellAttr(14, 14, FileFlag16);
-    WriteAt(2, 16, 'Copy');
-    WriteAt(2, 17, 'Move');
-    WriteAt(2, 18, 'Rename');
-    WriteAt(2, 19, 'Delete');
-    WriteAt(2, 20, 'Attributes');
-    WriteAt(2, 21, 'Jump to DOS');
-    ColourRect(2, 16, 2, 21, FileFlag16);
-    WriteAt(2, 22, 'Compare menu');
-    PutCellAttr(13, 22, FileFlag16);
-    if StarFlag23=0 then begin
-      WriteAt(2, 23, 'Send name');
-      PutCellAttr(7, 23, FileFlag16);
-    end;
-    FileNum19Count := 1048592;
-    if ScreenRows>=34 then begin
-      FileNum19Count := 1572866;
-    end;
-    WriteAt(FileNum19Value, SetuNum5Value, 'Dir size');
-    WriteAt(FileNum19Value, SetuNum5 + 1, 'View');
-    WriteAt(FileNum19Value, SetuNum5 + 2, 'Edit');
-    WriteAt(FileNum19Value, SetuNum5 + 3, 'File Find');
-    WriteAt(FileNum19Value, SetuNum5 + 4, 'Windows');
-    WriteAt(FileNum19Value, SetuNum5 + 5, 'Disk info');
-    WriteAt(FileNum19Value, SetuNum5 + 6, 'Extensions');
-    WriteAt(FileNum19Value, SetuNum5 + 7, 'DOS command');
-    PutCellAttr(FileNum19 + 6, SetuNum5Value, FileFlag16);
-    ColourRect(FileNum19Value, SetuNum5 + 1, FileNum19Value, SetuNum5 + 4, FileFlag16);
-    ColourRect(FileNum19 + 1, SetuNum5 + 5, FileNum19 + 1, SetuNum5 + 7, FileFlag16);
+    DrawFileMgr3;
   end;
 begin
   Num6 := 0;
@@ -1529,85 +1108,48 @@ begin
     ShowErrorMessage('Need more memory for filemanager', 1);
     exit;
   end;
-  OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
-  case Arg of
-    0: begin
-      ImpoFlag7Text := ' Select files to upload ';
-    end;
-    1: begin
-      ImpoFlag7Text := ' File manager ';
-    end;
-    2: begin
-      ImpoFlag7Text := ' Select file ';
-    end;
-  end;
-  OpenWindow(CentreCol - 39, 1, CentreCol + 40, ScreenRows, SetuFlag31, SetuFlag33, 3, 0, SetuFlag32, ImpoFlag7Text);
-  WriteColourAt(1, 0, SetuFlag32, chr(HelpFlag3)+' Terminate Commander '+chr(HelpFlag2));
-  PutCellAttr(1, 0, SetuFlag31);
-  PutCellAttr(23, 0, SetuFlag31);
-  RunWindows4;
-  DrawTermEng(0, ScreenRows - 1);
-  UserFlag51 := SetuFlag31;
-  WriteAt(28, ScreenRows - 2, 'À'+RepeatChar(196, 50)+'Ù');
-  WriteAt(0, 3, 'Ã'+RepeatChar(196, 78)+'´');
-  for FileNum19 := 4 to word(ScreenRows) - 3 do begin
-    WriteAt(28, FileNum19Value, '³');
-  end;
-  WriteAt(28, 3, 'Â');
-  WriteAt(0, 9, 'Ã'+RepeatChar(196, 27)+'´');
-  UserFlag51 := SetuFlag33;
-  WriteAt(2, 1, 'Ctrl+drive to change:');
-  ColourRect(2, 1, 11, 1, FileFlag16);
-  WriteAt(2, 2, 'Mask:              Path:');
-  PutCellAttr(5, 2, FileFlag16);
-  PutCellAttr(21, 2, FileFlag16);
-  WriteAt(2, 4, 'Disk size');
-  WriteAt(2, 5, 'Disk free');
-  if FileFlag30<>0 then begin
-    FileMgrAllocBufferFiles2;
-  end;
-  PaintFileMgr;
+  FileManaUpdateFile(Arg);
   DrawFileMgrName;
-  Val8 := ScreenRows - 8;
-  FileFlag38Word := FileNum18;
+  Val10 := ScreenRows - 8;
+  FileNum19 := FileNum18;
   FileMgrAllocBuffer;
-  if StarFlag23<>0 then begin
-    FileFlag26View := AddBackslash(ShellDirectory);
+  if StarFlag27<>0 then begin
+    FileFlag24View := AddBackslash(ShellDirectory);
   end;
   if Arg=0 then begin
-    if FileFlag24<>0 then begin
+    if FileFlag22<>0 then begin
       ProcessFileMgr;
     end;
-    FileFlag24 := 0;
-    if FileFlag19=0 then begin
-      FileFlag26View := AddBackslash(ShellDirectory);
+    FileFlag22 := 0;
+    if FileFlag17=0 then begin
+      FileFlag24View := AddBackslash(ShellDirectory);
     end else begin
-      if (FileFlag20<>92) and (FileFlag21<>58) then begin
-        FileFlag26View := ProgFlagView+FileFlag19View;
+      if (FileFlag18<>92) and (FileFlag19<>58) then begin
+        FileFlag24View := ProgFlagView+FileFlag17View;
       end else begin
-        FileFlag26View := FileFlag19View;
+        FileFlag24View := FileFlag17View;
       end;
     end;
   end;
-  fillchar(Val13, 26, 0);
+  fillchar(Val15, 26, 0);
+  Val15 := 1;
   Val13 := 1;
-  Val11 := 1;
   SetFileMgr2;
   for CallTotal3 := 3 to 26 do begin
     CallTotal4 := longint(1) shl CallTotal3;
     if (InfoTotal9 and CallTotal4)<>0 then begin
       if DriveCapacity(CallTotal3Value)<>(-1) then begin
-        Buf214[CallTotal3Word] := 1;
+        Buf222[CallTotal3Word] := 1;
       end else begin
-        Buf214[CallTotal3Word] := 0;
+        Buf222[CallTotal3Word] := 0;
       end;
     end;
   end;
   DrawFileMgr4;
   repeat
     SetHelpTopic('FILEMANA.HLP', '');                                   { Select help for this screen. }
-    if SetuFlag81<>0 then begin
-      WriteColourAt(30, ScreenRows - 2, FileFlag16, 'Q = Quiet');
+    if SetuFlag56<>0 then begin
+      WriteColourAt(30, ScreenRows - 2, FileFlag14, 'Q = Quiet');
     end else begin
       RunFileMgr8;
     end;
@@ -1615,22 +1157,22 @@ begin
     UserFlag := 1;
     LastKey := ReadKeyCode;
     if (LastKey>=1) and (LastKey<=26) and (GetWinPick3<>0) then begin
-      getdir(WinPFlag8, FileFlag26View);
-      FileFlag26View := AddBackslash(FileFlag26View);
-      FileFlag9 := 0;
+      getdir(WinPFlag9, FileFlag24View);
+      FileFlag24View := AddBackslash(FileFlag24View);
+      FileFlag7 := 0;
       FilePosn2 := 1;
-      FileFlag11Index := 1;
+      FileFlag9Index := 1;
       SetFileMgr(1);
       LastKey := 0;
     end else begin
       if (Arg=0) and (LastKey=13) and (((PField5(Total10)^.v[FilePosn2].v) and 16)=16) then begin
-        FileNum19 := 0;
-        for SetuNum5 := 1 to Num8 do begin
-          if (PField(Total10)^[SetuNum5].v)<>0 then begin
-            inc(FileNum19);
+        CallNum := 0;
+        for SetuNum4 := 1 to Num8 do begin
+          if (PField(Total10)^[SetuNum4].v)<>0 then begin
+            inc(CallNum);
           end;
         end;
-        if FileNum19=0 then begin
+        if CallNum=0 then begin
           LastKey := 0;
         end;
       end else begin
@@ -1639,27 +1181,27 @@ begin
             LastKey := 0;
           end;
         end else begin
-          if (Val3>0) and (not (Arg in [0, 2])) and (LastKey=13) and (((PField5(Total10)^.v[FilePosn2].v) and 16)<>16)
+          if (Val5>0) and (not (Arg in [0, 2])) and (LastKey=13) and (((PField5(Total10)^.v[FilePosn2].v) and 16)<>16)
 then begin
-            FileNum19 := pos('.', PField11(Total10)^.v[FilePosn2]);
-            if FileNum19<>0 then begin
-              ImpoFlag7Text := copy(PField11(Total10)^.v[FilePosn2], FileNum19 + 1, 3);
-              SetuNum5 := PadFileMgr2(ImpoFlag7Text);
-              if SetuNum5<>0 then begin
-                ImpoFlag7Text := PField8(Total16)^.v[SetuNum5];
-                if (pos('@LIST', UpperString(ImpoFlag7Text)))<>0 then begin
-                  RunFileView(FileFlag26View+PField11(Total10)^.v[FilePosn2], 0, 0);
+            CallNum := pos('.', PField11(Total10)^.v[FilePosn2]);
+            if CallNum<>0 then begin
+              ImpoFlag8Text := copy(PField11(Total10)^.v[FilePosn2], CallNum + 1, 3);
+              SetuNum4 := PadFileMgr2(ImpoFlag8Text);
+              if SetuNum4<>0 then begin
+                ImpoFlag8Text := PField8(Total16)^.v[SetuNum4];
+                if (pos('@LIST', UpperString(ImpoFlag8Text)))<>0 then begin
+                  RunFileView(FileFlag24View+PField11(Total10)^.v[FilePosn2], 0, 0, 0);
                 end else begin
-                  FileFlag36View := PField11(Total11)^.v[FileNum3];
+                  FileFlag34View := PField11(Total11)^.v[FileNum3];
                   FidoArea5 := PField11(Total10)^.v[FilePosn2];
-                  NodeFlag11View := StripBackslash(InfoFlag88View);
-                  NodeArea2 := StripBackslash(FileFlag26View);
-                  KeysFlag30View := FileFlag26View+PField11(Total10)^.v[FilePosn2];
-                  ChangeDirectory(FileFlag26View);
-                  if (RunExternalProgram('', PField8(Total16)^.v[SetuNum5], 0, 0, 0))<>0 then begin
+                  NodeFlag10View := StripBackslash(InfoFlag79View);
+                  NodeArea3 := StripBackslash(FileFlag24View);
+                  FidoFlag29View := FileFlag24View+PField11(Total10)^.v[FilePosn2];
+                  ChangeDirectory(FileFlag24View);
+                  if (RunExternalProgram('', PField8(Total16)^.v[SetuNum4], 0, 0, 0))<>0 then begin
                   end;
-                  getdir(0, FileFlag26View);
-                  FileFlag26View := AddBackslash(FileFlag26View);
+                  getdir(0, FileFlag24View);
+                  FileFlag24View := AddBackslash(FileFlag24View);
                   SetFileMgr2;
                 end;
               end;
@@ -1671,14 +1213,16 @@ then begin
               end;
               case LastKey of
                 81, 113: begin
-                  FileFlag30 := byte(FileFlag30=0);
-                  if FileFlag30<>0 then begin
-                    FileMgrAllocBufferFiles2;
-                  end else begin
-                    ProcessWindows(1, 6, 27, 8, 32);
-                    ProcessWindows(1, 10, 27, 23, 32);
+                  if SetuFlag56<>0 then begin
+                    FileFlag28 := byte(FileFlag28=0);
+                    if FileFlag28<>0 then begin
+                      FileManaUpdateFile2(Arg);
+                    end else begin
+                      ProcessWindows(1, 6, 27, 8, 32);
+                      ProcessWindows(1, 10, 27, 23, 32);
+                    end;
+                    DrawFileMgr;
                   end;
-                  DrawFileMgr;
                 end;
                 328: begin
                   RunFileMgr3;
@@ -1688,24 +1232,24 @@ then begin
                 end;
                 329: begin
                   if FilePosn2>1 then begin
-                    dec(FilePosn2, Val8);
+                    dec(FilePosn2, Val10);
                     if FilePosn2<1 then begin
                       FilePosn2 := 1;
                     end;
-                    FileFlag11Index := 1;
+                    FileFlag9Index := 1;
                     DrawFileMgr3;
                   end;
                 end;
                 337: begin
                   if FilePosn2<Num8 then begin
-                    inc(FilePosn2, Val8);
+                    inc(FilePosn2, Val10);
                     if FilePosn2>Num8 then begin
                       FilePosn2 := Num8;
                     end;
-                    if Val8<Num8 then begin
-                      FileFlag11Index := Val8;
+                    if Val10<Num8 then begin
+                      FileFlag9Index := Val10;
                     end else begin
-                      FileFlag11Index := Num8;
+                      FileFlag9Index := Num8;
                     end;
                     DrawFileMgr3;
                   end;
@@ -1713,43 +1257,43 @@ then begin
                 327: begin
                   if FilePosn2>1 then begin
                     FilePosn2 := 1;
-                    FileFlag11Index := 1;
+                    FileFlag9Index := 1;
                     DrawFileMgr3;
                   end;
                 end;
                 335: begin
                   if FilePosn2<Num8 then begin
-                    if Val8<Num8 then begin
-                      FileFlag11Index := Val8;
+                    if Val10<Num8 then begin
+                      FileFlag9Index := Val10;
                     end else begin
-                      FileFlag11Index := Num8;
+                      FileFlag9Index := Num8;
                     end;
                     FilePosn2 := Num8;
                     DrawFileMgr3;
                   end;
                 end;
                 331: begin
-                  if (FileFlag26>3) or ((FileFlag26<>0) and (FileFlag28<>58)) then begin
-                    FileNum19 := FileFlag26 - 1;
-                    while (FileNum19>1) and (not ((FileFlag26Buffer[FileNum19 - 1]) in [58, 92])) do begin
-                      dec(FileNum19);
+                  if (FileFlag24>3) or ((FileFlag24<>0) and (FileFlag26<>58)) then begin
+                    CallNum := FileFlag24 - 1;
+                    while (CallNum>1) and (not ((FileFlag24Buffer[CallNum - 1]) in [58, 92])) do begin
+                      dec(CallNum);
                     end;
-                    ImpoFlag7Text := StripBackslash(copy(FileFlag26View, FileNum19, 255));
-                    delete(FileFlag26View, FileNum19, 255);
-                    FileFlag26View := AddBackslash(FileFlag26View);
+                    ImpoFlag8Text := StripBackslash(copy(FileFlag24View, CallNum, 255));
+                    delete(FileFlag24View, CallNum, 255);
+                    FileFlag24View := AddBackslash(FileFlag24View);
                     FilePosn2 := 1;
-                    FileFlag11Index := 1;
+                    FileFlag9Index := 1;
                     SetFileMgr(0);
-                    for FileNum19 := 1 to Num8 do begin
-                      if PField11(Total10)^.v[FileNum19]=ImpoFlag7Text then begin
-                        FilePosn2 := FileNum19;
-                        for FileNum19 := 1 to 8 do begin
-                          if FileFlag6Buffer[FileNum19]=ImpoFlag7Text then begin
-                            FileFlag11Index := Slot145[FileNum19].v;
-                            Slot146[FileNum19].v := 0;
+                    for CallNum := 1 to Num8 do begin
+                      if PField11(Total10)^.v[CallNum]=ImpoFlag8Text then begin
+                        FilePosn2 := CallNum;
+                        for CallNum := 1 to 8 do begin
+                          if FileBuf2Buffer[CallNum]=ImpoFlag8Text then begin
+                            FileFlag9Index := Slot144[CallNum].v;
+                            Slot145[CallNum].v := 0;
                           end;
                         end;
-                        FileNum19 := Num8;
+                        CallNum := Num8;
                       end;
                     end;
                     DrawFileMgr3;
@@ -1757,28 +1301,28 @@ then begin
                 end;
                 333: begin
                   if ((PField5(Total10)^.v[FilePosn2].v) and 16)=16 then begin
-                    FileFlag26View := FileFlag26View+PField11(Total10)^.v[FilePosn2]+'\';
-                    inc(FileFlag9);
-                    if FileFlag9View>8 then begin
-                      FileFlag9 := 1;
+                    FileFlag24View := FileFlag24View+PField11(Total10)^.v[FilePosn2]+'\';
+                    inc(FileFlag7);
+                    if FileFlag7View>8 then begin
+                      FileFlag7 := 1;
                     end;
-                    Slot147[FileFlag9View].v := PField11(Total10)^.v[FilePosn2];
-                    Slot145[FileFlag9View].v := FileFlag11;
+                    Slot146[FileFlag7View].v := PField11(Total10)^.v[FilePosn2];
+                    Slot144[FileFlag7View].v := FileFlag9;
                     FilePosn2 := 1;
-                    FileFlag11Index := 1;
+                    FileFlag9Index := 1;
                     SetFileMgr(1);
                   end;
                 end;
                 92: begin
-                  FileFlag9 := 0;
-                  FileFlag26View := copy(FileFlag26View, 1, 2)+'\';
+                  FileFlag7 := 0;
+                  FileFlag24View := copy(FileFlag24View, 1, 2)+'\';
                   SetFileMgr(1);
                 end;
                 42: begin
                   if Num8>0 then begin
-                    for FileNum19 := 1 to Num8 do begin
-                      if ((PField5(Total10)^.v[FileNum19].v) and 16)<>16 then begin
-                        PField(Total10)^[FileNum19].v := byte((PField(Total10)^[FileNum19].v)=0);
+                    for CallNum := 1 to Num8 do begin
+                      if ((PField5(Total10)^.v[CallNum].v) and 16)<>16 then begin
+                        PField(Total10)^[CallNum].v := byte((PField(Total10)^[CallNum].v)=0);
                       end;
                     end;
                     DrawFileMgr3;
@@ -1786,9 +1330,9 @@ then begin
                 end;
                 43: begin
                   if Num8>0 then begin
-                    for FileNum19 := 1 to Num8 do begin
-                      if ((PField5(Total10)^.v[FileNum19].v) and 16)<>16 then begin
-                        PField(Total10)^[FileNum19].v := 1;
+                    for CallNum := 1 to Num8 do begin
+                      if ((PField5(Total10)^.v[CallNum].v) and 16)<>16 then begin
+                        PField(Total10)^[CallNum].v := 1;
                       end;
                     end;
                     DrawFileMgr3;
@@ -1796,9 +1340,9 @@ then begin
                 end;
                 45: begin
                   if Num8>0 then begin
-                    for FileNum19 := 1 to Num8 do begin
-                      if ((PField5(Total10)^.v[FileNum19].v) and 16)<>16 then begin
-                        PField(Total10)^[FileNum19].v := 0;
+                    for CallNum := 1 to Num8 do begin
+                      if ((PField5(Total10)^.v[CallNum].v) and 16)<>16 then begin
+                        PField(Total10)^[CallNum].v := 0;
                       end;
                     end;
                     DrawFileMgr3;
@@ -1806,71 +1350,71 @@ then begin
                 end;
                 271, 9: begin
                   PositionFileMgr(0);
-                  FileFlag24 := byte(FileFlag24=0);
+                  FileFlag22 := byte(FileFlag22=0);
                   ProcessFileMgr;
                   DrawFileMgrName;
-                  PaintFileMgr;
+                  FileManaUpdate;
                   DrawFileMgr4;
                   DrawFileMgr5;
-                  if FileFlag25<>0 then begin
+                  if FileFlag23<>0 then begin
                     DrawFileMgr;
-                    if FileFlag27 in [65..66] then begin
+                    if FileFlag25 in [65..66] then begin
                       SetFileMgr(1);
                     end else begin
                       PositionFileMgr(1);
                     end;
                   end else begin
-                    if FileFlag27 in [65..66] then begin
+                    if FileFlag25 in [65..66] then begin
                       SetFileMgr(1);
                     end else begin
                       DrawFileMgr3;
                     end;
                   end;
-                  ChangeDirectory(FileFlag26View);
+                  ChangeDirectory(FileFlag24View);
                 end;
                 338, 32: begin
-                  if SetuFlag3=1 then begin
+                  if StarFlag5=1 then begin
                     ShowDialogsConfiguration;
                   end else begin
-                    if (Num8>0) and (((GetDialogs2(ExtPFlag)<>0) and (Arg=0)) or (Arg=1)) then begin
+                    if (Num8>0) and (((GetDialogs2(ExtPFlag2)<>0) and (Arg=0)) or (Arg=1)) then begin
                       if ((PField5(Total10)^.v[FilePosn2].v) and 16)<>16 then begin
                         PField(Total10)^[FilePosn2].v := byte((PField(Total10)^[FilePosn2].v)=0);
                         DrawFileMgr;
-                        FileMgrUnpackDate(FileFlag11Index, FilePosn2);
+                        FileMgrUnpackDate(FileFlag9Index, FilePosn2);
                         PositionFileMgr(1);
                       end;
                       if ((PField(Total10)^[FilePosn2].v)<>0) and ((pos('.GIF', PField11(Total10)^.v[FilePosn2]))<>0)
 then begin
-                        FileFlag36View := PField11(Total10)^.v[FilePosn2];
+                        FileFlag34View := PField11(Total10)^.v[FilePosn2];
                       end else begin
-                        FileFlag36 := 0;
+                        FileFlag34 := 0;
                       end;
-                      if FileFlag18<>0 then begin
+                      if FileFlag16<>0 then begin
                         RunFileMgr4;
                       end;
-                      if (KeyReady=0) and (FileFlag36<>0) and (FileMgrReadBlock(FileFlag36View)<>0) then begin
-                        if (FileFlag25<>0) and (FileFlag24<>0) then begin
-                          FileNum19 := 56;
+                      if (KeyReady=0) and (FileFlag34<>0) and (FileMgrReadBlock(FileFlag34View)<>0) then begin
+                        if (FileFlag23<>0) and (FileFlag22<>0) then begin
+                          CallNum := 56;
                         end else begin
-                          FileNum19 := 30;
+                          CallNum := 30;
                         end;
-                        WriteColourAt(FileNum19Value, ScreenRows - 2, SetuFlag34, ' '+Temp6+Temp5+' '+LongStr(Num11)+'x'+
+                        WriteColourAt(CallNumValue, ScreenRows - 2, SetuFlag10, ' '+Temp6+Temp5+' '+LongStr(Num11)+'x'+
 LongStr(Num10)+'x'+LongStr(Num12)+' ');
                         while KeyReady=0 do begin
                           RunTaskEnv2;
                         end;
-                        WriteColourAt(FileNum19Value, ScreenRows - 2, SetuFlag31, RepeatChar(196, 23));
+                        WriteColourAt(CallNumValue, ScreenRows - 2, ConfFlag30, RepeatChar(196, 23));
                       end;
                     end;
                   end;
                 end;
                 83, 115: begin
-                  inc(FileFlag22);
-                  if FileFlag22>5 then begin
-                    FileFlag22 := 1;
+                  inc(FileFlag20);
+                  if FileFlag20>5 then begin
+                    FileFlag20 := 1;
                   end;
-                  PaintFileMgr;
-                  if FileFlag22=5 then begin
+                  FileManaUpdate;
+                  if FileFlag20=5 then begin
                     SetFileMgr(1);
                   end else begin
                     ScanFileMgr;
@@ -1878,20 +1422,20 @@ LongStr(Num10)+'x'+LongStr(Num12)+' ');
                   end;
                 end;
                 84, 116: begin
-                  SetuNum5 := DrawWinPick4(22, 14, SetuFlag34, SetuFlag35, 5, 65535, FileFlag38);
-                  if FileFlag38Word<1 then begin
-                    FileFlag38Word := 1;
+                  SetuNum4 := DrawWinPick4(22, 14, SetuFlag10, SetuFlag11, 5, 65535, FileNum19Value);
+                  if FileNum19<1 then begin
+                    FileNum19 := 1;
                   end;
-                  FileNum18 := FileFlag38Word;
-                  WriteAt(22, 14, NumberField(FileFlag38Word, 5));
+                  FileNum18 := FileNum19;
+                  WriteAt(22, 14, NumberField(FileNum19, 5));
                   DrawFileMgr3;
                 end;
                 75, 107: begin
-                  ImpoFlag7Text := FileArea;
-                  SetuNum5 := GetTermEng3(8, 2, 12, ImpoFlag7Text);
-                  if FileArea<>ImpoFlag7Text then begin
-                    FileArea := ImpoFlag7Text;
-                    FileFlag11Index := 1;
+                  ImpoFlag8Text := FileArea;
+                  SetuNum4 := GetTermEng3(8, 2, 12, ImpoFlag8Text);
+                  if FileArea<>ImpoFlag8Text then begin
+                    FileArea := ImpoFlag8Text;
+                    FileFlag9Index := 1;
                     FilePosn2 := 1;
                     SetFileMgr(1);
                   end;
@@ -1899,13 +1443,13 @@ LongStr(Num10)+'x'+LongStr(Num12)+' ');
                 end;
                 80, 112: begin
                   repeat
-                    ImpoFlag7Text := FileFlag26View;
-                    SetuNum5 := GetTermEng3(27, 2, 51, ImpoFlag7Text);
-                  until (TermUIFindFileDirectory(AddBackslash(fexpand(ImpoFlag7Text))))<>0;
-                  if FileFlag26View<>ImpoFlag7Text then begin
-                    FileFlag9 := 0;
-                    FileFlag26View := AddBackslash(ImpoFlag7Text);
-                    FileFlag11Index := 1;
+                    ImpoFlag8Text := FileFlag24View;
+                    SetuNum4 := GetTermEng3(27, 2, 51, ImpoFlag8Text);
+                  until (TermUIFindFileDirectory(AddBackslash(fexpand(ImpoFlag8Text))))<>0;
+                  if FileFlag24View<>ImpoFlag8Text then begin
+                    FileFlag7 := 0;
+                    FileFlag24View := AddBackslash(fexpand(ImpoFlag8Text));
+                    FileFlag9Index := 1;
                     FilePosn2 := 1;
                     SetFileMgr2;
                   end;
@@ -1914,51 +1458,51 @@ LongStr(Num10)+'x'+LongStr(Num12)+' ');
                 65, 97: begin
                   if Num8>0 then begin
                     ShowTermUtil4;
-                    OpenWindow(CentreCol - 10, 6, CentreCol + 10, 11, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' '+
+                    OpenWindow(CentreCol - 10, 6, CentreCol + 10, 11, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' '+
   PField11(
 Total10)^.v[FilePosn2]+' ');
-                    UserFlag51 := SetuFlag33;
+                    UserFlag50 := UserFlag9;
                     WriteAt(2, 1, 'Read only :');
                     WriteAt(2, 2, 'Hidden    :');
                     WriteAt(2, 3, 'System    :');
                     WriteAt(2, 4, 'Archive   :');
-                    UserFlag51 := SetuFlag34;
-                    PhonFlag40 := PField5(Total10)^.v[FilePosn2].v;
+                    UserFlag50 := SetuFlag10;
+                    FileFlag32 := PField5(Total10)^.v[FilePosn2].v;
                     ProtFlag40 := 1;
                     repeat
-                      WriteAt(14, 1, OnOff(byte((PhonFlag40 and 1)=1)));
-                      WriteAt(14, 2, OnOff(byte((PhonFlag40 and 2)=2)));
-                      WriteAt(14, 3, OnOff(byte((PhonFlag40 and 4)=4)));
-                      WriteAt(14, 4, OnOff(byte((PhonFlag40 and 32)=32)));
-                      LastKey := PickItem(1, 4, ProtFlag40, SetuFlag36, 1, 11, 0);
+                      WriteAt(14, 1, OnOff(byte((FileFlag32 and 1)=1)));
+                      WriteAt(14, 2, OnOff(byte((FileFlag32 and 2)=2)));
+                      WriteAt(14, 3, OnOff(byte((FileFlag32 and 4)=4)));
+                      WriteAt(14, 4, OnOff(byte((FileFlag32 and 32)=32)));
+                      LastKey := PickItem(1, 4, ProtFlag40, ConfFlag31, 1, 11, 0);
                       if LastKey<>27 then begin
                         case ProtFlag40 of
                           1: begin
-                            if (PhonFlag40 and 1)=1 then begin
-                              PhonFlag40 := PhonFlag40 and 254;
+                            if (FileFlag32 and 1)=1 then begin
+                              FileFlag32 := FileFlag32 and 254;
                             end else begin
-                              PhonFlag40 := PhonFlag40 or 1;
+                              FileFlag32 := FileFlag32 or 1;
                             end;
                           end;
                           2: begin
-                            if (PhonFlag40 and 2)=2 then begin
-                              PhonFlag40 := PhonFlag40 and 253;
+                            if (FileFlag32 and 2)=2 then begin
+                              FileFlag32 := FileFlag32 and 253;
                             end else begin
-                              PhonFlag40 := PhonFlag40 or 2;
+                              FileFlag32 := FileFlag32 or 2;
                             end;
                           end;
                           3: begin
-                            if (PhonFlag40 and 4)=4 then begin
-                              PhonFlag40 := PhonFlag40 and 251;
+                            if (FileFlag32 and 4)=4 then begin
+                              FileFlag32 := FileFlag32 and 251;
                             end else begin
-                              PhonFlag40 := PhonFlag40 or 4;
+                              FileFlag32 := FileFlag32 or 4;
                             end;
                           end;
                           4: begin
-                            if (PhonFlag40 and 32)=32 then begin
-                              PhonFlag40 := PhonFlag40 and 223;
+                            if (FileFlag32 and 32)=32 then begin
+                              FileFlag32 := FileFlag32 and 223;
                             end else begin
-                              PhonFlag40 := PhonFlag40 or 32;
+                              FileFlag32 := FileFlag32 or 32;
                             end;
                           end;
                         end;
@@ -1966,9 +1510,9 @@ Total10)^.v[FilePosn2]+' ');
                     until LastKey=27;
                     CloseWindow;
                     CloseTermUtil;
-                    if (PField5(Total10)^.v[FilePosn2].v)<>PhonFlag40 then begin
-                      assign(ImpoArea5, FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-                      setfattr(ImpoArea5Value, PhonFlag40 and 239);
+                    if (PField5(Total10)^.v[FilePosn2].v)<>FileFlag32 then begin
+                      assign(ImpoArea5, FileFlag24View+PField11(Total10)^.v[FilePosn2]);
+                      setfattr(ImpoArea5Value, FileFlag32 and 239);
                       SetFileMgr(1);
                     end;
                   end;
@@ -1977,41 +1521,41 @@ Total10)^.v[FilePosn2]+' ');
                   if ((Num8>0) and (((PField5(Total10)^.v[FilePosn2].v) and 16)<>16)) or (Num6>0) then begin
                     PhonNum3 := LastKey;
                     if (PhonNum3=77) or (PhonNum3=109) then begin
-                      FileFlag33 := 1;
+                      ImpoFlag7 := 1;
                     end else begin
-                      FileFlag33 := 0;
+                      ImpoFlag7 := 0;
                     end;
                     if Num6=0 then begin
-                      ImpoFlag7Text := InfoFlag88View+PField11(Total10)^.v[FilePosn2];
-                      if (ShowTermUtil3(ImpoFlag7Text, ' Enter filename or path to copy file to (PRN) ', 0))<>0 then begin
-                        FileFlag37 := 0;
+                      ImpoFlag8Text := InfoFlag79View+PField11(Total10)^.v[FilePosn2];
+                      if (ShowTermUtil3(ImpoFlag8Text, ' Enter filename or path to copy file to (PRN) ', 0))<>0 then begin
+                        FileFlag35 := 0;
                         DialFlag20 := 0;
-                        findfirst(AddBackslash(ImpoFlag7Text)+'*.*', 32, SearchRec(ConfBuf9View));
+                        findfirst(AddBackslash(ImpoFlag8Text)+'*.*', 32, SearchRec(ConfBuf9View));
                         if (DosStatus=0) or (DosStatus=18) then begin
-                          ImpoFlag7Text := AddBackslash(ImpoFlag7Text)+PField11(Total10)^.v[FilePosn2];
+                          ImpoFlag8Text := AddBackslash(ImpoFlag8Text)+PField11(Total10)^.v[FilePosn2];
                         end;
-                        if (FileFlag33<>0) and ((DosStatus=0) or (DosStatus=18) or (DosStatus=3)) and ((
-  FileAttrAssignFile(FileFlag26View+
-PField11(Total10)^.v[FilePosn2], ImpoFlag7Text, PhonNum3Value))=0) and (chr(FileFlag27)=copy(fexpand(ImpoFlag7Text), 1,
+                        if (ImpoFlag7<>0) and ((DosStatus=0) or (DosStatus=18) or (DosStatus=3)) and ((FileAttrAssignFile(
+  FileFlag24View+
+PField11(Total10)^.v[FilePosn2], ImpoFlag8Text, PhonNum3Value))=0) and (chr(FileFlag25)=copy(fexpand(ImpoFlag8Text), 1,
   1)) then begin
-                          assign(ImpoArea5, FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-                          findfirst(ImpoFlag7Text, 32, SearchRec(ConfBuf9View));
+                          assign(ImpoArea5, FileFlag24View+PField11(Total10)^.v[FilePosn2]);
+                          findfirst(ImpoFlag8Text, 32, SearchRec(ConfBuf9View));
                           if DosStatus=0 then begin
-                            if ConfirmChoice('Overwrite: '+ImpoFlag7Text, 0, 1)<>0 then begin
-                              assign(FileArea7, ImpoFlag7Text);
+                            if ConfirmChoice('Overwrite: '+ImpoFlag8Text, 0, 1)<>0 then begin
+                              assign(FileArea7, ImpoFlag8Text);
                               erase(FileArea7);
-                              rename(ImpoArea5, ImpoFlag7Text);
+                              rename(ImpoArea5, ImpoFlag8Text);
                             end;
                           end else begin
-                            rename(ImpoArea5, ImpoFlag7Text);
+                            rename(ImpoArea5, ImpoFlag8Text);
                           end;
                           FidoNum3 := ioresult;
                           if FidoNum3<>0 then begin
                             ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
                           end;
                         end else begin
-                          if ((RunDialogs(FileFlag26View+PField11(Total10)^.v[FilePosn2], ImpoFlag7Text, PField9(
-Total10)^.v[FilePosn2].v, 1))<>0) and (FileFlag33<>0) then begin
+                          if ((RunDialogs(FileFlag24View+PField11(Total10)^.v[FilePosn2], ImpoFlag8Text, PField9(
+Total10)^.v[FilePosn2].v, 1))<>0) and (ImpoFlag7<>0) then begin
                             FileMgrAssignFile(FilePosn2);
                           end;
                           CloseWindow;
@@ -2019,47 +1563,47 @@ Total10)^.v[FilePosn2].v, 1))<>0) and (FileFlag33<>0) then begin
                         SetFileMgr2;
                       end;
                     end else begin
-                      ImpoFlag7Text := InfoFlag88View;
+                      ImpoFlag8Text := InfoFlag79View;
                       PhonNum3 := LastKey;
-                      if ShowTermUtil3(ImpoFlag7Text, ' Enter path to copy/move tagged files to ', 0)<>0 then begin
-                        ImpoFlag7Text := AddBackslash(fexpand(ImpoFlag7Text));
-                        FileNum19 := Num8;
+                      if ShowTermUtil3(ImpoFlag8Text, ' Enter path to copy/move tagged files to ', 0)<>0 then begin
+                        ImpoFlag8Text := AddBackslash(fexpand(ImpoFlag8Text));
+                        CallNum := Num8;
                         LastKey := 0;
-                        FileFlag37 := 0;
+                        FileFlag35 := 0;
                         DialFlag20 := 0;
-                        FileFlag34 := 1;
-                        while (LastKey<>27) and (FileNum19>=1) do begin
-                          if (PField(Total10)^[FileNum19].v)<>0 then begin
-                            if (FileFlag33<>0) and (FileFlag26View<>ImpoFlag7Text) and ((FileAttrAssignFile(
-  FileFlag26View+PField11(
-Total10)^.v[FileNum19], ImpoFlag7Text+PField11(Total10)^.v[FileNum19], EmsiFlag5))=0) and (chr(FileFlag27)=copy(fexpand(
-ImpoFlag7Text), 1, 1)) then begin
-                              assign(ImpoArea5, FileFlag26View+PField11(Total10)^.v[FileNum19]);
-                              rename(ImpoArea5, ImpoFlag7Text+PField11(Total10)^.v[FileNum19]);
+                        HostFlag40 := 1;
+                        while (LastKey<>27) and (CallNum>=1) do begin
+                          if (PField(Total10)^[CallNum].v)<>0 then begin
+                            if (ImpoFlag7<>0) and (FileFlag24View<>ImpoFlag8Text) and ((FileAttrAssignFile(FileFlag24View+
+  PField11(
+Total10)^.v[CallNum], ImpoFlag8Text+PField11(Total10)^.v[CallNum], EmsiFlag6))=0) and (chr(FileFlag25)=copy(fexpand(
+ImpoFlag8Text), 1, 1)) then begin
+                              assign(ImpoArea5, FileFlag24View+PField11(Total10)^.v[CallNum]);
+                              rename(ImpoArea5, ImpoFlag8Text+PField11(Total10)^.v[CallNum]);
                               FidoNum3 := ioresult;
                               if FidoNum3<>0 then begin
-                                assign(FileArea7, ImpoFlag7Text+PField11(Total10)^.v[FileNum19]);
-                                if FileFlag37<>0 then begin
+                                assign(FileArea7, ImpoFlag8Text+PField11(Total10)^.v[CallNum]);
+                                if FileFlag35<>0 then begin
                                   erase(FileArea7);
-                                  rename(ImpoArea5, ImpoFlag7Text+PField11(Total10)^.v[FileNum19]);
+                                  rename(ImpoArea5, ImpoFlag8Text+PField11(Total10)^.v[CallNum]);
                                   FidoNum3 := ioresult;
                                 end else begin
                                   FidoNum3 := 0;
-                                  PhonFlag40 := ShowDialogs2(ImpoFlag7Text+PField11(Total10)^.v[FileNum19]+' exists',
+                                  FileFlag32 := ShowDialogs2(ImpoFlag8Text+PField11(Total10)^.v[CallNum]+' exists',
 'Overwrite', 'Overwrite all', 'Skip', 0, 1);
-                                  case PhonFlag40 of
+                                  case FileFlag32 of
                                     0: begin
                                       LastKey := 27;
                                     end;
                                     1: begin
                                       erase(FileArea7);
-                                      rename(ImpoArea5, ImpoFlag7Text+PField11(Total10)^.v[FileNum19]);
+                                      rename(ImpoArea5, ImpoFlag8Text+PField11(Total10)^.v[CallNum]);
                                       FidoNum3 := ioresult;
                                     end;
                                     2: begin
-                                      FileFlag37 := 1;
+                                      FileFlag35 := 1;
                                       erase(FileArea7);
-                                      rename(ImpoArea5, ImpoFlag7Text+PField11(Total10)^.v[FileNum19]);
+                                      rename(ImpoArea5, ImpoFlag8Text+PField11(Total10)^.v[CallNum]);
                                       FidoNum3 := ioresult;
                                     end;
                                     3: begin
@@ -2072,20 +1616,20 @@ ImpoFlag7Text), 1, 1)) then begin
                                 ShowErrorMessage(FormatDialogsError(FidoNum3), 1);
                               end;
                             end else begin
-                              FidoFlag23 := RunDialogs(FileFlag26View+PField11(Total10)^.v[FileNum19], ImpoFlag7Text+
+                              FidoFlag25 := RunDialogs(FileFlag24View+PField11(Total10)^.v[CallNum], ImpoFlag8Text+
   PField11(
-Total10)^.v[FileNum19], PField9(Total10)^.v[FileNum19].v, FileFlag34);
-                              FileFlag34 := 0;
-                              if (FidoFlag23<>0) and (LastKey<>27) and (FileFlag33<>0) and ((PhonNum3=77) or (PhonNum3=
+Total10)^.v[CallNum], PField9(Total10)^.v[CallNum].v, HostFlag40);
+                              HostFlag40 := 0;
+                              if (FidoFlag25<>0) and (LastKey<>27) and (ImpoFlag7<>0) and ((PhonNum3=77) or (PhonNum3=
   109))
 then begin
-                                FileMgrAssignFile(FileNum19);
+                                FileMgrAssignFile(CallNum);
                               end;
                             end;
                           end;
-                          dec(FileNum19);
+                          dec(CallNum);
                         end;
-                        if FileFlag34=0 then begin
+                        if HostFlag40=0 then begin
                           CloseWindow;
                         end;
                         SetFileMgr2;
@@ -2095,12 +1639,12 @@ then begin
                 end;
                 82, 114: begin
                   if Num8>0 then begin
-                    ImpoFlag7Text := PField11(Total10)^.v[FilePosn2];
-                    if (ShowTermUtil3(ImpoFlag7Text, 'Rename', 1)<>0) and (ImpoFlag7Text<>PField11(
+                    ImpoFlag8Text := PField11(Total10)^.v[FilePosn2];
+                    if (ShowTermUtil3(ImpoFlag8Text, 'Rename', 1)<>0) and (ImpoFlag8Text<>PField11(
   Total10)^.v[FilePosn2]) then
 begin
-                      assign(ImpoArea5, FileFlag26View+PField11(Total10)^.v[FilePosn2]);
-                      rename(ImpoArea5, FileFlag26View+ImpoFlag7Text);
+                      assign(ImpoArea5, FileFlag24View+PField11(Total10)^.v[FilePosn2]);
+                      rename(ImpoArea5, FileFlag24View+ImpoFlag8Text);
                       if ioresult<>0 then begin
                         ShowErrorMessage('Could not rename', 1);
                       end;
@@ -2110,17 +1654,9 @@ begin
                 end;
                 87, 119: begin
                   PositionFileMgr(0);
-                  FileFlag25 := byte(FileFlag25=0);
+                  FileFlag23 := byte(FileFlag23=0);
                   DrawFileMgrName;
-                  if FileFlag25<>0 then begin
-                    ProcessFileMgr;
-                    FileFlag24 := byte(FileFlag24=0);
-                    DrawFileMgr3;
-                    PositionFileMgr(0);
-                    ProcessFileMgr;
-                    FileFlag24 := byte(FileFlag24=0);
-                  end;
-                  DrawFileMgr3;
+                  FileMgrAllocBufferFiles2;
                 end;
                 339, 68, 100: begin
                   if Num8>0 then begin
@@ -2128,28 +1664,28 @@ begin
                       if ((PField5(Total10)^.v[FilePosn2].v) and 16)<>16 then begin
                         if (ConfirmChoice('Delete '+PField11(Total10)^.v[FilePosn2], 0, 1))<>0 then begin
                           FileMgrAssignFile(FilePosn2);
-                          if FileFlag26View=InfoFlag88View then begin
+                          if FileFlag24View=InfoFlag79View then begin
                             SetFileMgr2;
                           end else begin
                             SetFileMgr(1);
                           end;
                         end;
                       end else begin
-                        RunFileMgr6;
+                        FileManaUpdate4(FileFlag24View+PField11(Total10)^.v[FilePosn2]);
                         SetFileMgr2;
                       end;
                     end else begin
                       if ((ConfirmChoice('Do you want to delete all '+LongStr(Num6)+' files', 0, 0))<>0) and (
 ConfirmChoice('Are you sure', 0, 1)<>0) then begin
-                        FileNum19 := Num8;
+                        CallNum := Num8;
                         LastKey := 0;
-                        while (LastKey<>27) and (FileNum19>=1) do begin
-                          if (PField(Total10)^[FileNum19].v)<>0 then begin
-                            FileMgrAssignFile(FileNum19);
+                        while (LastKey<>27) and (CallNum>=1) do begin
+                          if (PField(Total10)^[CallNum].v)<>0 then begin
+                            FileMgrAssignFile(CallNum);
                           end;
-                          dec(FileNum19);
+                          dec(CallNum);
                         end;
-                        if FileFlag26View=InfoFlag88View then begin
+                        if FileFlag24View=InfoFlag79View then begin
                           SetFileMgr2;
                         end else begin
                           SetFileMgr(1);
@@ -2160,24 +1696,24 @@ ConfirmChoice('Are you sure', 0, 1)<>0) then begin
                 end;
                 86, 118: begin
                   if (Num8>0) and (((PField5(Total10)^.v[FilePosn2].v) and 16)<>16) and ((ReportDialogsList(ReplaceChars(
-FileFlag26View+PField11(Total10)^.v[FilePosn2], [33], 1)))<>0) then begin
+FileFlag24View+PField11(Total10)^.v[FilePosn2], [33], 1), 0))<>0) then begin
                     SetFileMgr(1);
                   end;
                 end;
                 69, 101: begin
                   if (Num8>0) and (((PField5(Total10)^.v[FilePosn2].v) and 16)<>16) and ((ReportDialogsEditor(
   ReplaceChars(
-FileFlag26View+PField11(Total10)^.v[FilePosn2], [33], 1)))<>0) then begin
+FileFlag24View+PField11(Total10)^.v[FilePosn2], [33], 1)))<>0) then begin
                     SetFileMgr2;
                   end;
                 end;
                 88, 120: begin
                   if TermUtilFindFile('TERMINAT.EXT')<>0 then begin
-                    ImpoFlag7 := 0;
-                    if UtilFlag8<>58 then begin
-                      ImpoFlag7Text := ProgFlagView;
+                    ImpoFlag8 := 0;
+                    if UtilFlag15<>58 then begin
+                      ImpoFlag8Text := ProgFlagView;
                     end;
-                    if ReportDialogsEditor(ImpoFlag7Text+UtilFlag6View+'TERMINAT.EXT')<>0 then begin
+                    if ReportDialogsEditor(ImpoFlag8Text+UtilFlag13View+'TERMINAT.EXT')<>0 then begin
                     end;
                   end else begin
                     if ReportDialogsEditor(UtilArea11+'EXT')<>0 then begin
@@ -2187,47 +1723,47 @@ FileFlag26View+PField11(Total10)^.v[FilePosn2], [33], 1)))<>0) then begin
                   SetFileMgr2;
                 end;
                 70, 102: begin
-                  ImpoFlag7 := 0;
-                  if (ShowTermUtil3(ImpoFlag7Text, ' Enter filename or wildcard (Q.*, D:*.GIF, C:\AUTOEXEC.*) ', 0))<>0
+                  ImpoFlag8 := 0;
+                  if (ShowTermUtil3(ImpoFlag8Text, ' Enter filename or wildcard (Q.*, D:*.GIF, C:\AUTOEXEC.*) ', 0))<>0
   then
 begin
-                    if (ImpoFlag7>1) and (ImpoFlag8<>58) then begin
-                      ImpoFlag7Text := FileFlag26View+ImpoFlag7Text;
+                    if (ImpoFlag8>1) and (ImpoFlag10<>58) then begin
+                      ImpoFlag8Text := FileFlag24View+ImpoFlag8Text;
                     end;
-                    if RunTermUI5(ImpoFlag7Text, 61, 0, 1)<>0 then begin
-                      FileFlag26View := ImpoFlag7Text;
-                      FileNum19 := FileFlag26;
-                      while (FileNum19>1) and (not ((FileFlag26Buffer[FileNum19 - 1]) in [58, 92])) do begin
-                        dec(FileNum19);
+                    if RunTermUI5(ImpoFlag8Text, 61, 0, 1)<>0 then begin
+                      FileFlag24View := ImpoFlag8Text;
+                      CallNum := FileFlag24;
+                      while (CallNum>1) and (not ((FileFlag24Buffer[CallNum - 1]) in [58, 92])) do begin
+                        dec(CallNum);
                       end;
-                      InfoArea191 := copy(FileFlag26View, FileNum19, 255);
-                      delete(FileFlag26View, FileNum19, 255);
-                      FileFlag26View := AddBackslash(FileFlag26View);
-                      FileFlag11Index := 1;
+                      InfoArea198 := copy(FileFlag24View, CallNum, 255);
+                      delete(FileFlag24View, CallNum, 255);
+                      FileFlag24View := AddBackslash(FileFlag24View);
+                      FileFlag9Index := 1;
                       FilePosn2 := 1;
                       SetFileMgr(1);
-                      for FileNum19 := 1 to Num8 do begin
-                        if InfoArea191=PField11(Total10)^.v[FileNum19] then begin
+                      for CallNum := 1 to Num8 do begin
+                        if InfoArea198=PField11(Total10)^.v[CallNum] then begin
                           if Arg<>0 then begin
-                            PField(Total10)^[FileNum19].v := 1;
+                            PField(Total10)^[CallNum].v := 1;
                           end else begin
-                            if (Arg=0) and (Slot25[ExtPFlag].v<>0) then begin
-                              PField(Total10)^[FileNum19].v := 1;
+                            if (Arg=0) and (Slot26[ExtPFlag2].v<>0) then begin
+                              PField(Total10)^[CallNum].v := 1;
                             end;
                           end;
-                          FilePosn2 := FileNum19;
-                          if Val8>=Num8 then begin
-                            FileFlag11Index := FilePosn2;
+                          FilePosn2 := CallNum;
+                          if Val10>=Num8 then begin
+                            FileFlag9Index := FilePosn2;
                           end else begin
-                            if Val8<=(Num8 - FilePosn2) then begin
-                              FileFlag11Index := 1;
+                            if Val10<=(Num8 - FilePosn2) then begin
+                              FileFlag9Index := 1;
                             end else begin
-                              FileFlag11Index := Val8 - (Num8 - FilePosn2);
+                              FileFlag9Index := Val10 - (Num8 - FilePosn2);
                             end;
                           end;
                           DrawFileMgr3;
-                          FileNum19 := Num8;
-                          FileFlag9 := 0;
+                          CallNum := Num8;
+                          FileFlag7 := 0;
                         end;
                       end;
                     end;
@@ -2235,14 +1771,14 @@ begin
                   LastKey := 0;
                 end;
                 73, 105: begin
-                  FileMgrGetDirectoryDrive;
+                  UpdateDelay(Temp7);
                 end;
                 292, 74, 106: begin
-                  ShellInDirectory(FileFlag26View);
+                  ShellInDirectory(FileFlag24View);
                   SetFileMgr2;
                 end;
                 78, 110: begin
-                  if StarFlag23=0 then begin
+                  if StarFlag27=0 then begin
                     ShowTermUtil('Sending '+PField11(Total10)^.v[FilePosn2]+'+Space');
                     UpperTermEngDial(PField11(Total10)^.v[FilePosn2]+' ', 0);
                     WaitTicks(15);
@@ -2250,18 +1786,18 @@ begin
                   end;
                 end;
                 79, 111, 303: begin
-                  ImpoFlag7Text := PField11(Total10)^.v[FilePosn2];
+                  ImpoFlag8Text := PField11(Total10)^.v[FilePosn2];
                   UserFlag := 0;
-                  if ShowTermUtil2(ImpoFlag7Text, ' DOS command, !M=Swap,!F,!F2=File,!D,!D2=Dir ', 73, AllCharsView)=13
+                  if ShowTermUtil2(ImpoFlag8Text, ' DOS command, !M=Swap,!F,!F2=File,!D,!D2=Dir ', 73, ConfBuf2View)=13
   then begin
-                    FileFlag36View := PField11(Total11)^.v[FileNum3];
+                    FileFlag34View := PField11(Total11)^.v[FileNum3];
                     FidoArea5 := PField11(Total10)^.v[FilePosn2];
-                    NodeFlag11View := StripBackslash(InfoFlag88View);
-                    NodeArea2 := StripBackslash(FileFlag26View);
-                    KeysFlag30View := FileFlag26View+PField11(Total10)^.v[FilePosn2];
-                    if RunExternalProgram('', ImpoFlag7Text, 0, 1, 0)<>0 then begin
-                      getdir(0, FileFlag26View);
-                      FileFlag26View := AddBackslash(FileFlag26View);
+                    NodeFlag10View := StripBackslash(InfoFlag79View);
+                    NodeArea3 := StripBackslash(FileFlag24View);
+                    FidoFlag29View := FileFlag24View+PField11(Total10)^.v[FilePosn2];
+                    if RunExternalProgram('', ImpoFlag8Text, 0, 1, 0)<>0 then begin
+                      getdir(0, FileFlag24View);
+                      FileFlag24View := AddBackslash(FileFlag24View);
                       SetFileMgr2;
                     end;
                   end;
@@ -2279,105 +1815,105 @@ begin
                       end;
                     end;
                   end;
-                  if (Slot104[LastKey - 349].v)<>0 then begin
-                    if UpperString(SetuBuf6Buffer[LastKey - 349])='@HELP' then begin
+                  if (Slot114[LastKey - 349].v)<>0 then begin
+                    if UpperString(SetuBuf2Buffer[LastKey - 349])='@HELP' then begin
                       ShowContextHelp;
                     end else begin
-                      FileFlag36View := PField11(Total11)^.v[FileNum3];
+                      FileFlag34View := PField11(Total11)^.v[FileNum3];
                       FidoArea5 := PField11(Total10)^.v[FilePosn2];
-                      NodeFlag11View := StripBackslash(InfoFlag88View);
-                      NodeArea2 := StripBackslash(FileFlag26View);
-                      KeysFlag30View := FileFlag26View+PField11(Total10)^.v[FilePosn2];
-                      if ChangeDirectory(FileFlag26View)=0 then begin
+                      NodeFlag10View := StripBackslash(InfoFlag79View);
+                      NodeArea3 := StripBackslash(FileFlag24View);
+                      FidoFlag29View := FileFlag24View+PField11(Total10)^.v[FilePosn2];
+                      if ChangeDirectory(FileFlag24View)=0 then begin
                         ShowErrorMessage('Could not change to directory', 1);
                       end;
-                      if RunExternalProgram('', SetuBuf6Buffer[LastKey - 349], 0, 0, 0)<>0 then begin
+                      if RunExternalProgram('', SetuBuf2Buffer[LastKey - 349], 0, 0, 0)<>0 then begin
                       end;
-                      getdir(0, FileFlag26View);
-                      FileFlag26View := AddBackslash(FileFlag26View);
+                      getdir(0, FileFlag24View);
+                      FileFlag24View := AddBackslash(FileFlag24View);
                       SetFileMgr2;
                     end;
                   end;
                 end;
                 46: begin
-                  for FileNum19 := 3 to 26 do begin
-                    if DriveCapacity(FileNum19Value)<>(-1) then begin
-                      Buf214[FileNum19] := 1;
+                  for CallNum := 3 to 26 do begin
+                    if DriveCapacity(CallNumValue)<>(-1) then begin
+                      Buf222[CallNum] := 1;
                     end else begin
-                      Buf214[FileNum19] := 0;
+                      Buf222[CallNum] := 0;
                     end;
                   end;
                   DrawFileMgr4;
                   SetFileMgr2;
                 end;
                 85, 117: begin
-                  EmsiFlag5Word := ShowDialogs('How to compary the windows', 'Tag files in other window',
+                  EmsiFlag6Word := ShowDialogs('How to compary the windows', 'Tag files in other window',
 'Tag files not in other window', 3, 1);
-                  if EmsiFlag5Word<>3 then begin
-                    for FileNum19 := 1 to Num8 do begin
-                      PField(Total10)^[FileNum19].v := 0;
+                  if EmsiFlag6Word<>3 then begin
+                    for CallNum := 1 to Num8 do begin
+                      PField(Total10)^[CallNum].v := 0;
                     end;
-                    for FileNum19 := 1 to Num9 do begin
-                      PField(Total11)^[FileNum19].v := 0;
+                    for CallNum := 1 to Num9 do begin
+                      PField(Total11)^[CallNum].v := 0;
                     end;
-                    if EmsiFlag5Word=2 then begin
-                      for FileNum19 := 1 to Num8 do begin
-                        if ((PField5(Total10)^.v[FileNum19].v) and 16)<>16 then begin
-                          PField(Total10)^[FileNum19].v := 1;
+                    if EmsiFlag6Word=2 then begin
+                      for CallNum := 1 to Num8 do begin
+                        if ((PField5(Total10)^.v[CallNum].v) and 16)<>16 then begin
+                          PField(Total10)^[CallNum].v := 1;
                         end;
                       end;
-                      for FileNum19 := 1 to Num9 do begin
-                        if ((PField5(Total11)^.v[FileNum19].v) and 16)<>16 then begin
-                          PField(Total11)^[FileNum19].v := 1;
+                      for CallNum := 1 to Num9 do begin
+                        if ((PField5(Total11)^.v[CallNum].v) and 16)<>16 then begin
+                          PField(Total11)^[CallNum].v := 1;
                         end;
                       end;
-                      for FileNum19 := 1 to Num8 do begin
-                        if (PField(Total10)^[FileNum19].v)<>0 then begin
-                          for SetuNum5 := 1 to Num9 do begin
-                            if PField11(Total10)^.v[FileNum19]=PField11(Total11)^.v[SetuNum5] then begin
-                              PField(Total10)^[FileNum19].v := 0;
+                      for CallNum := 1 to Num8 do begin
+                        if (PField(Total10)^[CallNum].v)<>0 then begin
+                          for SetuNum4 := 1 to Num9 do begin
+                            if PField11(Total10)^.v[CallNum]=PField11(Total11)^.v[SetuNum4] then begin
+                              PField(Total10)^[CallNum].v := 0;
                             end;
                           end;
                         end;
                       end;
-                      for FileNum19 := 1 to Num9 do begin
-                        if (PField(Total11)^[FileNum19].v)<>0 then begin
-                          for SetuNum5 := 1 to Num8 do begin
-                            if PField11(Total11)^.v[FileNum19]=PField11(Total10)^.v[SetuNum5] then begin
-                              PField(Total11)^[FileNum19].v := 0;
+                      for CallNum := 1 to Num9 do begin
+                        if (PField(Total11)^[CallNum].v)<>0 then begin
+                          for SetuNum4 := 1 to Num8 do begin
+                            if PField11(Total11)^.v[CallNum]=PField11(Total10)^.v[SetuNum4] then begin
+                              PField(Total11)^[CallNum].v := 0;
                             end;
                           end;
                         end;
                       end;
                     end else begin
-                      for FileNum19 := 1 to Num8 do begin
-                        if ((PField5(Total10)^.v[FileNum19].v) and 16)<>16 then begin
-                          for SetuNum5 := 1 to Num9 do begin
-                            if PField11(Total10)^.v[FileNum19]=PField11(Total11)^.v[SetuNum5] then begin
-                              PField(Total10)^[FileNum19].v := 1;
+                      for CallNum := 1 to Num8 do begin
+                        if ((PField5(Total10)^.v[CallNum].v) and 16)<>16 then begin
+                          for SetuNum4 := 1 to Num9 do begin
+                            if PField11(Total10)^.v[CallNum]=PField11(Total11)^.v[SetuNum4] then begin
+                              PField(Total10)^[CallNum].v := 1;
                             end;
                           end;
                         end;
                       end;
-                      for FileNum19 := 1 to Num9 do begin
-                        if ((PField5(Total11)^.v[FileNum19].v) and 16)<>16 then begin
-                          for SetuNum5 := 1 to Num8 do begin
-                            if PField11(Total11)^.v[FileNum19]=PField11(Total10)^.v[SetuNum5] then begin
-                              PField(Total11)^[FileNum19].v := 1;
+                      for CallNum := 1 to Num9 do begin
+                        if ((PField5(Total11)^.v[CallNum].v) and 16)<>16 then begin
+                          for SetuNum4 := 1 to Num8 do begin
+                            if PField11(Total11)^.v[CallNum]=PField11(Total10)^.v[SetuNum4] then begin
+                              PField(Total11)^[CallNum].v := 1;
                             end;
                           end;
                         end;
                       end;
                     end;
-                    DrawFileMgr3;
+                    FileMgrAllocBufferFiles2;
                   end;
                 end;
                 66, 98: begin
-                  FileFlag26View := InfoFlag88View;
+                  FileFlag24View := InfoFlag79View;
                   SetFileMgr2;
                 end;
                 90, 122: begin
-                  RunFileMgr5;
+                  FileManaUpdate3;
                 end;
               end;
               if (LastKey<>301) and (LastKey<>272) and (LastKey<>32) then begin
@@ -2395,11 +1931,11 @@ begin
     RunFileMgr;
   end;
   if LastKey=13 then begin
-    ImpoFlag7Text := FileFlag26View+PField11(Total10)^.v[FilePosn2];
+    ImpoFlag8Text := FileFlag24View+PField11(Total10)^.v[FilePosn2];
   end else begin
-    ImpoFlag7 := 0;
+    ImpoFlag8 := 0;
   end;
-  if FileFlag<>0 then begin
+  if Val3<>0 then begin
     freemem(Addr3, 6500);                                               { Return the work area to the heap. }
   end;
   freemem(Addr, 23552);
@@ -2408,29 +1944,35 @@ begin
 end;
 { Initialise the work area. }
 procedure FileMgrClearBuffer(Arg: byte);
+var
+  Val36: byte;
+  Val37: byte absolute Val36;
 begin
+  Val37 := EngFlag33;
+  EngFlag33 := 0;
   if ReportTermUtilPassword(4)=0 then begin
     exit;
   end;
   KeysFlag5 := 0;
-  RunFileMgr7(Arg);
-  if StarFlag23=0 then begin
+  FileMgrUpdate(Arg);
+  if StarFlag27=0 then begin
     chdir(copy(UtilArea11, 1, UtilArea11Value - 10));
     FidoNum3 := ioresult;
   end else begin
-    if ChangeDirectory(FileFlag26View)=0 then begin
-      ChangeDirectory(InfoFlag88View);
+    if ChangeDirectory(FileFlag24View)=0 then begin
+      ChangeDirectory(InfoFlag79View);
     end;
   end;
   KeysFlag5 := 1;
+  EngFlag33 := Val37;
 end;
 begin
-  FileFlag11Count := 65537;
+  FileFlag9Count := 65537;
   FilePosn2Count := 65537;
   FileArea := '*.*';
   FileArea2 := '*.*';
-  fillchar(FileFlag7, 112, 0);
-  fillchar(FileFlag8, 112, 0);
-  FileFlag9 := 0;
-  FileFlag10 := 0;
+  fillchar(FileFlag5, 112, 0);
+  fillchar(FileFlag6, 112, 0);
+  FileFlag7 := 0;
+  FileFlag8 := 0;
 end.

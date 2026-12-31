@@ -9,8 +9,6 @@ function RunHyperDsk8: byte;
 procedure RunHyperDsk9(Arg: word);
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
-var
-  FileFlag5Value: byte absolute FileFlag5;
 {$F-}
 procedure RunHyperDsk; forward;
 procedure RunHyperDsk7; forward;
@@ -20,7 +18,7 @@ procedure RunHyperDsk7; forward;
 { Run hyper dsk. }
 procedure RunHyperDsk; assembler;
 asm
-    mov FileFlag5Value,ah
+    mov HypeFlag,ah
     xor al,al
     mov bx,$4448
     xor cx,cx
@@ -63,7 +61,7 @@ end;
 { Run hyper dsk. }
 procedure RunHyperDsk7; assembler;
 asm
-    mov ah,FileFlag5Value
+    mov ah,HypeFlag
     mov bx,$4448
     int $2F
 end;

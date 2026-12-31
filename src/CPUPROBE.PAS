@@ -25,7 +25,7 @@ var
   InfoFlag6View: TStr1 absolute InfoFlag6;
   InfoFlag8View: TStr1 absolute InfoFlag8;
   InfoFlag10View: TStr1 absolute InfoFlag10;
-  UIFlag17Word: word absolute UIFlag17;
+  UIFlag16Word: word absolute UIFlag16;
   CpuPNumView: TByteArray6 absolute CpuPNum;
   CpuPFlag23Buffer: array[0..1] of byte absolute CpuPFlag23;
   CpuPNum4Value: byte absolute CpuPNum4;
@@ -85,9 +85,9 @@ begin
 end;
 { Call the processor information. }
 procedure RunCpuProbe7(var Arg; var Arg2);
-var Buf190: array[1..4] of byte; Total8: longint absolute Buf190; Buf191: array[1..4] of byte; Total9: longint absolute
-Buf191; Buf192: array[1..4] of byte; Total10: longint absolute Buf192; Buf193: array[1..2] of byte; Val: byte absolute
-Buf193; Num7: word absolute Buf193;
+var Buf194: array[1..4] of byte; Total8: longint absolute Buf194; Buf195: array[1..4] of byte; Total9: longint absolute
+Buf195; Buf196: array[1..4] of byte; Total10: longint absolute Buf196; Buf197: array[1..2] of byte; Val: byte absolute
+Buf197; Num7: word absolute Buf197;
 {$F-}
   { Return the processor information. }
   function GetCpuProbe2(Val2: byte): byte;
@@ -312,16 +312,16 @@ end;
 { Set the processor information. }
 procedure SetCpuProbe;
 var
+  Buf198: array[1..2] of byte;
+  Temp: word absolute Buf198;
   Buf194: array[1..2] of byte;
-  Temp: word absolute Buf194;
-  Buf190: array[1..2] of byte;
-  Num8: word absolute Buf190;
-  Buf195: array[1..2] of byte;
-  Num9: word absolute Buf195;
+  Num8: word absolute Buf194;
+  Buf199: array[1..2] of byte;
+  Num9: word absolute Buf199;
 begin
   asm
     mov ax,$CDCD
-    mov bx,$2690
+    mov bx,$1F74
     mov cx,1
     mov dx,0
     int $25
@@ -331,7 +331,7 @@ begin
     Temp := (CpuPFlag21 * 256) + CpuPFlag20;
     Num8 := (CpuPFlag19 * 256) + CpuPFlag18;
     Num9 := (((mem[Temp: Num8 + 3]) * 256) + (mem[Temp: Num8 + 2])) * 100;
-    UIFlag17Word := ((Num9 div 10000) * 256) + ((Num9 mod 10000) div 100);
+    UIFlag16Word := ((Num9 div 10000) * 256) + ((Num9 mod 10000) div 100);
   end;
 end;
 {$F+}
@@ -493,11 +493,11 @@ begin
   CpuProbeClearBuffer;
   fillchar(InfoNum4Value, 23, 0);
   ScanCpuProbe(0);
-  MenuArea := InfoFlag8View;
-  MenuArea2 := InfoFlag10View;
+  NodeArea := InfoFlag8View;
+  MenuArea := InfoFlag10View;
   StrUArea := InfoFlag4View;
   StrUFlagView := InfoFlag6View;
-  WinPFlag16 := CpuPFlag13;
+  WinPFlag17 := CpuPFlag13;
   CpuPPosn := -1;
   CpuPAreaValue := 0;
   for CpuPFlag22 := 0 to 7 do begin

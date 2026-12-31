@@ -3,15 +3,15 @@
 unit ReleaseU;
 interface
 uses TTypes;
-procedure InitReleaseTables;
+procedure ReleaseUUpdate;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 var
   UtilBuf2View: TStr6 absolute UtilBuf2;
-{ Set up the distribution strings. }
-procedure InitReleaseTables;
+{ Release u update. }
+procedure ReleaseUUpdate;
 begin
-  ReleaseInfo := #0#2#0#4#6#9;
+  ReleaseInfo := #0#2#0#4#6#8;
   ReleaseLineOne := #108#70#216#193#122#237#195#106#214#216#163#235#196#63#55#111#69#34#53#250#156#185+
     #105#244#4#34#15#248#176#71#111#220#5#14#184#1#20#198#31#221#92#206#57#199+
     #191#136#150#4#194#127;
@@ -32,5 +32,5 @@ begin
   UserArea3 := 'xxYzasdlkjsadjk234l432lh342l234jlk342ljkdldsdaads123131231231235sdsfd';
 end;
 begin
-  InitReleaseTables;
+  ReleaseUUpdate;
 end.

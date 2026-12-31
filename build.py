@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Terminate 1.50 TERMINAT.EXE - reconstruction build.
+"""Terminate 1.51 TERMINAT.EXE - reconstruction build.
 
  1. compile src/*.PAS with the stock Turbo Pascal 7.00 command line compiler (TPC under emu2). Every unit is compiled against
     interface-only copies of the units it uses (generated here from the interface parts), so circular use is no problem;
@@ -30,7 +30,7 @@ SRC = HERE + "/src"
 OUT = HERE + "/build/out"
 COMMON = ("TTYPES", "TERMCNST", "TERMVARS")
 TC = "tp700"
-SHA = release.ARCHIVES["1.50"][2]
+SHA = release.ARCHIVES["1.51"][2]
 TASM = tpc.ROOT + "/toolchains/bc30/BIN/TASM.EXE"
 RTLU = ("DOS", "OVERLAY", "SYSTEM")
 
@@ -540,18 +540,16 @@ def output(man):
 
 
 TRAILER = (
-    b"\x8b" + bytes(355)
-)  # behind the overlay data; not produced by the TP linker, brings the file to 1,074,000 bytes
+    b"\xeb" + bytes(608)
+)  # behind the overlay data; not produced by the TP linker, brings the file to 1,103,000 bytes
 SEGOF = {}
 NAMES = ("unaccounted", "application source", "run time library", "linker/header")
 
 
 def report(man, ref, F, segs, errs, A):
     out, src = F
-    r = ref.d
     c = collections.Counter(src)
     n = len(out)
-    bad = [i for i in range(min(n, len(r))) if out[i] != r[i]]
     if A.units:
         for k, s in sorted(segs.items(), key=lambda x: x[0]):
             z = collections.Counter(s.src)
@@ -569,6 +567,19 @@ def report(man, ref, F, segs, errs, A):
         "named routines: %d in %d units"
         % (sum(len(u["routines"]) for u in man["units"]), len(man["units"]))
     )
+    if ref is None:
+        print(
+            "whole file: %d bytes (noref): " % n
+            + ", ".join(
+                "%s %d (%.2f%%)" % (NAMES[k], c[k], 100 * c[k] / n) for k in (1, 2, 3, 0)
+            )
+        )
+        h = hashlib.sha256(out).hexdigest()
+        ok = h == SHA
+        print("sha256", h, "IDENTICAL (noref)" if ok else "DIFFERS (noref)")
+        return 0 if ok and not errs else 1
+    r = ref.d
+    bad = [i for i in range(min(n, len(r))) if out[i] != r[i]]
     print(
         "whole file: %d bytes (reference %d): " % (n, len(r))
         + ", ".join(
@@ -611,6 +622,7 @@ def main():
     A.add_argument("--units", action="store_true")
     A.add_argument("--target")
     A.add_argument("--nocompile", action="store_true")
+    A.add_argument("--noref", action="store_true")
     A = A.parse_args()
     man = json.load(open(SRC + "/manifest.json"))
     expected = (
@@ -662,10 +674,13 @@ def main():
     F, segs, errs = output(man)
     with open(OUT + "/TERMINAT.EXE", "wb") as exe:
         exe.write(F[0])
-    reference = release.reference("1.50", HERE + "/build/installer", A.target)
-    with open(OUT + "/REFERENCE.EXE", "wb") as ref:
-        ref.write(reference)
-    ref = Img(OUT + "/REFERENCE.EXE")
+    if A.noref:
+        ref = None
+    else:
+        reference = release.reference("1.51", HERE + "/build/installer", A.target)
+        with open(OUT + "/REFERENCE.EXE", "wb") as ref_file:
+            ref_file.write(reference)
+        ref = Img(OUT + "/REFERENCE.EXE")
     for e in errs[:40]:
         print("LINK", *e)
     return report(man, ref, F, segs, errs, A)

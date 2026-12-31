@@ -3,9 +3,10 @@
 unit FaxRecv;
 interface
 uses TTypes;
-function RunFaxRecv6(Arg: byte): byte;
 procedure FaxRecvAllocBufferFile;
 procedure FaxRecvAllocBufferReceive(Arg: string);
+procedure FaxRecvUpdate;
+procedure FaxRecvReadBlockPrint(Arg: TStr79; Arg2: byte; Arg3: byte);
 function TimeFaxRecv2: byte;
 function RunFaxRecv2(Arg: word; Arg2: word): TStr79;
 function FaxRecvAssignFile(Arg: word; Arg2: word; Arg3: TStr20): byte;
@@ -35,6 +36,7 @@ function FaxRecvFindFile3(Arg: string): longint;
 function FaxRecvFindFile4: TStr79;
 procedure FaxRecvFindFileFiles;
 procedure FaxRecvFindFileReceive;
+function DrawFaxRecvModem(Arg: byte): byte;
 procedure PollFaxRecv;
 procedure RunFaxRecv7(Arg: TStr79);
 procedure RunFaxRecv8(Arg: TStr79; Arg2: TStr79; Arg3: TStr79; Arg4: byte);
@@ -42,51 +44,51 @@ function ShowFaxRecvPage(var Arg; var Arg2): byte;
 procedure FaxRecvAssignFileSend2;
 procedure ConfirmFaxRecvFile;
 procedure ReportFaxRecvError;
-procedure FaxRecvReadBlockPrint(Arg: TStr79; Arg2: byte);
 implementation
-uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, InfoText, PhoneIO, TermUtil, FaxPrint, PickCall,
-  FaxSetup, FaxCover, FaxConv, FileLock, FaxDial, FaxQueue, FaxClass, FaxData, TermLogo, Dialer, PhoneBk, TermEng,
-  FileMgr, FileUtil, ApCom, ApTimer, WinPick, KeyInput, Windows, MenuFmt, StrUtil, ApMisc, StrCase, OpCrt;
+uses Dos, Overlay, TermCnst, TermVars, TermMain, TermHelp, Dialogs, PhoneIO, TermUtil, HostMode, TransEd, FaxPick,
+  FaxPrint, PickCall, FaxSetup, FaxCover, FaxConv, FileLock, FaxDial, FaxQueue, FaxClass, FaxData, TermLogo, Dialer,
+  PhoneBk, TermEng, FileMgr, FileUtil, ApCom, ApTimer, WinPick, KeyInput, Windows, MenuFmt, StrUtil, ApMisc, StrCase,
+  OpCrt;
 type
-TBlock0=TStr40; PField=^TBlock0;
   TFields=record case byte of 0: (Val2: byte) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Addr: pointer); 1: (Buf190: array[0..3] of byte; Addr2: pointer); 2: (Buf191:
-  array[0..11]
-of byte; Val3: byte); 3: (Buf192: array[0..8] of byte; Val4: byte) end; PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf193: array[0..9] of byte; Num6: word); 1: (Buf194: array[0..11] of byte; Num7:
-  word);
-2: (Buf195: array[0..41] of byte; Val5: byte) end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Buf196: array[0..697] of byte; Val6: byte); 1: (Buf197: array[0..19] of byte;
-Num8: word); 2: (Buf198: array[0..195] of byte; Temp: string); 3: (Val7: byte) end; PFields4=^TFields4;
-  TFields5=record case byte of 0: (Val8: byte) end; PFields5=^TFields5;
+  TFields2=record case byte of 0: (Addr: pointer); 1: (Buf194: array[0..3] of byte; Addr2: pointer) end;
+  PFields2=^TFields2;
+  TFields3=record case byte of 0: (Val3: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Val4: byte) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Val5: byte) end; PFields5=^TFields5;
 var
   FaxDTotalPtr: pointer absolute FaxDTotal;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  BusySpinnerBuffer: array[0..1] of byte absolute BusySpinner;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
+  HostBufBuffer: array[0..1] of byte absolute HostBuf;
   FaxRFlag8Count: longint absolute FaxRFlag8;
   FaxRArea2Value: byte absolute FaxRArea2;
   FaxRFlag13View: TStr12 absolute FaxRFlag13;
   FaxRAddrValue: byte absolute FaxRAddr;
   FaxRAddrCount: longint absolute FaxRAddr;
   HelpBufPtr: pointer absolute HelpBuf;
-  ConfFlag14Buffer: array[0..1] of byte absolute ConfFlag14;
+  ConfFlag15Buffer: array[0..1] of byte absolute ConfFlag15;
   ConfNumCount: longint absolute ConfNum;
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
   EngTotalPtr: pointer absolute EngTotal;
   DialArea29Buffer: array[0..1] of TStr30 absolute DialArea29;
-  FileFlag19View: TStr46 absolute FileFlag19;
-  FileFlag26View: TStr60 absolute FileFlag26;
-  FileArea6Value: byte absolute FileArea6;
+  DialBuf2View: TStr20 absolute DialBuf2;
+  FileFlag17View: TStr46 absolute FileFlag17;
+  FileFlag24View: TStr60 absolute FileFlag24;
+  FaxSFlag5View: TStr38 absolute FaxSFlag5;
+  StarFlag22View: TStr16 absolute StarFlag22;
+  FileArea5Value: byte absolute FileArea5;
   FaxRArea4Value: byte absolute FaxRArea4;
   FaxRArea5Value: byte absolute FaxRArea5;
-  FileNum19Value: byte absolute FileNum19;
+  FaxRArea10Value: byte absolute FaxRArea10;
+  CallNumValue: byte absolute CallNum;
   CallTotal3Value: byte absolute CallTotal3;
-  ImpoFlag7Buffer: array[0..1] of byte absolute ImpoFlag7;
-  ImpoFlag7Text: string absolute ImpoFlag7;
-  UIFlag45Text: string absolute UIFlag45;
+  ImpoFlag8Buffer: array[0..1] of byte absolute ImpoFlag8;
+  ImpoFlag8Text: string absolute ImpoFlag8;
+  UIFlag41Text: string absolute UIFlag41;
   KeysPosnValue: byte absolute KeysPosn;
   ProgFlagView: TStr80 absolute ProgFlag;
   EngNum6Count: longint absolute EngNum6;
+  FaxRAddr2View: TCallBack7 absolute FaxRAddr2;
   DosStatus: word absolute DosError;                              { DOS result code }
 { Set fax recv. }
 procedure SetFaxRecv(Arg: byte);
@@ -106,16 +108,16 @@ end;
 { Read a normal or extended key. }
 function FaxRecvReadKey: byte;
 var
-  Val9: byte;
-  Val10: byte absolute Val9;
+  Val6: byte;
+  Val7: byte absolute Val6;
 begin
   LastKey := ReadKeyCode;
-  Val10 := GetWinPick10(LastKey);
+  Val7 := GetWinPick10(LastKey);
   FaxRFlag11 := 0;
   if LastKey=315 then begin
     ShowContextHelp;
   end else begin
-    case CountryUpper(Val10) of
+    case CountryUpper(Val7) of
       27: begin
         FaxRFlag11 := 1;
         if FaxRFlag2<>0 then begin
@@ -139,25 +141,25 @@ begin
       end;
     end;
   end;
-  FaxRecvReadKey := Val10;
+  FaxRecvReadKey := Val7;
   while KeyReady<>0 do begin
-    Val10 := ReadKeyChar;
+    Val7 := ReadKeyChar;
   end;
 end;
 { Mark the start of the interval. }
 function TimeFaxRecv2: byte;
 var
-  Val9: byte;
-  Val10: byte absolute Val9;
+  Val6: byte;
+  Val7: byte absolute Val6;
 begin
   TimeFaxRecv2 := 0;
   if KeyReady<>0 then begin
-    Val10 := FaxRecvReadKey;
-    TimeFaxRecv2 := byte(Val10=27);
+    Val7 := FaxRecvReadKey;
+    TimeFaxRecv2 := byte(Val7=27);
   end;
   if ElapsedSecs(7)>5 then begin
     if TermEngFindFile<>0 then begin
-      HostFlag := 249;
+      HostFlag7 := 249;
       TimeFaxRecv2 := 1;
     end;
     StartClock(7);
@@ -166,85 +168,85 @@ end;
 { Write the text in the active window. }
 procedure DrawFaxRecv(Arg: TStr79);
 var
-  Buf199: array[1..14] of byte;
-  Val11: byte absolute Buf199;
-  Temp2: TStr12 absolute Buf199;
+  Buf195: array[1..14] of byte;
+  Val8: byte absolute Buf195;
+  Temp: TStr12 absolute Buf195;
 begin
-  UserFlag51 := SetuFlag34;
+  UserFlag50 := SetuFlag10;
   WriteAt(70, 15, NumberField(FaxRTotal, 4));
   if FaxRFlag20=0 then begin
-    Temp2 := '(Paused)';
+    Temp := '(Paused)';
   end else begin
-    Temp2 := StrCaseCopyText3(Arg);
+    Temp := StrCaseCopyText3(Arg);
   end;
-  if Val11=0 then begin
-    Temp2 := '(Nothing)';
+  if Val8=0 then begin
+    Temp := '(Nothing)';
     WriteAt(61, 17, '   ');
     WriteAt(69, 17, '   ');
   end;
-  WriteAt(66, 16, PadRight(Temp2, 12));
+  WriteAt(66, 16, PadRight(Temp, 12));
 end;
 { Run fax recv. }
 function RunFaxRecv2(Arg: word; Arg2: word): TStr79;
 var
-  Val9: array[1..2] of byte;
-  Num9: word absolute Val9;
-  Buf200: array[1..44] of byte;
-  Val12: byte absolute Buf200;
-  Temp3: TByteArray43 absolute Buf200;
-  Buf201: array[1..4] of byte;
-  Temp4: TStr2 absolute Buf201;
-  Buf202: array[1..4] of byte;
-  Temp5: TStr2 absolute Buf202;
-  Buf203: array[1..6] of byte;
-  Buf204: array[0..1] of byte absolute Buf203;
-  Temp6: TStr4 absolute Buf203;
-  Buf205: array[1..256] of byte;
-  Temp7: string absolute Buf205;
-  Buf206: array[1..2] of byte;
-  Num10: word absolute Buf206;
-  Buf207: array[1..2] of byte;
-  Temp8: word absolute Buf207;
-  Buf208: array[1..2] of byte;
-  Temp9: word absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num11: word absolute Buf209;
+  Val6: array[1..2] of byte;
+  Num6: word absolute Val6;
+  Buf196: array[1..44] of byte;
+  Val9: byte absolute Buf196;
+  Temp2: TByteArray43 absolute Buf196;
+  Buf197: array[1..4] of byte;
+  Temp3: TStr2 absolute Buf197;
+  Buf198: array[1..4] of byte;
+  Temp4: TStr2 absolute Buf198;
+  Buf199: array[1..6] of byte;
+  Buf200: array[0..1] of byte absolute Buf199;
+  Temp5: TStr4 absolute Buf199;
+  Buf201: array[1..256] of byte;
+  Temp6: string absolute Buf201;
+  Buf202: array[1..2] of byte;
+  Num7: word absolute Buf202;
+  Buf203: array[1..2] of byte;
+  Temp7: word absolute Buf203;
+  Buf204: array[1..2] of byte;
+  Temp8: word absolute Buf204;
+  Buf205: array[1..2] of byte;
+  Num8: word absolute Buf205;
   { Read the system date. }
-  procedure FaxRecvFindFile(Temp10: word);
+  procedure FaxRecvFindFile(Temp9: word);
   var
-    Buf210: array[1..6] of byte;
-    Buf211: array[0..1] of byte absolute Buf210;
-    Temp11: TStr4 absolute Buf210;
-    Buf212: array[1..2] of byte;
-    Num12: word absolute Buf212;
+    Buf206: array[1..6] of byte;
+    Buf207: array[0..1] of byte absolute Buf206;
+    Temp10: TStr4 absolute Buf206;
+    Buf208: array[1..2] of byte;
+    Num9: word absolute Buf208;
   begin
-    str(Temp10: 4, Temp11);
-    for Num12 := 1 to 4 do begin
-      if Buf211[Num12]=32 then begin
-        Buf211[Num12] := 48;
+    str(Temp9: 4, Temp10);
+    for Num9 := 1 to 4 do begin
+      if Buf207[Num9]=32 then begin
+        Buf207[Num9] := 48;
       end;
     end;
-    Temp7 := Temp6+Temp11;
+    Temp6 := Temp5+Temp10;
   end;
 begin
-  getdate(Num10, Temp8, Temp9, Num11);
+  getdate(Num7, Temp7, Temp8, Num8);
+  str(Temp7: 2, Temp3);
   str(Temp8: 2, Temp4);
-  str(Temp9: 2, Temp5);
-  Temp6 := Temp4+Temp5;
-  for Num9 := 1 to 4 do begin
-    if Buf204[Num9]=32 then begin
-      Buf204[Num9] := 48;
+  Temp5 := Temp3+Temp4;
+  for Num6 := 1 to 4 do begin
+    if Buf200[Num6]=32 then begin
+      Buf200[Num6] := 48;
     end;
   end;
-  fillchar(Val12, 43, 0);
-  Num9 := 0;
+  fillchar(Val9, 43, 0);
+  Num6 := 0;
   repeat
-    inc(Num9);
-    FaxRecvFindFile(Num9);
-    findfirst(FaxRArea4+Temp7+'.*', 63, SearchRec(Temp3));              { Start the directory search. }
-  until (DosStatus<>0) or (Num9=999);
-  if (Num9<=999) and (DosStatus<>0) then begin
-    RunFaxRecv2 := FaxRArea4+Temp7+'.'+FaxRArea;
+    inc(Num6);
+    FaxRecvFindFile(Num6);
+    findfirst(FaxRArea4+Temp6+'.*', 63, SearchRec(Temp2));              { Start the directory search. }
+  until (DosStatus<>0) or (Num6=999);
+  if (Num6<=999) and (DosStatus<>0) then begin
+    RunFaxRecv2 := FaxRArea4+Temp6+'.'+FaxRArea;
   end else begin
     SetPortStatus(4);
     RunFaxRecv2 := 'NONAME.'+FaxRArea;
@@ -253,54 +255,54 @@ end;
 { Fold the text to upper case. }
 function FaxRecvAssignFile(Arg: word; Arg2: word; Arg3: TStr20): byte;
 var
-  Buf213: array[1..256] of byte;
-  Temp12: text absolute Buf213;
-  Buf214: array[1..80] of byte;
-  Val13: byte;
-  Val14: byte absolute Val13;
-  Val15: byte;
-  Val16: byte absolute Val15;
-  Temp13: TStr80 absolute Val15;
-  Val17: byte;
-  Val18: byte absolute Val17;
-  Val19: byte;
-  Val20: byte absolute Val19;
+  Buf209: array[1..256] of byte;
+  Temp11: text absolute Buf209;
+  Buf210: array[1..80] of byte;
+  Val10: byte;
+  Val11: byte absolute Val10;
+  Val12: byte;
+  Val13: byte absolute Val12;
+  Temp12: TStr80 absolute Val12;
+  Val14: byte;
+  Val15: byte absolute Val14;
+  Val16: byte;
+  Val17: byte absolute Val16;
 begin
   FaxRecvAssignFile := 1;
   if FaxRFlag3<>0 then begin
     FaxRecvAssignFile := 0;
   end else begin
-    if (FaxSFlag8=0) or (StarFlag16=3) then begin
+    if (FaxSFlag9=0) or (StarFlag17=3) then begin
     end else begin
-      assign(Temp12, FaxCArea5+'INCOMING.CTL');
-      reset(Temp12);
+      assign(Temp11, FaxCArea5+'INCOMING.CTL');
+      reset(Temp11);
       if ioresult=0 then begin
-        Val18 := 0;
-        Val20 := 0;
+        Val15 := 0;
+        Val17 := 0;
         Arg3 := UpperString(Arg3);
-        {$I+}while (byte(eof(Temp12)))=0 do begin{$I-}
-          {$I+}readln(Temp12, Temp13); {$I-}
-          if (Val16<>0) and (Val14<>37) then begin
-            Temp13 := UpperString(Temp13);
-            if pos('$ALLOW', Temp13)<>0 then begin
-              Val18 := 1;
+        {$I+}while (byte(eof(Temp11)))=0 do begin{$I-}
+          {$I+}readln(Temp11, Temp12); {$I-}
+          if (Val13<>0) and (Val11<>37) then begin
+            Temp12 := UpperString(Temp12);
+            if pos('$ALLOW', Temp12)<>0 then begin
+              Val15 := 1;
             end;
-            if pos(Temp13, Arg3)<>0 then begin
-              Val20 := 1;
+            if pos(Temp12, Arg3)<>0 then begin
+              Val17 := 1;
             end;
           end;
         end;
-        close(Temp12);
-        if Val18<>0 then begin
-          FaxRecvAssignFile := Val20;
-          if Val20=0 then begin
+        close(Temp11);
+        if Val15<>0 then begin
+          FaxRecvAssignFile := Val17;
+          if Val17=0 then begin
             RunTermEng3('Rejected caller '+Arg3);
           end else begin
             RunTermEng3('Station ID: '+Arg3);
           end;
         end else begin
-          FaxRecvAssignFile := byte(Val20=0);
-          if Val20<>0 then begin
+          FaxRecvAssignFile := byte(Val17=0);
+          if Val17<>0 then begin
             RunTermEng3('Rejected caller '+Arg3);
           end else begin
             RunTermEng3('Station ID: '+Arg3);
@@ -313,12 +315,12 @@ end;
 { Check the result of the port operation. }
 procedure FaxRecvCheckStatus;
 var
-  Val9: array[1..2] of byte;
-  Num9: word absolute Val9;
+  Val6: array[1..2] of byte;
+  Num6: word absolute Val6;
 begin
-  Num9 := PortStatus;
-  if (Num9<>FaxRNum) and (Num9<>0) then begin
-    DrawFaxDial(RunApMisc(Num9));
+  Num6 := PortStatus;
+  if (Num6<>FaxRNum) and (Num6<>0) then begin
+    DrawFaxDial(RunApMisc(Num6));
   end;
 end;
 { Run fax recv. }
@@ -331,11 +333,11 @@ end;
 { Write the text in the active window. }
 procedure DrawFaxRecv2(Arg: byte; Arg2: byte);
 begin
-  UserFlag51 := SetuFlag34;
+  UserFlag50 := SetuFlag10;
   case Arg of
     1: begin
       if Arg2<>0 then begin
-        WriteAt(78, 9, chr(BusySpinnerBuffer[FaxRFlag6]));
+        WriteAt(78, 9, chr(HostBufBuffer[FaxRFlag6]));
         FaxRFlag6 := (FaxRFlag6 + 1) mod 4;
       end else begin
         WriteAt(78, 9, ' ');
@@ -344,7 +346,7 @@ begin
     end;
     2: begin
       if Arg2<>0 then begin
-        WriteAt(78, 17, chr(BusySpinnerBuffer[FaxRFlag7]));
+        WriteAt(78, 17, chr(HostBufBuffer[FaxRFlag7]));
         FaxRFlag7 := (FaxRFlag7 + 1) mod 4;
       end else begin
         WriteAt(78, 17, ' ');
@@ -356,32 +358,32 @@ end;
 { Mark the start of the interval. }
 procedure FaxRecvFindFileCall(Arg: longint; Arg2: byte; Arg3: byte);
 var
-  Buf215: array[1..4] of byte;
-  Total8: longint absolute Buf215;
-  Val21: array[1..2] of byte;
-  Val22: byte absolute Val21;
-  Buf216: array[1..2] of byte;
-  Val23: byte absolute Buf216;
-  Num13: word absolute Buf216;
-  Buf217: array[1..4] of byte;
-  Val24: byte absolute Buf217;
-  Total9: longint absolute Buf217;
-  Buf218: array[1..4] of byte;
-  Val25: byte absolute Buf218;
-  Buf219: array[1..2] of byte;
-  Num14: word absolute Buf219;
-  Val26: byte;
-  Val27: byte absolute Val26;
-  Val28: byte;
-  Val29: byte absolute Val28;
-  Buf220: array[1..14] of byte;
-  Temp14: string absolute Buf220;
-  Buf221: array[1..30] of byte;
-  Temp15: TByteArray43 absolute Buf221;
+  Buf211: array[1..4] of byte;
+  Total8: longint absolute Buf211;
+  Val18: array[1..2] of byte;
+  Val19: byte absolute Val18;
+  Buf212: array[1..2] of byte;
+  Val20: byte absolute Buf212;
+  Num10: word absolute Buf212;
+  Buf213: array[1..4] of byte;
+  Val21: byte absolute Buf213;
+  Total9: longint absolute Buf213;
+  Buf214: array[1..4] of byte;
+  Val22: byte absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Num11: word absolute Buf215;
+  Val23: byte;
+  Val24: byte absolute Val23;
+  Val25: byte;
+  Val26: byte absolute Val25;
+  Buf216: array[1..14] of byte;
+  Temp13: string absolute Buf216;
+  Buf217: array[1..30] of byte;
+  Temp14: TByteArray43 absolute Buf217;
 begin
   Total8 := 0;
-  Num14 := GetFaxData5(pointer(Arg));
-  case Num14 of
+  Num11 := GetFaxData5(pointer(Arg));
+  case Num11 of
     20: begin
       DrawFaxDial('Waiting for incoming call');
     end;
@@ -397,11 +399,11 @@ begin
     24: begin
       DrawFaxDial('Getting page data');
       if FaxRFlag14=4 then begin
-        SetFaxQueue2(pointer(Arg), Val22, Val23, Val24, Val25);
+        SetFaxQueue2(pointer(Arg), Val19, Val20, Val21, Val22);
       end else begin
-        SetFaxClass5(pointer(Arg), Val22, Val23, Val24, Val25);
+        SetFaxClass5(pointer(Arg), Val19, Val20, Val21, Val22);
       end;
-      WriteColourAt(68, 8, SetuFlag34, PadRight(LongStr(Num13), 8));
+      WriteColourAt(68, 8, SetuFlag10, PadRight(LongStr(Num10), 8));
       WriteAt(68, 9, PadRight(LongStr(Total9), 8));
       if ElapsedSecs(1)>0 then begin
         WriteAt(68, 10, PadRight(LongStr(Total9 div ElapsedSecs(1)), 8));
@@ -425,14 +427,14 @@ begin
     40: begin
       StartClock(1);                                                    { Mark the start of the interval. }
       DrawFaxDial('Getting connection params');
-      SetFaxClass6(pointer(Arg), CallTotal3Value, Val27, Val29);
-      WriteColourAt(21, 8, SetuFlag34, LongStr(CallTotal3)+'  ');
-      WriteAt(21, 10, OnOff(Val29));
-      WriteAt(21, 11, OnOff(Val27));
+      SetFaxClass6(pointer(Arg), CallTotal3Value, Val24, Val26);
+      WriteColourAt(21, 8, SetuFlag10, LongStr(CallTotal3)+'  ');
+      WriteAt(21, 10, OnOff(Val26));
+      WriteAt(21, 11, OnOff(Val24));
     end;
     41: begin
       DrawFaxDial('Got called-station ID');
-      WriteColourAt(21, 9, SetuFlag34, PadRight(copy(TrimLeft(GetFaxClass3(pointer(Arg))), 1, 26), 26));
+      WriteColourAt(21, 9, SetuFlag10, PadRight(copy(TrimLeft(GetFaxClass3(pointer(Arg))), 1, 26), 26));
     end;
   end;
   if (PortStatus div 10000)=0 then begin
@@ -440,24 +442,24 @@ begin
   end;
   if Arg2<>0 then begin
     FaxRFlag13 := 0;
-    WriteColourAt(68, 8, SetuFlag33, '        ');
+    WriteColourAt(68, 8, UserFlag9, '        ');
     WriteAt(68, 9, '        ');
     WriteAt(21, 9, PadRight('', 26));
     FaxRFlag4 := 1;
     DrawFaxRecv2(1, 1);
   end else begin
     if Arg3<>0 then begin
-      WriteColourAt(21, 12, SetuFlag34, LongStr(FaxRTotal2));
+      WriteColourAt(21, 12, SetuFlag10, LongStr(FaxRTotal2));
       FaxRFlag4 := 0;
       DrawFaxDial('Waiting for incoming call');
       DrawFaxRecv2(1, 0);
-      if (FaxRFlag20=0) and (FileFlag31<>0) and (FileArea6Value<>0) then begin
-        findfirst(FaxRArea4+'*.AP?', 32, SearchRec(Temp15));            { Start the directory search. }
+      if (FaxRFlag20=0) and (FileFlag29<>0) and (FileArea5Value<>0) then begin
+        findfirst(FaxRArea4+'*.AP?', 32, SearchRec(Temp14));            { Start the directory search. }
         while DosStatus=0 do begin
-          if InitFileLock(FaxRArea4+Temp14)=0 then begin
-            ReadLockInfo(FaxRArea4+Temp14);
+          if InitFileLock(FaxRArea4+Temp13)=0 then begin
+            ReadLockInfo(FaxRArea4+Temp13);
           end;
-          findnext(SearchRec(Temp15));
+          findnext(SearchRec(Temp14));
         end;
       end;
     end else begin
@@ -500,23 +502,23 @@ end;
 { Start the directory search. }
 function FaxRecvFindFile2: longint;
 var
-  Buf216: array[1..4] of byte;
-  Total10: longint absolute Buf216;
-  Buf222: array[1..2] of byte;
-  Idx: integer absolute Buf222;
-  Num15: word absolute Buf222;
-  Buf223: array[1..14] of byte;
-  Temp16: string absolute Buf223;
-  Buf202: array[1..30] of byte;
-  Val30: byte absolute Buf202;
-  Temp17: TByteArray43 absolute Buf202;
+  Buf212: array[1..4] of byte;
+  Total10: longint absolute Buf212;
+  Buf218: array[1..2] of byte;
+  Idx: integer absolute Buf218;
+  Num12: word absolute Buf218;
+  Buf219: array[1..14] of byte;
+  Temp15: string absolute Buf219;
+  Buf198: array[1..30] of byte;
+  Val27: byte absolute Buf198;
+  Temp16: TByteArray43 absolute Buf198;
 begin
   FaxRecvFindFile2 := 0;
-  fillchar(Val30, 43, 0);
-  findfirst(FaxRArea4+'*.'+'(#)', 63, SearchRec(Temp17));
+  fillchar(Val27, 43, 0);
+  findfirst(FaxRArea4+'*.'+'(#)', 63, SearchRec(Temp16));
   if DosStatus=0 then begin
-    val(FaxConvCopyText(Temp16), Total10, Idx);
-    if Num15<>0 then begin
+    val(FaxConvCopyText(Temp15), Total10, Idx);
+    if Num12<>0 then begin
       Total10 := 0;
     end;
     FaxRecvFindFile2 := Total10;
@@ -525,78 +527,78 @@ end;
 { Check the file operation. }
 procedure FaxRecvAssignFile2(Arg: TStr79; Arg2: TStr4);
 var
-  Buf224: array[1..128] of byte;
-  Temp18: file absolute Buf224;
-  Buf225: array[1..68] of byte;
-  Temp19: string absolute Buf225;
-  Temp20: TStr67 absolute Buf225;
-  Buf226: array[1..10] of byte;
-  Temp21: string absolute Buf226;
-  Temp22: TStr8 absolute Buf226;
-  Buf227: array[1..6] of byte;
-  Temp23: TStr4 absolute Buf227;
+  Buf220: array[1..128] of byte;
+  Temp17: file absolute Buf220;
+  Buf221: array[1..68] of byte;
+  Temp18: string absolute Buf221;
+  Temp19: TStr67 absolute Buf221;
+  Buf222: array[1..10] of byte;
+  Temp20: string absolute Buf222;
+  Temp21: TStr8 absolute Buf222;
+  Buf223: array[1..6] of byte;
+  Temp22: TStr4 absolute Buf223;
 begin
-  fsplit(Arg, Temp20, Temp22, Temp23);
-  assign(Temp18, Arg);
-  rename(Temp18, Temp19+Temp21+'.'+Arg2);
+  fsplit(Arg, Temp19, Temp21, Temp22);
+  assign(Temp17, Arg);
+  rename(Temp17, Temp18+Temp20+'.'+Arg2);
   if ioresult<>0 then begin
   end;
 end;
 { Start the directory search. }
 procedure FaxRecvFindFileName;
 var
-  Buf228: array[1..256] of byte;
-  Temp24: file absolute Buf228;
-  Temp25: text absolute Buf228;
-  Buf229: array[1..4] of byte;
-  Temp26: longint absolute Buf229;
-  Buf230: array[1..2] of byte;
-  Idx2: integer absolute Buf230;
-  Buf231: array[1..80] of byte;
-  Buf232: array[0..1] of byte absolute Buf231;
-  Val31: byte absolute Buf231;
-  Temp27: TStr79 absolute Buf231;
-  Val32: byte;
-  Val33: byte absolute Val32;
-  Buf233: array[1..13] of byte;
-  Val34: byte absolute Buf233;
-  Temp28: string absolute Buf233;
-  Buf234: array[1..30] of byte;
-  Val35: byte absolute Buf234;
-  Temp29: TByteArray43 absolute Buf234;
+  Buf224: array[1..256] of byte;
+  Temp23: file absolute Buf224;
+  Temp24: text absolute Buf224;
+  Buf225: array[1..4] of byte;
+  Temp25: longint absolute Buf225;
+  Buf226: array[1..2] of byte;
+  Idx2: integer absolute Buf226;
+  Buf227: array[1..80] of byte;
+  Buf228: array[0..1] of byte absolute Buf227;
+  Val28: byte absolute Buf227;
+  Temp26: TStr79 absolute Buf227;
+  Val29: byte;
+  Val30: byte absolute Val29;
+  Buf229: array[1..13] of byte;
+  Val31: byte absolute Buf229;
+  Temp27: string absolute Buf229;
+  Buf230: array[1..30] of byte;
+  Val32: byte absolute Buf230;
+  Temp28: TByteArray43 absolute Buf230;
 begin
   inc(FaxRTotal2, 1);
   inc(FaxRTotal3, 1);
   inc(FaxRTotal, 1);
-  fillchar(Val35, 43, 0);
-  findfirst(FaxRArea4+'*.'+'(#)', 63, SearchRec(Temp29));               { Start the directory search. }
+  fillchar(Val32, 43, 0);
+  findfirst(FaxRArea4+'*.'+'(#)', 63, SearchRec(Temp28));               { Start the directory search. }
   if DosStatus=0 then begin
-    Temp26 := 0;
-    Val33 := pos('.', Temp28);
-    if Val33=0 then begin
-      Val33 := Val34;
+    Temp25 := 0;
+    Val30 := pos('.', Temp27);
+    if Val30=0 then begin
+      Val30 := Val31;
     end else begin
-      dec(Val33);
+      dec(Val30);
     end;
-    val(copy(Temp28, 1, Val33), Temp26, Idx2);
-    inc(Temp26, 1);
-    str(Temp26: 8, Temp27);
-    for Val33 := 1 to Val31 do begin
-      if Buf232[Val33]=32 then begin
-        Buf232[Val33] := 48;
+    val(copy(Temp27, 1, Val30), Temp25, Idx2);
+    inc(Temp25, 1);
+    str(Temp25: 8, Temp26);
+    for Val30 := 1 to Val28 do begin
+      if Buf228[Val30]=32 then begin
+        Buf228[Val30] := 48;
       end;
     end;
-    assign(Temp25, FaxRArea4+Temp28);
-    rename(Temp24, FaxRArea4+Temp27+'.'+'(#)');
+    assign(Temp24, FaxRArea4+Temp27);
+    rename(Temp23, FaxRArea4+Temp26+'.'+'(#)');
     if ioresult<>0 then begin
     end;
   end else begin
-    assign(Temp25, FaxRArea4+'00000001.'+'(#)');
-    rewrite(Temp25);
+    assign(Temp24, FaxRArea4+'00000001.'+'(#)');
+    rewrite(Temp24);
     if ioresult=0 then begin
-      {$I+}writeln(Temp25, 'The name of this file indicates the total number'); {$I-}
-      {$I+}writeln(Temp25, 'of faxes received and stored in this directory.'); {$I-}
-      {$I+}close(Temp25); {$I-}
+      {$I+}writeln(Temp24, 'The name of this file indicates the total number'); {$I-}
+      {$I+}writeln(Temp24, 'of faxes received and stored in this directory.'); {$I-}
+      {$I+}close(Temp24); {$I-}
     end;
     if ioresult<>0 then begin
     end;
@@ -605,7 +607,7 @@ end;
 { Display the text with its screen attribute. }
 procedure DrawFaxRecv3(Arg: string);
 begin
-  WriteColourAt(13, 17, SetuFlag34, PadRight(copy(Arg, 1, 40), 40));
+  WriteColourAt(13, 17, SetuFlag10, PadRight(copy(Arg, 1, 40), 40));
   RunTermEng3(Arg);
 end;
 { Check the result of the port operation. }
@@ -663,10 +665,10 @@ end;
 { Check the result of the port operation. }
 procedure FaxRecvCheckStatusModem;
 var
-  Val9: array[1..2] of byte;
-  Idx3: integer absolute Val9;
-  Val36: byte;
-  Val37: byte absolute Val36;
+  Val6: array[1..2] of byte;
+  Idx3: integer absolute Val6;
+  Val33: byte;
+  Val34: byte absolute Val33;
 begin
   if FaxRFlag14=4 then begin
     repeat
@@ -684,9 +686,9 @@ begin
     Idx3 := 0;
     repeat
       inc(Idx3);
-      Val37 := GetFaxClass6(FaxRAddr);
-    until (Val37<>0) or (KeyReady<>0) or (HostFlag<>0) or (Idx3>5);
-    if Val37=0 then begin
+      Val34 := GetFaxClass6(FaxRAddr);
+    until (Val34<>0) or (KeyReady<>0) or (HostFlag7<>0) or (Idx3>5);
+    if Val34=0 then begin
       DrawFaxDial('Failed to reset modem, Status: '+RunApMisc(PortStatus));
     end;
     FaxClassSetStatus12(FaxRAddr);
@@ -696,7 +698,7 @@ end;
 function DrawFaxRecv4(Arg: word; Arg2: word): byte;
 begin
   DrawFaxRecv4 := 0;
-  UserFlag51 := SetuFlag34;
+  UserFlag50 := SetuFlag10;
   WriteAt(61, 17, NumberField(Arg, 3));
   WriteAt(69, 17, '   ');
   if (Arg2>0) and (Arg2>=Arg) then begin
@@ -720,127 +722,127 @@ end;
 { Start the directory search. }
 function FaxRecvFindFile3(Arg: string): longint;
 var
-  Buf235: array[1..44] of byte;
-  Val38: byte absolute Buf235;
-  Temp30: TByteArray43 absolute Buf235;
-  Buf236: array[1..4] of byte;
-  Total11: longint absolute Buf236;
+  Buf231: array[1..44] of byte;
+  Val35: byte absolute Buf231;
+  Temp29: TByteArray43 absolute Buf231;
+  Buf232: array[1..4] of byte;
+  Total11: longint absolute Buf232;
 begin
   FaxRecvFindFile3 := 0;
   Total11 := 0;
-  fillchar(Val38, 43, 0);
-  findfirst(AddBackslash(Arg)+'*.'+FaxRArea, 63, SearchRec(Temp30));
+  fillchar(Val35, 43, 0);
+  findfirst(AddBackslash(Arg)+'*.'+FaxRArea, 63, SearchRec(Temp29));
   while DosStatus=0 do begin
     inc(Total11, 1);
-    findnext(SearchRec(Temp30));
+    findnext(SearchRec(Temp29));
   end;
   FaxRecvFindFile3 := Total11;
 end;
 { Start the directory search. }
 function FaxRecvFindFile4: TStr79;
 var
+  Buf233: array[1..22] of byte;
+  Total12: longint absolute Buf233;
+  Buf234: array[1..22] of byte;
+  Val36: byte absolute Buf234;
+  Temp30: TByteArray43 absolute Buf234;
+  Buf235: array[1..14] of byte;
+  Temp31: string absolute Buf235;
+  Buf236: array[1..8] of byte;
+  Total13: longint absolute Buf236;
   Buf237: array[1..22] of byte;
-  Total12: longint absolute Buf237;
-  Buf238: array[1..22] of byte;
-  Val39: byte absolute Buf238;
-  Temp31: TByteArray43 absolute Buf238;
-  Buf239: array[1..14] of byte;
-  Temp32: string absolute Buf239;
-  Buf240: array[1..8] of byte;
-  Total13: longint absolute Buf240;
-  Buf241: array[1..22] of byte;
-  Temp33: TByteArray43 absolute Buf241;
+  Temp32: TByteArray43 absolute Buf237;
 begin
   FaxRecvFindFile4 := '';
-  fillchar(Val39, 43, 0);
-  findfirst(FaxRArea4+'*.'+FaxRArea, 63, SearchRec(Temp31));
+  fillchar(Val36, 43, 0);
+  findfirst(FaxRArea4+'*.'+FaxRArea, 63, SearchRec(Temp30));
   if DosStatus<>0 then begin
     exit;
   end;
-  Temp33 := Temp31;
+  Temp32 := Temp30;
   while DosStatus=0 do begin
-    findnext(SearchRec(Temp31));
+    findnext(SearchRec(Temp30));
     if (DosStatus=0) and (Total12<Total13) then begin
-      Temp33 := Temp31;
+      Temp32 := Temp30;
     end;
   end;
-  FaxRecvFindFile4 := Temp32;
+  FaxRecvFindFile4 := Temp31;
 end;
 { Start the directory search. }
 procedure FaxRecvFindFileFiles;
 var
-  Buf242: array[1..128] of byte;
-  Temp34: file absolute Buf242;
-  Buf243: array[1..14] of byte;
-  Temp35: string absolute Buf243;
-  Buf244: array[1..30] of byte;
-  Val40: byte absolute Buf244;
-  Temp36: TByteArray43 absolute Buf244;
+  Buf238: array[1..128] of byte;
+  Temp33: file absolute Buf238;
+  Buf239: array[1..14] of byte;
+  Temp34: string absolute Buf239;
+  Buf240: array[1..30] of byte;
+  Val37: byte absolute Buf240;
+  Temp35: TByteArray43 absolute Buf240;
 begin
   if (ConfirmChoice('Delete all printed fax files (Y/N)?', 0, 0))<>0 then begin
-    fillchar(Val40, 43, 0);
-    findfirst(FaxRArea4+'*.'+'AP$', 63, SearchRec(Temp36));
+    fillchar(Val37, 43, 0);
+    findfirst(FaxRArea4+'*.'+'AP$', 63, SearchRec(Temp35));
     while DosStatus=0 do begin
-      assign(Temp34, FaxRArea4+Temp35);
-      erase(Temp34);
+      assign(Temp33, FaxRArea4+Temp34);
+      erase(Temp33);
       if ioresult<>0 then begin
       end;
-      findnext(SearchRec(Temp36));
+      findnext(SearchRec(Temp35));
     end;
   end;
 end;
 { Start the directory search. }
 procedure FaxRecvFindFileReceive;
 var
-  Buf242: array[1..128] of byte;
-  Temp34: file absolute Buf242;
-  Buf243: array[1..14] of byte;
-  Temp35: string absolute Buf243;
-  Buf244: array[1..30] of byte;
-  Val40: byte absolute Buf244;
-  Temp36: TByteArray43 absolute Buf244;
+  Buf238: array[1..128] of byte;
+  Temp33: file absolute Buf238;
+  Buf239: array[1..14] of byte;
+  Temp34: string absolute Buf239;
+  Buf240: array[1..30] of byte;
+  Val37: byte absolute Buf240;
+  Temp35: TByteArray43 absolute Buf240;
 begin
   if (ConfirmChoice('Delete "Receive Failed" fax files (Y/N)?', 0, 1))<>0 then begin
-    fillchar(Val40, 43, 0);
-    findfirst(FaxRArea4+'*.'+'AP!', 63, SearchRec(Temp36));
+    fillchar(Val37, 43, 0);
+    findfirst(FaxRArea4+'*.'+'AP!', 63, SearchRec(Temp35));
     while DosStatus=0 do begin
-      assign(Temp34, FaxRArea4+Temp35);
-      erase(Temp34);
+      assign(Temp33, FaxRArea4+Temp34);
+      erase(Temp33);
       if ioresult<>0 then begin
       end;
-      findnext(SearchRec(Temp36));
+      findnext(SearchRec(Temp35));
     end;
   end;
 end;
-{ Run fax recv. }
-function RunFaxRecv6(Arg: byte): byte;
-var
-  Buf215: array[1..3] of byte;
-  Idx4: integer absolute Buf215;
-  Val41: byte;
-  Val42: byte absolute Val41;
-  Val21: byte;
-  Val22: byte absolute Val21;
-  Buf216: array[1..2] of byte;
-  Num13: word absolute Buf216;
-  Buf222: array[1..2] of byte;
-  Num15: word absolute Buf222; label Branch;
-  { Mark the start of the interval. }
-  procedure DrawFaxRecvModem;
-  begin
-    SetFaxData8(FaxRAddr, @RunFaxRecv2);
-    SetFaxData2(FaxRAddr, @FaxRecvFindFileCall);
-    SetFaxData7(FaxRAddr, @FaxRecvCheckStatus2);
-    SetFaxData9(FaxRAddr, @FaxRecvAssignFile);
-    if FaxRArea4Value<>0 then begin
-      SetFaxData6(FaxRAddr, FaxRArea4);
-    end;
-    SetFaxClass(FaxRAddr, FaxSArea);
-    SetFaxClass10(FaxRAddr, FaxSFlag5);
-    SetFaxClass4(FaxRAddr, FaxSTotal, FaxSFlag4);
-  end;
+{ Fax recv update. }
+procedure FaxRecvUpdate;
 begin
-  RunFaxRecv6 := 0;
+  SetFaxData8(FaxRAddr, @RunFaxRecv2);
+  SetFaxData2(FaxRAddr, @FaxRecvFindFileCall);
+  SetFaxData7(FaxRAddr, @FaxRecvCheckStatus2);
+  SetFaxData9(FaxRAddr, @FaxRecvAssignFile);
+  if FaxRArea4Value<>0 then begin
+    SetFaxData6(FaxRAddr, FaxRArea4);
+  end;
+  SetFaxClass(FaxRAddr, '');
+  SetFaxClass10(FaxRAddr, FaxSFlag6);
+  SetFaxClass4(FaxRAddr, FaxSTotal, FaxSFlag4);
+end;
+{ Mark the start of the interval. }
+function DrawFaxRecvModem(Arg: byte): byte;
+var
+  Buf211: array[1..3] of byte;
+  Idx4: integer absolute Buf211;
+  Val38: byte;
+  Val39: byte absolute Val38;
+  Val18: byte;
+  Val19: byte absolute Val18;
+  Buf212: array[1..2] of byte;
+  Num10: word absolute Buf212;
+  Buf218: array[1..2] of byte;
+  Num12: word absolute Buf218; label Branch;
+begin
+  DrawFaxRecvModem := 0;
   DispatchFaxRecv(FaxRFlag17);
   FaxPrintSetStatus(FaxRFlag8);
   if PortStatus<>0 then begin
@@ -864,8 +866,8 @@ begin
   FaxRTotal := FaxRecvFindFile3(FaxRArea4);
   FaxRTotal3 := FaxRecvFindFile2;
   SetApCom6(EngTotalPtr, @TimeFaxRecv2);
-  Num13 := EngNum6;
-  Num15 := FidoNum7;
+  Num10 := EngNum6;
+  Num12 := FidoNum7;
   FaxRFlag14 := FaxSFlag3;
   if (Arg=0) and (FaxRFlag14=4) then begin
     FaxQueueSetStatus(FaxRAddrValue, FaxRArea3);
@@ -874,14 +876,14 @@ begin
       ScanMenuFmt(80);
       FaxRFlag14 := 1;
     end else begin
-      DrawFaxRecvModem;
+      FaxRecvUpdate;
       SetFaxQueue(FaxRAddr, @TimeFaxRecv2);
       SetFaxData2(FaxRAddr, @FaxRecvFindFileCall);
       SetFaxData7(FaxRAddr, @FaxRecvCheckStatus2);
-      FileNum19 := 1;
-      FaxQueueSetStatus6(FaxRAddr, FileNum19Value, 1);
+      CallNum := 1;
+      FaxQueueSetStatus6(FaxRAddr, CallNumValue, 1);
       FaxRArea := 'DCX';
-      FaxQueueSetStatus6(FaxRAddr, FileNum19Value, 1);
+      FaxQueueSetStatus6(FaxRAddr, CallNumValue, 1);
     end;
   end;
   if FaxRFlag14<>4 then begin
@@ -896,6 +898,10 @@ begin
       ReportTermEngAddress(1);
       SetApCom6(EngTotalPtr, @TimeFaxRecv2);
     end;
+    if EngTotal=0 then begin
+      DrawFaxDial('Failed to open port');
+      goto Branch;
+    end;
     FaxRAddrCount := 0;
     FaxClassSetStatus9(FaxRAddrValue, FaxRArea3, EngTotal);
     SetFaxClass11(FaxRAddr, 1);
@@ -903,7 +909,7 @@ begin
       DrawFaxDial('Failed to Initialize fax settings');
       goto Branch;
     end;
-    DrawFaxRecvModem;
+    FaxRecvUpdate;
   end;
   if Arg<>0 then begin
     FaxRFlag14 := GetFaxClass(FaxRAddr, FaxSFlag2);
@@ -911,52 +917,34 @@ begin
     with PFields2(FaxRAddr)^ do begin
       with PFields3(Addr)^ do begin
         with PFields4(Addr2)^ do begin
-          with PFields5(EngTotalPtr)^ do begin
-            SetFaxClass12(FaxRAddr, 1);
-            FaxRFlag4 := 1;
-            NewTimerSecs(Val6, Num8);
-            SetPortStatus(0);
-            Num6 := 0;
-            POctetAt108(EngTotal)^.v := 1;
-            Val3 := 1;
-            FaxRFlag10 := RunFaxClass12(FaxRAddr);
-            Val3 := 3;
-            FaxRFlag10 := RunFaxClass12(FaxRAddr);
-            FaxRFlag10 := RunFaxClass12(FaxRAddr);
-            Temp := 'RING';
-            Val4 := 1;
-            RunFaxData(FaxRAddr, 1, 0);
-            NewTimerSecs(Val6, Num8);
-            Num7 := 22;
-            Val7 := 1;
-            if Val5=2 then begin
-              Val3 := 8;
-            end else begin
-              Val3 := 17;
-            end;
-            Temp := '+FCON';
-          end;
         end;
       end;
     end;
+    with PFields5(EngTotalPtr)^ do begin
+      SetFaxClass12(FaxRAddr, 1);
+      FaxRFlag4 := 1;
+      FaxClassUpdate(FaxRAddr);
+    end;
   end else begin
-    if FaxSFlag9<>0 then begin
+    if FaxSFlag10<>0 then begin
       SetFaxClass2(FaxRAddr, 2400, 0);
     end;
-    if (POctetAt03(FaxDTotal)^)=0 then begin
-      DrawFaxDial('Retrieving modem information...');
-      Idx4 := 0;
-      repeat
-        inc(Idx4);
-        Val42 := FaxClassCopyText2(FaxRAddr, POctetAt1(FaxDTotal)^.v, PText60At2(FaxDTotal)^.v, PText60At63(FaxDTotal)^.v,
+    UpperTermEngDial(FaxSFlag5View, 0);
+    WaitTicks(150);
+    FlushInBuffer(EngTotal);
+    FaxRAddr2View(EngTotal, 1, 1);
+    DrawFaxDial('Retrieving modem information...');
+    Idx4 := 0;
+    repeat
+      inc(Idx4);
+      Val39 := FaxClassCopyText2(FaxRAddr, POctetAt1(FaxDTotal)^.v, PText60At2(FaxDTotal)^.v, PText60At63(FaxDTotal)^.v,
   PText60At124(FaxDTotal)^.v, 1);
-      until (Val42<>0) or (Idx4>5) or (FaxRFlag11=1);
-      if Val42<>0 then begin
-        POctetAt03(FaxDTotal)^ := 1;
-      end else begin
-        DrawFaxDial('Unable to identify modem');
-        goto Branch;
-      end;
+    until (Val39<>0) or (Idx4>5) or (FaxRFlag11=1);
+    if Val39<>0 then begin
+      POctetAt03(FaxDTotal)^ := 1;
+    end else begin
+      DrawFaxDial('Unable to identify modem');
+      goto Branch;
     end;
     if (POctetAt1(FaxDTotal)^.v)<>50 then begin
       FaxRFlag14 := 2;
@@ -975,12 +963,12 @@ begin
     DrawFaxDial('Waiting for incoming call');
   end;
   DrawFaxDial2;
-  UserFlag51 := SetuFlag34;
+  UserFlag50 := SetuFlag10;
   WriteAt(13, 15, copy(FaxRArea4, 1, 40));
   WriteAt(13, 16, copy(FaxRArea7, 1, 40));
   DrawFaxRecv(FaxRArea2);
   RunFaxRecv4(1);
-  Val22 := 0;
+  Val19 := 0;
   StartClock(7);                                                        { Mark the start of the interval. }
   StartClock(8);
   repeat
@@ -988,13 +976,11 @@ begin
     if FaxRFlag11<>0 then begin
       StartClock(6);
     end;
-    if FaxRFlag11=2 then begin
-    end;
     case FaxRFlag11 of
       0: begin
       end;
       1: begin
-        Val22 := 1;
+        Val19 := 1;
       end;
       12: begin
         if (FaxRFlag5=0) and (FaxRFlag4=0) then begin
@@ -1050,9 +1036,9 @@ begin
     end;
     FaxRFlag11 := 0;
     if PortStatus=2926 then begin
-      Val22 := 1;
+      Val19 := 1;
     end;
-    if (FaxRFlag10=1) and (FaxRTotal>0) and (Val22=0) and (FaxRFlag20<>0) then begin
+    if (FaxRFlag10=1) and (FaxRTotal>0) and (Val19=0) and (FaxRFlag20<>0) then begin
       FaxRArea2 := FaxRecvFindFile4;
       DrawFaxRecv(FaxRArea2);
       if FaxRArea2Value>0 then begin
@@ -1085,9 +1071,9 @@ begin
       DrawFaxRecv2(2, 0);
     end;
     if (Arg<>0) and (FaxRFlag4=0) and (FaxRFlag5=0) then begin
-      Val22 := 1;
+      Val19 := 1;
     end;
-  until (Val22<>0) or (HostFlag<>0);
+  until (Val19<>0) or (HostFlag7<>0);
   Branch: ;
   if FaxRAddrCount<>0 then begin
     if FaxRFlag14=4 then begin
@@ -1101,8 +1087,8 @@ begin
   if EngFlag40=1 then begin
     ChangeBaud(EngTotalPtr, ConfTotal5);
     RunTermEng7;
-    EngNum6 := Num13;
-    FidoNum7 := Num15;
+    EngNum6 := Num10;
+    FidoNum7 := Num12;
     ReportTermEngAddress(1);
   end;
   CloseWindow;
@@ -1111,17 +1097,17 @@ end;
 { Poll fax recv. }
 procedure PollFaxRecv;
 var
-  Val43: byte;
-  Val44: byte absolute Val43;
+  Val40: byte;
+  Val41: byte absolute Val40;
 begin
   repeat
-    Val44 := RunFaxRecv6(0);
-    if Val44<>0 then begin
+    Val41 := DrawFaxRecvModem(0);
+    if Val41<>0 then begin
       StartTone(1000);
       Delay(1000);
       StopTone;
     end;
-  until Val44=0;
+  until Val41=0;
 end;
 { Run fax recv. }
 procedure RunFaxRecv7(Arg: TStr79);
@@ -1131,106 +1117,106 @@ end;
 { Run fax recv. }
 procedure RunFaxRecv8(Arg: TStr79; Arg2: TStr79; Arg3: TStr79; Arg4: byte);
 var
-  Val45: byte;
-  Val46: byte absolute Val45;
-  Val47: byte;
-  Val48: byte absolute Val47;
-  Buf245: array[1..2] of byte;
-  Num16: word absolute Buf245;
-  Buf209: array[1..80] of byte;
-  Val49: byte absolute Buf209;
-  Temp37: TStr79 absolute Buf209;
+  Val42: byte;
+  Val43: byte absolute Val42;
+  Val44: byte;
+  Val45: byte absolute Val44;
+  Buf241: array[1..2] of byte;
+  Num13: word absolute Buf241;
+  Buf205: array[1..80] of byte;
+  Val46: byte absolute Buf205;
+  Temp36: TStr79 absolute Buf205;
   { Save the screen for the dialogue. }
-  function FaxRecvAssignFileSend(Temp10: TStr79): word;
+  function FaxRecvAssignFileSend(Temp9: TStr79): word;
   var
-    Buf246: array[1..2] of byte;
-    Num17: word absolute Buf246;
-    Buf247: array[1..2] of byte;
-    Num18: word absolute Buf247;
+    Buf242: array[1..2] of byte;
+    Num14: word absolute Buf242;
+    Buf243: array[1..2] of byte;
+    Num15: word absolute Buf243;
+    Buf244: array[1..2] of byte;
+    Idx5: integer absolute Buf244;
+    Buf245: array[1..2] of byte;
+    Idx6: integer absolute Buf245;
+    Buf210: array[1..254] of byte;
+    Val47: byte;
+    Val48: byte absolute Val47;
+    Val49: byte;
+    Buf246: array[0..1] of byte absolute Val49;
+    Val50: byte absolute Val49;
+    Temp37: string absolute Val49;
+    Buf247: array[1..254] of byte;
+    Val51: byte absolute Buf247;
     Buf248: array[1..2] of byte;
-    Idx5: integer absolute Buf248;
-    Buf249: array[1..2] of byte;
-    Idx6: integer absolute Buf249;
-    Buf214: array[1..254] of byte;
-    Val50: byte;
-    Val51: byte absolute Val50;
-    Val52: byte;
-    Buf250: array[0..1] of byte absolute Val52;
-    Val53: byte absolute Val52;
-    Temp38: string absolute Val52;
-    Buf251: array[1..254] of byte;
-    Val54: byte absolute Buf251;
-    Buf252: array[1..2] of byte;
-    Val55: byte absolute Buf252;
-    Temp39: string absolute Buf252;
-    Buf253: array[1..256] of byte;
-    Temp40: text absolute Buf253;
-    Buf254: array[1..256] of byte;
-    Temp41: text absolute Buf254;
+    Val52: byte absolute Buf248;
+    Temp38: string absolute Buf248;
+    Buf249: array[1..256] of byte;
+    Temp39: text absolute Buf249;
+    Buf250: array[1..256] of byte;
+    Temp40: text absolute Buf250;
   begin
-    Num17 := 0;
-    Num18 := 0;
+    Num14 := 0;
+    Num15 := 0;
     FaxRecvAssignFileSend := 0;
-    assign(Temp40, Temp10);
-    assign(Temp41, FaxCArea5+'COVER.TMP');
-    reset(Temp40);
+    assign(Temp39, Temp9);
+    assign(Temp40, FaxCArea5+'COVER.TMP');
+    reset(Temp39);
     if ioresult=0 then begin
-      rewrite(Temp41);
+      rewrite(Temp40);
       if ioresult<>0 then begin
-        {$I+}close(Temp40); {$I-}
+        {$I+}close(Temp39); {$I-}
       end else begin
-        {$I+}while (byte(eof(Temp40)))=0 do begin{$I-}
-          {$I+}readln(Temp40, Temp38); {$I-}
-          if (Val53=0) or ((Val53<>0) and (Val51<>37)) then begin
-            inc(Num18);
-            Idx5 := pos('$', Temp38);
+        {$I+}while (byte(eof(Temp39)))=0 do begin{$I-}
+          {$I+}readln(Temp39, Temp37); {$I-}
+          if (Val50=0) or ((Val50<>0) and (Val48<>37)) then begin
+            inc(Num15);
+            Idx5 := pos('$', Temp37);
             while Idx5>0 do begin
               Idx6 := Idx5;
-              while (Val53>=Idx6) and (Buf250[Idx6]<>32) do begin
+              while (Val50>=Idx6) and (Buf246[Idx6]<>32) do begin
                 inc(Idx6);
               end;
               dec(Idx6, Idx5);
-              Temp39 := copy(Temp38, Idx5, Idx6);
-              delete(Temp38, Idx5, Idx6);
-              case CountryUpper(Val54) of
+              Temp38 := copy(Temp37, Idx5, Idx6);
+              delete(Temp37, Idx5, Idx6);
+              case CountryUpper(Val51) of
                 68: begin
-                  Temp39 := MenuFmtReadDate;
+                  Temp38 := MenuFmtReadDate;
                 end;
                 84: begin
-                  Temp39 := MenuFmtReadTime2;
+                  Temp38 := MenuFmtReadTime2;
                 end;
                 73: begin
-                  Temp39 := FaxRArea3;
+                  Temp38 := FaxRArea3;
                 end;
                 83: begin
-                  Temp39 := Arg2;
+                  Temp38 := Arg2;
                 end;
                 70: begin
-                  Temp39 := FaxRArea8;
+                  Temp38 := FaxRArea8;
                 end;
                 82: begin
-                  Temp39 := FaxRArea9;
+                  Temp38 := FaxRArea9;
                 end;
                 80: begin
-                  Temp39 := FaxRArea10;
+                  Temp38 := FaxRArea10;
                 end;
                 else begin
-                  Val55 := 0;
+                  Val52 := 0;
                 end;
               end;
-              insert(Temp39, Temp38, Idx5);
-              Idx5 := pos('$', Temp38);
+              insert(Temp38, Temp37, Idx5);
+              Idx5 := pos('$', Temp37);
             end;
-            {$I+}writeln(Temp41, Temp38); {$I-}
+            {$I+}writeln(Temp40, Temp37); {$I-}
           end;
         end;
+        close(Temp39);
         close(Temp40);
-        close(Temp41);
         if ioresult=0 then begin
-          if Num17=0 then begin
-            FaxRecvAssignFileSend := Num18;
+          if Num14=0 then begin
+            FaxRecvAssignFileSend := Num15;
           end else begin
-            FaxRecvAssignFileSend := Num17;
+            FaxRecvAssignFileSend := Num14;
           end;
         end;
       end;
@@ -1238,78 +1224,78 @@ var
   end;
 begin
   if Arg4<>0 then begin
-    Temp37 := FaxCArea5+FaxRArea5;
+    Temp36 := FaxCArea5+FaxRArea5;
   end else begin
-    Val49 := 0;
+    Val46 := 0;
   end;
-  if Val49<>0 then begin
-    Val48 := 0;
-    Num16 := FaxRecvAssignFileSend(Temp37);
+  if Val46<>0 then begin
+    Val45 := 0;
+    Num13 := FaxRecvAssignFileSend(Temp36);
     if FaxRFlag16<>0 then begin
       ChangeDirectory(FaxCArea5);
-      if Num16>0 then begin
-        UIFlag45 := 0;
+      if Num13>0 then begin
+        UIFlag41 := 0;
         if FaxCFlag<>0 then begin
-          UIFlag45Text := ' /H ';
+          UIFlag41Text := ' /H ';
         end;
-        if (RunExternalProgram('COMPOSE.EXE', UIFlag45Text+'COVER.CMP', 1, 0, 0)<>0) and (dosexitcode=0) then begin
-          Temp37 := 'COVER.APF';
-          Val48 := 1;
+        if (RunExternalProgram('COMPOSE.EXE', UIFlag41Text+'COVER.CMP', 1, 0, 0)<>0) and (dosexitcode=0) then begin
+          Temp36 := 'COVER.APF';
+          Val45 := 1;
         end;
       end;
       ChangeDirectory(ProgFlagView);
     end;
-    if Val48=0 then begin
-      if RunFaxConv(Temp37)=0 then begin
-        if GetFaxConv(Temp37)=1 then begin
-          Temp37 := 'COVER.TMP';
+    if Val45=0 then begin
+      if RunFaxConv(Temp36)=0 then begin
+        if GetFaxConv(Temp36)=1 then begin
+          Temp36 := 'COVER.TMP';
         end else begin
-          if RunFaxConv2(Temp37, 0, Temp37, 0)=0 then begin
+          if RunFaxConv2(Temp36, 0, Temp36, 0)=0 then begin
             exit;
           end;
-          Temp37 := NamePart(Temp37);
+          Temp36 := NamePart(Temp36);
         end;
       end else begin
-        Temp37 := NamePart(Temp37);
+        Temp36 := NamePart(Temp36);
       end;
     end;
   end;
-  Val46 := 0;
+  Val43 := 0;
   if RunFaxConv(Arg)=0 then begin
     if RunFaxConv2(Arg, 0, Arg, 1)=0 then begin
       exit;
     end;
-    Val46 := 1;
+    Val43 := 1;
   end;
   Arg := fexpand(Arg);
   repeat
-    UIFlag45Text := 'Exit';
-    FileNum19 := ShowDialogs2('View fax before sending', 'Send the fax', 'View fax', UIFlag45Text, 4, 1);
-    if FileNum19=1 then begin
-      if (SetuFlag3=0) and (StarFlag16<>7) then begin
+    UIFlag41Text := 'Exit';
+    CallNum := ShowDialogs2('View fax before sending', 'Send the fax', 'View fax', UIFlag41Text, 4, 1);
+    if CallNum=1 then begin
+      if (StarFlag5=0) and (StarFlag17<>7) then begin
         ShowDialogsConfiguration;
       end else begin
-        SetuNum5 := RunFaxDial2(Arg, Arg3, FaxRArea10, FaxRArea8, FaxRArea9, Arg2, Temp37, FaxRFlag15);
-        if (SetuNum5<>0) and (SetuNum5<>2) then begin
-          OpenWindow(1, ScreenRows, ScreenCols, ScreenRows, FileFlag16, FileFlag16, 0, 0, 0, '');
-          WriteColourAt(2, 1, FileFlag16 xor 128, 'Error sending fax, press any key');
+        SetuNum4 := FaxDialGet(Arg, Arg3, FaxRArea10, FaxRArea8, FaxRArea9, Arg2, Temp36, FaxRFlag15);
+        if (SetuNum4<>0) and (SetuNum4<>2) then begin
+          OpenWindow(1, ScreenRows, ScreenCols, ScreenRows, FileFlag14, FileFlag14, 0, 0, 0, '');
+          WriteColourAt(2, 1, FileFlag14 xor 128, 'Error sending fax, press any key');
           ReadKeyCode;
           CloseWindow;
         end;
-        FileNum19 := 4;
+        CallNum := 4;
       end;
     end else begin
-      if FileNum19=2 then begin
+      if CallNum=2 then begin
         RunFaxRecv7(Arg);
-        FileNum19 := 0;
+        CallNum := 0;
       end else begin
-        if FileNum19=3 then begin
-          FileNum19 := 4;
+        if CallNum=3 then begin
+          CallNum := 4;
         end;
       end;
     end;
-  until (FileNum19=4) or (LastKey=27);
-  if Val46<>0 then begin
+  until (CallNum=4) or (LastKey=27);
+  if Val43<>0 then begin
     EraseFile(Arg);
   end;
   LastKey := 0;
@@ -1317,16 +1303,16 @@ end;
 { Window for Send information. }
 function ShowFaxRecvPage(var Arg; var Arg2): byte;
 var
-  Val9: byte;
-  Val10: byte absolute Val9;
+  Val6: byte;
+  Val7: byte absolute Val6;
 begin
   ShowFaxRecvPage := 0;
-  OpenWindow(CentreCol - 38, 2, CentreCol + 38, 10, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Send information ');
-  UserFlag51 := SetuFlag31;
-  ProcessWindows(26, 1, 26, 7, 179);
+  OpenWindow(CentreCol - 38, 2, CentreCol + 38, 10, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Send information ');
+  UserFlag50 := ConfFlag30;
+  ProcessWindows(26, 1, 26, 7, DialFlag4);
   WriteAt(26, 0, chr(UserFlag3));
   WriteAt(26, 8, chr(UserFlag4));
-  UserFlag51 := SetuFlag33;
+  UserFlag50 := UserFlag9;
   WriteAt(2, 1, 'Send with cover page');
   WriteAt(2, 2, 'Send without cover page');
   WriteAt(2, 3, 'To');
@@ -1334,14 +1320,18 @@ begin
   WriteAt(2, 5, 'From');
   WriteAt(2, 6, 'Subject');
   WriteAt(2, 7, 'Current cover page');
-  UserFlag51 := SetuFlag34;
+  PutCellAttr(3, 1, FileFlag14);
+  ColourRect(2, 2, 2, 5, FileFlag14);
+  PutCellAttr(3, 6, FileFlag14);
+  PutCellAttr(2, 7, FileFlag14);
+  UserFlag50 := SetuFlag10;
   WriteAt(28, 3, FaxRArea9);
   WriteAt(28, 4, FaxRArea10);
   WriteAt(28, 5, FaxRArea8);
   WriteAt(28, 6, string(Arg));
   WriteAt(28, 7, FaxRArea5);
   ProtFlag40 := 1;
-  Val10 := 0;
+  Val7 := 0;
   repeat
     SetHelpTopic('FAXMANAG.HLP', '');                                   { Select help for this screen. }
     HelpBufPtr := @ShowContextHelp;
@@ -1352,34 +1342,49 @@ begin
     HelpArea7 := 'Who is the fax from';
     HelpArea8 := 'Subject used in header/cover page';
     HelpArea9 := 'Which cover page to use';
-    LastKey := PickItem(1, 7, ProtFlag40, SetuFlag36, 1, 24, 1);
+    ConfFlag16 := 69;
+    ConfFlag17 := 83;
+    ConfFlag18 := 84;
+    ConfFlag19 := 78;
+    ConfFlag20 := 70;
+    ConfFlag21 := 85;
+    ConfFlag22 := 67;
+    LastKey := PickItem(1, 7, ProtFlag40, ConfFlag31, 1, 24, 1);
     if LastKey=13 then begin
       case ProtFlag40 of
         1: begin
           ShowFaxRecvPage := 1;
           byte(Arg2) := 1;
-          Val10 := 1;
+          if FaxRArea10Value<>0 then begin
+            Val7 := 1;
+          end else begin
+            ShowErrorMessage('You must give a fax number!', 1);
+          end;
         end;
         2: begin
           ShowFaxRecvPage := 1;
           byte(Arg2) := 0;
-          Val10 := 1;
+          if FaxRArea10Value<>0 then begin
+            Val7 := 1;
+          end else begin
+            ShowErrorMessage('You must give a fax number!', 1);
+          end;
         end;
         3: begin
-          SetuNum5 := GetTermEng3(28, 3, 30, FaxRArea9);
+          SetuNum4 := GetTermEng3(28, 3, 30, FaxRArea9);
         end;
         4: begin
-          SetuNum5 := GetTermEng3(28, 4, 24, FaxRArea10);
+          SetuNum4 := GetTermEng3(28, 4, 24, FaxRArea10);
         end;
         5: begin
-          SetuNum5 := GetTermEng3(28, 5, 30, FaxRArea8);
+          SetuNum4 := GetTermEng3(28, 5, 30, FaxRArea8);
         end;
         6: begin
-          SetuNum5 := GetTermEng3(28, 6, 40, TStr40(Arg));
+          SetuNum4 := GetTermEng3(28, 6, 40, TStr40(Arg));
         end;
         7: begin
           UserFlag := 1;
-          SetuNum5 := GetTermEng3(28, 7, 12, FaxRArea5);
+          SetuNum4 := GetTermEng3(28, 7, 12, FaxRArea5);
           UserFlag := 0;
           if (FaxRArea5Value<>0) and (ConfirmChoice('Edit cover file', 0, 1)<>0) then begin
             ReportDialogsEditor(FaxCArea5+FaxRArea5);
@@ -1388,52 +1393,55 @@ begin
       end;
       LastKey := 0;
     end;
-  until (LastKey=27) or (Val10<>0);
+  until (LastKey=27) or (Val7<>0);
   CloseWindow;
 end;
 { Window for Send fax menu. }
 procedure FaxRecvAssignFileSend2;
 var
-  Buf242: array[1..128] of byte;
-  Temp34: file absolute Buf242;
-  Val56: byte;
-  Val57: byte absolute Val56;
-  Val58: byte;
-  Val59: byte absolute Val58;
+  Buf238: array[1..128] of byte;
+  Temp33: file absolute Buf238;
+  Val53: byte;
+  Val54: byte absolute Val53;
+  Val55: byte;
+  Val56: byte absolute Val55;
 begin
-  OpenWindow(CentreCol - 5, 4, CentreCol + 19, 7, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Send fax menu ');
+  OpenWindow(CentreCol - 5, 4, CentreCol + 19, 7, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Send fax menu ');
   WriteAt(2, 1, 'Quick note');
   WriteAt(2, 2, 'File selector');
+  ColourRect(2, 1, 2, 2, FileFlag14);
   HelpArea3 := 'Fast note';
   HelpArea4 := 'Use file selector to select a file to fax';
   SetHelpTopic('FAXMANAG.HLP', '');
   HelpBufPtr := @ShowContextHelp;
-  LastKey := PickItem(1, 2, FaxRFlag23, SetuFlag36, 1, 0, 1);
+  ConfFlag16 := 81;
+  ConfFlag17 := 70;
+  LastKey := PickItem(1, 2, FaxRFlag23, ConfFlag31, 1, 0, 1);
   CloseWindow;
   if LastKey<>27 then begin
-    Val57 := FaxSFlag;
-    if RunPickCall4(FaxRArea6, FaxRArea9, FaxRArea10, Val57, KeysPosnValue, 1)<>0 then begin
-      SetDialer(Val57, 0);
-      if (ShowFaxRecvPage(POctetAt108(DialTotalBuffer[KeysPosn])^.v, Val59))<>0 then begin
+    Val54 := FaxSFlag;
+    if RunPickCall4(FaxRArea6, FaxRArea9, FaxRArea10, Val54, KeysPosnValue, 1)<>0 then begin
+      SetDialer(Val54, 0);
+      if (ShowFaxRecvPage(POctetAt108(DialTotalBuffer[KeysPosn])^.v, Val56))<>0 then begin
         if FaxRFlag23=1 then begin
-          ImpoFlag7Text := FaxSArea4+'QUICK.TXT';
+          ImpoFlag8Text := FaxSArea2+'QUICK.TXT';
           if ConfirmChoice('Erase old message', 0, 0)<>0 then begin
-            assign(Temp34, ImpoFlag7Text);
-            erase(Temp34);
+            assign(Temp33, ImpoFlag8Text);
+            erase(Temp33);
             FidoNum3 := ioresult;
           end;
-          if ReportDialogsEditor(ImpoFlag7Text)<>0 then begin
-            RunFaxRecv8(ImpoFlag7Text, PText255At108(DialTotalBuffer[KeysPosn])^.v, DialArea29Buffer[POctetAt77(
+          if ReportDialogsEditor(ImpoFlag8Text)<>0 then begin
+            RunFaxRecv8(ImpoFlag8Text, PText255At108(DialTotalBuffer[KeysPosn])^.v, DialArea29Buffer[POctetAt77(
   DialTotalBuffer[KeysPosn])^.v],
-Val59);
+Val56);
           end;
         end else begin
           if FaxRFlag23=2 then begin
             FileMgrClearBuffer(2);
-            if ImpoFlag7<>0 then begin
-              RunFaxRecv8(ImpoFlag7Text, PText255At108(DialTotalBuffer[KeysPosn])^.v, DialArea29Buffer[POctetAt77(
+            if ImpoFlag8<>0 then begin
+              RunFaxRecv8(ImpoFlag8Text, PText255At108(DialTotalBuffer[KeysPosn])^.v, DialArea29Buffer[POctetAt77(
   DialTotalBuffer[KeysPosn])^.v],
-Val59);
+Val56);
             end;
           end;
         end;
@@ -1446,51 +1454,51 @@ end;
 procedure ConfirmFaxRecvFile;
 begin
   FileMgrClearBuffer(2);
-  if ImpoFlag7<>0 then begin
-    if RunFaxConv(ImpoFlag7Text)<>0 then begin
+  if ImpoFlag8<>0 then begin
+    if RunFaxConv(ImpoFlag8Text)<>0 then begin
       PhonNum3 := ShowDialogs('Convert fax file to which format', 'PCX', 'DCX (extended PCX)', 0, 1);
       if PhonNum3<>0 then begin
-        FidoFlag23 := byte(PhonNum3=2);
-        FileFlag33 := ConfirmChoice('Reduce width with 50% ?', 0, 0);
-        ShowFaxConvError(FidoFlag23, FileFlag33, ImpoFlag7Text, 0);
+        FidoFlag25 := byte(PhonNum3=2);
+        ImpoFlag7 := ConfirmChoice('Reduce width with 50% ?', 0, 0);
+        ShowFaxConvError(FidoFlag25, ImpoFlag7, ImpoFlag8Text, 0);
       end;
     end else begin
-      RunFaxConv2(ImpoFlag7Text, 1, UIFlag45Text, 0);
+      RunFaxConv2(ImpoFlag8Text, 1, UIFlag41Text, 0);
     end;
   end;
 end;
 { Report fax recv error. }
 procedure ReportFaxRecvError;
 var
-  Val43: byte;
-  Val44: byte absolute Val43;
+  Val40: byte;
+  Val41: byte absolute Val40;
 begin
   FileMgrClearBuffer(2);
-  if ImpoFlag7<>0 then begin
-    Val44 := 0;
-    if RunFaxConv(ImpoFlag7Text)=0 then begin
-      if RunFaxConv2(ImpoFlag7Text, 0, UIFlag45Text, 0)=0 then begin
+  if ImpoFlag8<>0 then begin
+    Val41 := 0;
+    if RunFaxConv(ImpoFlag8Text)=0 then begin
+      if RunFaxConv2(ImpoFlag8Text, 0, UIFlag41Text, 0)=0 then begin
         ShowErrorMessage('Error converting', 1);
         exit;
       end;
-      ImpoFlag7Text := UIFlag45Text;
-      Val44 := 1;
+      ImpoFlag8Text := UIFlag41Text;
+      Val41 := 1;
     end;
-    RunFaxRecv7(ImpoFlag7Text);
-    if Val44<>0 then begin
-      EraseFile(ImpoFlag7Text);
+    RunFaxRecv7(ImpoFlag8Text);
+    if Val41<>0 then begin
+      EraseFile(ImpoFlag8Text);
     end;
   end;
 end;
 { Read a normal or extended key. }
 function FaxRecvReadKeyLine(Arg: word; Arg2: word): byte;
 var
-  Val9: byte;
-  Val10: byte absolute Val9;
+  Val6: byte;
+  Val7: byte absolute Val6;
 begin
   FaxRecvReadKeyLine := 0;
   if (Arg mod 10)=0 then begin
-    for Val10 := 1 to 25 do begin
+    for Val7 := 1 to 25 do begin
       {$I+}write(output, chr(8)); {$I-}
     end;
     {$I+}write(output, CallTotal4: 3, ',   Raster line: ', Arg: 5); {$I-}
@@ -1516,57 +1524,57 @@ begin
   end;
 end;
 { Window for Printing. }
-procedure FaxRecvReadBlockPrint(Arg: TStr79; Arg2: byte);
+procedure FaxRecvReadBlockPrint(Arg: TStr79; Arg2: byte; Arg3: byte);
 var
-  Buf255: array[1..128] of byte;
-  Temp42: file absolute Buf255;
-  Buf256: array[1..128] of byte;
-  Temp43: file absolute Buf256;
-  Buf257: array[1..2] of byte;
-  Num19: word absolute Buf257;
-  Buf258: array[1..2] of byte;
-  Num20: word absolute Buf258;
-  Buf259: array[1..1024] of byte;
-  Val60: byte absolute Buf259;
-  Val61: byte;
-  Val62: byte absolute Val61;
+  Buf251: array[1..128] of byte;
+  Temp41: file absolute Buf251;
+  Buf252: array[1..128] of byte;
+  Temp42: file absolute Buf252;
+  Buf253: array[1..2] of byte;
+  Num16: word absolute Buf253;
+  Buf254: array[1..2] of byte;
+  Num17: word absolute Buf254;
+  Buf255: array[1..1024] of byte;
+  Val57: byte absolute Buf255;
+  Val58: byte;
+  Val59: byte absolute Val58;
 begin
   if (TOctetView15(Arg).v)=0 then begin
     FileMgrClearBuffer(2);
   end;
-  if (ImpoFlag7<>0) or ((TOctetView15(Arg).v)<>0) then begin
+  if (ImpoFlag8<>0) or ((TOctetView15(Arg).v)<>0) then begin
     if (TOctetView15(Arg).v)=0 then begin
-      if (ConfirmChoice('Are you sure you want to print: '+StrCaseCopyText3(ImpoFlag7Text), 0, 1))=0 then begin
+      if (ConfirmChoice('Are you sure you want to print: '+StrCaseCopyText3(ImpoFlag8Text), 0, 1))=0 then begin
         exit;
       end;
     end else begin
-      ImpoFlag7Text := Arg;
+      ImpoFlag8Text := Arg;
     end;
-    Val62 := 0;
-    if RunFaxConv(ImpoFlag7Text)=0 then begin
-      if (GetFaxConv(ImpoFlag7Text)=1) and ((TOctetView15(Arg).v)=0) and (ConfirmChoice('Copy raw text file to printer ?',
+    Val59 := 0;
+    if RunFaxConv(ImpoFlag8Text)=0 then begin
+      if (GetFaxConv(ImpoFlag8Text)=1) and ((TOctetView15(Arg).v)=0) and (ConfirmChoice('Copy raw text file to printer ?',
   0,
 1)<>0) then begin
         ShowTermUtil('Printing');
-        assign(Temp42, ImpoFlag7Text);
-        assign(Temp43, FaxRArea7);
-        reset(Temp42, 1);
-        rewrite(Temp43, 1);
+        assign(Temp41, ImpoFlag8Text);
+        assign(Temp42, FaxRArea7);
+        reset(Temp41, 1);
+        rewrite(Temp42, 1);
         repeat
-          blockread(Temp42, Val60, 1024, Num19);                        { Read the next block. }
-          blockwrite(Temp43, Val60, Num19, Num20);
-        until (Num19=0) or (Num20<>Num19);
+          blockread(Temp41, Val57, 1024, Num16);                        { Read the next block. }
+          blockwrite(Temp42, Val57, Num16, Num17);
+        until (Num16=0) or (Num17<>Num16);
+        close(Temp41);
         close(Temp42);
-        close(Temp43);
         FidoNum3 := ioresult;
         CloseWindow;
         exit;
       end;
-      RunFaxConv2(ImpoFlag7Text, 0, UIFlag45Text, 0);
-      Val62 := 1;
-      ImpoFlag7Text := UIFlag45Text;
+      RunFaxConv2(ImpoFlag8Text, 0, UIFlag41Text, 0);
+      Val59 := 1;
+      ImpoFlag8Text := UIFlag41Text;
     end;
-    OpenWindow(CentreCol - 30, 5, CentreCol + 30, 14, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Printing ');
+    OpenWindow(CentreCol - 30, 5, CentreCol + 30, 14, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Printing ');
     LastKey := 0;
     DispatchFaxRecv(FaxRFlag17);
     {$I+}writeln(output, 'Printer: '+GetFaxSetup(FaxRFlag17)); {$I-}
@@ -1583,11 +1591,12 @@ begin
       {$I+}writeln(output); {$I-}
       {$I+}writeln(output, 'ESC to abort'); {$I-}
       {$I+}write(output, 'Printing - Page:                          '); {$I-}
-      FaxPrintSetStatus9(FaxRFlag8Count, FaxRFlag9, FaxRArea7, ImpoFlag7Text);
+      FaxPrintSetStatus9(FaxRFlag8Count, FaxRFlag9, FaxRArea7, ImpoFlag8Text);
       {$I+}writeln(output); {$I-}
       case PortStatus of
         0: begin
-          {$I+}writeln(output, ImpoFlag7Text, ' printed successfully'); {$I-}
+          {$I+}writeln(output, ImpoFlag8Text, ' printed successfully'); {$I-}
+          FaxRecvAssignFile2(ImpoFlag8Text, 'AP$');
         end;
         2926: begin
           {$I+}writeln(output, 'Print canceled'); {$I-}
@@ -1597,8 +1606,8 @@ begin
         end;
       end;
       FreeFaxPrint(FaxRFlag8);
-      if Val62<>0 then begin
-        EraseFile(ImpoFlag7Text);
+      if Val59<>0 then begin
+        EraseFile(ImpoFlag8Text);
       end;
     end;
     if Arg2<>0 then begin
@@ -1611,37 +1620,37 @@ end;
 { Window for Fax manager. }
 procedure FaxRecvAllocBufferFile;
 var
-  Buf260: array[1..62] of byte;
-  Temp44: TStr60 absolute Buf260;
-  Buf261: array[1..62] of byte;
-  Temp45: TStr60 absolute Buf261;
-  Val63: byte;
-  Val64: byte absolute Val63;
-  Buf262: array[1..9] of byte;
-  Temp46: TStr8 absolute Buf262;
+  Buf256: array[1..62] of byte;
+  Temp43: TStr60 absolute Buf256;
+  Buf257: array[1..62] of byte;
+  Temp44: TStr60 absolute Buf257;
+  Val60: byte;
+  Val61: byte absolute Val60;
+  Buf258: array[1..9] of byte;
+  Temp45: TStr8 absolute Buf258;
 begin
   if ReportTermUtilPassword(8)<>0 then begin
     getmem(FaxDTotalPtr, 185);
     fillchar(FaxDTotalPtr^, 185, 0);
     POctetAt1(FaxDTotal)^.v := 48;
-    Temp46 := PhonArea4;
-    if (FidoFlag26<>0) and (Temp46<>FaxRArea6) then begin
+    Temp45 := PhonArea4;
+    if (FidoFlag27<>0) and (Temp45<>FaxRArea6) then begin
       PhoneIOWriteBlockPhonebook(0);
     end;
     PhonArea4 := FaxRArea6;
-    Temp44 := FileFlag19View;
-    FileFlag19View := fexpand(FaxRArea4);
-    Temp45 := FileFlag26View;
-    FileFlag26View := fexpand(FaxCArea5);
-    Val64 := FileFlag25;
-    FileFlag25 := 0;
-    OpenWindow(1, 1, ScreenCols, ScreenRows, SetuFlag31, SetuFlag33, 0, 0, SetuFlag32, '');
-    DrawInfoTextTerminal(0);
+    Temp43 := FileFlag17View;
+    FileFlag17View := fexpand(FaxRArea4);
+    Temp44 := FileFlag24View;
+    FileFlag24View := fexpand(FaxCArea5);
+    Val61 := FileFlag23;
+    FileFlag23 := 0;
+    OpenWindow(1, 1, ScreenCols, ScreenRows, ConfFlag30, UserFlag9, 0, 0, HostFlag27, '');
+    TransEdUpdate3(0);
     DrawTermLogoFax;
     if FaxSFlag2=0 then begin
       ShowFaxSetupError;
     end;
-    OpenWindow(4, 6, 30, 21, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Fax manager ');
+    OpenWindow(4, 6, 30, 21, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Fax manager ');
     WriteAt(2, 1, 'Receive faxes');
     WriteAt(2, 2, 'Force receive');
     WriteAt(2, 3, 'Polling fax');
@@ -1656,17 +1665,17 @@ begin
     WriteAt(2, 12, 'View logfile');
     WriteAt(2, 13, 'Encryption menu');
     WriteAt(2, 14, 'Fax configuration');
-    PutCellAttr(2, 1, FileFlag16);
-    PutCellAttr(2, 1, FileFlag16);
-    PutCellAttr(12, 2, FileFlag16);
-    PutCellAttr(8, 3, FileFlag16);
-    ColourRect(2, 4, 2, 5, FileFlag16);
-    PutCellAttr(4, 6, FileFlag16);
-    ColourRect(2, 7, 2, 10, FileFlag16);
-    PutCellAttr(4, 11, FileFlag16);
-    PutCellAttr(7, 12, FileFlag16);
-    PutCellAttr(2, 13, FileFlag16);
-    PutCellAttr(7, 14, FileFlag16);
+    PutCellAttr(2, 1, FileFlag14);
+    PutCellAttr(2, 1, FileFlag14);
+    PutCellAttr(12, 2, FileFlag14);
+    PutCellAttr(8, 3, FileFlag14);
+    ColourRect(2, 4, 2, 5, FileFlag14);
+    PutCellAttr(4, 6, FileFlag14);
+    ColourRect(2, 7, 2, 10, FileFlag14);
+    PutCellAttr(4, 11, FileFlag14);
+    PutCellAttr(7, 12, FileFlag14);
+    PutCellAttr(2, 13, FileFlag14);
+    PutCellAttr(7, 14, FileFlag14);
     repeat
       HelpArea3 := 'Start the fax receive server';
       HelpArea4 := 'Pick up phone and answer call manually';
@@ -1682,15 +1691,15 @@ begin
       HelpArea14 := 'Call the external lister and view the logfile';
       HelpArea15 := 'Encrypt/decrypt faxes';
       HelpArea16 := 'Setup the fax manager';
-      ImpoFlag7Text := 'RIGSMHCVPFXLEO';
-      for FileNum19 := 1 to 14 do begin
-        ConfFlag14Buffer[FileNum19] := ImpoFlag7Buffer[FileNum19];
+      ImpoFlag8Text := 'RIGSMHCVPFXLEO';
+      for CallNum := 1 to 14 do begin
+        ConfFlag15Buffer[CallNum] := ImpoFlag8Buffer[CallNum];
       end;
       SetHelpTopic('FAXMANAG.HLP', '');                                 { Select help for this screen. }
       HelpBufPtr := @ShowContextHelp;
       ConfNumCount := 19136801;
       ConfFlag3 := 1;
-      LastKey := PickItem(1, 14, FaxRFlag22, SetuFlag36, 1, 25, 1);
+      LastKey := PickItem(1, 14, FaxRFlag22, ConfFlag31, 1, 25, 1);
       if LastKey=292 then begin
         ShellInDirectory(FaxCArea5);
       end else begin
@@ -1706,10 +1715,38 @@ begin
             PollFaxRecv;
           end;
           2: begin
-            ShowErrorMessage('Not available yet', 1);
+            SetDialer(FaxSFlag, 0);
+            if (EngTotal<>0) and (GetMemory(1)<>0) then begin
+              OpenWindow(CentreCol - 30, 4, CentreCol + 30, 12, TranFlag4, TranFlag5, 3, 1, TranFlag5,
+  ' Forced Receive ');
+              {$I+}writeln(output, ' Waiting for connection, ESC to abort'); {$I-}
+              WriteReceive(1, 0);
+              TermEngClearBuffer;
+              WaitTicks(100);
+              UpperTermEngDial(DialBuf2View, 0);
+              StartClock(6);                                            { Mark the start of the interval. }
+              while (UpperHostModeFax(1)=0) and (ElapsedSecs(6)<45) and (LastKey<>27) do begin
+                if KeyReady<>0 then begin
+                  LastKey := ReadKeyCode;
+                end;
+                if TermEngCopyData(ImpoFlag6)<>0 then begin
+                  if ImpoFlag6=10 then begin
+                    {$I+}write(output, #10' '); {$I-}
+                  end else begin
+                    {$I+}write(output, chr(ImpoFlag6)); {$I-}
+                  end;
+                end;
+              end;
+              CloseWindow;
+              if UpperHostModeFax(1)<>0 then begin
+                FaxPickUpdate2;
+              end;
+              FaxPickUpdate3(1);
+              ReportDialogsCarrier2(1);
+            end;
           end;
           3: begin
-            ShowErrorMessage('Not available yet', 1);
+            ShowErrorMessage('Soon available', 1);
           end;
           4: begin
             FaxRecvAssignFileSend2;
@@ -1718,14 +1755,14 @@ begin
             ShowFaxCoverFile;
           end;
           6: begin
-            FileNum19 := ShowDialogs2('Schedule action', 'Append fax', 'Edit event file', 'Reset event file', 0, 1);
-            if FileNum19=1 then begin
+            CallNum := ShowDialogs2('Schedule action', 'Append fax', 'Edit event file', 'Reset event file', 0, 1);
+            if CallNum=1 then begin
               ShowErrorMessage('Not available yet', 1);
             end else begin
-              if FileNum19=2 then begin
+              if CallNum=2 then begin
                 ReportDialogsEditor(FaxCArea5+'FAXEVENT.TXT');
               end else begin
-                if FileNum19=3 then begin
+                if CallNum=3 then begin
                   FaxCoverAssignFileError('FAXEVENT.TXT');
                 end;
               end;
@@ -1738,16 +1775,16 @@ begin
             ReportFaxRecvError;
           end;
           9: begin
-            FaxRecvReadBlockPrint('', 1);
+            FaxRecvReadBlockPrint('', 1, 0);
           end;
           10: begin
             FileMgrClearBuffer(1);
           end;
           11: begin
-            ReportPhoneBkMemory(-2);
+            PhoneBkUpdate2(-2);
           end;
           12: begin
-            ReportDialogsList(DialArea31);
+            ReportDialogsList(DialArea31, 1);
           end;
           13: begin
             FileLockMenu;
@@ -1759,26 +1796,26 @@ begin
         LastKey := 0;
         CloseTermUtil;
       end;
-    until (LastKey=27) or (HostFlag<>0);
+    until (LastKey=27) or (HostFlag7<>0);
     CloseWindow;
     CloseWindow;
-    if FidoFlag26<>0 then begin
+    if FidoFlag27<>0 then begin
       PhoneIOWriteBlockPhonebook(0);
     end;
-    PhonArea4 := Temp46;
-    FileFlag25 := Val64;
-    FileFlag19View := Temp44;
-    FileFlag26View := Temp45;
+    PhonArea4 := Temp45;
+    FileFlag23 := Val61;
+    FileFlag17View := Temp43;
+    FileFlag24View := Temp44;
     freemem(FaxDTotalPtr, 185);                                         { Return the work area to the heap. }
     SetDialer(ImpoFlag, 0);
-    ReportDialogsCarrier3(ModeFlag4, ModeFlag9);
+    ReportDialogsCarrier3(ModeFlag4, ModeFlag8);
   end;
 end;
 { Allocate the work area. }
 procedure FaxRecvAllocBufferReceive(Arg: string);
 var
-  Val65: byte;
-  Val66: byte absolute Val65;
+  Val62: byte;
+  Val63: byte absolute Val62; label Branch2;
 begin
   getmem(FaxDTotalPtr, 185);
   fillchar(FaxDTotalPtr^, 185, 0);
@@ -1787,20 +1824,20 @@ begin
     PollFaxRecv;
   end else begin
     if WordAt(Arg, 1)='/PRINT' then begin
-      FaxRecvReadBlockPrint(WordAt(Arg, 2), 0);
+      FaxRecvReadBlockPrint(WordAt(Arg, 2), 0, 0);
     end else begin
       if WordAt(Arg, 1)='/CONVERT' then begin
-        ImpoFlag7Text := WordAt(Arg, 2);
-        if GetStrUtil8([58, 92], ImpoFlag7Text)=0 then begin
-          ImpoFlag7Text := AddBackslash(ShellDirectory)+ImpoFlag7Text;
+        ImpoFlag8Text := WordAt(Arg, 2);
+        if GetStrUtil8([58, 92], ImpoFlag8Text)=0 then begin
+          ImpoFlag8Text := AddBackslash(ShellDirectory)+ImpoFlag8Text;
         end;
-        if RunFaxConv(ImpoFlag7Text)=0 then begin
-          if RunFaxConv2(ImpoFlag7Text, 0, ImpoFlag7Text, 0)=0 then begin
+        if RunFaxConv(ImpoFlag8Text)=0 then begin
+          if RunFaxConv2(ImpoFlag8Text, 0, ImpoFlag8Text, 0)=0 then begin
           end;
         end else begin
-          FidoFlag23 := byte(pos('/DCX', Arg)<>0);
-          FileFlag33 := byte(pos('/HALF', Arg)<>0);
-          ShowFaxConvError(FidoFlag23, FileFlag33, ImpoFlag7Text, 0);
+          FidoFlag25 := byte(pos('/DCX', Arg)<>0);
+          ImpoFlag7 := byte(pos('/HALF', Arg)<>0);
+          ShowFaxConvError(FidoFlag25, ImpoFlag7, ImpoFlag8Text, 0);
         end;
         CloseWindows2;
         RunWindows3;
@@ -1819,38 +1856,46 @@ begin
         end else begin
           if WordAt(Arg, 2)='/SEND' then begin
             TOctetView5(Arg).v := 0;
-            for FileNum19 := 1 to paramcount do begin
-              Arg := Arg+paramstr(FileNum19)+' ';
+            for CallNum := 1 to paramcount do begin
+              Arg := Arg+paramstr(CallNum)+' ';
             end;
-            if InfoFlag83<>0 then begin
+            if FidoFlag12<>0 then begin
               PhoneIOReadBlockPhonebook;
-              if FidoFlag26<>0 then begin
+              if FidoFlag27<>0 then begin
                 PhonArea4 := FaxRArea6;
                 KeysPosn := 0;
               end;
             end;
-            Val66 := 0;
-            ImpoFlag7Text := WordAt(Arg, 3);
-            if RunFaxConv(ImpoFlag7Text)=0 then begin
-              if RunFaxConv2(ImpoFlag7Text, 0, ImpoFlag7Text, 1)=0 then begin
-                HostFlag := 6;
+            Val63 := 0;
+            ImpoFlag8Text := WordAt(Arg, 3);
+            if RunFaxConv(ImpoFlag8Text)=0 then begin
+              if RunFaxConv2(ImpoFlag8Text, 0, ImpoFlag8Text, 1)=0 then begin
+                HostFlag7 := 6;
                 exit;
               end;
-              Val66 := 1;
+              Val63 := 1;
             end;
-            HostFlag := RunFaxDial2(ImpoFlag7Text, FaxSArea2, WordAt(Arg, 4), FaxRArea8, ReplaceChars(paramstr(5), [95],
-  32),
+            HostFlag7 := FaxDialGet(ImpoFlag8Text, StarFlag22View, WordAt(Arg, 4), FaxRArea8, ReplaceChars(paramstr(5),
+  [95], 32),
 ReplaceChars(paramstr(6), [95], 32), FaxRArea5, FaxRFlag15);
-            if Val66<>0 then begin
-              EraseFile(ImpoFlag7Text);
+            if Val63<>0 then begin
+              EraseFile(ImpoFlag8Text);
             end;
           end else begin
-            HostFlag := 6;
+            if WordAt(Arg, 1)='/FAX' then begin
+              freemem(FaxDTotalPtr, 185);                               { Return the work area to the heap. }
+              FaxRecvAllocBufferFile;
+              goto Branch2;
+            end else begin
+              HostFlag7 := 6;
+            end;
           end;
         end;
       end;
     end;
   end;
-  freemem(FaxDTotalPtr, 185);                                           { Return the work area to the heap. }
+  freemem(FaxDTotalPtr, 185);
+  Branch2: ;
+  LastKey := 65535;
 end;
 end.

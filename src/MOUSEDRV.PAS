@@ -28,7 +28,7 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, OpCrt;
 var
   MousBufCount: longint absolute MousBuf;
-  MouseKeysBuffer: array[0..1] of word absolute MouseKeys;
+  KeysFlag6Buffer: array[0..1] of word absolute KeysFlag6;
   MouseBitCountBuffer: array[0..1] of byte absolute MouseBitCount;
   ExitAddress: longint absolute ExitProc;                         { Previous termination routine }
   Slot5: pointer absolute ExitProc;
@@ -69,7 +69,7 @@ begin
       end;
       Val2 := MousFlag3;
     end;
-    if DialFlag4<>0 then begin
+    if DialFlag5<>0 then begin
       Val6 := MouseBitCountBuffer[Temp];
       Val4 := MousFlag3;
       while (Val4 and Val2)<>0 do begin
@@ -87,9 +87,9 @@ begin
     asm
       cli
     end;
-    GetMouseDrv2 := MouseKeysBuffer[Temp];
-    PhonFlag15 := SetuFlag2;
-    PhonFlag16 := MouseKeys;
+    GetMouseDrv2 := KeysFlag6Buffer[Temp];
+    PhonFlag9 := SetuFlag2;
+    PhonFlag10 := KeysFlag6;
     asm
       sti
     end;

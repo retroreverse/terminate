@@ -15,15 +15,15 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, FileLock, ApFax, KeyInput, Windows, ApMisc, StrCase, OpCrt;
 var
   FaxSignatureView: TCharArray6 absolute FaxSignature;
-  LastKey: word absolute WinPFlag8;                               { Most recent keystroke }
-  FaxSFlag10Text: string absolute FaxSFlag10;
+  LastKey: word absolute WinPFlag9;                               { Most recent keystroke }
+  FaxSFlag11Text: string absolute FaxSFlag11;
 { Run fax conv. }
 function RunFaxConv(Arg: TStr79): byte;
 var
-  Buf190: array[1..128] of byte;
-  Temp: file absolute Buf190;
-  Buf191: array[1..64] of byte;
-  Val: byte absolute Buf191;
+  Buf194: array[1..128] of byte;
+  Temp: file absolute Buf194;
+  Buf195: array[1..64] of byte;
+  Val: byte absolute Buf195;
   { Read the next block. }
   function FaxConvReadBlock(var Temp2): byte;
   begin
@@ -86,12 +86,12 @@ end;
 { Check the result of the port operation. }
 function FaxConvCheckStatusLine(Arg: pointer; Arg2: word; Arg3: word): byte;
 var
-  Buf192: array[1..5] of byte;
-  Val4: byte absolute Buf192;
-  Temp3: longint absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Val5: byte absolute Buf193;
-  Temp4: integer absolute Buf193;
+  Buf196: array[1..5] of byte;
+  Val4: byte absolute Buf196;
+  Temp3: longint absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Val5: byte absolute Buf197;
+  Temp4: integer absolute Buf197;
 begin
   SetApFax2(Arg, Val4, Val5);
   if (PortStatus mod 10000)=9972 then begin
@@ -109,13 +109,13 @@ end;
 { Get fax conv. }
 function GetFaxConv(Arg: TStr79): byte;
 var
-  Buf194: array[1..68] of byte;
-  Temp5: TStr67 absolute Buf194;
-  Buf195: array[1..10] of byte;
-  Temp6: TStr8 absolute Buf195;
-  Buf196: array[1..6] of byte;
-  Temp7: string absolute Buf196;
-  Temp8: TStr4 absolute Buf196;
+  Buf198: array[1..68] of byte;
+  Temp5: TStr67 absolute Buf198;
+  Buf199: array[1..10] of byte;
+  Temp6: TStr8 absolute Buf199;
+  Buf200: array[1..6] of byte;
+  Temp7: string absolute Buf200;
+  Temp8: TStr4 absolute Buf200;
 begin
   fsplit(Arg, Temp5, Temp6, Temp8);
   if Temp7='.PCX' then begin
@@ -137,9 +137,9 @@ function RunFaxConv2(Arg: TStr79; Arg2: byte; var Arg3; Arg4: byte): byte;
 var
   Val6: byte;
   Val7: byte absolute Val6;
-  Buf197: array[1..5] of byte;
-  Val8: byte absolute Buf197;
-  Addr: pointer absolute Buf197;
+  Buf201: array[1..5] of byte;
+  Val8: byte absolute Buf201;
+  Addr: pointer absolute Buf201;
   Val9: byte;
   Val10: byte absolute Val9;
   { Window for Converting. }
@@ -179,7 +179,7 @@ var
   end;
 begin
   RunFaxConv2 := 0;
-  OpenWindow(CentreCol - 38, 2, CentreCol + 39, 13, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Converting ');
+  OpenWindow(CentreCol - 38, 2, CentreCol + 39, 13, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Converting ');
   {$I+}writeln(output); {$I-}
   Val10 := GetFaxConv(Arg);
   case Val10 of
@@ -200,21 +200,21 @@ begin
     CloseWindow;
   end else begin
     if Arg4<>0 then begin
-      SetApFax3(Addr, FaxSArea4);
+      SetApFax3(Addr, FaxSArea2);
     end else begin
       SetApFax3(Addr, StrCaseCopyText5(Arg));
     end;
     SetApFax(Addr, @FaxConvCheckStatusLine);
-    SetApFax7(Addr, FaxSFlag6);
-    SetApFax5(Addr, FaxSNum3, FaxSFlag7);
+    SetApFax7(Addr, FaxSFlag7);
+    SetApFax5(Addr, FaxSNum3, FaxSFlag8);
     SetApFax8(Addr, FaxCFlag);
     SetApFax4(Addr, FaxRArea3);
     if Val10=1 then begin
-      FaxCArea := FaxCArea5+InfoArea190;
+      FaxCArea := FaxCArea5+InfoArea197;
       Val7 := 1;
-      if FaxSFlag10<>0 then begin
-        {$I+}write(output, 'Loading HP font '+FaxCArea5+FaxSFlag10Text+'        '); {$I-}
-        if RunApFax6(Addr, FaxCArea5+FaxSFlag10Text, FaxCFlag)<>0 then begin
+      if FaxSFlag11<>0 then begin
+        {$I+}write(output, 'Loading HP font '+FaxCArea5+FaxSFlag11Text+'        '); {$I-}
+        if RunApFax6(Addr, FaxCArea5+FaxSFlag11Text, FaxCFlag)<>0 then begin
           {$I+}writeln(output); {$I-}
           Val7 := 0;
         end else begin
@@ -239,7 +239,7 @@ begin
     end;
     {$I+}writeln(output, 'Input file : '+GetFaxConvFile(Val10)+' '+Arg); {$I-}
     if Arg4<>0 then begin
-      TStr79(Arg3) := FaxSArea4+RunApFax3(StrCaseCopyText3(Arg), FaxRArea);
+      TStr79(Arg3) := FaxSArea2+RunApFax3(StrCaseCopyText3(Arg), FaxRArea);
     end else begin
       TStr79(Arg3) := GetStrCase(StrCaseCopyText5(Arg))+RunApFax3(StrCaseCopyText3(Arg), FaxRArea);
     end;
@@ -277,27 +277,27 @@ begin
     end;
   end else begin
     FaxConvWriteText := 0;
-    inc(FileNum19);
-    if (FileNum19 mod 10)=0 then begin
-      {$I+}write(output, #8#8#8#8#8, FileNum19: 5); {$I-}
+    inc(CallNum);
+    if (CallNum mod 10)=0 then begin
+      {$I+}write(output, #8#8#8#8#8, CallNum: 5); {$I-}
     end;
   end;
 end;
 { Window for Converting. }
 function ShowFaxConvError(Arg: byte; Arg2: byte; Arg3: TStr79; Arg4: byte): byte;
 var
-  Buf198: array[1..4] of byte;
-  Val13: byte absolute Buf198;
-  Total8: longint absolute Buf198;
-  Addr2: pointer absolute Buf198;
-  Buf196: array[1..80] of byte;
-  Temp9: TStr79 absolute Buf196;
-  Buf199: array[1..2] of byte;
-  Num6: word absolute Buf199;
+  Buf202: array[1..4] of byte;
+  Val13: byte absolute Buf202;
+  Total8: longint absolute Buf202;
+  Addr2: pointer absolute Buf202;
+  Buf200: array[1..80] of byte;
+  Temp9: TStr79 absolute Buf200;
+  Buf203: array[1..2] of byte;
+  Num6: word absolute Buf203;
 begin
-  OpenWindow(CentreCol - 38, 3, CentreCol + 39, 7, SetuFlag31, SetuFlag33, 3, 1, SetuFlag32, ' Converting ');
+  OpenWindow(CentreCol - 38, 3, CentreCol + 39, 7, ConfFlag30, UserFlag9, 3, 1, HostFlag27, ' Converting ');
   if Arg4<>0 then begin
-    Temp9 := FaxSArea4+FaxConvCopyText(Arg3);
+    Temp9 := FaxSArea2+FaxConvCopyText(Arg3);
   end else begin
     Temp9 := GetStrCase(StrCaseCopyText5(Arg3))+FaxConvCopyText(Arg3);
   end;
@@ -321,7 +321,7 @@ begin
     end;
     {$I+}write(output, #13#10'converting raster line:    '); {$I-}
     SetApFax13(PPointerAt4(Total8)^.v, @FaxConvWriteText);
-    FileNum19 := 0;
+    CallNum := 0;
     if Arg<>0 then begin
       ApFaxWriteBlock8(Addr2, Arg3, Temp9);
     end else begin

@@ -17,13 +17,13 @@ var
 { Call the communications data. }
 function RunApMisc(Arg: word): string;
 var
-  Buf190: array[1..256] of byte;
-  Temp: string absolute Buf190;
+  Buf194: array[1..256] of byte;
+  Temp: string absolute Buf194;
   { Convert the number to text. }
   function ApMiscFormatNumberFile(Num6: word): string;
   var
-    Buf191: array[1..256] of byte;
-    Temp2: string absolute Buf191;
+    Buf195: array[1..256] of byte;
+    Temp2: string absolute Buf195;
   begin
     str(Num6, Temp2);
     ApMiscFormatNumberFile := Temp2;
@@ -418,11 +418,11 @@ end;
 { Update crc kermit. }
 function UpdateCrcKermit(Arg: byte; Arg2: word): word;
 var
-  Buf192: array[1..2] of byte;
-  Num7: word absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Val: byte absolute Buf193;
-  Num8: word absolute Buf193;
+  Buf196: array[1..2] of byte;
+  Num7: word absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Val: byte absolute Buf197;
+  Num8: word absolute Buf197;
 begin
   for Num7 := 0 to 7 do begin
     Num8 := Arg xor Arg2;

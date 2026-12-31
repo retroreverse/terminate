@@ -15,19 +15,19 @@ code    segment byte public
 code    ends
 data    segment word public
         extrn   MousBuf:word
-        extrn   DefNum:word
+        extrn   DefNum3:word
         extrn   MousFlag:byte
         extrn   MousFlag2:byte
         extrn   MousFlag3:byte
         extrn   SetuFlag2:byte
-        extrn   MouseKeys:byte
+        extrn   KeysFlag6:byte
         extrn   MousFlag4:byte
-        extrn   Flag56:byte
-        extrn   MousFlag5:byte
         extrn   Flag58:byte
-        extrn   Flag59:byte
+        extrn   MousFlag5:byte
         extrn   Flag60:byte
         extrn   Flag61:byte
+        extrn   Flag62:byte
+        extrn   Flag63:byte
         extrn   MousFlag6:byte
         extrn   MousFlag7:byte
         extrn   MousFlag8:byte
@@ -39,8 +39,8 @@ ResetMouse:
         mov byte ptr MousFlag5,0
         mov byte ptr MousFlag4,0
         mov byte ptr MousFlag6,0
-        mov byte ptr Flag56,0
-        mov word ptr DefNum,0
+        mov byte ptr Flag58,0
+        mov word ptr DefNum3,0
         mov word ptr MousBuf,0
         mov byte ptr MousFlag,0
         mov byte ptr MousFlag2,0
@@ -55,7 +55,7 @@ ResetMouse:
         cmp ax,0FFFFh
         jne Branch
         inc byte ptr MousFlag4
-        mov byte ptr Flag56,bl
+        mov byte ptr Flag58,bl
 Branch:
         retf
 
@@ -96,18 +96,18 @@ Branch5:
 Branch6:
         mul bl
         retn
-        retn
+        db 0C3h
 Branch7:
         push bx
         cmp ax,0
         jg Branch8
-        mov al,byte ptr Flag59
+        mov al,byte ptr Flag61
         jmp short Branch9
 Branch8:
         mov bl,8
         div bl
 Branch9:
-        sub al,byte ptr Flag59
+        sub al,byte ptr Flag61
         inc al
         pop bx
         retn
@@ -115,7 +115,7 @@ Branch10:
         push bx
         cmp ax,0
         jg Branch11
-        mov al,byte ptr Flag58
+        mov al,byte ptr Flag60
         jmp short Branch12
 Branch11:
         mov bl,8
@@ -125,7 +125,7 @@ Branch11:
 Branch13:
         div bl
 Branch12:
-        sub al,byte ptr Flag58
+        sub al,byte ptr Flag60
         inc al
         pop bx
         retn
@@ -155,12 +155,12 @@ Branch14:
         ja Branch15
         cmp ah,byte ptr MousFlag8
         jae Branch15
-        mov byte ptr Flag58,bl
-        mov byte ptr Flag59,al
+        mov byte ptr Flag60,bl
+        mov byte ptr Flag61,al
         inc bh
-        mov byte ptr Flag60,bh
+        mov byte ptr Flag62,bh
         inc ah
-        mov byte ptr Flag61,ah
+        mov byte ptr Flag63,ah
         inc bl
         call near ptr Branch5
         mov cx,ax
@@ -259,7 +259,7 @@ MouseEvent:
         mov byte ptr SetuFlag2,al
         mov ax,dx
         call near ptr Branch7
-        mov byte ptr MouseKeys,al
+        mov byte ptr KeysFlag6,al
         pop ax
         test byte ptr MousFlag,al
         je Branch23
@@ -329,7 +329,7 @@ Branch27:
         int 33h                         ; Mouse driver
         mov ax,dx
         call near ptr Branch7
-        mov byte ptr MouseKeys,al
+        mov byte ptr KeysFlag6,al
         retf
 
 ; Set Mouse Pos.
@@ -342,12 +342,12 @@ Branch28:
         push bp
         mov bp,sp
         mov cl,byte ptr [bp+6]
-        add cl,byte ptr Flag59
-        cmp cl,byte ptr Flag61
+        add cl,byte ptr Flag61
+        cmp cl,byte ptr Flag63
         ja Branch29
         mov bl,byte ptr [bp+8]
-        add bl,byte ptr Flag58
-        cmp bl,byte ptr Flag60
+        add bl,byte ptr Flag60
+        cmp bl,byte ptr Flag62
         ja Branch29
         call near ptr Branch5
         mov bl,cl

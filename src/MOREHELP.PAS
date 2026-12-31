@@ -8,7 +8,7 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, StrUtil;
 var
   DialTotalBuffer: array[0..1] of longint absolute DialTotal;
-  Slot105: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf7;
+  Slot121: array[0..1] of record v: byte; f: array[1..189] of byte end absolute UserBuf7;
   UserBuf7Buffer: array[0..1] of TStr189 absolute UserBuf7;
 { Set more help system. }
 procedure SetMoreHelpSystem;
@@ -17,7 +17,7 @@ begin
   HelpArea4 := 'Number that should be dialed (prefix+NUMBER+suffix)';
   HelpArea5 := 'Which device to use when calling this number';
   HelpArea6 := 'Username to use when using IEMSI or autologin';
-  if (Slot105[POctetAt107(DialTotalBuffer[PhonPosn2])^.v].v)<>0 then begin
+  if (Slot121[POctetAt107(DialTotalBuffer[PhonPosn2])^.v].v)<>0 then begin
     HelpArea7 := 'If blank then use '''+UserBuf7Buffer[POctetAt107(DialTotalBuffer[PhonPosn2])^.v]+''' from userprofile';
   end else begin
     HelpArea7 := 'If blank then use password from userprofile, currently blank';
@@ -33,7 +33,7 @@ begin
   HelpArea16 := 'Where to place downloads by default';
   HelpArea17 := 'If blank, default terminal .KBD file will be loaded. DEL to remove.';
   HelpArea18 := 'Load which translation-table before dialing. DEL to remove.';
-  HelpArea19 := 'Alt-L to edit capture, Auto-open capture is '+OnOff(SetuFlag75);
+  HelpArea19 := 'Alt-L to edit capture, Auto-open capture is '+OnOff(SetuFlag50)+'. Use PRN or LPTx for printer';
   HelpArea20 := 'Alt-N to edit file. Notes are placed in the phone path. DEL to remove.';
   HelpArea21 := 'Reset date';
   HelpArea22 := 'Total time used on system / How many connects on system';

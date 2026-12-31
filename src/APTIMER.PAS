@@ -15,7 +15,7 @@ procedure CalibrateDelay;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 type
-  TFields=record case byte of 0: (Total8: longint); 1: (Buf190: array[0..3] of byte; Total9: longint) end;
+  TFields=record case byte of 0: (Total8: longint); 1: (Buf194: array[0..3] of byte; Total9: longint) end;
   PFields=^TFields;
 var
   TimeTotalPtr: pointer absolute TimeTotal;
@@ -67,8 +67,8 @@ end;
 { Return the time since the timer started. }
 function ElapsedTime(Timer: TByteArray8): longint;
 var
-  Buf191: array[1..4] of byte;
-  Total11: longint absolute Buf191;
+  Buf195: array[1..4] of byte;
+  Total11: longint absolute Buf195;
 begin
   Total11 := PLongAt0(TimeTotal)^;
   if Total11>=(TLongView(Timer).v) then begin
@@ -85,13 +85,13 @@ end;
 { Delay . }
 procedure Delay(Arg: word);
 var
-  Buf192: array[1..4] of byte;
-  Total12: longint absolute Buf192;
-  Addr: pointer absolute Buf192;
-  Buf193: array[1..2] of byte;
-  Num6: word absolute Buf193;
-  Buf194: array[1..2] of byte;
-  Num7: word absolute Buf194;
+  Buf196: array[1..4] of byte;
+  Total12: longint absolute Buf196;
+  Addr: pointer absolute Buf196;
+  Buf197: array[1..2] of byte;
+  Num6: word absolute Buf197;
+  Buf198: array[1..2] of byte;
+  Num7: word absolute Buf198;
   Val4: byte;
   Val5: byte absolute Val4;
   Val: byte;
@@ -118,10 +118,10 @@ end;
 { Calibrate delay. }
 procedure CalibrateDelay;
 var
-  Buf195: array[1..2] of byte;
-  Num10: word absolute Buf195;
-  Buf192: array[1..2] of byte;
-  Num11: word absolute Buf192;
+  Buf199: array[1..2] of byte;
+  Num10: word absolute Buf199;
+  Buf196: array[1..2] of byte;
+  Num11: word absolute Buf196;
   Val7: byte;
   Val8: byte absolute Val7;
   Val: byte;

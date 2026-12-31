@@ -8,15 +8,15 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars, MoreHelp, StrUtil;
 var
   ModeBufBuffer: array[0..1] of TStr80 absolute ModeBuf;
-  DialFlag11View: TStr1 absolute DialFlag11;
+  DialFlag12View: TStr1 absolute DialFlag12;
   ZoneFlagView: TStr1 absolute ZoneFlag;
-  UIFlag34View: TStr1 absolute UIFlag34;
-  InfoFlag41View: TStr1 absolute InfoFlag41;
+  UIFlag31View: TStr1 absolute UIFlag31;
+  InfoFlag30View: TStr1 absolute InfoFlag30;
 { Format help list files. }
 procedure FormatHelpListFiles(Arg: byte);
 var
-  Buf190: array[1..2] of byte;
-  Num6: word absolute Buf190;
+  Buf194: array[1..2] of byte;
+  Num6: word absolute Buf194;
 begin
   case Arg of
     0: begin
@@ -55,6 +55,8 @@ begin
       HelpArea18 := 'If On then codepage 850 frame-characters always will be used, Off=AutoDetect';
       HelpArea19 := 'Run SCANMODE (made by Keld R. Hansen), detect and import all textmodes on VGA';
       HelpArea20 := 'Use intensity instead of blink/flashing colors. Does not work on all adapters.';
+      HelpArea21 := 'Avoid using high ASCII characters in menus.';
+      HelpArea22 := 'Use external definable sound files UTILS\CONNECT.SND etc.';
     end;
     2: begin
       HelpArea3 := 'Complete sets of colors';
@@ -75,7 +77,7 @@ begin
     end;
     4: begin
       for Num6 := 1 to 10 do begin
-        ModeBufBuffer[Num6] := 'Select device to change. SPACE to select default/startup ('+chr(FileFlag17)+')';
+        ModeBufBuffer[Num6] := 'Select device to change. SPACE to select default/startup ('+chr(FileFlag15)+')';
       end;
       HelpArea14 := 'Change UART address, IRQ and vector';
       HelpArea15 := 'Test base address for which IRQ is in use';
@@ -126,15 +128,15 @@ begin
       HelpArea10 := 'Terminate will exit if below this value, 0 will never check diskspace';
       HelpArea11 := 'Which character to use when tagging anywhere';
       HelpArea12 := 'Which character to use in background when editing field';
-      HelpArea13 := 'After '+LongStr(SetuFlag42)+' minutes online, you will be reminded, 0=Disable';
+      HelpArea13 := 'After '+LongStr(SetuFlag17)+' minutes online, you will be reminded, 0=Disable';
       HelpArea14 := 'How long to keep certain windows on screen, 1/10 seconds';
       HelpArea15 := 'Halve logfile when bigger than X kilobytes, 0=disable adjustment';
       HelpArea16 := 'Exit Terminate if nothing happens in X seconds, 0=Don''t exit';
       HelpArea17 := 'Force sound ON/off within a certain period of time. Enable: 00:00 - 00:00';
       HelpArea18 := 'Generate passwords if empty field, 0=Off, 1-24=length of passwords';
-      HelpArea19 := 'Values: 1'+InfoFlag41View+'999'+UIFlag34View+'95, Date: 01'+DialFlag11View+'jan'+DialFlag11View+
+      HelpArea19 := 'Values: 1'+InfoFlag30View+'999'+UIFlag31View+'95, Date: 01'+DialFlag12View+'jan'+DialFlag12View+
   '1980, Time: 23'+ZoneFlagView+
-'59'+ZoneFlagView+'59  Lines: '+RepeatChar(CallFlag2, 10);
+'59'+ZoneFlagView+'59  Lines: '+RepeatChar(CallFlag3, 10);
       HelpArea20 := 'Disable drives in the filefinder, use this to turn off CD-ROM''s or slow HD''s';
       HelpArea21 := 'When starting the filemanager, scan these drives, turn slow drives off';
       HelpArea22 := 'Release scrollback buffer when calling external program';
@@ -194,9 +196,10 @@ begin
       HelpArea15 := 'Append to old capture file without asking';
       HelpArea16 := 'On=Save everything received, Off=Filter off control codes';
       HelpArea17 := 'To capture all keystrokes entered in terminal mode, turn this on';
-      HelpArea19 := 'When browsing menus or dialing, only show passwords when actually editing them';
-      HelpArea20 := 'Search PASSWORD.BAD and test if password should not be used';
-      HelpArea21 := 'Encrypt configuration and phonebook, next time they are saved';
+      HelpArea18 := 'Use special feature to capture keystrokes and ASCII value';
+      HelpArea20 := 'When browsing menus or dialing, only show passwords when actually editing them';
+      HelpArea21 := 'Search PASSWORD.BAD and test if password should not be used';
+      HelpArea22 := 'Encrypt configuration and phonebook, next time they are saved';
       HelpArea23 := 'Ask ARE YOU SURE? when pressing Alt-X';
       HelpArea24 := 'Ask ARE YOU SURE? when pressing Alt-H';
     end;
@@ -214,9 +217,11 @@ begin
       HelpArea15 := 'Mini-fileselector: On=Sort files on name, Off=Sort files on time';
       HelpArea16 := 'When calling an external program, show program and parameters on screen';
       HelpArea17 := 'Jump one down, when tagging in some menus';
-      HelpArea18 := 'Enable/Disable bars and left window while transfering files';
+      HelpArea18 := 'Enable/Disable bars and right window while transfering files';
       HelpArea19 := 'Release timeslices when transfering files, only for fast machines';
       HelpArea20 := 'Allow words to be wrapped in the Fullscreen Chatter';
+      HelpArea21 := 'Capture EMSI information in EMSI.TXT, mostly used for debugging';
+      HelpArea22 := 'Remove the Alt-K screen, which is displayed first time you press Alt-K';
       HelpArea24 := 'Reset all toggles to default setting';
     end;
     15: begin
@@ -241,6 +246,7 @@ begin
       HelpArea21 := 'Reply packets from your QWK offline mailreader that will be deleted after upload';
       HelpArea22 := 'Where to keep semaphore files';
       HelpArea23 := 'Which semaphore file should make Terminate exit';
+      HelpArea24 := 'Alt-F6,F: Location of filelists from other systems';
     end;
     16: begin
       HelpArea3 := 'Select either wildcards or a default download directory';
@@ -291,7 +297,8 @@ begin
     end;
     21: begin
       for Num6 := 1 to 12 do begin
-        ModeBufBuffer[Num6] := 'External protocol  SPACE to toggle use';
+        ModeBufBuffer[Num6] := 'External protocol  ^'+LongStr(FileFlag14)+'SPACE^'+LongStr(UserFlag9)+
+' to toggle use  ^'+LongStr(FileFlag14)+'þ^'+LongStr(UserFlag9)+' = Enabled';
       end;
     end;
     22: begin
@@ -370,7 +377,7 @@ begin
       HelpArea8 := 'Show costs/time after a call';
       HelpArea9 := 'Start calculating as soon as the number is dialed';
       HelpArea10 := 'US,DM,Kr. used when showing costs';
-      HelpArea11 := 'When printing units: 0=1000, 1=100'+UIFlag34View+'0, 2=10'+UIFlag34View+'00, 3=1'+UIFlag34View+'000';
+      HelpArea11 := 'When printing units: 0=1000, 1=100'+UIFlag31View+'0, 2=10'+UIFlag31View+'00, 3=1'+UIFlag31View+'000';
       HelpArea12 := '0=Use units/min, X=amount to add every Y second. Y=Costs in editor';
       HelpArea13 := 'Ask to hang up when max costs is exceeded value, 0 = Disable';
       HelpArea14 := 'Show warning message when maximum costs for current day was exceeded, 0=Disable';
@@ -386,7 +393,7 @@ begin
     31: begin
       HelpArea3 := 'Normal operations require Echo OFF';
       HelpArea4 := 'Strip bit 7 from incoming data';
-      HelpArea5 := 'Should Backspace deletey character or just move cursor one position back';
+      HelpArea5 := 'Should Backspace delete character or just move cursor one position back';
       HelpArea6 := 'Color of entry in phonebook';
     end;
   end;

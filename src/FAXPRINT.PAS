@@ -69,102 +69,102 @@ type
   TDataFields5=record case byte of 0: (p: array[0..217] of byte; v: word) end; PField9=^TDataFields5;
   THandler=function(Arg7: word): byte;
   THandler2=function(Arg7: word; Arg: word): byte;
-  TFields=record case byte of 0: (Buf190: array[0..127] of byte; Temp: TStr79); 1: (Buf191: array[0..301] of byte;
-Num6: word); 2: (Buf192: array[0..307] of byte; Val: byte); 3: (Buf193: array[0..307] of byte; Addr: pointer); 4: (
-  Buf194: array[0..303] of byte; Val2: byte); 5: (Buf195: array[0..303] of byte; Addr2: pointer); 6: (Buf196:
+  TFields=record case byte of 0: (Buf194: array[0..127] of byte; Temp: TStr79); 1: (Buf195: array[0..301] of byte;
+Num6: word); 2: (Buf196: array[0..307] of byte; Val: byte); 3: (Buf197: array[0..307] of byte; Addr: pointer); 4: (
+  Buf198: array[0..303] of byte; Val2: byte); 5: (Buf199: array[0..303] of byte; Addr2: pointer); 6: (Buf200:
   array[0..323] of
-byte; Val3: byte); 7: (Buf197: array[0..323] of byte; Addr3: pointer); 8: (Buf198: array[0..311] of byte; Total8:
+byte; Val3: byte); 7: (Buf201: array[0..323] of byte; Addr3: pointer); 8: (Buf202: array[0..311] of byte; Total8:
   longint);
- 9: (Buf199: array[0..315] of byte; Total9: longint); 10: (Buf200: array[0..319] of byte; Total10: longint) end;
+ 9: (Buf203: array[0..315] of byte; Total9: longint); 10: (Buf204: array[0..319] of byte; Total10: longint) end;
   PFields=^TFields;
-  TFields2=record case byte of 0: (Buf201: array[0..323] of byte; Val4: byte); 1: (Buf202: array[0..303] of byte;
-Val5: byte); 2: (Buf203: array[0..307] of byte; Val6: byte) end; PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf190: array[0..323] of byte; Val3: byte); 1: (Buf191: array[0..303] of byte;
-Val2: byte); 2: (Buf192: array[0..307] of byte; Val: byte) end; PFields3=^TFields3;
-  TFields4=record case byte of 0: (Buf190: array[0..301] of byte; Num6: word) end; PFields4=^TFields4;
-  TFields5=record case byte of 0: (Buf190: array[0..301] of byte; Num6: word) end; PFields5=^TFields5;
-  TFields6=record case byte of 0: (Buf190: array[0..315] of byte; Total9: longint); 1: (Buf191: array[0..315] of byte;
+  TFields2=record case byte of 0: (Buf205: array[0..323] of byte; Val4: byte); 1: (Buf206: array[0..303] of byte;
+Val5: byte); 2: (Buf207: array[0..307] of byte; Val6: byte) end; PFields2=^TFields2;
+  TFields3=record case byte of 0: (Buf194: array[0..323] of byte; Val3: byte); 1: (Buf195: array[0..303] of byte;
+Val2: byte); 2: (Buf196: array[0..307] of byte; Val: byte) end; PFields3=^TFields3;
+  TFields4=record case byte of 0: (Buf194: array[0..301] of byte; Num6: word) end; PFields4=^TFields4;
+  TFields5=record case byte of 0: (Buf194: array[0..301] of byte; Num6: word) end; PFields5=^TFields5;
+  TFields6=record case byte of 0: (Buf194: array[0..315] of byte; Total9: longint); 1: (Buf195: array[0..315] of byte;
 Temp2: THandler) end; PFields6=^TFields6;
-  TFields7=record case byte of 0: (Buf190: array[0..311] of byte; Total8: longint); 1: (Buf191: array[0..311] of byte;
+  TFields7=record case byte of 0: (Buf194: array[0..311] of byte; Total8: longint); 1: (Buf195: array[0..311] of byte;
 Temp3: THandler2) end; PFields7=^TFields7;
-  TFields8=record case byte of 0: (Buf190: array[0..319] of byte; Total10: longint); 1: (Buf191: array[0..319] of byte;
+  TFields8=record case byte of 0: (Buf194: array[0..319] of byte; Total10: longint); 1: (Buf195: array[0..319] of byte;
 Temp4: THandler2) end; PFields8=^TFields8;
-  TFields9=record case byte of 0: (Temp5: file); 1: (Buf191: array[0..127] of byte; Temp6: string); 2: (Val7: byte); 3: (
-  Buf193: array[0..207] of byte; Num7: word) end; PFields9=^TFields9;
-  TFields10=record case byte of 0: (Temp5: file); 1: (Buf191: array[0..307] of byte; Addr: pointer); 2: (
-  Buf192: array[0..207] of byte; Num7: word) end; PFields10=^TFields10;
-  TFields11=record case byte of 0: (Buf190: array[0..207] of byte; Num7: word); 1: (Temp5: file) end;
+  TFields9=record case byte of 0: (Temp5: file); 1: (Buf195: array[0..127] of byte; Temp6: string); 2: (Val7: byte); 3: (
+  Buf197: array[0..207] of byte; Num7: word) end; PFields9=^TFields9;
+  TFields10=record case byte of 0: (Temp5: file); 1: (Buf195: array[0..307] of byte; Addr: pointer); 2: (
+  Buf196: array[0..207] of byte; Num7: word) end; PFields10=^TFields10;
+  TFields11=record case byte of 0: (Buf194: array[0..207] of byte; Num7: word); 1: (Temp5: file) end;
   PFields11=^TFields11;
-  TFields12=record case byte of 0: (Buf190: array[0..207] of byte; Num7: word); 1: (Buf191: array[0..307] of byte;
+  TFields12=record case byte of 0: (Buf194: array[0..207] of byte; Num7: word); 1: (Buf195: array[0..307] of byte;
 Total11: longint) end; PFields12=^TFields12;
-  TFields13=record case byte of 0: (Buf190: array[0..219] of byte; Temp7: string); 1: (Buf191: array[0..213] of byte;
+  TFields13=record case byte of 0: (Buf194: array[0..219] of byte; Temp7: string); 1: (Buf195: array[0..213] of byte;
 Num8: word) end; PFields13=^TFields13;
-  TFields14=record case byte of 0: (Buf190: array[0..329] of byte; Val8: byte); 1: (Buf191: array[0..303] of byte;
-Addr2: pointer); 2: (Buf192: array[0..213] of byte; Num8: word); 3: (Buf193: array[0..330] of byte; Val9: byte); 4: (
-  Buf194: array[0..209] of byte; Num9: word) end; PFields14=^TFields14;
-  TFields15=record case byte of 0: (Buf190: array[0..329] of byte; Val8: byte); 1: (Buf191: array[0..303] of byte;
+  TFields14=record case byte of 0: (Buf194: array[0..329] of byte; Val8: byte); 1: (Buf195: array[0..303] of byte;
+Addr2: pointer); 2: (Buf196: array[0..213] of byte; Num8: word); 3: (Buf197: array[0..330] of byte; Val9: byte); 4: (
+  Buf198: array[0..209] of byte; Num9: word) end; PFields14=^TFields14;
+  TFields15=record case byte of 0: (Buf194: array[0..329] of byte; Val8: byte); 1: (Buf195: array[0..303] of byte;
 Addr2: pointer) end; PFields15=^TFields15;
-  TFields16=record case byte of 0: (Buf190: array[0..330] of byte; Val9: byte); 1: (Buf191: array[0..329] of byte;
-Val8: byte); 2: (Buf192: array[0..303] of byte; Addr2: pointer); 3: (Buf193: array[0..209] of byte; Num9: word) end;
+  TFields16=record case byte of 0: (Buf194: array[0..330] of byte; Val9: byte); 1: (Buf195: array[0..329] of byte;
+Val8: byte); 2: (Buf196: array[0..303] of byte; Addr2: pointer); 3: (Buf197: array[0..209] of byte; Num9: word) end;
   PFields16=^TFields16;
-  TFields17=record case byte of 0: (Buf190: array[0..329] of byte; Val8: byte); 1: (Buf191: array[0..303] of byte;
-Addr2: pointer); 2: (Buf192: array[0..213] of byte; Num8: word); 3: (Buf193: array[0..303] of byte; Total12: longint); 4:
+  TFields17=record case byte of 0: (Buf194: array[0..329] of byte; Val8: byte); 1: (Buf195: array[0..303] of byte;
+Addr2: pointer); 2: (Buf196: array[0..213] of byte; Num8: word); 3: (Buf197: array[0..303] of byte; Total12: longint); 4:
   (
-  Buf194: array[0..209] of byte; Num9: word); 5: (Buf195: array[0..217] of byte; Num10: word) end;
+  Buf198: array[0..209] of byte; Num9: word); 5: (Buf199: array[0..217] of byte; Num10: word) end;
   PFields17=^TFields17;
-  TFields18=record case byte of 0: (Buf190: array[0..329] of byte; Val8: byte); 1: (Buf191: array[0..303] of byte;
+  TFields18=record case byte of 0: (Buf194: array[0..329] of byte; Val8: byte); 1: (Buf195: array[0..303] of byte;
 Addr2: pointer) end; PFields18=^TFields18;
-  TFields19=record case byte of 0: (Buf190: array[0..217] of byte; Num10: word); 1: (Buf191: array[0..329] of byte;
-Val8: byte); 2: (Buf192: array[0..303] of byte; Addr2: pointer) end; PFields19=^TFields19;
-  TFields20=record case byte of 0: (Buf201: array[0..209] of byte; Num11: word) end; PFields20=^TFields20;
-  TFields21=record case byte of 0: (Buf190: array[0..327] of byte; Num12: word); 1: (Buf191: array[0..299] of byte;
-Num13: word); 2: (Buf192: array[0..209] of byte; Num9: word); 3: (Buf193: array[0..327] of byte; Idx: integer) end;
+  TFields19=record case byte of 0: (Buf194: array[0..217] of byte; Num10: word); 1: (Buf195: array[0..329] of byte;
+Val8: byte); 2: (Buf196: array[0..303] of byte; Addr2: pointer) end; PFields19=^TFields19;
+  TFields20=record case byte of 0: (Buf205: array[0..209] of byte; Num11: word) end; PFields20=^TFields20;
+  TFields21=record case byte of 0: (Buf194: array[0..327] of byte; Num12: word); 1: (Buf195: array[0..299] of byte;
+Num13: word); 2: (Buf196: array[0..209] of byte; Num9: word); 3: (Buf197: array[0..327] of byte; Idx: integer) end;
   PFields21=^TFields21;
-  TFields22=record case byte of 0: (Buf190: array[0..219] of byte; Temp7: string); 1: (Buf191: array[0..213] of byte;
+  TFields22=record case byte of 0: (Buf194: array[0..219] of byte; Temp7: string); 1: (Buf195: array[0..213] of byte;
 Num8: word) end; PFields22=^TFields22;
-  TFields23=record case byte of 0: (Buf190: array[0..327] of byte; Num12: word); 1: (Buf191: array[0..213] of byte;
-Num8: word); 2: (Buf192: array[0..303] of byte; Addr2: pointer); 3: (Buf193: array[0..217] of byte; Num10: word); 4: (
-  Buf194: array[0..209] of byte; Num9: word) end; PFields23=^TFields23;
-  TFields24=record case byte of 0: (Buf190: array[0..211] of byte; Num14: word); 1: (Buf191: array[0..209] of byte;
-Num9: word); 2: (Buf192: array[0..327] of byte; Num12: word); 3: (Buf193: array[0..213] of byte; Num8: word); 4: (
-  Buf194: array[0..215] of byte; Num15: word); 5: (Buf195: array[0..217] of byte; Num10: word); 6: (Buf196: array[0..217]
+  TFields23=record case byte of 0: (Buf194: array[0..327] of byte; Num12: word); 1: (Buf195: array[0..213] of byte;
+Num8: word); 2: (Buf196: array[0..303] of byte; Addr2: pointer); 3: (Buf197: array[0..217] of byte; Num10: word); 4: (
+  Buf198: array[0..209] of byte; Num9: word) end; PFields23=^TFields23;
+  TFields24=record case byte of 0: (Buf194: array[0..211] of byte; Num14: word); 1: (Buf195: array[0..209] of byte;
+Num9: word); 2: (Buf196: array[0..327] of byte; Num12: word); 3: (Buf197: array[0..213] of byte; Num8: word); 4: (
+  Buf198: array[0..215] of byte; Num15: word); 5: (Buf199: array[0..217] of byte; Num10: word); 6: (Buf200: array[0..217]
   of byte;
-Val10: byte); 7: (Buf197: array[0..323] of byte; Addr3: pointer); 8: (Buf198: array[0..303] of byte; Addr2: pointer) end;
+Val10: byte); 7: (Buf201: array[0..323] of byte; Addr3: pointer); 8: (Buf202: array[0..303] of byte; Addr2: pointer) end;
   PFields24=^TFields24;
-  TFields25=record case byte of 0: (Buf190: array[0..327] of byte; Num12: word); 1: (Buf191: array[0..213] of byte;
-Num8: word); 2: (Buf192: array[0..303] of byte; Addr2: pointer); 3: (Buf193: array[0..217] of byte; Num10: word); 4: (
-  Buf194: array[0..209] of byte; Num9: word) end; PFields25=^TFields25;
-  TFields26=record case byte of 0: (Buf190: array[0..211] of byte; Num14: word); 1: (Buf191: array[0..209] of byte;
-Num9: word); 2: (Buf192: array[0..327] of byte; Num12: word); 3: (Buf193: array[0..213] of byte; Num8: word); 4: (
-  Buf194: array[0..215] of byte; Num15: word); 5: (Buf195: array[0..217] of byte; Num10: word); 6: (Buf196: array[0..217]
+  TFields25=record case byte of 0: (Buf194: array[0..327] of byte; Num12: word); 1: (Buf195: array[0..213] of byte;
+Num8: word); 2: (Buf196: array[0..303] of byte; Addr2: pointer); 3: (Buf197: array[0..217] of byte; Num10: word); 4: (
+  Buf198: array[0..209] of byte; Num9: word) end; PFields25=^TFields25;
+  TFields26=record case byte of 0: (Buf194: array[0..211] of byte; Num14: word); 1: (Buf195: array[0..209] of byte;
+Num9: word); 2: (Buf196: array[0..327] of byte; Num12: word); 3: (Buf197: array[0..213] of byte; Num8: word); 4: (
+  Buf198: array[0..215] of byte; Num15: word); 5: (Buf199: array[0..217] of byte; Num10: word); 6: (Buf200: array[0..217]
   of byte;
-Val10: byte); 7: (Buf197: array[0..323] of byte; Addr3: pointer); 8: (Buf198: array[0..303] of byte; Addr2: pointer) end;
+Val10: byte); 7: (Buf201: array[0..323] of byte; Addr3: pointer); 8: (Buf202: array[0..303] of byte; Addr2: pointer) end;
   PFields26=^TFields26;
-  TFields27=record case byte of 0: (Buf190: array[0..127] of byte; Temp: TStr79); 1: (Buf191: array[0..219] of byte;
-Temp8: TStr79); 2: (Buf192: array[0..213] of byte; Num8: word); 3: (Buf193: array[0..211] of byte; Num14: word); 4: (
-  Buf194: array[0..299] of byte; Num13: word) end; PFields27=^TFields27;
-  TFields28=record case byte of 0: (Buf201: array[0..213] of byte; Num16: word); 1: (Buf202: array[0..215] of byte;
+  TFields27=record case byte of 0: (Buf194: array[0..127] of byte; Temp: TStr79); 1: (Buf195: array[0..219] of byte;
+Temp8: TStr79); 2: (Buf196: array[0..213] of byte; Num8: word); 3: (Buf197: array[0..211] of byte; Num14: word); 4: (
+  Buf198: array[0..299] of byte; Num13: word) end; PFields27=^TFields27;
+  TFields28=record case byte of 0: (Buf205: array[0..213] of byte; Num16: word); 1: (Buf206: array[0..215] of byte;
 Num17: word) end; PFields28=^TFields28;
   TDataFields6=record case byte of 0: (z: array[1..16] of byte); 1: (p: array[1..4] of byte; v: word) end;
 var
   PclResetText: string absolute PclReset;
-  PclHighResText: string absolute PclHighRes;
-  PclLowResText: string absolute PclLowRes;
-  PclRasterOnText: string absolute PclRasterOn;
-  PclRasterOffText: string absolute PclRasterOff;
-  PclDataText: string absolute PclData;
-  PclWidthText: string absolute PclWidth;
-  PclRunLengthText: string absolute PclRunLength;
-  PclDeltaText: string absolute PclDelta;
-  PclSkipText: string absolute PclSkip;
-  PclMoveText: string absolute PclMove;
-  PclRowsText: string absolute PclRows;
-  PclMarginText: string absolute PclMargin;
-  PclWideLineText: string absolute PclWideLine;
-  PclShortLineText: string absolute PclShortLine;
-  EpsonResetText: string absolute EpsonReset;
-  FormFeedText: string absolute FormFeed;
-  FaxModeBitsBuffer: array[0..1] of array[0..1] of byte absolute FaxModeBits;
+  FaxPBufText: string absolute FaxPBuf;
+  FaxPBuf2Text: string absolute FaxPBuf2;
+  FaxPBuf3Text: string absolute FaxPBuf3;
+  FaxPBuf4Text: string absolute FaxPBuf4;
+  FaxPBuf5Text: string absolute FaxPBuf5;
+  FaxPBuf6Text: string absolute FaxPBuf6;
+  FaxPBuf7Text: string absolute FaxPBuf7;
+  FaxPBuf8Text: string absolute FaxPBuf8;
+  FaxPBuf9Text: string absolute FaxPBuf9;
+  FaxPBuf10Text: string absolute FaxPBuf10;
+  FaxPBuf11Text: string absolute FaxPBuf11;
+  FaxPBuf12Text: string absolute FaxPBuf12;
+  FaxPBuf13Text: string absolute FaxPBuf13;
+  FaxPBuf14Text: string absolute FaxPBuf14;
+  FaxPBuf15Text: string absolute FaxPBuf15;
+  FaxPBuf16Text: string absolute FaxPBuf16;
+  FaxPBuf17Buffer: array[0..1] of array[0..1] of byte absolute FaxPBuf17;
   FaxPAddrValue: byte absolute FaxPAddr;
   FaxPAddrCount: longint absolute FaxPAddr;
   FaxPFlagCount: longint absolute FaxPFlag;
@@ -244,8 +244,8 @@ end;
 { Convert the number to text. }
 function FaxPrintFormatNumber(Arg: longint): string;
 var
-  Buf204: array[1..256] of byte;
-  Temp9: string absolute Buf204;
+  Buf208: array[1..256] of byte;
+  Temp9: string absolute Buf208;
 begin
   str(Arg, Temp9);
   FaxPrintFormatNumber := Temp9;
@@ -604,10 +604,10 @@ end;
 { Poll fax print. }
 procedure PollFaxPrint(var Arg; Arg2: word);
 var
-  Buf205: array[1..2] of byte;
-  Num18: word absolute Buf205;
-  Buf206: array[1..2] of byte;
-  Num19: word absolute Buf206;
+  Buf209: array[1..2] of byte;
+  Num18: word absolute Buf209;
+  Buf210: array[1..2] of byte;
+  Num19: word absolute Buf210;
 begin
   with PFields12(FaxPAddr)^ do begin
     Num19 := 0;
@@ -635,8 +635,8 @@ end;
 { Get fax print page. }
 function GetFaxPrintPage: string;
 var
-  Buf207: array[1..102] of byte;
-  Temp10: TStr100 absolute Buf207;
+  Buf211: array[1..102] of byte;
+  Temp10: TStr100 absolute Buf211;
 begin
   with PFields13(FaxPAddr)^ do begin
     Temp10 := 'Filename: '+UpperText(StrCaseCopyText3(Temp7))+' Printed: '+GetApFax4+'  '+GetApFax3+
@@ -649,8 +649,8 @@ procedure SetFaxPrint6(var Arg; Arg2: word; Arg3: byte);
 var
   Val11: byte;
   Val12: byte absolute Val11;
-  Buf205: byte;
-  Val13: byte absolute Buf205;
+  Buf209: byte;
+  Val13: byte absolute Buf209;
 begin
   if Arg2>1920 then begin
     Arg2 := 1920;
@@ -672,7 +672,7 @@ begin
     if Val8<7 then begin
       SetFaxPrint6(Addr2^, 1920, 24);
     end;
-    RunFaxPrint10(EpsonResetText);
+    RunFaxPrint10(FaxPBuf15Text);
     inc(Num8);
     if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
       RunFaxPrint10(GetFaxPrintPage);
@@ -699,7 +699,7 @@ begin
       SetFaxPrint6(Addr2^, 1920, 24);
     end;
   end;
-  RunFaxPrint10(FormFeedText);
+  RunFaxPrint10(FaxPBuf16Text);
   FaxPrintCloseFile;
 end;
 { Check the result of the port operation. }
@@ -746,7 +746,7 @@ begin
     end;
     with PFields16(FaxPAddr)^ do begin
       Val15 := GetFaxPrint(FaxPAddrValue, 1);
-      if (FaxModeBitsBuffer[shortint(byte(((TDataFields6(Arg6).v) and 1)<>0))][Temp11])<=Val9 then begin
+      if (FaxPBuf17Buffer[shortint(byte(((TDataFields6(Arg6).v) and 1)<>0))][Temp11])<=Val9 then begin
         Val9 := 0;
         if Val8=0 then begin
           Val8 := 7;
@@ -775,10 +775,10 @@ procedure SetFaxPrint7(var Arg; Arg2: word; Arg3: byte);
 var
   Val11: byte;
   Val12: byte absolute Val11;
-  Buf205: byte;
-  Val13: byte absolute Buf205;
-  Buf206: array[1..2] of byte;
-  Num19: word absolute Buf206;
+  Buf209: byte;
+  Val13: byte absolute Buf209;
+  Buf210: array[1..2] of byte;
+  Num19: word absolute Buf210;
 begin
   Arg2 := RunFaxPrint3(Arg, Arg2);
   Num19 := Arg2 mod 3;
@@ -798,14 +798,14 @@ end;
 { Process fax print. }
 procedure ProcessFaxPrint;
 var
-  Buf205: array[1..2] of byte;
-  Num18: word absolute Buf205;
+  Buf209: array[1..2] of byte;
+  Num18: word absolute Buf209;
 begin
   with PFields17(FaxPAddr)^ do begin
     if Val8<23 then begin
       SetFaxPrint7(Addr2^, 9216, 24);
     end;
-    RunFaxPrint10(EpsonResetText);
+    RunFaxPrint10(FaxPBuf15Text);
     inc(Num8);
     if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
       RunFaxPrint10(GetFaxPrintPage);
@@ -835,23 +835,23 @@ begin
       SetFaxPrint7(Addr2^, 9216, 24);
     end;
   end;
-  RunFaxPrint10(FormFeedText);
+  RunFaxPrint10(FaxPBuf16Text);
   FaxPrintCloseFile;
 end;
 { Check the result of the port operation. }
 function FaxPrintSetStatus6(Arg: word; Arg2: word; var Arg3; Arg4: word; Arg5: TByteArray16): byte;
 var
-  Buf208: array[1..2] of byte;
-  Val16: byte absolute Buf208;
-  Num20: word absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num21: word absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Num22: word absolute Buf210;
+  Buf212: array[1..2] of byte;
+  Val16: byte absolute Buf212;
+  Num20: word absolute Buf212;
+  Buf213: array[1..2] of byte;
+  Num21: word absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Num22: word absolute Buf214;
   Val17: byte;
   Val18: byte absolute Val17;
-  Buf211: byte;
-  Val19: byte absolute Buf211;
+  Buf215: byte;
+  Val19: byte absolute Buf215;
 begin
   SetPortStatus(0);
   if Arg4=0 then begin
@@ -1176,14 +1176,14 @@ end;
 { Process fax print. }
 procedure ProcessFaxPrint2(var Arg; Arg2: word);
 var
-  Buf212: array[1..20] of byte;
+  Buf216: array[1..20] of byte;
   Val20: byte;
   Val21: byte absolute Val20;
-  Buf209: byte;
-  Val22: byte absolute Buf209;
-  Temp12: TStr21 absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Idx2: integer absolute Buf210;
+  Buf213: byte;
+  Val22: byte absolute Buf213;
+  Temp12: TStr21 absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Idx2: integer absolute Buf214;
 begin
   with PFields21(FaxPAddr)^ do begin
     if Num12>0 then begin
@@ -1192,10 +1192,10 @@ begin
         Num12 := Num13;
       end;
       if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-        Temp12 := PclMoveText+FaxPrintFormatNumber(Num12)+PclRowsText;
+        Temp12 := FaxPBuf10Text+FaxPrintFormatNumber(Num12)+FaxPBuf11Text;
         PollFaxPrint(Val21, Val22);
       end else begin
-        Temp12 := PclDataText+'0'+PclWidthText;
+        Temp12 := FaxPBuf5Text+'0'+FaxPBuf6Text;
         for Idx2 := 1 to Idx do begin
           PollFaxPrint(Val21, Val22);
         end;
@@ -1213,8 +1213,8 @@ end;
 { Get fax print page. }
 function GetFaxPrintPage2: string;
 var
-  Buf207: array[1..102] of byte;
-  Temp10: TStr100 absolute Buf207;
+  Buf211: array[1..102] of byte;
+  Temp10: TStr100 absolute Buf211;
 begin
   with PFields22(FaxPAddr)^ do begin
     Temp10 := 'Filename: '+UpperText(StrCaseCopyText3(Temp7))+' Printed: '+GetApFax4+'  '+GetApFax3+
@@ -1231,19 +1231,19 @@ begin
   with PFields23(FaxPAddr)^ do begin
     Num12 := 0;
     RunFaxPrint18(PclResetText);
-    RunFaxPrint18(PclMarginText+PclLowResText);
+    RunFaxPrint18(FaxPBuf12Text+FaxPBuf2Text);
     inc(Num8);
     if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
       RunFaxPrint18(GetFaxPrintPage2);
-      RunFaxPrint18(PclRasterOnText);
+      RunFaxPrint18(FaxPBuf3Text);
       inc(Num12, 7);
     end else begin
-      RunFaxPrint18(PclRasterOnText);
+      RunFaxPrint18(FaxPBuf3Text);
     end;
     if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-      RunFaxPrint18(PclRunLengthText);
+      RunFaxPrint18(FaxPBuf7Text);
       if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
-        RunFaxPrint18(PclShortLineText);
+        RunFaxPrint18(FaxPBuf14Text);
       end;
     end else begin
       if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
@@ -1265,24 +1265,24 @@ end;
 { Run fax print. }
 procedure RunFaxPrint20;
 begin
-  RunFaxPrint18(PclRasterOffText+PclResetText);
+  RunFaxPrint18(FaxPBuf4Text+PclResetText);
   FaxPrintCloseFile;
 end;
 { Check the result of the port operation. }
 function FaxPrintSetStatus7(Arg: word; Arg2: word; var Arg3; Arg4: word; Arg5: TByteArray16): byte;
 var
-  Buf208: array[1..2] of byte;
-  Val16: byte absolute Buf208;
-  Num20: word absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num21: word absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Val23: byte absolute Buf210;
-  Num22: word absolute Buf210;
-  Buf213: array[1..26] of byte;
-  Temp13: TStr25 absolute Buf213;
-  Buf214: array[1..4] of byte;
-  Total13: longint absolute Buf214;
+  Buf212: array[1..2] of byte;
+  Val16: byte absolute Buf212;
+  Num20: word absolute Buf212;
+  Buf213: array[1..2] of byte;
+  Num21: word absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Val23: byte absolute Buf214;
+  Num22: word absolute Buf214;
+  Buf217: array[1..26] of byte;
+  Temp13: TStr25 absolute Buf217;
+  Buf218: array[1..4] of byte;
+  Total13: longint absolute Buf218;
 begin
   SetPortStatus(0);
   FaxPrintSetStatus7 := 0;
@@ -1327,23 +1327,23 @@ begin
         RunFaxPrint2(Addr3^, Addr2^, Num20);
         Num22 := Num20;
       end;
-      RunFaxPrint18(PclDataText);
-      Temp13 := FaxPrintFormatNumber(Num22)+PclWidthText;
+      RunFaxPrint18(FaxPBuf5Text);
+      Temp13 := FaxPrintFormatNumber(Num22)+FaxPBuf6Text;
       RunFaxPrint18(Temp13);
       ProcessFaxPrint2(Addr2^, Num22);
       inc(Num9);
       if Num21>0 then begin
         if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-          RunFaxPrint18(PclDeltaText);
-          RunFaxPrint18(PclSkipText);
+          RunFaxPrint18(FaxPBuf8Text);
+          RunFaxPrint18(FaxPBuf9Text);
         end else begin
-          RunFaxPrint18(PclDataText);
+          RunFaxPrint18(FaxPBuf5Text);
           RunFaxPrint18(Temp13);
           ProcessFaxPrint2(Addr2^, Num22);
         end;
         inc(Num9);
         if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-          RunFaxPrint18(PclRunLengthText);
+          RunFaxPrint18(FaxPBuf7Text);
         end;
       end;
       if PortStatus<>0 then begin
@@ -1361,19 +1361,19 @@ begin
   with PFields25(FaxPAddr)^ do begin
     Num12 := 0;
     RunFaxPrint18(PclResetText);
-    RunFaxPrint18(PclMarginText+PclHighResText);
+    RunFaxPrint18(FaxPBuf12Text+FaxPBufText);
     inc(Num8);
     if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
       RunFaxPrint18(GetFaxPrintPage2);
-      RunFaxPrint18(PclRasterOnText);
+      RunFaxPrint18(FaxPBuf3Text);
       inc(Num12, 14);
     end else begin
-      RunFaxPrint18(PclRasterOnText);
+      RunFaxPrint18(FaxPBuf3Text);
     end;
     if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-      RunFaxPrint18(PclRunLengthText);
+      RunFaxPrint18(FaxPBuf7Text);
       if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
-        RunFaxPrint18(PclWideLineText);
+        RunFaxPrint18(FaxPBuf13Text);
       end;
     end else begin
       if GetFaxPrint(FaxPAddrValue, 2)<>0 then begin
@@ -1401,20 +1401,20 @@ end;
 { Check the result of the port operation. }
 function FaxPrintSetStatus8(Arg: word; Arg2: word; var Arg3; Arg4: word; Arg5: TByteArray16): byte;
 var
-  Buf208: array[1..2] of byte;
-  Val16: byte absolute Buf208;
-  Num20: word absolute Buf208;
-  Buf209: array[1..2] of byte;
-  Num21: word absolute Buf209;
-  Buf210: array[1..2] of byte;
-  Num22: word absolute Buf210;
-  Buf211: array[1..2] of byte;
-  Val19: byte absolute Buf211;
-  Num23: word absolute Buf211;
-  Buf215: array[1..26] of byte;
-  Temp14: TStr25 absolute Buf215;
-  Buf216: array[1..4] of byte;
-  Total14: longint absolute Buf216;
+  Buf212: array[1..2] of byte;
+  Val16: byte absolute Buf212;
+  Num20: word absolute Buf212;
+  Buf213: array[1..2] of byte;
+  Num21: word absolute Buf213;
+  Buf214: array[1..2] of byte;
+  Num22: word absolute Buf214;
+  Buf215: array[1..2] of byte;
+  Val19: byte absolute Buf215;
+  Num23: word absolute Buf215;
+  Buf219: array[1..26] of byte;
+  Temp14: TStr25 absolute Buf219;
+  Buf220: array[1..4] of byte;
+  Total14: longint absolute Buf220;
 begin
   SetPortStatus(0);
   FaxPrintSetStatus8 := 0;
@@ -1459,28 +1459,28 @@ begin
         RunFaxPrint2(Addr3^, Addr2^, Num20);
         Num23 := Num20;
       end;
-      RunFaxPrint18(PclDataText);
-      Temp14 := FaxPrintFormatNumber(Num23)+PclWidthText;
+      RunFaxPrint18(FaxPBuf5Text);
+      Temp14 := FaxPrintFormatNumber(Num23)+FaxPBuf6Text;
       RunFaxPrint18(Temp14);
       ProcessFaxPrint2(Addr2^, Num23);
       inc(Num9);
       if Num22>0 then begin
         if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-          RunFaxPrint18(PclDeltaText);
+          RunFaxPrint18(FaxPBuf8Text);
           for Num21 := 1 to Num22 do begin
-            RunFaxPrint18(PclSkipText);
+            RunFaxPrint18(FaxPBuf9Text);
             inc(Num9);
           end;
         end else begin
           for Num21 := 1 to Num22 do begin
-            RunFaxPrint18(PclDataText);
+            RunFaxPrint18(FaxPBuf5Text);
             RunFaxPrint18(Temp14);
             ProcessFaxPrint2(Addr2^, Num23);
             inc(Num9);
           end;
         end;
         if GetFaxPrint(FaxPAddrValue, 4)<>0 then begin
-          RunFaxPrint18(PclRunLengthText);
+          RunFaxPrint18(FaxPBuf7Text);
         end;
       end;
       if PortStatus<>0 then begin
@@ -1495,14 +1495,14 @@ end;
 { Check the result of the port operation. }
 procedure FaxPrintSetStatus9(Arg: longint; Arg2: byte; Arg3: TStr79; Arg4: TStr79);
 var
-  Buf217: array[1..2] of byte;
-  Num24: word absolute Buf217;
-  Buf218: array[1..32] of byte;
-  Num25: word absolute Buf218;
-  Buf219: array[1..32] of byte;
-  Val24: byte absolute Buf219;
-  Buf220: array[1..2] of byte;
-  Num26: word absolute Buf220;
+  Buf221: array[1..2] of byte;
+  Num24: word absolute Buf221;
+  Buf222: array[1..32] of byte;
+  Num25: word absolute Buf222;
+  Buf223: array[1..32] of byte;
+  Val24: byte absolute Buf223;
+  Buf224: array[1..2] of byte;
+  Num26: word absolute Buf224;
 begin
   FaxPAddrCount := Arg;
   ApFaxSetStatus12(FaxPFlag);

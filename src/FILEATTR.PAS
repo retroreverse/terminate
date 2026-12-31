@@ -11,12 +11,12 @@ function FileAttrAssignFile(Arg: string; Arg2: string; var Arg3): byte;
 implementation
 uses Dos, Overlay, TermCnst, TermVars;
 type
-  TFields=record case byte of 0: (Buf190: array[0..1] of byte; Num6: word); 1: (Num7: word); 2: (Buf191: array[0..9] of
-byte; Num8: word); 3: (Buf192: array[0..7] of byte; Num9: word) end; PFields=^TFields;
-  TFields2=record case byte of 0: (Buf190: array[0..1] of byte; Num6: word); 1: (Num7: word) end;
+  TFields=record case byte of 0: (Buf194: array[0..1] of byte; Num6: word); 1: (Num7: word); 2: (Buf195: array[0..9] of
+byte; Num8: word); 3: (Buf196: array[0..7] of byte; Num9: word) end; PFields=^TFields;
+  TFields2=record case byte of 0: (Buf194: array[0..1] of byte; Num6: word); 1: (Num7: word) end;
   PFields2=^TFields2;
-  TFields3=record case byte of 0: (Buf190: array[0..1] of byte; Num6: word); 1: (Num7: word); 2: (Buf191: array[0..7] of
-byte; Num9: word); 3: (Buf192: array[0..9] of byte; Num8: word) end; PFields3=^TFields3;
+  TFields3=record case byte of 0: (Buf194: array[0..1] of byte; Num6: word); 1: (Num7: word); 2: (Buf195: array[0..7] of
+byte; Num9: word); 3: (Buf196: array[0..9] of byte; Num8: word) end; PFields3=^TFields3;
 var
   FileNum5View: TByteArray20 absolute FileNum5;
   DosStatus: word absolute DosError;                              { DOS result code }
@@ -26,7 +26,7 @@ var
   Val: byte;
   Val2: byte;
   Num10: word absolute Val2;
-  Buf193: byte;
+  Buf197: byte;
   Val3: byte;
   Total8: longint absolute Val3;
   Num11: word absolute Val3;
@@ -41,7 +41,7 @@ begin
     FileNum7 := 0;
     FileNum8 := 0;
     msdos(Registers(FileNum5View));
-    if not (odd(FileFlag12)) then begin
+    if not (odd(FileFlag10)) then begin
       Num10 := FileNum8;
       Num11 := FileNum5;
       dec(Total8, Num8);
@@ -54,7 +54,7 @@ begin
         FileNum7 := TWordView2(Arg2).v;
         FileNum8 := TWordView(Arg2).v;
         msdos(Registers(FileNum5View));
-        if odd(FileFlag12) then begin
+        if odd(FileFlag10) then begin
           exit;
         end;
         Num8 := 0;
@@ -67,10 +67,10 @@ end;
 { Get file attr. }
 function GetFileAttr2(var Arg): longint;
 var
-  Buf194: array[1..2] of byte;
-  Num12: word absolute Buf194;
-  Buf195: array[1..2] of byte;
-  Num13: word absolute Buf195;
+  Buf198: array[1..2] of byte;
+  Num12: word absolute Buf198;
+  Buf199: array[1..2] of byte;
+  Num13: word absolute Buf199;
 begin
   with TFields2(Arg) do begin
     if Num6=55216 then begin
@@ -81,7 +81,7 @@ begin
       FileNum7 := 0;
       FileNum8 := 0;
       msdos(Registers(FileNum5View));
-      if odd(FileFlag12) then begin
+      if odd(FileFlag10) then begin
         GetFileAttr2 := -1;
       end else begin
         Num12 := FileNum8;
@@ -91,7 +91,7 @@ begin
         FileNum7 := 0;
         FileNum8 := 0;
         msdos(Registers(FileNum5View));
-        if odd(FileFlag12) then begin
+        if odd(FileFlag10) then begin
           GetFileAttr2 := -1;
         end else begin
           GetFileAttr2 := FileNum5 + (longint(FileNum8) shl 16);
@@ -100,7 +100,7 @@ begin
           FileNum7 := Num12;
           FileNum8 := Num13;
           msdos(Registers(FileNum5View));
-          if odd(FileFlag12) then begin
+          if odd(FileFlag10) then begin
             GetFileAttr2 := -1;
           end;
         end;
@@ -111,11 +111,11 @@ end;
 { Get file attr. }
 function GetFileAttr3(var Arg): longint;
 var
-  Buf194: array[1..2] of byte;
-  Num12: word absolute Buf194;
-  Buf195: array[1..2] of byte;
-  Total9: longint absolute Buf195;
-  Num13: word absolute Buf195;
+  Buf198: array[1..2] of byte;
+  Num12: word absolute Buf198;
+  Buf199: array[1..2] of byte;
+  Total9: longint absolute Buf199;
+  Num13: word absolute Buf199;
 begin
   with TFields3(Arg) do begin
     if Num6=55216 then begin
@@ -126,7 +126,7 @@ begin
       FileNum7 := 0;
       FileNum8 := 0;
       msdos(Registers(FileNum5View));
-      if odd(FileFlag12) then begin
+      if odd(FileFlag10) then begin
         GetFileAttr3 := -1;
       end else begin
         Num12 := FileNum8;
@@ -155,19 +155,19 @@ begin
     FileNum9 := sseg;
     FileNum8 := ofs(TOctetView6(Arg).v);
     msdos(Registers(FileNum5View));
-    GetFileAttr4 := byte((not (odd(FileFlag12))) and ((FileNum7 and 24)=0));
+    GetFileAttr4 := byte((not (odd(FileFlag10))) and ((FileNum7 and 24)=0));
   end;
 end;
 { Check the DOS return code. }
 function FileAttrAssignFile(Arg: string; Arg2: string; var Arg3): byte;
 var
   Val: byte;
-  Buf193: array[1..126] of byte;
+  Buf197: array[1..126] of byte;
   Val4: byte;
   Val5: byte absolute Val4;
   Temp: file absolute Val4;
   Val6: byte;
-  Buf196: array[1..126] of byte;
+  Buf200: array[1..126] of byte;
   Val7: byte;
   Val8: byte absolute Val7;
   Temp2: file absolute Val7;

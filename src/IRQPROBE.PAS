@@ -8,7 +8,7 @@ procedure DispatchIrqProbe; interrupt;
 implementation
 uses Dos, Overlay, TermCnst, TermVars, ApUart, ApCom, HexTools, ApPort;
 var
-  PortAddressesBuffer: array[0..1] of word absolute PortAddresses;
+  InfoBufBuffer: array[0..1] of word absolute InfoBuf;
   IrqPAddrView: TCallBack4 absolute IrqPAddr;
   IrqPAddr2View: TCallBack5 absolute IrqPAddr2;
 { Dispatch irq probe. }
@@ -21,22 +21,22 @@ begin
   while (Val2 and 1)=0 do begin
     case Val2 of
       6: begin
-        PhonFlag40 := port[PhonNum3 + 5];
+        FileFlag32 := port[PhonNum3 + 5];
       end;
       4, 12: begin
-        PhonFlag40 := port[PhonNum3];
+        FileFlag32 := port[PhonNum3];
       end;
       2: begin
-        FidoFlag23 := 1;
+        FidoFlag25 := 1;
         port[PhonNum3 + 1] := 0;
       end;
       0: begin
-        PhonFlag40 := port[PhonNum3 + 6];
+        FileFlag32 := port[PhonNum3 + 6];
       end;
     end;
     Val2 := port[PhonNum3 + 2];
   end;
-  if FileFlag33<>0 then begin
+  if ImpoFlag7<>0 then begin
     port[160] := 32;
   end;
   port[32] := 32;
@@ -49,17 +49,17 @@ var
   Temp: shortint absolute Val;
   Val3: byte;
   Val4: byte absolute Val3;
-  Buf190: array[1..4] of byte;
-  Addr: pointer absolute Buf190;
+  Buf194: array[1..4] of byte;
+  Addr: pointer absolute Buf194;
   Val5: byte;
   Val6: byte absolute Val5;
   Val7: byte;
   Val8: byte absolute Val7;
   Val9: byte;
   Val10: byte absolute Val9;
-  Buf191: array[1..5] of byte;
-  Val11: byte absolute Buf191;
-  Addr2: pointer absolute Buf191;
+  Buf195: array[1..5] of byte;
+  Val11: byte absolute Buf195;
+  Addr2: pointer absolute Buf195;
   { Set irq probe. }
   procedure SetIrqProbe;
   begin
@@ -103,8 +103,8 @@ var
     Val16: byte absolute Val15;
     Val17: byte;
     Val18: byte absolute Val17;
-    Buf192: array[1..3] of byte;
-    Num6: word absolute Buf192;
+    Buf196: array[1..3] of byte;
+    Num6: word absolute Buf196;
   begin
     Val6 := port[33];
     case Val12 of
@@ -131,7 +131,7 @@ var
     asm
       popf
     end;
-    FileFlag33 := byte(Val12>7);
+    ImpoFlag7 := byte(Val12>7);
   end;
   { Dispatch irq probe. }
   procedure DispatchIrqProbe3(Val12: byte);
@@ -140,8 +140,8 @@ var
     Val14: byte absolute Val13;
     Val15: byte;
     Val16: byte absolute Val15;
-    Buf193: array[1..2] of byte;
-    Num7: word absolute Buf193;
+    Buf197: array[1..2] of byte;
+    Num7: word absolute Buf197;
   begin
     case Val12 of
       0..7: begin
@@ -192,7 +192,7 @@ var
 begin
   Val10 := port[33];
   for Val2 := 0 to 7 do begin
-    PhonNum3 := PortAddressesBuffer[Temp];
+    PhonNum3 := InfoBufBuffer[Temp];
   end;
   if (UartTest1(PhonNum3)<>0) and (UartTest2(PhonNum3)<>0) then begin
     SetIrqProbe2;
@@ -206,18 +206,18 @@ begin
       end;
       IrqPAddr2View(@Val11);
     end;
-    PhonNum3 := PortAddressesBuffer[Temp];
+    PhonNum3 := InfoBufBuffer[Temp];
     if (UartTest1(PhonNum3)<>0) and (UartTest2(PhonNum3)<>0) then begin
       if byte(Arg)=0 then begin
         write(output, ' Found   ', ComNameString(Val2), ', $'+HexWord(PhonNum3)+', testing...');
       end;
       Val4 := 0;
       for Val8 := 2 to 7 do begin
-        FidoFlag23 := 0;
+        FidoFlag25 := 0;
         IrqProbeSetVector(Val8);
         DispatchIrqProbe2(Val8);
         SetIrqProbe;
-        if FidoFlag23<>0 then begin
+        if FidoFlag25<>0 then begin
           if byte(Arg)=0 then begin
             writeln(output, ' uses IRQ ', Val8);
           end else begin

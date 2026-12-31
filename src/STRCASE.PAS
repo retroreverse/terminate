@@ -20,9 +20,9 @@ implementation
 uses Dos, Overlay, TermCnst, TermVars;
 var
   DosUpperView: TByteArray38 absolute DosUpper;
-  CaseFlagsView: ZSet absolute CaseFlags;
-  StrCBuf3Buffer: array[0..1] of byte absolute StrCBuf3;
-  StrCBuf4Count: longint absolute StrCBuf4;
+  StrCBufView: ZSet absolute StrCBuf;
+  StrCBuf2Buffer: array[0..1] of byte absolute StrCBuf2;
+  StrCBuf3Count: longint absolute StrCBuf3;
 {$L STRCASE}
 {$F-}
 function StrCaseCopyText(Arg: string; var Arg2): byte; forward;
@@ -32,8 +32,8 @@ procedure InitCountryTable; forward;
 { Convert the number to text. }
 function StrCaseFormatNumber(Arg: longint): string;
 var
-  Buf190: array[1..256] of byte;
-  Temp: string absolute Buf190;
+  Buf194: array[1..256] of byte;
+  Temp: string absolute Buf194;
 begin
   str(Arg, Temp);
   StrCaseFormatNumber := Temp;
@@ -43,7 +43,7 @@ function StrCaseClearBuffer(Arg: string; Arg2: byte; Arg3: byte): string;
 var
   Val: array[1..254] of byte;
   Val2: byte;
-  Buf191: array[1..2] of byte absolute Val2;
+  Buf195: array[1..2] of byte absolute Val2;
   Val3: byte absolute Val2;
   Val4: byte;
   Val5: byte absolute Val4;
@@ -55,7 +55,7 @@ begin
     Val5 := Arg3;
     MoveStringData(TOctetView6(Arg).v, Val3, TOctetView5(Arg).v);
     if (TOctetView5(Arg).v)<255 then begin
-      fillchar(Buf191[succ(TOctetView5(Arg).v)], Arg3 - (TOctetView5(Arg).v), Arg2);
+      fillchar(Buf195[succ(TOctetView5(Arg).v)], Arg3 - (TOctetView5(Arg).v), Arg2);
     end;
     StrCaseClearBuffer := Temp2;
   end;
@@ -97,9 +97,9 @@ end;
 { Extract the required part of the string. }
 function StrCaseCopyText2(Arg: string): TStr4;
 var
-  Buf192: array[1..2] of byte;
-  Val9: byte absolute Buf192;
-  Num7: word absolute Buf192;
+  Buf196: array[1..2] of byte;
+  Val9: byte absolute Buf196;
+  Num7: word absolute Buf196;
 begin
   if StrCaseCopyText(Arg, Val9)<>0 then begin
     StrCaseCopyText2 := copy(Arg, Num7 + 1, 3);
@@ -110,13 +110,13 @@ end;
 { Extract the required part of the string. }
 function StrCaseCopyText3(Arg: string): string;
 var
-  Buf192: array[1..2] of byte;
-  Num7: word absolute Buf192;
+  Buf196: array[1..2] of byte;
+  Num7: word absolute Buf196;
 begin
   Num7 := (TOctetView5(Arg).v) + 1;
   repeat
     dec(Num7);
-  until ((TOctetView4(Arg).v[Num7]) in CaseFlagsView) or (Num7=0);
+  until ((TOctetView4(Arg).v[Num7]) in StrCBufView) or (Num7=0);
   StrCaseCopyText3 := copy(Arg, Num7 + 1, 64);
 end;
 { Locate the text in the string. }
@@ -135,13 +135,13 @@ end;
 { Extract the required part of the string. }
 function StrCaseCopyText5(Arg: string): string;
 var
-  Buf192: array[1..2] of byte;
-  Num7: word absolute Buf192;
+  Buf196: array[1..2] of byte;
+  Num7: word absolute Buf196;
 begin
   Num7 := (TOctetView5(Arg).v) + 1;
   repeat
     dec(Num7);
-  until ((TOctetView4(Arg).v[Num7]) in CaseFlagsView) or (Num7=0);
+  until ((TOctetView4(Arg).v[Num7]) in StrCBufView) or (Num7=0);
   if Num7=0 then begin
     StrCaseCopyText5 := '';
   end else begin
@@ -163,7 +163,7 @@ end;
 { Get str case. }
 function GetStrCase(Arg: string): string;
 begin
-  if (TOctetView4(Arg).v[TOctetView5(Arg).v]) in CaseFlagsView then begin
+  if (TOctetView4(Arg).v[TOctetView5(Arg).v]) in StrCBufView then begin
     GetStrCase := Arg;
   end else begin
     GetStrCase := Arg+'\';
@@ -180,7 +180,7 @@ function RunStrCase(Arg: byte): byte;
 begin
   asm
     mov al,Arg
-    call StrCBuf4Count
+    call StrCBuf3Count
     mov @Result,al
   end;
 end;
@@ -192,13 +192,13 @@ var
   Val13: byte absolute Val12;
 begin
   SetStrCase2;
-  StrCBuf4Count := 0;
+  StrCBuf3Count := 0;
   asm
     call InitCountryTable
   end;
-  if StrCBuf4Count<>0 then begin
+  if StrCBuf3Count<>0 then begin
     for Val13 := 128 to 165 do begin
-      StrCBuf3Buffer[Val13] := RunStrCase(Val13);
+      StrCBuf2Buffer[Val13] := RunStrCase(Val13);
     end;
   end;
 end;

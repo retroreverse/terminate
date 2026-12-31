@@ -14,9 +14,9 @@ var
 { Read a normal or extended key. }
 function ReadKeyCode: word;
 var
-  Buf190: array[1..2] of byte;
-  Num6: word absolute Buf190;
-  Buf191: array[1..18] of byte;
+  Buf194: array[1..2] of byte;
+  Num6: word absolute Buf194;
+  Buf195: array[1..18] of byte;
   Val: byte;
   Val2: byte absolute Val;
   Val3: byte;
@@ -34,6 +34,8 @@ begin
   end else begin
     repeat
       WinPAddrView;
+      if ioresult=0 then begin
+      end;
       while KeyReady=0 do begin
         UIAddrView;
         RunTaskEnv2;

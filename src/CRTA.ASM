@@ -20,45 +20,45 @@ code    segment byte public
         extrn   FlushScreen:near
 code    ends
 data    segment word public
-        extrn   DefFlag:byte
+        extrn   IrqPFlag3:byte
         extrn   DefFlag52:byte
         extrn   DefFlag53:byte
         extrn   DefFlag55:byte
-        extrn   SetuFlag4:byte
+        extrn   SetuFlag3:byte
         extrn   DefFlag56:byte
         extrn   DefFlag57:byte
         extrn   VideNum:word
         extrn   VideNum2:word
         extrn   TimeNum:word
-        extrn   MainFlag11:byte
+        extrn   MainFlag10:byte
         extrn   OpCrFlag3:byte
         extrn   DirectVideo:byte
         extrn   CheckSnow:byte
-        extrn   UserFlag51:byte
-        extrn   StarFlag25:byte
-        extrn   Flag116:byte
+        extrn   UserFlag50:byte
+        extrn   StarFlag29:byte
+        extrn   Flag118:byte
         extrn   WindFlag34:byte
         extrn   WindFlag35:byte
         extrn   OpCrFlag4:byte
-        extrn   Flag118:byte
-        extrn   Flag119:byte
+        extrn   Flag120:byte
+        extrn   Flag121:byte
         extrn   MousFlag7:byte
         extrn   MousFlag8:byte
         extrn   OpCrFlag5:byte
-        extrn   Flag122:byte
-        extrn   OpCrFlag6:byte
-        extrn   Flag123:byte
         extrn   Flag124:byte
+        extrn   OpCrFlag6:byte
+        extrn   Flag125:byte
+        extrn   Flag126:byte
         extrn   Num2:word
         extrn   Num3:word
-        extrn   Flag125:byte
-        extrn   Num4:word
-        extrn   Flag126:byte
-        extrn   Num5:word
         extrn   Flag127:byte
+        extrn   Num4:word
+        extrn   Flag128:byte
+        extrn   Num5:word
         extrn   Flag129:byte
-        extrn   OpCrFlag8:byte
         extrn   Flag131:byte
+        extrn   OpCrFlag8:byte
+        extrn   Flag133:byte
 data    ends
 code    segment byte public
 Saved   dw seg DATA
@@ -66,8 +66,8 @@ Saved2   db 0FFh,0,1,0FFh,3,3,5,4,4,0FFh,2,2,2
 Saved3   db 0,0,0,0,3,3,5,4,4,0,2,2,2
 Branch:
         mov word ptr MousFlag8,19h
-        mov word ptr Flag129,19h
-        mov word ptr Flag126,18h
+        mov word ptr Flag131,19h
+        mov word ptr Flag128,18h
         and word ptr OpCrFlag4,0FFh
         mov al,byte ptr DefFlag55
         cmp al,0FFh
@@ -75,10 +75,10 @@ Branch:
         cmp al,4
         ja Branch2
         mov byte ptr OpCrFlag5,al
-        mov byte ptr Flag122,al
+        mov byte ptr Flag124,al
         cmp al,2
         jae Branch3
-        mov byte ptr Flag122,0
+        mov byte ptr Flag124,0
         mov byte ptr OpCrFlag5,1
         cmp byte ptr OpCrFlag4,7
         jne Branch4
@@ -114,11 +114,11 @@ Branch2:
 Branch7:
         mov bx,offset Saved3
         xlat byte ptr cs:[bx]
-        mov byte ptr Flag122,al
+        mov byte ptr Flag124,al
         jmp short Branch5
 Branch6:
         mov byte ptr OpCrFlag5,3
-        mov byte ptr Flag122,3
+        mov byte ptr Flag124,3
         mov bx,0FF10h
         mov cx,0FFFFh
         mov ax,1200h
@@ -142,10 +142,10 @@ Branch5:
         mov cx,word ptr TimeNum
         mov es,cx
         mov cl,byte ptr es:[84h]
-        mov byte ptr Flag126,cl
+        mov byte ptr Flag128,cl
         inc cl
         mov byte ptr MousFlag8,cl
-        mov byte ptr Flag129,cl
+        mov byte ptr Flag131,cl
         cmp byte ptr MousFlag7,50h
         ja Branch11
         cmp cl,19h
@@ -164,7 +164,7 @@ Branch13:
 Branch11:
         retn
 Branch8:
-        mov byte ptr Flag122,0
+        mov byte ptr Flag124,0
 Branch10:
         cmp byte ptr OpCrFlag5,3
         jne Branch11
@@ -176,9 +176,9 @@ Branch10:
 
 ; Check the keyboard buffer without removing a key.
 KeyReady:
-        cmp byte ptr Flag131,0
+        cmp byte ptr Flag133,0
         ja Branch14
-        cmp byte ptr SetuFlag4,1
+        cmp byte ptr SetuFlag3,1
         jne Branch15
         mov ah,11h
         int 16h                         ; Keyboard BIOS
@@ -201,7 +201,7 @@ ReadKeyWord:
         call near ptr KeyReady
         or al,al
         je ReadKeyWord
-        cmp byte ptr SetuFlag4,1
+        cmp byte ptr SetuFlag3,1
         jne Branch18
         mov ah,10h
         int 16h                         ; Keyboard BIOS
@@ -217,9 +217,9 @@ Branch18:
         int 16h                         ; Keyboard BIOS
         retf
 Branch20:
-        cmp byte ptr Flag118,0
+        cmp byte ptr Flag120,0
         je Branch21
-        mov byte ptr Flag118,0
+        mov byte ptr Flag120,0
 Branch22:
         push cs
         call near ptr KeyReady
@@ -243,15 +243,15 @@ Branch21:
 
 ; Read Key Char.
 ReadKeyChar:
-        mov al,byte ptr Flag131
-        mov byte ptr Flag131,0
+        mov al,byte ptr Flag133
+        mov byte ptr Flag133,0
         or al,al
         jne Branch25
         push cs
         call near ptr ReadKeyWord
         or al,al
         jne Branch25
-        mov byte ptr Flag131,ah
+        mov byte ptr Flag133,ah
         or ah,ah
         jne Branch25
         mov al,3
@@ -261,12 +261,12 @@ Branch25:
 Branch26:
         cmp byte ptr DirectVideo,0
         je Branch27
-        cmp byte ptr Flag125,1
+        cmp byte ptr Flag127,1
         je Branch27
         mov bx,word ptr TimeNum
         mov es,bx
         xor bx,bx
-        mov bl,byte ptr Flag119
+        mov bl,byte ptr Flag121
         shl bx,1
         mov word ptr es:[bx+50h],dx
         xor ah,ah
@@ -300,7 +300,7 @@ Branch30:
 Branch31:
         retn
 Branch27:
-        mov bh,byte ptr Flag119
+        mov bh,byte ptr Flag121
         mov ah,2
         push bp
         int 10h                         ; Video BIOS
@@ -309,18 +309,18 @@ Branch27:
 Branch32:
         cmp byte ptr DirectVideo,0
         je Branch33
-        cmp byte ptr Flag125,1
+        cmp byte ptr Flag127,1
         je Branch33
         mov bx,word ptr TimeNum
         mov es,bx
         xor bx,bx
-        mov bl,byte ptr Flag119
+        mov bl,byte ptr Flag121
         shl bx,1
         mov dx,word ptr es:[bx+50h]
         mov cx,word ptr es:[60h]
         retn
 Branch33:
-        mov bh,byte ptr Flag119
+        mov bh,byte ptr Flag121
         mov ah,3
         push bp
         int 10h                         ; Video BIOS
@@ -342,13 +342,13 @@ Branch37:
         push ds
         push ax
         mov ds,word ptr cs:Saved
-        mov al,byte ptr MainFlag11
-        mov byte ptr Flag118,al
+        mov al,byte ptr MainFlag10
+        mov byte ptr Flag120,al
         pop ax
         pop ds
         iret
 Branch38:
-        mov bh,byte ptr Flag119
+        mov bh,byte ptr Flag121
         mov ah,8
         push bp
         int 10h                         ; Video BIOS
@@ -357,8 +357,8 @@ Branch38:
 Branch39:
         call near ptr Branch38
         and ah,7Fh
-        mov byte ptr UserFlag51,ah
-        mov byte ptr Flag124,ah
+        mov byte ptr UserFlag50,ah
+        mov byte ptr Flag126,ah
         retn
 Branch40:
         mov ah,0Fh
@@ -368,9 +368,9 @@ Branch40:
         and al,7Fh
         mov byte ptr OpCrFlag4,al
         mov byte ptr MousFlag7,ah
-        mov byte ptr Flag127,ah
-        mov byte ptr Flag119,bh
-        mov byte ptr Flag123,1
+        mov byte ptr Flag129,ah
+        mov byte ptr Flag121,bh
+        mov byte ptr Flag125,1
         cmp byte ptr DefFlag57,0
         je Branch41
         mov byte ptr DefFlag52,0
@@ -408,13 +408,13 @@ Branch41:
 Branch43:
         cmp al,3
         jbe Branch42
-        mov byte ptr Flag123,0
+        mov byte ptr Flag125,0
 Branch42:
         mov word ptr Num2,cx
         mov word ptr Num5,cx
         cmp byte ptr DefFlag52,1
         je Branch44
-        mov byte ptr Flag125,0
+        mov byte ptr Flag127,0
         retn
 Branch44:
         mov es,cx
@@ -431,13 +431,13 @@ Branch44:
         mov word ptr Num5,bx
         inc al
 Branch45:
-        mov byte ptr Flag125,al
+        mov byte ptr Flag127,al
         mov al,byte ptr OpCrFlag4
         retn
 Branch46:
-        mov byte ptr StarFlag25,dl
+        mov byte ptr StarFlag29,dl
         mov byte ptr WindFlag34,dh
-        mov byte ptr Flag116,cl
+        mov byte ptr Flag118,cl
         mov byte ptr WindFlag35,ch
         retn
 Branch47:
@@ -445,7 +445,7 @@ Branch47:
         mov cl,dl
         mov dh,byte ptr MousFlag7
         dec dh
-        mov ch,byte ptr Flag126
+        mov ch,byte ptr Flag128
         call near ptr Branch46
         retn
 Branch48:
@@ -748,15 +748,15 @@ Branch86:
 Branch87:
         push di
         mov cl,al
-        mov ch,byte ptr UserFlag51
+        mov ch,byte ptr UserFlag50
         cmp byte ptr DirectVideo,1
         jne Branch88
-        cmp byte ptr Flag123,1
-        jne Branch88
         cmp byte ptr Flag125,1
+        jne Branch88
+        cmp byte ptr Flag127,1
         jne Branch89
         push cx
-        mov bh,byte ptr Flag119
+        mov bh,byte ptr Flag121
         mov ah,3
         push bp
         int 10h                         ; Video BIOS
@@ -767,7 +767,7 @@ Branch89:
         mov bx,word ptr TimeNum
         mov es,bx
         xor bx,bx
-        mov bl,byte ptr Flag119
+        mov bl,byte ptr Flag121
         shl bx,1
         mov dx,word ptr es:[bx+50h]
 Branch90:
@@ -801,7 +801,7 @@ Branch91:
 Branch88:
         mov al,cl
         mov bl,ch
-        mov bh,byte ptr Flag119
+        mov bh,byte ptr Flag121
         mov cx,1
         mov ah,9
         push bp
@@ -821,8 +821,8 @@ Branch95:
         push si
         push es
         push dx
-        mov bh,byte ptr UserFlag51
-        mov cx,word ptr StarFlag25
+        mov bh,byte ptr UserFlag50
+        mov cx,word ptr StarFlag29
         mov dx,word ptr WindFlag34
         mov al,1
         call near ptr Branch48
@@ -858,7 +858,7 @@ Branch24:
         inc dl
         cmp dl,byte ptr WindFlag34
         jbe Branch101
-        mov dl,byte ptr StarFlag25
+        mov dl,byte ptr StarFlag29
         jmp short Branch98
 Branch100:
         mov ah,0Eh
@@ -867,12 +867,12 @@ Branch100:
         pop bp
         jmp short Branch102
 Branch99:
-        cmp dl,byte ptr StarFlag25
+        cmp dl,byte ptr StarFlag29
         je Branch102
         dec dl
         jmp short Branch101
 Branch97:
-        mov dl,byte ptr StarFlag25
+        mov dl,byte ptr StarFlag29
         jmp short Branch101
 Branch98:
         call near ptr Branch95
@@ -901,7 +901,7 @@ Branch103:
         mov di,ax
         add di,bx
         shl di,1
-        mov ah,byte ptr UserFlag51
+        mov ah,byte ptr UserFlag50
         mov al,byte ptr CheckSnow
         mov bx,word ptr Num2
         push es
@@ -972,7 +972,7 @@ Branch113:
         jbe Branch118
         call near ptr Branch103
         call near ptr Branch95
-        mov dl,byte ptr StarFlag25
+        mov dl,byte ptr StarFlag29
         jmp short Branch119
 Branch117:
         call near ptr Branch103
@@ -981,7 +981,7 @@ Branch117:
         jmp short Branch120
 Branch116:
         call near ptr Branch103
-        cmp dl,byte ptr StarFlag25
+        cmp dl,byte ptr StarFlag29
         je Branch120
         dec dl
         jmp short Branch120
@@ -991,7 +991,7 @@ Branch115:
         jmp short Branch120
 Branch114:
         call near ptr Branch103
-        mov dl,byte ptr StarFlag25
+        mov dl,byte ptr StarFlag29
 Branch120:
         inc di
 Branch119:
@@ -1012,7 +1012,7 @@ Branch121:
         mov byte ptr DefFlag56,20h
         cmp byte ptr DirectVideo,1
         jne Branch123
-        cmp byte ptr Flag123,1
+        cmp byte ptr Flag125,1
         jne Branch123
         call near ptr Branch111
         jmp short Branch122
@@ -1044,7 +1044,7 @@ Branch124:
 Branch125:
         mov word ptr Num3,cx
 Branch126:
-        mov byte ptr Flag131,0
+        mov byte ptr Flag133,0
         push cs
         call near ptr ReadKeyChar
         mov cx,1
@@ -1156,7 +1156,7 @@ AssignConsole:
         mov word ptr es:[di+12h],cs
         mov word ptr es:[di+2],0D7B0h
         mov byte ptr es:[di+30h],0
-        lea ax,DefFlag[di]
+        lea ax,IrqPFlag3[di]
         mov word ptr es:[di+0Eh],es
         mov word ptr es:[di+0Ch],ax
         mov ax,80h
@@ -1209,10 +1209,10 @@ Branch139:
 ; Reset Console.
 ResetConsole:
         xor al,al
-        mov byte ptr Flag131,al
-        mov byte ptr Flag118,al
+        mov byte ptr Flag133,al
+        mov byte ptr Flag120,al
         mov word ptr MousFlag7,50h
-        mov word ptr Flag127,50h
+        mov word ptr Flag129,50h
         push cs
         call near ptr InitVideo
         mov byte ptr DirectVideo,0
@@ -1237,14 +1237,14 @@ Branch140:
         call near ptr Branch136
         retn
 Branch141:
-        and byte ptr UserFlag51,77h
+        and byte ptr UserFlag50,77h
         retf
 Branch142:
-        or byte ptr UserFlag51,8
+        or byte ptr UserFlag50,8
         retf
 Branch143:
-        mov al,byte ptr Flag124
-        mov byte ptr UserFlag51,al
+        mov al,byte ptr Flag126
+        mov byte ptr UserFlag50,al
         retf
 Branch144:
         mov bx,sp
@@ -1254,8 +1254,8 @@ Branch144:
         and al,0Fh
         or al,80h
 Branch145:
-        and byte ptr UserFlag51,70h
-        or byte ptr UserFlag51,al
+        and byte ptr UserFlag50,70h
+        or byte ptr UserFlag50,al
         call near ptr FlushScreen
         retf 2
 Branch146:
@@ -1264,8 +1264,8 @@ Branch146:
         and al,7
         mov cl,4
         shl al,cl
-        and byte ptr UserFlag51,8Fh
-        or byte ptr UserFlag51,al
+        and byte ptr UserFlag50,8Fh
+        or byte ptr UserFlag50,al
         call near ptr FlushScreen
         retf 2
 
@@ -1274,13 +1274,13 @@ MoveCursor:
         mov bx,sp
         mov dh,byte ptr ss:[bx+4]
         dec dh
-        add dh,byte ptr Flag116
+        add dh,byte ptr Flag118
         jb Branch147
         cmp dh,byte ptr WindFlag35
         ja Branch147
         mov dl,byte ptr ss:[bx+6]
         dec dl
-        add dl,byte ptr StarFlag25
+        add dl,byte ptr StarFlag29
         jb Branch147
         cmp dl,byte ptr WindFlag34
         ja Branch147
@@ -1300,7 +1300,7 @@ Branch148:
 ; Return the column relative to the left edge.
 CursorCol:
         call near ptr Branch32
-        sub dl,byte ptr StarFlag25
+        sub dl,byte ptr StarFlag29
         inc dl
         xor ah,ah
         mov al,dl
@@ -1309,7 +1309,7 @@ CursorCol:
 ; Return the row relative to the top edge.
 CursorRow:
         call near ptr Branch32
-        sub dh,byte ptr Flag116
+        sub dh,byte ptr Flag118
         inc dh
         xor ah,ah
         mov al,dh
@@ -1397,7 +1397,7 @@ Branch158:
         call near ptr Branch40
         call near ptr Branch
         call near ptr Branch47
-        cmp byte ptr Flag123,0
+        cmp byte ptr Flag125,0
         jne Branch159
         call near ptr Branch39
 Branch159:
@@ -1424,19 +1424,19 @@ SetWindow:
         cmp ch,byte ptr MousFlag8
         jae Branch160
         call near ptr Branch46
-        mov dx,word ptr StarFlag25
+        mov dx,word ptr StarFlag29
         call near ptr Branch26
 Branch160:
         retf 8
 
 ; Clear Window.
 ClearWindow:
-        mov bh,byte ptr UserFlag51
-        mov cx,word ptr StarFlag25
+        mov bh,byte ptr UserFlag50
+        mov cx,word ptr StarFlag29
         mov dx,word ptr WindFlag34
         xor al,al
         call near ptr Branch48
-        mov dx,word ptr StarFlag25
+        mov dx,word ptr StarFlag29
         call near ptr Branch26
         call near ptr FlushScreen
         retf
@@ -1498,7 +1498,7 @@ Branch169:
         mov ax,dx
         retf
 Branch170:
-        cmp byte ptr SetuFlag4,1
+        cmp byte ptr SetuFlag3,1
         jne Branch171
         mov ah,12h
         int 16h                         ; Keyboard BIOS
@@ -1512,7 +1512,7 @@ Branch172:
 Branch173:
         mov bx,sp
         xor dx,dx
-        cmp byte ptr SetuFlag4,1
+        cmp byte ptr SetuFlag3,1
         jne Branch174
         mov ah,11h
         int 16h                         ; Keyboard BIOS
@@ -1577,16 +1577,16 @@ Branch180:
         call near ptr Branch32
         mov cx,dx
         mov dl,byte ptr WindFlag34
-        mov bh,byte ptr UserFlag51
+        mov bh,byte ptr UserFlag50
         xor al,al
         call near ptr Branch48
         retf
 Branch181:
         call near ptr Branch32
         mov ch,dh
-        mov cl,byte ptr StarFlag25
+        mov cl,byte ptr StarFlag29
         mov dx,word ptr WindFlag34
-        mov bh,byte ptr UserFlag51
+        mov bh,byte ptr UserFlag50
         mov al,1
         cmp ch,dh
         jne Branch182
@@ -1612,7 +1612,7 @@ Branch185:
         mov dh,byte ptr ss:[bx+8]
         dec dh
         mov al,byte ptr ss:[bx+6]
-        mov bh,byte ptr UserFlag51
+        mov bh,byte ptr UserFlag50
         cmp ch,dh
         jne Branch186
         xor al,al
